@@ -1,0 +1,429 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "frostDungeon",
+      "lv": 40,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.832,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "arcane": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.7648,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "arcane": 8,
+            "bolt": 14,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 44,
+          "won": true,
+          "minHp": 0.612,
+          "timeout": false
+        }
+      ],
+      "t": 68.25,
+      "potions": 0,
+      "minHp": 0.612,
+      "keyConsumed": null
+    },
+    {
+      "id": "frostDungeon",
+      "lv": 40,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 7.75,
+          "won": true,
+          "minHp": 0.9249448123620309,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.8734363502575423,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonBoss",
+          "casts": 23,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "arcane": 6,
+            "bolt": 10,
+            "stun": 2,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 31.5,
+          "won": true,
+          "minHp": 0.6379690949227373,
+          "timeout": false
+        }
+      ],
+      "t": 46.25,
+      "potions": 0,
+      "minHp": 0.6379690949227373,
+      "keyConsumed": null
+    },
+    {
+      "id": "frostDungeon",
+      "lv": 40,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.853923853923854,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "cleave": 3,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8166278166278166,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "cleave": 9,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 41.75,
+          "won": true,
+          "minHp": 0.5827505827505828,
+          "timeout": false
+        }
+      ],
+      "t": 64.75,
+      "potions": 0,
+      "minHp": 0.5827505827505828,
+      "keyConsumed": null
+    },
+    {
+      "id": "frostDungeon",
+      "lv": 40,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 8.25,
+          "won": true,
+          "minHp": 0.9270907791279486,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.873481057898499,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonBoss",
+          "casts": 24,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "cleave": 6,
+            "bolt": 11,
+            "stun": 2,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 31,
+          "won": true,
+          "minHp": 0.6447462473195139,
+          "timeout": false
+        }
+      ],
+      "t": 46.25,
+      "potions": 0,
+      "minHp": 0.6447462473195139,
+      "keyConsumed": null
+    },
+    {
+      "id": "frostDungeon",
+      "lv": 40,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "bolt": 6,
+            "curse": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.8057909604519774,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "bolt": 6
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.6899717514124294,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonBoss",
+          "casts": 30,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 3,
+            "bolt": 15,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 61,
+          "won": true,
+          "minHp": 0.346045197740113,
+          "timeout": false
+        }
+      ],
+      "t": 94.5,
+      "potions": 2,
+      "minHp": 0.346045197740113,
+      "keyConsumed": null
+    },
+    {
+      "id": "frostDungeon",
+      "lv": 40,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 5
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.889538661468486,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8239116309291747,
+          "timeout": false
+        },
+        {
+          "enemy": "frostDungeonBoss",
+          "casts": 28,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 4,
+            "bond": 4,
+            "bolt": 14,
+            "ward": 3,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 41,
+          "won": true,
+          "minHp": 0.645224171539961,
+          "timeout": false
+        }
+      ],
+      "t": 64.5,
+      "potions": 0,
+      "minHp": 0.645224171539961,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
