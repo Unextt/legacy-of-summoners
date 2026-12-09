@@ -1,0 +1,392 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "ash",
+      "lv": 12,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 1
+          },
+          "t": 1.75,
+          "won": true,
+          "minHp": 0.9698492462311558,
+          "timeout": false
+        },
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 1
+          },
+          "t": 1.75,
+          "won": true,
+          "minHp": 0.9396984924623115,
+          "timeout": false
+        },
+        {
+          "enemy": "ashlord",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 4.75,
+          "won": true,
+          "minHp": 0.8717339667458432,
+          "timeout": false
+        }
+      ],
+      "t": 8.25,
+      "potions": 0,
+      "minHp": 0.8717339667458432,
+      "keyConsumed": null
+    },
+    {
+      "id": "ash",
+      "lv": 12,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashlord",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 1
+          },
+          "t": 1.75,
+          "won": true,
+          "minHp": 0.9977272727272727,
+          "timeout": false
+        }
+      ],
+      "t": 3.75,
+      "potions": 0,
+      "minHp": 0.9977272727272727,
+      "keyConsumed": null
+    },
+    {
+      "id": "ash",
+      "lv": 12,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashlord",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 2
+          },
+          "t": 4,
+          "won": true,
+          "minHp": 0.9239904988123515,
+          "timeout": false
+        }
+      ],
+      "t": 6,
+      "potions": 0,
+      "minHp": 0.9239904988123515,
+      "keyConsumed": null
+    },
+    {
+      "id": "ash",
+      "lv": 12,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashlord",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 2.25,
+          "won": true,
+          "minHp": 0.9977272727272727,
+          "timeout": false
+        }
+      ],
+      "t": 4.25,
+      "potions": 0,
+      "minHp": 0.9977272727272727,
+      "keyConsumed": null
+    },
+    {
+      "id": "ash",
+      "lv": 12,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 2.25,
+          "won": true,
+          "minHp": 0.9748283752860412,
+          "timeout": false
+        },
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 2.25,
+          "won": true,
+          "minHp": 0.9496567505720824,
+          "timeout": false
+        },
+        {
+          "enemy": "ashlord",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.8812095032397408,
+          "timeout": false
+        }
+      ],
+      "t": 11.5,
+      "potions": 0,
+      "minHp": 0.8812095032397408,
+      "keyConsumed": null
+    },
+    {
+      "id": "ash",
+      "lv": 12,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "ashlord",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 2
+          },
+          "t": 4,
+          "won": true,
+          "minHp": 0.9958677685950413,
+          "timeout": false
+        }
+      ],
+      "t": 6,
+      "potions": 0,
+      "minHp": 0.9958677685950413,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
