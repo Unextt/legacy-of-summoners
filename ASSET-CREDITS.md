@@ -1,0 +1,18 @@
+# Художественные ресурсы R10b
+
+## Использовано
+- Font Awesome Free 5 — Fonticons, Inc. / Dave Gandy and contributors. https://fontawesome.com/license/free ; https://github.com/FortAwesome/Font-Awesome ; CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Из доступного локально открытого пакета Font Awesome 5 Solid извлечены векторные контуры, масштабированы, перекрашены и помещены в декоративные рамки. Исходные шрифтовые файлы не распространяются.
+- Встроенные оригинальные векторные символы, градиенты и оформление созданы для проекта.
+- Шесть коротких звуковых сигналов синтезируются Web Audio API из осцилляторов; внешние аудио и музыка не используются.
+
+Векторные контуры Font Awesome: ankh, battery-full, bolt, book, box, briefcase, bug, cat, check, chess-rook, circle, cog, coins, crosshairs, crow, crown, cube, dog, dove, dragon, exclamation-triangle, eye, feather, fire, fist-raised, flask, gem, ghost, hammer, hat-wizard, heart, hippo, horse-head, khanda, landmark, leaf, lock, magic, mask, meteor, moon, mountain, otter, paw, ring, scroll, shield-alt, skull, skull-crossbones, snowflake, spider, star, sun, tree, tshirt, user-secret, volume-mute, volume-up.
+
+Оригинальные символы: wolf, rat, fairy, golem, bat, owl, boar, blade, staff, boots, belt, helm, armor, hood, swords, castle.
+
+## Рассмотрено, но не включено
+- Game-icons.net https://game-icons.net/ — основной каталог CC BY 3.0, лицензии отдельных авторов могут различаться.
+- Kenney Interface Sounds https://kenney.nl/assets/interface-sounds — CC0.
+Архивы не удалось получить из среды (сетевой доступ/DNS и загрузка архивов заблокированы). Ни один файл этих двух наборов не включён в сборку.
+
+## R11.ART — новые оригинальные ресурсы
+41 изображение: 22 портрета, 18 эмблем, фон BG-01. Созданы для проекта с помощью генерации изображений ChatGPT; источники HR-01 V1, HR-02 V1, CL-01 V1, BG-01 V1. Не являются заимствованными изображениями Rappelz. Оригиналы и соответствие ID сохранены в QA-пакете. При публичном размещении сохраняются все прежние атрибуции; исключительные права на AI-графику не заявляются.
