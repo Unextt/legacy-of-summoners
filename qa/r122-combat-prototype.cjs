@@ -1,5 +1,5 @@
 
-function runR122(core,mode='calibrate'){
+function runR122(core,mode='calibrate',quality=5,profileOverride='developed',rankStart=1,rankEnd=7){
  const A=Function(core+'\nreturn Game')();
  const cases=[{rank:1,lv:5,boss:'guard',normal:'wolf',pet:'wolf'},{rank:2,lv:22,boss:'mistking',normal:'mistwitch',pet:'mistlynx'},{rank:3,lv:50,boss:'starking',normal:'starmage',pet:'starbat'},{rank:4,lv:80,boss:'glassking',normal:'glasswitch',pet:'griffin'},{rank:5,lv:100,boss:'celestialking',normal:'celestialguard',pet:'titan'},{rank:6,lv:120,boss:'abyssking',normal:'abysswitch',pet:'cerberus'},{rank:7,lv:150,boss:'eternalking',normal:'eternalshade',pet:'wyrm'}];
  const coef={upper:[0,.08,.16,.26,.38,.52],lower:[0,.05,.10,.16,.23,.32],safe:[0,.04,.08,.12,.17,.22],modest:[0,.03,.06,.09,.13,.17]};
@@ -22,10 +22,10 @@ function runR122(core,mode='calibrate'){
  return {won:s.kills>startKills,t,used:pot-s.potions,minHp,atk:stats.atk,def:stats.def,hp:hp0};}
  const median=a=>{let b=a.slice().sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:null};
  const races=Object.keys(A.races),specs=Object.entries(A.paths).flatMap(([p,o])=>o.specs.map(s=>[p,s]));
- const combos=[];for(const row of cases){const rr=mode==='calibrate'?['shadow']:races;for(const race of rr){const pp=row.rank===1?[[null,null]]:row.rank===2?Object.keys(A.paths).map(p=>[p,null]):specs;for(const [path,spec] of pp)combos.push({row,race,path,spec});}}
- const names=mode==='calibrate'?['upper','lower','safe','modest']:['safe'];const qs=mode==='calibrate'?[5]:[1,2,4,5];const seeds=mode==='calibrate'?[123456]:[123456,987654];const profiles=mode==='calibrate'?['developed']:['developed'];
+ const combos=[];for(const row of cases.filter(x=>x.rank>=rankStart&&x.rank<=rankEnd)){const rr=mode==='calibrate'?['shadow']:races;for(const race of rr){const pp=row.rank===1?[[null,null]]:row.rank===2?Object.keys(A.paths).map(p=>[p,null]):specs;for(const [path,spec] of pp)combos.push({row,race,path,spec});}}
+ const names=mode==='calibrate'?['upper','lower','safe','modest']:['safe'];const qs=mode==='calibrate'?[5]:[quality];const seeds=mode==='calibrate'?[123456]:[123456,987654];const profiles=[profileOverride];
  let results=[];for(const name of names){const B=engine(name);const rows=[];for(const x of combos)for(const seed of seeds)for(const q of qs)for(const profile of profiles)for(const type of ['normal','boss']){const a=fight(A,setup(A,x.row,x.race,x.path,x.spec,q,profile),x.row[type],seed);const b=fight(B,setup(B,x.row,x.race,x.path,x.spec,q,profile),x.row[type],seed);rows.push({rank:x.row.rank,race:x.race,path:x.path,spec:x.spec,seed,q,type,a,b,ratio:a.won&&b.won?b.t/a.t:null});}
- const summaries=[];for(let rank=1;rank<=7;rank++)for(const type of ['normal','boss']){const z=rows.filter(x=>x.rank===rank&&x.type===type);let v=z.filter(x=>x.ratio!==null).map(x=>x.ratio);summaries.push({rank,type,n:z.length,oldWins:z.filter(x=>x.a.won).length,newWins:z.filter(x=>x.b.won).length,median:median(v),min:v.length?Math.min(...v):null,below80:v.filter(x=>x<.8).length});}results.push({name,n:rows.length,summaries,rows});}return results;
+ const summaries=[];for(let rank=rankStart;rank<=rankEnd;rank++)for(const type of ['normal','boss']){const z=rows.filter(x=>x.rank===rank&&x.type===type);let v=z.filter(x=>x.ratio!==null).map(x=>x.ratio);summaries.push({rank,type,n:z.length,oldWins:z.filter(x=>x.a.won).length,newWins:z.filter(x=>x.b.won).length,median:median(v),min:v.length?Math.min(...v):null,below80:v.filter(x=>x<.8).length});}results.push({name,n:rows.length,summaries,rows});}return results;
 }
 
-if(typeof module!=='undefined'){module.exports=runR122;if(require.main===module){const fs=require('node:fs');const core=fs.readFileSync(process.argv[2]||'summoners-v010c-demo.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];console.log(JSON.stringify(runR122(core,process.argv[3]||'calibrate'),null,2));}}
+if(typeof module!=='undefined'){module.exports=runR122;if(require.main===module){const fs=require('node:fs');const core=fs.readFileSync(process.argv[2]||'summoners-v010c-demo.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];console.log(JSON.stringify(runR122(core,process.argv[3]||'calibrate',Number(process.argv[4]||5),process.argv[5]||'developed',Number(process.argv[6]||1),Number(process.argv[7]||7)),null,2));}}
