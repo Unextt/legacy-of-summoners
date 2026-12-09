@@ -1,0 +1,619 @@
+{
+  "base": "766fbb920639894ef85624f4c3ecfc48f5b2428c",
+  "build": "DEV-5c4",
+  "systems": [
+    {
+      "checks": 168,
+      "market": true,
+      "warehouse": true
+    }
+  ],
+  "saves": 24,
+  "shortOffline": 15,
+  "extraAssertions": 583,
+  "ordinaryWins": 162,
+  "rareWins": 162,
+  "onlineProfiles": 15,
+  "offline": [
+    {
+      "spec": "chaos",
+      "kills": 412,
+      "simulated": 7200,
+      "tradeSeconds": 86400
+    },
+    {
+      "spec": "guardian",
+      "kills": 379,
+      "simulated": 7200,
+      "tradeSeconds": 86400
+    },
+    {
+      "spec": "beast",
+      "kills": 465,
+      "simulated": 7200,
+      "tradeSeconds": 86400
+    },
+    {
+      "passive": true,
+      "kills": 0,
+      "simulated": 0,
+      "tradeSeconds": 86400
+    }
+  ],
+  "targetedScenarios": 184,
+  "timeouts": 0,
+  "targets": [
+    {
+      "target": "boss:guard",
+      "quality": "outdated",
+      "n": 1,
+      "w": 1,
+      "medianWinSeconds": 12,
+      "medianMinHp": 0.4523809523809524,
+      "medianPotions": 0,
+      "medianRecovery": 9,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "boss:guard",
+      "quality": "basic",
+      "n": 1,
+      "w": 1,
+      "medianWinSeconds": 12,
+      "medianMinHp": 0.4523809523809524,
+      "medianPotions": 0,
+      "medianRecovery": 9,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "boss:guard",
+      "quality": "upgraded",
+      "n": 1,
+      "w": 1,
+      "medianWinSeconds": 8,
+      "medianMinHp": 0.9769585253456221,
+      "medianPotions": 0,
+      "medianRecovery": 4,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "boss:guard",
+      "quality": "developed",
+      "n": 1,
+      "w": 1,
+      "medianWinSeconds": 6.75,
+      "medianMinHp": 0.9815668202764977,
+      "medianPotions": 0,
+      "medianRecovery": 4,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "boss:eternalking",
+      "quality": "outdated",
+      "n": 15,
+      "w": 0,
+      "medianWinSeconds": null,
+      "medianMinHp": 0.00021317416329140907,
+      "medianPotions": 11,
+      "medianRecovery": 17,
+      "timeouts": 0,
+      "losses": [
+        [
+          "chaos",
+          4397
+        ],
+        [
+          "oracle",
+          4397
+        ],
+        [
+          "pyro",
+          4397
+        ],
+        [
+          "frostseer",
+          4397
+        ],
+        [
+          "bloodsage",
+          4397
+        ],
+        [
+          "guardian",
+          4397
+        ],
+        [
+          "ravager",
+          4397
+        ],
+        [
+          "assassin",
+          4397
+        ],
+        [
+          "templar",
+          4397
+        ],
+        [
+          "ranger",
+          4397
+        ],
+        [
+          "beast",
+          4397
+        ],
+        [
+          "spirit",
+          4397
+        ],
+        [
+          "dragonmaster",
+          4397
+        ],
+        [
+          "wardenpet",
+          4397
+        ],
+        [
+          "soulbinder",
+          4397
+        ]
+      ]
+    },
+    {
+      "target": "boss:eternalking",
+      "quality": "basic",
+      "n": 15,
+      "w": 15,
+      "medianWinSeconds": 93.75,
+      "medianMinHp": 0.23860037998733374,
+      "medianPotions": 4,
+      "medianRecovery": 19,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "boss:eternalking",
+      "quality": "upgraded",
+      "n": 15,
+      "w": 15,
+      "medianWinSeconds": 73,
+      "medianMinHp": 0.43117119459248665,
+      "medianPotions": 0,
+      "medianRecovery": 14,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "boss:eternalking",
+      "quality": "developed",
+      "n": 15,
+      "w": 15,
+      "medianWinSeconds": 49,
+      "medianMinHp": 0.4920856610800745,
+      "medianPotions": 0,
+      "medianRecovery": 10,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "dungeon:hiddenVoid",
+      "quality": "outdated",
+      "n": 15,
+      "w": 0,
+      "medianWinSeconds": null,
+      "medianMinHp": 0.0002190580503833516,
+      "medianPotions": 7,
+      "medianRecovery": 25,
+      "timeouts": 0,
+      "losses": [
+        [
+          "chaos",
+          4397
+        ],
+        [
+          "oracle",
+          4397
+        ],
+        [
+          "pyro",
+          4397
+        ],
+        [
+          "frostseer",
+          4397
+        ],
+        [
+          "bloodsage",
+          4397
+        ],
+        [
+          "guardian",
+          4397
+        ],
+        [
+          "ravager",
+          4397
+        ],
+        [
+          "assassin",
+          4397
+        ],
+        [
+          "templar",
+          4397
+        ],
+        [
+          "ranger",
+          4397
+        ],
+        [
+          "beast",
+          4397
+        ],
+        [
+          "spirit",
+          4397
+        ],
+        [
+          "dragonmaster",
+          4397
+        ],
+        [
+          "wardenpet",
+          4397
+        ],
+        [
+          "soulbinder",
+          4397
+        ]
+      ]
+    },
+    {
+      "target": "dungeon:hiddenVoid",
+      "quality": "basic",
+      "n": 15,
+      "w": 4,
+      "medianWinSeconds": 138.75,
+      "medianMinHp": 0.000197667523225934,
+      "medianPotions": 7,
+      "medianRecovery": 25,
+      "timeouts": 0,
+      "losses": [
+        [
+          "pyro",
+          4397
+        ],
+        [
+          "bloodsage",
+          4397
+        ],
+        [
+          "guardian",
+          4397
+        ],
+        [
+          "assassin",
+          4397
+        ],
+        [
+          "templar",
+          4397
+        ],
+        [
+          "ranger",
+          4397
+        ],
+        [
+          "beast",
+          4397
+        ],
+        [
+          "spirit",
+          4397
+        ],
+        [
+          "dragonmaster",
+          4397
+        ],
+        [
+          "wardenpet",
+          4397
+        ],
+        [
+          "soulbinder",
+          4397
+        ]
+      ]
+    },
+    {
+      "target": "dungeon:hiddenVoid",
+      "quality": "upgraded",
+      "n": 15,
+      "w": 14,
+      "medianWinSeconds": 116.5,
+      "medianMinHp": 0.3547585227272727,
+      "medianPotions": 1,
+      "medianRecovery": 23,
+      "timeouts": 0,
+      "losses": [
+        [
+          "dragonmaster",
+          4397
+        ]
+      ]
+    },
+    {
+      "target": "dungeon:hiddenVoid",
+      "quality": "developed",
+      "n": 15,
+      "w": 15,
+      "medianWinSeconds": 76.5,
+      "medianMinHp": 0.5050847457627119,
+      "medianPotions": 0,
+      "medianRecovery": 16,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "dungeon:eternalTrial",
+      "quality": "outdated",
+      "n": 15,
+      "w": 0,
+      "medianWinSeconds": null,
+      "medianMinHp": 0.00021317416329140907,
+      "medianPotions": 7,
+      "medianRecovery": 23,
+      "timeouts": 0,
+      "losses": [
+        [
+          "chaos",
+          4397
+        ],
+        [
+          "oracle",
+          4397
+        ],
+        [
+          "pyro",
+          4397
+        ],
+        [
+          "frostseer",
+          4397
+        ],
+        [
+          "bloodsage",
+          4397
+        ],
+        [
+          "guardian",
+          4397
+        ],
+        [
+          "ravager",
+          4397
+        ],
+        [
+          "assassin",
+          4397
+        ],
+        [
+          "templar",
+          4397
+        ],
+        [
+          "ranger",
+          4397
+        ],
+        [
+          "beast",
+          4397
+        ],
+        [
+          "spirit",
+          4397
+        ],
+        [
+          "dragonmaster",
+          4397
+        ],
+        [
+          "wardenpet",
+          4397
+        ],
+        [
+          "soulbinder",
+          4397
+        ]
+      ]
+    },
+    {
+      "target": "dungeon:eternalTrial",
+      "quality": "basic",
+      "n": 15,
+      "w": 7,
+      "medianWinSeconds": 118.75,
+      "medianMinHp": 0.0001792435920415845,
+      "medianPotions": 4,
+      "medianRecovery": 25,
+      "timeouts": 0,
+      "losses": [
+        [
+          "guardian",
+          4397
+        ],
+        [
+          "assassin",
+          4397
+        ],
+        [
+          "templar",
+          4397
+        ],
+        [
+          "beast",
+          4397
+        ],
+        [
+          "spirit",
+          4397
+        ],
+        [
+          "dragonmaster",
+          4397
+        ],
+        [
+          "wardenpet",
+          4397
+        ],
+        [
+          "soulbinder",
+          4397
+        ]
+      ]
+    },
+    {
+      "target": "dungeon:eternalTrial",
+      "quality": "upgraded",
+      "n": 15,
+      "w": 15,
+      "medianWinSeconds": 109.5,
+      "medianMinHp": 0.5204731574158326,
+      "medianPotions": 0,
+      "medianRecovery": 22,
+      "timeouts": 0,
+      "losses": []
+    },
+    {
+      "target": "dungeon:eternalTrial",
+      "quality": "developed",
+      "n": 15,
+      "w": 15,
+      "medianWinSeconds": 75.5,
+      "medianMinHp": 0.5742289239204935,
+      "medianPotions": 0,
+      "medianRecovery": 16,
+      "timeouts": 0,
+      "losses": []
+    }
+  ],
+  "interrupt": [
+    {
+      "skill": "stun",
+      "kind": "early",
+      "telegraph": 2,
+      "cast": true,
+      "castTime": 0.5,
+      "heavy": false,
+      "explicit": true,
+      "alive": true,
+      "remaining": 0,
+      "bossNext": 6.25,
+      "log": [
+        "Критический удар: 470",
+        "Критический удар: 3052",
+        "Разрыв воли",
+        "Тяжёлая атака прервана!",
+        "Подготовка: Разрыв воли",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "stun",
+      "kind": "late",
+      "telegraph": 0.25,
+      "cast": true,
+      "castTime": 0.5,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Подготовка: Разрыв воли",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "stun",
+      "kind": "none",
+      "telegraph": 2,
+      "cast": false,
+      "castTime": 0,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!",
+        "Критический удар: 470"
+      ]
+    },
+    {
+      "skill": "sig_frostseer",
+      "kind": "early",
+      "telegraph": 2,
+      "cast": true,
+      "castTime": 1,
+      "heavy": false,
+      "explicit": true,
+      "alive": true,
+      "remaining": 0,
+      "bossNext": 7,
+      "log": [
+        "Критический удар: 470",
+        "Критический удар: 470",
+        "Ледяная печать: 6199 урона",
+        "Тяжёлая атака прервана!",
+        "Подготовка: Ледяная печать",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "sig_frostseer",
+      "kind": "late",
+      "telegraph": 0.25,
+      "cast": true,
+      "castTime": 1,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Подготовка: Ледяная печать",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "sig_frostseer",
+      "kind": "none",
+      "telegraph": 2,
+      "cast": false,
+      "castTime": 0,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!",
+        "Критический удар: 470"
+      ]
+    }
+  ]
+}
