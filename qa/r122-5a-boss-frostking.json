@@ -1,0 +1,314 @@
+{
+  "progression": [],
+  "dungeons": [],
+  "bosses": [
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 36,
+      "potions": 0,
+      "interruptAttempts": 3,
+      "telegraphs": 5,
+      "skills": {
+        "arcane": 8,
+        "bolt": 15,
+        "curse": 4,
+        "ward": 3,
+        "stun": 3,
+        "drain": 3
+      },
+      "t": 45.25,
+      "won": true,
+      "minHp": 0.5192,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 12,
+      "interruptAttempts": 0,
+      "telegraphs": 9,
+      "skills": {},
+      "t": 90,
+      "won": false,
+      "minHp": 0.0008,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 24,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 3,
+      "skills": {
+        "arcane": 6,
+        "bolt": 11,
+        "curse": 3,
+        "stun": 2,
+        "ward": 1,
+        "drain": 1
+      },
+      "t": 32.5,
+      "won": true,
+      "minHp": 0.6409124356144223,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 8,
+      "interruptAttempts": 0,
+      "telegraphs": 9,
+      "skills": {},
+      "t": 96,
+      "won": true,
+      "minHp": 0.39440765268579836,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 38,
+      "potions": 0,
+      "interruptAttempts": 3,
+      "telegraphs": 5,
+      "skills": {
+        "cleave": 10,
+        "bolt": 15,
+        "curse": 4,
+        "ward": 3,
+        "stun": 3,
+        "drain": 3
+      },
+      "t": 46.75,
+      "won": true,
+      "minHp": 0.5345765345765345,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 12,
+      "interruptAttempts": 0,
+      "telegraphs": 9,
+      "skills": {},
+      "t": 96,
+      "won": false,
+      "minHp": 0.000777000777000777,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 27,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 4,
+      "skills": {
+        "cleave": 8,
+        "bolt": 12,
+        "curse": 3,
+        "stun": 2,
+        "ward": 2
+      },
+      "t": 35.25,
+      "won": true,
+      "minHp": 0.684060042887777,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 8,
+      "interruptAttempts": 0,
+      "telegraphs": 9,
+      "skills": {},
+      "t": 96,
+      "won": true,
+      "minHp": 0.226590421729807,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 41,
+      "potions": 0,
+      "interruptAttempts": 3,
+      "telegraphs": 6,
+      "skills": {
+        "bond": 5,
+        "bolt": 20,
+        "curse": 5,
+        "stun": 3,
+        "ward": 4,
+        "drain": 4
+      },
+      "t": 60.25,
+      "won": true,
+      "minHp": 0.4427966101694915,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 12,
+      "interruptAttempts": 0,
+      "telegraphs": 10,
+      "skills": {},
+      "t": 103.5,
+      "won": false,
+      "minHp": 0.0007062146892655367,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 28,
+      "potions": 0,
+      "interruptAttempts": 3,
+      "telegraphs": 5,
+      "skills": {
+        "bond": 4,
+        "bolt": 15,
+        "curse": 3,
+        "stun": 3,
+        "ward": 2,
+        "drain": 1
+      },
+      "t": 45,
+      "won": true,
+      "minHp": 0.6419753086419753,
+      "timeout": false
+    },
+    {
+      "id": "frostking",
+      "lv": 40,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 8,
+      "interruptAttempts": 0,
+      "telegraphs": 10,
+      "skills": {},
+      "t": 99.75,
+      "won": true,
+      "minHp": 0.2716049382716049,
+      "timeout": false
+    }
+  ],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
