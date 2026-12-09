@@ -1,0 +1,571 @@
+{
+  "base": "551786dcf0040a59c1008b65adbbb6b28b126b00",
+  "totals": {
+    "baseline": {
+      "n": 1380,
+      "w": 1262,
+      "timeout": 0,
+      "targets": 21
+    },
+    "B": {
+      "n": 228,
+      "w": 228,
+      "timeout": 0,
+      "targets": 9
+    },
+    "C": {
+      "n": 1380,
+      "w": 1165,
+      "timeout": 0,
+      "targets": 21
+    }
+  },
+  "resourceCheck": {
+    "enemyRewardsUnchanged": true,
+    "dungeonRewardsUnchanged": true,
+    "gearUnchanged": true,
+    "skillsUnchanged": true,
+    "normalEnemyStatsUnchanged": true
+  },
+  "systems": {
+    "saves": [
+      {
+        "spec": "chaos",
+        "roundTrip": true
+      },
+      {
+        "spec": "oracle",
+        "roundTrip": true
+      },
+      {
+        "spec": "pyro",
+        "roundTrip": true
+      },
+      {
+        "spec": "frostseer",
+        "roundTrip": true
+      },
+      {
+        "spec": "bloodsage",
+        "roundTrip": true
+      },
+      {
+        "spec": "guardian",
+        "roundTrip": true
+      },
+      {
+        "spec": "ravager",
+        "roundTrip": true
+      },
+      {
+        "spec": "assassin",
+        "roundTrip": true
+      },
+      {
+        "spec": "templar",
+        "roundTrip": true
+      },
+      {
+        "spec": "ranger",
+        "roundTrip": true
+      },
+      {
+        "spec": "beast",
+        "roundTrip": true
+      },
+      {
+        "spec": "spirit",
+        "roundTrip": true
+      },
+      {
+        "spec": "dragonmaster",
+        "roundTrip": true
+      },
+      {
+        "spec": "wardenpet",
+        "roundTrip": true
+      },
+      {
+        "spec": "soulbinder",
+        "roundTrip": true
+      },
+      {
+        "version": 1,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 2,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 3,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 4,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 5,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 6,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 7,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 8,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 9,
+        "synthetic": true,
+        "accepted": true
+      }
+    ],
+    "economy": [
+      {
+        "checks": 168,
+        "market": true,
+        "warehouse": true
+      }
+    ],
+    "farm": [
+      {
+        "spec": "chaos",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 19,
+        "gold": 20672,
+        "jp": 13091,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 912,
+        "potions": 4,
+        "gear": 4,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "oracle",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 4,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "pyro",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 16,
+        "gold": 17408,
+        "jp": 11024,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 768,
+        "potions": 2,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "frostseer",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 16,
+        "gold": 17408,
+        "jp": 11024,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 768,
+        "potions": 1,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "bloodsage",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 4,
+        "gear": 3,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "guardian",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 2,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "ravager",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 17,
+        "gold": 18496,
+        "jp": 11713,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 816,
+        "potions": 2,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "assassin",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 5,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "templar",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 1,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "ranger",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 16,
+        "gold": 17408,
+        "jp": 11024,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 768,
+        "potions": 1,
+        "gear": 3,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "beast",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 3,
+        "gear": 4,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "spirit",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 3,
+        "gear": 1,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "dragonmaster",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 16,
+        "gold": 17408,
+        "jp": 11024,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 768,
+        "potions": 3,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "wardenpet",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 5,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "soulbinder",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 17,
+        "gold": 18496,
+        "jp": 11713,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 816,
+        "potions": 7,
+        "gear": 1,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      }
+    ]
+  },
+  "recovery": [
+    {
+      "lv": 5,
+      "path": "mage",
+      "baseline": 28,
+      "C": 23
+    },
+    {
+      "lv": 5,
+      "path": "warrior",
+      "baseline": 28,
+      "C": 23
+    },
+    {
+      "lv": 5,
+      "path": "summoner",
+      "baseline": 28,
+      "C": 23
+    },
+    {
+      "lv": 15,
+      "path": "mage",
+      "baseline": 58,
+      "C": 24
+    },
+    {
+      "lv": 15,
+      "path": "warrior",
+      "baseline": 53,
+      "C": 24
+    },
+    {
+      "lv": 15,
+      "path": "summoner",
+      "baseline": 53,
+      "C": 24
+    },
+    {
+      "lv": 50,
+      "path": "mage",
+      "baseline": 153,
+      "C": 25
+    },
+    {
+      "lv": 50,
+      "path": "warrior",
+      "baseline": 139,
+      "C": 25
+    },
+    {
+      "lv": 50,
+      "path": "summoner",
+      "baseline": 139,
+      "C": 25
+    },
+    {
+      "lv": 100,
+      "path": "mage",
+      "baseline": 289,
+      "C": 25
+    },
+    {
+      "lv": 100,
+      "path": "warrior",
+      "baseline": 263,
+      "C": 25
+    },
+    {
+      "lv": 100,
+      "path": "summoner",
+      "baseline": 263,
+      "C": 25
+    },
+    {
+      "lv": 150,
+      "path": "mage",
+      "baseline": 426,
+      "C": 25
+    },
+    {
+      "lv": 150,
+      "path": "warrior",
+      "baseline": 387,
+      "C": 25
+    },
+    {
+      "lv": 150,
+      "path": "summoner",
+      "baseline": 387,
+      "C": 25
+    }
+  ],
+  "limitations": "Synthetic fixtures; one race per specialization; no full progression replay, live browser, historical exports, or representative economy/hour. Prices and reward code unchanged by candidate anchors; no direct resource migration."
+}
