@@ -1,0 +1,216 @@
+{
+  "base": "e3ac4f82eb79086e35088207747ab85fdf28b40e",
+  "variant": "D",
+  "scope": "online all 15, offline three profiles + passive; existing extra QA excluding already completed rare encounters",
+  "progression": [],
+  "dungeons": [],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": [],
+  "rare": [],
+  "online": [
+    {
+      "spec": "chaos",
+      "kills": 26,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "oracle",
+      "kills": 24,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "pyro",
+      "kills": 24,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "frostseer",
+      "kills": 23,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "bloodsage",
+      "kills": 23,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "guardian",
+      "kills": 22,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "ravager",
+      "kills": 26,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "assassin",
+      "kills": 23,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "templar",
+      "kills": 21,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "ranger",
+      "kills": 24,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "beast",
+      "kills": 25,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "spirit",
+      "kills": 23,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "dragonmaster",
+      "kills": 25,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "wardenpet",
+      "kills": 24,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    },
+    {
+      "spec": "soulbinder",
+      "kills": 26,
+      "t": 300,
+      "reason": "",
+      "pending": null
+    }
+  ],
+  "offline": [
+    {
+      "spec": "chaos",
+      "elapsed": 172800,
+      "simulated": 7200,
+      "tradeSeconds": 86400,
+      "reason": "Лимит времени",
+      "kills": 412,
+      "gold": 526656,
+      "jp": 238788,
+      "xp": 0,
+      "levels": 0,
+      "crystals": 123,
+      "souls": 19776,
+      "potions": -117,
+      "gear": 32,
+      "cards": 0,
+      "market": 0,
+      "sold": 0,
+      "farmLevels": 0,
+      "farmXpDelta": 0,
+      "farmMinutes": 0,
+      "owned": 39,
+      "pendingLoot": false
+    },
+    {
+      "spec": "guardian",
+      "elapsed": 172800,
+      "simulated": 7200,
+      "tradeSeconds": 86400,
+      "reason": "Лимит времени",
+      "kills": 379,
+      "gold": 499552,
+      "jp": 219846,
+      "xp": 0,
+      "levels": 0,
+      "crystals": 111,
+      "souls": 18192,
+      "potions": -98,
+      "gear": 31,
+      "cards": 0,
+      "market": 0,
+      "sold": 0,
+      "farmLevels": 0,
+      "farmXpDelta": 0,
+      "farmMinutes": 0,
+      "owned": 38,
+      "pendingLoot": false
+    },
+    {
+      "spec": "beast",
+      "elapsed": 172800,
+      "simulated": 7200,
+      "tradeSeconds": 86400,
+      "reason": "Лимит времени",
+      "kills": 465,
+      "gold": 595520,
+      "jp": 269210,
+      "xp": 0,
+      "levels": 0,
+      "crystals": 138,
+      "souls": 22320,
+      "potions": -85,
+      "gear": 25,
+      "cards": 0,
+      "market": 0,
+      "sold": 0,
+      "farmLevels": 0,
+      "farmXpDelta": 0,
+      "farmMinutes": 0,
+      "owned": 32,
+      "pendingLoot": false
+    },
+    {
+      "passive": true,
+      "elapsed": 172800,
+      "simulated": 0,
+      "tradeSeconds": 86400,
+      "reason": "Автоохота не была запущена",
+      "kills": 0,
+      "gold": 0,
+      "jp": 0,
+      "xp": 0,
+      "levels": 0,
+      "crystals": 0,
+      "souls": 0,
+      "potions": 0,
+      "gear": 0,
+      "cards": 0,
+      "market": 0,
+      "sold": 0,
+      "farmLevels": 2,
+      "farmXpDelta": 30,
+      "farmMinutes": 120
+    }
+  ],
+  "checks": 97
+}
