@@ -1,0 +1,27 @@
+name: R122.5c isolated browser acceptance
+on:
+  push:
+    branches:
+      - qa/r122-5c-browser
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git worktree add --detach ../r122-pre-D b0338ad9174560bc5cf93599ff975cf1e2cdd381
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node qa/r122-5c-browser.cjs ../r122-pre-D qa-artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r122-5c-browser-results
+          path: qa-artifacts/
