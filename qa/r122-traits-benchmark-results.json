@@ -1,0 +1,982 @@
+[
+  {
+    "mode": "full",
+    "profile": "control",
+    "n": 948,
+    "s": [
+      {
+        "rank": 1,
+        "type": "normal",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 1,
+        "type": "boss",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "normal",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "boss",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      }
+    ],
+    "newLoss": 0,
+    "wins": 948,
+    "sameResults": 948
+  },
+  {
+    "mode": "full",
+    "profile": "mixed",
+    "n": 948,
+    "s": [
+      {
+        "rank": 1,
+        "type": "normal",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 1,
+        "type": "boss",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "normal",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 0.6363636363636364,
+        "below80": 3
+      },
+      {
+        "rank": 2,
+        "type": "boss",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 0.9803921568627451,
+        "min": 0.8823529411764706,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.625,
+        "below80": 17
+      },
+      {
+        "rank": 3,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9333333333333333,
+        "min": 0.7611940298507462,
+        "below80": 5
+      },
+      {
+        "rank": 4,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9523809523809523,
+        "min": 0.6363636363636364,
+        "below80": 22
+      },
+      {
+        "rank": 4,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9285714285714286,
+        "min": 0.803030303030303,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9333333333333333,
+        "min": 0.6666666666666666,
+        "below80": 17
+      },
+      {
+        "rank": 5,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9555555555555556,
+        "min": 0.7945205479452054,
+        "below80": 2
+      },
+      {
+        "rank": 6,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9230769230769231,
+        "min": 0.6363636363636364,
+        "below80": 17
+      },
+      {
+        "rank": 6,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9555555555555556,
+        "min": 0.8333333333333334,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9333333333333333,
+        "min": 0.5555555555555556,
+        "below80": 21
+      },
+      {
+        "rank": 7,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9607843137254902,
+        "min": 0.8285714285714286,
+        "below80": 0
+      }
+    ],
+    "newLoss": 0,
+    "wins": 948,
+    "sameResults": 78
+  },
+  {
+    "mode": "full",
+    "profile": "attackSpeed",
+    "n": 948,
+    "s": [
+      {
+        "rank": 1,
+        "type": "normal",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 1,
+        "type": "boss",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "normal",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "boss",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 0.9090909090909091,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8695652173913043,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9807692307692307,
+        "min": 0.8507462686567164,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8235294117647058,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8484848484848485,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8636363636363636,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8082191780821918,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8235294117647058,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.875,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8333333333333334,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8909090909090909,
+        "below80": 0
+      }
+    ],
+    "newLoss": 0,
+    "wins": 948,
+    "sameResults": 504
+  },
+  {
+    "mode": "full",
+    "profile": "castSpeed",
+    "n": 948,
+    "s": [
+      {
+        "rank": 1,
+        "type": "normal",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 1,
+        "type": "boss",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "normal",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 0.875,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "boss",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 0.9777777777777777,
+        "min": 0.9387755102040817,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8666666666666667,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.984375,
+        "min": 0.8653846153846154,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9090909090909091,
+        "min": 0.6111111111111112,
+        "below80": 10
+      },
+      {
+        "rank": 4,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.984375,
+        "min": 0.8888888888888888,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9333333333333333,
+        "min": 0.7272727272727273,
+        "below80": 2
+      },
+      {
+        "rank": 5,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9848484848484849,
+        "min": 0.7945205479452054,
+        "below80": 2
+      },
+      {
+        "rank": 6,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9090909090909091,
+        "min": 0.6111111111111112,
+        "below80": 16
+      },
+      {
+        "rank": 6,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9795918367346939,
+        "min": 0.8541666666666666,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9411764705882353,
+        "min": 0.6521739130434783,
+        "below80": 10
+      },
+      {
+        "rank": 7,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9811320754716981,
+        "min": 0.8833333333333333,
+        "below80": 0
+      }
+    ],
+    "newLoss": 0,
+    "wins": 948,
+    "sameResults": 216
+  },
+  {
+    "mode": "full",
+    "profile": "evasion",
+    "n": 948,
+    "s": [
+      {
+        "rank": 1,
+        "type": "normal",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 1,
+        "type": "boss",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "normal",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 0.6363636363636364,
+        "below80": 3
+      },
+      {
+        "rank": 2,
+        "type": "boss",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 0.8888888888888888,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.6875,
+        "below80": 14
+      },
+      {
+        "rank": 3,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8507462686567164,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.6111111111111112,
+        "below80": 20
+      },
+      {
+        "rank": 4,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8125,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.6190476190476191,
+        "below80": 12
+      },
+      {
+        "rank": 5,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8082191780821918,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.6111111111111112,
+        "below80": 22
+      },
+      {
+        "rank": 6,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.8125,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9523809523809523,
+        "min": 0.5833333333333334,
+        "below80": 26
+      },
+      {
+        "rank": 7,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 0.7971014492753623,
+        "below80": 2
+      }
+    ],
+    "newLoss": 0,
+    "wins": 948,
+    "sameResults": 188
+  },
+  {
+    "mode": "full",
+    "profile": "accuracy",
+    "n": 948,
+    "s": [
+      {
+        "rank": 1,
+        "type": "normal",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 1,
+        "type": "boss",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "normal",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "boss",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 4,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 5,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 6,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "normal",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 7,
+        "type": "boss",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      }
+    ],
+    "newLoss": 0,
+    "wins": 948,
+    "sameResults": 948
+  },
+  {
+    "mode": "dungeon",
+    "profile": "mixed",
+    "n": 474,
+    "s": [
+      {
+        "rank": 1,
+        "type": "dungeon",
+        "n": 6,
+        "oldWins": 6,
+        "newWins": 6,
+        "median": 1,
+        "min": 1,
+        "below80": 0
+      },
+      {
+        "rank": 2,
+        "type": "dungeon",
+        "n": 18,
+        "oldWins": 18,
+        "newWins": 18,
+        "median": 0.9615384615384616,
+        "min": 0.9047619047619048,
+        "below80": 0
+      },
+      {
+        "rank": 3,
+        "type": "dungeon",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9714285714285714,
+        "min": 0.7837837837837838,
+        "below80": 7
+      },
+      {
+        "rank": 4,
+        "type": "dungeon",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.925531914893617,
+        "min": 0.7555555555555555,
+        "below80": 9
+      },
+      {
+        "rank": 5,
+        "type": "dungeon",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9354838709677419,
+        "min": 0.7757009345794392,
+        "below80": 1
+      },
+      {
+        "rank": 6,
+        "type": "dungeon",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9340659340659341,
+        "min": 0.7727272727272727,
+        "below80": 5
+      },
+      {
+        "rank": 7,
+        "type": "dungeon",
+        "n": 90,
+        "oldWins": 90,
+        "newWins": 90,
+        "median": 0.9292035398230089,
+        "min": 0.7446808510638298,
+        "below80": 4
+      }
+    ],
+    "newLoss": 0,
+    "wins": 474,
+    "sameResults": 5
+  }
+]
