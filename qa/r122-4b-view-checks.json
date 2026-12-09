@@ -1,0 +1,29 @@
+{
+  "checks": 785,
+  "enemies": 77,
+  "dungeons": 18,
+  "hashes": {
+    "core": {
+      "sha256": "8323c029815723eb9ce2ffb465dff7dfb1edce656541dc93e600013289f3ffc0",
+      "bytes": 103418
+    },
+    "art": {
+      "sha256": "1657d1727979cabebc24f6f5f18fb98cb62019b5ec412232223848d62ff1fa47",
+      "bytes": 47391
+    },
+    "html": {
+      "sha256": "237e2ee45f779ce5b5c84656219d67d05b899faa5191456e81c19dcd954472f8",
+      "bytes": 611497
+    },
+    "pwa": {
+      "sha256": "e5dbace7446a3c3428157900242dc149e24c53bcee6def02a81b6098107ce84b",
+      "bytes": 3900
+    },
+    "sw": {
+      "sha256": "2fb63c27d11fb7b129d017478c108c316f7456b46c0f7aabf86646457bed9b04",
+      "bytes": 48037
+    }
+  },
+  "cacheEntries": 343,
+  "scope": "isolated exact view functions with actual game core, stub art; browser pending"
+}
