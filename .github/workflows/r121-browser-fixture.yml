@@ -1,0 +1,33 @@
+name: R121 browser fixture
+on:
+  push:
+    branches: [qa/r121-browser]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and package candidate
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,re,zipfile
+          root=pathlib.Path('.')
+          entries=json.loads(re.search(r'const ENTRIES = (.*?);\n', (root/'sw.js').read_text())[1])
+          assert len(entries)==343
+          with zipfile.ZipFile('r121-fixture.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for e in entries:
+                  p=root/e['path']
+                  b=p.read_bytes()
+                  assert len(b)==e['bytes'] and hashlib.sha256(b).hexdigest()==e['sha256'],str(p)
+                  z.write(p,e['path'])
+              z.write('sw.js')
+          print('Verified 343 resources')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r121-fixture
+          path: r121-fixture.zip
+          retention-days: 1
