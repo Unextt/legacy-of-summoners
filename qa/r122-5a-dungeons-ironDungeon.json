@@ -1,0 +1,428 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "ironDungeon",
+      "lv": 30,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8602383531960996,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 7.5,
+          "won": true,
+          "minHp": 0.8114842903575298,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonBoss",
+          "casts": 27,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "arcane": 6,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 33.75,
+          "won": true,
+          "minHp": 0.5796316359696642,
+          "timeout": false
+        }
+      ],
+      "t": 50.75,
+      "potions": 0,
+      "minHp": 0.5796316359696642,
+      "keyConsumed": null
+    },
+    {
+      "id": "ironDungeon",
+      "lv": 30,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 2
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.9394550958627649,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 6,
+          "won": true,
+          "minHp": 0.8910191725529768,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonBoss",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 2,
+          "skills": {
+            "curse": 2,
+            "arcane": 4,
+            "bolt": 7,
+            "stun": 1,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 22.25,
+          "won": true,
+          "minHp": 0.6316851664984864,
+          "timeout": false
+        }
+      ],
+      "t": 35.25,
+      "potions": 0,
+      "minHp": 0.6316851664984864,
+      "keyConsumed": null
+    },
+    {
+      "id": "ironDungeon",
+      "lv": 30,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8494736842105263,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "cleave": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8115789473684211,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "cleave": 7,
+            "bolt": 10,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 33.75,
+          "won": true,
+          "minHp": 0.5989473684210527,
+          "timeout": false
+        }
+      ],
+      "t": 54.25,
+      "potions": 0,
+      "minHp": 0.5989473684210527,
+      "keyConsumed": null
+    },
+    {
+      "id": "ironDungeon",
+      "lv": 30,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 2
+          },
+          "t": 5.25,
+          "won": true,
+          "minHp": 0.9529411764705882,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 2
+          },
+          "t": 5.25,
+          "won": true,
+          "minHp": 0.9058823529411765,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonBoss",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 2,
+          "skills": {
+            "cleave": 5,
+            "bolt": 9,
+            "curse": 2,
+            "stun": 1,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 25,
+          "won": true,
+          "minHp": 0.6431372549019608,
+          "timeout": false
+        }
+      ],
+      "t": 35.5,
+      "potions": 0,
+      "minHp": 0.6431372549019608,
+      "keyConsumed": null
+    },
+    {
+      "id": "ironDungeon",
+      "lv": 30,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8285714285714286,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 12,
+          "won": true,
+          "minHp": 0.722167487684729,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonBoss",
+          "casts": 24,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 48,
+          "won": true,
+          "minHp": 0.17339901477832512,
+          "timeout": false
+        }
+      ],
+      "t": 73,
+      "potions": 2,
+      "minHp": 0.17339901477832512,
+      "keyConsumed": null
+    },
+    {
+      "id": "ironDungeon",
+      "lv": 30,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 4
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.9229357798165138,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.8733944954128441,
+          "timeout": false
+        },
+        {
+          "enemy": "ironDungeonBoss",
+          "casts": 21,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "bolt": 11,
+            "stun": 2,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 32,
+          "won": true,
+          "minHp": 0.6449541284403669,
+          "timeout": false
+        }
+      ],
+      "t": 49,
+      "potions": 0,
+      "minHp": 0.6449541284403669,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
