@@ -186,5 +186,6 @@
     }
   ],
   "pass": 6,
-  "malformedChecks": 24
+  "malformedChecks": 24,
+  "correction": "farm (actual state key) checked, not nonexistent farmConfig; six cases rerun successfully"
 }

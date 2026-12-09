@@ -1,0 +1,538 @@
+{
+  "stage": "R122.5c.4",
+  "candidate": "DEV-5b3",
+  "qaCommit": "56234e34598c656af0ae62792e1da9edc78ca0fc",
+  "runId": 48406619656,
+  "jobId": 148670531337,
+  "artifactId": 16334858359,
+  "artifactSha256": "12a871ee537d8c4fabafd1227d0b072599e616fb3c37fc58bab424369664ccdd",
+  "integrity": "343/343 each old and D; all bytes independently hashed",
+  "pass": 13,
+  "fail": 8,
+  "checks": [
+    {
+      "name": "full SHA256 old and current",
+      "pass": true,
+      "detail": [
+        {
+          "version": "R122-V0.12.2-dev-4e",
+          "files": 343
+        },
+        {
+          "version": "R122-V0.12.2-dev-5b3",
+          "files": 343
+        }
+      ]
+    },
+    {
+      "name": "chromium-mobile / real new hero + rat battle",
+      "pass": true,
+      "detail": {
+        "name": "QA R122",
+        "version": 9,
+        "lv": 1,
+        "xp": 21,
+        "gold": 42,
+        "jp": 9,
+        "crystals": 0,
+        "owned": [
+          "twig"
+        ],
+        "items": {
+          "twig": {
+            "plus": 0,
+            "grade": 1,
+            "broken": false,
+            "stones": [],
+            "affix": "plain",
+            "rarity": 0,
+            "mastery": {}
+          }
+        },
+        "pets": {},
+        "skill": {
+          "bolt": 1,
+          "drain": 0,
+          "curse": 0,
+          "ward": 0,
+          "stun": 0,
+          "arcane": 0,
+          "cleave": 0,
+          "bond": 0,
+          "calamity": 0,
+          "renewal": 0,
+          "bastion": 0,
+          "frenzy": 0,
+          "huntcall": 0,
+          "spiritward": 0,
+          "sig_pyro": 0,
+          "sig_frostseer": 0,
+          "sig_bloodsage": 0,
+          "sig_assassin": 0,
+          "sig_templar": 0,
+          "sig_ranger": 0,
+          "sig_dragonmaster": 0,
+          "sig_wardenpet": 0,
+          "sig_soulbinder": 0,
+          "astral": 0,
+          "onslaught": 0,
+          "pack": 0
+        },
+        "bosses": [],
+        "professionMastery": {}
+      }
+    },
+    {
+      "name": "chromium-mobile / natural heavy attack + real click stun",
+      "pass": true,
+      "detail": {
+        "before": 2,
+        "telegraph": 0,
+        "bossNext": 7,
+        "heavy": false,
+        "explicit": true,
+        "log": [
+          "Критический удар: 2956",
+          "Разрыв воли",
+          "Тяжёлая атака прервана!",
+          "Подготовка: Разрыв воли",
+          "Босс готовит тяжёлую атаку!",
+          "Критический удар: 2956",
+          "Бой: Владыка вечности",
+          "Ты вступил на путь призывателя."
+        ]
+      }
+    },
+    {
+      "name": "chromium-mobile / natural heavy attack + real click sig_frostseer",
+      "pass": true,
+      "detail": {
+        "before": 2,
+        "telegraph": 0,
+        "bossNext": 7,
+        "heavy": false,
+        "explicit": false,
+        "log": [
+          "Ледяная печать: 9917 урона",
+          "Критический удар: 9917",
+          "Подготовка: Ледяная печать",
+          "Босс готовит тяжёлую атаку!",
+          "Критический удар: 2956",
+          "Бой: Владыка вечности",
+          "Ты вступил на путь призывателя."
+        ]
+      }
+    },
+    {
+      "name": "chromium-mobile / actual export, cancelled import, valid import, reload",
+      "pass": true,
+      "detail": {
+        "name": "QA Save",
+        "version": 9,
+        "lv": 1,
+        "xp": 0,
+        "gold": 154830,
+        "jp": 284537,
+        "crystals": 417,
+        "owned": [
+          "twig"
+        ],
+        "items": {
+          "twig": {
+            "plus": 0,
+            "grade": 1,
+            "broken": false,
+            "stones": [],
+            "affix": "plain",
+            "rarity": 0,
+            "mastery": {}
+          }
+        },
+        "pets": {},
+        "skill": {
+          "bolt": 1,
+          "drain": 0,
+          "curse": 0,
+          "ward": 0,
+          "stun": 0,
+          "arcane": 0,
+          "cleave": 0,
+          "bond": 0,
+          "calamity": 0,
+          "renewal": 0,
+          "bastion": 0,
+          "frenzy": 0,
+          "huntcall": 0,
+          "spiritward": 0,
+          "sig_pyro": 0,
+          "sig_frostseer": 0,
+          "sig_bloodsage": 0,
+          "sig_assassin": 0,
+          "sig_templar": 0,
+          "sig_ranger": 0,
+          "sig_dragonmaster": 0,
+          "sig_wardenpet": 0,
+          "sig_soulbinder": 0,
+          "astral": 0,
+          "onslaught": 0,
+          "pack": 0
+        },
+        "bosses": [],
+        "professionMastery": {}
+      }
+    },
+    {
+      "name": "chromium-mobile / viewport & JS errors",
+      "pass": true,
+      "detail": {
+        "viewport": 393,
+        "scroll": 393,
+        "broken": 0
+      }
+    },
+    {
+      "name": "chromium-mobile / old PWA install + real save",
+      "pass": true,
+      "detail": {
+        "cache": {
+          "version": "R122-V0.12.2-dev-4e",
+          "count": 343,
+          "total": 343,
+          "complete": true
+        },
+        "save": {
+          "name": "QA R122",
+          "version": 9,
+          "lv": 1,
+          "xp": 0,
+          "gold": 154830,
+          "jp": 284537,
+          "crystals": 417,
+          "owned": [
+            "twig"
+          ],
+          "items": {
+            "twig": {
+              "plus": 0,
+              "grade": 1,
+              "broken": false,
+              "stones": [],
+              "affix": "plain",
+              "rarity": 0,
+              "mastery": {}
+            }
+          },
+          "pets": {},
+          "skill": {
+            "bolt": 1,
+            "drain": 0,
+            "curse": 0,
+            "ward": 0,
+            "stun": 0,
+            "arcane": 0,
+            "cleave": 0,
+            "bond": 0,
+            "calamity": 0,
+            "renewal": 0,
+            "bastion": 0,
+            "frenzy": 0,
+            "huntcall": 0,
+            "spiritward": 0,
+            "sig_pyro": 0,
+            "sig_frostseer": 0,
+            "sig_bloodsage": 0,
+            "sig_assassin": 0,
+            "sig_templar": 0,
+            "sig_ranger": 0,
+            "sig_dragonmaster": 0,
+            "sig_wardenpet": 0,
+            "sig_soulbinder": 0,
+            "astral": 0,
+            "onslaught": 0,
+            "pack": 0
+          },
+          "bosses": [],
+          "professionMastery": {}
+        }
+      }
+    },
+    {
+      "name": "chromium-mobile / update waits, then activates; save preserved",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at waitActive (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:17:556)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:29:111\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:29:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "chromium-mobile / offline reload and gameplay, no save mutation by cache",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:30:96\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:30:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "chromium-mobile / corrupted update rejected, active version retained",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:31:664\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:31:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "chromium-mobile / rollback to verified prior version",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at update (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:26:637)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:32:80\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:32:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "webkit-iphone-emulated / real new hero + rat battle",
+      "pass": true,
+      "detail": {
+        "name": "QA R122",
+        "version": 9,
+        "lv": 1,
+        "xp": 21,
+        "gold": 42,
+        "jp": 9,
+        "crystals": 0,
+        "owned": [
+          "twig"
+        ],
+        "items": {
+          "twig": {
+            "plus": 0,
+            "grade": 1,
+            "broken": false,
+            "stones": [],
+            "affix": "plain",
+            "rarity": 0,
+            "mastery": {}
+          }
+        },
+        "pets": {},
+        "skill": {
+          "bolt": 1,
+          "drain": 0,
+          "curse": 0,
+          "ward": 0,
+          "stun": 0,
+          "arcane": 0,
+          "cleave": 0,
+          "bond": 0,
+          "calamity": 0,
+          "renewal": 0,
+          "bastion": 0,
+          "frenzy": 0,
+          "huntcall": 0,
+          "spiritward": 0,
+          "sig_pyro": 0,
+          "sig_frostseer": 0,
+          "sig_bloodsage": 0,
+          "sig_assassin": 0,
+          "sig_templar": 0,
+          "sig_ranger": 0,
+          "sig_dragonmaster": 0,
+          "sig_wardenpet": 0,
+          "sig_soulbinder": 0,
+          "astral": 0,
+          "onslaught": 0,
+          "pack": 0
+        },
+        "bosses": [],
+        "professionMastery": {}
+      }
+    },
+    {
+      "name": "webkit-iphone-emulated / natural heavy attack + real click stun",
+      "pass": true,
+      "detail": {
+        "before": 2,
+        "telegraph": 0,
+        "bossNext": 7,
+        "heavy": false,
+        "explicit": true,
+        "log": [
+          "Разрыв воли",
+          "Тяжёлая атака прервана!",
+          "Подготовка: Разрыв воли",
+          "Критический удар: 2956",
+          "Босс готовит тяжёлую атаку!",
+          "Критический удар: 2956",
+          "Бой: Владыка вечности",
+          "Ты вступил на путь призывателя."
+        ]
+      }
+    },
+    {
+      "name": "webkit-iphone-emulated / natural heavy attack + real click sig_frostseer",
+      "pass": true,
+      "detail": {
+        "before": 2,
+        "telegraph": 0,
+        "bossNext": 7,
+        "heavy": false,
+        "explicit": false,
+        "log": [
+          "Ледяная печать: 6010 урона",
+          "Подготовка: Ледяная печать",
+          "Критический удар: 2956",
+          "Босс готовит тяжёлую атаку!",
+          "Критический удар: 2956",
+          "Бой: Владыка вечности",
+          "Ты вступил на путь призывателя."
+        ]
+      }
+    },
+    {
+      "name": "webkit-iphone-emulated / actual export, cancelled import, valid import, reload",
+      "pass": true,
+      "detail": {
+        "name": "QA Save",
+        "version": 9,
+        "lv": 1,
+        "xp": 0,
+        "gold": 154830,
+        "jp": 284537,
+        "crystals": 417,
+        "owned": [
+          "twig"
+        ],
+        "items": {
+          "twig": {
+            "plus": 0,
+            "grade": 1,
+            "broken": false,
+            "stones": [],
+            "affix": "plain",
+            "rarity": 0,
+            "mastery": {}
+          }
+        },
+        "pets": {},
+        "skill": {
+          "bolt": 1,
+          "drain": 0,
+          "curse": 0,
+          "ward": 0,
+          "stun": 0,
+          "arcane": 0,
+          "cleave": 0,
+          "bond": 0,
+          "calamity": 0,
+          "renewal": 0,
+          "bastion": 0,
+          "frenzy": 0,
+          "huntcall": 0,
+          "spiritward": 0,
+          "sig_pyro": 0,
+          "sig_frostseer": 0,
+          "sig_bloodsage": 0,
+          "sig_assassin": 0,
+          "sig_templar": 0,
+          "sig_ranger": 0,
+          "sig_dragonmaster": 0,
+          "sig_wardenpet": 0,
+          "sig_soulbinder": 0,
+          "astral": 0,
+          "onslaught": 0,
+          "pack": 0
+        },
+        "bosses": [],
+        "professionMastery": {}
+      }
+    },
+    {
+      "name": "webkit-iphone-emulated / viewport & JS errors",
+      "pass": true,
+      "detail": {
+        "viewport": 393,
+        "scroll": 393,
+        "broken": 0
+      }
+    },
+    {
+      "name": "webkit-iphone-emulated / old PWA install + real save",
+      "pass": true,
+      "detail": {
+        "cache": {
+          "version": "R122-V0.12.2-dev-4e",
+          "count": 343,
+          "total": 343,
+          "complete": true
+        },
+        "save": {
+          "name": "QA R122",
+          "version": 9,
+          "lv": 1,
+          "xp": 0,
+          "gold": 154830,
+          "jp": 284537,
+          "crystals": 417,
+          "owned": [
+            "twig"
+          ],
+          "items": {
+            "twig": {
+              "plus": 0,
+              "grade": 1,
+              "broken": false,
+              "stones": [],
+              "affix": "plain",
+              "rarity": 0,
+              "mastery": {}
+            }
+          },
+          "pets": {},
+          "skill": {
+            "bolt": 1,
+            "drain": 0,
+            "curse": 0,
+            "ward": 0,
+            "stun": 0,
+            "arcane": 0,
+            "cleave": 0,
+            "bond": 0,
+            "calamity": 0,
+            "renewal": 0,
+            "bastion": 0,
+            "frenzy": 0,
+            "huntcall": 0,
+            "spiritward": 0,
+            "sig_pyro": 0,
+            "sig_frostseer": 0,
+            "sig_bloodsage": 0,
+            "sig_assassin": 0,
+            "sig_templar": 0,
+            "sig_ranger": 0,
+            "sig_dragonmaster": 0,
+            "sig_wardenpet": 0,
+            "sig_soulbinder": 0,
+            "astral": 0,
+            "onslaught": 0,
+            "pack": 0
+          },
+          "bosses": [],
+          "professionMastery": {}
+        }
+      }
+    },
+    {
+      "name": "webkit-iphone-emulated / update waits, then activates; save preserved",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at waitActive (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:17:556)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:29:111\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:29:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "webkit-iphone-emulated / offline reload and gameplay, no save mutation by cache",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:30:96\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:30:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "webkit-iphone-emulated / corrupted update rejected, active version retained",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:31:664\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:31:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    },
+    {
+      "name": "webkit-iphone-emulated / rollback to verified prior version",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'R122-V0.12.2-dev-4e'\n- 'R122-V0.12.2-dev-5b3'\n                    ^\n\n    at update (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:26:637)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:32:80\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:10:47)\n    at async lifecycle (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:32:1)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r122-5c-browser.cjs:34:677"
+    }
+  ],
+  "interpretation": "both browsers passed gameplay, UI clicks and save/export/import; both installed old PWA 343/343. Upgrade transition reported old active version. Three downstream PWA checks per engine depend on transition, not independent confirmed defects. Distinguish activation race vs actual worker update defect with isolated recheck. Physical iPhone not tested.",
+  "releaseBlockers": [
+    "PWA transition not accepted",
+    "downgrade D to published V0.12.1 drops paid mastery while retaining JP expenditure; independently reproduced (300000 -> 299800 JP, mastery 1 -> absent -> {})",
+    "actual historical user exports not supplied"
+  ]
+}
