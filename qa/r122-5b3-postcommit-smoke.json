@@ -1,0 +1,51 @@
+{
+  "candidateCommit": "5671722e1b1cfdfaf9faa8e4386a3caad14adedc",
+  "rollbackParent": "b0338ad9174560bc5cf93599ff975cf1e2cdd381",
+  "mainSha": "02eabe5287e6bb343c72f563885df852b2188ce6",
+  "gameBlob": "2e926d6caf7a89f3afb9fd695b6d32e97edf5958",
+  "exactCandidateD": true,
+  "manifestVersion": "R122-V0.12.2-dev-5b3",
+  "manifestEntries": 343,
+  "changedEntries": [
+    {
+      "path": "summoners-v010c-demo.html",
+      "sha256": "548402dc16a878c8122f6a821b3f330f95bed82e14f76c0864903389580aa450",
+      "bytes": 631504
+    },
+    {
+      "path": "pwa.js",
+      "sha256": "38defb14f47c7b94d50bf2556657799477b89422b0a2213fdf31c2f4fbe5a0f7",
+      "bytes": 3901
+    }
+  ],
+  "catalogChecks": [
+    {
+      "checks": 168,
+      "market": true,
+      "warehouse": true
+    }
+  ],
+  "saves": 24,
+  "shortOffline": 15,
+  "pilot": [
+    {
+      "spec": "chaos",
+      "level": 22,
+      "battles": 43,
+      "losses": 0
+    },
+    {
+      "spec": "guardian",
+      "level": 22,
+      "battles": 43,
+      "losses": 0
+    },
+    {
+      "spec": "beast",
+      "level": 22,
+      "battles": 42,
+      "losses": 0
+    }
+  ],
+  "limitations": "Manifest hashes calculated and checked before commit; readback exact core and manifest entry values/lengths verified, not a complete 343-asset rehash or browser/PWA runtime verification."
+}
