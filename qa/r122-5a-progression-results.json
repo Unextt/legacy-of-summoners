@@ -1,0 +1,5256 @@
+{
+  "rows": [
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284537,
+        "gold": 154830,
+        "crystals": 417,
+        "kills": 747,
+        "path": "mage",
+        "spec": "chaos",
+        "jlv": 50,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_chaos": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 747,
+      "losses": 0,
+      "combatSeconds": 6810.5,
+      "idleSeconds": 16160,
+      "spend": {
+        "gold": 452348,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 9,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          3.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          6,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          29,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          35.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          43.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          38.75,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          46,
+          true,
+          5,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          42.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "moonking",
+          90,
+          47.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          47,
+          true,
+          5,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          48.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          50.25,
+          true,
+          5,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 362,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 84.25
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 496,
+          "crystals": 54,
+          "kills": 38,
+          "path": "mage",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 170.25
+        },
+        {
+          "lv": 50,
+          "xp": 2300,
+          "jp": 12990,
+          "gold": 7807,
+          "crystals": 135,
+          "kills": 155,
+          "path": "mage",
+          "spec": "chaos",
+          "jlv": 1,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2402.75
+        },
+        {
+          "lv": 65,
+          "xp": 2498,
+          "jp": 27643,
+          "gold": 36425,
+          "crystals": 177,
+          "kills": 248,
+          "path": "mage",
+          "spec": "chaos",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_chaos": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 248,
+          "seconds": 4609.5
+        },
+        {
+          "lv": 80,
+          "xp": 2160,
+          "jp": 59704,
+          "gold": 70628,
+          "crystals": 219,
+          "kills": 338,
+          "path": "mage",
+          "spec": "chaos",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_chaos": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 338,
+          "seconds": 7100.75
+        },
+        {
+          "lv": 100,
+          "xp": 1305,
+          "jp": 110467,
+          "gold": 90483,
+          "crystals": 282,
+          "kills": 449,
+          "path": "mage",
+          "spec": "chaos",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_chaos": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 449,
+          "seconds": 11273.75
+        },
+        {
+          "lv": 120,
+          "xp": 6829,
+          "jp": 173288,
+          "gold": 93417,
+          "crystals": 336,
+          "kills": 577,
+          "path": "mage",
+          "spec": "chaos",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_chaos": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 577,
+          "seconds": 16010.75
+        },
+        {
+          "lv": 149,
+          "xp": 13165,
+          "jp": 280247,
+          "gold": 288342,
+          "crystals": 417,
+          "kills": 741,
+          "path": "mage",
+          "spec": "chaos",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_chaos": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 741,
+          "seconds": 22715.5
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284235,
+        "gold": 101560,
+        "crystals": 417,
+        "kills": 745,
+        "path": "mage",
+        "spec": "oracle",
+        "jlv": 50,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_oracle": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 745,
+      "losses": 0,
+      "combatSeconds": 8281.75,
+      "idleSeconds": 16500,
+      "spend": {
+        "gold": 461016,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 11.25,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          3.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          4.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          29,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          36,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          43.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          50.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          56.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          55.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          62,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          65,
+          true,
+          7,
+          4
+        ],
+        [
+          "abyssking",
+          120,
+          63,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          66,
+          true,
+          7,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 93,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 63.5
+        },
+        {
+          "lv": 20,
+          "xp": 366,
+          "jp": 65,
+          "gold": 892,
+          "crystals": 54,
+          "kills": 38,
+          "path": "mage",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 146.25
+        },
+        {
+          "lv": 50,
+          "xp": 1737,
+          "jp": 12983,
+          "gold": 7340,
+          "crystals": 135,
+          "kills": 155,
+          "path": "mage",
+          "spec": "oracle",
+          "jlv": 1,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2404
+        },
+        {
+          "lv": 65,
+          "xp": 599,
+          "jp": 27528,
+          "gold": 34288,
+          "crystals": 177,
+          "kills": 248,
+          "path": "mage",
+          "spec": "oracle",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_oracle": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 248,
+          "seconds": 4601.75
+        },
+        {
+          "lv": 80,
+          "xp": 3129,
+          "jp": 59776,
+          "gold": 67861,
+          "crystals": 219,
+          "kills": 339,
+          "path": "mage",
+          "spec": "oracle",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_oracle": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 339,
+          "seconds": 7327.75
+        },
+        {
+          "lv": 100,
+          "xp": 40,
+          "jp": 110401,
+          "gold": 95417,
+          "crystals": 282,
+          "kills": 449,
+          "path": "mage",
+          "spec": "oracle",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_oracle": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 449,
+          "seconds": 11871.75
+        },
+        {
+          "lv": 120,
+          "xp": 5745,
+          "jp": 173250,
+          "gold": 71600,
+          "crystals": 336,
+          "kills": 576,
+          "path": "mage",
+          "spec": "oracle",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_oracle": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 576,
+          "seconds": 17140.5
+        },
+        {
+          "lv": 149,
+          "xp": 34967,
+          "jp": 280702,
+          "gold": 236660,
+          "crystals": 417,
+          "kills": 740,
+          "path": "mage",
+          "spec": "oracle",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_oracle": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 740,
+          "seconds": 24570
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284772,
+        "gold": 147614,
+        "crystals": 417,
+        "kills": 745,
+        "path": "mage",
+        "spec": "pyro",
+        "jlv": 50,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_pyro": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 745,
+      "losses": 0,
+      "combatSeconds": 6935.5,
+      "idleSeconds": 16658,
+      "spend": {
+        "gold": 448086,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 9,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          7,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          29.5,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          36.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          45.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "starking",
+          50,
+          38.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          47.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          47.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          47.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          52,
+          true,
+          5,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          54.5,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          56.25,
+          true,
+          6,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 337,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 85.25
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 683,
+          "crystals": 54,
+          "kills": 38,
+          "path": "mage",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 178.75
+        },
+        {
+          "lv": 50,
+          "xp": 2812,
+          "jp": 13050,
+          "gold": 6938,
+          "crystals": 135,
+          "kills": 155,
+          "path": "mage",
+          "spec": "pyro",
+          "jlv": 1,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2439.5
+        },
+        {
+          "lv": 65,
+          "xp": 690,
+          "jp": 27527,
+          "gold": 34692,
+          "crystals": 177,
+          "kills": 247,
+          "path": "mage",
+          "spec": "pyro",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_pyro": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 247,
+          "seconds": 4686.5
+        },
+        {
+          "lv": 80,
+          "xp": 2709,
+          "jp": 59720,
+          "gold": 62220,
+          "crystals": 219,
+          "kills": 337,
+          "path": "mage",
+          "spec": "pyro",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_pyro": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 337,
+          "seconds": 7290
+        },
+        {
+          "lv": 100,
+          "xp": 5131,
+          "jp": 110582,
+          "gold": 67875,
+          "crystals": 282,
+          "kills": 448,
+          "path": "mage",
+          "spec": "pyro",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_pyro": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 448,
+          "seconds": 11560.5
+        },
+        {
+          "lv": 120,
+          "xp": 454,
+          "jp": 173091,
+          "gold": 99562,
+          "crystals": 336,
+          "kills": 575,
+          "path": "mage",
+          "spec": "pyro",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_pyro": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 575,
+          "seconds": 16297
+        },
+        {
+          "lv": 149,
+          "xp": 25293,
+          "jp": 280482,
+          "gold": 265086,
+          "crystals": 414,
+          "kills": 739,
+          "path": "mage",
+          "spec": "pyro",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_pyro": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 739,
+          "seconds": 23327.25
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284816,
+        "gold": 77770,
+        "crystals": 417,
+        "kills": 746,
+        "path": "mage",
+        "spec": "frostseer",
+        "jlv": 50,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_frostseer": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 746,
+      "losses": 0,
+      "combatSeconds": 7899.5,
+      "idleSeconds": 16471,
+      "spend": {
+        "gold": 456113,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 11,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          6,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          25.75,
+          true,
+          3,
+          1
+        ],
+        [
+          "ironking",
+          30,
+          37,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          43.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          45.25,
+          true,
+          5,
+          5
+        ],
+        [
+          "sunking",
+          65,
+          56.25,
+          true,
+          6,
+          6
+        ],
+        [
+          "glassking",
+          80,
+          47.25,
+          true,
+          5,
+          5
+        ],
+        [
+          "moonking",
+          90,
+          50.25,
+          true,
+          5,
+          5
+        ],
+        [
+          "celestialking",
+          100,
+          56.5,
+          true,
+          6,
+          6
+        ],
+        [
+          "abyssking",
+          120,
+          55.75,
+          true,
+          6,
+          6
+        ],
+        [
+          "voidking",
+          135,
+          60.25,
+          true,
+          6,
+          6
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 352,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 91.25
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 715,
+          "crystals": 54,
+          "kills": 38,
+          "path": "mage",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 181
+        },
+        {
+          "lv": 50,
+          "xp": 2300,
+          "jp": 12990,
+          "gold": 8373,
+          "crystals": 135,
+          "kills": 155,
+          "path": "mage",
+          "spec": "frostseer",
+          "jlv": 1,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2450.25
+        },
+        {
+          "lv": 65,
+          "xp": 1077,
+          "jp": 27535,
+          "gold": 38318,
+          "crystals": 177,
+          "kills": 248,
+          "path": "mage",
+          "spec": "frostseer",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_frostseer": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 248,
+          "seconds": 4583.75
+        },
+        {
+          "lv": 80,
+          "xp": 3340,
+          "jp": 59777,
+          "gold": 74701,
+          "crystals": 219,
+          "kills": 339,
+          "path": "mage",
+          "spec": "frostseer",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_frostseer": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 339,
+          "seconds": 7227.75
+        },
+        {
+          "lv": 100,
+          "xp": 11226,
+          "jp": 110872,
+          "gold": 89999,
+          "crystals": 285,
+          "kills": 450,
+          "path": "mage",
+          "spec": "frostseer",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_frostseer": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 450,
+          "seconds": 11774
+        },
+        {
+          "lv": 120,
+          "xp": 9612,
+          "jp": 173452,
+          "gold": 66728,
+          "crystals": 336,
+          "kills": 576,
+          "path": "mage",
+          "spec": "frostseer",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_frostseer": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 576,
+          "seconds": 17050.5
+        },
+        {
+          "lv": 149,
+          "xp": 23587,
+          "jp": 280526,
+          "gold": 201882,
+          "crystals": 417,
+          "kills": 740,
+          "path": "mage",
+          "spec": "frostseer",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_frostseer": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 740,
+          "seconds": 24115.75
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284246,
+        "gold": 61815,
+        "crystals": 417,
+        "kills": 748,
+        "path": "mage",
+        "spec": "bloodsage",
+        "jlv": 50,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_bloodsage": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 748,
+      "losses": 0,
+      "combatSeconds": 7995.5,
+      "idleSeconds": 15865,
+      "spend": {
+        "gold": 464304,
+        "jp": 25264
+      },
+      "attempts": 2,
+      "normalMedian": 11,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          3.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          6.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          7,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          31,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          36,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          45,
+          true,
+          5,
+          3
+        ],
+        [
+          "starking",
+          50,
+          47,
+          true,
+          5,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          56,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          50.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          54.5,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          61.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          59.5,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          64,
+          true,
+          7,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 266,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 8,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 91.5
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 598,
+          "crystals": 54,
+          "kills": 38,
+          "path": "mage",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 185.5
+        },
+        {
+          "lv": 50,
+          "xp": 2300,
+          "jp": 12990,
+          "gold": 7724,
+          "crystals": 135,
+          "kills": 155,
+          "path": "mage",
+          "spec": "bloodsage",
+          "jlv": 1,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2445.5
+        },
+        {
+          "lv": 65,
+          "xp": 3582,
+          "jp": 27710,
+          "gold": 37176,
+          "crystals": 177,
+          "kills": 249,
+          "path": "mage",
+          "spec": "bloodsage",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_bloodsage": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 249,
+          "seconds": 4547.25
+        },
+        {
+          "lv": 80,
+          "xp": 4139,
+          "jp": 59838,
+          "gold": 68082,
+          "crystals": 222,
+          "kills": 340,
+          "path": "mage",
+          "spec": "bloodsage",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_bloodsage": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 340,
+          "seconds": 7140.75
+        },
+        {
+          "lv": 100,
+          "xp": 11325,
+          "jp": 110875,
+          "gold": 92819,
+          "crystals": 285,
+          "kills": 451,
+          "path": "mage",
+          "spec": "bloodsage",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_bloodsage": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 451,
+          "seconds": 11616.5
+        },
+        {
+          "lv": 120,
+          "xp": 5901,
+          "jp": 173361,
+          "gold": 60867,
+          "crystals": 336,
+          "kills": 578,
+          "path": "mage",
+          "spec": "bloodsage",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_bloodsage": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 578,
+          "seconds": 16604.75
+        },
+        {
+          "lv": 149,
+          "xp": 30227,
+          "jp": 280713,
+          "gold": 198175,
+          "crystals": 417,
+          "kills": 743,
+          "path": "mage",
+          "spec": "bloodsage",
+          "jlv": 50,
+          "mastery": {
+            "path_mage_reservoir": 3,
+            "path_mage_focus": 3,
+            "spec_bloodsage": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 743,
+          "seconds": 23649.25
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284612,
+        "gold": 68698,
+        "crystals": 420,
+        "kills": 752,
+        "path": "warrior",
+        "spec": "guardian",
+        "jlv": 50,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_guardian": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 752,
+      "losses": 0,
+      "combatSeconds": 8080,
+      "idleSeconds": 15062,
+      "spend": {
+        "gold": 456050,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 11,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          4.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          6,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          26.75,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          31.75,
+          true,
+          3,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          41.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          49.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          52.5,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          53,
+          true,
+          5,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          60.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          60.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          63.75,
+          true,
+          7,
+          4
+        ],
+        [
+          "voidking",
+          135,
+          66.75,
+          true,
+          7,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 87,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 93
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 606,
+          "crystals": 54,
+          "kills": 38,
+          "path": "warrior",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 178
+        },
+        {
+          "lv": 50,
+          "xp": 2270,
+          "jp": 13047,
+          "gold": 8810,
+          "crystals": 135,
+          "kills": 156,
+          "path": "warrior",
+          "spec": "guardian",
+          "jlv": 1,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2248.25
+        },
+        {
+          "lv": 65,
+          "xp": 602,
+          "jp": 27585,
+          "gold": 37222,
+          "crystals": 180,
+          "kills": 250,
+          "path": "warrior",
+          "spec": "guardian",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_guardian": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 250,
+          "seconds": 4268.75
+        },
+        {
+          "lv": 80,
+          "xp": 4506,
+          "jp": 59890,
+          "gold": 65257,
+          "crystals": 222,
+          "kills": 342,
+          "path": "warrior",
+          "spec": "guardian",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_guardian": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 342,
+          "seconds": 6743.75
+        },
+        {
+          "lv": 100,
+          "xp": 7600,
+          "jp": 110764,
+          "gold": 80544,
+          "crystals": 285,
+          "kills": 453,
+          "path": "warrior",
+          "spec": "guardian",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_guardian": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 453,
+          "seconds": 11138.5
+        },
+        {
+          "lv": 120,
+          "xp": 9215,
+          "jp": 173450,
+          "gold": 89439,
+          "crystals": 339,
+          "kills": 581,
+          "path": "warrior",
+          "spec": "guardian",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_guardian": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 581,
+          "seconds": 16015.25
+        },
+        {
+          "lv": 149,
+          "xp": 12637,
+          "jp": 280322,
+          "gold": 203610,
+          "crystals": 417,
+          "kills": 746,
+          "path": "warrior",
+          "spec": "guardian",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_guardian": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 746,
+          "seconds": 22899.25
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284652,
+        "gold": 90508,
+        "crystals": 420,
+        "kills": 751,
+        "path": "warrior",
+        "spec": "ravager",
+        "jlv": 50,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_ravager": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 751,
+      "losses": 0,
+      "combatSeconds": 6651.75,
+      "idleSeconds": 15191,
+      "spend": {
+        "gold": 456552,
+        "jp": 25264
+      },
+      "attempts": 2,
+      "normalMedian": 9.25,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          6.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          6,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          5.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          26.75,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          36,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          42.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          38.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          45.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          43,
+          true,
+          4,
+          2
+        ],
+        [
+          "moonking",
+          90,
+          46.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          47.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          50.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          51.75,
+          true,
+          5,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 242,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 8,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 93.75
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 542,
+          "crystals": 54,
+          "kills": 38,
+          "path": "warrior",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 182.75
+        },
+        {
+          "lv": 50,
+          "xp": 2698,
+          "jp": 13065,
+          "gold": 11409,
+          "crystals": 135,
+          "kills": 156,
+          "path": "warrior",
+          "spec": "ravager",
+          "jlv": 1,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2216.5
+        },
+        {
+          "lv": 65,
+          "xp": 232,
+          "jp": 27503,
+          "gold": 43682,
+          "crystals": 177,
+          "kills": 249,
+          "path": "warrior",
+          "spec": "ravager",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ravager": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 249,
+          "seconds": 4082.5
+        },
+        {
+          "lv": 80,
+          "xp": 522,
+          "jp": 59625,
+          "gold": 80232,
+          "crystals": 222,
+          "kills": 340,
+          "path": "warrior",
+          "spec": "ravager",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ravager": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 340,
+          "seconds": 6391.25
+        },
+        {
+          "lv": 100,
+          "xp": 2363,
+          "jp": 110483,
+          "gold": 112128,
+          "crystals": 285,
+          "kills": 452,
+          "path": "warrior",
+          "spec": "ravager",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ravager": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 452,
+          "seconds": 10354.25
+        },
+        {
+          "lv": 120,
+          "xp": 6713,
+          "jp": 173269,
+          "gold": 80946,
+          "crystals": 339,
+          "kills": 580,
+          "path": "warrior",
+          "spec": "ravager",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ravager": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 580,
+          "seconds": 15048.25
+        },
+        {
+          "lv": 149,
+          "xp": 24679,
+          "jp": 280488,
+          "gold": 225980,
+          "crystals": 417,
+          "kills": 745,
+          "path": "warrior",
+          "spec": "ravager",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ravager": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 745,
+          "seconds": 21602.5
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284783,
+        "gold": 99322,
+        "crystals": 417,
+        "kills": 747,
+        "path": "warrior",
+        "spec": "assassin",
+        "jlv": 50,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_assassin": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 747,
+      "losses": 0,
+      "combatSeconds": 6907.75,
+      "idleSeconds": 16453,
+      "spend": {
+        "gold": 453659,
+        "jp": 25264
+      },
+      "attempts": 3,
+      "normalMedian": 9.75,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          7,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          6.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          5.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          28.5,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          34.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          43.75,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          39.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          42.75,
+          true,
+          4,
+          2
+        ],
+        [
+          "glassking",
+          80,
+          46.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          47.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          53,
+          true,
+          6,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          50.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          53,
+          true,
+          6,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 32,
+          "jp": 29,
+          "gold": 110,
+          "crystals": 21,
+          "kills": 22,
+          "path": null,
+          "spec": null,
+          "jlv": 8,
+          "mastery": {},
+          "pet": {
+            "lv": 8,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 22,
+          "seconds": 116.5
+        },
+        {
+          "lv": 20,
+          "xp": 337,
+          "jp": 14,
+          "gold": 702,
+          "crystals": 54,
+          "kills": 39,
+          "path": "warrior",
+          "spec": null,
+          "jlv": 17,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 39,
+          "seconds": 214
+        },
+        {
+          "lv": 50,
+          "xp": 2322,
+          "jp": 12971,
+          "gold": 8403,
+          "crystals": 135,
+          "kills": 156,
+          "path": "warrior",
+          "spec": "assassin",
+          "jlv": 1,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2313.25
+        },
+        {
+          "lv": 65,
+          "xp": 2553,
+          "jp": 27619,
+          "gold": 37450,
+          "crystals": 177,
+          "kills": 249,
+          "path": "warrior",
+          "spec": "assassin",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_assassin": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 249,
+          "seconds": 4421.5
+        },
+        {
+          "lv": 80,
+          "xp": 3794,
+          "jp": 59755,
+          "gold": 66950,
+          "crystals": 219,
+          "kills": 339,
+          "path": "warrior",
+          "spec": "assassin",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_assassin": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 339,
+          "seconds": 7053.5
+        },
+        {
+          "lv": 100,
+          "xp": 5946,
+          "jp": 110613,
+          "gold": 75203,
+          "crystals": 285,
+          "kills": 450,
+          "path": "warrior",
+          "spec": "assassin",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_assassin": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 450,
+          "seconds": 11311
+        },
+        {
+          "lv": 120,
+          "xp": 4400,
+          "jp": 173225,
+          "gold": 66890,
+          "crystals": 336,
+          "kills": 577,
+          "path": "warrior",
+          "spec": "assassin",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_assassin": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 577,
+          "seconds": 16175.25
+        },
+        {
+          "lv": 149,
+          "xp": 18425,
+          "jp": 280367,
+          "gold": 225674,
+          "crystals": 417,
+          "kills": 741,
+          "path": "warrior",
+          "spec": "assassin",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_assassin": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 741,
+          "seconds": 23085.5
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284323,
+        "gold": 142289,
+        "crystals": 417,
+        "kills": 749,
+        "path": "warrior",
+        "spec": "templar",
+        "jlv": 50,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_templar": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 749,
+      "losses": 0,
+      "combatSeconds": 8073.5,
+      "idleSeconds": 15671,
+      "spend": {
+        "gold": 452900,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 11,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          6.5,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          26.75,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          36,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          44,
+          true,
+          5,
+          3
+        ],
+        [
+          "starking",
+          50,
+          49,
+          true,
+          5,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          57.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          56,
+          true,
+          6,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          60,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          63,
+          true,
+          7,
+          4
+        ],
+        [
+          "abyssking",
+          120,
+          60.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          63.75,
+          true,
+          7,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 330,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 88.25
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 550,
+          "crystals": 54,
+          "kills": 38,
+          "path": "warrior",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 176.5
+        },
+        {
+          "lv": 50,
+          "xp": 2270,
+          "jp": 13047,
+          "gold": 6126,
+          "crystals": 135,
+          "kills": 156,
+          "path": "warrior",
+          "spec": "templar",
+          "jlv": 1,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2269.5
+        },
+        {
+          "lv": 65,
+          "xp": 2124,
+          "jp": 27661,
+          "gold": 34349,
+          "crystals": 180,
+          "kills": 250,
+          "path": "warrior",
+          "spec": "templar",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_templar": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 250,
+          "seconds": 4296.75
+        },
+        {
+          "lv": 80,
+          "xp": 2681,
+          "jp": 59789,
+          "gold": 64603,
+          "crystals": 222,
+          "kills": 341,
+          "path": "warrior",
+          "spec": "templar",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_templar": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 341,
+          "seconds": 6894
+        },
+        {
+          "lv": 100,
+          "xp": 13001,
+          "jp": 110972,
+          "gold": 79740,
+          "crystals": 285,
+          "kills": 452,
+          "path": "warrior",
+          "spec": "templar",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_templar": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 452,
+          "seconds": 11531.25
+        },
+        {
+          "lv": 120,
+          "xp": 63,
+          "jp": 173220,
+          "gold": 85735,
+          "crystals": 336,
+          "kills": 579,
+          "path": "warrior",
+          "spec": "templar",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_templar": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 579,
+          "seconds": 16367.75
+        },
+        {
+          "lv": 149,
+          "xp": 33181,
+          "jp": 280790,
+          "gold": 276129,
+          "crystals": 417,
+          "kills": 744,
+          "path": "warrior",
+          "spec": "templar",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_templar": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 744,
+          "seconds": 23536
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284329,
+        "gold": 153724,
+        "crystals": 417,
+        "kills": 744,
+        "path": "warrior",
+        "spec": "ranger",
+        "jlv": 50,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_ranger": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 744,
+      "losses": 0,
+      "combatSeconds": 6798.75,
+      "idleSeconds": 16931,
+      "spend": {
+        "gold": 450843,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 9.5,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          6,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          4.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          5.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          26.75,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          32.75,
+          true,
+          3,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          39.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "starking",
+          50,
+          37,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          47.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          45.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          49.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          47.75,
+          true,
+          5,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          51.5,
+          true,
+          5,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          52.75,
+          true,
+          6,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 205,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 88.5
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 560,
+          "crystals": 54,
+          "kills": 38,
+          "path": "warrior",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 170.25
+        },
+        {
+          "lv": 50,
+          "xp": 2270,
+          "jp": 13047,
+          "gold": 8695,
+          "crystals": 135,
+          "kills": 156,
+          "path": "warrior",
+          "spec": "ranger",
+          "jlv": 1,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2230
+        },
+        {
+          "lv": 65,
+          "xp": 80,
+          "jp": 27518,
+          "gold": 35975,
+          "crystals": 177,
+          "kills": 248,
+          "path": "warrior",
+          "spec": "ranger",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ranger": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 248,
+          "seconds": 4381.5
+        },
+        {
+          "lv": 80,
+          "xp": 6883,
+          "jp": 59998,
+          "gold": 75213,
+          "crystals": 219,
+          "kills": 339,
+          "path": "warrior",
+          "spec": "ranger",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ranger": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 339,
+          "seconds": 7058.25
+        },
+        {
+          "lv": 100,
+          "xp": 13635,
+          "jp": 110979,
+          "gold": 85677,
+          "crystals": 285,
+          "kills": 450,
+          "path": "warrior",
+          "spec": "ranger",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ranger": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 450,
+          "seconds": 11319
+        },
+        {
+          "lv": 120,
+          "xp": 9387,
+          "jp": 173473,
+          "gold": 80797,
+          "crystals": 336,
+          "kills": 576,
+          "path": "warrior",
+          "spec": "ranger",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ranger": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 576,
+          "seconds": 16382
+        },
+        {
+          "lv": 149,
+          "xp": 35,
+          "jp": 280039,
+          "gold": 278816,
+          "crystals": 414,
+          "kills": 738,
+          "path": "warrior",
+          "spec": "ranger",
+          "jlv": 50,
+          "mastery": {
+            "path_warrior_constitution": 3,
+            "path_warrior_precision": 3,
+            "spec_ranger": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 738,
+          "seconds": 23474.75
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284252,
+        "gold": 131304,
+        "crystals": 417,
+        "kills": 747,
+        "path": "summoner",
+        "spec": "beast",
+        "jlv": 50,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_beast": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 747,
+      "losses": 0,
+      "combatSeconds": 7822.25,
+      "idleSeconds": 16092,
+      "spend": {
+        "gold": 463403,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 10.5,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          6,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          7,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          34.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          44,
+          true,
+          5,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          51.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "starking",
+          50,
+          43.5,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          52,
+          true,
+          5,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          52,
+          true,
+          6,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          52,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          56.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          57,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          61.5,
+          true,
+          6,
+          3
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 260,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 87.25
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 565,
+          "crystals": 54,
+          "kills": 38,
+          "path": "summoner",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 187
+        },
+        {
+          "lv": 50,
+          "xp": 325,
+          "jp": 12891,
+          "gold": 7349,
+          "crystals": 135,
+          "kills": 155,
+          "path": "summoner",
+          "spec": "beast",
+          "jlv": 1,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2588
+        },
+        {
+          "lv": 65,
+          "xp": 759,
+          "jp": 27588,
+          "gold": 38735,
+          "crystals": 177,
+          "kills": 249,
+          "path": "summoner",
+          "spec": "beast",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_beast": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 249,
+          "seconds": 4526.5
+        },
+        {
+          "lv": 80,
+          "xp": 5858,
+          "jp": 59956,
+          "gold": 70166,
+          "crystals": 222,
+          "kills": 341,
+          "path": "summoner",
+          "spec": "beast",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_beast": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 341,
+          "seconds": 6909.25
+        },
+        {
+          "lv": 100,
+          "xp": 3765,
+          "jp": 110622,
+          "gold": 85891,
+          "crystals": 285,
+          "kills": 451,
+          "path": "summoner",
+          "spec": "beast",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_beast": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 451,
+          "seconds": 11417.75
+        },
+        {
+          "lv": 120,
+          "xp": 3392,
+          "jp": 173270,
+          "gold": 93247,
+          "crystals": 336,
+          "kills": 578,
+          "path": "summoner",
+          "spec": "beast",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_beast": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 578,
+          "seconds": 16400.25
+        },
+        {
+          "lv": 149,
+          "xp": 31744,
+          "jp": 280719,
+          "gold": 265784,
+          "crystals": 417,
+          "kills": 742,
+          "path": "summoner",
+          "spec": "beast",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_beast": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 742,
+          "seconds": 23698.5
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284342,
+        "gold": 105461,
+        "crystals": 417,
+        "kills": 748,
+        "path": "summoner",
+        "spec": "spirit",
+        "jlv": 50,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_spirit": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 748,
+      "losses": 0,
+      "combatSeconds": 9139.25,
+      "idleSeconds": 15918,
+      "spend": {
+        "gold": 451507,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 12.25,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          7,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          34,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          41.25,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          53,
+          true,
+          6,
+          3
+        ],
+        [
+          "starking",
+          50,
+          52.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          59,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          59.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          64.25,
+          true,
+          7,
+          4
+        ],
+        [
+          "celestialking",
+          100,
+          66.25,
+          true,
+          7,
+          4
+        ],
+        [
+          "abyssking",
+          120,
+          70.75,
+          true,
+          8,
+          4
+        ],
+        [
+          "voidking",
+          135,
+          77.5,
+          true,
+          8,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 165,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 87.75
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 600,
+          "crystals": 54,
+          "kills": 38,
+          "path": "summoner",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 177.5
+        },
+        {
+          "lv": 50,
+          "xp": 325,
+          "jp": 12891,
+          "gold": 11379,
+          "crystals": 135,
+          "kills": 155,
+          "path": "summoner",
+          "spec": "spirit",
+          "jlv": 1,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2527.75
+        },
+        {
+          "lv": 65,
+          "xp": 566,
+          "jp": 27607,
+          "gold": 39765,
+          "crystals": 180,
+          "kills": 250,
+          "path": "summoner",
+          "spec": "spirit",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_spirit": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 250,
+          "seconds": 4502.25
+        },
+        {
+          "lv": 80,
+          "xp": 4016,
+          "jp": 59881,
+          "gold": 75677,
+          "crystals": 222,
+          "kills": 342,
+          "path": "summoner",
+          "spec": "spirit",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_spirit": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 342,
+          "seconds": 6989
+        },
+        {
+          "lv": 100,
+          "xp": 3345,
+          "jp": 110593,
+          "gold": 88856,
+          "crystals": 285,
+          "kills": 452,
+          "path": "summoner",
+          "spec": "spirit",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_spirit": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 452,
+          "seconds": 11746.25
+        },
+        {
+          "lv": 120,
+          "xp": 9525,
+          "jp": 173440,
+          "gold": 97152,
+          "crystals": 336,
+          "kills": 579,
+          "path": "summoner",
+          "spec": "spirit",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_spirit": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 579,
+          "seconds": 17137
+        },
+        {
+          "lv": 149,
+          "xp": 1277,
+          "jp": 280052,
+          "gold": 236813,
+          "crystals": 417,
+          "kills": 742,
+          "path": "summoner",
+          "spec": "spirit",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_spirit": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 742,
+          "seconds": 24785.25
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284842,
+        "gold": 124061,
+        "crystals": 417,
+        "kills": 741,
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "jlv": 50,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_dragonmaster": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 741,
+      "losses": 0,
+      "combatSeconds": 7790,
+      "idleSeconds": 17885,
+      "spend": {
+        "gold": 454258,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 10.25,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          7.25,
+          true,
+          1,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          33,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          41,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          53.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "starking",
+          50,
+          40.75,
+          true,
+          4,
+          2
+        ],
+        [
+          "sunking",
+          65,
+          50.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          49,
+          true,
+          5,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          53,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          53,
+          true,
+          6,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          58.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          66.5,
+          true,
+          7,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 125,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 91.5
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 832,
+          "crystals": 54,
+          "kills": 38,
+          "path": "summoner",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 186
+        },
+        {
+          "lv": 50,
+          "xp": 36,
+          "jp": 12855,
+          "gold": 8027,
+          "crystals": 135,
+          "kills": 155,
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "jlv": 1,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 155,
+          "seconds": 2529.25
+        },
+        {
+          "lv": 65,
+          "xp": 3646,
+          "jp": 27812,
+          "gold": 34296,
+          "crystals": 177,
+          "kills": 249,
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_dragonmaster": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 249,
+          "seconds": 4763
+        },
+        {
+          "lv": 80,
+          "xp": 2263,
+          "jp": 59810,
+          "gold": 70560,
+          "crystals": 219,
+          "kills": 339,
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_dragonmaster": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 339,
+          "seconds": 7362.75
+        },
+        {
+          "lv": 100,
+          "xp": 4301,
+          "jp": 110712,
+          "gold": 97983,
+          "crystals": 282,
+          "kills": 449,
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_dragonmaster": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 449,
+          "seconds": 12018.75
+        },
+        {
+          "lv": 120,
+          "xp": 1955,
+          "jp": 173292,
+          "gold": 101989,
+          "crystals": 336,
+          "kills": 574,
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_dragonmaster": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 574,
+          "seconds": 17471.5
+        },
+        {
+          "lv": 149,
+          "xp": 22989,
+          "jp": 280552,
+          "gold": 246433,
+          "crystals": 414,
+          "kills": 735,
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_dragonmaster": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 735,
+          "seconds": 25374.25
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284521,
+        "gold": 59393,
+        "crystals": 420,
+        "kills": 752,
+        "path": "summoner",
+        "spec": "wardenpet",
+        "jlv": 50,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_wardenpet": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 752,
+      "losses": 0,
+      "combatSeconds": 8952,
+      "idleSeconds": 15449,
+      "spend": {
+        "gold": 459864,
+        "jp": 25264
+      },
+      "attempts": 3,
+      "normalMedian": 12.25,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          7.25,
+          true,
+          1,
+          0
+        ],
+        [
+          "warden",
+          11,
+          6.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          7,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          35,
+          true,
+          4,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          41,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          52.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "starking",
+          50,
+          49,
+          true,
+          5,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          58,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          59,
+          true,
+          6,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          64,
+          true,
+          7,
+          4
+        ],
+        [
+          "celestialking",
+          100,
+          67,
+          true,
+          7,
+          4
+        ],
+        [
+          "abyssking",
+          120,
+          68.75,
+          true,
+          7,
+          4
+        ],
+        [
+          "voidking",
+          135,
+          72,
+          true,
+          8,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 93,
+          "jp": 15,
+          "gold": 241,
+          "crystals": 21,
+          "kills": 23,
+          "path": null,
+          "spec": null,
+          "jlv": 8,
+          "mastery": {},
+          "pet": {
+            "lv": 7,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 23,
+          "seconds": 99.75
+        },
+        {
+          "lv": 20,
+          "xp": 158,
+          "jp": 43,
+          "gold": 256,
+          "crystals": 54,
+          "kills": 39,
+          "path": "summoner",
+          "spec": null,
+          "jlv": 17,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 39,
+          "seconds": 195.25
+        },
+        {
+          "lv": 50,
+          "xp": 308,
+          "jp": 12858,
+          "gold": 8103,
+          "crystals": 135,
+          "kills": 156,
+          "path": "summoner",
+          "spec": "wardenpet",
+          "jlv": 1,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2587.25
+        },
+        {
+          "lv": 65,
+          "xp": 3550,
+          "jp": 27802,
+          "gold": 36338,
+          "crystals": 180,
+          "kills": 252,
+          "path": "summoner",
+          "spec": "wardenpet",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_wardenpet": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 252,
+          "seconds": 4533
+        },
+        {
+          "lv": 80,
+          "xp": 4052,
+          "jp": 59912,
+          "gold": 71026,
+          "crystals": 222,
+          "kills": 344,
+          "path": "summoner",
+          "spec": "wardenpet",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_wardenpet": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 344,
+          "seconds": 6869
+        },
+        {
+          "lv": 100,
+          "xp": 8820,
+          "jp": 110862,
+          "gold": 71568,
+          "crystals": 285,
+          "kills": 455,
+          "path": "summoner",
+          "spec": "wardenpet",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_wardenpet": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 455,
+          "seconds": 11500.5
+        },
+        {
+          "lv": 120,
+          "xp": 7000,
+          "jp": 173455,
+          "gold": 58446,
+          "crystals": 339,
+          "kills": 582,
+          "path": "summoner",
+          "spec": "wardenpet",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_wardenpet": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 582,
+          "seconds": 16747.75
+        },
+        {
+          "lv": 149,
+          "xp": 10573,
+          "jp": 280357,
+          "gold": 194385,
+          "crystals": 417,
+          "kills": 746,
+          "path": "summoner",
+          "spec": "wardenpet",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_wardenpet": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 746,
+          "seconds": 24141
+        }
+      ]
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "goal": 150,
+      "initial": 1,
+      "final": {
+        "lv": 150,
+        "xp": 0,
+        "jp": 284293,
+        "gold": 143785,
+        "crystals": 417,
+        "kills": 746,
+        "path": "summoner",
+        "spec": "soulbinder",
+        "jlv": 50,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_soulbinder": 3
+        },
+        "pet": {
+          "lv": 150,
+          "stage": 3
+        },
+        "bosses": 13,
+        "owned": 7
+      },
+      "battles": 746,
+      "losses": 0,
+      "combatSeconds": 8325.75,
+      "idleSeconds": 16412,
+      "spend": {
+        "gold": 457280,
+        "jp": 25264
+      },
+      "attempts": 1,
+      "normalMedian": 11,
+      "blocked": false,
+      "bosses": [
+        [
+          "guard",
+          5,
+          5,
+          true,
+          0,
+          0
+        ],
+        [
+          "warden",
+          10,
+          4.75,
+          true,
+          0,
+          0
+        ],
+        [
+          "dragon",
+          16,
+          5.25,
+          true,
+          0,
+          0
+        ],
+        [
+          "mistking",
+          22,
+          34,
+          true,
+          3,
+          2
+        ],
+        [
+          "ironking",
+          30,
+          41,
+          true,
+          4,
+          2
+        ],
+        [
+          "frostking",
+          40,
+          48.25,
+          true,
+          5,
+          3
+        ],
+        [
+          "starking",
+          50,
+          44,
+          true,
+          5,
+          3
+        ],
+        [
+          "sunking",
+          65,
+          53,
+          true,
+          6,
+          3
+        ],
+        [
+          "glassking",
+          80,
+          54,
+          true,
+          6,
+          3
+        ],
+        [
+          "moonking",
+          90,
+          58.75,
+          true,
+          6,
+          3
+        ],
+        [
+          "celestialking",
+          100,
+          60.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "abyssking",
+          120,
+          62.25,
+          true,
+          6,
+          3
+        ],
+        [
+          "voidking",
+          135,
+          71,
+          true,
+          8,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "lv": 1,
+          "xp": 0,
+          "jp": 0,
+          "gold": 30,
+          "crystals": 0,
+          "kills": 0,
+          "path": null,
+          "spec": null,
+          "jlv": 1,
+          "mastery": {},
+          "pet": null,
+          "bosses": 0,
+          "owned": 1,
+          "battles": 0,
+          "seconds": 0
+        },
+        {
+          "lv": 10,
+          "xp": 10,
+          "jp": 26,
+          "gold": 175,
+          "crystals": 21,
+          "kills": 21,
+          "path": null,
+          "spec": null,
+          "jlv": 7,
+          "mastery": {},
+          "pet": {
+            "lv": 9,
+            "stage": 1
+          },
+          "bosses": 1,
+          "owned": 7,
+          "battles": 21,
+          "seconds": 91.25
+        },
+        {
+          "lv": 20,
+          "xp": 315,
+          "jp": 55,
+          "gold": 659,
+          "crystals": 54,
+          "kills": 38,
+          "path": "summoner",
+          "spec": null,
+          "jlv": 15,
+          "mastery": {},
+          "pet": {
+            "lv": 19,
+            "stage": 1
+          },
+          "bosses": 3,
+          "owned": 7,
+          "battles": 38,
+          "seconds": 179.75
+        },
+        {
+          "lv": 50,
+          "xp": 3148,
+          "jp": 13133,
+          "gold": 9596,
+          "crystals": 135,
+          "kills": 156,
+          "path": "summoner",
+          "spec": "soulbinder",
+          "jlv": 1,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3
+          },
+          "pet": {
+            "lv": 50,
+            "stage": 2
+          },
+          "bosses": 6,
+          "owned": 7,
+          "battles": 156,
+          "seconds": 2547.5
+        },
+        {
+          "lv": 65,
+          "xp": 1094,
+          "jp": 27602,
+          "gold": 45512,
+          "crystals": 177,
+          "kills": 249,
+          "path": "summoner",
+          "spec": "soulbinder",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_soulbinder": 3
+          },
+          "pet": {
+            "lv": 65,
+            "stage": 2
+          },
+          "bosses": 7,
+          "owned": 7,
+          "battles": 249,
+          "seconds": 4639.25
+        },
+        {
+          "lv": 80,
+          "xp": 1267,
+          "jp": 59718,
+          "gold": 78708,
+          "crystals": 222,
+          "kills": 340,
+          "path": "summoner",
+          "spec": "soulbinder",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_soulbinder": 3
+          },
+          "pet": {
+            "lv": 80,
+            "stage": 2
+          },
+          "bosses": 8,
+          "owned": 7,
+          "battles": 340,
+          "seconds": 7151.5
+        },
+        {
+          "lv": 100,
+          "xp": 10827,
+          "jp": 110889,
+          "gold": 90659,
+          "crystals": 285,
+          "kills": 451,
+          "path": "summoner",
+          "spec": "soulbinder",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_soulbinder": 3
+          },
+          "pet": {
+            "lv": 100,
+            "stage": 3
+          },
+          "bosses": 10,
+          "owned": 7,
+          "battles": 451,
+          "seconds": 11840
+        },
+        {
+          "lv": 120,
+          "xp": 10457,
+          "jp": 173510,
+          "gold": 87928,
+          "crystals": 336,
+          "kills": 577,
+          "path": "summoner",
+          "spec": "soulbinder",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_soulbinder": 3
+          },
+          "pet": {
+            "lv": 120,
+            "stage": 3
+          },
+          "bosses": 11,
+          "owned": 7,
+          "battles": 577,
+          "seconds": 17179.25
+        },
+        {
+          "lv": 149,
+          "xp": 32095,
+          "jp": 280760,
+          "gold": 279065,
+          "crystals": 417,
+          "kills": 741,
+          "path": "summoner",
+          "spec": "soulbinder",
+          "jlv": 50,
+          "mastery": {
+            "path_summoner_bond": 3,
+            "path_summoner_vitality": 3,
+            "spec_soulbinder": 3
+          },
+          "pet": {
+            "lv": 149,
+            "stage": 3
+          },
+          "bosses": 13,
+          "owned": 7,
+          "battles": 741,
+          "seconds": 24524
+        }
+      ]
+    }
+  ],
+  "scope": "15 deterministic fresh saves, one race per specialization; no direct XP, JP, gold or gear grants; player-policy automated, early normal battles skipped rare offers; time excludes human menus",
+  "appBlob": "e3ac4f82eb79086e35088207747ab85fdf28b40e"
+}
