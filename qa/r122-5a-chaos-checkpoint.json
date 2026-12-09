@@ -8,12 +8,12 @@
   "goal": 150,
   "initial": 1,
   "final": {
-    "lv": 112,
-    "xp": 70248,
-    "jp": 148385,
-    "gold": 110170,
-    "crystals": 321,
-    "kills": 523,
+    "lv": 128,
+    "xp": 21882,
+    "jp": 201177,
+    "gold": 167560,
+    "crystals": 366,
+    "kills": 623,
     "path": "mage",
     "spec": "chaos",
     "jlv": 50,
@@ -23,10 +23,10 @@
       "spec_chaos": 3
     },
     "pet": {
-      "lv": 112,
+      "lv": 128,
       "stage": 3
     },
-    "bosses": 11,
+    "bosses": 12,
     "owned": 7
   },
   "state": {
@@ -41,29 +41,29 @@
       "skills": []
     },
     "encounterMeta": {
-      "progress": 0,
+      "progress": 6,
       "pending": null,
       "last": {
         "kind": "chest",
-        "enemy": "abysswitch"
+        "enemy": "voidwyrm"
       }
     },
     "rewardMeta": {
       "notify": "all",
-      "wins": 523,
+      "wins": 623,
       "autoWins": 0,
       "offlineWins": 0,
       "values": {
-        "xp": 3527533,
-        "jp": 173649,
-        "gold": 275883,
-        "crystals": 321,
-        "souls": 11570,
-        "levels": 111
+        "xp": 5386847,
+        "jp": 226441,
+        "gold": 365154,
+        "crystals": 366,
+        "souls": 15533,
+        "levels": 127
       },
       "history": [
         {
-          "enemy": "abysswitch",
+          "enemy": "voidwyrm",
           "mode": "manual",
           "items": [
             {
@@ -72,6 +72,607 @@
               "count": 1,
               "status": "kept"
             },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "sun_belt",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "sig_bloodsage",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "card",
+              "id": "wyrm",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "card",
+              "id": "wyrm",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "sun_armor",
+              "count": 1,
+              "status": "kept",
+              "rarity": 3
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "gear",
+              "id": "abyss_armor",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "sun_ring",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ruby",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "abyss_feet",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "gear",
+              "id": "abyss_ring",
+              "count": 1,
+              "status": "kept",
+              "rarity": 3
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "card",
+              "id": "wyrm",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "voidwyrm",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "abyssking",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ancient",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "powder",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "sig_templar",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "sun_armor",
+              "count": 1,
+              "status": "kept",
+              "rarity": 1
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
             {
               "type": "resource",
               "id": "cubes",
@@ -86,13 +687,25 @@
           "items": [
             {
               "type": "resource",
-              "id": "cubes",
+              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             },
             {
               "type": "resource",
               "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
               "count": 1,
               "status": "kept"
             }
@@ -116,7 +729,93 @@
           "items": [
             {
               "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "gear",
+              "id": "sun_belt",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "spiritward",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "gear",
+              "id": "sun_head",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "abysswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
               "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
               "count": 1,
               "status": "kept"
             },
@@ -125,481 +824,20 @@
               "id": "ancient_belt",
               "count": 1,
               "status": "kept",
-              "rarity": 0
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "gear",
-              "id": "ancient_blade",
-              "count": 1,
-              "status": "kept",
-              "rarity": 0
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "renewal",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysswitch",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "sig_assassin",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "sun_staff",
-              "count": 1,
-              "status": "kept",
-              "rarity": 2
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "sapphire",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "curse",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "ruby",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "moon_head",
-              "count": 1,
-              "status": "kept",
-              "rarity": 3
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "drain",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "card",
-              "id": "cerberus",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "calamity",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "ancient_feet",
-              "count": 1,
-              "status": "kept",
-              "rarity": 3
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "sig_wardenpet",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "sapphire",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "onslaught",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "moon_ring",
-              "count": 1,
-              "status": "kept",
               "rarity": 1
             }
           ]
         },
         {
-          "enemy": "abysshound",
+          "enemy": "abysswitch",
           "mode": "manual",
           "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
             {
               "type": "resource",
               "id": "cubes",
@@ -609,271 +847,18 @@
           ]
         },
         {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "gear",
-              "id": "ancient_head",
-              "count": 1,
-              "status": "kept",
-              "rarity": 2
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
+          "enemy": "abysswitch",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "potions",
+              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             },
             {
               "type": "resource",
               "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "card",
-              "id": "cerberus",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "sig_soulbinder",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "stun",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "astral",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "sapphire",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "onslaught",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "abysshound",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             }
@@ -898,13 +883,13 @@
     "offlineStamp": null,
     "offlineTarget": null,
     "legacyProgress": false,
-    "itemSeq": 26,
-    "stamina": 1.2000000000056907,
+    "itemSeq": 31,
+    "stamina": 0.9000000000066795,
     "stabilizer": 0,
     "village": 0,
     "lootBoost": 0,
-    "souls": 11570,
-    "marketTime": 14167.75,
+    "souls": 15533,
+    "marketTime": 17952.5,
     "marketStock": {},
     "listings": [],
     "listingSeq": 1,
@@ -929,25 +914,25 @@
     "jlv": 50,
     "over": 10,
     "name": "R122 progression",
-    "lv": 112,
-    "xp": 70248,
-    "jp": 148385,
-    "gold": 110170,
-    "crystals": 321,
-    "hp": 3176,
-    "mp": 1250.75,
-    "potions": 143,
-    "cubes": 133,
-    "weapon": "sun_staff",
-    "armor": "sun_armor",
+    "lv": 128,
+    "xp": 21882,
+    "jp": 201177,
+    "gold": 167560,
+    "crystals": 366,
+    "hp": 4401,
+    "mp": 1530,
+    "potions": 164,
+    "cubes": 161,
+    "weapon": "abyss_staff",
+    "armor": "abyss_armor",
     "owned": [
       "twig",
-      "sun_staff",
-      "sun_armor",
-      "sun_head",
-      "sun_feet",
-      "sun_ring",
-      "sun_belt"
+      "abyss_staff",
+      "abyss_armor",
+      "abyss_head",
+      "abyss_belt",
+      "abyss_ring~28",
+      "abyss_feet~29"
     ],
     "items": {
       "twig": {
@@ -959,7 +944,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "sun_staff": {
+      "abyss_staff": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -968,7 +953,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "sun_armor": {
+      "abyss_armor": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -977,7 +962,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "sun_head": {
+      "abyss_head": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -986,7 +971,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "sun_feet": {
+      "abyss_belt": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -995,40 +980,42 @@
         "rarity": 0,
         "mastery": {}
       },
-      "sun_ring": {
+      "abyss_ring~28": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
         "affix": "plain",
-        "rarity": 0,
-        "mastery": {}
+        "rarity": 3,
+        "mastery": {
+          "castSpeed": 3
+        }
       },
-      "sun_belt": {
+      "abyss_feet~29": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
-        "affix": "plain",
+        "affix": "fierce",
         "rarity": 0,
         "mastery": {}
       }
     },
     "extraGear": {
-      "head": "sun_head",
-      "feet": "sun_feet",
-      "ring": "sun_ring",
-      "belt": "sun_belt"
+      "head": "abyss_head",
+      "feet": "abyss_feet~29",
+      "ring": "abyss_ring~28",
+      "belt": "abyss_belt"
     },
     "up": 0,
-    "armorCubes": 116,
-    "ancient": 10,
-    "powder": 11,
+    "armorCubes": 139,
+    "ancient": 11,
+    "powder": 12,
     "restore": 0,
-    "skillCubes": 58,
-    "ruby": 20,
+    "skillCubes": 75,
+    "ruby": 24,
     "sapphire": 30,
-    "amber": 24,
+    "amber": 28,
     "healstone": 0,
     "wingstone": 0,
     "manastone": 0,
@@ -1137,7 +1124,7 @@
         0
       ],
       "bond": [
-        0,
+        1,
         0,
         0,
         0,
@@ -1158,7 +1145,7 @@
         0
       ],
       "bastion": [
-        1,
+        2,
         0,
         0,
         0,
@@ -1179,14 +1166,14 @@
         0
       ],
       "spiritward": [
-        2,
+        3,
         0,
         0,
         0,
         0
       ],
       "sig_pyro": [
-        3,
+        4,
         0,
         0,
         0,
@@ -1200,7 +1187,7 @@
         0
       ],
       "sig_bloodsage": [
-        3,
+        4,
         0,
         0,
         0,
@@ -1214,7 +1201,7 @@
         0
       ],
       "sig_templar": [
-        2,
+        3,
         0,
         0,
         0,
@@ -1311,14 +1298,14 @@
       "titan": 2,
       "seraph": 0,
       "cerberus": 2,
-      "wyrm": 0
+      "wyrm": 3
     },
     "pets": {
       "wolf": {
         "species": "wolf",
-        "lv": 112,
+        "lv": 128,
         "xp": 0,
-        "jp": 67,
+        "jp": 83,
         "stage": 3,
         "over": 0,
         "plus": 0,
@@ -1341,7 +1328,7 @@
     "petPowder": 0,
     "mirror": 0,
     "tamingRank": 0,
-    "kills": 523,
+    "kills": 623,
     "bosses": [
       "guard",
       "warden",
@@ -1353,41 +1340,42 @@
       "sunking",
       "glassking",
       "moonking",
-      "celestialking"
+      "celestialking",
+      "abyssking"
     ],
-    "zone": 11,
+    "zone": 12,
     "boost": 0,
     "auto": false,
     "fight": null,
     "log": [
-      "Забытая сокровищница: награда получена",
-      "Случайная встреча: Забытая сокровищница",
-      "Добыча: куб заточки",
+      "Добыча: куб навыков",
+      "Добыча: куб защиты",
+      "Серый волк: уровень 128",
       "Добыча: зелье",
-      "Победа: +19561 EXP, +594 JP, +850 золота",
-      "Рунный всплеск: 8716 урона",
-      "Критический удар: 8716",
+      "Победа: +21908 EXP, +588 JP, +927 золота",
+      "Новый уровень: 128!",
+      "Теневой импульс: 5039 урона",
+      "Критический удар: 578",
+      "Подготовка: Теневой импульс",
+      "Рунный всплеск: 6145 урона",
       "Подготовка: Рунный всплеск",
-      "Теневой импульс: 7146 урона",
-      "Критический удар: 7146",
       "Кровавый укус",
-      "Критический удар: 1424",
+      "Критический удар: 2697",
+      "Теневой импульс: 5039 урона",
+      "Критический удар: 578",
       "Подготовка: Теневой импульс",
       "Печать слабости",
-      "Критический удар: 473",
+      "Критический удар: 578",
       "Подготовка: Печать слабости",
-      "Критический удар: 2314",
-      "Теневой импульс: 7146 урона",
-      "Критический удар: 7146",
+      "Критический удар: 2697",
+      "Теневой импульс: 5039 урона",
+      "Критический удар: 578",
       "Подготовка: Теневой импульс",
-      "Рунный всплеск: 5282 урона",
-      "Критический удар: 473",
-      "Подготовка: Рунный всплеск",
-      "Критический удар: 2314"
+      "Рунный всплеск: 10139 урона"
     ],
     "last": 1796846825064
   },
-  "rngState": 1052403144,
+  "rngState": 2523093317,
   "marks": [
     {
       "lv": 1,
@@ -3927,6 +3915,366 @@
       "owned": 7,
       "battles": 520,
       "seconds": 14072
+    },
+    {
+      "lv": 113,
+      "xp": 2880,
+      "jp": 149474,
+      "gold": 111870,
+      "crystals": 321,
+      "kills": 525,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 113,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 525,
+      "seconds": 14248.25
+    },
+    {
+      "lv": 114,
+      "xp": 5196,
+      "jp": 152741,
+      "gold": 116970,
+      "crystals": 324,
+      "kills": 531,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 114,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 531,
+      "seconds": 14467.5
+    },
+    {
+      "lv": 115,
+      "xp": 5452,
+      "jp": 156008,
+      "gold": 126426,
+      "crystals": 324,
+      "kills": 537,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 115,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 537,
+      "seconds": 14665.75
+    },
+    {
+      "lv": 116,
+      "xp": 3628,
+      "jp": 159275,
+      "gold": 136276,
+      "crystals": 327,
+      "kills": 543,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 116,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 543,
+      "seconds": 14861.25
+    },
+    {
+      "lv": 117,
+      "xp": 4857,
+      "jp": 162695,
+      "gold": 145113,
+      "crystals": 330,
+      "kills": 550,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 117,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 550,
+      "seconds": 15094.75
+    },
+    {
+      "lv": 118,
+      "xp": 8855,
+      "jp": 166263,
+      "gold": 154594,
+      "crystals": 330,
+      "kills": 558,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 118,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 558,
+      "seconds": 15360
+    },
+    {
+      "lv": 119,
+      "xp": 12085,
+      "jp": 169872,
+      "gold": 168218,
+      "crystals": 333,
+      "kills": 567,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 119,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 567,
+      "seconds": 15675.75
+    },
+    {
+      "lv": 120,
+      "xp": 6829,
+      "jp": 173288,
+      "gold": 93417,
+      "crystals": 336,
+      "kills": 577,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 120,
+        "stage": 3
+      },
+      "bosses": 11,
+      "owned": 7,
+      "battles": 577,
+      "seconds": 16010.75
+    },
+    {
+      "lv": 121,
+      "xp": 12575,
+      "jp": 176675,
+      "gold": 103222,
+      "crystals": 354,
+      "kills": 582,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 121,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 582,
+      "seconds": 16369.75
+    },
+    {
+      "lv": 122,
+      "xp": 10640,
+      "jp": 179905,
+      "gold": 112057,
+      "crystals": 354,
+      "kills": 587,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 122,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 587,
+      "seconds": 16558.25
+    },
+    {
+      "lv": 123,
+      "xp": 18521,
+      "jp": 183460,
+      "gold": 117619,
+      "crystals": 357,
+      "kills": 593,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 123,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 593,
+      "seconds": 16794.75
+    },
+    {
+      "lv": 124,
+      "xp": 4100,
+      "jp": 186476,
+      "gold": 125854,
+      "crystals": 357,
+      "kills": 598,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 124,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 598,
+      "seconds": 16999.25
+    },
+    {
+      "lv": 125,
+      "xp": 11494,
+      "jp": 190138,
+      "gold": 131416,
+      "crystals": 360,
+      "kills": 604,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 125,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 604,
+      "seconds": 17221.25
+    },
+    {
+      "lv": 126,
+      "xp": 12595,
+      "jp": 193693,
+      "gold": 152184,
+      "crystals": 363,
+      "kills": 610,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 126,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 610,
+      "seconds": 17457.75
+    },
+    {
+      "lv": 127,
+      "xp": 15409,
+      "jp": 197355,
+      "gold": 157746,
+      "crystals": 363,
+      "kills": 616,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 127,
+        "stage": 3
+      },
+      "bosses": 12,
+      "owned": 7,
+      "battles": 616,
+      "seconds": 17690.25
     }
   ],
   "bosses": [
@@ -4143,6 +4491,28 @@
       "t": 47,
       "won": true,
       "minHp": 0.35163516351635166,
+      "timeout": false
+    },
+    {
+      "id": "abyssking",
+      "lv": 120,
+      "casts": 46,
+      "potions": 2,
+      "interruptAttempts": 3,
+      "telegraphs": 5,
+      "skills": {
+        "astral": 6,
+        "calamity": 5,
+        "curse": 4,
+        "arcane": 8,
+        "bolt": 14,
+        "ward": 3,
+        "stun": 3,
+        "drain": 3
+      },
+      "t": 48.5,
+      "won": true,
+      "minHp": 0.4052644059758122,
       "timeout": false
     }
   ],
@@ -4659,25 +5029,124 @@
     10.25,
     9,
     10,
-    8.75
+    8.75,
+    9.5,
+    9,
+    9,
+    9,
+    9.5,
+    10.25,
+    9,
+    9.5,
+    9.5,
+    10,
+    9.5,
+    9.5,
+    8.75,
+    10,
+    9.5,
+    8.75,
+    8.75,
+    9.5,
+    10,
+    10,
+    8.75,
+    9.5,
+    10,
+    9.5,
+    9.5,
+    9.5,
+    8.75,
+    9.5,
+    9.5,
+    8.75,
+    10,
+    8.75,
+    9.5,
+    8.75,
+    9.5,
+    10,
+    8.75,
+    9.5,
+    9.5,
+    9.5,
+    9.5,
+    10,
+    9.5,
+    9.5,
+    9.5,
+    8.75,
+    9.5,
+    9.5,
+    9.5,
+    9.5,
+    8.75,
+    9.5,
+    9.5,
+    10,
+    10,
+    10,
+    9.5,
+    10,
+    10,
+    10,
+    9.5,
+    9.25,
+    9.75,
+    9.75,
+    9.25,
+    9.25,
+    9.75,
+    9.75,
+    9.75,
+    9.75,
+    10,
+    9.75,
+    9.75,
+    9.25,
+    9.25,
+    8.5,
+    9.75,
+    9.75,
+    8.5,
+    9.25,
+    9.75,
+    9.25,
+    9.75,
+    9.75,
+    9.25,
+    9.75,
+    10,
+    8.5,
+    9.25,
+    11.5,
+    10,
+    9.25,
+    10,
+    10,
+    9.25,
+    8.5,
+    10,
+    9.25,
+    9.25
   ],
   "spend": {
-    "gold": 253972,
+    "gold": 340598,
     "jp": 25264
   },
-  "battles": 523,
+  "battles": 623,
   "losses": 0,
-  "combatSeconds": 4555.75,
-  "idleSeconds": 9612,
+  "combatSeconds": 5543.5,
+  "idleSeconds": 12409,
   "attempts": 1,
-  "lastMark": 112,
-  "lastLevel": 112,
-  "lastChange": 520,
-  "normalMedian": 8.75,
+  "lastMark": 127,
+  "lastLevel": 127,
+  "lastChange": 616,
+  "normalMedian": 9,
   "stop": "chunk",
   "chunk": {
-    "startLevel": 95,
-    "endLevel": 112,
+    "startLevel": 112,
+    "endLevel": 128,
     "battles": 100
   }
 }
