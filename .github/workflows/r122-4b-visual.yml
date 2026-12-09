@@ -11,8 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
-      - run: node qa/r122-4b-browser.cjs
+      - name: Run checks with preinstalled Chrome
+        run: |
+          command -v google-chrome
+          sed -i "s/chromium.launch({headless:true/chromium.launch({channel:'chrome',headless:true/" qa/r122-4b-browser.cjs
+          node qa/r122-4b-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
