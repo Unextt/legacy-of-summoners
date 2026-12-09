@@ -1,0 +1,2291 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 2,
+            "curse": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.7701421800947867,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 1,
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "drain": 1
+          },
+          "t": 11.75,
+          "won": true,
+          "minHp": 0.6429699842022117,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 40,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 4,
+            "astral": 5,
+            "calamity": 4,
+            "ward": 3,
+            "arcane": 7,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 42,
+          "won": true,
+          "minHp": 0.37282780410742494,
+          "timeout": false
+        }
+      ],
+      "t": 66,
+      "potions": 2,
+      "minHp": 0.37282780410742494,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.887660485021398,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "calamity": 1,
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.8288159771754636,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 27,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "astral": 3,
+            "calamity": 3,
+            "ward": 2,
+            "arcane": 5,
+            "bolt": 8,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 27.75,
+          "won": true,
+          "minHp": 0.645506419400856,
+          "timeout": false
+        }
+      ],
+      "t": 44.5,
+      "potions": 0,
+      "minHp": 0.645506419400856,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17.25,
+          "won": true,
+          "minHp": 0.7583482944344704,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "renewal": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.6434470377019749,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 49,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 5,
+            "astral": 6,
+            "arcane": 9,
+            "ward": 3,
+            "bolt": 17,
+            "stun": 3,
+            "renewal": 3,
+            "drain": 3
+          },
+          "t": 55,
+          "won": true,
+          "minHp": 0.3346499102333932,
+          "timeout": false
+        }
+      ],
+      "t": 90.75,
+      "potions": 2,
+      "minHp": 0.3346499102333932,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8871595330739299,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 8.75,
+          "won": true,
+          "minHp": 0.8229571984435797,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "ward": 3,
+            "bolt": 12,
+            "stun": 2,
+            "renewal": 1
+          },
+          "t": 36.5,
+          "won": true,
+          "minHp": 0.6407263294422828,
+          "timeout": false
+        }
+      ],
+      "t": 56.25,
+      "potions": 0,
+      "minHp": 0.6407263294422828,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 2,
+            "curse": 1,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 13.75,
+          "won": true,
+          "minHp": 0.7701421800947867,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "drain": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.6429699842022117,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 35,
+          "potions": 3,
+          "interruptAttempts": 2,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 3,
+            "sig_pyro": 3,
+            "ward": 2,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 45.5,
+          "won": false,
+          "minHp": 0.00039494470774091627,
+          "timeout": false
+        }
+      ],
+      "t": 72.25,
+      "potions": 3,
+      "minHp": 0.00039494470774091627,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 9.25,
+          "won": true,
+          "minHp": 0.887660485021398,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 6.5,
+          "won": true,
+          "minHp": 0.8288159771754636,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_pyro": 3,
+            "ward": 2,
+            "astral": 4,
+            "arcane": 5,
+            "bolt": 8,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 29.25,
+          "won": true,
+          "minHp": 0.634450784593438,
+          "timeout": false
+        }
+      ],
+      "t": 45,
+      "potions": 0,
+      "minHp": 0.634450784593438,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 15.5,
+          "won": true,
+          "minHp": 0.7701421800947867,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6429699842022117,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 42,
+          "potions": 0,
+          "interruptAttempts": 5,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "astral": 5,
+            "arcane": 8,
+            "bolt": 13,
+            "sig_frostseer": 3,
+            "drain": 4,
+            "stun": 2
+          },
+          "t": 45.75,
+          "won": true,
+          "minHp": 0.5833333333333334,
+          "timeout": false
+        }
+      ],
+      "t": 75.25,
+      "potions": 0,
+      "minHp": 0.5833333333333334,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.887660485021398,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.75,
+          "won": true,
+          "minHp": 0.8170470756062768,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "arcane": 5,
+            "bolt": 10,
+            "sig_frostseer": 2,
+            "drain": 2,
+            "stun": 1
+          },
+          "t": 32,
+          "won": true,
+          "minHp": 0.6337375178316691,
+          "timeout": false
+        }
+      ],
+      "t": 50.5,
+      "potions": 0,
+      "minHp": 0.6337375178316691,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 15.5,
+          "won": true,
+          "minHp": 0.8131052291801162,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "sig_bloodsage": 1
+          },
+          "t": 15.25,
+          "won": true,
+          "minHp": 0.6278244028405423,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 40,
+          "potions": 1,
+          "interruptAttempts": 2,
+          "telegraphs": 5,
+          "skills": {
+            "astral": 5,
+            "arcane": 7,
+            "curse": 4,
+            "bolt": 15,
+            "ward": 3,
+            "stun": 2,
+            "sig_bloodsage": 2,
+            "drain": 2
+          },
+          "t": 51,
+          "won": true,
+          "minHp": 0.3376371852808263,
+          "timeout": false
+        }
+      ],
+      "t": 81.75,
+      "potions": 1,
+      "minHp": 0.3376371852808263,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.9081900320606238,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 1,
+            "arcane": 2,
+            "curse": 1,
+            "bolt": 3
+          },
+          "t": 8.75,
+          "won": true,
+          "minHp": 0.8469833867677062,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 11,
+            "ward": 2,
+            "stun": 2,
+            "sig_bloodsage": 1
+          },
+          "t": 34.5,
+          "won": true,
+          "minHp": 0.5053920139900904,
+          "timeout": false
+        }
+      ],
+      "t": 52.75,
+      "potions": 0,
+      "minHp": 0.5053920139900904,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 5,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.8172391445236552,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "bastion": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.8065456902138691,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 41,
+          "potions": 5,
+          "interruptAttempts": 2,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "onslaught": 4,
+            "cleave": 11,
+            "bolt": 12,
+            "bastion": 3,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 69.25,
+          "won": true,
+          "minHp": 0.2388204795852236,
+          "timeout": false
+        }
+      ],
+      "t": 102.75,
+      "potions": 5,
+      "minHp": 0.2388204795852236,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8946752486834406,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8270918665886483,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "onslaught": 4,
+            "cleave": 7,
+            "bolt": 11,
+            "ward": 2,
+            "stun": 2,
+            "bastion": 2
+          },
+          "t": 32.5,
+          "won": true,
+          "minHp": 0.6530134581626682,
+          "timeout": false
+        }
+      ],
+      "t": 53,
+      "potions": 0,
+      "minHp": 0.6530134581626682,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8170310701956272,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 1,
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.6467203682393556,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 42,
+          "potions": 1,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "drain": 4,
+            "onslaught": 5,
+            "ward": 3,
+            "curse": 3,
+            "frenzy": 5,
+            "cleave": 8,
+            "bolt": 12,
+            "stun": 2
+          },
+          "t": 38.75,
+          "won": true,
+          "minHp": 0.3970080552359033,
+          "timeout": false
+        }
+      ],
+      "t": 61.25,
+      "potions": 1,
+      "minHp": 0.3970080552359033,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 7.75,
+          "won": true,
+          "minHp": 0.9065096952908587,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7.75,
+          "won": true,
+          "minHp": 0.8337950138504155,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "onslaught": 3,
+            "frenzy": 3,
+            "cleave": 6,
+            "ward": 2,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 27.5,
+          "won": true,
+          "minHp": 0.6409279778393352,
+          "timeout": false
+        }
+      ],
+      "t": 43,
+      "potions": 0,
+      "minHp": 0.6409279778393352,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.8117154811715481,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6143654114365411,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 33,
+          "potions": 8,
+          "interruptAttempts": 1,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 3,
+            "cleave": 11,
+            "bolt": 8,
+            "ward": 2,
+            "stun": 1,
+            "drain": 2
+          },
+          "t": 67.75,
+          "won": true,
+          "minHp": 0.1000697350069735,
+          "timeout": false
+        }
+      ],
+      "t": 94,
+      "potions": 8,
+      "minHp": 0.1000697350069735,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 9,
+          "won": true,
+          "minHp": 0.9008186397984886,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 1,
+            "cleave": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 6,
+          "won": true,
+          "minHp": 0.8554785894206549,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 3,
+            "cleave": 6,
+            "bolt": 9,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 27,
+          "won": true,
+          "minHp": 0.5390428211586902,
+          "timeout": false
+        }
+      ],
+      "t": 42,
+      "potions": 0,
+      "minHp": 0.5390428211586902,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 5,
+            "curse": 2,
+            "sig_templar": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.8149694828140058,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.8149694828140058,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 36,
+          "potions": 9,
+          "interruptAttempts": 2,
+          "telegraphs": 8,
+          "skills": {
+            "sig_templar": 3,
+            "curse": 3,
+            "onslaught": 3,
+            "cleave": 12,
+            "bolt": 11,
+            "stun": 2,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 78.25,
+          "won": true,
+          "minHp": 0.2772245422422101,
+          "timeout": false
+        }
+      ],
+      "t": 111.75,
+      "potions": 9,
+      "minHp": 0.2772245422422101,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8955613577023499,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8285465622280244,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "onslaught": 4,
+            "cleave": 7,
+            "bolt": 11,
+            "sig_templar": 3,
+            "stun": 2,
+            "ward": 2
+          },
+          "t": 33,
+          "won": true,
+          "minHp": 0.7255584566289527,
+          "timeout": false
+        }
+      ],
+      "t": 53.5,
+      "potions": 0,
+      "minHp": 0.7255584566289527,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 12.75,
+          "won": true,
+          "minHp": 0.8170310701956272,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 13.25,
+          "won": true,
+          "minHp": 0.6467203682393556,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 39,
+          "potions": 5,
+          "interruptAttempts": 2,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 4,
+            "onslaught": 4,
+            "sig_ranger": 3,
+            "cleave": 9,
+            "bolt": 12,
+            "ward": 3,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 57,
+          "won": true,
+          "minHp": 0.06866129650939777,
+          "timeout": false
+        }
+      ],
+      "t": 83,
+      "potions": 5,
+      "minHp": 0.06866129650939777,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 1,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9,
+          "won": true,
+          "minHp": 0.8909279778393352,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 2
+          },
+          "t": 6.5,
+          "won": true,
+          "minHp": 0.8337950138504155,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "onslaught": 3,
+            "sig_ranger": 3,
+            "cleave": 6,
+            "ward": 2,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 27.25,
+          "won": true,
+          "minHp": 0.6409279778393352,
+          "timeout": false
+        }
+      ],
+      "t": 42.75,
+      "potions": 0,
+      "minHp": 0.6409279778393352,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.7981171548117155,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 17.5,
+          "won": true,
+          "minHp": 0.6422594142259415,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 36,
+          "potions": 8,
+          "interruptAttempts": 2,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "huntcall": 4,
+            "ward": 2,
+            "bolt": 15,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 69.5,
+          "won": true,
+          "minHp": 0.10181311018131102,
+          "timeout": false
+        }
+      ],
+      "t": 104,
+      "potions": 8,
+      "minHp": 0.10181311018131102,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.9008186397984886,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 1,
+            "huntcall": 1,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 8,
+          "won": true,
+          "minHp": 0.8346977329974811,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "huntcall": 4,
+            "ward": 2,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 32.75,
+          "won": true,
+          "minHp": 0.6413727959697733,
+          "timeout": false
+        }
+      ],
+      "t": 50.75,
+      "potions": 0,
+      "minHp": 0.6413727959697733,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 19,
+          "won": true,
+          "minHp": 0.7804878048780488,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "spiritward": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.6280487804878049,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 35,
+          "potions": 8,
+          "interruptAttempts": 2,
+          "telegraphs": 8,
+          "skills": {
+            "curse": 4,
+            "bond": 3,
+            "pack": 4,
+            "bolt": 17,
+            "ward": 2,
+            "stun": 2,
+            "spiritward": 2,
+            "drain": 1
+          },
+          "t": 80,
+          "won": true,
+          "minHp": 0.06707317073170732,
+          "timeout": false
+        }
+      ],
+      "t": 119.25,
+      "potions": 8,
+      "minHp": 0.06707317073170732,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.8797797491587641,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8192107678189049,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 33,
+          "potions": 1,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 5,
+            "bolt": 14,
+            "stun": 2,
+            "spiritward": 1
+          },
+          "t": 41.5,
+          "won": true,
+          "minHp": 0.4080758641786479,
+          "timeout": false
+        }
+      ],
+      "t": 64.75,
+      "potions": 1,
+      "minHp": 0.4080758641786479,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 16,
+          "won": true,
+          "minHp": 0.7656309934790947,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.6421173762945915,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 31,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "sig_dragonmaster": 3,
+            "pack": 3,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 4
+          },
+          "t": 45.5,
+          "won": false,
+          "minHp": 0.0003835826620636747,
+          "timeout": false
+        }
+      ],
+      "t": 79.75,
+      "potions": 2,
+      "minHp": 0.0003835826620636747,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8909279778393352,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8109418282548476,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "bond": 3,
+            "sig_dragonmaster": 3,
+            "pack": 4,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 34,
+          "won": true,
+          "minHp": 0.5938365650969529,
+          "timeout": false
+        }
+      ],
+      "t": 53.5,
+      "potions": 0,
+      "minHp": 0.5938365650969529,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.75,
+          "won": true,
+          "minHp": 0.7825685247921158,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "sig_wardenpet": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.6449029873729597,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 33,
+          "potions": 9,
+          "interruptAttempts": 2,
+          "telegraphs": 8,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "bolt": 16,
+            "ward": 2,
+            "stun": 2,
+            "sig_wardenpet": 1,
+            "drain": 2
+          },
+          "t": 82.25,
+          "won": true,
+          "minHp": 0.2774869109947644,
+          "timeout": false
+        }
+      ],
+      "t": 121.25,
+      "potions": 9,
+      "minHp": 0.2774869109947644,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12,
+          "won": true,
+          "minHp": 0.8907119021134594,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8139599555061179,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 30,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "bond": 3,
+            "pack": 5,
+            "bolt": 12,
+            "stun": 2,
+            "sig_wardenpet": 2
+          },
+          "t": 37.5,
+          "won": true,
+          "minHp": 0.4396551724137931,
+          "timeout": false
+        }
+      ],
+      "t": 60.5,
+      "potions": 0,
+      "minHp": 0.4396551724137931,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.7403145377828922,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_soulbinder": 2,
+            "pack": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.616800920598389,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 38,
+          "potions": 5,
+          "interruptAttempts": 2,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "pack": 5,
+            "bolt": 16,
+            "stun": 2,
+            "drain": 5
+          },
+          "t": 66.25,
+          "won": true,
+          "minHp": 0.08362102032988109,
+          "timeout": false
+        }
+      ],
+      "t": 102.75,
+      "potions": 5,
+      "minHp": 0.08362102032988109,
+      "keyConsumed": null
+    },
+    {
+      "id": "glassDungeon",
+      "lv": 80,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8795013850415513,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8109418282548476,
+          "timeout": false
+        },
+        {
+          "enemy": "glassDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "sig_soulbinder": 3,
+            "pack": 4,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 36.75,
+          "won": true,
+          "minHp": 0.5938365650969529,
+          "timeout": false
+        }
+      ],
+      "t": 57.5,
+      "potions": 0,
+      "minHp": 0.5938365650969529,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
