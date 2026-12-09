@@ -1,0 +1,25 @@
+{
+  "checks": 368,
+  "profiles": 45,
+  "scriptCount": 3,
+  "cacheEntries": 343,
+  "changedFiles": {
+    "summoners-v010c-demo.html": {
+      "sha256": "780c67802b186c0c018bf3d7ef6bcc5b9023d906d8c677608cdb64ce5ba58597",
+      "bytes": 597727
+    },
+    "pwa.js": {
+      "sha256": "87f65152fd58c9ae3c966b677de79020111bc984f20f7808ce95667542d49e5d",
+      "bytes": 3899
+    },
+    "index.html": {
+      "sha256": "3d59576da329d4e2a073296cb75d87c1c72c939c4aa86706ff0bd8ad83150680",
+      "bytes": 3713
+    },
+    "sw.js": {
+      "sha256": "afcf7b29d885704dd049d31b9e2e1bfe944e7ed86f9bb4aac2c88849730696c1",
+      "bytes": 48036
+    }
+  },
+  "limits": "core and rendered HTML fragments only; browser/Safari and independent all-resource verification pending"
+}
