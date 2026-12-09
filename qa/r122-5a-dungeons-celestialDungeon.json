@@ -1,0 +1,2302 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14.75,
+          "won": true,
+          "minHp": 0.8074477747502271,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14.5,
+          "won": true,
+          "minHp": 0.6142900393581593,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 44,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "astral": 5,
+            "calamity": 5,
+            "arcane": 7,
+            "ward": 3,
+            "bolt": 13,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 45.25,
+          "won": true,
+          "minHp": 0.405086285195277,
+          "timeout": false
+        }
+      ],
+      "t": 74.5,
+      "potions": 1,
+      "minHp": 0.405086285195277,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8876313662085691,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 9.25,
+          "won": true,
+          "minHp": 0.814874696847211,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "calamity": 3,
+            "arcane": 5,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 29.75,
+          "won": true,
+          "minHp": 0.6445701967124764,
+          "timeout": false
+        }
+      ],
+      "t": 48.5,
+      "potions": 0,
+      "minHp": 0.6445701967124764,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.800990916597853,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "renewal": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.6264794935315167,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 53,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "astral": 7,
+            "arcane": 10,
+            "ward": 4,
+            "curse": 5,
+            "bolt": 18,
+            "stun": 3,
+            "renewal": 3,
+            "drain": 3
+          },
+          "t": 60,
+          "won": true,
+          "minHp": 0.524635287641068,
+          "timeout": false
+        }
+      ],
+      "t": 97.75,
+      "potions": 0,
+      "minHp": 0.524635287641068,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.88265556099951,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8165115139637432,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "astral": 5,
+            "arcane": 7,
+            "bolt": 13,
+            "stun": 2
+          },
+          "t": 40,
+          "won": true,
+          "minHp": 0.6621754042136208,
+          "timeout": false
+        }
+      ],
+      "t": 61.25,
+      "potions": 0,
+      "minHp": 0.6621754042136208,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14.25,
+          "won": true,
+          "minHp": 0.8074477747502271,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 3,
+            "drain": 1
+          },
+          "t": 15.5,
+          "won": true,
+          "minHp": 0.6142900393581593,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 45,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "sig_pyro": 4,
+            "astral": 5,
+            "arcane": 8,
+            "ward": 3,
+            "bolt": 14,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 47,
+          "won": true,
+          "minHp": 0.38994853163790494,
+          "timeout": false
+        }
+      ],
+      "t": 76.75,
+      "potions": 2,
+      "minHp": 0.38994853163790494,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8755052546483427,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.814874696847211,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "sig_pyro": 4,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 38.25,
+          "won": true,
+          "minHp": 0.5688493667475074,
+          "timeout": false
+        }
+      ],
+      "t": 58.5,
+      "potions": 0,
+      "minHp": 0.5688493667475074,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.7938237965485921,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 19.75,
+          "won": true,
+          "minHp": 0.6421435059037239,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 52,
+          "potions": 0,
+          "interruptAttempts": 6,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "astral": 7,
+            "arcane": 9,
+            "bolt": 16,
+            "sig_frostseer": 3,
+            "drain": 5,
+            "stun": 3
+          },
+          "t": 56.5,
+          "won": true,
+          "minHp": 0.5546472903421132,
+          "timeout": false
+        }
+      ],
+      "t": 93.25,
+      "potions": 0,
+      "minHp": 0.5546472903421132,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.8633791430881164,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.814874696847211,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "astral": 5,
+            "arcane": 6,
+            "bolt": 12,
+            "sig_frostseer": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 38,
+          "won": true,
+          "minHp": 0.6445701967124764,
+          "timeout": false
+        }
+      ],
+      "t": 59.5,
+      "potions": 0,
+      "minHp": 0.6445701967124764,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17.5,
+          "won": true,
+          "minHp": 0.7985647117050235,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "sig_bloodsage": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.641672853254145,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 50,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "astral": 6,
+            "arcane": 9,
+            "curse": 5,
+            "bolt": 18,
+            "ward": 4,
+            "stun": 3,
+            "sig_bloodsage": 3,
+            "drain": 2
+          },
+          "t": 55.5,
+          "won": true,
+          "minHp": 0.5909428359317,
+          "timeout": false
+        }
+      ],
+      "t": 92.25,
+      "potions": 0,
+      "minHp": 0.5909428359317,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8907488986784141,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8213656387665198,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 4,
+            "astral": 5,
+            "arcane": 7,
+            "ward": 3,
+            "bolt": 12,
+            "stun": 2
+          },
+          "t": 38.75,
+          "won": true,
+          "minHp": 0.6685022026431718,
+          "timeout": false
+        }
+      ],
+      "t": 60,
+      "potions": 0,
+      "minHp": 0.6685022026431718,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.8139592647789369,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "bastion": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.8027819175360159,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 54,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "onslaught": 6,
+            "cleave": 12,
+            "bolt": 18,
+            "bastion": 3,
+            "stun": 3,
+            "drain": 3
+          },
+          "t": 62.5,
+          "won": true,
+          "minHp": 0.44361649279682064,
+          "timeout": false
+        }
+      ],
+      "t": 97.5,
+      "potions": 0,
+      "minHp": 0.44361649279682064,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8903382710590316,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8069865133760779,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 8,
+            "bolt": 13,
+            "bastion": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 38.5,
+          "won": true,
+          "minHp": 0.6155206721202742,
+          "timeout": false
+        }
+      ],
+      "t": 60.75,
+      "potions": 0,
+      "minHp": 0.6155206721202742,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.8148148148148148,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 13.75,
+          "won": true,
+          "minHp": 0.6296296296296297,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 50,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "onslaught": 6,
+            "frenzy": 6,
+            "cleave": 9,
+            "bolt": 15,
+            "ward": 3,
+            "curse": 4,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 46.75,
+          "won": true,
+          "minHp": 0.3835978835978836,
+          "timeout": false
+        }
+      ],
+      "t": 72.75,
+      "potions": 1,
+      "minHp": 0.3835978835978836,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8864468864468864,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.815803244374673,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "onslaught": 4,
+            "frenzy": 4,
+            "cleave": 7,
+            "bolt": 10,
+            "stun": 2
+          },
+          "t": 32,
+          "won": true,
+          "minHp": 0.6514913657770801,
+          "timeout": false
+        }
+      ],
+      "t": 50.25,
+      "potions": 0,
+      "minHp": 0.6514913657770801,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.7846071619454837,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6173169428113309,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 44,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "sig_assassin": 4,
+            "onslaught": 4,
+            "cleave": 9,
+            "bolt": 15,
+            "ward": 3,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 49,
+          "won": true,
+          "minHp": 0.3054516301443079,
+          "timeout": false
+        }
+      ],
+      "t": 77,
+      "potions": 2,
+      "minHp": 0.3054516301443079,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8860608943862988,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_assassin": 1,
+            "onslaught": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 8.25,
+          "won": true,
+          "minHp": 0.8218363463368221,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 4,
+            "cleave": 7,
+            "ward": 3,
+            "bolt": 12,
+            "stun": 2
+          },
+          "t": 35.5,
+          "won": true,
+          "minHp": 0.6577069457659372,
+          "timeout": false
+        }
+      ],
+      "t": 54.5,
+      "potions": 0,
+      "minHp": 0.6577069457659372,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 1,
+            "sig_templar": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.8116227530164984,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.8116227530164984,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 47,
+          "potions": 5,
+          "interruptAttempts": 3,
+          "telegraphs": 8,
+          "skills": {
+            "sig_templar": 4,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 13,
+            "bolt": 14,
+            "stun": 3,
+            "ward": 2,
+            "drain": 2
+          },
+          "t": 75.25,
+          "won": true,
+          "minHp": 0.17286382664368383,
+          "timeout": false
+        }
+      ],
+      "t": 110.25,
+      "potions": 5,
+      "minHp": 0.17286382664368383,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8912995836072759,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "sig_templar": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8086785009861933,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 39,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "sig_templar": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 8,
+            "bolt": 14,
+            "stun": 2,
+            "ward": 3
+          },
+          "t": 41.5,
+          "won": true,
+          "minHp": 0.7538899846592154,
+          "timeout": false
+        }
+      ],
+      "t": 63.75,
+      "potions": 0,
+      "minHp": 0.7538899846592154,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.8148148148148148,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6296296296296297,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 48,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "onslaught": 6,
+            "sig_ranger": 4,
+            "cleave": 9,
+            "bolt": 15,
+            "ward": 3,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 48.5,
+          "won": true,
+          "minHp": 0.2551440329218107,
+          "timeout": false
+        }
+      ],
+      "t": 76.5,
+      "potions": 1,
+      "minHp": 0.2551440329218107,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8746729461015176,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.815803244374673,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "onslaught": 4,
+            "sig_ranger": 3,
+            "cleave": 7,
+            "bolt": 12,
+            "stun": 2
+          },
+          "t": 35.75,
+          "won": true,
+          "minHp": 0.6514913657770801,
+          "timeout": false
+        }
+      ],
+      "t": 55,
+      "potions": 0,
+      "minHp": 0.6514913657770801,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.8188134687332977,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 1,
+            "pack": 3,
+            "huntcall": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 19.5,
+          "won": true,
+          "minHp": 0.6493853554249065,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 46,
+          "potions": 5,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 4,
+            "bond": 3,
+            "pack": 6,
+            "huntcall": 5,
+            "bolt": 18,
+            "ward": 3,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 69,
+          "won": true,
+          "minHp": 0.24398717263495456,
+          "timeout": false
+        }
+      ],
+      "t": 105.5,
+      "potions": 5,
+      "minHp": 0.24398717263495456,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8860608943862988,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8111322549952427,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 35,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 3,
+            "pack": 5,
+            "huntcall": 4,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 42,
+          "won": true,
+          "minHp": 0.6460513796384396,
+          "timeout": false
+        }
+      ],
+      "t": 63.25,
+      "potions": 0,
+      "minHp": 0.6460513796384396,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.7759023630225915,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "spiritward": 1
+          },
+          "t": 23,
+          "won": true,
+          "minHp": 0.6458062840820566,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 45,
+          "potions": 6,
+          "interruptAttempts": 3,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 21,
+            "stun": 3,
+            "spiritward": 3,
+            "drain": 1
+          },
+          "t": 81.75,
+          "won": true,
+          "minHp": 0.1555440145416775,
+          "timeout": false
+        }
+      ],
+      "t": 124.75,
+      "potions": 6,
+      "minHp": 0.1555440145416775,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.8685001155535013,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.7957014097527155,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 15,
+            "stun": 3,
+            "spiritward": 2
+          },
+          "t": 46.5,
+          "won": true,
+          "minHp": 0.48232031430552347,
+          "timeout": false
+        }
+      ],
+      "t": 74,
+      "potions": 0,
+      "minHp": 0.48232031430552347,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.7998236331569665,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18,
+          "won": true,
+          "minHp": 0.6122868900646679,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 45,
+          "potions": 6,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 4,
+            "bond": 4,
+            "sig_dragonmaster": 4,
+            "pack": 6,
+            "ward": 3,
+            "bolt": 17,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 68,
+          "won": true,
+          "minHp": 0.006466784244562022,
+          "timeout": false
+        }
+      ],
+      "t": 103,
+      "potions": 6,
+      "minHp": 0.006466784244562022,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.8628990057561486,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.815803244374673,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 3,
+            "sig_dragonmaster": 4,
+            "pack": 5,
+            "bolt": 12,
+            "stun": 2
+          },
+          "t": 37.75,
+          "won": true,
+          "minHp": 0.6504447933019362,
+          "timeout": false
+        }
+      ],
+      "t": 59.75,
+      "potions": 0,
+      "minHp": 0.6504447933019362,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20.75,
+          "won": true,
+          "minHp": 0.7865911237016053,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "sig_wardenpet": 1
+          },
+          "t": 22,
+          "won": true,
+          "minHp": 0.6369216241737489,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 43,
+          "potions": 6,
+          "interruptAttempts": 3,
+          "telegraphs": 8,
+          "skills": {
+            "bond": 4,
+            "pack": 6,
+            "bolt": 19,
+            "curse": 4,
+            "ward": 3,
+            "stun": 3,
+            "sig_wardenpet": 2,
+            "drain": 2
+          },
+          "t": 80,
+          "won": true,
+          "minHp": 0.09796978281397545,
+          "timeout": false
+        }
+      ],
+      "t": 122.75,
+      "potions": 6,
+      "minHp": 0.09796978281397545,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.8768648875814247,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8106745114519857,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 16,
+            "stun": 3,
+            "sig_wardenpet": 1
+          },
+          "t": 47.75,
+          "won": true,
+          "minHp": 0.6379491489808783,
+          "timeout": false
+        }
+      ],
+      "t": 74.25,
+      "potions": 0,
+      "minHp": 0.6379491489808783,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 19,
+          "won": true,
+          "minHp": 0.7733686067019401,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 7,
+            "drain": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.6261022927689595,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 46,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "sig_soulbinder": 4,
+            "pack": 6,
+            "bolt": 17,
+            "stun": 3,
+            "drain": 7
+          },
+          "t": 70,
+          "won": true,
+          "minHp": 0.1731334509112287,
+          "timeout": false
+        }
+      ],
+      "t": 109.25,
+      "potions": 2,
+      "minHp": 0.1731334509112287,
+      "keyConsumed": null
+    },
+    {
+      "id": "celestialDungeon",
+      "lv": 100,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.8511250654107797,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.783359497645212,
+          "timeout": false
+        },
+        {
+          "enemy": "celestialDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "pack": 5,
+            "bolt": 14,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 43,
+          "won": true,
+          "minHp": 0.489010989010989,
+          "timeout": false
+        }
+      ],
+      "t": 68,
+      "potions": 0,
+      "minHp": 0.489010989010989,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
