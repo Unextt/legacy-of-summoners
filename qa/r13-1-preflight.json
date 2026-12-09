@@ -1,0 +1,20 @@
+{
+  "build": "R13-V0.13-dev-1",
+  "coreSHA256": "eec5f0a2970977af37dcd38be83e545aece7df5e6f4194e1254a6994030a8ce6",
+  "artSHA256": "1657d1727979cabebc24f6f5f18fb98cb62019b5ec412232223848d62ff1fa47",
+  "coreIdentical": true,
+  "artIdentical": true,
+  "entries": 343,
+  "changes": [
+    {
+      "path": "summoners-v010c-demo.html",
+      "sha256": "7935a49e1526fbb6486ed0eddafff86bfda9f85c0bcdd8b54687a40fa5e6feca",
+      "bytes": 645990
+    },
+    {
+      "path": "pwa.js",
+      "sha256": "dd7102fa654a19bd84a0919442e8130b06bf6d5682a0d5137dc7af8c79a82328",
+      "bytes": 3896
+    }
+  ]
+}
