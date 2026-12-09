@@ -1,0 +1,69 @@
+{
+  "checkedCommit": "0f0cc03e4a8338e51962f5e8a45f71da141db312",
+  "base": "b0338ad9174560bc5cf93599ff975cf1e2cdd381",
+  "exactCandidateD": true,
+  "hashReadback": {
+    "version": "R122-V0.12.2-dev-5b3",
+    "entries": 343,
+    "changed": [
+      {
+        "path": "summoners-v010c-demo.html",
+        "sha256": "548402dc16a878c8122f6a821b3f330f95bed82e14f76c0864903389580aa450",
+        "bytes": 631504
+      },
+      {
+        "path": "pwa.js",
+        "sha256": "38defb14f47c7b94d50bf2556657799477b89422b0a2213fdf31c2f4fbe5a0f7",
+        "bytes": 3901
+      }
+    ],
+    "unchangedBlobAndManifestEntries": 341,
+    "allEntriesSizeMatch": true,
+    "inlineScriptsCompiled": 3
+  },
+  "engineRegression": {
+    "systemsAssertions": 168,
+    "saveChecks": 24,
+    "shortOffline": 15,
+    "extraAssertions": 583,
+    "ordinaryWins": 162,
+    "rareWins": 162,
+    "onlineProfiles": 15,
+    "offlineProfiles": 3,
+    "passiveFarm": 1,
+    "targetedScenarios": 184,
+    "targetedTimeouts": 0,
+    "seed": 4397,
+    "finalBoss": {
+      "outdated": "0/15",
+      "basic": "15/15",
+      "upgraded": "15/15",
+      "developed": "15/15",
+      "medianWinSeconds": [
+        93.75,
+        73,
+        49
+      ]
+    },
+    "hiddenVoid": {
+      "outdated": "0/15",
+      "basic": "4/15",
+      "upgraded": "14/15",
+      "developed": "15/15"
+    },
+    "eternalTrial": {
+      "outdated": "0/15",
+      "basic": "7/15",
+      "upgraded": "15/15",
+      "developed": "15/15"
+    }
+  },
+  "oldSaveFixture": {
+    "gold": 154830,
+    "jp": 284537,
+    "crystals": 417,
+    "version": 9,
+    "baselineVsDIdentical": true
+  },
+  "limits": "Independent simulation used exact candidate core before commit; readback confirmed byte-for-byte identical core. Unchanged binary assets not rehashed; real browser, PWA install/update/offline and historical external saves pending."
+}
