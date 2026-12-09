@@ -1,0 +1,2305 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14.75,
+          "won": true,
+          "minHp": 0.8122760926677812,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14.5,
+          "won": true,
+          "minHp": 0.6073561022211608,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 45,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "astral": 5,
+            "calamity": 5,
+            "arcane": 8,
+            "ward": 3,
+            "bolt": 13,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 46.75,
+          "won": true,
+          "minHp": 0.38213518032003824,
+          "timeout": false
+        }
+      ],
+      "t": 76,
+      "potions": 1,
+      "minHp": 0.38213518032003824,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.884478796741174,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 9.25,
+          "won": true,
+          "minHp": 0.813035303948193,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "calamity": 3,
+            "arcane": 5,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 31,
+          "won": true,
+          "minHp": 0.6467516189680385,
+          "timeout": false
+        }
+      ],
+      "t": 50,
+      "potions": 0,
+      "minHp": 0.6467516189680385,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7928338762214984,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 6,
+            "renewal": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.647557003257329,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 59,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 6,
+            "astral": 7,
+            "arcane": 11,
+            "ward": 4,
+            "bolt": 20,
+            "stun": 4,
+            "renewal": 4,
+            "drain": 3
+          },
+          "t": 64.75,
+          "won": true,
+          "minHp": 0.4783930510314875,
+          "timeout": false
+        }
+      ],
+      "t": 103.5,
+      "potions": 0,
+      "minHp": 0.4783930510314875,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.8733143399810066,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.75,
+          "won": true,
+          "minHp": 0.8191832858499525,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 36,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "astral": 5,
+            "arcane": 7,
+            "bolt": 14,
+            "stun": 2,
+            "renewal": 1
+          },
+          "t": 43,
+          "won": true,
+          "minHp": 0.6376068376068376,
+          "timeout": false
+        }
+      ],
+      "t": 66.25,
+      "potions": 0,
+      "minHp": 0.6376068376068376,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 15.25,
+          "won": true,
+          "minHp": 0.8122760926677812,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 3,
+            "drain": 1
+          },
+          "t": 15.5,
+          "won": true,
+          "minHp": 0.6073561022211608,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 48,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 5,
+            "sig_pyro": 5,
+            "ward": 3,
+            "astral": 5,
+            "arcane": 8,
+            "bolt": 15,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 49.5,
+          "won": true,
+          "minHp": 0.26630045378552664,
+          "timeout": false
+        }
+      ],
+      "t": 80.25,
+      "potions": 2,
+      "minHp": 0.26630045378552664,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8725715479423438,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.813035303948193,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "sig_pyro": 4,
+            "astral": 5,
+            "arcane": 6,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 38.75,
+          "won": true,
+          "minHp": 0.5799039064132024,
+          "timeout": false
+        }
+      ],
+      "t": 59,
+      "potions": 0,
+      "minHp": 0.5799039064132024,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7406257463577741,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.6245521853355624,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 53,
+          "potions": 0,
+          "interruptAttempts": 6,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "astral": 7,
+            "arcane": 9,
+            "bolt": 17,
+            "sig_frostseer": 3,
+            "drain": 5,
+            "stun": 3
+          },
+          "t": 56.25,
+          "won": true,
+          "minHp": 0.5853833293527585,
+          "timeout": false
+        }
+      ],
+      "t": 94,
+      "potions": 0,
+      "minHp": 0.5853833293527585,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.75,
+          "won": true,
+          "minHp": 0.8606642991435137,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.813035303948193,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "astral": 5,
+            "arcane": 6,
+            "bolt": 12,
+            "sig_frostseer": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 38,
+          "won": true,
+          "minHp": 0.6467516189680385,
+          "timeout": false
+        }
+      ],
+      "t": 59.75,
+      "potions": 0,
+      "minHp": 0.6467516189680385,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.7887956275619754,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "sig_bloodsage": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.6220964278742924,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 51,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "astral": 7,
+            "arcane": 9,
+            "curse": 5,
+            "bolt": 18,
+            "ward": 4,
+            "stun": 3,
+            "sig_bloodsage": 3,
+            "drain": 2
+          },
+          "t": 56,
+          "won": true,
+          "minHp": 0.574468085106383,
+          "timeout": false
+        }
+      ],
+      "t": 93.5,
+      "potions": 0,
+      "minHp": 0.574468085106383,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8920949291446133,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8239713163735701,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 4,
+            "astral": 5,
+            "arcane": 7,
+            "ward": 2,
+            "bolt": 13,
+            "stun": 2,
+            "sig_bloodsage": 1
+          },
+          "t": 39.5,
+          "won": true,
+          "minHp": 0.6469182175175004,
+          "timeout": false
+        }
+      ],
+      "t": 60.75,
+      "potions": 0,
+      "minHp": 0.6469182175175004,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7918871252204586,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 6,
+            "bastion": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.7807172251616696,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 61,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "onslaught": 7,
+            "cleave": 13,
+            "bolt": 20,
+            "bastion": 4,
+            "stun": 4,
+            "drain": 3
+          },
+          "t": 63,
+          "won": true,
+          "minHp": 0.5653537135018617,
+          "timeout": false
+        }
+      ],
+      "t": 100.75,
+      "potions": 0,
+      "minHp": 0.5653537135018617,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8721508140531277,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8135389888603256,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 40,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 9,
+            "bolt": 14,
+            "bastion": 3,
+            "stun": 2
+          },
+          "t": 42.5,
+          "won": true,
+          "minHp": 0.7047129391602399,
+          "timeout": false
+        }
+      ],
+      "t": 65.5,
+      "potions": 0,
+      "minHp": 0.7047129391602399,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 13.25,
+          "won": true,
+          "minHp": 0.8191094619666048,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 13.75,
+          "won": true,
+          "minHp": 0.6219851576994434,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 49,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "onslaught": 6,
+            "frenzy": 6,
+            "cleave": 9,
+            "bolt": 14,
+            "ward": 3,
+            "curse": 4,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 47.5,
+          "won": true,
+          "minHp": 0.3747680890538033,
+          "timeout": false
+        }
+      ],
+      "t": 74.5,
+      "potions": 2,
+      "minHp": 0.3747680890538033,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8878296146044625,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.8184584178498986,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "onslaught": 4,
+            "frenzy": 4,
+            "cleave": 7,
+            "bolt": 11,
+            "stun": 2
+          },
+          "t": 34.75,
+          "won": true,
+          "minHp": 0.6578093306288032,
+          "timeout": false
+        }
+      ],
+      "t": 53,
+      "potions": 0,
+      "minHp": 0.6578093306288032,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.8121442125237192,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6337760910815939,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 50,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "sig_assassin": 5,
+            "onslaught": 6,
+            "cleave": 10,
+            "bolt": 16,
+            "ward": 3,
+            "curse": 4,
+            "stun": 3,
+            "drain": 3
+          },
+          "t": 49.25,
+          "won": true,
+          "minHp": 0.3961627661817415,
+          "timeout": false
+        }
+      ],
+      "t": 77.25,
+      "potions": 2,
+      "minHp": 0.3961627661817415,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.887516134980638,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_assassin": 1,
+            "onslaught": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.813940623271252,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 4,
+            "cleave": 7,
+            "bolt": 11,
+            "stun": 2
+          },
+          "t": 34,
+          "won": true,
+          "minHp": 0.6682647980822423,
+          "timeout": false
+        }
+      ],
+      "t": 54.25,
+      "potions": 0,
+      "minHp": 0.6682647980822423,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "sig_templar": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7905982905982906,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 6,
+            "ward": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.7905982905982906,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 55,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "sig_templar": 4,
+            "curse": 5,
+            "onslaught": 6,
+            "cleave": 13,
+            "bolt": 18,
+            "stun": 3,
+            "ward": 3,
+            "drain": 3
+          },
+          "t": 68.5,
+          "won": true,
+          "minHp": 0.1862859362859363,
+          "timeout": false
+        }
+      ],
+      "t": 106.25,
+      "potions": 1,
+      "minHp": 0.1862859362859363,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8732585796805981,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "sig_templar": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8151546041454298,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 40,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "sig_templar": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 9,
+            "bolt": 14,
+            "stun": 2,
+            "ward": 3
+          },
+          "t": 42.75,
+          "won": true,
+          "minHp": 0.7616377845735643,
+          "timeout": false
+        }
+      ],
+      "t": 65.75,
+      "potions": 0,
+      "minHp": 0.7616377845735643,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 15.25,
+          "won": true,
+          "minHp": 0.7764378478664193,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.6219851576994434,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 54,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "onslaught": 6,
+            "sig_ranger": 5,
+            "cleave": 10,
+            "bolt": 16,
+            "stun": 3,
+            "drain": 5
+          },
+          "t": 51.25,
+          "won": true,
+          "minHp": 0.42741187384044527,
+          "timeout": false
+        }
+      ],
+      "t": 83.5,
+      "potions": 1,
+      "minHp": 0.42741187384044527,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8762677484787018,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8184584178498986,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "onslaught": 4,
+            "sig_ranger": 3,
+            "cleave": 7,
+            "bolt": 11,
+            "stun": 2
+          },
+          "t": 32.75,
+          "won": true,
+          "minHp": 0.6578093306288032,
+          "timeout": false
+        }
+      ],
+      "t": 53,
+      "potions": 0,
+      "minHp": 0.6578093306288032,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 3,
+            "huntcall": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.75,
+          "won": true,
+          "minHp": 0.7988614800759013,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "huntcall": 2,
+            "bolt": 7,
+            "drain": 1
+          },
+          "t": 20.5,
+          "won": true,
+          "minHp": 0.6188066624499262,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 55,
+          "potions": 3,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 6,
+            "bond": 4,
+            "pack": 7,
+            "huntcall": 6,
+            "ward": 4,
+            "bolt": 20,
+            "stun": 3,
+            "drain": 5
+          },
+          "t": 66,
+          "won": true,
+          "minHp": 0.345561880666245,
+          "timeout": false
+        }
+      ],
+      "t": 105.25,
+      "potions": 3,
+      "minHp": 0.345561880666245,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8664945602065277,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.813940623271252,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 3,
+            "pack": 5,
+            "huntcall": 5,
+            "bolt": 14,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 43.5,
+          "won": true,
+          "minHp": 0.6376544348146782,
+          "timeout": false
+        }
+      ],
+      "t": 67.75,
+      "potions": 0,
+      "minHp": 0.6376544348146782,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 22,
+          "won": true,
+          "minHp": 0.7689471528062269,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "spiritward": 1
+          },
+          "t": 24.75,
+          "won": true,
+          "minHp": 0.631298648095043,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 57,
+          "potions": 1,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "bond": 6,
+            "pack": 7,
+            "bolt": 24,
+            "stun": 4,
+            "spiritward": 4,
+            "drain": 1
+          },
+          "t": 77,
+          "won": true,
+          "minHp": 0.33224088488324455,
+          "timeout": false
+        }
+      ],
+      "t": 123.75,
+      "potions": 1,
+      "minHp": 0.33224088488324455,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 2,
+            "bolt": 6,
+            "curse": 1
+          },
+          "t": 16,
+          "won": true,
+          "minHp": 0.8459057516574091,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.766529295825121,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 39,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 17,
+            "stun": 3,
+            "spiritward": 2
+          },
+          "t": 52,
+          "won": true,
+          "minHp": 0.638416054470525,
+          "timeout": false
+        }
+      ],
+      "t": 82,
+      "potions": 0,
+      "minHp": 0.638416054470525,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.7481447124304267,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 3,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 20.5,
+          "won": true,
+          "minHp": 0.6354359925788498,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 56,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "bond": 5,
+            "sig_dragonmaster": 5,
+            "pack": 7,
+            "bolt": 20,
+            "stun": 3,
+            "drain": 6
+          },
+          "t": 67,
+          "won": true,
+          "minHp": 0.4007421150278293,
+          "timeout": false
+        }
+      ],
+      "t": 105.75,
+      "potions": 2,
+      "minHp": 0.4007421150278293,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12.5,
+          "won": true,
+          "minHp": 0.8647058823529412,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8184584178498986,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 36,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "sig_dragonmaster": 4,
+            "pack": 5,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 41.5,
+          "won": true,
+          "minHp": 0.6405679513184585,
+          "timeout": false
+        }
+      ],
+      "t": 65.25,
+      "potions": 0,
+      "minHp": 0.6405679513184585,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 21.25,
+          "won": true,
+          "minHp": 0.7772811918063315,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "sig_wardenpet": 1
+          },
+          "t": 23.25,
+          "won": true,
+          "minHp": 0.6182495344506518,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 55,
+          "potions": 1,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "curse": 6,
+            "bond": 6,
+            "pack": 7,
+            "bolt": 22,
+            "ward": 4,
+            "stun": 4,
+            "sig_wardenpet": 3,
+            "drain": 3
+          },
+          "t": 75,
+          "won": true,
+          "minHp": 0.19385474860335195,
+          "timeout": false
+        }
+      ],
+      "t": 119.5,
+      "potions": 1,
+      "minHp": 0.19385474860335195,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 2,
+            "bolt": 6,
+            "curse": 1
+          },
+          "t": 16,
+          "won": true,
+          "minHp": 0.8599120377911712,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8042026388662649,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 16,
+            "stun": 3,
+            "sig_wardenpet": 1
+          },
+          "t": 47.75,
+          "won": true,
+          "minHp": 0.6484769506434273,
+          "timeout": false
+        }
+      ],
+      "t": 76.75,
+      "potions": 0,
+      "minHp": 0.6484769506434273,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.734925788497217,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 7,
+            "drain": 1
+          },
+          "t": 21.25,
+          "won": true,
+          "minHp": 0.6222170686456401,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 55,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "sig_soulbinder": 5,
+            "pack": 8,
+            "bolt": 19,
+            "stun": 4,
+            "drain": 9
+          },
+          "t": 66.25,
+          "won": true,
+          "minHp": 0.44735621521335805,
+          "timeout": false
+        }
+      ],
+      "t": 107.5,
+      "potions": 0,
+      "minHp": 0.44735621521335805,
+      "keyConsumed": null
+    },
+    {
+      "id": "abysslandDungeon",
+      "lv": 120,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 14.5,
+          "won": true,
+          "minHp": 0.8415821501014199,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.7748478701825557,
+          "timeout": false
+        },
+        {
+          "enemy": "abysslandDungeonBoss",
+          "casts": 36,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "pack": 6,
+            "bolt": 16,
+            "stun": 3,
+            "drain": 1
+          },
+          "t": 48,
+          "won": true,
+          "minHp": 0.6298174442190669,
+          "timeout": false
+        }
+      ],
+      "t": 74,
+      "potions": 0,
+      "minHp": 0.6298174442190669,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
