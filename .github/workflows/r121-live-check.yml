@@ -1,0 +1,38 @@
+name: R121 live HTTPS check
+on:
+  push:
+    branches: [qa/r121-final]
+    paths: ['.github/workflows/r121-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 02eabe5287e6bb343c72f563885df852b2188ce6
+      - name: Verify live Pages resources
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,re,urllib.request,urllib.parse,concurrent.futures
+          base='https://unextt.github.io/legacy-of-summoners/'
+          sw=pathlib.Path('sw.js').read_bytes()
+          entries=json.loads(re.search(r'const ENTRIES = (.*?);\n',sw.decode())[1])
+          assert len(entries)==343
+          entries.append(dict(path='sw.js',bytes=len(sw),sha256=hashlib.sha256(sw).hexdigest()))
+          def verify(e):
+              url=base+urllib.parse.quote(e['path'],safe='/')+'?qa=R121RC1'
+              request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'R121-release-integrity-check'})
+              with urllib.request.urlopen(request,timeout=30) as resp:
+                  data=resp.read()
+                  assert resp.status==200 and resp.geturl().startswith(base), (resp.status,resp.geturl())
+                  assert len(data)==e['bytes'] and hashlib.sha256(data).hexdigest()==e['sha256'], (e['path'],len(data),hashlib.sha256(data).hexdigest())
+                  return e['path'],resp.status
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              result=list(pool.map(verify,entries))
+          print('HTTPS verified with certificate validation:',base)
+          print('HTTP 200 and SHA-256 verified:',len(result),'of',len(entries))
+          print('Release: V0.12.1 RC1; no resource mismatches')
+          PY
