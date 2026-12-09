@@ -1,0 +1,293 @@
+{
+  "progression": [],
+  "dungeons": [],
+  "bosses": [
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 3,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "arcane": 1,
+        "bolt": 2
+      },
+      "t": 4.75,
+      "won": true,
+      "minHp": 0.8843683083511777,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 1,
+      "skills": {},
+      "t": 12.25,
+      "won": true,
+      "minHp": 0.5417558886509636,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 2,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "arcane": 1,
+        "bolt": 1
+      },
+      "t": 1.75,
+      "won": true,
+      "minHp": 0.9979423868312757,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 1,
+      "skills": {},
+      "t": 10,
+      "won": true,
+      "minHp": 0.9012345679012346,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 5,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "cleave": 2,
+        "bolt": 2,
+        "curse": 1
+      },
+      "t": 5.25,
+      "won": true,
+      "minHp": 0.8972162740899358,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 1,
+      "skills": {},
+      "t": 12.25,
+      "won": true,
+      "minHp": 0.576017130620985,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 3,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "cleave": 1,
+        "bolt": 2
+      },
+      "t": 4,
+      "won": true,
+      "minHp": 0.9958847736625515,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 1,
+      "skills": {},
+      "t": 9.75,
+      "won": true,
+      "minHp": 0.9012345679012346,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 4,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "bond": 1,
+        "bolt": 2,
+        "curse": 1
+      },
+      "t": 6.5,
+      "won": true,
+      "minHp": 0.8674463937621832,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 1,
+      "skills": {},
+      "t": 12.25,
+      "won": true,
+      "minHp": 0.5984405458089669,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 3,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "bond": 1,
+        "bolt": 2
+      },
+      "t": 4,
+      "won": true,
+      "minHp": 0.9962546816479401,
+      "timeout": false
+    },
+    {
+      "id": "dragon",
+      "lv": 15,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 1,
+      "skills": {},
+      "t": 11,
+      "won": true,
+      "minHp": 0.9082397003745318,
+      "timeout": false
+    }
+  ],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
