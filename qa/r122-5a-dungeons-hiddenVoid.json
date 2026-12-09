@@ -1,0 +1,2316 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 3,
+            "curse": 2,
+            "bolt": 5,
+            "ward": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.7640472312703583,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.6268322475570033,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 65,
+          "potions": 4,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "astral": 7,
+            "calamity": 7,
+            "arcane": 10,
+            "bolt": 19,
+            "stun": 4,
+            "drain": 8
+          },
+          "t": 65.5,
+          "won": true,
+          "minHp": 0.2371742671009772,
+          "timeout": false
+        }
+      ],
+      "t": 100,
+      "potions": 4,
+      "minHp": 0.2371742671009772,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8650568181818182,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8125,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 38,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "astral": 5,
+            "calamity": 4,
+            "arcane": 6,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 38.75,
+          "won": true,
+          "minHp": 0.49272017045454547,
+          "timeout": false
+        }
+      ],
+      "t": 59,
+      "potions": 0,
+      "minHp": 0.49272017045454547,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1,
+            "renewal": 1
+          },
+          "t": 22,
+          "won": true,
+          "minHp": 0.6479733481399222,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 8,
+            "curse": 2,
+            "ward": 1,
+            "renewal": 1
+          },
+          "t": 23.5,
+          "won": true,
+          "minHp": 0.6461225245234129,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 82,
+          "potions": 0,
+          "interruptAttempts": 5,
+          "telegraphs": 9,
+          "skills": {
+            "astral": 10,
+            "arcane": 14,
+            "curse": 7,
+            "bolt": 26,
+            "ward": 5,
+            "stun": 5,
+            "renewal": 6,
+            "drain": 9
+          },
+          "t": 85.75,
+          "won": true,
+          "minHp": 0.48232463446233576,
+          "timeout": false
+        }
+      ],
+      "t": 131.25,
+      "potions": 0,
+      "minHp": 0.48232463446233576,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.848910411622276,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.7801452784503632,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 45,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 4,
+            "curse": 4,
+            "astral": 6,
+            "arcane": 9,
+            "bolt": 16,
+            "stun": 3,
+            "renewal": 3
+          },
+          "t": 51.25,
+          "won": true,
+          "minHp": 0.5719128329297821,
+          "timeout": false
+        }
+      ],
+      "t": 77,
+      "potions": 0,
+      "minHp": 0.5719128329297821,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "astral": 3,
+            "arcane": 3,
+            "curse": 2,
+            "bolt": 5,
+            "ward": 1
+          },
+          "t": 19.5,
+          "won": true,
+          "minHp": 0.757328990228013,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 17.25,
+          "won": true,
+          "minHp": 0.620114006514658,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 71,
+          "potions": 5,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "sig_pyro": 6,
+            "astral": 8,
+            "arcane": 11,
+            "bolt": 21,
+            "stun": 4,
+            "drain": 10
+          },
+          "t": 74.75,
+          "won": true,
+          "minHp": 0.2544788273615635,
+          "timeout": false
+        }
+      ],
+      "t": 111.5,
+      "potions": 5,
+      "minHp": 0.2544788273615635,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8650568181818182,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8125,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 40,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_pyro": 4,
+            "astral": 5,
+            "arcane": 7,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 41,
+          "won": true,
+          "minHp": 0.5374644886363636,
+          "timeout": false
+        }
+      ],
+      "t": 61.25,
+      "potions": 0,
+      "minHp": 0.5374644886363636,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.7422638436482085,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 7,
+            "drain": 1
+          },
+          "t": 21,
+          "won": true,
+          "minHp": 0.6050488599348535,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 77,
+          "potions": 1,
+          "interruptAttempts": 9,
+          "telegraphs": 9,
+          "skills": {
+            "ward": 6,
+            "curse": 7,
+            "astral": 9,
+            "arcane": 13,
+            "bolt": 23,
+            "sig_frostseer": 5,
+            "drain": 10,
+            "stun": 4
+          },
+          "t": 82.75,
+          "won": true,
+          "minHp": 0.3348941368078176,
+          "timeout": false
+        }
+      ],
+      "t": 124,
+      "potions": 1,
+      "minHp": 0.3348941368078176,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.5,
+          "won": true,
+          "minHp": 0.8519176136363636,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.75,
+          "won": true,
+          "minHp": 0.7762784090909091,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 42,
+          "potions": 0,
+          "interruptAttempts": 5,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "astral": 6,
+            "arcane": 8,
+            "bolt": 14,
+            "sig_frostseer": 3,
+            "drain": 2,
+            "stun": 2
+          },
+          "t": 46.5,
+          "won": true,
+          "minHp": 0.5967684659090909,
+          "timeout": false
+        }
+      ],
+      "t": 69.75,
+      "potions": 0,
+      "minHp": 0.5967684659090909,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.7271214642262895,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 6,
+            "sig_bloodsage": 1
+          },
+          "t": 20.5,
+          "won": true,
+          "minHp": 0.6153078202995008,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 73,
+          "potions": 1,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 5,
+            "curse": 7,
+            "astral": 9,
+            "arcane": 13,
+            "bolt": 25,
+            "stun": 4,
+            "sig_bloodsage": 5,
+            "drain": 5
+          },
+          "t": 77.5,
+          "won": true,
+          "minHp": 0.36405990016638934,
+          "timeout": false
+        }
+      ],
+      "t": 118.25,
+      "potions": 1,
+      "minHp": 0.36405990016638934,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12.5,
+          "won": true,
+          "minHp": 0.8749093019881005,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.8104774343346394,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 42,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "astral": 6,
+            "arcane": 8,
+            "bolt": 15,
+            "stun": 3,
+            "sig_bloodsage": 3
+          },
+          "t": 48.25,
+          "won": true,
+          "minHp": 0.6020896821941663,
+          "timeout": false
+        }
+      ],
+      "t": 74.75,
+      "potions": 0,
+      "minHp": 0.6020896821941663,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 3,
+            "cleave": 5,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1,
+            "bastion": 1
+          },
+          "t": 21.75,
+          "won": true,
+          "minHp": 0.7970602973108402,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 22,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "cleave": 5,
+            "bolt": 8,
+            "bastion": 2
+          },
+          "t": 23.25,
+          "won": true,
+          "minHp": 0.784700183731418,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 77,
+          "potions": 2,
+          "interruptAttempts": 4,
+          "telegraphs": 9,
+          "skills": {
+            "ward": 5,
+            "curse": 7,
+            "onslaught": 9,
+            "cleave": 16,
+            "bolt": 25,
+            "bastion": 5,
+            "stun": 4,
+            "drain": 6
+          },
+          "t": 87,
+          "won": true,
+          "minHp": 0.2370135293135126,
+          "timeout": false
+        }
+      ],
+      "t": 132,
+      "potions": 2,
+      "minHp": 0.2370135293135126,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8852148579752367,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8097596504005826,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 49,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 5,
+            "onslaught": 6,
+            "cleave": 10,
+            "bolt": 17,
+            "bastion": 3,
+            "stun": 3,
+            "drain": 2
+          },
+          "t": 50.75,
+          "won": true,
+          "minHp": 0.5137654770575383,
+          "timeout": false
+        }
+      ],
+      "t": 72.75,
+      "potions": 0,
+      "minHp": 0.5137654770575383,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 4,
+            "bolt": 5,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.8090531725637478,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 20,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "frenzy": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.6250247084404033,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 70,
+          "potions": 4,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "onslaught": 8,
+            "frenzy": 8,
+            "cleave": 12,
+            "bolt": 20,
+            "stun": 4,
+            "drain": 8
+          },
+          "t": 66.75,
+          "won": true,
+          "minHp": 0.2547934374382289,
+          "timeout": false
+        }
+      ],
+      "t": 102.25,
+      "potions": 4,
+      "minHp": 0.2547934374382289,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8817241379310344,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8179310344827586,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 42,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "frenzy": 5,
+            "cleave": 7,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 39.5,
+          "won": true,
+          "minHp": 0.5836206896551724,
+          "timeout": false
+        }
+      ],
+      "t": 59.5,
+      "potions": 0,
+      "minHp": 0.5836206896551724,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 5,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.7599281221922731,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.6398921832884097,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 69,
+          "potions": 4,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "sig_assassin": 6,
+            "onslaught": 8,
+            "cleave": 14,
+            "bolt": 20,
+            "stun": 4,
+            "drain": 7
+          },
+          "t": 74.25,
+          "won": true,
+          "minHp": 0.2679245283018868,
+          "timeout": false
+        }
+      ],
+      "t": 109.25,
+      "potions": 4,
+      "minHp": 0.2679245283018868,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.876508384265789,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_assassin": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8185237423601316,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 45,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_assassin": 4,
+            "onslaught": 5,
+            "cleave": 9,
+            "bolt": 14,
+            "stun": 3,
+            "drain": 3
+          },
+          "t": 44.75,
+          "won": true,
+          "minHp": 0.5793762733113932,
+          "timeout": false
+        }
+      ],
+      "t": 65.75,
+      "potions": 0,
+      "minHp": 0.5793762733113932,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 3,
+            "cleave": 5,
+            "bolt": 7,
+            "curse": 2,
+            "sig_templar": 1,
+            "ward": 1
+          },
+          "t": 21.5,
+          "won": true,
+          "minHp": 0.8090743500579566,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 21,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "cleave": 5,
+            "bolt": 8,
+            "ward": 1
+          },
+          "t": 23.25,
+          "won": true,
+          "minHp": 0.7658552740519954,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 67,
+          "potions": 3,
+          "interruptAttempts": 4,
+          "telegraphs": 9,
+          "skills": {
+            "sig_templar": 5,
+            "curse": 6,
+            "onslaught": 8,
+            "cleave": 15,
+            "bolt": 21,
+            "stun": 4,
+            "ward": 4,
+            "drain": 4
+          },
+          "t": 82.75,
+          "won": false,
+          "minHp": 0.00016559032952475575,
+          "timeout": false
+        }
+      ],
+      "t": 127.5,
+      "potions": 3,
+      "minHp": 0.00016559032952475575,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8862093862815884,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "sig_templar": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8114079422382672,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 49,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "sig_templar": 4,
+            "curse": 5,
+            "onslaught": 6,
+            "cleave": 10,
+            "bolt": 17,
+            "stun": 3,
+            "ward": 3,
+            "drain": 1
+          },
+          "t": 51,
+          "won": true,
+          "minHp": 0.5797833935018051,
+          "timeout": false
+        }
+      ],
+      "t": 73,
+      "potions": 0,
+      "minHp": 0.5797833935018051,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.7944257758450287,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18.75,
+          "won": true,
+          "minHp": 0.6103973117216841,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 73,
+          "potions": 4,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "onslaught": 8,
+            "sig_ranger": 6,
+            "cleave": 14,
+            "bolt": 22,
+            "stun": 4,
+            "drain": 8
+          },
+          "t": 71.75,
+          "won": true,
+          "minHp": 0.2547934374382289,
+          "timeout": false
+        }
+      ],
+      "t": 107.5,
+      "potions": 4,
+      "minHp": 0.2547934374382289,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8689655172413793,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8179310344827586,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 42,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "sig_ranger": 4,
+            "cleave": 8,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 41,
+          "won": true,
+          "minHp": 0.5836206896551724,
+          "timeout": false
+        }
+      ],
+      "t": 61.75,
+      "potions": 0,
+      "minHp": 0.5836206896551724,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "huntcall": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 21.25,
+          "won": true,
+          "minHp": 0.7185983827493262,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 21,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "huntcall": 3,
+            "bolt": 8,
+            "drain": 1
+          },
+          "t": 24.25,
+          "won": true,
+          "minHp": 0.6449236298292902,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 71,
+          "potions": 8,
+          "interruptAttempts": 4,
+          "telegraphs": 10,
+          "skills": {
+            "ward": 5,
+            "curse": 7,
+            "bond": 5,
+            "pack": 8,
+            "huntcall": 8,
+            "bolt": 27,
+            "drain": 7,
+            "stun": 4
+          },
+          "t": 92.5,
+          "won": false,
+          "minHp": 0.00017969451931716083,
+          "timeout": false
+        }
+      ],
+      "t": 138,
+      "potions": 8,
+      "minHp": 0.00017969451931716083,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.876508384265789,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 1,
+            "huntcall": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8185237423601316,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 38,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 3,
+            "pack": 5,
+            "huntcall": 4,
+            "bolt": 14,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 42.25,
+          "won": true,
+          "minHp": 0.5740479548660085,
+          "timeout": false
+        }
+      ],
+      "t": 62.5,
+      "potions": 0,
+      "minHp": 0.5740479548660085,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 3,
+            "pack": 3,
+            "bolt": 9,
+            "curse": 2,
+            "ward": 1,
+            "spiritward": 1
+          },
+          "t": 26,
+          "won": true,
+          "minHp": 0.6411733892090099,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 22,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "bolt": 10,
+            "ward": 1,
+            "spiritward": 1
+          },
+          "t": 29,
+          "won": true,
+          "minHp": 0.6242360747337174,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 68,
+          "potions": 7,
+          "interruptAttempts": 4,
+          "telegraphs": 11,
+          "skills": {
+            "curse": 7,
+            "bond": 7,
+            "pack": 9,
+            "bolt": 27,
+            "ward": 5,
+            "stun": 4,
+            "spiritward": 5,
+            "drain": 4
+          },
+          "t": 102,
+          "won": false,
+          "minHp": 0.00017461148943600488,
+          "timeout": false
+        }
+      ],
+      "t": 157,
+      "potions": 7,
+      "minHp": 0.00017461148943600488,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8574474565945781,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.7968321657021017,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 40,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 17,
+            "stun": 3,
+            "spiritward": 3
+          },
+          "t": 50.75,
+          "won": true,
+          "minHp": 0.5785866585440146,
+          "timeout": false
+        }
+      ],
+      "t": 76,
+      "potions": 0,
+      "minHp": 0.5785866585440146,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 3,
+            "bolt": 8,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 23,
+          "won": true,
+          "minHp": 0.6831389602688278,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 21,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 3,
+            "bolt": 8,
+            "drain": 2
+          },
+          "t": 24.25,
+          "won": true,
+          "minHp": 0.601897608222969,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 71,
+          "potions": 6,
+          "interruptAttempts": 4,
+          "telegraphs": 9,
+          "skills": {
+            "curse": 7,
+            "bond": 7,
+            "sig_dragonmaster": 6,
+            "pack": 8,
+            "ward": 5,
+            "bolt": 26,
+            "stun": 4,
+            "drain": 8
+          },
+          "t": 86.5,
+          "won": false,
+          "minHp": 0.000197667523225934,
+          "timeout": false
+        }
+      ],
+      "t": 133.75,
+      "potions": 6,
+      "minHp": 0.000197667523225934,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8689655172413793,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8179310344827586,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 3,
+            "sig_dragonmaster": 4,
+            "pack": 5,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 40,
+          "won": true,
+          "minHp": 0.5777586206896552,
+          "timeout": false
+        }
+      ],
+      "t": 60.25,
+      "potions": 0,
+      "minHp": 0.5777586206896552,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 3,
+            "pack": 3,
+            "bolt": 9,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 26,
+          "won": true,
+          "minHp": 0.6628571428571428,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 22,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "bolt": 9,
+            "sig_wardenpet": 1
+          },
+          "t": 28.5,
+          "won": true,
+          "minHp": 0.6393650793650794,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 64,
+          "potions": 4,
+          "interruptAttempts": 4,
+          "telegraphs": 10,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "bond": 6,
+            "pack": 8,
+            "bolt": 26,
+            "sig_wardenpet": 5,
+            "stun": 4,
+            "drain": 4
+          },
+          "t": 94,
+          "won": false,
+          "minHp": 0.00015873015873015873,
+          "timeout": false
+        }
+      ],
+      "t": 148.5,
+      "potions": 4,
+      "minHp": 0.00015873015873015873,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.8767825003461166,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 12,
+          "won": true,
+          "minHp": 0.8153121971479994,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 38,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 6,
+            "bolt": 16,
+            "stun": 3,
+            "sig_wardenpet": 2
+          },
+          "t": 48,
+          "won": true,
+          "minHp": 0.6203793437629793,
+          "timeout": false
+        }
+      ],
+      "t": 72.25,
+      "potions": 0,
+      "minHp": 0.6203793437629793,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 8,
+            "curse": 2,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 24.75,
+          "won": true,
+          "minHp": 0.6457797983791264,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 20,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 9,
+            "curse": 3,
+            "ward": 2,
+            "drain": 1
+          },
+          "t": 26,
+          "won": true,
+          "minHp": 0.6382684324965409,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 75,
+          "potions": 6,
+          "interruptAttempts": 5,
+          "telegraphs": 10,
+          "skills": {
+            "ward": 6,
+            "curse": 8,
+            "sig_soulbinder": 6,
+            "pack": 11,
+            "bolt": 28,
+            "stun": 5,
+            "drain": 11
+          },
+          "t": 95.75,
+          "won": true,
+          "minHp": 0.2500494168808065,
+          "timeout": false
+        }
+      ],
+      "t": 146.5,
+      "potions": 6,
+      "minHp": 0.2500494168808065,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenVoid",
+      "lv": 145,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8689655172413793,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8179310344827586,
+          "timeout": false
+        },
+        {
+          "enemy": "hiddenVoidBoss",
+          "casts": 37,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "pack": 5,
+            "bolt": 15,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 47,
+          "won": true,
+          "minHp": 0.5777586206896552,
+          "timeout": false
+        }
+      ],
+      "t": 69,
+      "potions": 0,
+      "minHp": 0.5777586206896552,
+      "keyConsumed": true
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
