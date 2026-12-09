@@ -1,0 +1,2304 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14.75,
+          "won": true,
+          "minHp": 0.7708838821490468,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "drain": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.6495667244367418,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 42,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 4,
+            "astral": 5,
+            "calamity": 5,
+            "ward": 3,
+            "arcane": 7,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 43.5,
+          "won": true,
+          "minHp": 0.35736568457539,
+          "timeout": false
+        }
+      ],
+      "t": 71.25,
+      "potions": 2,
+      "minHp": 0.35736568457539,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8870566272557561,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "calamity": 1,
+            "arcane": 1,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 8.25,
+          "won": true,
+          "minHp": 0.814250155569384,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "calamity": 3,
+            "arcane": 5,
+            "bolt": 8,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 30.5,
+          "won": true,
+          "minHp": 0.5765401369010579,
+          "timeout": false
+        }
+      ],
+      "t": 48.25,
+      "potions": 0,
+      "minHp": 0.5765401369010579,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7863220926567916,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "renewal": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.6341002206114088,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 52,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 5,
+            "astral": 7,
+            "arcane": 10,
+            "ward": 4,
+            "bolt": 17,
+            "stun": 3,
+            "renewal": 3,
+            "drain": 3
+          },
+          "t": 58,
+          "won": true,
+          "minHp": 0.46675070910809957,
+          "timeout": false
+        }
+      ],
+      "t": 95.75,
+      "potions": 0,
+      "minHp": 0.46675070910809957,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.882036775106082,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 9,
+          "won": true,
+          "minHp": 0.8158415841584158,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 12,
+            "stun": 2,
+            "renewal": 2
+          },
+          "t": 36.5,
+          "won": true,
+          "minHp": 0.6099009900990099,
+          "timeout": false
+        }
+      ],
+      "t": 56.75,
+      "potions": 0,
+      "minHp": 0.6099009900990099,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 13.75,
+          "won": true,
+          "minHp": 0.8180242634315424,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14.25,
+          "won": true,
+          "minHp": 0.6495667244367418,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 42,
+          "potions": 4,
+          "interruptAttempts": 2,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 4,
+            "sig_pyro": 4,
+            "ward": 2,
+            "astral": 5,
+            "arcane": 6,
+            "bolt": 15,
+            "stun": 2,
+            "drain": 4
+          },
+          "t": 53.75,
+          "won": true,
+          "minHp": 0.14766031195840554,
+          "timeout": false
+        }
+      ],
+      "t": 81.75,
+      "potions": 4,
+      "minHp": 0.14766031195840554,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8870566272557561,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 1,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 8,
+          "won": true,
+          "minHp": 0.814250155569384,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 30,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "sig_pyro": 3,
+            "astral": 4,
+            "arcane": 5,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 29.25,
+          "won": true,
+          "minHp": 0.5961418792781581,
+          "timeout": false
+        }
+      ],
+      "t": 46.75,
+      "potions": 0,
+      "minHp": 0.5961418792781581,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.6967071057192374,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 19.5,
+          "won": true,
+          "minHp": 0.6225303292894281,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 51,
+          "potions": 0,
+          "interruptAttempts": 6,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "astral": 6,
+            "arcane": 9,
+            "bolt": 16,
+            "sig_frostseer": 3,
+            "drain": 5,
+            "stun": 3
+          },
+          "t": 53.75,
+          "won": true,
+          "minHp": 0.5608318890814558,
+          "timeout": false
+        }
+      ],
+      "t": 91.75,
+      "potions": 0,
+      "minHp": 0.5608318890814558,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8870566272557561,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.814250155569384,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 30,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 11,
+            "sig_frostseer": 2,
+            "drain": 1,
+            "stun": 1
+          },
+          "t": 33.75,
+          "won": true,
+          "minHp": 0.6443683883011824,
+          "timeout": false
+        }
+      ],
+      "t": 53.25,
+      "potions": 0,
+      "minHp": 0.6443683883011824,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17.25,
+          "won": true,
+          "minHp": 0.8189801699716713,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "sig_bloodsage": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.6439093484419264,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 46,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "astral": 6,
+            "arcane": 8,
+            "curse": 4,
+            "bolt": 17,
+            "ward": 3,
+            "stun": 3,
+            "sig_bloodsage": 2,
+            "drain": 3
+          },
+          "t": 60.25,
+          "won": true,
+          "minHp": 0.1671388101983003,
+          "timeout": false
+        }
+      ],
+      "t": 95.75,
+      "potions": 1,
+      "minHp": 0.1671388101983003,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8901322482197355,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 8.75,
+          "won": true,
+          "minHp": 0.830620549338759,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 30,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "ward": 2,
+            "bolt": 11,
+            "stun": 2,
+            "sig_bloodsage": 2
+          },
+          "t": 36.75,
+          "won": true,
+          "minHp": 0.4941505595116989,
+          "timeout": false
+        }
+      ],
+      "t": 56.75,
+      "potions": 0,
+      "minHp": 0.4941505595116989,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17.75,
+          "won": true,
+          "minHp": 0.785551763367463,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "bastion": 1
+          },
+          "t": 17.25,
+          "won": true,
+          "minHp": 0.7744596131968146,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 47,
+          "potions": 5,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 12,
+            "bolt": 15,
+            "bastion": 3,
+            "stun": 3,
+            "drain": 2
+          },
+          "t": 71,
+          "won": true,
+          "minHp": 0.24431171786120592,
+          "timeout": false
+        }
+      ],
+      "t": 106,
+      "potions": 5,
+      "minHp": 0.24431171786120592,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8897115139137095,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8200153178452898,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "onslaught": 4,
+            "cleave": 7,
+            "bolt": 12,
+            "ward": 2,
+            "stun": 2,
+            "bastion": 2,
+            "drain": 1
+          },
+          "t": 35.5,
+          "won": true,
+          "minHp": 0.6479448557569568,
+          "timeout": false
+        }
+      ],
+      "t": 56,
+      "potions": 0,
+      "minHp": 0.6479448557569568,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8121844496802424,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 13.75,
+          "won": true,
+          "minHp": 0.6055200269269606,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 46,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "onslaught": 5,
+            "frenzy": 5,
+            "cleave": 9,
+            "bolt": 14,
+            "ward": 3,
+            "stun": 3,
+            "drain": 3
+          },
+          "t": 44,
+          "won": true,
+          "minHp": 0.3752945136317738,
+          "timeout": false
+        }
+      ],
+      "t": 69,
+      "potions": 2,
+      "minHp": 0.3752945136317738,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.25,
+          "won": true,
+          "minHp": 0.8858006042296073,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.8151057401812689,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "onslaught": 3,
+            "frenzy": 3,
+            "cleave": 6,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 27,
+          "won": true,
+          "minHp": 0.6347432024169184,
+          "timeout": false
+        }
+      ],
+      "t": 44.75,
+      "potions": 0,
+      "minHp": 0.6347432024169184,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8182374541003672,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.631578947368421,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 39,
+          "potions": 6,
+          "interruptAttempts": 2,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 4,
+            "cleave": 11,
+            "bolt": 11,
+            "ward": 2,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 64,
+          "won": true,
+          "minHp": 0.14902080783353733,
+          "timeout": false
+        }
+      ],
+      "t": 91,
+      "potions": 6,
+      "minHp": 0.14902080783353733,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8961823674814612,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_assassin": 1,
+            "onslaught": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 8.25,
+          "won": true,
+          "minHp": 0.831914309255699,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 4,
+            "cleave": 6,
+            "ward": 2,
+            "bolt": 10,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 30,
+          "won": true,
+          "minHp": 0.6382861851139797,
+          "timeout": false
+        }
+      ],
+      "t": 48,
+      "potions": 0,
+      "minHp": 0.6382861851139797,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "sig_templar": 1
+          },
+          "t": 17.75,
+          "won": true,
+          "minHp": 0.7829151395545532,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "ward": 1
+          },
+          "t": 17.25,
+          "won": true,
+          "minHp": 0.7829151395545532,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 42,
+          "potions": 7,
+          "interruptAttempts": 2,
+          "telegraphs": 8,
+          "skills": {
+            "sig_templar": 3,
+            "curse": 4,
+            "onslaught": 4,
+            "cleave": 13,
+            "bolt": 12,
+            "stun": 2,
+            "ward": 2,
+            "drain": 2
+          },
+          "t": 78.5,
+          "won": true,
+          "minHp": 0.23597406258810263,
+          "timeout": false
+        }
+      ],
+      "t": 113.5,
+      "potions": 7,
+      "minHp": 0.23597406258810263,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8906605922551253,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8215641609719059,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 35,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 7,
+            "bolt": 12,
+            "sig_templar": 3,
+            "stun": 2,
+            "ward": 2
+          },
+          "t": 37,
+          "won": true,
+          "minHp": 0.7251328777524677,
+          "timeout": false
+        }
+      ],
+      "t": 57.5,
+      "potions": 0,
+      "minHp": 0.7251328777524677,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.8121844496802424,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6055200269269606,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 42,
+          "potions": 4,
+          "interruptAttempts": 2,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "onslaught": 5,
+            "sig_ranger": 4,
+            "cleave": 10,
+            "bolt": 12,
+            "ward": 2,
+            "stun": 2,
+            "drain": 3
+          },
+          "t": 53,
+          "won": true,
+          "minHp": 0.04039044092898014,
+          "timeout": false
+        }
+      ],
+      "t": 81,
+      "potions": 4,
+      "minHp": 0.04039044092898014,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8858006042296073,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.8151057401812689,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "onslaught": 4,
+            "sig_ranger": 3,
+            "cleave": 6,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 28.25,
+          "won": true,
+          "minHp": 0.6347432024169184,
+          "timeout": false
+        }
+      ],
+      "t": 46.5,
+      "potions": 0,
+      "minHp": 0.6347432024169184,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.804467564259486,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18.75,
+          "won": true,
+          "minHp": 0.6153610771113831,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 43,
+          "potions": 7,
+          "interruptAttempts": 3,
+          "telegraphs": 8,
+          "skills": {
+            "curse": 4,
+            "bond": 3,
+            "pack": 5,
+            "huntcall": 5,
+            "ward": 3,
+            "bolt": 17,
+            "stun": 3,
+            "drain": 3
+          },
+          "t": 72.75,
+          "won": true,
+          "minHp": 0.19002447980416157,
+          "timeout": false
+        }
+      ],
+      "t": 108.5,
+      "potions": 7,
+      "minHp": 0.19002447980416157,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8854710244438341,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.810491623180445,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "huntcall": 4,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 35.75,
+          "won": true,
+          "minHp": 0.5940675638560835,
+          "timeout": false
+        }
+      ],
+      "t": 56.75,
+      "potions": 0,
+      "minHp": 0.5940675638560835,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.7859054415700267,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "spiritward": 1
+          },
+          "t": 23.25,
+          "won": true,
+          "minHp": 0.6413916146297948,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 39,
+          "potions": 9,
+          "interruptAttempts": 2,
+          "telegraphs": 9,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "pack": 5,
+            "bolt": 18,
+            "stun": 2,
+            "spiritward": 3
+          },
+          "t": 86,
+          "won": true,
+          "minHp": 0.1543264942016057,
+          "timeout": false
+        }
+      ],
+      "t": 129.25,
+      "potions": 9,
+      "minHp": 0.1543264942016057,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.8678943154523618,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 2,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.8158526821457166,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 33,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "bond": 4,
+            "pack": 5,
+            "bolt": 14,
+            "stun": 2,
+            "spiritward": 2
+          },
+          "t": 41.5,
+          "won": true,
+          "minHp": 0.44835868694955966,
+          "timeout": false
+        }
+      ],
+      "t": 67.25,
+      "potions": 0,
+      "minHp": 0.44835868694955966,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.7512622012790307,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.6334567485695052,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 41,
+          "potions": 5,
+          "interruptAttempts": 2,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "bond": 4,
+            "sig_dragonmaster": 3,
+            "pack": 4,
+            "bolt": 17,
+            "stun": 2,
+            "drain": 4
+          },
+          "t": 65.5,
+          "won": false,
+          "minHp": 0.0003365870077415012,
+          "timeout": false
+        }
+      ],
+      "t": 100.75,
+      "potions": 5,
+      "minHp": 0.0003365870077415012,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.8740181268882176,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8151057401812689,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "bond": 3,
+            "sig_dragonmaster": 3,
+            "pack": 4,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 36.5,
+          "won": true,
+          "minHp": 0.6335347432024169,
+          "timeout": false
+        }
+      ],
+      "t": 57.75,
+      "potions": 0,
+      "minHp": 0.6335347432024169,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.7802702702702703,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 7,
+            "sig_wardenpet": 1
+          },
+          "t": 22,
+          "won": true,
+          "minHp": 0.6497297297297298,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 40,
+          "potions": 7,
+          "interruptAttempts": 2,
+          "telegraphs": 8,
+          "skills": {
+            "curse": 4,
+            "bond": 4,
+            "pack": 4,
+            "bolt": 19,
+            "ward": 3,
+            "stun": 2,
+            "sig_wardenpet": 2,
+            "drain": 2
+          },
+          "t": 82.75,
+          "won": true,
+          "minHp": 0.28945945945945944,
+          "timeout": false
+        }
+      ],
+      "t": 124.75,
+      "potions": 7,
+      "minHp": 0.28945945945945944,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.87627365356623,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8195050946142649,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "bond": 3,
+            "pack": 5,
+            "bolt": 13,
+            "stun": 2,
+            "sig_wardenpet": 2
+          },
+          "t": 39.75,
+          "won": true,
+          "minHp": 0.43328481319747697,
+          "timeout": false
+        }
+      ],
+      "t": 63.75,
+      "potions": 0,
+      "minHp": 0.43328481319747697,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": false,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.75,
+          "won": true,
+          "minHp": 0.7381353079771121,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 20.5,
+          "won": true,
+          "minHp": 0.6203298552675867,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 41,
+          "potions": 4,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "pack": 5,
+            "bolt": 17,
+            "stun": 3,
+            "drain": 5,
+            "bond": 1
+          },
+          "t": 66,
+          "won": false,
+          "minHp": 0.0003365870077415012,
+          "timeout": false
+        }
+      ],
+      "t": 105.25,
+      "potions": 4,
+      "minHp": 0.0003365870077415012,
+      "keyConsumed": null
+    },
+    {
+      "id": "moonlandDungeon",
+      "lv": 90,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12,
+          "won": true,
+          "minHp": 0.8622356495468277,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8151057401812689,
+          "timeout": false
+        },
+        {
+          "enemy": "moonlandDungeonBoss",
+          "casts": 32,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "pack": 5,
+            "bolt": 13,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 39.25,
+          "won": true,
+          "minHp": 0.6335347432024169,
+          "timeout": false
+        }
+      ],
+      "t": 62.25,
+      "potions": 0,
+      "minHp": 0.6335347432024169,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
