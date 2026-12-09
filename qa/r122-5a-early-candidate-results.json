@@ -1,0 +1,964 @@
+{
+  "baseline": {
+    "progression": [
+      {
+        "spec": "chaos",
+        "level": 22,
+        "losses": 0,
+        "battles": 43,
+        "bosses": [
+          {
+            "id": "guard",
+            "t": 5,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          },
+          {
+            "id": "warden",
+            "t": 3.75,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          },
+          {
+            "id": "dragon",
+            "t": 6,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          }
+        ]
+      },
+      {
+        "spec": "guardian",
+        "level": 22,
+        "losses": 0,
+        "battles": 43,
+        "bosses": [
+          {
+            "id": "guard",
+            "t": 5,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          },
+          {
+            "id": "warden",
+            "t": 4.25,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          },
+          {
+            "id": "dragon",
+            "t": 6,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          }
+        ]
+      },
+      {
+        "spec": "beast",
+        "level": 22,
+        "losses": 0,
+        "battles": 43,
+        "bosses": [
+          {
+            "id": "guard",
+            "t": 6,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          },
+          {
+            "id": "warden",
+            "t": 5,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          },
+          {
+            "id": "dragon",
+            "t": 7,
+            "won": true,
+            "telegraphs": 0,
+            "potions": 0
+          }
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "id": "roots",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 8.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "roots",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 5.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "crypt",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 11,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "crypt",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 6.75,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 8.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 3.75,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 6,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 4.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 11.5,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 6,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 7.5,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 6.75,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 7.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 5.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 12,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 7.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 9.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 6.75,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 9.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 6,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 13.5,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 9,
+        "won": true,
+        "telegraphs": 0
+      }
+    ],
+    "rare": [
+      {
+        "enemy": "rat",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 2.25,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 2.25,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 2.25,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 1.75,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 4,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 4,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 1,
+        "won": true
+      }
+    ]
+  },
+  "candidate": {
+    "progression": [
+      {
+        "spec": "chaos",
+        "level": 22,
+        "losses": 0,
+        "battles": 43,
+        "bosses": [
+          {
+            "id": "guard",
+            "t": 12,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          },
+          {
+            "id": "warden",
+            "t": 12.75,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          },
+          {
+            "id": "dragon",
+            "t": 13,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          }
+        ]
+      },
+      {
+        "spec": "guardian",
+        "level": 22,
+        "losses": 0,
+        "battles": 43,
+        "bosses": [
+          {
+            "id": "guard",
+            "t": 12.75,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          },
+          {
+            "id": "warden",
+            "t": 11,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          },
+          {
+            "id": "dragon",
+            "t": 12,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          }
+        ]
+      },
+      {
+        "spec": "beast",
+        "level": 22,
+        "losses": 0,
+        "battles": 43,
+        "bosses": [
+          {
+            "id": "guard",
+            "t": 13,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          },
+          {
+            "id": "warden",
+            "t": 12.25,
+            "won": true,
+            "telegraphs": 1,
+            "potions": 0
+          },
+          {
+            "id": "dragon",
+            "t": 16.25,
+            "won": true,
+            "telegraphs": 2,
+            "potions": 0
+          }
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "id": "roots",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 15.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "roots",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 8.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "crypt",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 23,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "crypt",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 13.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "ash",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 14.75,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "ash",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 9,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 13.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "ash",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 7.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "ash",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 23.5,
+        "won": true,
+        "telegraphs": 2
+      },
+      {
+        "id": "ash",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 13.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 16,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 9.75,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 16.5,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 8.25,
+        "won": true,
+        "telegraphs": 0
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 21,
+        "won": true,
+        "telegraphs": 2
+      },
+      {
+        "id": "hiddenCrypt",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 13.25,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 20.5,
+        "won": true,
+        "telegraphs": 2
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 12,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 19,
+        "won": true,
+        "telegraphs": 2
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 12,
+        "won": true,
+        "telegraphs": 1
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 28.5,
+        "won": true,
+        "telegraphs": 2
+      },
+      {
+        "id": "hiddenAsh",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 19,
+        "won": true,
+        "telegraphs": 2
+      }
+    ],
+    "rare": [
+      {
+        "enemy": "rat",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 1,
+        "won": true
+      },
+      {
+        "enemy": "rat",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 0.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 2,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 2.25,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "wolf",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 2.25,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 6.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 6.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 6.75,
+        "won": true
+      },
+      {
+        "enemy": "skel",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 3.75,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 8,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 5,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 8,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 5,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 8,
+        "won": true
+      },
+      {
+        "enemy": "shade",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 5,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "basic",
+        "spec": "chaos",
+        "t": 6,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "developed",
+        "spec": "chaos",
+        "t": 2,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "basic",
+        "spec": "guardian",
+        "t": 7,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "developed",
+        "spec": "guardian",
+        "t": 4,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "basic",
+        "spec": "beast",
+        "t": 7,
+        "won": true
+      },
+      {
+        "enemy": "golem",
+        "quality": "developed",
+        "spec": "beast",
+        "t": 4,
+        "won": true
+      }
+    ]
+  }
+}
