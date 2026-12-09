@@ -39,3 +39,15 @@ All 15 reached level 150, 0 losses, 149 level-transition load checks each, all 1
 ## 4. Decision and remaining work
 
 Keep candidate C and stronger gear-tier matrix under review; do not merge the softer experiment, do not overwrite concurrent QA work. This independent report does not replace the other R122.5b.1 matrices. Candidate C full dungeon/boss/rare and extra-system regression beyond existing recorded matrices, real browser/PWA/physical Safari, actual save imports and meaningful playtest remain outside this report. All changes in this report are QA documentation only.
+
+## 5. Subsequent full core regression of candidate C
+
+Using the same pinned candidate C and R122.5a harness, independently executed all dungeon/world boss fixtures and all extra/system checks. In the extra harness only the expected elite HP formula was updated to 5/3.1; the rest estimator was updated as in section 2.
+
+- Dungeons: 270/340 total, 100/170 basic, 170/170 developed. Medians of successful runs 101s basic and 63.75s developed. Per dungeon total wins/attempts: roots 2/2, crypt 1/2, ash 6/6, hiddenCrypt 6/6, hiddenAsh 6/6, mistDungeon 6/6, ironDungeon 6/6, frostDungeon 6/6, starDungeon 30/30, sunlandDungeon 28/30, glassDungeon 15/30, moonlandDungeon 18/30, celestialDungeon 19/30, abysslandDungeon 24/30, voidlandDungeon 27/30, eternalDungeon 29/30, hiddenVoid 19/30, eternalTrial 22/30. No developed losses. Crypt's basic fixture and glassDungeon's zero basic wins warrant review; the difference between basic and developed is substantial and not itself a defect.
+- World bosses: 544 scenarios, 272/272 tactical (136/136 basic, 136/136 developed), 36/272 autoattack+potions. Candidate C therefore keeps the progression gates passable for prepared players and sharply reduces passive victories.
+- Rare encounters: 162/162; early medians 8.25s basic, 5s developed.
+- Systems: 168 assertions, 24 save cases (15 V9 profiles and 9 synthetic old versions), 15 short offline runs; 583 extra assertions, 15 online 300s runs (410 wins total), full offline 7200s each for chaos/guardian/beast, 464/441/544 wins, gold 560432/543008/672272, JP 268636/255434/314556, market cap 86400s and passive farm 120min. No changes to the game or PWA.
+- Note: these are candidate C results, not the later isolated-factor tests. One deterministic seed per baseline fixture, not all builds/races. Actual browser/PWA/physical Safari and actual save imports remain outside this audit.
+
+This section supersedes the pending core-regression items of section 4. Candidate C is not automatically approved or installed; parallel R122.5b.2 checkpoint remains authoritative for further calibration.
