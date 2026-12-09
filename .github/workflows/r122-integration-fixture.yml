@@ -1,0 +1,31 @@
+name: R122 integration fixture
+on:
+  push:
+    branches: [qa/r122-integration]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,re,zipfile
+          root=pathlib.Path('.')
+          entries=json.loads(re.search(r'const ENTRIES = (.*?);\n', (root/'sw.js').read_text())[1])
+          assert len(entries)==343
+          for e in entries:
+              b=(root/e['path']).read_bytes()
+              assert len(b)==e['bytes'] and hashlib.sha256(b).hexdigest()==e['sha256'],e['path']
+          with zipfile.ZipFile('r122-fixture.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in ['index.html','summoners-v010c-demo.html','pwa.js','sw.js']:
+                  z.write(p)
+          print('Verified 343 resources')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r122-fixture
+          path: r122-fixture.zip
+          retention-days: 1
