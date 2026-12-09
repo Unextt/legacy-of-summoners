@@ -1,0 +1,142 @@
+{
+  "base": "e3ac4f82eb79086e35088207747ab85fdf28b40e",
+  "variant": "D",
+  "scope": "all 15 actual final boss progression save round-trips, not historical external exports",
+  "result": [
+    {
+      "spec": "chaos",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 139547,
+      "jp": 285412
+    },
+    {
+      "spec": "guardian",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 159697,
+      "jp": 285304
+    },
+    {
+      "spec": "dragonmaster",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 212545,
+      "jp": 285515
+    },
+    {
+      "spec": "oracle",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 138415,
+      "jp": 285716
+    },
+    {
+      "spec": "pyro",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 185453,
+      "jp": 285777
+    },
+    {
+      "spec": "frostseer",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 169470,
+      "jp": 285731
+    },
+    {
+      "spec": "bloodsage",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 200251,
+      "jp": 285508
+    },
+    {
+      "spec": "ravager",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 157210,
+      "jp": 285399
+    },
+    {
+      "spec": "assassin",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 178193,
+      "jp": 285677
+    },
+    {
+      "spec": "templar",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 168721,
+      "jp": 285864
+    },
+    {
+      "spec": "ranger",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 150598,
+      "jp": 285404
+    },
+    {
+      "spec": "beast",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 139816,
+      "jp": 285598
+    },
+    {
+      "spec": "spirit",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 216859,
+      "jp": 285422
+    },
+    {
+      "spec": "wardenpet",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 148171,
+      "jp": 285341
+    },
+    {
+      "spec": "soulbinder",
+      "before": [],
+      "after": [],
+      "level": 150,
+      "bosses": 14,
+      "gold": 165381,
+      "jp": 285379
+    }
+  ]
+}
