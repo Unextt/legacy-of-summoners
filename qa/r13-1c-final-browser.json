@@ -1,0 +1,407 @@
+{
+  "run": 48416698359,
+  "qaCommit": "70bb795b6af68537827f1014d71133c5b95e8736",
+  "build": "R13-V0.13-dev-1c",
+  "jobs": [
+    {
+      "job": "browser (webkit)",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 343
+          }
+        },
+        {
+          "name": "320 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "320 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 480,
+              "contentHeight": 478,
+              "first": 534.125,
+              "last": 1012.125,
+              "top": 533.125,
+              "bottom": 1013.125,
+              "bodyScroll": 1162,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 493,
+              "contentHeight": 491,
+              "first": 418.125,
+              "last": 909.125,
+              "top": 417.125,
+              "bottom": 910.125,
+              "bodyScroll": 1059,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "393 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 454,
+              "contentHeight": 452,
+              "first": 534.125,
+              "last": 986.125,
+              "top": 533.125,
+              "bottom": 987.125,
+              "bodyScroll": 1120,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 454,
+              "contentHeight": 452,
+              "first": 402.125,
+              "last": 854.125,
+              "top": 401.125,
+              "bottom": 855.125,
+              "bodyScroll": 988,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "430 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 454,
+              "contentHeight": 452,
+              "first": 518.125,
+              "last": 970.125,
+              "top": 517.125,
+              "bottom": 971.125,
+              "bodyScroll": 1088,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 454,
+              "contentHeight": 452,
+              "first": 402.125,
+              "last": 854.125,
+              "top": 401.125,
+              "bottom": 855.125,
+              "bodyScroll": 988,
+              "bodyClient": 735
+            }
+          }
+        }
+      ]
+    },
+    {
+      "job": "browser (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 343
+          }
+        },
+        {
+          "name": "320 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "320 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 492.75,
+              "contentHeight": 491,
+              "first": 536.515625,
+              "last": 1027.265625,
+              "top": 535.515625,
+              "bottom": 1028.265625,
+              "bodyScroll": 1183,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 506.5,
+              "contentHeight": 505,
+              "first": 421.3125,
+              "last": 925.8125,
+              "top": 420.3125,
+              "bottom": 926.8125,
+              "bodyScroll": 1082,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "393 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 465.25,
+              "contentHeight": 463,
+              "first": 536.515625,
+              "last": 999.765625,
+              "top": 535.515625,
+              "bottom": 1000.765625,
+              "bodyScroll": 1139,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 465.25,
+              "contentHeight": 463,
+              "first": 404.515625,
+              "last": 867.765625,
+              "top": 403.515625,
+              "bottom": 868.765625,
+              "bodyScroll": 1007,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "430 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 465.25,
+              "contentHeight": 463,
+              "first": 519.71875,
+              "last": 982.96875,
+              "top": 518.71875,
+              "bottom": 983.96875,
+              "bodyScroll": 1105,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 465.25,
+              "contentHeight": 463,
+              "first": 404.515625,
+              "last": 867.765625,
+              "top": 403.515625,
+              "bottom": 868.765625,
+              "bodyScroll": 1007,
+              "bodyClient": 735
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
