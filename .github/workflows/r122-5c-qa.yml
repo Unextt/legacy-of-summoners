@@ -1,4 +1,4 @@
-name: R122.5c isolated browser acceptance
+name: R122.5c focused PWA recheck
 on:
   push:
     branches:
@@ -6,9 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  pwa:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,10 +22,11 @@ jobs:
           node-version: '22'
       - run: git worktree add --detach ../r122-pre-D b0338ad9174560bc5cf93599ff975cf1e2cdd381
       - run: npm install --no-save playwright@1.51.1
-      - run: npx playwright install --with-deps chromium webkit
-      - run: node qa/r122-5c-browser.cjs ../r122-pre-D qa-artifacts
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: node qa/r122-5c-pwa-recheck.cjs ../r122-pre-D ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r122-5c-browser-results
+          name: r122-5c-pwa-${{ matrix.engine }}
           path: qa-artifacts/
