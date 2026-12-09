@@ -1,0 +1,313 @@
+{
+  "progression": [],
+  "dungeons": [],
+  "bosses": [
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 24,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 3,
+      "skills": {
+        "arcane": 5,
+        "bolt": 9,
+        "ward": 2,
+        "curse": 3,
+        "stun": 2,
+        "drain": 3
+      },
+      "t": 29.5,
+      "won": true,
+      "minHp": 0.49925705794947994,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 12,
+      "interruptAttempts": 0,
+      "telegraphs": 7,
+      "skills": {},
+      "t": 68.5,
+      "won": true,
+      "minHp": 0.17979197622585438,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 14,
+      "potions": 0,
+      "interruptAttempts": 1,
+      "telegraphs": 2,
+      "skills": {
+        "arcane": 4,
+        "bolt": 6,
+        "curse": 1,
+        "stun": 1,
+        "ward": 1,
+        "drain": 1
+      },
+      "t": 19.25,
+      "won": true,
+      "minHp": 0.5063291139240507,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 6,
+      "interruptAttempts": 0,
+      "telegraphs": 6,
+      "skills": {},
+      "t": 59.75,
+      "won": true,
+      "minHp": 0.2489451476793249,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 25,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 3,
+      "skills": {
+        "cleave": 6,
+        "bolt": 10,
+        "curse": 3,
+        "ward": 2,
+        "stun": 2,
+        "drain": 2
+      },
+      "t": 28.5,
+      "won": true,
+      "minHp": 0.48773448773448774,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 11,
+      "interruptAttempts": 0,
+      "telegraphs": 7,
+      "skills": {},
+      "t": 68.5,
+      "won": true,
+      "minHp": 0.22077922077922077,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 16,
+      "potions": 0,
+      "interruptAttempts": 1,
+      "telegraphs": 2,
+      "skills": {
+        "cleave": 5,
+        "bolt": 7,
+        "curse": 2,
+        "stun": 1,
+        "ward": 1
+      },
+      "t": 20.25,
+      "won": true,
+      "minHp": 0.7827868852459017,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 6,
+      "interruptAttempts": 0,
+      "telegraphs": 6,
+      "skills": {},
+      "t": 59.75,
+      "won": true,
+      "minHp": 0.29918032786885246,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 25,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 4,
+      "skills": {
+        "bond": 3,
+        "bolt": 12,
+        "curse": 3,
+        "ward": 2,
+        "stun": 2,
+        "drain": 3
+      },
+      "t": 35.25,
+      "won": true,
+      "minHp": 0.4810810810810811,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 11,
+      "interruptAttempts": 0,
+      "telegraphs": 7,
+      "skills": {},
+      "t": 70,
+      "won": true,
+      "minHp": 0.13108108108108107,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 18,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 3,
+      "skills": {
+        "bond": 3,
+        "bolt": 10,
+        "curse": 2,
+        "stun": 2,
+        "ward": 1
+      },
+      "t": 28,
+      "won": true,
+      "minHp": 0.6982097186700768,
+      "timeout": false
+    },
+    {
+      "id": "mistking",
+      "lv": 22,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 6,
+      "interruptAttempts": 0,
+      "telegraphs": 6,
+      "skills": {},
+      "t": 61,
+      "won": true,
+      "minHp": 0.3887468030690537,
+      "timeout": false
+    }
+  ],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
