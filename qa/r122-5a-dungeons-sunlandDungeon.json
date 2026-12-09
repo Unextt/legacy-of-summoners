@@ -1,0 +1,2197 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "calamity": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.8181818181818182,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 1,
+            "calamity": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.645021645021645,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 36,
+          "potions": 2,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "calamity": 5,
+            "arcane": 7,
+            "curse": 4,
+            "bolt": 13,
+            "ward": 3,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 42.5,
+          "won": true,
+          "minHp": 0.4069264069264069,
+          "timeout": false
+        }
+      ],
+      "t": 68.25,
+      "potions": 2,
+      "minHp": 0.4069264069264069,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 9,
+          "won": true,
+          "minHp": 0.898861646234676,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2
+          },
+          "t": 8.75,
+          "won": true,
+          "minHp": 0.8358143607705779,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 25,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "calamity": 3,
+            "arcane": 5,
+            "bolt": 9,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 30.25,
+          "won": true,
+          "minHp": 0.6414185639229422,
+          "timeout": false
+        }
+      ],
+      "t": 48,
+      "potions": 0,
+      "minHp": 0.6414185639229422,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.8022747156605424,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "arcane": 3,
+            "bolt": 6,
+            "renewal": 1
+          },
+          "t": 17.75,
+          "won": true,
+          "minHp": 0.6465441819772528,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 48,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "arcane": 10,
+            "bolt": 20,
+            "curse": 5,
+            "ward": 4,
+            "stun": 3,
+            "renewal": 3,
+            "drain": 3
+          },
+          "t": 60,
+          "won": true,
+          "minHp": 0.5139982502187227,
+          "timeout": false
+        }
+      ],
+      "t": 94.75,
+      "potions": 0,
+      "minHp": 0.5139982502187227,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.75,
+          "won": true,
+          "minHp": 0.8853503184713376,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "arcane": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8184713375796179,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "arcane": 7,
+            "bolt": 12,
+            "stun": 2,
+            "renewal": 2
+          },
+          "t": 37.75,
+          "won": true,
+          "minHp": 0.6293789808917197,
+          "timeout": false
+        }
+      ],
+      "t": 60.75,
+      "potions": 0,
+      "minHp": 0.6293789808917197,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.8181818181818182,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_pyro": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 15.75,
+          "won": true,
+          "minHp": 0.645021645021645,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 38,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "sig_pyro": 4,
+            "arcane": 7,
+            "bolt": 14,
+            "ward": 3,
+            "stun": 3,
+            "drain": 3
+          },
+          "t": 51,
+          "won": true,
+          "minHp": 0.32852332852332855,
+          "timeout": false
+        }
+      ],
+      "t": 80.75,
+      "potions": 2,
+      "minHp": 0.32852332852332855,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "arcane": 2,
+            "bolt": 3
+          },
+          "t": 8.75,
+          "won": true,
+          "minHp": 0.9133099824868651,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "arcane": 2,
+            "curse": 1,
+            "bolt": 2
+          },
+          "t": 7.75,
+          "won": true,
+          "minHp": 0.8463222416812609,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_pyro": 3,
+            "arcane": 5,
+            "bolt": 10,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 31.5,
+          "won": true,
+          "minHp": 0.4956217162872154,
+          "timeout": false
+        }
+      ],
+      "t": 48,
+      "potions": 0,
+      "minHp": 0.4956217162872154,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.8181818181818182,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 16,
+          "won": true,
+          "minHp": 0.645021645021645,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 43,
+          "potions": 0,
+          "interruptAttempts": 5,
+          "telegraphs": 6,
+          "skills": {
+            "arcane": 9,
+            "bolt": 16,
+            "ward": 4,
+            "curse": 5,
+            "sig_frostseer": 3,
+            "drain": 4,
+            "stun": 2
+          },
+          "t": 51.75,
+          "won": true,
+          "minHp": 0.6137566137566137,
+          "timeout": false
+        }
+      ],
+      "t": 84.75,
+      "potions": 0,
+      "minHp": 0.6137566137566137,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.888353765323993,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8147985989492119,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "arcane": 6,
+            "bolt": 11,
+            "sig_frostseer": 2,
+            "drain": 1,
+            "stun": 1
+          },
+          "t": 33.5,
+          "won": true,
+          "minHp": 0.6352889667250438,
+          "timeout": false
+        }
+      ],
+      "t": 54.75,
+      "potions": 0,
+      "minHp": 0.6352889667250438,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 16.75,
+          "won": true,
+          "minHp": 0.7919779787652379,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "sig_bloodsage": 1
+          },
+          "t": 16,
+          "won": true,
+          "minHp": 0.642548171451042,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 41,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "arcane": 9,
+            "bolt": 18,
+            "curse": 4,
+            "ward": 3,
+            "stun": 3,
+            "sig_bloodsage": 3,
+            "drain": 1
+          },
+          "t": 54,
+          "won": true,
+          "minHp": 0.42351553283523397,
+          "timeout": false
+        }
+      ],
+      "t": 86.75,
+      "potions": 1,
+      "minHp": 0.42351553283523397,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 4
+          },
+          "t": 10.75,
+          "won": true,
+          "minHp": 0.905511811023622,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 8,
+          "won": true,
+          "minHp": 0.8507516105941303,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "arcane": 6,
+            "bolt": 12,
+            "ward": 2,
+            "stun": 2,
+            "sig_bloodsage": 1
+          },
+          "t": 36,
+          "won": true,
+          "minHp": 0.6012884753042234,
+          "timeout": false
+        }
+      ],
+      "t": 54.75,
+      "potions": 0,
+      "minHp": 0.6012884753042234,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.8011049723756906,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "bastion": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.7916337805840569,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 48,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "cleave": 11,
+            "bolt": 19,
+            "bastion": 4,
+            "stun": 3,
+            "drain": 2
+          },
+          "t": 57.5,
+          "won": true,
+          "minHp": 0.5947119179163378,
+          "timeout": false
+        }
+      ],
+      "t": 92,
+      "potions": 0,
+      "minHp": 0.5947119179163378,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 3,
+            "bolt": 4
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.9051724137931034,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8415948275862069,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "cleave": 7,
+            "bolt": 12,
+            "ward": 2,
+            "stun": 2,
+            "bastion": 2,
+            "drain": 1
+          },
+          "t": 36,
+          "won": true,
+          "minHp": 0.6296695402298851,
+          "timeout": false
+        }
+      ],
+      "t": 56.25,
+      "potions": 0,
+      "minHp": 0.6296695402298851,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.7907519850537132,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 13.75,
+          "won": true,
+          "minHp": 0.6263428304530593,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 41,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "frenzy": 5,
+            "cleave": 9,
+            "bolt": 13,
+            "ward": 3,
+            "curse": 4,
+            "stun": 2,
+            "drain": 5
+          },
+          "t": 42.25,
+          "won": true,
+          "minHp": 0.4703409621672116,
+          "timeout": false
+        }
+      ],
+      "t": 69,
+      "potions": 0,
+      "minHp": 0.4703409621672116,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "frenzy": 2,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 9.25,
+          "won": true,
+          "minHp": 0.9017857142857143,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 6.25,
+          "won": true,
+          "minHp": 0.8571428571428571,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 28,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "frenzy": 4,
+            "cleave": 6,
+            "bolt": 10,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 29.5,
+          "won": true,
+          "minHp": 0.5612244897959183,
+          "timeout": false
+        }
+      ],
+      "t": 45,
+      "potions": 0,
+      "minHp": 0.5612244897959183,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.8114649681528663,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_assassin": 2,
+            "cleave": 3,
+            "bolt": 5
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6535031847133758,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 38,
+          "potions": 3,
+          "interruptAttempts": 2,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_assassin": 3,
+            "cleave": 9,
+            "bolt": 13,
+            "drain": 4,
+            "stun": 2
+          },
+          "t": 56,
+          "won": true,
+          "minHp": 0.26199575371549894,
+          "timeout": false
+        }
+      ],
+      "t": 83.5,
+      "potions": 3,
+      "minHp": 0.26199575371549894,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.9234634712021647,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7.25,
+          "won": true,
+          "minHp": 0.8701198299188249,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 28,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "cleave": 7,
+            "bolt": 10,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 31.75,
+          "won": true,
+          "minHp": 0.6401236954000773,
+          "timeout": false
+        }
+      ],
+      "t": 47.5,
+      "potions": 0,
+      "minHp": 0.6401236954000773,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 1,
+            "sig_templar": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.7949921752738655,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "cleave": 4,
+            "bolt": 6,
+            "ward": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.7949921752738655,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 42,
+          "potions": 3,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "sig_templar": 3,
+            "curse": 4,
+            "cleave": 12,
+            "bolt": 16,
+            "stun": 3,
+            "ward": 3,
+            "drain": 1
+          },
+          "t": 65,
+          "won": true,
+          "minHp": 0.27582159624413144,
+          "timeout": false
+        }
+      ],
+      "t": 99.5,
+      "potions": 3,
+      "minHp": 0.27582159624413144,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 3,
+            "bolt": 4
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.905982905982906,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.842948717948718,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "cleave": 7,
+            "bolt": 12,
+            "sig_templar": 3,
+            "stun": 2,
+            "ward": 2
+          },
+          "t": 34.5,
+          "won": true,
+          "minHp": 0.8066239316239316,
+          "timeout": false
+        }
+      ],
+      "t": 54.75,
+      "potions": 0,
+      "minHp": 0.8066239316239316,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 13.5,
+          "won": true,
+          "minHp": 0.7907519850537132,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 14.75,
+          "won": true,
+          "minHp": 0.6263428304530593,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 41,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "sig_ranger": 4,
+            "cleave": 10,
+            "bolt": 13,
+            "ward": 3,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 51,
+          "won": true,
+          "minHp": 0.34469873890705277,
+          "timeout": false
+        }
+      ],
+      "t": 79.25,
+      "potions": 1,
+      "minHp": 0.34469873890705277,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.9158163265306123,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7.25,
+          "won": true,
+          "minHp": 0.8571428571428571,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 28,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_ranger": 3,
+            "cleave": 7,
+            "bolt": 10,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 31.75,
+          "won": true,
+          "minHp": 0.5612244897959183,
+          "timeout": false
+        }
+      ],
+      "t": 47.5,
+      "potions": 0,
+      "minHp": 0.5612244897959183,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "huntcall": 2,
+            "bolt": 6,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.8182590233545648,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 1,
+            "huntcall": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.6467091295116772,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 43,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "bond": 4,
+            "huntcall": 6,
+            "bolt": 16,
+            "curse": 5,
+            "ward": 4,
+            "stun": 3,
+            "drain": 5
+          },
+          "t": 53,
+          "won": true,
+          "minHp": 0.5040339702760085,
+          "timeout": false
+        }
+      ],
+      "t": 86.25,
+      "potions": 0,
+      "minHp": 0.5040339702760085,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "huntcall": 1,
+            "bolt": 4
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8979512949362196,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "huntcall": 1,
+            "bolt": 3
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.833011209895632,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "huntcall": 4,
+            "bolt": 11,
+            "ward": 2,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 32.5,
+          "won": true,
+          "minHp": 0.5241592578275995,
+          "timeout": false
+        }
+      ],
+      "t": 52.75,
+      "potions": 0,
+      "minHp": 0.5241592578275995,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 19,
+          "won": true,
+          "minHp": 0.8118811881188119,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "bolt": 7,
+            "spiritward": 1
+          },
+          "t": 19.75,
+          "won": true,
+          "minHp": 0.6435643564356436,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 47,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 6,
+            "bond": 6,
+            "bolt": 23,
+            "ward": 4,
+            "stun": 4,
+            "spiritward": 4
+          },
+          "t": 67.5,
+          "won": true,
+          "minHp": 0.6006600660066007,
+          "timeout": false
+        }
+      ],
+      "t": 106.25,
+      "potions": 0,
+      "minHp": 0.6006600660066007,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 5,
+            "curse": 1
+          },
+          "t": 13,
+          "won": true,
+          "minHp": 0.8794592564776568,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8163725122042809,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 27,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 4,
+            "bolt": 14,
+            "stun": 2,
+            "spiritward": 2
+          },
+          "t": 41.5,
+          "won": true,
+          "minHp": 0.6196019526849418,
+          "timeout": false
+        }
+      ],
+      "t": 65,
+      "potions": 0,
+      "minHp": 0.6196019526849418,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "bolt": 6,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.7870154133582438,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 17,
+          "won": true,
+          "minHp": 0.6188696870621205,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 39,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 4,
+            "bond": 4,
+            "sig_dragonmaster": 4,
+            "bolt": 17,
+            "ward": 3,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 58,
+          "won": true,
+          "minHp": 0.21578701541335824,
+          "timeout": false
+        }
+      ],
+      "t": 91.5,
+      "potions": 2,
+      "minHp": 0.21578701541335824,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "bolt": 4
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8877551020408163,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8163265306122449,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 25,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "sig_dragonmaster": 3,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 32.5,
+          "won": true,
+          "minHp": 0.6398809523809523,
+          "timeout": false
+        }
+      ],
+      "t": 52.75,
+      "potions": 0,
+      "minHp": 0.6398809523809523,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 19,
+          "won": true,
+          "minHp": 0.8015753938484621,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "bolt": 7
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.6500375093773444,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 42,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "bond": 5,
+            "bolt": 20,
+            "sig_wardenpet": 4,
+            "stun": 3,
+            "drain": 1
+          },
+          "t": 67,
+          "won": true,
+          "minHp": 0.404351087771943,
+          "timeout": false
+        }
+      ],
+      "t": 106,
+      "potions": 1,
+      "minHp": 0.404351087771943,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12.25,
+          "won": true,
+          "minHp": 0.898600204848071,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8299761010583817,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 25,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "bolt": 13,
+            "ward": 3,
+            "stun": 2,
+            "sig_wardenpet": 1
+          },
+          "t": 39,
+          "won": true,
+          "minHp": 0.6210310686241038,
+          "timeout": false
+        }
+      ],
+      "t": 61.75,
+      "potions": 0,
+      "minHp": 0.6210310686241038,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 11,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18,
+          "won": true,
+          "minHp": 0.7870154133582438,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 12,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_soulbinder": 2,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 19,
+          "won": true,
+          "minHp": 0.6188696870621205,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 41,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 5,
+            "sig_soulbinder": 4,
+            "bolt": 19,
+            "ward": 4,
+            "stun": 3,
+            "drain": 6
+          },
+          "t": 57.75,
+          "won": true,
+          "minHp": 0.5296590378327884,
+          "timeout": false
+        }
+      ],
+      "t": 94.75,
+      "potions": 0,
+      "minHp": 0.5296590378327884,
+      "keyConsumed": null
+    },
+    {
+      "id": "sunlandDungeon",
+      "lv": 65,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 12,
+          "won": true,
+          "minHp": 0.8775510204081632,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8163265306122449,
+          "timeout": false
+        },
+        {
+          "enemy": "sunlandDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "sig_soulbinder": 3,
+            "bolt": 12,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 37.5,
+          "won": true,
+          "minHp": 0.6398809523809523,
+          "timeout": false
+        }
+      ],
+      "t": 60,
+      "potions": 0,
+      "minHp": 0.6398809523809523,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
