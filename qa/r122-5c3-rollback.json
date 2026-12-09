@@ -1,0 +1,190 @@
+{
+  "stage": "R122.5c.3-save-rollback",
+  "base": "5062c2aafb7014fd9ee33bfdd20e7f4b3efc269b",
+  "oldRef": "b0338ad9174560bc5cf93599ff975cf1e2cdd381",
+  "scope": "engine rollback (not actual browser cache rollback), test fixtures only",
+  "rows": [
+    {
+      "spec": "chaos",
+      "mode": "completed",
+      "win": {
+        "t": 6.5,
+        "won": true
+      },
+      "loaded": true,
+      "fields": 25,
+      "diff": [],
+      "backDiff": [],
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "resources": {
+        "gold": 155918,
+        "jp": 285226,
+        "crystals": 417,
+        "kills": 1,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_chaos": 3
+        },
+        "offlineTarget": null
+      }
+    },
+    {
+      "spec": "chaos",
+      "mode": "active",
+      "win": {
+        "t": 6.5,
+        "won": true
+      },
+      "loaded": true,
+      "fields": 25,
+      "diff": [],
+      "backDiff": [],
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "resources": {
+        "gold": 155918,
+        "jp": 285226,
+        "crystals": 417,
+        "kills": 1,
+        "mastery": {
+          "path_mage_reservoir": 3,
+          "path_mage_focus": 3,
+          "spec_chaos": 3
+        },
+        "offlineTarget": "eternalshade"
+      }
+    },
+    {
+      "spec": "guardian",
+      "mode": "completed",
+      "win": {
+        "t": 7.5,
+        "won": true
+      },
+      "loaded": true,
+      "fields": 25,
+      "diff": [],
+      "backDiff": [],
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "resources": {
+        "gold": 155918,
+        "jp": 285226,
+        "crystals": 417,
+        "kills": 1,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_guardian": 3
+        },
+        "offlineTarget": null
+      }
+    },
+    {
+      "spec": "guardian",
+      "mode": "active",
+      "win": {
+        "t": 7.5,
+        "won": true
+      },
+      "loaded": true,
+      "fields": 25,
+      "diff": [],
+      "backDiff": [],
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "resources": {
+        "gold": 155918,
+        "jp": 285226,
+        "crystals": 417,
+        "kills": 1,
+        "mastery": {
+          "path_warrior_constitution": 3,
+          "path_warrior_precision": 3,
+          "spec_guardian": 3
+        },
+        "offlineTarget": "eternalshade"
+      }
+    },
+    {
+      "spec": "beast",
+      "mode": "completed",
+      "win": {
+        "t": 7,
+        "won": true
+      },
+      "loaded": true,
+      "fields": 25,
+      "diff": [],
+      "backDiff": [],
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "resources": {
+        "gold": 155918,
+        "jp": 285226,
+        "crystals": 417,
+        "kills": 1,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_beast": 3
+        },
+        "offlineTarget": null
+      }
+    },
+    {
+      "spec": "beast",
+      "mode": "active",
+      "win": {
+        "t": 7,
+        "won": true
+      },
+      "loaded": true,
+      "fields": 25,
+      "diff": [],
+      "backDiff": [],
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "resources": {
+        "gold": 155918,
+        "jp": 285226,
+        "crystals": 417,
+        "kills": 1,
+        "mastery": {
+          "path_summoner_bond": 3,
+          "path_summoner_vitality": 3,
+          "spec_beast": 3
+        },
+        "offlineTarget": "eternalshade"
+      }
+    }
+  ],
+  "pass": 6,
+  "malformedChecks": 24
+}
