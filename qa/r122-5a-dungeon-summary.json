@@ -1,0 +1,480 @@
+{
+  "total": {
+    "n": 340,
+    "w": 329,
+    "medianWon": 65.25,
+    "maxWon": 146.5
+  },
+  "quality": {
+    "basic": {
+      "n": 170,
+      "w": 159,
+      "medianWon": 94,
+      "maxWon": 146.5
+    },
+    "developed": {
+      "n": 170,
+      "w": 170,
+      "medianWon": 56,
+      "maxWon": 82
+    }
+  },
+  "byDungeon": [
+    {
+      "id": "roots",
+      "n": 2,
+      "w": 2,
+      "medianWon": 8.25,
+      "maxWon": 8.25,
+      "basic": {
+        "n": 1,
+        "w": 1,
+        "medianWon": 8.25,
+        "maxWon": 8.25
+      },
+      "developed": {
+        "n": 1,
+        "w": 1,
+        "medianWon": 5.25,
+        "maxWon": 5.25
+      }
+    },
+    {
+      "id": "crypt",
+      "n": 2,
+      "w": 2,
+      "medianWon": 11,
+      "maxWon": 11,
+      "basic": {
+        "n": 1,
+        "w": 1,
+        "medianWon": 11,
+        "maxWon": 11
+      },
+      "developed": {
+        "n": 1,
+        "w": 1,
+        "medianWon": 6.75,
+        "maxWon": 6.75
+      }
+    },
+    {
+      "id": "ash",
+      "n": 6,
+      "w": 6,
+      "medianWon": 6,
+      "maxWon": 11.5,
+      "basic": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 8.25,
+        "maxWon": 11.5
+      },
+      "developed": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 4.25,
+        "maxWon": 6
+      }
+    },
+    {
+      "id": "hiddenCrypt",
+      "n": 6,
+      "w": 6,
+      "medianWon": 7.25,
+      "maxWon": 12,
+      "basic": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 7.5,
+        "maxWon": 12
+      },
+      "developed": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 6.75,
+        "maxWon": 7.25
+      }
+    },
+    {
+      "id": "hiddenAsh",
+      "n": 6,
+      "w": 6,
+      "medianWon": 9.25,
+      "maxWon": 13.5,
+      "basic": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 9.25,
+        "maxWon": 13.5
+      },
+      "developed": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 6.75,
+        "maxWon": 9
+      }
+    },
+    {
+      "id": "mistDungeon",
+      "n": 6,
+      "w": 6,
+      "medianWon": 40.25,
+      "maxWon": 52.75,
+      "basic": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 42.5,
+        "maxWon": 52.75
+      },
+      "developed": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 27.75,
+        "maxWon": 39.5
+      }
+    },
+    {
+      "id": "ironDungeon",
+      "n": 6,
+      "w": 6,
+      "medianWon": 50.75,
+      "maxWon": 73,
+      "basic": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 54.25,
+        "maxWon": 73
+      },
+      "developed": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 35.5,
+        "maxWon": 49
+      }
+    },
+    {
+      "id": "frostDungeon",
+      "n": 6,
+      "w": 6,
+      "medianWon": 64.75,
+      "maxWon": 94.5,
+      "basic": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 68.25,
+        "maxWon": 94.5
+      },
+      "developed": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 46.25,
+        "maxWon": 64.5
+      }
+    },
+    {
+      "id": "starDungeon",
+      "n": 30,
+      "w": 30,
+      "medianWon": 56.5,
+      "maxWon": 86.5,
+      "basic": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 73.5,
+        "maxWon": 86.5
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 42.75,
+        "maxWon": 48.75
+      }
+    },
+    {
+      "id": "sunlandDungeon",
+      "n": 30,
+      "w": 30,
+      "medianWon": 68.25,
+      "maxWon": 106.25,
+      "basic": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 86.75,
+        "maxWon": 106.25
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 54.75,
+        "maxWon": 65
+      }
+    },
+    {
+      "id": "glassDungeon",
+      "n": 30,
+      "w": 28,
+      "medianWon": 61.25,
+      "maxWon": 121.25,
+      "basic": {
+        "n": 15,
+        "w": 13,
+        "medianWon": 94,
+        "maxWon": 121.25
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 52.75,
+        "maxWon": 64.75
+      }
+    },
+    {
+      "id": "moonlandDungeon",
+      "n": 30,
+      "w": 28,
+      "medianWon": 67.25,
+      "maxWon": 129.25,
+      "basic": {
+        "n": 15,
+        "w": 13,
+        "medianWon": 95.75,
+        "maxWon": 129.25
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 56.75,
+        "maxWon": 67.25
+      }
+    },
+    {
+      "id": "celestialDungeon",
+      "n": 30,
+      "w": 30,
+      "medianWon": 74.25,
+      "maxWon": 124.75,
+      "basic": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 97.5,
+        "maxWon": 124.75
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 60,
+        "maxWon": 74.25
+      }
+    },
+    {
+      "id": "abysslandDungeon",
+      "n": 30,
+      "w": 30,
+      "medianWon": 76.75,
+      "maxWon": 123.75,
+      "basic": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 100.75,
+        "maxWon": 123.75
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 65.25,
+        "maxWon": 82
+      }
+    },
+    {
+      "id": "voidlandDungeon",
+      "n": 30,
+      "w": 30,
+      "medianWon": 77.25,
+      "maxWon": 131.75,
+      "basic": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 101.75,
+        "maxWon": 131.75
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 53.75,
+        "maxWon": 60
+      }
+    },
+    {
+      "id": "eternalDungeon",
+      "n": 30,
+      "w": 30,
+      "medianWon": 79.75,
+      "maxWon": 136.75,
+      "basic": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 106.25,
+        "maxWon": 136.75
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 57.25,
+        "maxWon": 63.25
+      }
+    },
+    {
+      "id": "hiddenVoid",
+      "n": 30,
+      "w": 25,
+      "medianWon": 74.75,
+      "maxWon": 146.5,
+      "basic": {
+        "n": 15,
+        "w": 10,
+        "medianWon": 118.25,
+        "maxWon": 146.5
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 69,
+        "maxWon": 77
+      }
+    },
+    {
+      "id": "eternalTrial",
+      "n": 30,
+      "w": 28,
+      "medianWon": 80,
+      "maxWon": 142.75,
+      "basic": {
+        "n": 15,
+        "w": 13,
+        "medianWon": 118.5,
+        "maxWon": 142.75
+      },
+      "developed": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 69,
+        "maxWon": 80
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "glassDungeon",
+      "spec": "pyro",
+      "quality": "basic",
+      "t": 72.25,
+      "lastRoom": "glassDungeonBoss",
+      "minHp": 0.00039494470774091627,
+      "potions": 3,
+      "timeout": false
+    },
+    {
+      "id": "glassDungeon",
+      "spec": "dragonmaster",
+      "quality": "basic",
+      "t": 79.75,
+      "lastRoom": "glassDungeonBoss",
+      "minHp": 0.0003835826620636747,
+      "potions": 2,
+      "timeout": false
+    },
+    {
+      "id": "moonlandDungeon",
+      "spec": "dragonmaster",
+      "quality": "basic",
+      "t": 100.75,
+      "lastRoom": "moonlandDungeonBoss",
+      "minHp": 0.0003365870077415012,
+      "potions": 5,
+      "timeout": false
+    },
+    {
+      "id": "moonlandDungeon",
+      "spec": "soulbinder",
+      "quality": "basic",
+      "t": 105.25,
+      "lastRoom": "moonlandDungeonBoss",
+      "minHp": 0.0003365870077415012,
+      "potions": 4,
+      "timeout": false
+    },
+    {
+      "id": "hiddenVoid",
+      "spec": "templar",
+      "quality": "basic",
+      "t": 127.5,
+      "lastRoom": "hiddenVoidBoss",
+      "minHp": 0.00016559032952475575,
+      "potions": 3,
+      "timeout": false
+    },
+    {
+      "id": "hiddenVoid",
+      "spec": "beast",
+      "quality": "basic",
+      "t": 138,
+      "lastRoom": "hiddenVoidBoss",
+      "minHp": 0.00017969451931716083,
+      "potions": 8,
+      "timeout": false
+    },
+    {
+      "id": "hiddenVoid",
+      "spec": "spirit",
+      "quality": "basic",
+      "t": 157,
+      "lastRoom": "hiddenVoidBoss",
+      "minHp": 0.00017461148943600488,
+      "potions": 7,
+      "timeout": false
+    },
+    {
+      "id": "hiddenVoid",
+      "spec": "dragonmaster",
+      "quality": "basic",
+      "t": 133.75,
+      "lastRoom": "hiddenVoidBoss",
+      "minHp": 0.000197667523225934,
+      "potions": 6,
+      "timeout": false
+    },
+    {
+      "id": "hiddenVoid",
+      "spec": "wardenpet",
+      "quality": "basic",
+      "t": 148.5,
+      "lastRoom": "hiddenVoidBoss",
+      "minHp": 0.00015873015873015873,
+      "potions": 4,
+      "timeout": false
+    },
+    {
+      "id": "eternalTrial",
+      "spec": "spirit",
+      "quality": "basic",
+      "t": 168.75,
+      "lastRoom": "eternalTrialBoss",
+      "minHp": 0.00015832805573147562,
+      "potions": 6,
+      "timeout": false
+    },
+    {
+      "id": "eternalTrial",
+      "spec": "wardenpet",
+      "quality": "basic",
+      "t": 163,
+      "lastRoom": "eternalTrialBoss",
+      "minHp": 0.00014394702749388226,
+      "potions": 4,
+      "timeout": false
+    }
+  ],
+  "rooms": 1020,
+  "hiddenKeyErrors": 0
+}
