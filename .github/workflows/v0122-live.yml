@@ -1,0 +1,22 @@
+name: V0.12.2 public HTTPS and integrity smoke
+on:
+  push:
+    branches:
+      - qa/v0122-live
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/v0122-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0122-live
+          path: qa-artifacts/
