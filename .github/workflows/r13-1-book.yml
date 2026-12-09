@@ -1,0 +1,33 @@
+name: R13.1 book mobile acceptance
+on:
+  push:
+    branches:
+      - qa/r13-1-book
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git worktree add --detach ../r13-published 728b434680137dc57026b869b29f85bd47d92dd4
+      - run: node qa/r13-1-book-model.cjs
+      - run: npm install --no-save playwright@1.51.1
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: node qa/r13-1-book-browser.cjs ../r13-published ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r13-1-book-${{ matrix.engine }}
+          path: qa-artifacts/
