@@ -1,0 +1,133 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "crypt",
+      "lv": 8,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "cryptguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "cryptwraith",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bolt": 1
+          },
+          "t": 3,
+          "won": true,
+          "minHp": 0.9068100358422939,
+          "timeout": false
+        },
+        {
+          "enemy": "cryptlord",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bolt": 3,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.7813620071684588,
+          "timeout": false
+        }
+      ],
+      "t": 11,
+      "potions": 0,
+      "minHp": 0.7813620071684588,
+      "keyConsumed": null
+    },
+    {
+      "id": "crypt",
+      "lv": 8,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "cryptguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bolt": 1
+          },
+          "t": 0.75,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "cryptwraith",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "cryptlord",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bolt": 2
+          },
+          "t": 5,
+          "won": true,
+          "minHp": 0.9895104895104895,
+          "timeout": false
+        }
+      ],
+      "t": 6.75,
+      "potions": 0,
+      "minHp": 0.9895104895104895,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
