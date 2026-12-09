@@ -1,0 +1,578 @@
+{
+  "total": {
+    "n": 544,
+    "w": 397,
+    "medianWon": 54,
+    "medianCasts": 1,
+    "medianWarnings": 6,
+    "interruptAttempts": 744,
+    "timeouts": 0
+  },
+  "profiles": [
+    {
+      "quality": "basic",
+      "policy": "tactical",
+      "n": 136,
+      "w": 136,
+      "medianWon": 58,
+      "medianCasts": 54,
+      "medianWarnings": 6,
+      "interruptAttempts": 456,
+      "timeouts": 0
+    },
+    {
+      "quality": "basic",
+      "policy": "autoattack",
+      "n": 136,
+      "w": 14,
+      "medianWon": 68.5,
+      "medianCasts": 0,
+      "medianWarnings": 7,
+      "interruptAttempts": 0,
+      "timeouts": 0
+    },
+    {
+      "quality": "developed",
+      "policy": "tactical",
+      "n": 136,
+      "w": 136,
+      "medianWon": 36.75,
+      "medianCasts": 32,
+      "medianWarnings": 4,
+      "interruptAttempts": 288,
+      "timeouts": 0
+    },
+    {
+      "quality": "developed",
+      "policy": "autoattack",
+      "n": 136,
+      "w": 111,
+      "medianWon": 99.75,
+      "medianCasts": 0,
+      "medianWarnings": 10,
+      "interruptAttempts": 0,
+      "timeouts": 0
+    }
+  ],
+  "byBoss": [
+    {
+      "id": "guard",
+      "n": 4,
+      "w": 4,
+      "medianWon": 4.75,
+      "medianCasts": 1,
+      "medianWarnings": 0,
+      "interruptAttempts": 0,
+      "timeouts": 0,
+      "tactical": {
+        "n": 2,
+        "w": 2,
+        "medianWon": 3.75,
+        "medianCasts": 2,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 2,
+        "w": 2,
+        "medianWon": 6.25,
+        "medianCasts": 0,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 1,
+        "w": 1,
+        "medianWon": 1,
+        "medianCasts": 1,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "warden",
+      "n": 12,
+      "w": 12,
+      "medianWon": 6,
+      "medianCasts": 1,
+      "medianWarnings": 0,
+      "interruptAttempts": 0,
+      "timeouts": 0,
+      "tactical": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 1.75,
+        "medianCasts": 2,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 7.25,
+        "medianCasts": 0,
+        "medianWarnings": 1,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 1,
+        "medianCasts": 2,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "dragon",
+      "n": 12,
+      "w": 12,
+      "medianWon": 9.75,
+      "medianCasts": 2,
+      "medianWarnings": 1,
+      "interruptAttempts": 0,
+      "timeouts": 0,
+      "tactical": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 4.75,
+        "medianCasts": 3,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 12.25,
+        "medianCasts": 0,
+        "medianWarnings": 1,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 4,
+        "medianCasts": 3,
+        "medianWarnings": 0,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "mistking",
+      "n": 12,
+      "w": 12,
+      "medianWon": 59.75,
+      "medianCasts": 14,
+      "medianWarnings": 6,
+      "interruptAttempts": 10,
+      "timeouts": 0,
+      "tactical": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 28.5,
+        "medianCasts": 24,
+        "medianWarnings": 3,
+        "interruptAttempts": 10,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 68.5,
+        "medianCasts": 0,
+        "medianWarnings": 7,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 20.25,
+        "medianCasts": 16,
+        "medianWarnings": 2,
+        "interruptAttempts": 4,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "ironking",
+      "n": 12,
+      "w": 9,
+      "medianWon": 37,
+      "medianCasts": 18,
+      "medianWarnings": 7,
+      "interruptAttempts": 12,
+      "timeouts": 0,
+      "tactical": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 36,
+        "medianCasts": 27,
+        "medianWarnings": 4,
+        "interruptAttempts": 12,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 6,
+        "w": 3,
+        "medianWon": 76,
+        "medianCasts": 0,
+        "medianWarnings": 8,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 28,
+        "medianCasts": 21,
+        "medianWarnings": 3,
+        "interruptAttempts": 5,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "frostking",
+      "n": 12,
+      "w": 9,
+      "medianWon": 46.75,
+      "medianCasts": 24,
+      "medianWarnings": 9,
+      "interruptAttempts": 16,
+      "timeouts": 0,
+      "tactical": {
+        "n": 6,
+        "w": 6,
+        "medianWon": 45.25,
+        "medianCasts": 36,
+        "medianWarnings": 5,
+        "interruptAttempts": 16,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 6,
+        "w": 3,
+        "medianWon": 96,
+        "medianCasts": 0,
+        "medianWarnings": 9,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 3,
+        "w": 3,
+        "medianWon": 35.25,
+        "medianCasts": 27,
+        "medianWarnings": 4,
+        "interruptAttempts": 7,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "starking",
+      "n": 60,
+      "w": 49,
+      "medianWon": 53.25,
+      "medianCasts": 20,
+      "medianWarnings": 6,
+      "interruptAttempts": 73,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 40,
+        "medianCasts": 35,
+        "medianWarnings": 4,
+        "interruptAttempts": 73,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 19,
+        "medianWon": 79.75,
+        "medianCasts": 0,
+        "medianWarnings": 9,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 28.5,
+        "medianCasts": 22,
+        "medianWarnings": 3,
+        "interruptAttempts": 31,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "sunking",
+      "n": 60,
+      "w": 45,
+      "medianWon": 57.75,
+      "medianCasts": 25,
+      "medianWarnings": 7,
+      "interruptAttempts": 87,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 47,
+        "medianCasts": 42,
+        "medianWarnings": 5,
+        "interruptAttempts": 87,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 15,
+        "medianWon": 96,
+        "medianCasts": 0,
+        "medianWarnings": 8,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 36.75,
+        "medianCasts": 29,
+        "medianWarnings": 4,
+        "interruptAttempts": 33,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "glassking",
+      "n": 60,
+      "w": 34,
+      "medianWon": 48.25,
+      "medianCasts": 28,
+      "medianWarnings": 5,
+      "interruptAttempts": 81,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 44,
+        "medianCasts": 42,
+        "medianWarnings": 4,
+        "interruptAttempts": 81,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 4,
+        "medianWon": 92,
+        "medianCasts": 0,
+        "medianWarnings": 9,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 36.5,
+        "medianCasts": 31,
+        "medianWarnings": 4,
+        "interruptAttempts": 31,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "moonking",
+      "n": 60,
+      "w": 33,
+      "medianWon": 48.25,
+      "medianCasts": 29,
+      "medianWarnings": 6,
+      "interruptAttempts": 88,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 48,
+        "medianCasts": 46,
+        "medianWarnings": 5,
+        "interruptAttempts": 88,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 3,
+        "medianWon": 99.75,
+        "medianCasts": 0,
+        "medianWarnings": 9,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 38,
+        "medianCasts": 33,
+        "medianWarnings": 4,
+        "interruptAttempts": 34,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "celestialking",
+      "n": 60,
+      "w": 45,
+      "medianWon": 63.75,
+      "medianCasts": 29,
+      "medianWarnings": 7,
+      "interruptAttempts": 95,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 52,
+        "medianCasts": 47,
+        "medianWarnings": 5,
+        "interruptAttempts": 95,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 15,
+        "medianWon": 136,
+        "medianCasts": 0,
+        "medianWarnings": 12,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 42,
+        "medianCasts": 35,
+        "medianWarnings": 4,
+        "interruptAttempts": 39,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "abyssking",
+      "n": 60,
+      "w": 45,
+      "medianWon": 67.5,
+      "medianCasts": 32,
+      "medianWarnings": 7,
+      "interruptAttempts": 97,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 55.5,
+        "medianCasts": 51,
+        "medianWarnings": 6,
+        "interruptAttempts": 97,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 15,
+        "medianWon": 144.75,
+        "medianCasts": 0,
+        "medianWarnings": 12,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 44.5,
+        "medianCasts": 37,
+        "medianWarnings": 5,
+        "interruptAttempts": 39,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "voidking",
+      "n": 60,
+      "w": 44,
+      "medianWon": 68,
+      "medianCasts": 29,
+      "medianWarnings": 7,
+      "interruptAttempts": 91,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 51.75,
+        "medianCasts": 48,
+        "medianWarnings": 5,
+        "interruptAttempts": 91,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 14,
+        "medianWon": 106,
+        "medianCasts": 0,
+        "medianWarnings": 8,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 37,
+        "medianCasts": 32,
+        "medianWarnings": 4,
+        "interruptAttempts": 32,
+        "timeouts": 0
+      }
+    },
+    {
+      "id": "eternalking",
+      "n": 60,
+      "w": 44,
+      "medianWon": 70.75,
+      "medianCasts": 31,
+      "medianWarnings": 7,
+      "interruptAttempts": 94,
+      "timeouts": 0,
+      "tactical": {
+        "n": 30,
+        "w": 30,
+        "medianWon": 56.25,
+        "medianCasts": 55,
+        "medianWarnings": 6,
+        "interruptAttempts": 94,
+        "timeouts": 0
+      },
+      "autoattack": {
+        "n": 30,
+        "w": 14,
+        "medianWon": 114.75,
+        "medianCasts": 0,
+        "medianWarnings": 9,
+        "interruptAttempts": 0,
+        "timeouts": 0
+      },
+      "developedTactical": {
+        "n": 15,
+        "w": 15,
+        "medianWon": 39,
+        "medianCasts": 33,
+        "medianWarnings": 4,
+        "interruptAttempts": 33,
+        "timeouts": 0
+      }
+    }
+  ],
+  "tacticalFailures": []
+}
