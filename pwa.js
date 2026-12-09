@@ -1,7 +1,7 @@
 /* R10f.4: shell only; never reads or writes gameplay state. */
 (() => {
   'use strict';
-  const BUILD = 'R12-V0.12.4a-dev-1';
+  const BUILD = 'R12-V0.12.4b-dev-1';
   const status = document.getElementById('pwa-status');
   const retry = document.getElementById('pwa-retry');
   const show = (text, canRetry=false) => {if(status)status.textContent=text;if(retry)retry.hidden=!canRetry;};
