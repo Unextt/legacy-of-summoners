@@ -1,0 +1,1403 @@
+{
+  "appBlob": "e3ac4f82eb79086e35088207747ab85fdf28b40e",
+  "checkpointBlob": "f392fe1cf2c902d85a0a4c82c241ab81a5e5fcba",
+  "seedContinuation": true,
+  "before": {
+    "lv": 150,
+    "xp": 0,
+    "jp": 284537,
+    "gold": 154830,
+    "crystals": 417,
+    "kills": 747,
+    "path": "mage",
+    "spec": "chaos",
+    "jlv": 50,
+    "mastery": {
+      "path_mage_reservoir": 3,
+      "path_mage_focus": 3,
+      "spec_chaos": 3
+    },
+    "pet": {
+      "lv": 150,
+      "stage": 3
+    },
+    "bosses": 13,
+    "owned": 7
+  },
+  "after": {
+    "lv": 150,
+    "xp": 0,
+    "jp": 285520,
+    "gold": 156864,
+    "crystals": 432,
+    "kills": 748,
+    "path": "mage",
+    "spec": "chaos",
+    "jlv": 50,
+    "mastery": {
+      "path_mage_reservoir": 3,
+      "path_mage_focus": 3,
+      "spec_chaos": 3
+    },
+    "pet": {
+      "lv": 150,
+      "stage": 3
+    },
+    "bosses": 14,
+    "owned": 8
+  },
+  "preparation": 2,
+  "result": {
+    "casts": 52,
+    "potions": 2,
+    "interruptAttempts": 3,
+    "telegraphs": 6,
+    "skills": {
+      "astral": 6,
+      "calamity": 6,
+      "curse": 5,
+      "arcane": 9,
+      "bolt": 16,
+      "ward": 3,
+      "stun": 3,
+      "drain": 4
+    },
+    "t": 54,
+    "won": true,
+    "minHp": 0.40682944740223975,
+    "timeout": false
+  },
+  "rngState": 536793953,
+  "save": {
+    "version": 9,
+    "professionMastery": {
+      "path_mage_reservoir": 3,
+      "path_mage_focus": 3,
+      "spec_chaos": 3
+    },
+    "combatAuto": {
+      "enabled": false,
+      "skills": []
+    },
+    "encounterMeta": {
+      "progress": 0,
+      "pending": null,
+      "last": {
+        "kind": "shrine",
+        "enemy": "eternalshade"
+      }
+    },
+    "rewardMeta": {
+      "notify": "all",
+      "wins": 748,
+      "autoWins": 0,
+      "offlineWins": 0,
+      "values": {
+        "xp": 8982865,
+        "jp": 310784,
+        "gold": 496298,
+        "crystals": 432,
+        "souls": 21439,
+        "levels": 149
+      },
+      "history": [
+        {
+          "enemy": "eternalking",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ancient",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "powder",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "celestial_belt",
+              "count": 1,
+              "status": "kept",
+              "rarity": 1
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "sig_assassin",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "frenzy",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ruby",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "void_ring",
+              "count": 1,
+              "status": "kept",
+              "rarity": 2
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "frenzy",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "sapphire",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "void_armor",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "gear",
+              "id": "void_ring",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "astral",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalshade",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "renewal",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "ruby",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "stun",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "spiritward",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "void_ring",
+              "count": 1,
+              "status": "kept",
+              "rarity": 2
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "void_staff",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "void_head",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "void_belt",
+              "count": 1,
+              "status": "kept",
+              "rarity": 0
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ruby",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "eternalknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        }
+      ]
+    },
+    "farm": {
+      "enabled": false,
+      "offline": false,
+      "skills": [
+        "bolt"
+      ],
+      "potionAt": 45,
+      "stopHp": 25,
+      "stopMp": 0,
+      "stopNoPotions": false,
+      "stopFull": false,
+      "sellLower": false
+    },
+    "farmReason": "",
+    "offlineStamp": null,
+    "offlineTarget": null,
+    "legacyProgress": false,
+    "itemSeq": 42,
+    "stamina": 1.2000000000092097,
+    "stabilizer": 0,
+    "village": 0,
+    "lootBoost": 0,
+    "souls": 21439,
+    "marketTime": 23026.5,
+    "marketStock": {},
+    "listings": [],
+    "listingSeq": 1,
+    "marketIncome": 0,
+    "warehouse": {},
+    "questState": {},
+    "clears": {},
+    "keys": {
+      "crypt": 0,
+      "ash": 0,
+      "voidlandDungeon": 0,
+      "eternalDungeon": 0
+    },
+    "bossCards": [
+      "frostking"
+    ],
+    "bossCard": null,
+    "run": null,
+    "race": "shadow",
+    "path": "mage",
+    "spec": "chaos",
+    "jlv": 50,
+    "over": 10,
+    "name": "R122 progression",
+    "lv": 150,
+    "xp": 0,
+    "jp": 285520,
+    "gold": 156864,
+    "crystals": 432,
+    "hp": 4757,
+    "mp": 1062,
+    "potions": 195,
+    "cubes": 182,
+    "weapon": "celestial_staff",
+    "armor": "celestial_armor",
+    "owned": [
+      "twig",
+      "celestial_staff",
+      "celestial_armor",
+      "celestial_head",
+      "celestial_feet",
+      "celestial_ring",
+      "celestial_belt",
+      "celestial_belt~41"
+    ],
+    "items": {
+      "twig": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_staff": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_armor": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_head": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_feet": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_ring": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_belt": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 0,
+        "mastery": {}
+      },
+      "celestial_belt~41": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "plain",
+        "rarity": 1,
+        "mastery": {
+          "def": 1
+        }
+      }
+    },
+    "extraGear": {
+      "head": "celestial_head",
+      "feet": "celestial_feet",
+      "ring": "celestial_ring",
+      "belt": "celestial_belt"
+    },
+    "up": 0,
+    "armorCubes": 178,
+    "ancient": 13,
+    "powder": 14,
+    "restore": 0,
+    "skillCubes": 87,
+    "ruby": 30,
+    "sapphire": 35,
+    "amber": 31,
+    "healstone": 0,
+    "wingstone": 0,
+    "manastone": 0,
+    "aimstone": 0,
+    "pawstone": 0,
+    "luckstone": 0,
+    "flamestone": 0,
+    "ruby_q1": 0,
+    "sapphire_q1": 0,
+    "amber_q1": 0,
+    "healstone_q1": 0,
+    "wingstone_q1": 0,
+    "manastone_q1": 0,
+    "aimstone_q1": 0,
+    "pawstone_q1": 0,
+    "luckstone_q1": 0,
+    "flamestone_q1": 0,
+    "ruby_q2": 0,
+    "sapphire_q2": 0,
+    "amber_q2": 0,
+    "healstone_q2": 0,
+    "wingstone_q2": 0,
+    "manastone_q2": 0,
+    "aimstone_q2": 0,
+    "pawstone_q2": 0,
+    "luckstone_q2": 0,
+    "flamestone_q2": 0,
+    "ruby_q3": 0,
+    "sapphire_q3": 0,
+    "amber_q3": 0,
+    "healstone_q3": 0,
+    "wingstone_q3": 0,
+    "manastone_q3": 0,
+    "aimstone_q3": 0,
+    "pawstone_q3": 0,
+    "luckstone_q3": 0,
+    "flamestone_q3": 0,
+    "ruby_q4": 0,
+    "sapphire_q4": 0,
+    "amber_q4": 0,
+    "healstone_q4": 0,
+    "wingstone_q4": 0,
+    "manastone_q4": 0,
+    "aimstone_q4": 0,
+    "pawstone_q4": 0,
+    "luckstone_q4": 0,
+    "flamestone_q4": 0,
+    "ruby_q5": 0,
+    "sapphire_q5": 0,
+    "amber_q5": 0,
+    "healstone_q5": 0,
+    "wingstone_q5": 0,
+    "manastone_q5": 0,
+    "aimstone_q5": 0,
+    "pawstone_q5": 0,
+    "luckstone_q5": 0,
+    "flamestone_q5": 0,
+    "skillCards": {
+      "bolt": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drain": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curse": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ward": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stun": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "arcane": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cleave": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bond": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "calamity": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "renewal": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bastion": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frenzy": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "huntcall": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "spiritward": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_pyro": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_frostseer": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_bloodsage": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_assassin": [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_templar": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_ranger": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_dragonmaster": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_wardenpet": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_soulbinder": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "astral": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onslaught": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pack": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skillEquipped": {},
+    "skill": {
+      "bolt": 3,
+      "drain": 3,
+      "curse": 3,
+      "ward": 3,
+      "stun": 3,
+      "arcane": 3,
+      "cleave": 0,
+      "bond": 0,
+      "calamity": 3,
+      "renewal": 0,
+      "bastion": 0,
+      "frenzy": 0,
+      "huntcall": 0,
+      "spiritward": 0,
+      "sig_pyro": 0,
+      "sig_frostseer": 0,
+      "sig_bloodsage": 0,
+      "sig_assassin": 0,
+      "sig_templar": 0,
+      "sig_ranger": 0,
+      "sig_dragonmaster": 0,
+      "sig_wardenpet": 0,
+      "sig_soulbinder": 0,
+      "astral": 3,
+      "onslaught": 0,
+      "pack": 0
+    },
+    "cards": {
+      "wolf": 2,
+      "skel": 0,
+      "fairy": 1,
+      "mistlynx": 1,
+      "ironboar": 1,
+      "iceowl": 2,
+      "starbat": 1,
+      "griffin": 3,
+      "titan": 2,
+      "seraph": 0,
+      "cerberus": 2,
+      "wyrm": 3
+    },
+    "pets": {
+      "wolf": {
+        "species": "wolf",
+        "lv": 150,
+        "xp": 0,
+        "jp": 105,
+        "stage": 3,
+        "over": 0,
+        "plus": 0,
+        "training": {
+          "power": 5,
+          "skill": 5,
+          "unity": 5
+        },
+        "gear": {
+          "weapon": 0,
+          "armor": 0
+        }
+      }
+    },
+    "activePet": "wolf",
+    "petMode": "auto",
+    "petSeq": 1,
+    "petBelt": [],
+    "petFarm": null,
+    "petPowder": 0,
+    "mirror": 0,
+    "tamingRank": 0,
+    "kills": 748,
+    "bosses": [
+      "guard",
+      "warden",
+      "dragon",
+      "mistking",
+      "ironking",
+      "frostking",
+      "starking",
+      "sunking",
+      "glassking",
+      "moonking",
+      "celestialking",
+      "abyssking",
+      "voidking",
+      "eternalking"
+    ],
+    "zone": 13,
+    "boost": 0,
+    "auto": false,
+    "fight": null,
+    "log": [
+      "Добыча: Небесный пояс",
+      "Получены кристаллы шопа",
+      "Добыча: куб заточки",
+      "Победа: +47822 EXP, +983 JP, +2034 золота",
+      "Теневой импульс: 6544 урона",
+      "Тяжёлая атака: 1093 урона",
+      "Подготовка: Теневой импульс",
+      "Критический удар: 3507",
+      "Разлом: 9636 урона",
+      "Подготовка: Разлом",
+      "Рунный всплеск: 7979 урона",
+      "Босс готовит тяжёлую атаку!",
+      "Подготовка: Рунный всплеск",
+      "Критический удар: 3507",
+      "Теневой импульс: 6544 урона",
+      "Подготовка: Теневой импульс",
+      "Печать слабости",
+      "Подготовка: Печать слабости",
+      "Критический удар: 3507",
+      "Кровавый укус",
+      "Теневой импульс: 6544 урона",
+      "Подготовка: Теневой импульс",
+      "Похищение жизни: 4114 урона",
+      "Подготовка: Похищение жизни"
+    ],
+    "last": 1796846825064
+  }
+}
