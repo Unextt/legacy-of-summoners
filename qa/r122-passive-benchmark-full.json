@@ -1,0 +1,213 @@
+{
+  "n": 450,
+  "summaries": [
+    {
+      "rank": 3,
+      "type": "normal",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.5,
+      "below80": 1
+    },
+    {
+      "rank": 3,
+      "type": "boss",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.8809523809523809,
+      "below80": 0
+    },
+    {
+      "rank": 4,
+      "type": "normal",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.5333333333333333,
+      "below80": 3
+    },
+    {
+      "rank": 4,
+      "type": "boss",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.9285714285714286,
+      "below80": 0
+    },
+    {
+      "rank": 5,
+      "type": "normal",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.8518518518518519,
+      "below80": 0
+    },
+    {
+      "rank": 5,
+      "type": "boss",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.8888888888888888,
+      "below80": 0
+    },
+    {
+      "rank": 6,
+      "type": "normal",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.8421052631578947,
+      "below80": 0
+    },
+    {
+      "rank": 6,
+      "type": "boss",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.9387755102040817,
+      "below80": 0
+    },
+    {
+      "rank": 7,
+      "type": "normal",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.6875,
+      "below80": 1
+    },
+    {
+      "rank": 7,
+      "type": "boss",
+      "n": 45,
+      "oldWins": 45,
+      "newWins": 45,
+      "median": 1,
+      "min": 0.9166666666666666,
+      "below80": 0
+    }
+  ],
+  "newLoss": 0,
+  "perSpec": [
+    {
+      "spec": "chaos",
+      "n": 30,
+      "wins": 30,
+      "min": 0.8333333333333334,
+      "median": 1
+    },
+    {
+      "spec": "oracle",
+      "n": 30,
+      "wins": 30,
+      "min": 0.9333333333333333,
+      "median": 1
+    },
+    {
+      "spec": "guardian",
+      "n": 30,
+      "wins": 30,
+      "min": 1,
+      "median": 1
+    },
+    {
+      "spec": "ravager",
+      "n": 30,
+      "wins": 30,
+      "min": 1,
+      "median": 1
+    },
+    {
+      "spec": "beast",
+      "n": 30,
+      "wins": 30,
+      "min": 0.5,
+      "median": 0.9696969696969697
+    },
+    {
+      "spec": "spirit",
+      "n": 30,
+      "wins": 30,
+      "min": 0.8333333333333334,
+      "median": 1
+    },
+    {
+      "spec": "pyro",
+      "n": 30,
+      "wins": 30,
+      "min": 0.875,
+      "median": 1
+    },
+    {
+      "spec": "frostseer",
+      "n": 30,
+      "wins": 30,
+      "min": 0.8809523809523809,
+      "median": 1
+    },
+    {
+      "spec": "bloodsage",
+      "n": 30,
+      "wins": 30,
+      "min": 0.9166666666666666,
+      "median": 1
+    },
+    {
+      "spec": "assassin",
+      "n": 30,
+      "wins": 30,
+      "min": 1,
+      "median": 1
+    },
+    {
+      "spec": "templar",
+      "n": 30,
+      "wins": 30,
+      "min": 1,
+      "median": 1
+    },
+    {
+      "spec": "ranger",
+      "n": 30,
+      "wins": 30,
+      "min": 1,
+      "median": 1
+    },
+    {
+      "spec": "dragonmaster",
+      "n": 30,
+      "wins": 30,
+      "min": 0.75,
+      "median": 1
+    },
+    {
+      "spec": "wardenpet",
+      "n": 30,
+      "wins": 30,
+      "min": 0.8518518518518519,
+      "median": 1
+    },
+    {
+      "spec": "soulbinder",
+      "n": 30,
+      "wins": 30,
+      "min": 0.8518518518518519,
+      "median": 1
+    }
+  ]
+}
