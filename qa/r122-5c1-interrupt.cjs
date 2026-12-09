@@ -1,0 +1,8 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const core=fs.readFileSync('summoners-v010c-demo.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const qa=fs.readFileSync('qa/r122-5a-acceptance.cjs','utf8'),anchor="return out;}\nmodule.exports={acceptance};",probe="if(mode==='interrupt'){out.interrupt=[];for(const k of ['stun','sig_frostseer'])for(const kind of ['early','late','none']){const p=profiles.find(p=>p.spec==='frostseer'),s=fixture(150,p,'basic'),r=rng(4397);s.skill[k]=3;if(!G.start(s,'eternalking'))throw Error('start');let ticks=0;while(s.fight&&!s.fight.telegraph&&ticks++<100)G.tick(s,r,.25);if(!s.fight?.telegraph)throw Error('no telegraph '+JSON.stringify(s.log));if(kind==='late')while(s.fight?.telegraph>.25)G.tick(s,r,.25);const telegraph=s.fight.telegraph,cast=kind==='none'?false:G.cast(s,k,r),castTime=s.fight.casting?.left??0;G.tick(s,r,2);const heavy=s.log.some(x=>x.startsWith('Тяжёлая атака:')),explicit=s.log.includes('Тяжёлая атака прервана!');out.interrupt.push({skill:k,kind,telegraph,cast,castTime,heavy,explicit,alive:!!s.fight,remaining:s.fight?.telegraph,bossNext:s.fight?.bossNext,log:s.log.slice(0,6)});}}\n";
+assert.equal(qa.split(anchor).length,2);
+const rows=Function('module','require',qa.replace(anchor,probe+anchor)+';return module.exports')({},{}).acceptance(core,'interrupt').interrupt;
+assert.equal(rows.length,6);for(const r of rows){assert.equal(r.heavy,r.kind!=='early');assert.equal(r.cast,r.kind!=='none');if(r.kind==='early'){assert(r.alive);assert.equal(r.remaining,0);}}
+console.log(JSON.stringify(rows,null,2));

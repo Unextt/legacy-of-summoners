@@ -1,0 +1,125 @@
+{
+  "stage": "R122.5c.1",
+  "candidateCommit": "dc1c0bd165e57d4452078addab685808c0ba91d2",
+  "gameBlob": "2e926d6caf7a89f3afb9fd695b6d32e97edf5958",
+  "seed": 4397,
+  "scope": "deterministic core tests, not browser; actual naturally scheduled boss telegraph, no injection of telegraph",
+  "results": [
+    {
+      "skill": "stun",
+      "kind": "early",
+      "telegraph": 2,
+      "cast": true,
+      "castTime": 0.5,
+      "heavy": false,
+      "explicit": true,
+      "alive": true,
+      "remaining": 0,
+      "bossNext": 6.25,
+      "log": [
+        "Критический удар: 470",
+        "Критический удар: 3052",
+        "Разрыв воли",
+        "Тяжёлая атака прервана!",
+        "Подготовка: Разрыв воли",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "stun",
+      "kind": "late",
+      "telegraph": 0.25,
+      "cast": true,
+      "castTime": 0.5,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Подготовка: Разрыв воли",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "stun",
+      "kind": "none",
+      "telegraph": 2,
+      "cast": false,
+      "castTime": 0,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!",
+        "Критический удар: 470"
+      ]
+    },
+    {
+      "skill": "sig_frostseer",
+      "kind": "early",
+      "telegraph": 2,
+      "cast": true,
+      "castTime": 1,
+      "heavy": false,
+      "explicit": false,
+      "alive": true,
+      "remaining": 0,
+      "bossNext": 7,
+      "log": [
+        "Критический удар: 470",
+        "Критический удар: 470",
+        "Ледяная печать: 6199 урона",
+        "Подготовка: Ледяная печать",
+        "Босс готовит тяжёлую атаку!",
+        "Критический удар: 470"
+      ]
+    },
+    {
+      "skill": "sig_frostseer",
+      "kind": "late",
+      "telegraph": 0.25,
+      "cast": true,
+      "castTime": 1,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Подготовка: Ледяная печать",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!"
+      ]
+    },
+    {
+      "skill": "sig_frostseer",
+      "kind": "none",
+      "telegraph": 2,
+      "cast": false,
+      "castTime": 0,
+      "heavy": true,
+      "explicit": false,
+      "alive": false,
+      "log": [
+        "Поражение. Возвращение в лагерь. Потеря: 5000 золота.",
+        "Тяжёлая атака: 2281 урона",
+        "Критический удар: 470",
+        "Критический удар: 3052",
+        "Босс готовит тяжёлую атаку!",
+        "Критический удар: 470"
+      ]
+    }
+  ],
+  "knownIssue": "sig_frostseer clears heavy telegraph but omits separate interrupt log message; combat outcome correct",
+  "historicalUserExports": "not found by title search in accessible conversation/library; not used",
+  "browser": "not yet run; local container DNS to GitHub unavailable; QA harness needed",
+  "mainUnchanged": "02eabe5287e6bb343c72f563885df852b2188ce6"
+}
