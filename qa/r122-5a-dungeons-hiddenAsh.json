@@ -1,0 +1,396 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "hiddenAsh",
+      "lv": 15,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "nightguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlord",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 1,
+          "skills": {
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 7.25,
+          "won": true,
+          "minHp": 0.8,
+          "timeout": false
+        }
+      ],
+      "t": 9.25,
+      "potions": 0,
+      "minHp": 0.8,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenAsh",
+      "lv": 15,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "nightguard",
+          "casts": 1,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlord",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 4.75,
+          "won": true,
+          "minHp": 0.9646365422396856,
+          "timeout": false
+        }
+      ],
+      "t": 6.75,
+      "potions": 0,
+      "minHp": 0.9646365422396856,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenAsh",
+      "lv": 15,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "nightguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlord",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 1,
+          "skills": {
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 7.25,
+          "won": true,
+          "minHp": 0.8163265306122449,
+          "timeout": false
+        }
+      ],
+      "t": 9.25,
+      "potions": 0,
+      "minHp": 0.8163265306122449,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenAsh",
+      "lv": 15,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "nightguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlord",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 2
+          },
+          "t": 4,
+          "won": true,
+          "minHp": 0.9842829076620825,
+          "timeout": false
+        }
+      ],
+      "t": 6,
+      "potions": 0,
+      "minHp": 0.9842829076620825,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenAsh",
+      "lv": 15,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "nightguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 2.25,
+          "won": true,
+          "minHp": 0.9785575048732943,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlord",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 1,
+          "skills": {
+            "bond": 1,
+            "bolt": 4,
+            "curse": 1,
+            "stun": 1,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.7996289424860853,
+          "timeout": false
+        }
+      ],
+      "t": 13.5,
+      "potions": 0,
+      "minHp": 0.7996289424860853,
+      "keyConsumed": true
+    },
+    {
+      "id": "hiddenAsh",
+      "lv": 15,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "ashguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "nightguard",
+          "casts": 2,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 1
+          },
+          "t": 1,
+          "won": true,
+          "minHp": 1,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlord",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 3
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.964221824686941,
+          "timeout": false
+        }
+      ],
+      "t": 9,
+      "potions": 0,
+      "minHp": 0.964221824686941,
+      "keyConsumed": true
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
