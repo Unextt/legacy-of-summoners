@@ -1,0 +1,2304 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 15.5,
+          "won": true,
+          "minHp": 0.8090559589918838,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 13,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 1,
+            "astral": 2,
+            "calamity": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.6202477573686459,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 46,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "astral": 6,
+            "calamity": 5,
+            "ward": 3,
+            "arcane": 7,
+            "bolt": 13,
+            "stun": 3,
+            "drain": 5
+          },
+          "t": 47.75,
+          "won": true,
+          "minHp": 0.43976932934643315,
+          "timeout": false
+        }
+      ],
+      "t": 77.25,
+      "potions": 0,
+      "minHp": 0.43976932934643315,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 9.5,
+          "won": true,
+          "minHp": 0.8855979266938171,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 1,
+            "calamity": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 9,
+          "won": true,
+          "minHp": 0.8122917437985931,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 30,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "calamity": 3,
+            "arcane": 5,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 31,
+          "won": true,
+          "minHp": 0.6234727878563495,
+          "timeout": false
+        }
+      ],
+      "t": 49.5,
+      "potions": 0,
+      "minHp": 0.6234727878563495,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 19.5,
+          "won": true,
+          "minHp": 0.7885436893203883,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 6,
+            "renewal": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.6176699029126214,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 59,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "curse": 6,
+            "astral": 7,
+            "arcane": 11,
+            "bolt": 20,
+            "ward": 4,
+            "stun": 4,
+            "renewal": 4,
+            "drain": 3
+          },
+          "t": 65,
+          "won": true,
+          "minHp": 0.5644660194174758,
+          "timeout": false
+        }
+      ],
+      "t": 104.75,
+      "potions": 0,
+      "minHp": 0.5644660194174758,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "oracle",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8805116122517671,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8138673847189498,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 2,
+            "curse": 4,
+            "astral": 5,
+            "arcane": 7,
+            "bolt": 12,
+            "stun": 2,
+            "renewal": 2
+          },
+          "t": 38.75,
+          "won": true,
+          "minHp": 0.6374957926624032,
+          "timeout": false
+        }
+      ],
+      "t": 60,
+      "potions": 0,
+      "minHp": 0.6374957926624032,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 15.25,
+          "won": true,
+          "minHp": 0.8090559589918838,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_pyro": 2,
+            "astral": 2,
+            "arcane": 3,
+            "bolt": 4,
+            "drain": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.6202477573686459,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 50,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 5,
+            "sig_pyro": 5,
+            "astral": 6,
+            "arcane": 8,
+            "ward": 3,
+            "bolt": 14,
+            "stun": 3,
+            "drain": 6
+          },
+          "t": 51.25,
+          "won": true,
+          "minHp": 0.43101238786843227,
+          "timeout": false
+        }
+      ],
+      "t": 82.75,
+      "potions": 0,
+      "minHp": 0.43101238786843227,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "pyro",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8855979266938171,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_pyro": 1,
+            "astral": 1,
+            "arcane": 2,
+            "bolt": 2,
+            "ward": 1
+          },
+          "t": 9,
+          "won": true,
+          "minHp": 0.8122917437985931,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "sig_pyro": 3,
+            "astral": 4,
+            "arcane": 5,
+            "bolt": 8,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 29.75,
+          "won": true,
+          "minHp": 0.6225472047389856,
+          "timeout": false
+        }
+      ],
+      "t": 48.75,
+      "potions": 0,
+      "minHp": 0.6225472047389856,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7808628791114908,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 4,
+            "bolt": 6,
+            "drain": 1
+          },
+          "t": 20.5,
+          "won": true,
+          "minHp": 0.6322084579239641,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 54,
+          "potions": 0,
+          "interruptAttempts": 6,
+          "telegraphs": 6,
+          "skills": {
+            "ward": 4,
+            "curse": 5,
+            "astral": 7,
+            "arcane": 10,
+            "bolt": 17,
+            "sig_frostseer": 3,
+            "drain": 5,
+            "stun": 3
+          },
+          "t": 58.5,
+          "won": true,
+          "minHp": 0.5713370354549338,
+          "timeout": false
+        }
+      ],
+      "t": 97.5,
+      "potions": 0,
+      "minHp": 0.5713370354549338,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "frostseer",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8733802295446131,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8122917437985931,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 30,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 11,
+            "sig_frostseer": 2,
+            "drain": 1,
+            "stun": 1
+          },
+          "t": 33.75,
+          "won": true,
+          "minHp": 0.6397630507219548,
+          "timeout": false
+        }
+      ],
+      "t": 54.75,
+      "potions": 0,
+      "minHp": 0.6397630507219548,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 18.5,
+          "won": true,
+          "minHp": 0.7791935765404084,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "astral": 3,
+            "arcane": 3,
+            "bolt": 6,
+            "sig_bloodsage": 1
+          },
+          "t": 19.25,
+          "won": true,
+          "minHp": 0.6255891080467796,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 51,
+          "potions": 0,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "astral": 7,
+            "arcane": 9,
+            "curse": 5,
+            "bolt": 18,
+            "ward": 3,
+            "stun": 3,
+            "sig_bloodsage": 3,
+            "drain": 3
+          },
+          "t": 57,
+          "won": true,
+          "minHp": 0.5733984988654215,
+          "timeout": false
+        }
+      ],
+      "t": 94.75,
+      "potions": 0,
+      "minHp": 0.5733984988654215,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "mage",
+        "spec": "bloodsage",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11.25,
+          "won": true,
+          "minHp": 0.8886535552193646,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "astral": 2,
+            "arcane": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8187594553706505,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "astral": 4,
+            "arcane": 6,
+            "bolt": 12,
+            "stun": 2,
+            "sig_bloodsage": 1
+          },
+          "t": 36.5,
+          "won": true,
+          "minHp": 0.6217851739788199,
+          "timeout": false
+        }
+      ],
+      "t": 57.75,
+      "potions": 0,
+      "minHp": 0.6217851739788199,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "ward": 1,
+            "bastion": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.8030488873313475,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 7,
+            "bastion": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.7914841422814088,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 62,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 4,
+            "curse": 6,
+            "onslaught": 7,
+            "cleave": 13,
+            "bolt": 21,
+            "bastion": 4,
+            "stun": 4,
+            "drain": 3
+          },
+          "t": 63.25,
+          "won": true,
+          "minHp": 0.55125284738041,
+          "timeout": false
+        }
+      ],
+      "t": 101.75,
+      "potions": 0,
+      "minHp": 0.55125284738041,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8882308276385725,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "ward": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8180713743356113,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 35,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 4,
+            "onslaught": 5,
+            "cleave": 7,
+            "bolt": 12,
+            "bastion": 2,
+            "stun": 2
+          },
+          "t": 37.25,
+          "won": true,
+          "minHp": 0.7058466211085801,
+          "timeout": false
+        }
+      ],
+      "t": 58.75,
+      "potions": 0,
+      "minHp": 0.7058466211085801,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.8158440481128163,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "frenzy": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 15.75,
+          "won": true,
+          "minHp": 0.634176690170054,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 51,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 4,
+            "onslaught": 6,
+            "frenzy": 6,
+            "cleave": 10,
+            "bolt": 15,
+            "ward": 3,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 48,
+          "won": true,
+          "minHp": 0.26835338034010786,
+          "timeout": false
+        }
+      ],
+      "t": 77.75,
+      "potions": 1,
+      "minHp": 0.26835338034010786,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "ravager",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.884255930984903,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "frenzy": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.8130841121495327,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "onslaught": 4,
+            "frenzy": 4,
+            "cleave": 6,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 28.5,
+          "won": true,
+          "minHp": 0.6462976276060388,
+          "timeout": false
+        }
+      ],
+      "t": 46.75,
+      "potions": 0,
+      "minHp": 0.6462976276060388,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "curse": 1,
+            "ward": 1
+          },
+          "t": 14,
+          "won": true,
+          "minHp": 0.7858220211161387,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "sig_assassin": 2,
+            "onslaught": 2,
+            "cleave": 4,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 16.75,
+          "won": true,
+          "minHp": 0.6214177978883861,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 51,
+          "potions": 1,
+          "interruptAttempts": 3,
+          "telegraphs": 5,
+          "skills": {
+            "curse": 5,
+            "sig_assassin": 4,
+            "onslaught": 6,
+            "cleave": 10,
+            "bolt": 16,
+            "ward": 3,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 49,
+          "won": true,
+          "minHp": 0.4072398190045249,
+          "timeout": false
+        }
+      ],
+      "t": 79.75,
+      "potions": 1,
+      "minHp": 0.4072398190045249,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "assassin",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_assassin": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8947712418300654,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_assassin": 1,
+            "onslaught": 1,
+            "cleave": 2,
+            "bolt": 3
+          },
+          "t": 8.25,
+          "won": true,
+          "minHp": 0.8300653594771242,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "sig_assassin": 3,
+            "onslaught": 4,
+            "cleave": 6,
+            "ward": 2,
+            "bolt": 10,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 29.5,
+          "won": true,
+          "minHp": 0.5236928104575164,
+          "timeout": false
+        }
+      ],
+      "t": 47.5,
+      "potions": 0,
+      "minHp": 0.5236928104575164,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "sig_templar": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.8134120917303683,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 19,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_templar": 2,
+            "curse": 2,
+            "onslaught": 3,
+            "cleave": 4,
+            "bolt": 7,
+            "ward": 1
+          },
+          "t": 20.25,
+          "won": true,
+          "minHp": 0.8134120917303683,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 60,
+          "potions": 1,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "sig_templar": 5,
+            "curse": 6,
+            "onslaught": 7,
+            "cleave": 13,
+            "bolt": 21,
+            "stun": 4,
+            "ward": 2,
+            "drain": 2
+          },
+          "t": 64,
+          "won": true,
+          "minHp": 0.4294649061848506,
+          "timeout": false
+        }
+      ],
+      "t": 102.5,
+      "potions": 1,
+      "minHp": 0.4294649061848506,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "templar",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8891900030111413,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 10,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 2,
+            "cleave": 2,
+            "bolt": 4,
+            "sig_templar": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8196326407708522,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 34,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "sig_templar": 3,
+            "curse": 4,
+            "onslaught": 4,
+            "cleave": 7,
+            "bolt": 12,
+            "stun": 2,
+            "ward": 2
+          },
+          "t": 37,
+          "won": true,
+          "minHp": 0.7777777777777778,
+          "timeout": false
+        }
+      ],
+      "t": 58.5,
+      "potions": 0,
+      "minHp": 0.7777777777777778,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 4,
+            "bolt": 5,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.8021567814184986,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 2,
+            "onslaught": 2,
+            "sig_ranger": 2,
+            "cleave": 3,
+            "bolt": 5,
+            "drain": 1
+          },
+          "t": 16.5,
+          "won": true,
+          "minHp": 0.6204894234757362,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 54,
+          "potions": 2,
+          "interruptAttempts": 3,
+          "telegraphs": 6,
+          "skills": {
+            "curse": 5,
+            "onslaught": 6,
+            "sig_ranger": 5,
+            "cleave": 11,
+            "ward": 4,
+            "bolt": 16,
+            "stun": 3,
+            "drain": 4
+          },
+          "t": 53.5,
+          "won": true,
+          "minHp": 0.25321443384487763,
+          "timeout": false
+        }
+      ],
+      "t": 86.5,
+      "potions": 2,
+      "minHp": 0.25321443384487763,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "onslaught": 2,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.884255930984903,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 9,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "onslaught": 1,
+            "sig_ranger": 1,
+            "cleave": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.8130841121495327,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 31,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "onslaught": 4,
+            "sig_ranger": 3,
+            "cleave": 6,
+            "bolt": 10,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 29.75,
+          "won": true,
+          "minHp": 0.6462976276060388,
+          "timeout": false
+        }
+      ],
+      "t": 48,
+      "potions": 0,
+      "minHp": 0.6462976276060388,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "huntcall": 2,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.794683257918552,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 21,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "pack": 3,
+            "huntcall": 3,
+            "bolt": 8,
+            "drain": 1
+          },
+          "t": 23,
+          "won": true,
+          "minHp": 0.6287707390648567,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 61,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "bond": 4,
+            "pack": 7,
+            "huntcall": 7,
+            "bolt": 20,
+            "stun": 4,
+            "drain": 8
+          },
+          "t": 66.5,
+          "won": true,
+          "minHp": 0.5015082956259427,
+          "timeout": false
+        }
+      ],
+      "t": 109.5,
+      "potions": 0,
+      "minHp": 0.5015082956259427,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "huntcall": 1,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 9.75,
+          "won": true,
+          "minHp": 0.8947712418300654,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 1,
+            "huntcall": 1,
+            "bolt": 3
+          },
+          "t": 8.25,
+          "won": true,
+          "minHp": 0.8300653594771242,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "huntcall": 4,
+            "ward": 2,
+            "bolt": 10,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 32,
+          "won": true,
+          "minHp": 0.5230392156862745,
+          "timeout": false
+        }
+      ],
+      "t": 50,
+      "potions": 0,
+      "minHp": 0.5230392156862745,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 23,
+          "won": true,
+          "minHp": 0.7413445686023081,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 21,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "pack": 3,
+            "bolt": 9,
+            "spiritward": 1
+          },
+          "t": 26.5,
+          "won": true,
+          "minHp": 0.64828723209379,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 64,
+          "potions": 1,
+          "interruptAttempts": 4,
+          "telegraphs": 9,
+          "skills": {
+            "ward": 5,
+            "curse": 7,
+            "bond": 7,
+            "pack": 9,
+            "bolt": 26,
+            "stun": 4,
+            "spiritward": 5,
+            "drain": 1
+          },
+          "t": 82.25,
+          "won": true,
+          "minHp": 0.3731452647004946,
+          "timeout": false
+        }
+      ],
+      "t": 131.75,
+      "potions": 1,
+      "minHp": 0.3731452647004946,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 11,
+          "won": true,
+          "minHp": 0.8872657986662432,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8139091775166719,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 29,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "bond": 3,
+            "pack": 5,
+            "bolt": 12,
+            "stun": 2,
+            "spiritward": 1
+          },
+          "t": 37.5,
+          "won": true,
+          "minHp": 0.6067005398539219,
+          "timeout": false
+        }
+      ],
+      "t": 58.75,
+      "potions": 0,
+      "minHp": 0.6067005398539219,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 17,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 20,
+          "won": true,
+          "minHp": 0.7735379510576524,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 20,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "sig_dragonmaster": 2,
+            "pack": 3,
+            "bolt": 8,
+            "drain": 1
+          },
+          "t": 23.5,
+          "won": true,
+          "minHp": 0.6291995022812111,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 62,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 7,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "bond": 6,
+            "sig_dragonmaster": 6,
+            "pack": 7,
+            "bolt": 20,
+            "stun": 4,
+            "drain": 8
+          },
+          "t": 68.5,
+          "won": true,
+          "minHp": 0.47967648278722524,
+          "timeout": false
+        }
+      ],
+      "t": 112,
+      "potions": 0,
+      "minHp": 0.47967648278722524,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "dragonmaster",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 2,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.884255930984903,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "sig_dragonmaster": 1,
+            "pack": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 8.5,
+          "won": true,
+          "minHp": 0.8130841121495327,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 28,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "bond": 3,
+            "sig_dragonmaster": 3,
+            "pack": 4,
+            "bolt": 10,
+            "stun": 2,
+            "drain": 1
+          },
+          "t": 29.75,
+          "won": true,
+          "minHp": 0.6455787203450755,
+          "timeout": false
+        }
+      ],
+      "t": 48.25,
+      "potions": 0,
+      "minHp": 0.6455787203450755,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 23.75,
+          "won": true,
+          "minHp": 0.7655287260616154,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 1,
+            "curse": 3,
+            "bond": 2,
+            "pack": 3,
+            "bolt": 8,
+            "sig_wardenpet": 1
+          },
+          "t": 24.75,
+          "won": true,
+          "minHp": 0.6189841798501249,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 63,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "curse": 7,
+            "bond": 7,
+            "pack": 8,
+            "bolt": 25,
+            "ward": 5,
+            "stun": 4,
+            "sig_wardenpet": 4,
+            "drain": 3
+          },
+          "t": 75.75,
+          "won": true,
+          "minHp": 0.5711906744379683,
+          "timeout": false
+        }
+      ],
+      "t": 124.25,
+      "potions": 0,
+      "minHp": 0.5711906744379683,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "wardenpet",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "pack": 2,
+            "bolt": 4
+          },
+          "t": 10.5,
+          "won": true,
+          "minHp": 0.8937644341801386,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 7,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "pack": 2,
+            "bolt": 3
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8137990762124712,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 28,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 4,
+          "skills": {
+            "ward": 3,
+            "curse": 3,
+            "bond": 3,
+            "pack": 4,
+            "bolt": 12,
+            "stun": 2,
+            "sig_wardenpet": 1
+          },
+          "t": 36.25,
+          "won": true,
+          "minHp": 0.625866050808314,
+          "timeout": false
+        }
+      ],
+      "t": 57,
+      "potions": 0,
+      "minHp": 0.625866050808314,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 15,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 7,
+            "curse": 2,
+            "ward": 1
+          },
+          "t": 22,
+          "won": true,
+          "minHp": 0.7461634176690171,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 18,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "sig_soulbinder": 2,
+            "pack": 3,
+            "bolt": 8,
+            "drain": 1
+          },
+          "t": 24.25,
+          "won": true,
+          "minHp": 0.640812940688511,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 58,
+          "potions": 0,
+          "interruptAttempts": 4,
+          "telegraphs": 8,
+          "skills": {
+            "ward": 5,
+            "curse": 6,
+            "sig_soulbinder": 5,
+            "pack": 8,
+            "bolt": 21,
+            "stun": 4,
+            "drain": 9
+          },
+          "t": 71,
+          "won": true,
+          "minHp": 0.4738697635835753,
+          "timeout": false
+        }
+      ],
+      "t": 117.25,
+      "potions": 0,
+      "minHp": 0.4738697635835753,
+      "keyConsumed": null
+    },
+    {
+      "id": "voidlandDungeon",
+      "lv": 135,
+      "profile": {
+        "path": "summoner",
+        "spec": "soulbinder",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.884255930984903,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonGuard",
+          "casts": 8,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "sig_soulbinder": 1,
+            "pack": 2,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 10.25,
+          "won": true,
+          "minHp": 0.8130841121495327,
+          "timeout": false
+        },
+        {
+          "enemy": "voidlandDungeonBoss",
+          "casts": 26,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 3,
+            "sig_soulbinder": 2,
+            "pack": 4,
+            "bolt": 11,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 33.5,
+          "won": true,
+          "minHp": 0.6378504672897196,
+          "timeout": false
+        }
+      ],
+      "t": 53.75,
+      "potions": 0,
+      "minHp": 0.6378504672897196,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
