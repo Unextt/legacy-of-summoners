@@ -1,0 +1,103 @@
+{
+  "checks": 434118,
+  "itemScenarios": 38784,
+  "saleScenarios": 38784,
+  "rollScenarios": 18000,
+  "tradeChecks": 98,
+  "minMargin": 38,
+  "defMaxR1": 1.75,
+  "early": [
+    {
+      "id": "robe",
+      "stat": "def",
+      "base": 3,
+      "values": [
+        3,
+        3.5,
+        4,
+        4.25,
+        4.5,
+        4.75
+      ]
+    },
+    {
+      "id": "hood",
+      "stat": "def",
+      "base": 2,
+      "values": [
+        2,
+        2.5,
+        3,
+        3.25,
+        3.5,
+        3.75
+      ]
+    },
+    {
+      "id": "boots",
+      "stat": "def",
+      "base": 1,
+      "values": [
+        1,
+        1.5,
+        2,
+        2.25,
+        2.5,
+        2.75
+      ]
+    },
+    {
+      "id": "staff",
+      "stat": "atk",
+      "base": 9,
+      "values": [
+        9,
+        9.5,
+        10,
+        10.25,
+        10.5,
+        10.75
+      ]
+    },
+    {
+      "id": "belt",
+      "stat": "hp",
+      "base": 18,
+      "values": [
+        18,
+        18.5,
+        19,
+        19.3,
+        19.84,
+        20.38
+      ]
+    },
+    {
+      "id": "celestial_staff",
+      "stat": "atk",
+      "base": 800,
+      "values": [
+        800,
+        832,
+        864,
+        896,
+        936,
+        976
+      ]
+    },
+    {
+      "id": "celestial_armor",
+      "stat": "def",
+      "base": 285,
+      "values": [
+        285,
+        292.41,
+        299.82,
+        307.23,
+        316.49,
+        325.76
+      ]
+    }
+  ],
+  "models": 101
+}
