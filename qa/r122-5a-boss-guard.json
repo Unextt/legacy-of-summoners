@@ -1,0 +1,101 @@
+{
+  "progression": [],
+  "dungeons": [],
+  "bosses": [
+    {
+      "id": "guard",
+      "lv": 5,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 2,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "bolt": 2
+      },
+      "t": 3.75,
+      "won": true,
+      "minHp": 0.9523809523809523,
+      "timeout": false
+    },
+    {
+      "id": "guard",
+      "lv": 5,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {},
+      "t": 6.25,
+      "won": true,
+      "minHp": 0.9047619047619048,
+      "timeout": false
+    },
+    {
+      "id": "guard",
+      "lv": 5,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "tactical",
+      "entered": true,
+      "casts": 1,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {
+        "bolt": 1
+      },
+      "t": 1,
+      "won": true,
+      "minHp": 1,
+      "timeout": false
+    },
+    {
+      "id": "guard",
+      "lv": 5,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 271828,
+      "policy": "autoattack",
+      "entered": true,
+      "casts": 0,
+      "potions": 0,
+      "interruptAttempts": 0,
+      "telegraphs": 0,
+      "skills": {},
+      "t": 4.75,
+      "won": true,
+      "minHp": 0.9861751152073732,
+      "timeout": false
+    }
+  ],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
