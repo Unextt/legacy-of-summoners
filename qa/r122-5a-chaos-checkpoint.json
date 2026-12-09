@@ -8,24 +8,24 @@
   "goal": 150,
   "initial": 1,
   "final": {
-    "lv": 43,
-    "xp": 4418,
-    "jp": 8981,
-    "gold": 9287,
-    "crystals": 126,
-    "kills": 123,
+    "lv": 61,
+    "xp": 22001,
+    "jp": 22275,
+    "gold": 42879,
+    "crystals": 171,
+    "kills": 223,
     "path": "mage",
-    "spec": null,
-    "jlv": 40,
+    "spec": "chaos",
+    "jlv": 50,
     "mastery": {
       "path_mage_reservoir": 3,
       "path_mage_focus": 3
     },
     "pet": {
-      "lv": 43,
-      "stage": 1
+      "lv": 61,
+      "stage": 2
     },
-    "bosses": 6,
+    "bosses": 7,
     "owned": 7
   },
   "state": {
@@ -39,38 +39,26 @@
       "skills": []
     },
     "encounterMeta": {
-      "progress": 7,
+      "progress": 6,
       "pending": null,
       "last": null
     },
     "rewardMeta": {
       "notify": "all",
-      "wins": 123,
+      "wins": 223,
       "autoWins": 0,
       "offlineWins": 0,
       "values": {
-        "xp": 122333,
-        "jp": 18537,
-        "gold": 29524,
-        "crystals": 126,
-        "souls": 1125,
-        "levels": 42
+        "xp": 451076,
+        "jp": 46019,
+        "gold": 73589,
+        "crystals": 171,
+        "souls": 2879,
+        "levels": 60
       },
       "history": [
         {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -84,17 +72,23 @@
               "id": "cubes",
               "count": 1,
               "status": "kept"
-            },
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
             {
               "type": "resource",
-              "id": "sapphire",
+              "id": "potions",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "starbeast",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -112,19 +106,7 @@
           ]
         },
         {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -134,165 +116,14 @@
               "status": "kept"
             },
             {
-              "type": "skill",
-              "id": "ward",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
               "type": "resource",
               "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
               "count": 1,
               "status": "kept"
             },
             {
               "type": "gear",
-              "id": "rune_armor",
-              "count": 1,
-              "status": "kept",
-              "rarity": 0
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "sapphire",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "card",
-              "id": "starbat",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "huntcall",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "starbeast",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostking",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "ancient",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "powder",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "boss",
-              "id": "frostking",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "rune_belt",
+              "id": "ember_staff",
               "count": 1,
               "status": "kept",
               "rarity": 1
@@ -300,15 +131,9 @@
           ]
         },
         {
-          "enemy": "frostmage",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            },
             {
               "type": "resource",
               "id": "amber",
@@ -318,19 +143,31 @@
           ]
         },
         {
-          "enemy": "frostmage",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "cubes",
+              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "frostmage",
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -341,56 +178,20 @@
             },
             {
               "type": "resource",
-              "id": "sapphire",
+              "id": "amber",
               "count": 1,
               "status": "kept"
             },
             {
               "type": "skill",
-              "id": "renewal",
+              "id": "stun",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "sig_assassin",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "card",
-              "id": "iceowl",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "sapphire",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -402,43 +203,19 @@
           ]
         },
         {
-          "enemy": "frostmage",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "skillCubes",
+              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "amber",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "card",
-              "id": "iceowl",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -455,328 +232,7 @@
             },
             {
               "type": "gear",
-              "id": "rune_head",
-              "count": 1,
-              "status": "kept",
-              "rarity": 0
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "ruby",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "amber",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "sig_soulbinder",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "sapphire",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "renewal",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "arcane",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "amber",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "silver_ring",
-              "count": 1,
-              "status": "kept",
-              "rarity": 2
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "huntcall",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "amber",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "silver_belt",
-              "count": 1,
-              "status": "kept",
-              "rarity": 0
-            }
-          ]
-        },
-        {
-          "enemy": "frostwolf",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "silver_ring",
+              "id": "ember_feet",
               "count": 1,
               "status": "kept",
               "rarity": 1
@@ -784,7 +240,85 @@
           ]
         },
         {
-          "enemy": "ironking",
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "curse",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
           "mode": "manual",
           "items": [
             {
@@ -795,19 +329,277 @@
             },
             {
               "type": "resource",
-              "id": "ancient",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
               "count": 1,
               "status": "kept"
             },
             {
               "type": "resource",
-              "id": "powder",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "sig_bloodsage",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
               "count": 1,
               "status": "kept"
             },
             {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "sig_templar",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sunknight",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "cleave",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "card",
+              "id": "griffin",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
               "type": "gear",
-              "id": "rune_ring",
+              "id": "ember_belt",
               "count": 1,
               "status": "kept",
               "rarity": 1
@@ -815,31 +607,7 @@
           ]
         },
         {
-          "enemy": "ironmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "ironmage",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "ironmage",
+          "enemy": "sungriffin",
           "mode": "manual",
           "items": [
             {
@@ -851,7 +619,145 @@
           ]
         },
         {
-          "enemy": "ironmage",
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "spiritward",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "skill",
+              "id": "bolt",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "card",
+              "id": "griffin",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
           "mode": "manual",
           "items": [
             {
@@ -869,7 +775,19 @@
           ]
         },
         {
-          "enemy": "ironmage",
+          "enemy": "sungriffin",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "sungriffin",
           "mode": "manual",
           "items": [
             {
@@ -881,12 +799,18 @@
           ]
         },
         {
-          "enemy": "ironmage",
+          "enemy": "sungriffin",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "amber",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
               "count": 1,
               "status": "kept"
             }
@@ -911,13 +835,13 @@
     "offlineStamp": null,
     "offlineTarget": null,
     "legacyProgress": false,
-    "itemSeq": 5,
-    "stamina": 2.700000000000799,
+    "itemSeq": 9,
+    "stamina": 2.600000000001302,
     "stabilizer": 0,
     "village": 0,
     "lootBoost": 0,
-    "souls": 1125,
-    "marketTime": 1747,
+    "souls": 2879,
+    "marketTime": 4032.5,
     "marketStock": {},
     "listings": [],
     "listingSeq": 1,
@@ -938,29 +862,29 @@
     "run": null,
     "race": "shadow",
     "path": "mage",
-    "spec": null,
-    "jlv": 40,
-    "over": 0,
+    "spec": "chaos",
+    "jlv": 50,
+    "over": 10,
     "name": "R122 progression",
-    "lv": 43,
-    "xp": 4418,
-    "jp": 8981,
-    "gold": 9287,
-    "crystals": 126,
-    "hp": 1145,
-    "mp": 499.75,
-    "potions": 32,
-    "cubes": 30,
-    "weapon": "frost_staff",
-    "armor": "frost_armor",
+    "lv": 61,
+    "xp": 22001,
+    "jp": 22275,
+    "gold": 42879,
+    "crystals": 171,
+    "hp": 1555,
+    "mp": 704.75,
+    "potions": 64,
+    "cubes": 59,
+    "weapon": "ember_staff~8",
+    "armor": "ember_armor",
     "owned": [
       "twig",
-      "frost_staff",
-      "frost_armor",
-      "frost_head",
-      "frost_feet",
-      "frost_ring",
-      "frost_belt"
+      "ember_armor",
+      "ember_head",
+      "ember_ring",
+      "ember_belt~6",
+      "ember_feet~7",
+      "ember_staff~8"
     ],
     "items": {
       "twig": {
@@ -972,7 +896,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "frost_staff": {
+      "ember_armor": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -981,7 +905,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "frost_armor": {
+      "ember_head": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -990,7 +914,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "frost_head": {
+      "ember_ring": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -999,49 +923,55 @@
         "rarity": 0,
         "mastery": {}
       },
-      "frost_feet": {
+      "ember_belt~6": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
         "affix": "plain",
-        "rarity": 0,
-        "mastery": {}
+        "rarity": 1,
+        "mastery": {
+          "def": 1
+        }
       },
-      "frost_ring": {
+      "ember_feet~7": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
         "affix": "plain",
-        "rarity": 0,
-        "mastery": {}
+        "rarity": 1,
+        "mastery": {
+          "evasion": 1
+        }
       },
-      "frost_belt": {
+      "ember_staff~8": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
         "affix": "plain",
-        "rarity": 0,
-        "mastery": {}
+        "rarity": 1,
+        "mastery": {
+          "castSpeed": 1
+        }
       }
     },
     "extraGear": {
-      "head": "frost_head",
-      "feet": "frost_feet",
-      "ring": "frost_ring",
-      "belt": "frost_belt"
+      "head": "ember_head",
+      "feet": "ember_feet~7",
+      "ring": "ember_ring",
+      "belt": "ember_belt~6"
     },
     "up": 0,
-    "armorCubes": 28,
-    "ancient": 5,
-    "powder": 6,
+    "armorCubes": 48,
+    "ancient": 6,
+    "powder": 7,
     "restore": 0,
-    "skillCubes": 15,
-    "ruby": 3,
+    "skillCubes": 25,
+    "ruby": 7,
     "sapphire": 8,
-    "amber": 8,
+    "amber": 11,
     "healstone": 0,
     "wingstone": 0,
     "manastone": 0,
@@ -1101,7 +1031,7 @@
     "flamestone_q5": 0,
     "skillCards": {
       "bolt": [
-        1,
+        3,
         0,
         0,
         0,
@@ -1115,7 +1045,7 @@
         0
       ],
       "curse": [
-        0,
+        1,
         0,
         0,
         0,
@@ -1129,21 +1059,21 @@
         0
       ],
       "stun": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "arcane": [
         1,
         0,
         0,
         0,
         0
       ],
-      "cleave": [
+      "arcane": [
+        2,
         0,
+        0,
+        0,
+        0
+      ],
+      "cleave": [
+        1,
         0,
         0,
         0,
@@ -1192,7 +1122,7 @@
         0
       ],
       "spiritward": [
-        0,
+        1,
         0,
         0,
         0,
@@ -1213,21 +1143,21 @@
         0
       ],
       "sig_bloodsage": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "sig_assassin": [
         1,
         0,
         0,
         0,
         0
       ],
-      "sig_templar": [
+      "sig_assassin": [
+        2,
         0,
+        0,
+        0,
+        0
+      ],
+      "sig_templar": [
+        1,
         0,
         0,
         0,
@@ -1241,21 +1171,21 @@
         0
       ],
       "sig_dragonmaster": [
-        0,
+        1,
         0,
         0,
         0,
         0
       ],
       "sig_wardenpet": [
-        0,
+        1,
         0,
         0,
         0,
         0
       ],
       "sig_soulbinder": [
-        1,
+        2,
         0,
         0,
         0,
@@ -1293,7 +1223,7 @@
       "arcane": 3,
       "cleave": 0,
       "bond": 0,
-      "calamity": 0,
+      "calamity": 3,
       "renewal": 0,
       "bastion": 0,
       "frenzy": 0,
@@ -1320,7 +1250,7 @@
       "ironboar": 1,
       "iceowl": 2,
       "starbat": 1,
-      "griffin": 0,
+      "griffin": 3,
       "titan": 0,
       "seraph": 0,
       "cerberus": 0,
@@ -1329,16 +1259,16 @@
     "pets": {
       "wolf": {
         "species": "wolf",
-        "lv": 43,
+        "lv": 61,
         "xp": 0,
-        "jp": 3,
-        "stage": 1,
+        "jp": 16,
+        "stage": 2,
         "over": 0,
         "plus": 0,
         "training": {
           "power": 5,
           "skill": 5,
-          "unity": 4
+          "unity": 5
         },
         "gear": {
           "weapon": 0,
@@ -1354,48 +1284,49 @@
     "petPowder": 0,
     "mirror": 0,
     "tamingRank": 0,
-    "kills": 123,
+    "kills": 223,
     "bosses": [
       "guard",
       "warden",
       "dragon",
       "mistking",
       "ironking",
-      "frostking"
+      "frostking",
+      "starking"
     ],
-    "zone": 6,
+    "zone": 7,
     "boost": 0,
     "auto": false,
     "fight": null,
     "log": [
-      "Победа: +2147 EXP, +219 JP, +367 золота",
-      "Теневой импульс: 1159 урона",
+      "Добыча: куб заточки",
+      "Добыча: зелье",
+      "Победа: +3741 EXP, +283 JP, +479 золота",
+      "Теневой импульс: 1901 урона",
       "Подготовка: Теневой импульс",
-      "Рунный всплеск: 2334 урона",
-      "Критический удар: 2334",
-      "Кровавый укус",
+      "Рунный всплеск: 2319 урона",
+      "Критический удар: 246",
       "Подготовка: Рунный всплеск",
+      "Кровавый укус",
+      "Критический удар: 695",
+      "Критический удар: 1011",
+      "Теневой импульс: 1901 урона",
+      "Подготовка: Теневой импульс",
+      "Критический удар: 246",
       "Печать слабости",
       "Подготовка: Печать слабости",
-      "Теневой импульс: 1912 урона",
-      "Критический удар: 1912",
+      "Теневой импульс: 3136 урона",
+      "Критический удар: 3136",
       "Подготовка: Теневой импульс",
-      "Критический удар: 612",
-      "Критический удар: 154",
-      "Теневой импульс: 1159 урона",
-      "Подготовка: Теневой импульс",
-      "Рунный всплеск: 1415 урона",
-      "Кровавый укус",
-      "Критический удар: 422",
+      "Рунный всплеск: 2319 урона",
+      "Критический удар: 246",
       "Подготовка: Рунный всплеск",
-      "Бой: Пожиратель света",
-      "Добыча: куб заточки",
-      "Победа: +2147 EXP, +219 JP, +367 золота",
-      "Рунный всплеск: 2334 урона"
+      "Критический удар: 1011",
+      "Разлом: 2802 урона"
     ],
     "last": 1796846825064
   },
-  "rngState": 4035901818,
+  "rngState": 1691321881,
   "marks": [
     {
       "lv": 1,
@@ -2300,6 +2231,420 @@
       "owned": 7,
       "battles": 121,
       "seconds": 1720.25
+    },
+    {
+      "lv": 44,
+      "xp": 518,
+      "jp": 9681,
+      "gold": 10875,
+      "crystals": 126,
+      "kills": 126,
+      "path": "mage",
+      "spec": null,
+      "jlv": 40,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 44,
+        "stage": 1
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 126,
+      "seconds": 1811.5
+    },
+    {
+      "lv": 45,
+      "xp": 252,
+      "jp": 10819,
+      "gold": 12710,
+      "crystals": 129,
+      "kills": 131,
+      "path": "mage",
+      "spec": null,
+      "jlv": 40,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 45,
+        "stage": 1
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 131,
+      "seconds": 1897.5
+    },
+    {
+      "lv": 46,
+      "xp": 2660,
+      "jp": 12061,
+      "gold": 15122,
+      "crystals": 129,
+      "kills": 136,
+      "path": "mage",
+      "spec": null,
+      "jlv": 40,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 46,
+        "stage": 1
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 136,
+      "seconds": 2007.5
+    },
+    {
+      "lv": 47,
+      "xp": 1576,
+      "jp": 13064,
+      "gold": 16730,
+      "crystals": 132,
+      "kills": 140,
+      "path": "mage",
+      "spec": null,
+      "jlv": 40,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 47,
+        "stage": 1
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 140,
+      "seconds": 2087
+    },
+    {
+      "lv": 48,
+      "xp": 2564,
+      "jp": 14306,
+      "gold": 18740,
+      "crystals": 132,
+      "kills": 145,
+      "path": "mage",
+      "spec": null,
+      "jlv": 40,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 48,
+        "stage": 1
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 145,
+      "seconds": 2193.5
+    },
+    {
+      "lv": 49,
+      "xp": 20,
+      "jp": 15309,
+      "gold": 21098,
+      "crystals": 132,
+      "kills": 149,
+      "path": "mage",
+      "spec": null,
+      "jlv": 40,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 49,
+        "stage": 1
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 149,
+      "seconds": 2274.5
+    },
+    {
+      "lv": 50,
+      "xp": 2300,
+      "jp": 12990,
+      "gold": 7807,
+      "crystals": 135,
+      "kills": 155,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 1,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 50,
+        "stage": 2
+      },
+      "bosses": 6,
+      "owned": 7,
+      "battles": 155,
+      "seconds": 2402.75
+    },
+    {
+      "lv": 51,
+      "xp": 1087,
+      "jp": 3915,
+      "gold": 10417,
+      "crystals": 150,
+      "kills": 159,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 51,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 159,
+      "seconds": 2589
+    },
+    {
+      "lv": 52,
+      "xp": 2457,
+      "jp": 5520,
+      "gold": 13039,
+      "crystals": 153,
+      "kills": 165,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 52,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 165,
+      "seconds": 2714
+    },
+    {
+      "lv": 53,
+      "xp": 687,
+      "jp": 6917,
+      "gold": 15224,
+      "crystals": 156,
+      "kills": 170,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 53,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 170,
+      "seconds": 2818
+    },
+    {
+      "lv": 54,
+      "xp": 397,
+      "jp": 8522,
+      "gold": 17846,
+      "crystals": 156,
+      "kills": 176,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 54,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 176,
+      "seconds": 2943.5
+    },
+    {
+      "lv": 55,
+      "xp": 2727,
+      "jp": 10437,
+      "gold": 21692,
+      "crystals": 159,
+      "kills": 183,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 55,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 183,
+      "seconds": 3095.25
+    },
+    {
+      "lv": 56,
+      "xp": 1277,
+      "jp": 12093,
+      "gold": 24314,
+      "crystals": 159,
+      "kills": 189,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 56,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 189,
+      "seconds": 3207.25
+    },
+    {
+      "lv": 57,
+      "xp": 4309,
+      "jp": 13903,
+      "gold": 27188,
+      "crystals": 162,
+      "kills": 195,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 57,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 195,
+      "seconds": 3373.5
+    },
+    {
+      "lv": 58,
+      "xp": 1932,
+      "jp": 15374,
+      "gold": 30062,
+      "crystals": 165,
+      "kills": 200,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 58,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 200,
+      "seconds": 3491
+    },
+    {
+      "lv": 59,
+      "xp": 3104,
+      "jp": 17184,
+      "gold": 32936,
+      "crystals": 165,
+      "kills": 206,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 59,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 206,
+      "seconds": 3634.5
+    },
+    {
+      "lv": 60,
+      "xp": 3316,
+      "jp": 18994,
+      "gold": 36485,
+      "crystals": 168,
+      "kills": 212,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 60,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 212,
+      "seconds": 3778
+    },
+    {
+      "lv": 61,
+      "xp": 2548,
+      "jp": 20804,
+      "gold": 39359,
+      "crystals": 168,
+      "kills": 218,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 61,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 218,
+      "seconds": 3921.5
     }
   ],
   "bosses": [
@@ -2408,6 +2753,27 @@
       "t": 43.5,
       "won": true,
       "minHp": 0.516,
+      "timeout": false
+    },
+    {
+      "id": "starking",
+      "lv": 50,
+      "casts": 32,
+      "potions": 0,
+      "interruptAttempts": 2,
+      "telegraphs": 4,
+      "skills": {
+        "calamity": 4,
+        "arcane": 6,
+        "bolt": 11,
+        "curse": 3,
+        "ward": 3,
+        "stun": 2,
+        "drain": 3
+      },
+      "t": 38.75,
+      "won": true,
+      "minHp": 0.487000634115409,
       "timeout": false
     }
   ],
@@ -2529,25 +2895,124 @@
     7.75,
     9,
     7,
-    7.75
+    7.75,
+    7.75,
+    7.75,
+    7,
+    7.5,
+    8.25,
+    8.25,
+    7,
+    8,
+    9.5,
+    11,
+    11,
+    11,
+    9.5,
+    8.25,
+    8.25,
+    11,
+    11,
+    9,
+    10.75,
+    10.75,
+    10,
+    10,
+    10.75,
+    7.75,
+    10.75,
+    7.75,
+    10.75,
+    9,
+    7.75,
+    9,
+    7,
+    10.75,
+    8.25,
+    8.25,
+    8,
+    8.25,
+    8.25,
+    8.25,
+    6.75,
+    6.25,
+    8.25,
+    8,
+    6.25,
+    8.25,
+    8.25,
+    8.25,
+    8.25,
+    8.25,
+    8.25,
+    6.75,
+    6.75,
+    8.25,
+    8.25,
+    8.25,
+    7.25,
+    8.25,
+    7.25,
+    8.25,
+    8.25,
+    6,
+    8.25,
+    6.25,
+    6.25,
+    8.25,
+    7,
+    11,
+    11,
+    8.25,
+    9,
+    9,
+    9,
+    8.25,
+    9,
+    9,
+    9,
+    8.25,
+    8.25,
+    9,
+    9,
+    8.25,
+    9,
+    9,
+    8.25,
+    8.25,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8.25,
+    8.25,
+    9,
+    9,
+    9,
+    9,
+    8.75,
+    7.25,
+    8.25,
+    8.75
   ],
   "spend": {
-    "gold": 22121,
-    "jp": 9556
+    "gold": 38761,
+    "jp": 23744
   },
-  "battles": 123,
+  "battles": 223,
   "losses": 0,
-  "combatSeconds": 770,
-  "idleSeconds": 977,
+  "combatSeconds": 1656.5,
+  "idleSeconds": 2376,
   "attempts": 1,
-  "lastMark": 43,
-  "lastLevel": 43,
-  "lastChange": 121,
-  "normalMedian": 7,
+  "lastMark": 61,
+  "lastLevel": 61,
+  "lastChange": 218,
+  "normalMedian": 7.75,
   "stop": "chunk",
   "chunk": {
-    "startLevel": 22,
-    "endLevel": 43,
-    "battles": 80
+    "startLevel": 43,
+    "endLevel": 61,
+    "battles": 100
   }
 }
