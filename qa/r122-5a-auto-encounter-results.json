@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "auto skill observed",
+    "encounter interrupts repeat",
+    "one victory",
+    "pending encounter survives save",
+    "auto skill settings survive save"
+  ],
+  "t": 6.75,
+  "kills": 1,
+  "reason": "Обнаружена случайная встреча",
+  "pending": {
+    "kind": "elite",
+    "enemy": "eternalshade"
+  },
+  "skillSettings": {
+    "enabled": true,
+    "skills": [
+      "bolt",
+      "calamity"
+    ]
+  },
+  "scope": "deterministic forced RNG=0.1, fixture at 145; engine test, not real browser"
+}
