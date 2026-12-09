@@ -8,31 +8,33 @@
   "goal": 150,
   "initial": 1,
   "final": {
-    "lv": 61,
-    "xp": 22001,
-    "jp": 22275,
-    "gold": 42879,
-    "crystals": 171,
-    "kills": 223,
+    "lv": 77,
+    "xp": 38988,
+    "jp": 54516,
+    "gold": 91428,
+    "crystals": 216,
+    "kills": 323,
     "path": "mage",
     "spec": "chaos",
     "jlv": 50,
     "mastery": {
       "path_mage_reservoir": 3,
-      "path_mage_focus": 3
+      "path_mage_focus": 3,
+      "spec_chaos": 3
     },
     "pet": {
-      "lv": 61,
+      "lv": 77,
       "stage": 2
     },
-    "bosses": 7,
+    "bosses": 8,
     "owned": 7
   },
   "state": {
     "version": 9,
     "professionMastery": {
       "path_mage_reservoir": 3,
-      "path_mage_focus": 3
+      "path_mage_focus": 3,
+      "spec_chaos": 3
     },
     "combatAuto": {
       "enabled": false,
@@ -41,24 +43,87 @@
     "encounterMeta": {
       "progress": 6,
       "pending": null,
-      "last": null
+      "last": {
+        "kind": "shrine",
+        "enemy": "glasswitch"
+      }
     },
     "rewardMeta": {
       "notify": "all",
-      "wins": 223,
+      "wins": 323,
       "autoWins": 0,
       "offlineWins": 0,
       "values": {
-        "xp": 451076,
-        "jp": 46019,
-        "gold": 73589,
-        "crystals": 171,
-        "souls": 2879,
-        "levels": 60
+        "xp": 1013023,
+        "jp": 79660,
+        "gold": 128301,
+        "crystals": 216,
+        "souls": 5150,
+        "levels": 76
       },
       "history": [
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -76,37 +141,7 @@
           ]
         },
         {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -115,61 +150,6 @@
               "count": 1,
               "status": "kept"
             },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "gear",
-              "id": "ember_staff",
-              "count": 1,
-              "status": "kept",
-              "rarity": 1
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "amber",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
             {
               "type": "resource",
               "id": "armorCubes",
@@ -181,19 +161,31 @@
               "id": "amber",
               "count": 1,
               "status": "kept"
-            },
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
             {
-              "type": "skill",
-              "id": "stun",
+              "type": "resource",
+              "id": "potions",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
             {
               "type": "resource",
               "id": "cubes",
@@ -203,7 +195,25 @@
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ruby",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -215,7 +225,19 @@
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -231,8 +253,74 @@
               "status": "kept"
             },
             {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "skill",
+              "id": "sig_frostseer",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            },
+            {
               "type": "gear",
-              "id": "ember_feet",
+              "id": "obsidian_staff",
               "count": 1,
               "status": "kept",
               "rarity": 1
@@ -240,19 +328,19 @@
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "cubes",
+              "id": "skillCubes",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -270,37 +358,7 @@
           ]
         },
         {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "skill",
-              "id": "curse",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -311,76 +369,10 @@
             },
             {
               "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
+              "id": "skillCubes",
               "count": 1,
               "status": "kept"
             },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sunknight",
-          "mode": "manual",
-          "items": [
             {
               "type": "skill",
               "id": "sig_bloodsage",
@@ -390,7 +382,7 @@
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
           "mode": "manual",
           "items": [
             {
@@ -408,21 +400,275 @@
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "amber",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glasswitch",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "sapphire",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "potions",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
               "type": "skill",
-              "id": "sig_templar",
+              "id": "sig_assassin",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
+            {
+              "type": "gear",
+              "id": "obsidian_ring",
+              "count": 1,
+              "status": "kept",
+              "rarity": 2
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "ruby",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "armorCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "sapphire",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "gear",
+              "id": "obsidian_head",
+              "count": 1,
+              "status": "kept",
+              "rarity": 1
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
             {
               "type": "resource",
               "id": "armorCubes",
@@ -432,19 +678,19 @@
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "cubes",
+              "id": "potions",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sunknight",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
@@ -454,69 +700,16 @@
               "status": "kept"
             },
             {
-              "type": "resource",
-              "id": "skillCubes",
+              "type": "gear",
+              "id": "obsidian_belt",
               "count": 1,
-              "status": "kept"
+              "status": "kept",
+              "rarity": 1
             }
           ]
         },
         {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "skill",
-              "id": "cleave",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
@@ -527,20 +720,45 @@
             },
             {
               "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "card",
-              "id": "griffin",
+              "id": "sapphire",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "skillCubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "gear",
+              "id": "obsidian_blade",
+              "count": 1,
+              "status": "kept",
+              "rarity": 1
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
+          "mode": "manual",
+          "items": [
+            {
+              "type": "resource",
+              "id": "sapphire",
+              "count": 1,
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
@@ -552,27 +770,9 @@
           ]
         },
         {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
             {
               "type": "resource",
               "id": "armorCubes",
@@ -582,24 +782,12 @@
           ]
         },
         {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
               "type": "gear",
-              "id": "ember_belt",
+              "id": "obsidian_feet",
               "count": 1,
               "status": "kept",
               "rarity": 1
@@ -607,31 +795,19 @@
           ]
         },
         {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
-              "id": "cubes",
+              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
@@ -641,57 +817,57 @@
               "status": "kept"
             },
             {
-              "type": "skill",
-              "id": "spiritward",
+              "type": "resource",
+              "id": "skillCubes",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
-              "type": "skill",
-              "id": "bolt",
+              "type": "card",
+              "id": "titan",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
               "type": "resource",
               "id": "potions",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "cubes",
+              "count": 1,
+              "status": "kept"
+            },
+            {
+              "type": "resource",
+              "id": "armorCubes",
               "count": 1,
               "status": "kept"
             },
             {
               "type": "card",
-              "id": "griffin",
+              "id": "titan",
               "count": 1,
               "status": "kept"
             }
           ]
         },
         {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
+          "enemy": "glassguard",
           "mode": "manual",
           "items": [
             {
@@ -701,118 +877,11 @@
               "status": "kept"
             },
             {
-              "type": "resource",
-              "id": "cubes",
+              "type": "gear",
+              "id": "obsidian_staff",
               "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "armorCubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "cubes",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            }
-          ]
-        },
-        {
-          "enemy": "sungriffin",
-          "mode": "manual",
-          "items": [
-            {
-              "type": "resource",
-              "id": "potions",
-              "count": 1,
-              "status": "kept"
-            },
-            {
-              "type": "resource",
-              "id": "skillCubes",
-              "count": 1,
-              "status": "kept"
+              "status": "kept",
+              "rarity": 0
             }
           ]
         }
@@ -835,13 +904,13 @@
     "offlineStamp": null,
     "offlineTarget": null,
     "legacyProgress": false,
-    "itemSeq": 9,
-    "stamina": 2.600000000001302,
+    "itemSeq": 16,
+    "stamina": 0.9000000000021693,
     "stabilizer": 0,
     "village": 0,
     "lootBoost": 0,
-    "souls": 2879,
-    "marketTime": 4032.5,
+    "souls": 5150,
+    "marketTime": 6699.25,
     "marketStock": {},
     "listings": [],
     "listingSeq": 1,
@@ -866,25 +935,25 @@
     "jlv": 50,
     "over": 10,
     "name": "R122 progression",
-    "lv": 61,
-    "xp": 22001,
-    "jp": 22275,
-    "gold": 42879,
-    "crystals": 171,
-    "hp": 1555,
-    "mp": 704.75,
-    "potions": 64,
-    "cubes": 59,
-    "weapon": "ember_staff~8",
-    "armor": "ember_armor",
+    "lv": 77,
+    "xp": 38988,
+    "jp": 54516,
+    "gold": 91428,
+    "crystals": 216,
+    "hp": 1985,
+    "mp": 885,
+    "potions": 92,
+    "cubes": 85,
+    "weapon": "obsidian_blade~12",
+    "armor": "obsidian_armor",
     "owned": [
       "twig",
-      "ember_armor",
-      "ember_head",
-      "ember_ring",
-      "ember_belt~6",
-      "ember_feet~7",
-      "ember_staff~8"
+      "obsidian_armor",
+      "obsidian_feet~11",
+      "obsidian_blade~12",
+      "obsidian_belt~13",
+      "obsidian_head~14",
+      "obsidian_ring~15"
     ],
     "items": {
       "twig": {
@@ -896,7 +965,7 @@
         "rarity": 0,
         "mastery": {}
       },
-      "ember_armor": {
+      "obsidian_armor": {
         "plus": 0,
         "grade": 1,
         "broken": false,
@@ -905,73 +974,77 @@
         "rarity": 0,
         "mastery": {}
       },
-      "ember_head": {
+      "obsidian_feet~11": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
-        "affix": "plain",
-        "rarity": 0,
-        "mastery": {}
-      },
-      "ember_ring": {
-        "plus": 0,
-        "grade": 1,
-        "broken": false,
-        "stones": [],
-        "affix": "plain",
-        "rarity": 0,
-        "mastery": {}
-      },
-      "ember_belt~6": {
-        "plus": 0,
-        "grade": 1,
-        "broken": false,
-        "stones": [],
-        "affix": "plain",
-        "rarity": 1,
-        "mastery": {
-          "def": 1
-        }
-      },
-      "ember_feet~7": {
-        "plus": 0,
-        "grade": 1,
-        "broken": false,
-        "stones": [],
-        "affix": "plain",
+        "affix": "fierce",
         "rarity": 1,
         "mastery": {
           "evasion": 1
         }
       },
-      "ember_staff~8": {
+      "obsidian_blade~12": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "vital",
+        "rarity": 1,
+        "mastery": {
+          "atk": 1
+        }
+      },
+      "obsidian_belt~13": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "vital",
+        "rarity": 1,
+        "mastery": {
+          "hp": 1
+        }
+      },
+      "obsidian_head~14": {
+        "plus": 0,
+        "grade": 1,
+        "broken": false,
+        "stones": [],
+        "affix": "fierce",
+        "rarity": 1,
+        "mastery": {
+          "hp": 1
+        }
+      },
+      "obsidian_ring~15": {
         "plus": 0,
         "grade": 1,
         "broken": false,
         "stones": [],
         "affix": "plain",
-        "rarity": 1,
+        "rarity": 2,
         "mastery": {
-          "castSpeed": 1
+          "accuracy": 2
         }
       }
     },
     "extraGear": {
-      "head": "ember_head",
-      "feet": "ember_feet~7",
-      "ring": "ember_ring",
-      "belt": "ember_belt~6"
+      "head": "obsidian_head~14",
+      "feet": "obsidian_feet~11",
+      "ring": "obsidian_ring~15",
+      "belt": "obsidian_belt~13"
     },
     "up": 0,
-    "armorCubes": 48,
-    "ancient": 6,
-    "powder": 7,
+    "armorCubes": 74,
+    "ancient": 7,
+    "powder": 8,
     "restore": 0,
-    "skillCubes": 25,
-    "ruby": 7,
-    "sapphire": 8,
-    "amber": 11,
+    "skillCubes": 34,
+    "ruby": 9,
+    "sapphire": 14,
+    "amber": 18,
     "healstone": 0,
     "wingstone": 0,
     "manastone": 0,
@@ -1052,7 +1125,7 @@
         0
       ],
       "ward": [
-        1,
+        2,
         0,
         0,
         0,
@@ -1122,7 +1195,7 @@
         0
       ],
       "spiritward": [
-        1,
+        2,
         0,
         0,
         0,
@@ -1136,28 +1209,28 @@
         0
       ],
       "sig_frostseer": [
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      "sig_bloodsage": [
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      "sig_assassin": [
         2,
         0,
         0,
         0,
         0
       ],
+      "sig_bloodsage": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sig_assassin": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
       "sig_templar": [
-        1,
+        2,
         0,
         0,
         0,
@@ -1251,7 +1324,7 @@
       "iceowl": 2,
       "starbat": 1,
       "griffin": 3,
-      "titan": 0,
+      "titan": 2,
       "seraph": 0,
       "cerberus": 0,
       "wyrm": 0
@@ -1259,9 +1332,9 @@
     "pets": {
       "wolf": {
         "species": "wolf",
-        "lv": 61,
+        "lv": 77,
         "xp": 0,
-        "jp": 16,
+        "jp": 32,
         "stage": 2,
         "over": 0,
         "plus": 0,
@@ -1284,7 +1357,7 @@
     "petPowder": 0,
     "mirror": 0,
     "tamingRank": 0,
-    "kills": 223,
+    "kills": 323,
     "bosses": [
       "guard",
       "warden",
@@ -1292,41 +1365,42 @@
       "mistking",
       "ironking",
       "frostking",
-      "starking"
+      "starking",
+      "sunking"
     ],
-    "zone": 7,
+    "zone": 8,
     "boost": 0,
     "auto": false,
     "fight": null,
     "log": [
-      "Добыча: куб заточки",
-      "Добыча: зелье",
-      "Победа: +3741 EXP, +283 JP, +479 золота",
-      "Теневой импульс: 1901 урона",
+      "Добыча: куб защиты",
+      "Победа: +7874 EXP, +416 JP, +591 золота",
+      "Теневой импульс: 2540 урона",
       "Подготовка: Теневой импульс",
-      "Рунный всплеск: 2319 урона",
-      "Критический удар: 246",
+      "Рунный всплеск: 3099 урона",
+      "Критический удар: 304",
       "Подготовка: Рунный всплеск",
+      "Критический удар: 304",
       "Кровавый укус",
-      "Критический удар: 695",
-      "Критический удар: 1011",
-      "Теневой импульс: 1901 урона",
+      "Критический удар: 867",
+      "Критический удар: 304",
+      "Теневой импульс: 2540 урона",
       "Подготовка: Теневой импульс",
-      "Критический удар: 246",
+      "Критический удар: 304",
+      "Критический удар: 304",
       "Печать слабости",
       "Подготовка: Печать слабости",
-      "Теневой импульс: 3136 урона",
-      "Критический удар: 3136",
+      "Критический удар: 1353",
+      "Теневой импульс: 4191 урона",
+      "Критический удар: 4191",
       "Подготовка: Теневой импульс",
-      "Рунный всплеск: 2319 урона",
-      "Критический удар: 246",
-      "Подготовка: Рунный всплеск",
-      "Критический удар: 1011",
-      "Разлом: 2802 урона"
+      "Рунный всплеск: 5113 урона",
+      "Критический удар: 5113",
+      "Подготовка: Рунный всплеск"
     ],
     "last": 1796846825064
   },
-  "rngState": 1691321881,
+  "rngState": 3850688183,
   "marks": [
     {
       "lv": 1,
@@ -2645,6 +2719,387 @@
       "owned": 7,
       "battles": 218,
       "seconds": 3921.5
+    },
+    {
+      "lv": 62,
+      "xp": 32,
+      "jp": 22558,
+      "gold": 43358,
+      "crystals": 171,
+      "kills": 224,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 62,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 224,
+      "seconds": 4060.25
+    },
+    {
+      "lv": 63,
+      "xp": 985,
+      "jp": 24651,
+      "gold": 47453,
+      "crystals": 174,
+      "kills": 231,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 63,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 231,
+      "seconds": 4223
+    },
+    {
+      "lv": 64,
+      "xp": 2490,
+      "jp": 26863,
+      "gold": 53197,
+      "crystals": 174,
+      "kills": 239,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3
+      },
+      "pet": {
+        "lv": 64,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 239,
+      "seconds": 4399.75
+    },
+    {
+      "lv": 65,
+      "xp": 2498,
+      "jp": 27643,
+      "gold": 36425,
+      "crystals": 177,
+      "kills": 248,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 65,
+        "stage": 2
+      },
+      "bosses": 7,
+      "owned": 7,
+      "battles": 248,
+      "seconds": 4609.5
+    },
+    {
+      "lv": 66,
+      "xp": 5239,
+      "jp": 29644,
+      "gold": 42318,
+      "crystals": 195,
+      "kills": 253,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 66,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 253,
+      "seconds": 4858.5
+    },
+    {
+      "lv": 67,
+      "xp": 1399,
+      "jp": 31302,
+      "gold": 46653,
+      "crystals": 195,
+      "kills": 258,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 67,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 258,
+      "seconds": 4975.75
+    },
+    {
+      "lv": 68,
+      "xp": 2709,
+      "jp": 33342,
+      "gold": 50880,
+      "crystals": 198,
+      "kills": 264,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 68,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 264,
+      "seconds": 5117.75
+    },
+    {
+      "lv": 69,
+      "xp": 2879,
+      "jp": 35382,
+      "gold": 54132,
+      "crystals": 201,
+      "kills": 270,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 69,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 270,
+      "seconds": 5265.5
+    },
+    {
+      "lv": 70,
+      "xp": 1889,
+      "jp": 37422,
+      "gold": 60308,
+      "crystals": 201,
+      "kills": 276,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 70,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 276,
+      "seconds": 5411
+    },
+    {
+      "lv": 71,
+      "xp": 4944,
+      "jp": 39781,
+      "gold": 66295,
+      "crystals": 204,
+      "kills": 283,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 71,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 283,
+      "seconds": 5584.5
+    },
+    {
+      "lv": 72,
+      "xp": 1574,
+      "jp": 41821,
+      "gold": 69547,
+      "crystals": 204,
+      "kills": 289,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 72,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 289,
+      "seconds": 5728
+    },
+    {
+      "lv": 73,
+      "xp": 5540,
+      "jp": 44041,
+      "gold": 73093,
+      "crystals": 207,
+      "kills": 295,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 73,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 295,
+      "seconds": 5896.5
+    },
+    {
+      "lv": 74,
+      "xp": 1704,
+      "jp": 45914,
+      "gold": 76048,
+      "crystals": 210,
+      "kills": 300,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 74,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 300,
+      "seconds": 6035
+    },
+    {
+      "lv": 75,
+      "xp": 3170,
+      "jp": 48134,
+      "gold": 81381,
+      "crystals": 210,
+      "kills": 306,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 75,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 306,
+      "seconds": 6224
+    },
+    {
+      "lv": 76,
+      "xp": 4668,
+      "jp": 50423,
+      "gold": 84927,
+      "crystals": 213,
+      "kills": 312,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 76,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 312,
+      "seconds": 6391.5
+    },
+    {
+      "lv": 77,
+      "xp": 3554,
+      "jp": 52643,
+      "gold": 88473,
+      "crystals": 213,
+      "kills": 318,
+      "path": "mage",
+      "spec": "chaos",
+      "jlv": 50,
+      "mastery": {
+        "path_mage_reservoir": 3,
+        "path_mage_focus": 3,
+        "spec_chaos": 3
+      },
+      "pet": {
+        "lv": 77,
+        "stage": 2
+      },
+      "bosses": 8,
+      "owned": 7,
+      "battles": 318,
+      "seconds": 6557.75
     }
   ],
   "bosses": [
@@ -2774,6 +3229,27 @@
       "t": 38.75,
       "won": true,
       "minHp": 0.487000634115409,
+      "timeout": false
+    },
+    {
+      "id": "sunking",
+      "lv": 65,
+      "casts": 40,
+      "potions": 1,
+      "interruptAttempts": 3,
+      "telegraphs": 5,
+      "skills": {
+        "calamity": 5,
+        "arcane": 8,
+        "bolt": 13,
+        "ward": 3,
+        "curse": 4,
+        "stun": 3,
+        "drain": 4
+      },
+      "t": 46,
+      "won": true,
+      "minHp": 0.32432432432432434,
       "timeout": false
     }
   ],
@@ -2994,25 +3470,124 @@
     8.75,
     7.25,
     8.25,
-    8.75
+    8.75,
+    8.75,
+    8.75,
+    8.25,
+    8.25,
+    8.25,
+    8.25,
+    8.25,
+    8.75,
+    8.25,
+    8.25,
+    8.25,
+    8.25,
+    7.25,
+    7,
+    8.25,
+    8.25,
+    7.25,
+    8.25,
+    7,
+    8.25,
+    9,
+    8.25,
+    8.75,
+    8.25,
+    8.75,
+    8.25,
+    9,
+    9,
+    8.75,
+    8.75,
+    8.75,
+    8.75,
+    8.25,
+    8.75,
+    8.75,
+    8.75,
+    8.25,
+    8.75,
+    8.25,
+    8.25,
+    8.75,
+    8.75,
+    8.75,
+    8.75,
+    8.75,
+    9,
+    9,
+    9,
+    9,
+    8.25,
+    10,
+    8.25,
+    9,
+    9,
+    8.25,
+    9,
+    9,
+    9,
+    8.25,
+    9,
+    9,
+    9,
+    8.25,
+    8.25,
+    9,
+    9.25,
+    9.75,
+    9.25,
+    9.25,
+    9.75,
+    11.25,
+    9.25,
+    8.5,
+    9.25,
+    11.25,
+    9.25,
+    11.25,
+    11.25,
+    9.75,
+    11.25,
+    9.25,
+    11.25,
+    9.75,
+    9.25,
+    8.25,
+    9.75,
+    11.25,
+    9.25,
+    9.25,
+    11.25,
+    8.5,
+    9,
+    9.75,
+    8.5,
+    9,
+    9,
+    11.25,
+    11.25,
+    9
   ],
   "spend": {
-    "gold": 38761,
-    "jp": 23744
+    "gold": 61576,
+    "jp": 25144
   },
-  "battles": 223,
+  "battles": 323,
   "losses": 0,
-  "combatSeconds": 1656.5,
-  "idleSeconds": 2376,
+  "combatSeconds": 2590.25,
+  "idleSeconds": 4109,
   "attempts": 1,
-  "lastMark": 61,
-  "lastLevel": 61,
-  "lastChange": 218,
-  "normalMedian": 7.75,
+  "lastMark": 77,
+  "lastLevel": 77,
+  "lastChange": 318,
+  "normalMedian": 8.25,
   "stop": "chunk",
   "chunk": {
-    "startLevel": 43,
-    "endLevel": 61,
+    "startLevel": 61,
+    "endLevel": 77,
     "battles": 100
   }
 }
