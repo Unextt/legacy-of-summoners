@@ -1,0 +1,424 @@
+{
+  "progression": [],
+  "dungeons": [
+    {
+      "id": "mistDungeon",
+      "lv": 22,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.8632986627043091,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 6.25,
+          "won": true,
+          "minHp": 0.8216939078751857,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonBoss",
+          "casts": 23,
+          "potions": 0,
+          "interruptAttempts": 2,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "arcane": 5,
+            "ward": 2,
+            "bolt": 9,
+            "stun": 2,
+            "drain": 2
+          },
+          "t": 27,
+          "won": true,
+          "minHp": 0.5066864784546805,
+          "timeout": false
+        }
+      ],
+      "t": 40.25,
+      "potions": 0,
+      "minHp": 0.5066864784546805,
+      "keyConsumed": null
+    },
+    {
+      "id": "mistDungeon",
+      "lv": 22,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "shadow"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 4.75,
+          "won": true,
+          "minHp": 0.9620253164556962,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "arcane": 1,
+            "bolt": 2
+          },
+          "t": 4.75,
+          "won": true,
+          "minHp": 0.9240506329113924,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonBoss",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 2,
+          "skills": {
+            "arcane": 3,
+            "bolt": 6,
+            "curse": 2,
+            "stun": 1,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 18.25,
+          "won": true,
+          "minHp": 0.6174402250351617,
+          "timeout": false
+        }
+      ],
+      "t": 27.75,
+      "potions": 0,
+      "minHp": 0.6174402250351617,
+      "keyConsumed": null
+    },
+    {
+      "id": "mistDungeon",
+      "lv": 22,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 2,
+            "bolt": 2,
+            "curse": 1
+          },
+          "t": 6.25,
+          "won": true,
+          "minHp": 0.886002886002886,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "cleave": 2,
+            "bolt": 2
+          },
+          "t": 5.75,
+          "won": true,
+          "minHp": 0.8455988455988456,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonBoss",
+          "casts": 22,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 3,
+          "skills": {
+            "curse": 3,
+            "cleave": 6,
+            "bolt": 8,
+            "ward": 2,
+            "stun": 1,
+            "drain": 2
+          },
+          "t": 30.5,
+          "won": true,
+          "minHp": 0.49927849927849927,
+          "timeout": false
+        }
+      ],
+      "t": 42.5,
+      "potions": 0,
+      "minHp": 0.49927849927849927,
+      "keyConsumed": null
+    },
+    {
+      "id": "mistDungeon",
+      "lv": 22,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 2
+          },
+          "t": 4,
+          "won": true,
+          "minHp": 0.9631147540983607,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 3,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "cleave": 1,
+            "bolt": 2
+          },
+          "t": 4,
+          "won": true,
+          "minHp": 0.9262295081967213,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonBoss",
+          "casts": 14,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 2,
+          "skills": {
+            "cleave": 4,
+            "bolt": 6,
+            "curse": 2,
+            "stun": 1,
+            "ward": 1
+          },
+          "t": 16.25,
+          "won": true,
+          "minHp": 0.7991803278688525,
+          "timeout": false
+        }
+      ],
+      "t": 24.25,
+      "potions": 0,
+      "minHp": 0.7991803278688525,
+      "keyConsumed": null
+    },
+    {
+      "id": "mistDungeon",
+      "lv": 22,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "basic",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 4,
+            "curse": 1
+          },
+          "t": 10,
+          "won": true,
+          "minHp": 0.8608108108108108,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 6,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "curse": 1,
+            "bond": 1,
+            "bolt": 3,
+            "ward": 1
+          },
+          "t": 7.5,
+          "won": true,
+          "minHp": 0.8135135135135135,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonBoss",
+          "casts": 19,
+          "potions": 2,
+          "interruptAttempts": 1,
+          "telegraphs": 3,
+          "skills": {
+            "ward": 2,
+            "curse": 2,
+            "bond": 2,
+            "bolt": 10,
+            "stun": 1,
+            "drain": 2
+          },
+          "t": 35.25,
+          "won": true,
+          "minHp": 0.31351351351351353,
+          "timeout": false
+        }
+      ],
+      "t": 52.75,
+      "potions": 2,
+      "minHp": 0.31351351351351353,
+      "keyConsumed": null
+    },
+    {
+      "id": "mistDungeon",
+      "lv": 22,
+      "profile": {
+        "path": "summoner",
+        "spec": "beast",
+        "race": "dawn"
+      },
+      "quality": "developed",
+      "seed": 314159,
+      "entered": true,
+      "won": true,
+      "rooms": [
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 4,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 3
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.9424552429667519,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonGuard",
+          "casts": 5,
+          "potions": 0,
+          "interruptAttempts": 0,
+          "telegraphs": 0,
+          "skills": {
+            "bond": 1,
+            "bolt": 3,
+            "curse": 1
+          },
+          "t": 7,
+          "won": true,
+          "minHp": 0.887468030690537,
+          "timeout": false
+        },
+        {
+          "enemy": "mistDungeonBoss",
+          "casts": 16,
+          "potions": 0,
+          "interruptAttempts": 1,
+          "telegraphs": 2,
+          "skills": {
+            "curse": 2,
+            "bond": 2,
+            "bolt": 9,
+            "stun": 1,
+            "ward": 1,
+            "drain": 1
+          },
+          "t": 25.5,
+          "won": true,
+          "minHp": 0.6419437340153452,
+          "timeout": false
+        }
+      ],
+      "t": 39.5,
+      "potions": 0,
+      "minHp": 0.6419437340153452,
+      "keyConsumed": null
+    }
+  ],
+  "bosses": [],
+  "economy": [],
+  "saves": [],
+  "farm": []
+}
