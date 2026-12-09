@@ -1,0 +1,21 @@
+name: R122 4b visual QA
+on:
+  push:
+    branches: [qa/r122-4b-visual]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node qa/r122-4b-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r122-4b-visual
+          path: qa-artifacts/
+          retention-days: 1
