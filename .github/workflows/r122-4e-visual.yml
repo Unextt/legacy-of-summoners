@@ -1,0 +1,47 @@
+name: R122 4e full visual QA
+on:
+  push:
+    branches: [qa/r122-4e-visual]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [4b, 4c, 4d, 4e]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npm install --no-save playwright
+      - name: Run regression or comparison
+        run: |
+          case "${{ matrix.suite }}" in
+            4b) sed -i "s/chromium.launch({headless:true/chromium.launch({channel:'chrome',headless:true/" qa/r122-4b-browser.cjs; node qa/r122-4b-browser.cjs ;;
+            4c) node qa/r122-4c-browser.cjs ;;
+            4d) node qa/r122-4d-browser.cjs ;;
+            4e) git show 34cd669aef9270282ba609f612f96e62fba83e90:summoners-v010c-demo.html > qa-baseline.html; node qa/r122-4e-catalog.cjs ;;
+          esac
+      - name: Convert screenshots losslessly
+        if: always()
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path('qa-artifacts').glob('*.png'):
+              im=Image.open(p).convert('RGB')
+              out=p.with_suffix('.webp')
+              im.save(out,lossless=True,method=4)
+              assert Image.open(out).convert('RGB').tobytes()==im.tobytes()
+              p.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r122-4e-${{ matrix.suite }}-webp
+          path: qa-artifacts/
+          retention-days: 7
