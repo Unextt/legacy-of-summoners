@@ -1,0 +1,38 @@
+{
+  "stage": "V0.13 RC1 readiness plan",
+  "status": "blocked until MOBILE.UI.4 final regression PASS",
+  "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
+  "branch": "dev/r13-4-pet-evolutions",
+  "gate": {
+    "requiredRuns": [
+      48585487008,
+      48585487308,
+      48585487095
+    ],
+    "pending": [
+      {
+        "run": 48585487095,
+        "id": 149290601063,
+        "name": "browser (chromium, cards)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "reuseEvidence": [
+    "MOBILE.UI.3 visual acceptance",
+    "MOBILE.UI.4 paired and static performance",
+    "R13.4d core and browser integration",
+    "Issue #2 actual offline reopening"
+  ],
+  "targetedChecks": [
+    "Freeze candidate and verify exact runtime/cache hashes, 403 entries and 96 assets; no new gameplay change",
+    "Review outstanding RC-only scenarios in existing QA: V9 migrations across 15 specializations and 12 pets, manual evolution and separate farm role, inventory full/pending loot, HP/MP/potion stops and long offline duration; reuse evidence when unchanged",
+    "Validate PWA update/rollback, HTTPS deployment plan without publishing, export/import synthetic saves; do not access real player saves",
+    "Physical iPhone 16 standalone installation, iOS lock/resume, touch and thermal/battery observations by owner; browser emulation is not a substitute",
+    "Report blockers and exact commit; leave Issue #2 open and main untouched until owner approval"
+  ],
+  "publish": false,
+  "changeBalance": false,
+  "changeSave": false
+}

@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.4b DEV-4 candidate; CI pending",
+  "stage": "MOBILE.UI.4b DEV-5 pending last regression",
   "base": "e9c78c255fb581d7982f6bc11f37a4beac7b1285",
   "previousProfile": {
     "run": 48584514724,
@@ -93,5 +93,302 @@
     "cacheSuffix": "3f15e15635618bf5",
     "cacheBytes": 34289375
   },
-  "mainChanged": false
+  "mainChanged": false,
+  "testedRuntime": "e564e21b62dbad8142f9b84635b229f266b32540",
+  "dev5": {
+    "runs": [
+      {
+        "id": 48585487008,
+        "jobs": [
+          {
+            "id": 149290598360,
+            "name": "profile (chromium)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290600607,
+            "name": "profile (webkit)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 48585487308,
+        "jobs": [
+          {
+            "id": 149290601602,
+            "name": "baseline (webkit)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290602183,
+            "name": "baseline (chromium)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 48585487095,
+        "jobs": [
+          {
+            "id": 149290599724,
+            "name": "core",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290599919,
+            "name": "browser (webkit, vfx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290600163,
+            "name": "browser (webkit, mobile-ui)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290600589,
+            "name": "browser (chromium, issue-2)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290600899,
+            "name": "browser (chromium, stable)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290601027,
+            "name": "browser (webkit, stable)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290601063,
+            "name": "browser (chromium, cards)",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 149290601468,
+            "name": "browser (chromium, vfx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290601469,
+            "name": "browser (webkit, issue-2)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290601504,
+            "name": "browser (chromium, mobile-ui)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 149290602545,
+            "name": "browser (webkit, cards)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "paired": {
+      "chromium": {
+        "paintMedianMs": {
+          "before": [
+            1.2,
+            1.2
+          ],
+          "after": [
+            1.1,
+            1.2
+          ]
+        },
+        "liveMedianP95Ms": {
+          "before": [
+            2.2,
+            2.8
+          ],
+          "after": [
+            2.2,
+            3
+          ]
+        },
+        "heapAfterGalleryBytes": {
+          "before": [
+            2343480,
+            2337436
+          ],
+          "after": [
+            2377508,
+            2376516
+          ]
+        },
+        "nodesAfterGallery": {
+          "before": 1010,
+          "after": 570
+        },
+        "nodesAfterBattle": {
+          "before": 1036,
+          "after": 570
+        },
+        "heapAfterBattleBytes": {
+          "before": [
+            2110884,
+            2104516
+          ],
+          "after": [
+            2074112,
+            2073248
+          ]
+        }
+      },
+      "webkit": {
+        "paintMedianP95Ms": {
+          "before": [
+            2,
+            3
+          ],
+          "after": [
+            2,
+            3
+          ]
+        },
+        "liveMedianP95MaxMs": {
+          "before": [
+            4,
+            14,
+            64
+          ],
+          "after": [
+            5,
+            9,
+            13
+          ]
+        },
+        "frameCadenceNotPhysicalFPS": true,
+        "shopColdMs": {
+          "before": [
+            79,
+            76
+          ],
+          "after": [
+            84,
+            75
+          ]
+        },
+        "shopWarmMs": {
+          "before": [
+            8,
+            10
+          ],
+          "after": [
+            8,
+            9
+          ]
+        }
+      }
+    },
+    "fallbackAttributeChars": {
+      "hunt": [
+        12274,
+        12
+      ],
+      "inventory": [
+        29932,
+        48
+      ],
+      "pets": [
+        28427,
+        34
+      ],
+      "skills": [
+        8599,
+        8
+      ],
+      "shop": [
+        99617,
+        109
+      ],
+      "settings": [
+        8586,
+        7
+      ]
+    },
+    "fallbackAllCasesPass": true,
+    "unexpectedFallbackCount": 0,
+    "offlineSameState": true,
+    "battleSameState": true,
+    "warmTransferBytes": 0,
+    "staticSixCombinationsPass": true,
+    "static393MedianP95Ms": {
+      "webkit": {
+        "shop": [
+          2,
+          3
+        ],
+        "petBook": [
+          2,
+          3
+        ],
+        "inventory120": [
+          1,
+          2
+        ],
+        "worldMap": [
+          1,
+          4
+        ],
+        "battleStatic": [
+          1,
+          2
+        ]
+      },
+      "chromium": {
+        "shop": [
+          1.1,
+          1.6
+        ],
+        "petBook": [
+          1.1,
+          1.8
+        ],
+        "inventory120": [
+          0.6,
+          1.1
+        ],
+        "worldMap": [
+          0.7,
+          1.1
+        ],
+        "battleStatic": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    "artifacts": {
+      "profile": [
+        16424896061,
+        16422804725
+      ],
+      "static": [
+        16423739366,
+        16423104496
+      ],
+      "expires": "2026-12-17"
+    },
+    "limitations": "Heap slightly rises after gallery; no proven total RAM reduction. Paired timings retain previous median speed; tails mixed; no physical iPhone power/thermal claims. No new runtime change warranted; do not optimize unchanged game core."
+  }
 }
