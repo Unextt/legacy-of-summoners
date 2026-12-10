@@ -1,0 +1,204 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 246,
+  "rows": [
+    {
+      "pet": "seraph",
+      "race": "shadow",
+      "mode": "manual",
+      "initialHeal": 100,
+      "reserve": 1305,
+      "healed": 200
+    },
+    {
+      "pet": "seraph",
+      "race": "shadow",
+      "mode": "auto",
+      "initialHeal": 100,
+      "reserve": 0,
+      "healed": 0
+    },
+    {
+      "pet": "cerberus",
+      "race": "shadow",
+      "mode": "auto",
+      "old": 2049,
+      "dmg": 2049,
+      "cd": 6,
+      "bleed": 4,
+      "phase": 1
+    },
+    {
+      "pet": "cerberus",
+      "race": "shadow",
+      "mode": "manual",
+      "old": 2049,
+      "dmg": 2416,
+      "cd": 6,
+      "bleed": 2.5,
+      "phase": 0.5
+    },
+    {
+      "pet": "wyrm",
+      "race": "shadow",
+      "mode": "auto",
+      "old": 2327,
+      "dmg": 2327,
+      "cd": 6,
+      "bleed": 4,
+      "phase": 1
+    },
+    {
+      "pet": "wyrm",
+      "race": "shadow",
+      "mode": "manual",
+      "old": 2327,
+      "dmg": 4591,
+      "cd": 9,
+      "bleed": 2.5,
+      "phase": 0.5
+    },
+    {
+      "pet": "cerberus",
+      "race": "shadow",
+      "lethal": true
+    },
+    {
+      "pet": "wyrm",
+      "race": "shadow",
+      "lethal": true
+    },
+    {
+      "pet": "seraph",
+      "race": "dawn",
+      "mode": "manual",
+      "initialHeal": 100,
+      "reserve": 1431,
+      "healed": 200
+    },
+    {
+      "pet": "seraph",
+      "race": "dawn",
+      "mode": "auto",
+      "initialHeal": 100,
+      "reserve": 0,
+      "healed": 0
+    },
+    {
+      "pet": "cerberus",
+      "race": "dawn",
+      "mode": "auto",
+      "old": 2049,
+      "dmg": 2049,
+      "cd": 6,
+      "bleed": 4,
+      "phase": 1
+    },
+    {
+      "pet": "cerberus",
+      "race": "dawn",
+      "mode": "manual",
+      "old": 2049,
+      "dmg": 2416,
+      "cd": 6,
+      "bleed": 2.5,
+      "phase": 0.5
+    },
+    {
+      "pet": "wyrm",
+      "race": "dawn",
+      "mode": "auto",
+      "old": 2327,
+      "dmg": 2327,
+      "cd": 6,
+      "bleed": 4,
+      "phase": 1
+    },
+    {
+      "pet": "wyrm",
+      "race": "dawn",
+      "mode": "manual",
+      "old": 2327,
+      "dmg": 4591,
+      "cd": 9,
+      "bleed": 2.5,
+      "phase": 0.5
+    },
+    {
+      "pet": "cerberus",
+      "race": "dawn",
+      "lethal": true
+    },
+    {
+      "pet": "wyrm",
+      "race": "dawn",
+      "lethal": true
+    },
+    {
+      "pet": "seraph",
+      "race": "wild",
+      "mode": "manual",
+      "initialHeal": 100,
+      "reserve": 1305,
+      "healed": 200
+    },
+    {
+      "pet": "seraph",
+      "race": "wild",
+      "mode": "auto",
+      "initialHeal": 100,
+      "reserve": 0,
+      "healed": 0
+    },
+    {
+      "pet": "cerberus",
+      "race": "wild",
+      "mode": "auto",
+      "old": 2264,
+      "dmg": 2264,
+      "cd": 6,
+      "bleed": 4,
+      "phase": 1
+    },
+    {
+      "pet": "cerberus",
+      "race": "wild",
+      "mode": "manual",
+      "old": 2264,
+      "dmg": 2631,
+      "cd": 6,
+      "bleed": 2.5,
+      "phase": 0.5
+    },
+    {
+      "pet": "wyrm",
+      "race": "wild",
+      "mode": "auto",
+      "old": 2570,
+      "dmg": 2570,
+      "cd": 6,
+      "bleed": 4,
+      "phase": 1
+    },
+    {
+      "pet": "wyrm",
+      "race": "wild",
+      "mode": "manual",
+      "old": 2570,
+      "dmg": 4954,
+      "cd": 9,
+      "bleed": 2.5,
+      "phase": 0.5
+    },
+    {
+      "pet": "cerberus",
+      "race": "wild",
+      "lethal": true
+    },
+    {
+      "pet": "wyrm",
+      "race": "wild",
+      "lethal": true
+    }
+  ]
+}
