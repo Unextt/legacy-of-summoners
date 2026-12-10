@@ -1,0 +1,137 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "results": [
+    {
+      "seed": 161803,
+      "N": {
+        "rows": [
+          {
+            "pet": "griffin",
+            "online": {
+              "sec": 1688,
+              "kills": 112,
+              "gold": 135456,
+              "jp": 66588,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            },
+            "offline": {
+              "sec": 1688,
+              "kills": 112,
+              "gold": 135456,
+              "jp": 66588,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            }
+          }
+        ],
+        "checks": 9
+      }
+    },
+    {
+      "seed": 4397,
+      "N": {
+        "rows": [
+          {
+            "pet": "griffin",
+            "online": {
+              "sec": 1766.25,
+              "kills": 118,
+              "gold": 146384,
+              "jp": 70032,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            },
+            "offline": {
+              "sec": 1766.25,
+              "kills": 118,
+              "gold": 146384,
+              "jp": 70032,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            }
+          }
+        ],
+        "checks": 9
+      }
+    },
+    {
+      "seed": 271828,
+      "N": {
+        "rows": [
+          {
+            "pet": "griffin",
+            "online": {
+              "sec": 1277.75,
+              "kills": 86,
+              "gold": 112368,
+              "jp": 51664,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            },
+            "offline": {
+              "sec": 1277.75,
+              "kills": 86,
+              "gold": 112368,
+              "jp": 51664,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            }
+          }
+        ],
+        "checks": 9
+      }
+    },
+    {
+      "seed": 314159,
+      "N": {
+        "rows": [
+          {
+            "pet": "griffin",
+            "online": {
+              "sec": 1932.75,
+              "kills": 126,
+              "gold": 152688,
+              "jp": 74624,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            },
+            "offline": {
+              "sec": 1932.75,
+              "kills": 126,
+              "gold": 152688,
+              "jp": 74624,
+              "xp": 0,
+              "lv": 150,
+              "petXp": 0,
+              "pending": false,
+              "reason": "Низкое здоровье"
+            }
+          }
+        ],
+        "checks": 9
+      }
+    }
+  ]
+}
