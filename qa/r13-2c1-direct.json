@@ -1,0 +1,276 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 300,
+  "rows": [
+    {
+      "pet": "cerberus",
+      "race": "shadow",
+      "fresh": false,
+      "budget": 2416,
+      "hits": [
+        1208,
+        724,
+        484
+      ]
+    },
+    {
+      "pet": "cerberus",
+      "race": "shadow",
+      "fresh": true,
+      "budget": 487,
+      "hits": [
+        243,
+        146,
+        98
+      ]
+    },
+    {
+      "pet": "seraph",
+      "race": "shadow",
+      "fresh": false,
+      "base": {
+        "instant": 100,
+        "reserve": 0,
+        "afterHit": 1355,
+        "afterTick": 1355,
+        "restored": 0
+      },
+      "S": {
+        "instant": 100,
+        "reserve": 1305,
+        "afterHit": 1355,
+        "afterTick": 2660,
+        "restored": 1305
+      }
+    },
+    {
+      "pet": "seraph",
+      "race": "shadow",
+      "fresh": true,
+      "base": {
+        "instant": 100,
+        "reserve": 0,
+        "afterHit": 1074,
+        "afterTick": 1074,
+        "restored": 0
+      },
+      "S": {
+        "instant": 100,
+        "reserve": 910,
+        "afterHit": 1074,
+        "afterTick": 1984,
+        "restored": 910
+      }
+    },
+    {
+      "pet": "wyrm",
+      "race": "shadow",
+      "fresh": false,
+      "base": {
+        "dmg": 2327,
+        "cd": 6,
+        "ready6": true
+      },
+      "S": {
+        "dmg": 4591,
+        "cd": 9,
+        "ready6": false
+      }
+    },
+    {
+      "pet": "wyrm",
+      "race": "shadow",
+      "fresh": true,
+      "base": {
+        "dmg": 632,
+        "cd": 6,
+        "ready6": true
+      },
+      "S": {
+        "dmg": 959,
+        "cd": 9,
+        "ready6": false
+      }
+    },
+    {
+      "pet": "cerberus",
+      "race": "dawn",
+      "fresh": false,
+      "budget": 2416,
+      "hits": [
+        1208,
+        724,
+        484
+      ]
+    },
+    {
+      "pet": "cerberus",
+      "race": "dawn",
+      "fresh": true,
+      "budget": 487,
+      "hits": [
+        243,
+        146,
+        98
+      ]
+    },
+    {
+      "pet": "seraph",
+      "race": "dawn",
+      "fresh": false,
+      "base": {
+        "instant": 100,
+        "reserve": 0,
+        "afterHit": 1771,
+        "afterTick": 1771,
+        "restored": 0
+      },
+      "S": {
+        "instant": 100,
+        "reserve": 1431,
+        "afterHit": 1771,
+        "afterTick": 3202,
+        "restored": 1431
+      }
+    },
+    {
+      "pet": "seraph",
+      "race": "dawn",
+      "fresh": true,
+      "base": {
+        "instant": 100,
+        "reserve": 0,
+        "afterHit": 1462,
+        "afterTick": 1462,
+        "restored": 0
+      },
+      "S": {
+        "instant": 100,
+        "reserve": 1011,
+        "afterHit": 1462,
+        "afterTick": 2473,
+        "restored": 1011
+      }
+    },
+    {
+      "pet": "wyrm",
+      "race": "dawn",
+      "fresh": false,
+      "base": {
+        "dmg": 2327,
+        "cd": 6,
+        "ready6": true
+      },
+      "S": {
+        "dmg": 4591,
+        "cd": 9,
+        "ready6": false
+      }
+    },
+    {
+      "pet": "wyrm",
+      "race": "dawn",
+      "fresh": true,
+      "base": {
+        "dmg": 632,
+        "cd": 6,
+        "ready6": true
+      },
+      "S": {
+        "dmg": 959,
+        "cd": 9,
+        "ready6": false
+      }
+    },
+    {
+      "pet": "cerberus",
+      "race": "wild",
+      "fresh": false,
+      "budget": 2631,
+      "hits": [
+        1315,
+        789,
+        527
+      ]
+    },
+    {
+      "pet": "cerberus",
+      "race": "wild",
+      "fresh": true,
+      "budget": 545,
+      "hits": [
+        272,
+        163,
+        110
+      ]
+    },
+    {
+      "pet": "seraph",
+      "race": "wild",
+      "fresh": false,
+      "base": {
+        "instant": 100,
+        "reserve": 0,
+        "afterHit": 1355,
+        "afterTick": 1355,
+        "restored": 0
+      },
+      "S": {
+        "instant": 100,
+        "reserve": 1305,
+        "afterHit": 1355,
+        "afterTick": 2660,
+        "restored": 1305
+      }
+    },
+    {
+      "pet": "seraph",
+      "race": "wild",
+      "fresh": true,
+      "base": {
+        "instant": 100,
+        "reserve": 0,
+        "afterHit": 1074,
+        "afterTick": 1074,
+        "restored": 0
+      },
+      "S": {
+        "instant": 100,
+        "reserve": 910,
+        "afterHit": 1074,
+        "afterTick": 1984,
+        "restored": 910
+      }
+    },
+    {
+      "pet": "wyrm",
+      "race": "wild",
+      "fresh": false,
+      "base": {
+        "dmg": 2570,
+        "cd": 6,
+        "ready6": true
+      },
+      "S": {
+        "dmg": 4954,
+        "cd": 9,
+        "ready6": false
+      }
+    },
+    {
+      "pet": "wyrm",
+      "race": "wild",
+      "fresh": true,
+      "base": {
+        "dmg": 706,
+        "cd": 6,
+        "ready6": true
+      },
+      "S": {
+        "dmg": 1068,
+        "cd": 9,
+        "ready6": false
+      }
+    }
+  ]
+}
