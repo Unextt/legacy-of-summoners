@@ -192,7 +192,14 @@
         "3": "Монументальный голем с усиленной грудной плитой и мощными руками; те же золотые руны"
       },
       "crop": "Голова и центральная грудная руна",
-      "approval": "pending"
+      "approval": "owner approved atlas V1; derivatives exported; provisional card frame and visual review pending",
+      "artifact": {
+        "originalFileId": "file_00000000d17481f5805cb3fafbd16f2e",
+        "packageFileId": "file_00000000930881f586e63ba8352b8bf3",
+        "originalSha256": "8beb55dcbae493a86ece41adee329aa7c318924ca783200e775c7baec6cfa906",
+        "packageSha256": "6f07f7f3c0f78c30622bfecd539dba91a53bc0d0c20279712feb23c07582c942",
+        "storage": "conversation artifacts; not runtime integrated"
+      }
     },
     {
       "id": "seraph",
