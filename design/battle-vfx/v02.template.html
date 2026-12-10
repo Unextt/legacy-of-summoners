@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';"><title>Живой бой — V0.2</title><style>/*GAME_STYLE*/</style><style>
+/* V0.2: presentation-only, original combat geometry retained. */
+.vfx-demo-title{font:600 16px Georgia,serif;color:#e8c68a;margin:5px 0}
+.vfx-demo-note{font-size:11px;color:#b9b4a9;margin:3px 0 7px;line-height:1.35}
+.vfx-demo-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.vfx-demo-controls button{font-size:11px;min-height:44px;padding:4px 5px;text-align:left;display:flex;align-items:center;gap:6px;min-width:0}
+.vfx-demo-controls button[aria-pressed=true]{border-color:#d6b36d;color:#ffe0a2}
+.vfx-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--event-color)}
+.vfx-demo-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
+.vfx-demo-toolbar button,.vfx-demo-toolbar select{min-height:44px;font:inherit;font-size:12px;min-width:0}
+.vfx-demo-toolbar select{background:#242a32;color:#e8e2d7;border:1px solid #736146;border-radius:6px;padding:3px}
+.vfx-demo-status{min-height:29px;font-size:11px;line-height:1.3;margin:5px 0 0;color:#e0d4b8}
+.vfx-demo .battle-portrait{position:relative}
+.vfx-demo .vfx-number{position:absolute;z-index:5;right:3px;top:7px;font:700 11px/1.1 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;color:var(--event-color);text-shadow:0 1px 2px #000,0 0 3px #000;transform-origin:right top}
+.vfx-demo .vfx-number.critical{font-size:14px}
+.vfx-demo .vfx-number.periodic,.vfx-demo .vfx-number.word{font-size:10px}
+.vfx-demo .vfx-shield{outline:1px solid #82b8ed;outline-offset:-2px}
+.vfx-demo .vfx-disabled .vfx-number{display:none}
+.vfx-demo main{padding-bottom:12px;min-height:0}
+.vfx-demo [data-act]{cursor:default}
+.vfx-demo [data-act]:focus-visible,.vfx-demo-controls button:focus-visible{outline:2px solid #d6b36d}
+.vfx-demo .vfx-demo-controls [data-demo]{cursor:pointer}
+@media(min-width:400px){.vfx-demo main{max-width:430px}}
+</style></head><body class="vfx-demo"><main id="app"><div class="vfx-demo-title">Живой бой · V0.2</div><div class="vfx-demo-note">Подлинное боевое окно · условные события, без игровой симуляции.</div><!--GAME_COMBAT--><section class="panel"><h3>Проверка эффектов</h3><div id="vfx-controls" class="vfx-demo-controls"></div><div class="vfx-demo-toolbar"><button id="vfx-repeat" disabled>↻ Повтор</button><button id="vfx-series" aria-pressed="false">▶ Серия</button><label for="vfx-mode">Анимации</label><select id="vfx-mode"><option value="auto">Как в системе</option><option value="full">Полные</option><option value="reduced">Уменьшенные</option><option value="off">Выключены</option></select></div><div id="vfx-status" role="status" class="vfx-demo-status">Выбери событие. Можно нажать и на доступную иконку навыка.</div></section><p class="vfx-demo-note">Показаны только эффекты. Числа условные; здоровье не меняется.</p></main><script>
+"use strict";
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const events={
+hit:{label:"Удар",color:"#eb7676",target:"enemy",number:"−248",kind:"hit",description:"Обычная физическая атака"},
+crit:{label:"Крит",color:"#ffd27c",target:"enemy",number:"−1284!",kind:"critical",description:"Критическое попадание"},
+magic:{label:"Магия",color:"#bf9cf4",target:"enemy",number:"−836",skill:"cast:bolt",kind:"hit",description:"Теневой импульс"},
+heal:{label:"Лечение",color:"#78dfa3",target:"hero",number:"+280",skill:"potion",kind:"hit",description:"Восстановление здоровья"},
+shield:{label:"Щит",color:"#8cbdf4",target:"hero",number:"+320",skill:"cast:ward",kind:"word",description:"Теневой покров · щит"},
+pet:{label:"Питомец",color:"#e5b68b",target:"enemy",number:"−392",skill:"petcast",pet:true,kind:"hit",description:"Засада · удар рыси"},
+bleed:{label:"Кровотечение",color:"#df8b9b",target:"enemy",number:"−42",kind:"periodic",description:"Периодический урон"},
+miss:{label:"Промах",color:"#b9bdc7",target:"enemy",number:"Мимо",kind:"word",description:"Герой промахнулся"},
+dodge:{label:"Уклонение",color:"#b9bdc7",target:"hero",number:"Уклон.",kind:"word",description:"Герой уклонился"},
+boss:{label:"Тяжёлая атака",color:"#f0a47c",target:"enemy",number:"",kind:"warn",description:"Босс готовит тяжёлую атаку"},
+enemy:{label:"Удар врага",color:"#eb7676",target:"hero",number:"−158",kind:"hit",description:"Обычная атака противника"}
+};
+const root=$(".combat-panel"), controls=$("#vfx-controls"), status=$("#vfx-status");
+let running=[],number=null,shieldTimer=null,series=null,last=null;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+function mode(){const m=$("#vfx-mode").value;return m==="auto"?(reduced.matches?"reduced":"full"):m}
+function clearVisual(){for(const x of running){clearTimeout(x.t);x.a.onfinish=null;x.a.cancel()}running=[];$$(".vfx-number").forEach(n=>n.remove());clearTimeout(shieldTimer);$$(".vfx-shield").forEach(n=>n.classList.remove("vfx-shield"))}
+function stopSeries(){clearTimeout(series);series=null;$("#vfx-series").setAttribute("aria-pressed","false");$("#vfx-series").textContent="▶ Серия"}
+function animate(el,frames,duration,remove=false){if(!el)return;const a=el.animate(frames,{duration,easing:"ease-out"});const x={a,t:null};const finish=()=>{clearTimeout(x.t);a.onfinish=null;a.cancel();if(remove)el.remove();running=running.filter(v=>v!==x)};x.t=setTimeout(finish,duration+100);a.onfinish=finish;running.push(x)}
+function flash(el,c,crit=false){if(!el)return;const low=mode()==="reduced";animate(el,[{boxShadow:"inset 0 0 "+(low?7:16)+"px "+c+", 0 0 "+(low?3:7)+"px "+c,filter:crit&&!low?"brightness(1.22)":"brightness(1.08)"},{boxShadow:"inset 0 0 0 transparent",filter:"brightness(1)"}],low?150:240)}
+function play(id){if(!Object.hasOwn(events,id))return;clearVisual();last=id;const e=events[id],m=mode();$("#vfx-repeat").disabled=false;$$("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.demo===id)));status.textContent=e.description+(e.number?" · "+e.number:"");if(m==="off")return;
+const target=$('[data-vfx="'+e.target+'"]');if(id==="boss"){flash(target,e.color);if(m==="full")animate(target,[{outline:"1px solid "+e.color,outlineOffset:"-2px"},{outline:"1px solid transparent",outlineOffset:"-2px",offset:.45},{outline:"1px solid "+e.color,outlineOffset:"-2px",offset:.7},{outline:"1px solid transparent",outlineOffset:"-2px"}],1200);return}
+if(id!=="miss"&&id!=="dodge")flash(target,e.color,id==="crit");
+if(e.skill)flash($('[data-act="'+e.skill+'"]'),e.color);
+if(e.pet)flash($(".battle-pet-head img"),e.color);
+if(id==="shield"){target.classList.add("vfx-shield");shieldTimer=setTimeout(()=>target.classList.remove("vfx-shield"),1800)}
+if(e.number){const n=document.createElement("span");n.className="vfx-number "+e.kind;n.setAttribute("aria-hidden","true");n.style.setProperty("--event-color",e.color);n.textContent=e.number;target.append(n);animate(n,m==="reduced"?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)",offset:.35},{opacity:0,transform:"translateY(-7px)"}],m==="reduced"?240:620,true)}
+}
+for(const [id,e] of Object.entries(events)){const b=document.createElement("button");b.type="button";b.dataset.demo=id;b.setAttribute("aria-pressed","false");const dot=document.createElement("span");dot.className="vfx-dot";dot.style.setProperty("--event-color",e.color);b.append(dot,document.createTextNode(e.label));b.onclick=()=>{stopSeries();play(id)};controls.append(b)}
+const ids=Object.keys(events);function next(i){if(i>=ids.length){stopSeries();return}play(ids[i]);series=setTimeout(()=>next(i+1),1100)}
+$("#vfx-series").onclick=()=>{if(series!==null){stopSeries();clearVisual();return}$("#vfx-series").setAttribute("aria-pressed","true");$("#vfx-series").textContent="■ Стоп";next(0)};
+$("#vfx-repeat").onclick=()=>{stopSeries();if(last)play(last)};
+$("#vfx-mode").onchange=()=>{stopSeries();clearVisual();if(last)play(last)};
+root.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;ev.preventDefault();const id=Object.keys(events).find(k=>events[k].skill===b.dataset.act);if(id){stopSeries();play(id)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopSeries();clearVisual()}});
+window.addEventListener("pagehide",()=>{stopSeries();clearVisual()});
+reduced.addEventListener("change",()=>{if($("#vfx-mode").value==="auto"){stopSeries();clearVisual()}});
+</script></body></html>
