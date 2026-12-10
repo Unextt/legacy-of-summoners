@@ -219,11 +219,13 @@ async function guildScenario(browser,width,base){
   const banner=page.locator('.hunt-banner');
   assert.match(await banner.innerText(),/Лес пробуждения/);
   await banner.evaluate(async node=>{
-   const style=getComputedStyle(node).getPropertyValue('--hunt-region');
+   const path=R10eAssets.region(s.zone);
+   const background=getComputedStyle(node).backgroundImage;
+   if(!background.includes(path))throw Error('Missing region background: '+background);
    const image=new Image();
-   image.src=style.slice(4,-1);
+   image.src=path;
    await image.decode();
-   if(!image.naturalWidth)throw Error('Missing zone art');
+   if(!image.naturalWidth)throw Error('Missing zone art: '+path);
   });
   await noOverflow();
   await shot('hunt');
