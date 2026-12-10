@@ -268,7 +268,7 @@ async function pwaScenario(browser,base){
  const before=await fields(p);await p.close();serverOffline=true;
  // A new uncached URL must fail at the HTTP server, independently of the SW.
  const probe=await ctx.request.get(base+'/__network_probe__',{timeout:5000,maxRetries:0}).then(()=>false,()=>true);assert(probe);assert(blockedRequests>0);
- const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>!!s);
+ const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>typeof s!=='undefined'&&!!s);
  assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});if(dev2)await bookGrid(q,(await q.evaluate(()=>Object.keys(G.pets))).slice(0,6));
  if(petSearch){
   await q.getByRole('searchbox',{name:'Поиск по имени питомца'}).fill('вирм');
