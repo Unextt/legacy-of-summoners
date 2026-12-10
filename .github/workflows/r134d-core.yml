@@ -1,0 +1,25 @@
+name: R13.4d core and exact cache regression
+on:
+  push:
+    branches: [dev/r13-4-pet-evolutions]
+    paths: ['qa/r134d-core.cjs','.github/workflows/r134d-core.yml']
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/r134d-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r134d-core-fixed
+          path: qa-artifacts/
+          retention-days: 7
