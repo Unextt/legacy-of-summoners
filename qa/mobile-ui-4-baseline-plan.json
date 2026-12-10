@@ -1,0 +1,81 @@
+{
+  "stage": "MOBILE.UI.4a baseline instrumentation",
+  "baselineRuntime": "fea86c950125b566f5367e5bc237f295c2d8d1f0",
+  "cache": {
+    "entries": 403,
+    "bytes": 34288589,
+    "breakdown": {
+      "assets/dungeon": {
+        "entries": 18,
+        "bytes": 2993542
+      },
+      "assets/enemy": {
+        "entries": 77,
+        "bytes": 9927739
+      },
+      "assets/equipment": {
+        "entries": 101,
+        "bytes": 8148957
+      },
+      "assets/region": {
+        "entries": 14,
+        "bytes": 2692506
+      },
+      "assets/resource": {
+        "entries": 21,
+        "bytes": 1499777
+      },
+      "assets/skill": {
+        "entries": 26,
+        "bytes": 2884295
+      },
+      "shell": {
+        "entries": 9,
+        "bytes": 738823
+      },
+      "assets/r11art": {
+        "entries": 41,
+        "bytes": 755774
+      },
+      "assets/pet-r134": {
+        "entries": 96,
+        "bytes": 4647176
+      }
+    }
+  },
+  "protocol": {
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "fixture": {
+      "ownedItems": 120,
+      "pets": 30
+    },
+    "screens": 12,
+    "samplesPerScreen": 30,
+    "warmup": 5,
+    "measure": [
+      "render + layout wall time",
+      "DOM mutations",
+      "node count",
+      "resource decode validity",
+      "startup navigation",
+      "serialization"
+    ],
+    "limits": "CI hardware, isolated timer-disabled measurement; not live combat FPS or physical iPhone"
+  },
+  "hypotheses": [
+    "updateMarkup reparses and decorates unchanged HTML every render",
+    "syncNode compares every attribute and child even for unchanged subtree",
+    "static navigation regenerated each render",
+    "large fallback URI markup"
+  ],
+  "status": "await actual measurements before changes",
+  "runtimeChanged": false
+}

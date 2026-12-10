@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3b DEV-2b corrected listing specificity; acceptance pending",
+  "stage": "MOBILE.UI.3b accepted in tested browser environment; physical iPhone pending",
   "baseline": "f792457427cbfc0031c8ecc200660e65702e7eba",
   "previousRegression": {
     "run": 48574508816,
@@ -21,10 +21,8 @@
     "assetsUnchanged": true
   },
   "pending": [
-    "confirm final DEV-2b target run including single row for three sale prices",
-    "review supplemental WebKit cards PWA navigation if still failing",
-    "owner approval and remaining MOBILE.UI.3b windows",
-    "physical iPhone standalone"
+    "physical iPhone standalone acceptance",
+    "owner review at RC"
   ],
   "mainChanged": false,
   "rejectedCandidate": {
@@ -125,13 +123,13 @@
     "targeted": [
       {
         "name": "targeted (chromium)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "targeted (webkit)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "regression": [
@@ -142,13 +140,13 @@
       },
       {
         "name": "browser (webkit, cards)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "browser (chromium, issue-2)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "browser (chromium, vfx)",
@@ -182,13 +180,13 @@
       },
       {
         "name": "browser (webkit, stable)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "browser (webkit, issue-2)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       }
     ]
   },
@@ -200,5 +198,303 @@
     "core": "PASS",
     "browser": "9/10 PASS on each; WebKit cards only",
     "remaining": "WebKit cards PWA timed out waiting for s after clicking launcher link. Actual Issue #2 PWA passes on both engines. Not yet established whether intermittent navigation or application issue."
+  },
+  "final": {
+    "runtime": "fea86c950125b566f5367e5bc237f295c2d8d1f0",
+    "targeted": {
+      "run": 48579776880,
+      "passed": 6,
+      "total": 6,
+      "measurements": [
+        {
+          "engine": "chromium",
+          "width": 320,
+          "pass": true,
+          "delta": {
+            "settings": {
+              "before": 2911,
+              "after": 2214,
+              "saved": 697
+            },
+            "farm": {
+              "before": 1455,
+              "after": 850,
+              "saved": 605
+            },
+            "shortcuts": {
+              "before": 92,
+              "after": 44,
+              "saved": 48
+            },
+            "petDetail": {
+              "before": 835,
+              "after": 833,
+              "saved": 2
+            },
+            "market": {
+              "before": 395,
+              "after": 349,
+              "saved": 46
+            },
+            "listings": {
+              "before": 413,
+              "after": 272,
+              "saved": 141
+            }
+          },
+          "actions": {
+            "farm": 25,
+            "market": 10,
+            "equipment": 40,
+            "settingsPersist": true,
+            "evolution3": true,
+            "allRoutesUnchanged": true
+          }
+        },
+        {
+          "engine": "chromium",
+          "width": 393,
+          "pass": true,
+          "delta": {
+            "settings": {
+              "before": 2877,
+              "after": 2174,
+              "saved": 703
+            },
+            "farm": {
+              "before": 1451,
+              "after": 839,
+              "saved": 612
+            },
+            "shortcuts": {
+              "before": 92,
+              "after": 44,
+              "saved": 48
+            },
+            "petDetail": {
+              "before": 801,
+              "after": 818,
+              "saved": -17
+            },
+            "market": {
+              "before": 346,
+              "after": 322,
+              "saved": 24
+            },
+            "listings": {
+              "before": 413,
+              "after": 272,
+              "saved": 141
+            }
+          },
+          "actions": {
+            "farm": 25,
+            "market": 10,
+            "equipment": 40,
+            "settingsPersist": true,
+            "evolution3": true,
+            "allRoutesUnchanged": true
+          }
+        },
+        {
+          "engine": "chromium",
+          "width": 430,
+          "pass": true,
+          "delta": {
+            "settings": {
+              "before": 2845,
+              "after": 2112,
+              "saved": 733
+            },
+            "farm": {
+              "before": 1451,
+              "after": 809,
+              "saved": 642
+            },
+            "shortcuts": {
+              "before": 92,
+              "after": 44,
+              "saved": 48
+            },
+            "petDetail": {
+              "before": 801,
+              "after": 818,
+              "saved": -17
+            },
+            "market": {
+              "before": 346,
+              "after": 322,
+              "saved": 24
+            },
+            "listings": {
+              "before": 413,
+              "after": 272,
+              "saved": 141
+            }
+          },
+          "actions": {
+            "farm": 25,
+            "market": 10,
+            "equipment": 40,
+            "settingsPersist": true,
+            "evolution3": true,
+            "allRoutesUnchanged": true
+          }
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "pass": true,
+          "delta": {
+            "settings": {
+              "before": 2907,
+              "after": 2203,
+              "saved": 704
+            },
+            "farm": {
+              "before": 1450,
+              "after": 838,
+              "saved": 612
+            },
+            "shortcuts": {
+              "before": 92,
+              "after": 44,
+              "saved": 48
+            },
+            "petDetail": {
+              "before": 824,
+              "after": 824,
+              "saved": 0
+            },
+            "market": {
+              "before": 393,
+              "after": 348,
+              "saved": 45
+            },
+            "listings": {
+              "before": 413,
+              "after": 272,
+              "saved": 141
+            }
+          },
+          "actions": {
+            "farm": 25,
+            "market": 10,
+            "equipment": 40,
+            "settingsPersist": true,
+            "evolution3": true,
+            "allRoutesUnchanged": true
+          }
+        },
+        {
+          "engine": "webkit",
+          "width": 393,
+          "pass": true,
+          "delta": {
+            "settings": {
+              "before": 2858,
+              "after": 2146,
+              "saved": 712
+            },
+            "farm": {
+              "before": 1448,
+              "after": 828,
+              "saved": 620
+            },
+            "shortcuts": {
+              "before": 92,
+              "after": 44,
+              "saved": 48
+            },
+            "petDetail": {
+              "before": 792,
+              "after": 810,
+              "saved": -18
+            },
+            "market": {
+              "before": 346,
+              "after": 322,
+              "saved": 24
+            },
+            "listings": {
+              "before": 413,
+              "after": 272,
+              "saved": 141
+            }
+          },
+          "actions": {
+            "farm": 25,
+            "market": 10,
+            "equipment": 40,
+            "settingsPersist": true,
+            "evolution3": true,
+            "allRoutesUnchanged": true
+          }
+        },
+        {
+          "engine": "webkit",
+          "width": 430,
+          "pass": true,
+          "delta": {
+            "settings": {
+              "before": 2827,
+              "after": 2087,
+              "saved": 740
+            },
+            "farm": {
+              "before": 1448,
+              "after": 800,
+              "saved": 648
+            },
+            "shortcuts": {
+              "before": 92,
+              "after": 44,
+              "saved": 48
+            },
+            "petDetail": {
+              "before": 792,
+              "after": 810,
+              "saved": -18
+            },
+            "market": {
+              "before": 346,
+              "after": 322,
+              "saved": 24
+            },
+            "listings": {
+              "before": 413,
+              "after": 272,
+              "saved": 141
+            }
+          },
+          "actions": {
+            "farm": 25,
+            "market": 10,
+            "equipment": 40,
+            "settingsPersist": true,
+            "evolution3": true,
+            "allRoutesUnchanged": true
+          }
+        }
+      ],
+      "reviewedFrames": 24,
+      "artifacts": {
+        "chromium": 16422080619,
+        "webkit": 16419684526
+      }
+    },
+    "regression": {
+      "run": 48579700777,
+      "core": "PASS",
+      "browser": "10/10 PASS",
+      "webkitCards": {
+        "job": 149269727942,
+        "cached": 403,
+        "offlineReload": true,
+        "sameSave": true,
+        "originDisconnected": true,
+        "earlierTimeoutRootCause": "unresolved; does not reproduce in final run"
+      }
+    }
   }
 }
