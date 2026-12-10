@@ -4,6 +4,7 @@ on:
     branches:
       - dev/r13-3-card-integration
       - codex/guild-market-hunt
+      - codex/compact-battle
     paths:
       - 'qa/r13-3c-browser.cjs'
       - 'qa/guild-market.cjs'
@@ -26,7 +27,7 @@ jobs:
       - run: npx playwright install --with-deps webkit
       - if: github.ref_name == 'codex/guild-market-hunt'
         run: node qa/guild-market.cjs
-      - run: node qa/r13-3c-browser.cjs "${{ github.ref_name == 'codex/guild-market-hunt' && '--guild' || '--dev2' }}" webkit
+      - run: node qa/r13-3c-browser.cjs "${{ github.ref_name == 'codex/compact-battle' && '--battle' || github.ref_name == 'codex/guild-market-hunt' && '--guild' || '--dev2' }}" webkit
       - name: Record check results
         if: always()
         run: |
