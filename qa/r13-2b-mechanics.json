@@ -1,0 +1,387 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 324,
+  "rows": [
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "path": "mage",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": {
+          "left": 0.75,
+          "cd": 3,
+          "preview": 0.75
+        }
+      },
+      "J": {
+        "old": 0,
+        "next": 8,
+        "cast": {
+          "left": 0.5,
+          "cd": 3,
+          "preview": 0.6944444444444444
+        }
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "path": "warrior",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      },
+      "J": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "path": "summoner",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      },
+      "J": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      }
+    },
+    {
+      "pet": "titan",
+      "race": "shadow",
+      "timed": false,
+      "F": {
+        "shield": 410,
+        "ward": 5,
+        "telegraph": 0
+      },
+      "J": {
+        "shield": 410,
+        "ward": 5,
+        "telegraph": 0
+      }
+    },
+    {
+      "pet": "titan",
+      "race": "shadow",
+      "timed": true,
+      "F": {
+        "shield": 410,
+        "ward": 5,
+        "telegraph": 1.5
+      },
+      "J": {
+        "shield": 452,
+        "ward": 5,
+        "telegraph": 1.5
+      }
+    },
+    {
+      "pet": "griffin",
+      "race": "shadow",
+      "existing": false,
+      "F": {
+        "damage": 489,
+        "bleed": 4,
+        "phase": 1,
+        "calls": 1
+      },
+      "J": {
+        "damage": 880,
+        "bleed": 0,
+        "phase": 1,
+        "calls": 1
+      }
+    },
+    {
+      "pet": "griffin",
+      "race": "shadow",
+      "existing": true,
+      "F": {
+        "damage": 489,
+        "bleed": 4,
+        "phase": 1,
+        "calls": 1
+      },
+      "J": {
+        "damage": 880,
+        "bleed": 2.5,
+        "phase": 0.5,
+        "calls": 1
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "kill": true
+    },
+    {
+      "pet": "griffin",
+      "race": "shadow",
+      "kill": true
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "path": "mage",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": {
+          "left": 0.75,
+          "cd": 3,
+          "preview": 0.75
+        }
+      },
+      "J": {
+        "old": 0,
+        "next": 8,
+        "cast": {
+          "left": 0.5,
+          "cd": 3,
+          "preview": 0.6944444444444444
+        }
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "path": "warrior",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      },
+      "J": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "path": "summoner",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      },
+      "J": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      }
+    },
+    {
+      "pet": "titan",
+      "race": "dawn",
+      "timed": false,
+      "F": {
+        "shield": 451,
+        "ward": 5,
+        "telegraph": 0
+      },
+      "J": {
+        "shield": 451,
+        "ward": 5,
+        "telegraph": 0
+      }
+    },
+    {
+      "pet": "titan",
+      "race": "dawn",
+      "timed": true,
+      "F": {
+        "shield": 451,
+        "ward": 5,
+        "telegraph": 1.5
+      },
+      "J": {
+        "shield": 497,
+        "ward": 5,
+        "telegraph": 1.5
+      }
+    },
+    {
+      "pet": "griffin",
+      "race": "dawn",
+      "existing": false,
+      "F": {
+        "damage": 489,
+        "bleed": 4,
+        "phase": 1,
+        "calls": 1
+      },
+      "J": {
+        "damage": 880,
+        "bleed": 0,
+        "phase": 1,
+        "calls": 1
+      }
+    },
+    {
+      "pet": "griffin",
+      "race": "dawn",
+      "existing": true,
+      "F": {
+        "damage": 489,
+        "bleed": 4,
+        "phase": 1,
+        "calls": 1
+      },
+      "J": {
+        "damage": 880,
+        "bleed": 2.5,
+        "phase": 0.5,
+        "calls": 1
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "kill": true
+    },
+    {
+      "pet": "griffin",
+      "race": "dawn",
+      "kill": true
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "path": "mage",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": {
+          "left": 0.75,
+          "cd": 3,
+          "preview": 0.75
+        }
+      },
+      "J": {
+        "old": 0,
+        "next": 8,
+        "cast": {
+          "left": 0.5,
+          "cd": 3,
+          "preview": 0.6944444444444444
+        }
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "path": "warrior",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      },
+      "J": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "path": "summoner",
+      "F": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      },
+      "J": {
+        "old": 0,
+        "next": 0,
+        "cast": null
+      }
+    },
+    {
+      "pet": "titan",
+      "race": "wild",
+      "timed": false,
+      "F": {
+        "shield": 410,
+        "ward": 5,
+        "telegraph": 0
+      },
+      "J": {
+        "shield": 410,
+        "ward": 5,
+        "telegraph": 0
+      }
+    },
+    {
+      "pet": "titan",
+      "race": "wild",
+      "timed": true,
+      "F": {
+        "shield": 410,
+        "ward": 5,
+        "telegraph": 1.5
+      },
+      "J": {
+        "shield": 452,
+        "ward": 5,
+        "telegraph": 1.5
+      }
+    },
+    {
+      "pet": "griffin",
+      "race": "wild",
+      "existing": false,
+      "F": {
+        "damage": 544,
+        "bleed": 4,
+        "phase": 1,
+        "calls": 1
+      },
+      "J": {
+        "damage": 935,
+        "bleed": 0,
+        "phase": 1,
+        "calls": 1
+      }
+    },
+    {
+      "pet": "griffin",
+      "race": "wild",
+      "existing": true,
+      "F": {
+        "damage": 544,
+        "bleed": 4,
+        "phase": 1,
+        "calls": 1
+      },
+      "J": {
+        "damage": 935,
+        "bleed": 2.5,
+        "phase": 0.5,
+        "calls": 1
+      }
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "kill": true
+    },
+    {
+      "pet": "griffin",
+      "race": "wild",
+      "kill": true
+    }
+  ]
+}
