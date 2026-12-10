@@ -1,0 +1,4741 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "mode": "edge",
+  "base": {
+    "rows": [
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0
+        }
+      }
+    ],
+    "farms": [],
+    "checks": 1080
+  },
+  "E": {
+    "rows": [
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 95,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 98,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "shadow"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "dawn"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "mistlynx",
+        "before": 92,
+        "after": 100,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 4,
+          "ward": 0,
+          "bond": 0,
+          "r13Accuracy": 4
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "shadow"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "dawn"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "ironboar",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 5,
+          "bond": 0,
+          "r13Iron": 5
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "oracle",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "pyro",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "frostseer",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "bloodsage",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ravager",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "assassin",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "templar",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 95,
+        "after": 95,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 98,
+        "after": 98,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "dragonmaster",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "wardenpet",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "shadow"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "dawn"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "iceowl",
+        "before": 92,
+        "after": 92,
+        "effect": {
+          "weak": 0,
+          "stun": 0,
+          "bleed": 0,
+          "ward": 0,
+          "bond": 0,
+          "r13Frost": 3
+        }
+      }
+    ],
+    "farms": [],
+    "checks": 1125
+  }
+}
