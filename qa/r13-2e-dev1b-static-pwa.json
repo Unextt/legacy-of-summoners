@@ -1,0 +1,48 @@
+{
+  "source": "715270e67fb2a6a4b5ef4fa4bf440f41fc84b900",
+  "stage": "R13.2e DEV-1b static PWA preflight",
+  "date": "2026-12-10",
+  "manifest": {
+    "entries": 343,
+    "unique": 343,
+    "missing": 0,
+    "sizeMismatches": 0,
+    "invalidRecords": 0,
+    "treeTruncated": false,
+    "version": "R13-V0.13-dev-2e1",
+    "startAndIconsCached": true
+  },
+  "recomputedSha256Before": {
+    "pwa.js": "e9371adf3fb025c921225f07167e2c09d5438fde568f124b6a2e4b94ae455c67",
+    "summoners-v010c-demo.html": "b8505536e12f848949795f781e8d730f995e2ee930986c586e9f6bfafd58d159",
+    "manifest.webmanifest": "270d20d358fd5eacad9d1f5958813aec038de19a22a5372f28f3c437a8b95b40",
+    "index.html": "3d59576da329d4e2a073296cb75d87c1c72c939c4aa86706ff0bd8ad83150680"
+  },
+  "fix": {
+    "path": "index.html",
+    "oldLabel": "V0.12.2-dev · Путь мастерства",
+    "newLabel": "V0.13-dev · Эпоха призывателей",
+    "before": {
+      "path": "index.html",
+      "sha256": "3d59576da329d4e2a073296cb75d87c1c72c939c4aa86706ff0bd8ad83150680",
+      "bytes": 3713
+    },
+    "after": {
+      "path": "index.html",
+      "sha256": "2abe9497d4bf7975ea78dca51c52ee9c362ac45c0c118c15bf7aa25e66c2f07b",
+      "bytes": 3717
+    },
+    "cacheSuffix": "c77c49d5f1cb5ae2",
+    "unchangedEntries": 342
+  },
+  "browserTested": false,
+  "realPwaInstallTested": false,
+  "allAssetsRehashed": false,
+  "gameplayChanged": false,
+  "remaining": [
+    "Chromium/WebKit 320/393/430px",
+    "real service worker installation and offline relaunch",
+    "battle and book UI interactions",
+    "regressions at pet acquisition levels"
+  ]
+}
