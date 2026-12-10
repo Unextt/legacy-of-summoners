@@ -1,0 +1,35 @@
+{
+  "stage": "RELEASE.MERGE.1 DEV-1",
+  "status": "integration candidate; CI pending",
+  "branch": "dev/release-merge-1",
+  "parents": [
+    "7c76f70f552e097d2e76c3f27dcf7564a6aaa364",
+    "97ba702c4c4066e2783efc4d9763fed98846b0d6"
+  ],
+  "ancestor": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "rc": "7c76f70f552e097d2e76c3f27dcf7564a6aaa364",
+  "changes": [
+    "exact main guild/order functions, save fields, reward recording, cues and UI port",
+    "retain RC VFX wrappers and asset routes, stable 44px status row",
+    "only game HTML cache entry changed"
+  ],
+  "hashes": {
+    "game": "0bac879211406abd55a3478cb034c2af3e2900c2011a9848b092a3515c6d9e7b",
+    "core": "c02aca24b88a70ec2a505ca9d8a07dfe733a348889b02050e4ddb090fb6040f0",
+    "cacheSuffix": "95629c0a729851ed",
+    "cacheBytes": 34303840,
+    "entries": 403
+  },
+  "tests": [
+    "15 profiles full normalized migration including guild/order state",
+    "44 contracts and 3 NPC order definitions exact main",
+    "main guild core 9 checks against RC baseline",
+    "targeted guild browser 320/393/430 Chromium/WebKit, pet stage image, 403 offline cache"
+  ],
+  "limitations": [
+    "CI not yet run",
+    "affected VFX and battle stability targeted follow-up needed",
+    "main/Pages unchanged; physical iPhone not tested"
+  ]
+}

@@ -1,0 +1,60 @@
+name: RELEASE.MERGE.1 integration
+on:
+  push:
+    branches: [dev/release-merge-1]
+    paths: ['summoners-v010c-demo.html','sw.js','qa/release-merge-*.cjs','.github/workflows/release-merge-1.yml']
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check qa/release-merge-core.cjs && node qa/release-merge-core.cjs
+      - run: node qa/release-merge-guild-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merge-core
+          path: qa-artifacts/merge-core/
+          retention-days: 7
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/release-merge-guild-browser.cjs --guild ${{ matrix.engine }}
+      - name: Lossless WebP evidence
+        if: always()
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path('qa-artifacts').rglob('*.png'):
+              Image.open(p).save(p.with_suffix('.webp'),lossless=True)
+              p.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-merge-${{ matrix.engine }}
+          path: qa-artifacts/
+          retention-days: 7

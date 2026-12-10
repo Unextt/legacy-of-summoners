@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{chromium,webkit,devices}=require('playwright');
-const root=process.cwd(),dev2=process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
+const root=process.cwd(),guild=process.argv[2]==='--guild',dev2=guild||process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
 const game='summoners-v010c-demo.html',dir=path.resolve(process.env.QA_ARTIFACTS||'qa-artifacts',engine);
 fs.mkdirSync(dir,{recursive:true});
 const rows=[],hash=b=>crypto.createHash('sha256').update(b).digest('hex'),persist=()=>fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(rows,null,2));
@@ -201,6 +201,109 @@ async function dev2Book(browser,width,base){
  }finally{await ctx.close();}
 }
 
+async function guildScenario(browser,width,base){
+ const ctx=await browser.newContext({
+  ...(engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1}),
+  viewport:{width,height:852},serviceWorkers:'block',reducedMotion:'reduce'
+ });
+ const page=await ctx.newPage(),errors=[];
+ page.on('pageerror',error=>errors.push(String(error)));
+ const clickAction=action=>click(page,action);
+ const shot=async label=>{if(width===393)await page.screenshot({path:path.join(dir,'393-'+label+'.png'),scale:'css'});};
+ const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+ try{
+  await page.addInitScript(()=>{window.setInterval=()=>0;});
+  await page.goto(base+'/'+game);
+  await page.getByPlaceholder('Имя героя').fill('QA Гильдия');
+  await page.locator('#create button').click();
+  const banner=page.locator('.hunt-banner');
+  assert.match(await banner.innerText(),/Лес пробуждения/);
+  await banner.evaluate(async node=>{
+   const path=R10eAssets.region(s.zone);
+   const background=getComputedStyle(node).backgroundImage;
+   if(!background.includes(path))throw Error('Missing region background: '+background);
+   const image=new Image();
+   image.src=path;
+   await image.decode();
+   if(!image.naturalWidth)throw Error('Missing zone art: '+path);
+  });
+  await noOverflow();
+  await shot('hunt');
+  await clickAction('infoOpen:guild');
+  assert.equal(await page.locator('.guild-board .guild-card').count(),3);
+  const regions=page.getByRole('combobox',{name:'Регион контрактов'});
+  assert.equal(await regions.locator('option').count(),14);
+  await regions.selectOption('13');
+  assert.equal(await regions.inputValue(),'13');
+  assert.match(await page.locator('.guild-board').innerText(),/Испытание вечности/);
+  assert(await btn(page,'guildAccept:hunt-13').isDisabled());
+  await regions.selectOption('1');
+  assert.match(await page.locator('.guild-board').innerText(),/Глубокий склеп/);
+  await regions.selectOption('0');
+  assert(await btn(page,'guildAccept:wolfTrail').evaluate(node=>node.getBoundingClientRect().height>=44));
+  await clickAction('guildAccept:guardWatch');
+  await clickAction('guildAccept:wolfTrail');
+  assert.match(await page.locator('.guild-board').innerText(),/В работе/);
+  await page.evaluate(()=>{s.cards.wolf=4;save();render();});
+  assert.equal(await page.locator('[data-contract="wolfTrail"] progress').getAttribute('value'),'4');
+  await noOverflow();
+  await shot('guild');
+  await clickAction('infoClose');
+  await clickAction('enemyPick:wolf');
+  await clickAction('fight:wolf');
+  await page.evaluate(()=>{s.fight.hp=1;s.fight.heroNext=0;G.tick(s,()=>0,.25);save();render();});
+  const before=await page.evaluate(()=>s.gold);
+  await clickAction('infoOpen:guild');
+  assert.equal(await page.locator('[data-contract="guardWatch"] progress').getAttribute('value'),'1');
+  await clickAction('guildClaim:wolfTrail');
+  assert.deepEqual(await page.evaluate(()=>[s.gold,s.cards.wolf]),[before+280,0]);
+  assert.equal(await btn(page,'guildClaim:wolfTrail').count(),0);
+  await clickAction('infoClose');
+  await clickAction('tab:shop');
+  await clickAction('shopPage:market');
+  assert.equal(await page.locator('.buyer-orders .buyer-row').count(),3);
+  assert((await page.locator('.buyer-orders').boundingBox()).height<=225);
+  const sale=await page.evaluate(()=>({quote:G.buyerOrder(s,'cubes'),gold:s.gold,cubes:s.cubes}));
+  await noOverflow();
+  await shot('market');
+  await clickAction('buyerSell:cubes:'+sale.quote.cycle);
+  assert.deepEqual(await page.evaluate(()=>[s.gold,s.cubes,G.buyerOrder(s,'cubes').sold]),[sale.gold+sale.quote.gold,sale.cubes-1,true]);
+  await page.reload();
+  await page.waitForFunction(()=>typeof s!=='undefined'&&!!s);
+  assert.deepEqual(await page.evaluate(()=>[s.guildBoard.wolfTrail,s.guildBoard.guardWatch,G.buyerOrder(s,'cubes').sold]),['claimed',1,true]);
+
+  await page.evaluate(()=>{
+   s.lv=9;s.skill.stun=1;s.hp=G.maxHp(s);s.mp=G.maxMp(s);
+   G.assignPet(s,G.grantPet(s,'wolf'),'active');s.petMode='manual';render();
+  });
+  await clickAction('tab:hunt');
+  await clickAction('enemyPick:guard');
+  await clickAction('fight:guard');
+  await page.evaluate(()=>{s.fight.bossNext=.25;G.tick(s,()=>.99,.25);render();});
+  await page.locator('.battle-telegraph').waitFor();
+  await clickAction('cast:stun');
+  await page.evaluate(()=>{G.tick(s,()=>.99,.5);render();});
+  await page.getByRole('button',{name:'Тяжёлая атака прервана',exact:true}).waitFor();
+  await clickAction('petcast');
+  await page.locator('.battle-cue-pet').waitFor();
+  assert.equal(await page.locator('.battle-cue-pet').evaluate(node=>getComputedStyle(node).animationName),'none');
+  const stun=page.getByRole('button',{name:/Оглушение · /});
+  assert.equal(await stun.locator('img').count(),1);
+  assert(!((await stun.innerText()).includes('Оглушение')));
+  assert((await stun.locator('.battle-status-icon').boundingBox()).height<=30);
+  await stun.click();
+  assert.match(await page.locator('.battle-status-detail').innerText(),/Оглушение · /);
+  await stun.click();
+  assert.equal(await page.locator('.battle-status-detail').count(),0);
+  await noOverflow();
+  await shot('battle');
+  await clickAction('retreat');
+  assert.equal(await page.locator('.battle-cue').count(),0);
+  assert.deepEqual(errors,[]);
+  return {regions:14,lateContractLocked:true,cardDelivery:true,huntProgress:true,orders:3,compactOrders:true,salePersists:true,statusIconDetails:true,zoneArt:true,reducedMotion:true};
+ }finally{await ctx.close();}
+}
+
 async function pwaScenario(browser,base){
  const ctx=await browser.newContext({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width:393,height:852},serviceWorkers:'allow'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  try{
@@ -213,24 +316,31 @@ async function pwaScenario(browser,base){
   assert.deepEqual(state.keys,['legacy-summoners-pwa::'+state.scope+'::R13-V0.13-dev-3c1-'+suffix]);
  }
  await p.screenshot({path:path.join(dir,'pwa-online.png')});await p.getByRole('link',{name:'Войти в игру'}).click();await p.locator('input[name=name]').fill('QA PWA');await p.locator('#create button').click();await p.waitForFunction(()=>!!s);
- await p.evaluate(()=>{s.gold=123456;s.jp=654321;const id=G.grantPet(s,'wolf');G.assignPet(s,id,'active');s.petMode='manual';save();render();});
+ await p.evaluate(()=>{s.gold=123456;s.jp=654321;const id=G.grantPet(s,'wolf');G.assignPet(s,id,'active');s.petMode='manual';if(G.guildAccept)G.guildAccept(s,'wolfTrail');save();render();});
  const before=await fields(p);await p.close();serverOffline=true;
  // A new uncached URL must fail at the HTTP server, independently of the SW.
  const probe=await ctx.request.get(base+'/__network_probe__',{timeout:5000,maxRetries:0}).then(()=>false,()=>true);assert(probe);assert(blockedRequests>0);
- const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>!!s);
+ const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>typeof s!=='undefined'&&!!s);
  assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});if(dev2)await bookGrid(q,(await q.evaluate(()=>Object.keys(G.pets))).slice(0,6));assert.deepEqual(errors,[]);
+ if(guild){
+  assert.equal(await q.evaluate(()=>s.guildBoard.wolfTrail),0);
+  await click(q,'infoClose');
+  await click(q,'tab:hunt');
+  await click(q,'infoOpen:guild');
+  assert.match(await q.locator('.guild-board').innerText(),/В работе/);
+ }
  return {cached:367,offlineReload:true,sameSave:true,active:state.active,standaloneManifest:true,physicalIosInstall:false,method:'origin connection terminated; no Playwright offline emulation',blockedRequests};
  }finally{serverOffline=false;await ctx.close();}
 }
 
 function integrity(){
- const base=dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
+ const base=guild?'ad47aaff3d14412da2c1bfebd211195b988b5703':dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
  const read=(file,baseline=false)=>baseline
   ? base?require('node:child_process').execFileSync('git',['show',base+':'+file],{encoding:'utf8'}):fs.readFileSync(path.join(process.argv[2],file),'utf8')
   : fs.readFileSync(file,'utf8');
  const scripts=html=>[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
  const coreHash=hash(scripts(read(game))[0]);
- assert.equal(coreHash,hash(scripts(read(game,true))[0]));
+ if(!guild)assert.equal(coreHash,hash(scripts(read(game,true))[0]));
  const entries=source=>JSON.parse(source.match(/const ENTRIES = (\[.*?\]);/s)[1]);
  const sw=read('sw.js'),current=entries(sw),old=entries(read('sw.js',true));
  assert.equal(current.length,367);
@@ -253,7 +363,7 @@ function integrity(){
 }
 
 (async()=>{
- if(!await check('integrity and unchanged core/art',integrity))return;
+ if(!await check(guild?'integrity and unchanged art':'integrity and unchanged core/art',integrity))return;
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
  const executablePath=process.env.QA_CHROMIUM_PATH;
@@ -261,7 +371,8 @@ function integrity(){
   chromium.launch({...(executablePath?{executablePath}:{channel:'chrome'}),headless:true,args:['--no-sandbox']}));
  try{
   for(const width of [320,393,430]){
-   if(dev2)await check(width+' book layout, pagination, filters and comparisons',()=>dev2Book(browser,width,base));
+   if(guild)await check(width+' guild, market, hunt and battle cues',()=>guildScenario(browser,width,base));
+   else if(dev2)await check(width+' book layout, pagination, filters and comparisons',()=>dev2Book(browser,width,base));
    else{
     await scenario(browser,width,base);
     await check(width+' all card windows, real stages and saves',()=>cardWindows(browser,width,base));
