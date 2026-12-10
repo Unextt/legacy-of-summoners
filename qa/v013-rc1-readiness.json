@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "Owner approved scoped technical acceptance; publication BLOCKED by main divergence and missing save fields",
+  "status": "Merged candidate automated acceptance PASS; publication and device gates pending",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -493,9 +493,29 @@
     }
   },
   "publicationPreparation": {
-    "status": "BLOCKED — must reconcile current main before any publication",
+    "status": "Integration blocker resolved for merged candidate; publication remains gated",
     "rollback": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
     "report": "docs/V013_PUBLICATION_PLAN.md",
-    "audit": "qa/v013-publication-preflight.json"
+    "audit": "qa/v013-publication-preflight.json",
+    "integratedCandidate": {
+      "runtime": "4c2860659d04fe48724bf9d50c7e60cb07cf51e4",
+      "branch": "dev/release-merge-1",
+      "hashes": {
+        "game": "0bac879211406abd55a3478cb034c2af3e2900c2011a9848b092a3515c6d9e7b",
+        "core": "c02aca24b88a70ec2a505ca9d8a07dfe733a348889b02050e4ddb090fb6040f0",
+        "cacheSuffix": "95629c0a729851ed",
+        "cacheBytes": 34303840,
+        "entries": 403
+      }
+    }
+  },
+  "mergedAcceptance": {
+    "migration": "15/15 full normalized profiles, 137 fields, 180 pet records",
+    "guild": "44 contracts and 3 NPC orders, exact mechanics/rewards, four canonical names; 9 core checks; 6 browser width checks",
+    "combat": "99/99, 26 skills, 12 pets, 32 bosses, same deterministic states/RNG in tested scenarios",
+    "stable": "6 width/engine combinations: 120 renders each, 14 controls, drift/scroll drift 0, 600 simulated seconds each, no overflow, peak 2",
+    "vfx": "18 browser checks PASS",
+    "offline": "403/403, 402 unchanged, 96 assets, blocked origin 5 Chromium/10 WebKit, same save",
+    "transition": "both engines actual upgrade and independent rollback, 367→403→367, 58 protected fields including guildBoard/buyerOrders, actual export/import/reload"
   }
 }
