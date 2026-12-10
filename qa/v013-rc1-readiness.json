@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "MOBILE.UI.4 closed; targeted RC1 CI pending",
+  "status": "RC1 DEV-2: migration and roles PASS; targeted bag/PWA retry pending",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -85,7 +85,267 @@
       "full bag stop, reserved loot persists and claimed once",
       "same-origin main→RC→main worker update while old tab retained, actual offline reload, synthetic export/import"
     ],
-    "ci": "pending",
-    "physicalDevice": "owner acceptance pending"
+    "ci": "targeted retry pending",
+    "physicalDevice": "owner acceptance pending",
+    "dev2": {
+      "stage": "V0.13 RC1 DEV-2",
+      "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
+      "run": 48587954099,
+      "migration": {
+        "job": 149299588041,
+        "artifact": 16425731806,
+        "allPass": true,
+        "rows": [
+          {
+            "path": "mage",
+            "spec": "chaos",
+            "race": "shadow",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "f0ec1bf27b5574475efa876fb31cc18705d331d4cda0a00880ff77bb9437c452"
+          },
+          {
+            "path": "mage",
+            "spec": "oracle",
+            "race": "dawn",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "1f99ad35d1e3e4d73621b0d5e3869e9d013c4cae019921aecc25cc83f5576a62"
+          },
+          {
+            "path": "mage",
+            "spec": "pyro",
+            "race": "wild",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "8a3cc920a652aaa5a3df909b0010f5231c80d643e5e1323882c4e2ff843cd0be"
+          },
+          {
+            "path": "mage",
+            "spec": "frostseer",
+            "race": "shadow",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "5fddf7b40555f2ae7ab59ef9c0007eeb297a9e92688f438ceb1ab56ee233702f"
+          },
+          {
+            "path": "mage",
+            "spec": "bloodsage",
+            "race": "dawn",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "0fd202a43b37a1086fa36a7f81d479c7445a779920a02cd467a13d9a255692fa"
+          },
+          {
+            "path": "warrior",
+            "spec": "guardian",
+            "race": "wild",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "e792256b548a29666bd2ad0229c4786042d26f57704fa35a0b72d270241bd437"
+          },
+          {
+            "path": "warrior",
+            "spec": "ravager",
+            "race": "shadow",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "9bd8b38553de7a63e8f54906da4255f1bc0d267b6f1ce720f0a0645f12ac2e4b"
+          },
+          {
+            "path": "warrior",
+            "spec": "assassin",
+            "race": "dawn",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "1ae88f8e6429257ac4446696f234ae2de8afcba6e43050220d6510d857dc27d5"
+          },
+          {
+            "path": "warrior",
+            "spec": "templar",
+            "race": "wild",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "45d5eaeac0e6263b7334fd2bc854f214051a12050830b6b8b733ffcc4f0596c0"
+          },
+          {
+            "path": "warrior",
+            "spec": "ranger",
+            "race": "shadow",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "337c65139fcaa82c776e9312f5113a749281316204be8dc77964dcd7663839ea"
+          },
+          {
+            "path": "summoner",
+            "spec": "beast",
+            "race": "dawn",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "7fbf89a7254ef4249843b2b4d579a87a894844a71e7b9f2e346eb7ce739f3a95"
+          },
+          {
+            "path": "summoner",
+            "spec": "spirit",
+            "race": "wild",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "dabe8f215a1bd8b29db15f8d4f1c350c38766c0c36be9489fbbae238901509d6"
+          },
+          {
+            "path": "summoner",
+            "spec": "dragonmaster",
+            "race": "shadow",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "5abbb55448f80cf4cb76698e704a19851967f3a035cd201ad21098ae45f4ad3c"
+          },
+          {
+            "path": "summoner",
+            "spec": "wardenpet",
+            "race": "dawn",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "12f7408c2f7bb1be6dbd8069cdfb941bbeb69197cc3d2a0c7c8ae94001184509"
+          },
+          {
+            "path": "summoner",
+            "spec": "soulbinder",
+            "race": "wild",
+            "pets": 12,
+            "protectedFields": 56,
+            "roundtrip": true,
+            "backupRestore": true,
+            "rcToMainDiagnostic": {
+              "loaded": true,
+              "differingFields": []
+            },
+            "stateSha256": "60976732a7dc5b0b7e1f2c6e8da1037e9da6af9636632e8ea1913d833900aac4"
+          }
+        ],
+        "specs": 15,
+        "petRecords": 180,
+        "protectedFields": 56,
+        "reverseCompatibleForFixtures": true
+      },
+      "roles": {
+        "jobs": [
+          149299587638,
+          149299588002
+        ],
+        "artifacts": [
+          16426155578,
+          16426440507
+        ],
+        "bothPass": true,
+        "manualStages": [
+          2,
+          3
+        ],
+        "roleIds": [
+          "wolf",
+          "skel",
+          "fairy"
+        ],
+        "farmXp": 7,
+        "expectedFarmXp": 7,
+        "persisted": true
+      },
+      "bag": {
+        "status": "retry pending",
+        "cause": "test assumed released base item ID could never be reused; putGear intentionally reuses free model ID",
+        "fix": "compare IDs and full existing item records immediately after sale; verify exact reserved item, unique IDs, gold unchanged during claim, one claim and reload"
+      },
+      "pwa": {
+        "status": "not reached in DEV-1",
+        "fix": "explicitly alter synthetic name and gold before import; wait for restored name and verify protected state; execute independently from bag failure"
+      },
+      "runtimeChanged": false,
+      "mainChanged": false
+    }
   }
 }

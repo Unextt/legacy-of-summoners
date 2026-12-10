@@ -1,28 +1,11 @@
-name: V0.13 RC1 targeted acceptance
+name: V0.13 RC1 DEV-2 targeted retry
 on:
   push:
     branches: [dev/r13-4-pet-evolutions]
-    paths: ['qa/v013-rc1-core.cjs', 'qa/v013-rc1-browser.cjs', '.github/workflows/v013-rc1.yml']
+    paths: ['qa/v013-rc1-browser.cjs', '.github/workflows/v013-rc1.yml']
 permissions:
   contents: read
 jobs:
-  migration:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --check qa/v013-rc1-core.cjs && node qa/v013-rc1-core.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rc1-core
-          path: qa-artifacts/rc1-core/
-          retention-days: 7
   browser:
     strategy:
       fail-fast: false
@@ -40,7 +23,7 @@ jobs:
       - run: node --check qa/v013-rc1-browser.cjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: node qa/v013-rc1-browser.cjs '${{ matrix.engine }}'
+      - run: node qa/v013-rc1-browser.cjs '${{ matrix.engine }}' 'bag,pwa'
       - name: Lossless WebP evidence
         if: always()
         run: |
