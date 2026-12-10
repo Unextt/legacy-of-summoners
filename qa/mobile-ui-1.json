@@ -1,0 +1,193 @@
+{
+  "stage": "MOBILE.UI.1",
+  "testedCommit": "233caa113b9bc11aaefa5959aaae033281aa13e0",
+  "run": 48537140972,
+  "chromium": {
+    "job": 149119341827,
+    "rows": [
+      {
+        "name": "core inventory safety and cache integrity",
+        "pass": true,
+        "detail": {
+          "starterSale": true,
+          "saveLoad": true,
+          "protectedItems": true,
+          "atomicSalvage": true,
+          "materials": {
+            "armorCubes": 2
+          },
+          "bulkSale": true,
+          "cacheEntries": 367
+        }
+      },
+      {
+        "name": "320 item modal and readable stats",
+        "pass": true,
+        "detail": {
+          "stable": true,
+          "propertyRows": true,
+          "heroRows": true,
+          "height": 732.71875
+        }
+      },
+      {
+        "name": "320 mass selection and salvage through UI",
+        "pass": true,
+        "detail": {
+          "salvaged": true,
+          "protected": true,
+          "gestureGuard": true
+        }
+      },
+      {
+        "name": "393 item modal and readable stats",
+        "pass": true,
+        "detail": {
+          "stable": true,
+          "propertyRows": true,
+          "heroRows": true,
+          "height": 732.71875
+        }
+      },
+      {
+        "name": "393 mass selection and salvage through UI",
+        "pass": true,
+        "detail": {
+          "salvaged": true,
+          "protected": true,
+          "gestureGuard": true
+        }
+      },
+      {
+        "name": "430 item modal and readable stats",
+        "pass": true,
+        "detail": {
+          "stable": true,
+          "propertyRows": true,
+          "heroRows": true,
+          "height": 732.71875
+        }
+      },
+      {
+        "name": "430 mass selection and salvage through UI",
+        "pass": true,
+        "detail": {
+          "salvaged": true,
+          "protected": true,
+          "gestureGuard": true
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "job": 149119341364,
+    "rows": [
+      {
+        "name": "core inventory safety and cache integrity",
+        "pass": true,
+        "detail": {
+          "starterSale": true,
+          "saveLoad": true,
+          "protectedItems": true,
+          "atomicSalvage": true,
+          "materials": {
+            "armorCubes": 2
+          },
+          "bulkSale": true,
+          "cacheEntries": 367
+        }
+      },
+      {
+        "name": "320 item modal and readable stats",
+        "pass": true,
+        "detail": {
+          "stable": true,
+          "propertyRows": true,
+          "heroRows": true,
+          "height": 732.71875
+        }
+      },
+      {
+        "name": "320 mass selection and salvage through UI",
+        "pass": true,
+        "detail": {
+          "salvaged": true,
+          "protected": true,
+          "gestureGuard": true
+        }
+      },
+      {
+        "name": "393 item modal and readable stats",
+        "pass": true,
+        "detail": {
+          "stable": true,
+          "propertyRows": true,
+          "heroRows": true,
+          "height": 732.71875
+        }
+      },
+      {
+        "name": "393 mass selection and salvage through UI",
+        "pass": true,
+        "detail": {
+          "salvaged": true,
+          "protected": true,
+          "gestureGuard": true
+        }
+      },
+      {
+        "name": "430 item modal and readable stats",
+        "pass": true,
+        "detail": {
+          "stable": true,
+          "propertyRows": true,
+          "heroRows": true,
+          "height": 732.71875
+        }
+      },
+      {
+        "name": "430 mass selection and salvage through UI",
+        "pass": true,
+        "detail": {
+          "salvaged": true,
+          "protected": true,
+          "gestureGuard": true
+        }
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 16401199920,
+      "name": "mobile-ui-1-chromium",
+      "expires": "2026-12-17T11:37:40Z"
+    },
+    {
+      "id": 16401169691,
+      "name": "mobile-ui-1-webkit",
+      "expires": "2026-12-17T11:37:39Z"
+    }
+  ],
+  "priorVfx4a": {
+    "run": 48533618014,
+    "result": "success"
+  },
+  "vfx3Regression": {
+    "run": 48536877235,
+    "core": "99/99 success",
+    "chromium": "success",
+    "webkit": "failure at reduced-motion animation duration assertion; not resolved, investigate separately"
+  },
+  "changes": [
+    "manual bulk eligibility broadened; formula unchanged",
+    "starter sale when unequipped",
+    "fixed sheet height and separate scrolling",
+    "gesture suppression; real iOS pinch not tested",
+    "item properties and hero delta separated"
+  ],
+  "limitations": [
+    "physical iPhone not tested",
+    "visual owner approval pending",
+    "PWA cache integrity verified, latest full WebKit regression not passed"
+  ]
+}
