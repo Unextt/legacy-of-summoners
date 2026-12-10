@@ -1,4 +1,4 @@
-name: R13.3c full card browser and offline acceptance
+name: R13.3c DEV-2 WebKit and offline acceptance
 on:
   push:
     branches:
@@ -9,11 +9,7 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit]
+  webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -23,14 +19,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: git worktree add --detach ../r13-base 8b371216fadf157d95d12675adf025a8d2d501fa
-      - run: npm install --no-save playwright@1.51.1
-      - if: matrix.engine == 'webkit'
-        run: npx playwright install --with-deps webkit
-      - run: node qa/r13-3c-browser.cjs ../r13-base ${{ matrix.engine }}
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps webkit
+      - run: node qa/r13-3c-browser.cjs --dev2 webkit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r13-3c-${{ matrix.engine }}
+          name: r13-3c-dev2-webkit
           path: qa-artifacts/
           retention-days: 7

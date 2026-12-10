@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{chromium,webkit,devices}=require('playwright');
-const root=process.cwd(),old=path.resolve(process.argv[2]),engine=process.argv[3]||'chromium',game='summoners-v010c-demo.html',dir=path.resolve('qa-artifacts',engine);fs.mkdirSync(dir,{recursive:true});
+const root=process.cwd(),dev2=process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
+const game='summoners-v010c-demo.html',dir=path.resolve(process.env.QA_ARTIFACTS||'qa-artifacts',engine);
+fs.mkdirSync(dir,{recursive:true});
 const rows=[],hash=b=>crypto.createHash('sha256').update(b).digest('hex'),persist=()=>fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(rows,null,2));
 async function check(name,fn){try{rows.push({name,pass:true,detail:await fn()});}catch(e){rows.push({name,pass:false,error:String(e.stack||e)});}persist();console.log(JSON.stringify(rows.at(-1)));return rows.at(-1).pass;}
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
@@ -41,6 +43,164 @@ return{windowCounts:Object.fromEntries(Object.entries(seen).map(([k,v])=>[k,v.le
 }finally{await ctx.close();}
 }
 
+async function bookGrid(page, expected) {
+ const result=await page.locator('.petbook-grid').evaluate(async grid=>{
+  const cards=[...grid.querySelectorAll('.petbook-card')];
+  const rect=element=>element.getBoundingClientRect();
+  const ids=[],images=[];
+  for(const card of cards){
+   const open=card.querySelector('.petbook-open'),image=open.querySelector('img');
+   if(!image)throw Error('Missing book image');
+   await image.decode();
+   ids.push(open.dataset.act.split('/').at(-1));
+   images.push({path:image.getAttribute('src'),width:image.naturalWidth,height:image.naturalHeight});
+   for(const node of card.querySelectorAll('b,small,button')){
+    const box=rect(node),parent=rect(card);
+    if(box.left<parent.left-1||box.right>parent.right+1||node.scrollWidth>node.clientWidth+1||node.scrollHeight>node.clientHeight+1)
+     throw Error('Clipped or overflowing card text: '+node.textContent);
+    if(node.matches('button')&&(box.height<44||box.width<44))throw Error('Small touch target: '+node.textContent);
+   }
+  }
+  return {
+   ids,images,tracks:getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat),
+   tops:cards.map(card=>rect(card).top),height:Math.round(rect(grid).height)
+  };
+ });
+ assert.deepEqual(result.ids,expected);
+ assert.equal(result.tracks.length,3);
+ assert(Math.max(...result.tracks)-Math.min(...result.tracks)<1);
+ assert.equal(new Set(result.tops).size,Math.ceil(expected.length/3));
+ for(let row=0;row<expected.length;row+=3)assert.equal(new Set(result.tops.slice(row,row+3)).size,1);
+ for(const image of result.images){
+  assert.match(image.path,/^assets\/petcard\/.+_book\.webp$/);
+  assert.equal(image.width,192);
+  assert.equal(image.height,240);
+ }
+ await dimensions(page);
+ return result;
+}
+
+async function dev2Book(browser,width,base){
+ const ctx=await browser.newContext({
+  ...(engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1}),
+  viewport:{width,height:852},serviceWorkers:'block',reducedMotion:'reduce'
+ });
+ const page=await ctx.newPage(),errors=[];
+ page.on('pageerror',error=>errors.push(String(error)));
+ try{
+  await page.goto(base+'/'+game);
+  await page.getByPlaceholder('Имя героя').fill('QA Книга');
+  await page.locator('#create button').click();
+  await click(page,'tab:pets');
+  await click(page,'infoOpen:petbook');
+  const ids=await page.evaluate(()=>Object.keys(G.pets));
+  const body=page.locator('.info-body');
+  const scrollTop=()=>body.evaluate(element=>element.scrollTop);
+  const shot=async label=>page.screenshot({path:path.join(dir,width+'-'+label+'.png'),scale:'css'});
+  const selected=async action=>assert.equal(await btn(page,action).getAttribute('aria-pressed'),'true');
+  const first=await bookGrid(page,ids.slice(0,6));
+  assert.equal(await btn(page,'petBookPage:prev').isDisabled(),true);
+  assert.equal(await btn(page,'petBookPage:next').getAttribute('aria-label'),'Следующая страница');
+  if(engine==='chromium'||width===393)await shot('book-1');
+  await click(page,'petBookFilter:owned');
+  await bookGrid(page,[]);
+  assert.equal(await page.locator('.petbook-empty').count(),1);
+  await click(page,'petBookFilter:all');
+
+  await page.evaluate(()=>{
+   s.lv=150;
+   const wolf=G.grantPet(s,'wolf'),wyrm=G.grantPet(s,'wyrm');
+   s.pets[wolf].lv=100;s.pets[wolf].stage=3;s.pets[wolf].training.power=3;
+   s.pets[wyrm].lv=50;s.pets[wyrm].stage=2;s.pets[wyrm].plus=4;
+   G.assignPet(s,wolf,'active');G.assignPet(s,wyrm,'belt');
+   s.gold=24368;s.jp=3917;s.cards.wolf=5;save();render();
+  });
+  const before=await fields(page);
+  await click(page,'petBookPick:species:wolf');
+  await selected('petBookPick:species:wolf');
+
+  // Use a shorter viewport to exercise scroll even when two rows fit at 852 px.
+  await page.setViewportSize({width,height:560});
+  await btn(page,'petBookPage:next').focus();
+  await body.evaluate(element=>{element.scrollTop=element.scrollHeight;});
+  assert((await scrollTop())>0);
+  await page.keyboard.press('Enter');
+  assert.equal(await scrollTop(),0);
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'infoOpen:petkind/'+ids[6]);
+  const second=await bookGrid(page,ids.slice(6));
+  assert.equal(await btn(page,'petBookPage:next').isDisabled(),true);
+  await page.setViewportSize({width,height:852});
+  if(width===393)await shot('book-2');
+
+  await page.setViewportSize({width,height:560});
+  const pick=btn(page,'petBookPick:species:wyrm');
+  await pick.scrollIntoViewIfNeeded();
+  const offset=await scrollTop();
+  assert(offset>0);
+  await pick.click();
+  await selected('petBookPick:species:wyrm');
+  assert.equal(await scrollTop(),offset);
+  await click(page,'petBookPage:prev');
+  assert.equal(await scrollTop(),0);
+  await selected('petBookPick:species:wolf');
+  await bookGrid(page,ids.slice(0,6));
+
+  await click(page,'petBookPage:next');
+  await body.evaluate(element=>{element.scrollTop=element.scrollHeight;});
+  assert((await scrollTop())>0);
+  // A filter click scrolls the control into view. Trigger it from the keyboard
+  // without moving the viewport first so this asserts the application's reset.
+  await btn(page,'petBookFilter:owned').evaluate(button=>button.focus({preventScroll:true}));
+  await page.keyboard.press('Enter');
+  assert.equal(await scrollTop(),0);
+  await selected('petBookFilter:owned');
+  await bookGrid(page,['wolf','wyrm']);
+  assert.equal(await page.locator('.petbook-pages').count(),0);
+  await click(page,'petBookFilter:missing');
+  const missing=ids.filter(id=>!['wolf','wyrm'].includes(id));
+  await bookGrid(page,missing.slice(0,6));
+  await click(page,'petBookPage:next');
+  await bookGrid(page,missing.slice(6));
+  await click(page,'petBookFilter:all');
+  await bookGrid(page,ids.slice(0,6));
+
+  await page.setViewportSize({width,height:852});
+  await click(page,'infoOpen:petkind/wolf');
+  assert.match(await body.innerText(),/Приручение · базовое/);
+  await click(page,'infoBack');
+  await click(page,'infoOpen:petcompare');
+  const compare=page.locator('.petbook-compare');
+  assert.match(await compare.innerText(),/Серый волк[\s\S]*Древний вирм/);
+  const species=(await dimensions(page)).bounds;
+  if(width===393&&engine==='chromium'){
+   await compare.scrollIntoViewIfNeeded();
+   await shot('species-compare');
+  }
+  await click(page,'petBookMode:owned');
+  await click(page,'petBookPick:owned:wolf');
+  await click(page,'petBookPick:owned:wyrm');
+  assert.match(await compare.innerText(),/100 \/ 3 \/ 0[\s\S]*50 \/ 2 \/ 4/);
+  const portraits=await compare.locator('img').evaluateAll(async images=>{
+   await Promise.all(images.map(image=>image.decode()));
+   return images.map(image=>image.getAttribute('src'));
+  });
+  assert.deepEqual(portraits,['assets/pet/wolf_s3.png','assets/pet/wyrm_s2.png']);
+  const owned=(await dimensions(page)).bounds;
+  if(width===393&&engine==='webkit'){
+   await compare.scrollIntoViewIfNeeded();
+   await shot('owned-compare');
+  }
+  assert.equal(await fields(page),before);
+  await click(page,'infoClose');
+  await page.reload();
+  await page.waitForFunction(()=>!!s);
+  assert.equal(await fields(page),before);
+  assert.deepEqual(errors,[]);
+  return {first,second,filtered:[2,6,4],scrollReset:true,pickRetainsScroll:true,
+   pagerFocus:true,speciesComparisonRows:species.rows,ownedComparisonRows:owned.rows,portraits,saveUnchanged:true};
+ }finally{await ctx.close();}
+}
+
 async function pwaScenario(browser,base){
  const ctx=await browser.newContext({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width:393,height:852},serviceWorkers:'allow'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  try{
@@ -48,15 +208,66 @@ async function pwaScenario(browser,base){
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
  const state=await p.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;return {scope:reg.scope,active:reg.active?.state,manifest:await (await fetch('manifest.webmanifest')).json(),keys:await caches.keys()};});
  assert.equal(state.active,'activated');assert.equal(state.manifest.display,'standalone');assert(state.keys.some(k=>k.includes('R13-V0.13-dev-3c1')));
+ if(dev2){
+  const suffix=fs.readFileSync('sw.js','utf8').match(/const CACHE = PREFIX\+VERSION\+'-([0-9a-f]{16})';/)[1];
+  assert.deepEqual(state.keys,['legacy-summoners-pwa::'+state.scope+'::R13-V0.13-dev-3c1-'+suffix]);
+ }
  await p.screenshot({path:path.join(dir,'pwa-online.png')});await p.getByRole('link',{name:'Войти в игру'}).click();await p.locator('input[name=name]').fill('QA PWA');await p.locator('#create button').click();await p.waitForFunction(()=>!!s);
  await p.evaluate(()=>{s.gold=123456;s.jp=654321;const id=G.grantPet(s,'wolf');G.assignPet(s,id,'active');s.petMode='manual';save();render();});
  const before=await fields(p);await p.close();serverOffline=true;
  // A new uncached URL must fail at the HTTP server, independently of the SW.
  const probe=await ctx.request.get(base+'/__network_probe__',{timeout:5000,maxRetries:0}).then(()=>false,()=>true);assert(probe);assert(blockedRequests>0);
  const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>!!s);
- assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});assert.deepEqual(errors,[]);
+ assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});if(dev2)await bookGrid(q,(await q.evaluate(()=>Object.keys(G.pets))).slice(0,6));assert.deepEqual(errors,[]);
  return {cached:367,offlineReload:true,sameSave:true,active:state.active,standaloneManifest:true,physicalIosInstall:false,method:'origin connection terminated; no Playwright offline emulation',blockedRequests};
  }finally{serverOffline=false;await ctx.close();}
 }
 
-(async()=>{if(!await check('integrity and unchanged core/art',async()=>{const html=fs.readFileSync(game,'utf8'),base=fs.readFileSync(path.join(old,game),'utf8'),scripts=x=>[...x.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]);assert.equal(hash(scripts(html)[0]),hash(scripts(base)[0]));const es=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTRIES = (\[.*?\]);/s)[1]);assert.equal(es.length,367);for(const e of es){const b=fs.readFileSync(e.path);assert.equal(b.length,e.bytes,e.path);assert.equal(hash(b),e.sha256,e.path);}const oldEntries=JSON.parse(fs.readFileSync(path.join(old,'sw.js'),'utf8').match(/const ENTRIES = (\[.*?\]);/s)[1]);for(const e of oldEntries.filter(e=>!['summoners-v010c-demo.html','r10e-assets.js','pwa.js'].includes(e.path)))assert.deepEqual(es.find(x=>x.path===e.path),e);return {files:es.length,originalsUnchanged:340,coreHash:hash(scripts(html)[0])};}))return;await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,b=await (engine==='webkit'?webkit.launch({headless:true}):chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']}));try{for(const width of [320,393,430]){await scenario(b,width,base);await check(width+' all card windows, real stages and saves',()=>cardWindows(b,width,base));}await check('actual service worker activation, 367 resources, offline restart and saved state',()=>pwaScenario(b,base));}finally{await b.close();}})().catch(e=>{rows.push({name:'setup',pass:false,error:String(e.stack||e)});}).finally(()=>{persist();server.close();if(rows.some(r=>!r.pass))process.exitCode=1;});
+function integrity(){
+ const base=dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
+ const read=(file,baseline=false)=>baseline
+  ? base?require('node:child_process').execFileSync('git',['show',base+':'+file],{encoding:'utf8'}):fs.readFileSync(path.join(process.argv[2],file),'utf8')
+  : fs.readFileSync(file,'utf8');
+ const scripts=html=>[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
+ const coreHash=hash(scripts(read(game))[0]);
+ assert.equal(coreHash,hash(scripts(read(game,true))[0]));
+ const entries=source=>JSON.parse(source.match(/const ENTRIES = (\[.*?\]);/s)[1]);
+ const sw=read('sw.js'),current=entries(sw),old=entries(read('sw.js',true));
+ assert.equal(current.length,367);
+ assert.equal(new Set(current.map(entry=>entry.path)).size,367);
+ for(const entry of current){
+  const bytes=fs.readFileSync(entry.path);
+  assert.equal(bytes.length,entry.bytes,entry.path);
+  assert.equal(hash(bytes),entry.sha256,entry.path);
+ }
+ const changed=dev2?[game]:[game,'r10e-assets.js','pwa.js'];
+ const unchanged=old.filter(entry=>!changed.includes(entry.path));
+ const indexed=new Map(current.map(entry=>[entry.path,entry]));
+ for(const entry of unchanged)assert.deepEqual(indexed.get(entry.path),entry);
+ if(!dev2)return {files:current.length,originalsUnchanged:unchanged.length,coreHash};
+ assert.deepEqual(current.map(entry=>entry.path),old.map(entry=>entry.path));
+ assert.notDeepEqual(indexed.get(game),old.find(entry=>entry.path===game));
+ const suffix=hash(JSON.stringify(current)).slice(0,16);
+ assert(sw.includes("const CACHE = PREFIX+VERSION+'-"+suffix+"';"));
+ return {files:current.length,unchanged:unchanged.length,coreHash,html:indexed.get(game),suffix};
+}
+
+(async()=>{
+ if(!await check('integrity and unchanged core/art',integrity))return;
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port;
+ const executablePath=process.env.QA_CHROMIUM_PATH;
+ const browser=await (engine==='webkit'?webkit.launch({headless:true}):
+  chromium.launch({...(executablePath?{executablePath}:{channel:'chrome'}),headless:true,args:['--no-sandbox']}));
+ try{
+  for(const width of [320,393,430]){
+   if(dev2)await check(width+' book layout, pagination, filters and comparisons',()=>dev2Book(browser,width,base));
+   else{
+    await scenario(browser,width,base);
+    await check(width+' all card windows, real stages and saves',()=>cardWindows(browser,width,base));
+   }
+  }
+  await check('actual service worker activation, 367 resources, offline restart and saved state',()=>pwaScenario(browser,base));
+ }finally{await browser.close();}
+})().catch(error=>{rows.push({name:'setup',pass:false,error:String(error.stack||error)});})
+.finally(()=>{persist();server.close();if(rows.some(row=>!row.pass))process.exitCode=1;});
