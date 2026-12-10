@@ -1,0 +1,320 @@
+{
+  "source": "3b09d8ec8c97e740b1d8ed8d4e13c3ba1cc7b611",
+  "run": 48501034678,
+  "job": 148995115211,
+  "conclusion": "success",
+  "checks": [
+    {
+      "width": 1320,
+      "page": 0,
+      "viewport": 1320,
+      "documentWidth": 1320,
+      "count": 12,
+      "broken": [],
+      "overflow": [],
+      "buttonHeight": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "faces": [
+        {
+          "id": "wolf",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "skel",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "fairy",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "mistlynx",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "ironboar",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "iceowl",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "starbat",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "griffin",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "titan",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "seraph",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "cerberus",
+          "w": 177,
+          "h": 222
+        },
+        {
+          "id": "wyrm",
+          "w": 177,
+          "h": 222
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "page": 1,
+      "viewport": 320,
+      "documentWidth": 320,
+      "count": 6,
+      "broken": [],
+      "overflow": [],
+      "buttonHeight": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "faces": [
+        {
+          "id": "wolf",
+          "w": 83,
+          "h": 94
+        },
+        {
+          "id": "skel",
+          "w": 83,
+          "h": 94
+        },
+        {
+          "id": "fairy",
+          "w": 83,
+          "h": 94
+        },
+        {
+          "id": "mistlynx",
+          "w": 83,
+          "h": 94
+        },
+        {
+          "id": "ironboar",
+          "w": 83,
+          "h": 94
+        },
+        {
+          "id": "iceowl",
+          "w": 83,
+          "h": 94
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "page": 1,
+      "viewport": 393,
+      "documentWidth": 393,
+      "count": 6,
+      "broken": [],
+      "overflow": [],
+      "buttonHeight": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "faces": [
+        {
+          "id": "wolf",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "skel",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "fairy",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "mistlynx",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "ironboar",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "iceowl",
+          "w": 108,
+          "h": 121
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "page": 2,
+      "viewport": 393,
+      "documentWidth": 393,
+      "count": 6,
+      "broken": [],
+      "overflow": [],
+      "buttonHeight": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "faces": [
+        {
+          "id": "starbat",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "griffin",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "titan",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "seraph",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "cerberus",
+          "w": 108,
+          "h": 121
+        },
+        {
+          "id": "wyrm",
+          "w": 108,
+          "h": 121
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "page": 2,
+      "viewport": 430,
+      "documentWidth": 430,
+      "count": 6,
+      "broken": [],
+      "overflow": [],
+      "buttonHeight": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "faces": [
+        {
+          "id": "starbat",
+          "w": 120,
+          "h": 135
+        },
+        {
+          "id": "griffin",
+          "w": 120,
+          "h": 135
+        },
+        {
+          "id": "titan",
+          "w": 120,
+          "h": 135
+        },
+        {
+          "id": "seraph",
+          "w": 120,
+          "h": 135
+        },
+        {
+          "id": "cerberus",
+          "w": 120,
+          "h": 135
+        },
+        {
+          "id": "wyrm",
+          "w": 120,
+          "h": 135
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 16379752674,
+    "name": "r13-3-pilot",
+    "retentionDays": 7
+  },
+  "visualReview": {
+    "desktop": "all-12.png",
+    "mobile": "mobile-393-p2.png",
+    "itemReview": "item-pilot.png (technical crop-and-rotate montage from desktop screenshot; reproducible with make-item-pilot.py, not production asset)",
+    "notes": [
+      "All 12 silhouettes visible; actual location backgrounds provide distinctive setting.",
+      "Starbat silhouette appears too small relative to background; scale/crop composition in V2 without cutting wings.",
+      "Several frames look like bright UI outlines rather than engraved metallic original item cards; refine in V2 if owner wants.",
+      "Small 48px samples lose some fine ornaments; use readable tier color and shape, not text in item icon.",
+      "The region backgrounds have irregular transparent top edges in some scenes; improve edge treatment for final export."
+    ]
+  },
+  "limits": [
+    "Prototype only; no actual game UI integration or WebKit testing yet.",
+    "No image generation; 3 item originals and all 36 stage PNGs unchanged.",
+    "Desktop screenshots reused for item preview; export from original assets after approval, not from screenshots."
+  ],
+  "changedPaths": [
+    ".github/workflows/r13-3-pilot.yml",
+    "ROADMAP_R12_R15.md",
+    "design/R13_3A_PET_CARD_PILOT_V1.md",
+    "design/r13-3/pilot.html",
+    "design/r13-3/registry.json",
+    "qa/r13-3-pilot.cjs"
+  ],
+  "mainHead": "728b434680137dc57026b869b29f85bd47d92dd4"
+}
