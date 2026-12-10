@@ -1,0 +1,18 @@
+name: DEV-3e mid-tier pet and mana tradeoffs
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3e-mid.cjs', '.github/workflows/dev3e-mid.yml']
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3e-mid.cjs B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3e-mid
+          path: dev3e-mid.json
