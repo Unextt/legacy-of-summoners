@@ -1,0 +1,32 @@
+name: MOBILE.UI.4 DEV-3 paired live profile
+on:
+  push:
+    branches: [dev/r13-4-pet-evolutions]
+    paths: ['qa/mobile-ui-4-live-profile.cjs', '.github/workflows/mobile-ui-4-live-profile.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check qa/mobile-ui-4-live-profile.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/mobile-ui-4-live-profile.cjs '${{ matrix.engine }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-ui-4-live-profile-${{ matrix.engine }}
+          path: qa-artifacts/ui4-dev3/
+          retention-days: 7

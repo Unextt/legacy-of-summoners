@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.4b DEV-2 — performance PASS; manifest repair candidate",
+  "stage": "MOBILE.UI.4b DEV-3 regression accepted; paired profiling pending",
   "base": "5393ce20753b000876daa6d230ada9fa0483edf1",
   "baselineRuntime": "fea86c950125b566f5367e5bc237f295c2d8d1f0",
   "baselineRun": 48582062221,
@@ -413,7 +413,56 @@
         "cards",
         "stable"
       ],
-      "status": "pending new CI"
+      "status": "success",
+      "run": 48583620399,
+      "jobs": [
+        {
+          "id": 149283835324,
+          "name": "core",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149283835681,
+          "name": "browser (chromium, cards)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149283835786,
+          "name": "browser (chromium, stable)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149283835877,
+          "name": "browser (webkit, issue-2)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149283835914,
+          "name": "browser (webkit, cards)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149283835933,
+          "name": "browser (webkit, stable)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149283836077,
+          "name": "browser (chromium, issue-2)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "originalWebkitVfx": {
+      "id": 149281807501,
+      "conclusion": "success"
     }
   }
 }
