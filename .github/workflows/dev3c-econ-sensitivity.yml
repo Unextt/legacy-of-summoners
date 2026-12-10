@@ -1,0 +1,22 @@
+name: DEV-3c regen economy sensitivity
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3c-econ-sensitivity.cjs', '.github/workflows/dev3c-econ-sensitivity.yml']
+permissions:
+  contents: read
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        option: [E1, E2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3c-econ-sensitivity.cjs ${{ matrix.option }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3c-econ-${{ matrix.option }}
+          path: dev3c-econ-${{ matrix.option }}.json
