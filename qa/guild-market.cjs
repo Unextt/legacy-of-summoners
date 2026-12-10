@@ -40,70 +40,92 @@ check('previous V9 saves and unrelated combat remain compatible', () => {
   assert.deepEqual(malformed.buyerOrders, {});
 });
 
-check('wolf contract requires a new drop and pays once through a reload', () => {
+check('the board covers every region, familiar and dungeon', () => {
+  const contracts = Object.values(G.guildContracts);
+  assert.equal(contracts.length, 44);
+  assert.deepEqual(contracts.filter(q=>!q.pet&&!q.dungeon).map(q=>q.zone), G.zones.map((_,i)=>i));
+  assert.deepEqual(contracts.filter(q=>q.pet).map(q=>q.pet), Object.keys(G.pets));
+  assert.deepEqual(contracts.filter(q=>q.dungeon).map(q=>q.dungeon), Object.keys(G.dungeons));
+  const s = G.fresh('QA');
+  assert(!G.guildAccept(s, 'hunt-13'));
+  assert(!G.guildAccept(s, 'card-wyrm'));
+  assert(!G.guildAccept(s, 'dungeon-eternalTrial'));
+  s.lv = 150; s.bosses = G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);
+  for (const id of Object.keys(G.dungeons)) s.clears[id] = 1;
+  for (const id of Object.keys(G.guildContracts)) assert(G.guildAccept(s,id), id);
+  const end = G.enemies.find(e=>e.zone===13&&!e.boss&&!e.dungeonOnly);
+  assert(G.start(s,end.id));
+  win(s);
+  assert.equal(reload(s).guildBoard['hunt-13'],1);
+  assert.equal(s.guildBoard.guardWatch,0);
+});
+
+check('older candidates preserve claimed and ready contracts without a second payout', () => {
+  const prior = old.fresh('QA');
+  prior.guildBoard = { wolfTrail:'ready', guardWatch:'claimed', cryptRun:'active' };
+  const s = reload(prior), before = s.gold, cards=s.cards.wolf;
+  assert.equal(s.guildBoard.cryptRun,0);
+  assert.equal(G.guildStatus(s,'wolfTrail').gold,30);
+  assert(G.guildClaim(s,'wolfTrail'));
+  assert.equal(s.gold,before+30);
+  assert.equal(s.cards.wolf,cards);
+  assert(!G.guildClaim(reload(s),'wolfTrail'));
+  assert(!G.guildAccept(s,'guardWatch'));
+});
+
+check('five specific cards are counted in the bag and consumed only on claim', () => {
   let s = G.fresh('QA');
-  assert(G.guildAccept(s, 'wolfTrail'));
-  assert(!G.guildAccept(s, 'wolfTrail'));
-  assert(!G.guildClaim(s, 'wolfTrail'));
-  assert(G.start(s, 'wolf'));
-  win(s);
-  assert.equal(s.guildBoard.wolfTrail, 'active');
-  assert(G.start(s, 'wolf'));
-  const cards = s.cards.wolf;
-  win(s, () => 0);
-  assert.equal(s.cards.wolf, cards + 1);
-  assert.equal(s.guildBoard.wolfTrail, 'ready');
-  s = reload(s);
-  const gold = s.gold;
-  assert(G.guildClaim(s, 'wolfTrail'));
-  assert.equal(s.gold, gold + 30);
-  assert(!G.guildClaim(reload(s), 'wolfTrail'));
+  s.cards.wolf=4; s.cards.skel=20;
+  assert(G.guildAccept(s,'wolfTrail'));
+  assert.equal(G.guildStatus(s,'wolfTrail').progress,4);
+  assert(!G.guildClaim(s,'wolfTrail'));
+  assert(G.start(s,'wolf'));
+  win(s,()=>0);
+  assert.equal(s.cards.wolf,5);
+  assert(G.warehouseMove(s,'cardWolf',1));
+  assert(!G.guildClaim(s,'wolfTrail'));
+  assert(G.warehouseMove(s,'cardWolf',1,false));
+  s=reload(s);
+  const gold=s.gold;
+  assert(G.guildClaim(s,'wolfTrail'));
+  assert.equal(s.cards.wolf,0);
+  assert.equal(s.cards.skel,20);
+  assert.equal(s.gold,gold+280);
+  assert(!G.guildClaim(reload(s),'wolfTrail'));
 });
 
-check('interrupt is tied to the same guard fight and a real heavy attack', () => {
-  const s = G.fresh('QA');
-  s.lv = 9; s.skill.stun = 1; s.hp = G.maxHp(s); s.mp = G.maxMp(s);
-  assert(G.guildAccept(s, 'guardWatch'));
-  assert(G.start(s, 'guard'));
-  win(s);
-  assert.equal(s.guildBoard.guardWatch, 'active');
-  assert(G.start(s, 'guard'));
-  s.fight.bossNext = .25;
-  G.tick(s, steady, .25);
-  assert(s.fight.telegraph > 0);
-  assert(G.cast(s, 'stun', steady));
-  G.tick(s, steady, .5);
-  assert.equal(s.fight.telegraph, 0);
-  assert.equal(G.getBattleCues(s)[0][0], 'interrupt');
-  G.retreat(s);
-  assert.deepEqual(G.getBattleCues(s), []);
-  assert(G.start(s, 'guard'));
-  s.fight.bossNext = .25;
-  G.tick(s, steady, .25);
-  assert(G.cast(s, 'stun', steady));
-  G.tick(s, steady, .5);
-  win(s);
-  assert.equal(s.guildBoard.guardWatch, 'ready');
-});
-
-check('crypt clears with potions are rejected; a clean run qualifies', () => {
-  const s = G.fresh('QA');
-  s.lv = 10; s.bosses = ['guard']; s.hp = G.maxHp(s); s.potions = 5;
-  assert(G.guildAccept(s, 'cryptRun'));
-  for (const usePotion of [true, false]) {
-    assert(G.enterDungeon(s, 'crypt'));
-    if (usePotion) {
-      s.hp -= 1;
-      assert(G.potion(s));
-    }
-    for (let room = 0; room < 3; room++) {
-      assert(G.nextRoom(s));
-      win(s);
-      if (room < 2) assert.equal(s.guildBoard.cryptRun, 'active');
-    }
-    assert.equal(s.guildBoard.cryptRun, usePotion ? 'active' : 'ready');
+check('regional victories count only after acceptance and cap across reloads', () => {
+  let s = G.fresh('QA');
+  assert(G.start(s,'rat')); win(s);
+  assert(G.guildAccept(s,'guardWatch'));
+  assert.equal(s.guildBoard.guardWatch,0);
+  assert(G.start(s,'guard')); win(s,()=>.5);
+  assert.equal(s.guildBoard.guardWatch,0);
+  for(let i=0;i<16;i++){
+    assert(G.start(s,'rat')); win(s);
+    if(i===6)s=reload(s);
+    assert.equal(s.guildBoard.guardWatch,Math.min(i+1,15));
   }
-  assert(G.guildClaim(s, 'cryptRun'));
+  assert(G.guildClaim(s,'guardWatch'));
+});
+
+check('dungeon progress counts three complete clears, even when potions are used', () => {
+  let s = G.fresh('QA');
+  s.lv=10;s.bosses=['guard'];s.hp=G.maxHp(s);
+  assert(G.guildAccept(s,'cryptRun'));
+  assert(G.enterDungeon(s,'crypt'));
+  assert(G.nextRoom(s)); win(s); G.retreat(s);
+  assert.equal(s.guildBoard.cryptRun,0);
+  for(let clear=0;clear<3;clear++){
+    assert(G.enterDungeon(s,'crypt'));
+    s.hp=G.maxHp(s)-1; assert(G.potion(s));
+    for(let i=0;i<G.dungeons.crypt.rooms.length;i++){
+      assert(G.nextRoom(s)); win(s);
+    }
+    assert.equal(s.guildBoard.cryptRun,clear+1);
+    s=reload(s);
+  }
+  assert(G.guildClaim(s,'cryptRun'));
 });
 
 check('buyers prevent repeated and stale sales; current order pays exact gold', () => {
@@ -138,13 +160,14 @@ check('pet cue follows a valid cast and expires in simulation time', () => {
   assert.deepEqual(G.getBattleCues(s), []);
 });
 
-check('offline hunting credits an eligible wolf drop', () => {
+check('offline hunting credits regional victories and wolf drops', () => {
   let s = G.fresh('QA');
   s.lv = 15; s.hp = G.maxHp(s);
   const pet = G.grantPet(s, 'wolf');
   s.pets[pet].lv = 15;
   G.assignPet(s, pet, 'active');
   assert(G.guildAccept(s, 'wolfTrail'));
+  assert(G.guildAccept(s, 'guardWatch'));
   assert(G.configureFarm(s, 'enabled', true));
   assert(G.configureFarm(s, 'offline', true));
   assert(G.start(s, 'wolf'));
@@ -154,6 +177,7 @@ check('offline hunting credits an eligible wolf drop', () => {
   assert.equal(s.offlineTarget, 'wolf');
   const result = G.settleOffline(s, 160000, () => .01);
   assert(result.simulated > 0);
-  assert.equal(s.guildBoard.wolfTrail, 'ready');
+  assert(G.guildStatus(s,'wolfTrail').progress>0);
+  assert(s.guildBoard.guardWatch>0);
   assert.deepEqual(G.getBattleCues(s), []);
 });

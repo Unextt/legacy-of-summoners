@@ -231,9 +231,20 @@ async function guildScenario(browser,width,base){
   await shot('hunt');
   await clickAction('infoOpen:guild');
   assert.equal(await page.locator('.guild-board .guild-card').count(),3);
+  const regions=page.getByRole('combobox',{name:'Регион контрактов'});
+  assert.equal(await regions.locator('option').count(),14);
+  await regions.selectOption('13');
+  assert.match(await page.locator('.guild-board').innerText(),/Вечный/);
+  assert(await btn(page,'guildAccept:hunt-13').isDisabled());
+  await regions.selectOption('1');
+  assert.match(await page.locator('.guild-board').innerText(),/Глубокий склеп/);
+  await regions.selectOption('0');
   assert(await btn(page,'guildAccept:wolfTrail').evaluate(node=>node.getBoundingClientRect().height>=44));
+  await clickAction('guildAccept:guardWatch');
   await clickAction('guildAccept:wolfTrail');
   assert.match(await page.locator('.guild-board').innerText(),/В работе/);
+  await page.evaluate(()=>{s.cards.wolf=4;save();render();});
+  assert.equal(await page.locator('[data-contract="wolfTrail"] progress').getAttribute('value'),'4');
   await noOverflow();
   await shot('guild');
   await clickAction('infoClose');
@@ -242,21 +253,23 @@ async function guildScenario(browser,width,base){
   await page.evaluate(()=>{s.fight.hp=1;s.fight.heroNext=0;G.tick(s,()=>0,.25);save();render();});
   const before=await page.evaluate(()=>s.gold);
   await clickAction('infoOpen:guild');
+  assert.equal(await page.locator('[data-contract="guardWatch"] progress').getAttribute('value'),'1');
   await clickAction('guildClaim:wolfTrail');
-  assert.equal(await page.evaluate(()=>s.gold),before+30);
+  assert.deepEqual(await page.evaluate(()=>[s.gold,s.cards.wolf]),[before+280,0]);
   assert.equal(await btn(page,'guildClaim:wolfTrail').count(),0);
   await clickAction('infoClose');
   await clickAction('tab:shop');
   await clickAction('shopPage:market');
-  assert.equal(await page.locator('.buyer-orders .guild-card').count(),3);
-  const sale=await page.evaluate(()=>({quote:G.buyerOrder(s,'cardWolf'),gold:s.gold,cards:s.cards.wolf}));
+  assert.equal(await page.locator('.buyer-orders .buyer-row').count(),3);
+  assert((await page.locator('.buyer-orders').boundingBox()).height<=215);
+  const sale=await page.evaluate(()=>({quote:G.buyerOrder(s,'cubes'),gold:s.gold,cubes:s.cubes}));
   await noOverflow();
   await shot('market');
-  await clickAction('buyerSell:cardWolf:'+sale.quote.cycle);
-  assert.deepEqual(await page.evaluate(()=>[s.gold,s.cards.wolf,G.buyerOrder(s,'cardWolf').sold]),[sale.gold+sale.quote.gold,sale.cards-1,true]);
+  await clickAction('buyerSell:cubes:'+sale.quote.cycle);
+  assert.deepEqual(await page.evaluate(()=>[s.gold,s.cubes,G.buyerOrder(s,'cubes').sold]),[sale.gold+sale.quote.gold,sale.cubes-1,true]);
   await page.reload();
   await page.waitForFunction(()=>typeof s!=='undefined'&&!!s);
-  assert.deepEqual(await page.evaluate(()=>[s.guildBoard.wolfTrail,G.buyerOrder(s,'cardWolf').sold]),['claimed',true]);
+  assert.deepEqual(await page.evaluate(()=>[s.guildBoard.wolfTrail,s.guildBoard.guardWatch,G.buyerOrder(s,'cubes').sold]),['claimed',1,true]);
 
   await page.evaluate(()=>{
    s.lv=9;s.skill.stun=1;s.hp=G.maxHp(s);s.mp=G.maxMp(s);
@@ -269,16 +282,24 @@ async function guildScenario(browser,width,base){
   await page.locator('.battle-telegraph').waitFor();
   await clickAction('cast:stun');
   await page.evaluate(()=>{G.tick(s,()=>.99,.5);render();});
-  await page.getByText('Тяжёлая атака прервана',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Тяжёлая атака прервана',exact:true}).waitFor();
   await clickAction('petcast');
   await page.locator('.battle-cue-pet').waitFor();
   assert.equal(await page.locator('.battle-cue-pet').evaluate(node=>getComputedStyle(node).animationName),'none');
+  const stun=page.getByRole('button',{name:/Оглушение · /});
+  assert.equal(await stun.locator('img').count(),1);
+  assert(!((await stun.innerText()).includes('Оглушение')));
+  assert((await stun.locator('.battle-status-icon').boundingBox()).height<=30);
+  await stun.click();
+  assert.match(await page.locator('.battle-status-detail').innerText(),/Оглушение · /);
+  await stun.click();
+  assert.equal(await page.locator('.battle-status-detail').count(),0);
   await noOverflow();
   await shot('battle');
   await clickAction('retreat');
   assert.equal(await page.locator('.battle-cue').count(),0);
   assert.deepEqual(errors,[]);
-  return {contracts:3,orders:3,dropAndClaim:true,salePersists:true,interruptAndPetCue:true,zoneArt:true,reducedMotion:true};
+  return {regions:14,lateContractLocked:true,cardDelivery:true,huntProgress:true,orders:3,compactOrders:true,salePersists:true,statusIconDetails:true,zoneArt:true,reducedMotion:true};
  }finally{await ctx.close();}
 }
 
@@ -301,7 +322,7 @@ async function pwaScenario(browser,base){
  const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>typeof s!=='undefined'&&!!s);
  assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});if(dev2)await bookGrid(q,(await q.evaluate(()=>Object.keys(G.pets))).slice(0,6));assert.deepEqual(errors,[]);
  if(guild){
-  assert.equal(await q.evaluate(()=>s.guildBoard.wolfTrail),'active');
+  assert.equal(await q.evaluate(()=>s.guildBoard.wolfTrail),0);
   await click(q,'infoClose');
   await click(q,'tab:hunt');
   await click(q,'infoOpen:guild');
