@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "blocked until final Chromium cards PASS",
+  "status": "MOBILE.UI.4 closed; targeted RC1 CI pending",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -9,15 +9,14 @@
       48585487308,
       48585487095
     ],
-    "pending": [
-      {
-        "run": 48585487095,
-        "id": 149290601063,
-        "name": "browser (chromium, cards)",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
+    "pending": [],
+    "finalCards": {
+      "run": 48585487095,
+      "job": 149290601063,
+      "conclusion": "success",
+      "checks": 8,
+      "artifact": 16426550255
+    }
   },
   "reuseEvidence": [
     "MOBILE.UI.3 visual acceptance",
@@ -75,5 +74,18 @@
       "Physical iPhone standalone/lock/resume/thermals owner gate; no real user saves required."
     ],
     "decision": "No gameplay or balance modification; do not rerun already successful tests without changed dependency; start targeted RC CI only after final cards PASS."
+  },
+  "rc1": {
+    "stage": "RC1 DEV-1",
+    "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
+    "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+    "checks": [
+      "direct main→RC 15 specs × 12 pet records, protected fields, reload and original backup recovery",
+      "actual manual E1→E2→E3, roles and farm progression",
+      "full bag stop, reserved loot persists and claimed once",
+      "same-origin main→RC→main worker update while old tab retained, actual offline reload, synthetic export/import"
+    ],
+    "ci": "pending",
+    "physicalDevice": "owner acceptance pending"
   }
 }

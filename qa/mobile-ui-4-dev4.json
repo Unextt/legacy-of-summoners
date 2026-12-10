@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.4b DEV-5 pending last Chromium cards",
+  "stage": "MOBILE.UI.4 complete — browser acceptance PASS; physical iPhone remains RC",
   "base": "e9c78c255fb581d7982f6bc11f37a4beac7b1285",
   "previousProfile": {
     "run": 48584514724,
@@ -173,8 +173,8 @@
           {
             "id": 149290601063,
             "name": "browser (chromium, cards)",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 149290601468,
@@ -389,6 +389,7 @@
       ],
       "expires": "2026-12-17"
     },
-    "limitations": "Heap slightly rises after gallery; no proven total RAM reduction. Paired timings retain previous median speed; tails mixed; no physical iPhone power/thermal claims. No new runtime change warranted; do not optimize unchanged game core."
+    "limitations": "Heap slightly rises after gallery; no proven total RAM reduction. Paired timings retain previous median speed; tails mixed; no physical iPhone power/thermal claims. No new runtime change warranted; do not optimize unchanged game core.",
+    "finalCardsArtifact": 16426550255
   }
 }
