@@ -1,7 +1,7 @@
 {
   "stage": "R13.4a V0.1",
   "base": "5c34d2db22e7c95d7b5272cbff83cd1527a574d3",
-  "status": "art direction draft, pending owner approval",
+  "status": "12/12 atlases approved by owner; consolidation DEV-1 pending final review",
   "scope": "all 12 pets; 36 unique stage images, 24 cards, 36 small portraits derived from stages, 12 original enemy assets as fixed visual reference",
   "rules": {
     "identity": "Source enemy remains canonical. Preserve silhouette, anatomy, palette and signature traits. No source enemy repaint.",
@@ -27,7 +27,18 @@
         "3": "Матёрый волк, усиленные накладки и гребень шерсти, прежние глаза и морда"
       },
       "crop": "Морда и оба уха",
-      "approval": "pending"
+      "approval": "owner approved atlas V1 in chat; DEV-1 derivatives prepared, pending review",
+      "artifact": {
+        "originalFileId": "file_00000000126081f5bf46544fd3fa1f67",
+        "originalSha256": "00c2d2c979fcfdb5a9a92a2c91a5309f4eec3e42647c77748caa67b150700e79"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "approved original newly recorded",
+        "candidateAssets": 8,
+        "review": "pending"
+      }
     },
     {
       "id": "skel",
@@ -44,7 +55,18 @@
         "3": "Ветеран в целой усиленной броне с круглым щитом и мечом"
       },
       "crop": "Череп, край наплечника",
-      "approval": "pending"
+      "approval": "owner approved atlas V1 in chat; DEV-1 derivatives prepared, pending review",
+      "artifact": {
+        "originalFileId": "file_00000000e1e481f5a07cacc7082f3121",
+        "originalSha256": "18ca7f96deea2fc7fb3b98d38c8367eb2261353283dcfb21ceba74e2aa37cc13"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "approved original newly recorded",
+        "candidateAssets": 8,
+        "review": "pending"
+      }
     },
     {
       "id": "fairy",
@@ -61,7 +83,18 @@
         "3": "Богатые крылья того же типа, более сложный венец и магический фокус"
       },
       "crop": "Лицо, корни крыльев",
-      "approval": "pending"
+      "approval": "owner approved atlas V1 in chat; DEV-1 derivatives prepared, pending review",
+      "artifact": {
+        "originalFileId": "file_00000000fa7081f5b27d1b4fc61aaee7",
+        "originalSha256": "c977c24620fb81281d055f81a7a814a298d82e7cc0cc5aa53cd900551c0b435b"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "approved original newly recorded",
+        "candidateAssets": 8,
+        "review": "pending"
+      }
     },
     {
       "id": "mistlynx",
@@ -83,6 +116,18 @@
         "originalFileId": "file_00000000d97081f59f21a635c29dfbcf",
         "packageFileId": "file_00000000635481f5a90bd966a67d93c4",
         "originalSha256": "a831beee95063c935e892f85db8462c38069a6a9c85cf7259cf622333dc87fb2"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "reference copy only; original SHA not recovered",
+        "candidateAssets": 8,
+        "review": "pending",
+        "referenceCopySha256": "61a28723c549e41850ac70ff9074a5cfa6d3d425185e35aed459826616fa84f7",
+        "referenceCopySize": [
+          2048,
+          682
+        ]
       }
     },
     {
@@ -105,6 +150,18 @@
         "originalFileId": "file_0000000037e881f59541daf6a811e255",
         "packageFileId": "file_0000000077b081f59627282611657a4b",
         "originalSha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "reference copy only; original SHA not recovered",
+        "candidateAssets": 8,
+        "review": "pending",
+        "referenceCopySha256": "6d12d230af9379ec97469d1277c36db8ac837ec1ac29a81cd44d7b70b59570d8",
+        "referenceCopySize": [
+          2048,
+          682
+        ]
       }
     },
     {
@@ -127,6 +184,18 @@
         "originalFileId": "file_00000000584c81f597ccc8d0b823b679",
         "packageFileId": "file_00000000434881f5a1b739b68318d38f",
         "originalSha256": "3c8ecec1c0eb381957896cf74102a97253a4854928b4ea25ea55d5ff55217795"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "reference copy only; original SHA not recovered",
+        "candidateAssets": 8,
+        "review": "pending",
+        "referenceCopySha256": "be8c54b827f8191ec163af2dc8bc99df333c44b547238880ce40730a854cf421",
+        "referenceCopySize": [
+          2048,
+          682
+        ]
       }
     },
     {
@@ -151,6 +220,13 @@
         "originalSha256": "2823007b8080a68a4d0eecac018a25b93f3f91d21b3e5022a117e503a8acaecf",
         "packageSha256": "aa0cec306012bb5d0f08a706b380e075dd227212976fd61fad11d401bc098a2d",
         "storage": "conversation artifacts; not runtime integrated"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "original SHA matches registry",
+        "candidateAssets": 8,
+        "review": "pending"
       }
     },
     {
@@ -175,6 +251,13 @@
         "originalSha256": "e41a2081a4fb9eef74773c00b3100dbe358f6d67121a5b0b706da070e39fbfaf",
         "packageSha256": "b6a2b3e4438dc1e2f5631b4d8305db31837c97a934d57e28c3197d8233982b98",
         "storage": "conversation artifacts; not runtime integrated"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "original SHA matches registry",
+        "candidateAssets": 8,
+        "review": "pending"
       }
     },
     {
@@ -199,6 +282,13 @@
         "originalSha256": "8beb55dcbae493a86ece41adee329aa7c318924ca783200e775c7baec6cfa906",
         "packageSha256": "6f07f7f3c0f78c30622bfecd539dba91a53bc0d0c20279712feb23c07582c942",
         "storage": "conversation artifacts; not runtime integrated"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "original SHA matches registry",
+        "candidateAssets": 8,
+        "review": "pending"
       }
     },
     {
@@ -223,6 +313,13 @@
         "originalSha256": "6837dd8ed653c60ed6656d765c99b95e1c2d2c78bd0c06e317527c10b2926e25",
         "packageSha256": "85d622e2edd2e9905da0de8e83baa96a3bd4cb42f9c5b5e3592e7ac91bd27275",
         "storage": "conversation artifacts; not runtime integrated"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "original SHA matches registry",
+        "candidateAssets": 8,
+        "review": "pending"
       }
     },
     {
@@ -247,6 +344,13 @@
         "originalSha256": "e1333f3bcabe0b33c0a707845ef83f267377ce92f2e454509e49c5c016a72d35",
         "packageSha256": "4ede51f35fd39de92516b90b6e78bc8cf84381a66cfeb52b7330ae1cac2b0d53",
         "storage": "conversation artifacts; not runtime integrated"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "original SHA matches registry",
+        "candidateAssets": 8,
+        "review": "pending"
       }
     },
     {
@@ -271,7 +375,37 @@
         "originalSha256": "995ff748718c46c422f1311df1693bacb943820e4ca89be686445b3fa250507a",
         "packageSha256": "d9fda9923e283e7a1cb5edb479fc7f44b9060edbffc7930b7fe3e1051ce3b0a7",
         "storage": "conversation artifacts; not runtime integrated"
+      },
+      "consolidation": {
+        "stage": "R13.4c DEV-1",
+        "sourceEnemyBlobVerified": true,
+        "sourceAtlasStatus": "original SHA matches registry",
+        "candidateAssets": 8,
+        "review": "pending"
       }
     }
-  ]
+  ],
+  "consolidation": {
+    "status": "DEV-1 candidate, not release-ready",
+    "ownerApprovedAtlases": 12,
+    "sourceEnemyBlobsVerified": 12,
+    "originalAtlasHashesMatched": 6,
+    "newlyRecordedApprovedOriginals": 3,
+    "referenceCopiesPendingRecovery": 3,
+    "gameImages": 96,
+    "distinctAssetHashes": 96,
+    "assetBytes": 4437216,
+    "zipFileId": "file_00000000a99c81f598b2574f55f99d31",
+    "zipSha256": "0a9ef81ac5387ebefbdcf0cd299d5cce73524626a672512c26609a22194f106e",
+    "catalogFileId": "file_00000000873881f5a6525cf83b9cbc1d",
+    "template": "candidate raster interpretation of historical R13.3b six tier palette and diamonds; uniform 3:4, neutral background",
+    "issues": [
+      "recover exact ironboar/mistlynx/iceowl originals, preserve registered hashes",
+      "review and refine icon crops e.g. griffin, mistlynx, ironboar",
+      "review card scale/background and frame, owner approval",
+      "verify no regression against MOBILE.UI.2 baseline before runtime integration"
+    ],
+    "newGenerations": 0,
+    "runtimeIntegrated": 0
+  }
 }
