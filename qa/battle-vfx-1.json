@@ -1,0 +1,50 @@
+{
+  "stage": "BATTLE.VFX.1",
+  "base": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "method": "static source inspection via GitHub connector",
+  "sourceBlob": "726aa61239ab633a0f73b3a67c27d3a50763f6ec",
+  "heroSkills": 26,
+  "petSkills": 12,
+  "specializations": 15,
+  "sourceRanges": [
+    [
+      498,
+      533
+    ],
+    [
+      650,
+      652
+    ],
+    [
+      660,
+      661
+    ],
+    [
+      713,
+      720
+    ],
+    [
+      738,
+      742
+    ],
+    [
+      754,
+      794
+    ],
+    [
+      970,
+      970
+    ],
+    [
+      1108,
+      1116
+    ]
+  ],
+  "testsRun": [],
+  "limitations": [
+    "no browser or physical iPhone test",
+    "no runtime or FPS measurement",
+    "published SHA not independently verified"
+  ],
+  "changes": "documentation only"
+}
