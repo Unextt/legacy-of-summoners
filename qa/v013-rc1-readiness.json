@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "RC1 DEV-3: migration, roles and reserved loot PASS; PWA-only retry",
+  "status": "RC1: bag PASS both engines; PWA lifecycle retry pending",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -373,6 +373,28 @@
       "bagPass": true,
       "pwaCause": "both main settings buttons share data-act=tab:settings; Playwright strict mode",
       "qaFix": "scope both navigation clicks to #nav, preserve actual export/import, log passed PWA phases",
+      "runtimeChanged": false
+    },
+    "dev3a": {
+      "run": 48589687190,
+      "jobs": [
+        {
+          "id": 149305817892,
+          "engine": "webkit",
+          "phase": "main cache and actual export PASS",
+          "failure": "both caches while old client open",
+          "artifact": 16424508181
+        },
+        {
+          "id": 149305818657,
+          "engine": "chromium",
+          "phase": "main cache and actual export PASS",
+          "failure": "no active SW on game document",
+          "artifact": 16426607125
+        }
+      ],
+      "diagnosis": "not yet established whether test lifecycle or runtime; require explicit controller/scope, old launcher anchor, complete old and new caches with waiting state, exact requested SW hash and old/new runtime hashes; use Node-side polling of resolved snapshots rather than immediate cache assertion",
+      "retry": "PWA only both engines",
       "runtimeChanged": false
     }
   }

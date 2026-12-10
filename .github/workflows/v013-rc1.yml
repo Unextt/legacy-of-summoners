@@ -1,4 +1,4 @@
-name: V0.13 RC1 DEV-3 PWA-only acceptance
+name: V0.13 RC1 DEV-3a PWA lifecycle diagnostics
 on:
   push:
     branches: [dev/r13-4-pet-evolutions]
