@@ -1,6 +1,6 @@
 {
   "stage": "RELEASE.MERGE.1 DEV-1",
-  "status": "integration candidate; CI pending",
+  "status": "DEV-1 runtime frozen; core retry pending; initial browser jobs independent",
   "branch": "dev/release-merge-1",
   "parents": [
     "7c76f70f552e097d2e76c3f27dcf7564a6aaa364",
@@ -31,5 +31,33 @@
     "CI not yet run",
     "affected VFX and battle stability targeted follow-up needed",
     "main/Pages unchanged; physical iPhone not tested"
-  ]
+  ],
+  "dev2": {
+    "run": 48606716856,
+    "coreJob": 149367578078,
+    "failure": "strict contract name comparison, four intentional approved RC pet name changes; numerical fields shown unchanged",
+    "fix": "compare all contract fields except name; changed name must match canonical RC pet name, exact four names; preserve rules/rewards and full state comparisons",
+    "retry": "core-only independent workflow; original browser run not duplicated",
+    "runtimeChanged": false,
+    "jobs": [
+      {
+        "id": 149367577483,
+        "name": "browser (chromium)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149367578078,
+        "name": "core",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149367578205,
+        "name": "browser (webkit)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
 }

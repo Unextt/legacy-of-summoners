@@ -1,0 +1,26 @@
+name: RELEASE.MERGE.1 DEV-2 core retry
+on:
+  push:
+    branches: [dev/release-merge-1]
+    paths: ['qa/merge-core-dev2.cjs','.github/workflows/release-merge-core-retry.yml']
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check qa/merge-core-dev2.cjs && node qa/merge-core-dev2.cjs
+      - run: node qa/release-merge-guild-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merge-core-dev2
+          path: qa-artifacts/merge-core/
+          retention-days: 7
