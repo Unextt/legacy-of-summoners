@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3b DEV-1 candidate",
+  "stage": "MOBILE.UI.3b DEV-1 targeted comparison passed; owner visual approval pending",
   "baseline": "f5cb4a5409cd81c5ccbabe8a8d9c64a4c5db2abf",
   "reviewedBaselineRun": 48571098898,
   "previousRegression": {
@@ -23,9 +23,122 @@
     "assetsUnchanged": true
   },
   "pending": [
-    "real before/after layout measurements and interaction acceptance",
-    "remaining visual polish",
-    "physical iPhone"
+    "owner visual approval",
+    "remaining UI.3b density/usability improvements for settings/farm, long catalogs and pet evolution alignment; don't change combat stable layout",
+    "physical iPhone standalone test",
+    "browser (webkit, issue-2) regression in_progress"
   ],
-  "mainChanged": false
+  "mainChanged": false,
+  "acceptance": {
+    "run": 48574770087,
+    "passed": 6,
+    "total": 6,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "realFramesReviewed": 20,
+    "artifacts": {
+      "chromium": 16417324759,
+      "webkit": 16419920389
+    },
+    "measurement393px": {
+      "chromium": {
+        "petCollection": [
+          407,
+          387
+        ],
+        "petDetail": [
+          913,
+          801
+        ],
+        "roles": [
+          92,
+          44
+        ],
+        "profession": [
+          260,
+          212
+        ],
+        "skills": [
+          473,
+          457
+        ],
+        "warehouse": [
+          447,
+          303
+        ],
+        "guide": [
+          1083,
+          703
+        ],
+        "settings": [
+          2450,
+          2450
+        ]
+      },
+      "webkit": {
+        "petCollection": [
+          404,
+          382
+        ],
+        "petDetail": [
+          902,
+          792
+        ],
+        "roles": [
+          92,
+          44
+        ],
+        "profession": [
+          259,
+          211
+        ],
+        "skills": [
+          472,
+          456
+        ],
+        "warehouse": [
+          445,
+          301
+        ],
+        "guide": [
+          1083,
+          701
+        ],
+        "settings": [
+          2431,
+          2431
+        ]
+      }
+    },
+    "actionsVerified": [
+      "assign farm role",
+      "upgrade skill via plus",
+      "warehouse in/out 1 and 10 exact balances",
+      "all 22 help routes preserved",
+      "open profession details survive render"
+    ],
+    "horizontalOverflow": 0,
+    "brokenImages": 0,
+    "shortButtonsInTargetScopes": 0
+  },
+  "regression": {
+    "run": 48574508816,
+    "core": "success",
+    "browserPassed": 9,
+    "browserTotal": 10,
+    "pendingOrFailed": [
+      {
+        "name": "browser (webkit, issue-2)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
 }
