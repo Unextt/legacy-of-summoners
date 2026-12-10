@@ -1,4 +1,4 @@
-name: MOBILE.UI.4 DEV-3 paired live profile
+name: MOBILE.UI.4 DEV-4 paired live profile
 on:
   push:
     branches: [dev/r13-4-pet-evolutions]
@@ -27,6 +27,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mobile-ui-4-live-profile-${{ matrix.engine }}
-          path: qa-artifacts/ui4-dev3/
+          name: mobile-ui-4-dev4-profile-${{ matrix.engine }}
+          path: qa-artifacts/ui4-dev4/
           retention-days: 7

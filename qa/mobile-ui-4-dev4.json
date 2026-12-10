@@ -1,0 +1,97 @@
+{
+  "stage": "MOBILE.UI.4b DEV-4 candidate; CI pending",
+  "base": "e9c78c255fb581d7982f6bc11f37a4beac7b1285",
+  "previousProfile": {
+    "run": 48584514724,
+    "jobs": {
+      "chromium": 149287039635,
+      "webkit": 149287040388
+    },
+    "status": "success",
+    "battlePaintMedianMs": {
+      "chromium": [
+        1.2,
+        1.1
+      ],
+      "webkit": [
+        3,
+        2
+      ]
+    },
+    "liveMedianP95Ms": {
+      "chromium": [
+        [
+          1.5,
+          2.1
+        ],
+        [
+          1.5,
+          2
+        ]
+      ],
+      "webkit": [
+        [
+          6,
+          13
+        ],
+        [
+          5,
+          10
+        ]
+      ]
+    },
+    "chromiumHeapAfterGalleryBytes": {
+      "baseline": [
+        2299424,
+        2299452
+      ],
+      "candidate": [
+        2343288,
+        2342436
+      ]
+    },
+    "chromiumDomCountersAfterGallery": {
+      "baseline": 570,
+      "candidate": 1010
+    },
+    "offline": {
+      "simulated": 1261.75,
+      "kills": 1272,
+      "sha": "cecda984af59160328fe24ed53ff1fc101e96e954160ea60ddc5e5251dd4cdeb"
+    },
+    "battleStateSha": "4f5742d25395a22a0d811e043081f9a6e5957d46b8ff1894c5432d3d5ec56187",
+    "webKitFrameCadence": "headless irregular 330/334ms median; not physical FPS",
+    "gallery": {
+      "shopImages": 80,
+      "warmTransferBytes": 0,
+      "webkitFirstShopMs": {
+        "baseline": [
+          87,
+          144
+        ],
+        "candidate": [
+          138,
+          130
+        ]
+      }
+    }
+  },
+  "candidate": [
+    "intern fallback URI by numeric identifier; identical fallback on error",
+    "retain decorated DOM template only after repeated identical markup",
+    "skip VFX cleanup when no previous VFX state exists"
+  ],
+  "qa": [
+    "failedArt must stay empty during valid gallery; intentionally missing image must be logged, decoded to identical SVG and remove attribute",
+    "profile immediate previous runtime vs current; record template retention and fallback attribute lengths"
+  ],
+  "coreByteIdentical": true,
+  "cache": {
+    "entries": 403,
+    "sha256": "c2a61a3aab2a8d50727ae8c660af447626849d88130db342e6ba6379378e4888",
+    "bytes": 696363,
+    "cacheSuffix": "3f15e15635618bf5",
+    "cacheBytes": 34289375
+  },
+  "mainChanged": false
+}
