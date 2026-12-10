@@ -1,0 +1,18 @@
+name: AWAKEN.1 research and gold cost
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/awaken1-*.cjs', '.github/workflows/awaken1.yml']
+permissions:
+  contents: read
+jobs:
+  awaken:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/awaken1-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awaken1-results
+          path: awaken1-results.json
