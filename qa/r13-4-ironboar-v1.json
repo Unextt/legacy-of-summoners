@@ -1,0 +1,163 @@
+{
+  "stage": "R13.4b ironboar V1",
+  "source": "f6870399e8099dd6b6b5d27e5623e730f37c8d1a",
+  "approval": "owner approved atlas, derivatives awaiting template review",
+  "id": "ironboar",
+  "enemy": "ironbeast",
+  "atlas": {
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "cells": [
+      724,
+      724
+    ],
+    "alphaThreshold16Bounds": [
+      [
+        46,
+        140,
+        665,
+        626
+      ],
+      [
+        13,
+        113,
+        671,
+        636
+      ],
+      [
+        11,
+        91,
+        685,
+        657
+      ]
+    ]
+  },
+  "files": [
+    {
+      "name": "ironboar_atlas_V1.png",
+      "bytes": 1624143,
+      "sha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_book.webp",
+      "bytes": 34786,
+      "sha256": "a39d14d9035eba18eadc9c183dbd11b341469b89dfa7a1bdd7613944cbd8fca1",
+      "size": [
+        192,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_icon_s1.webp",
+      "bytes": 7206,
+      "sha256": "3ea1de081487191ed9aea1ec6198438c5f27f83e4ce836de48ad0d2cc2965b67",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_icon_s2.webp",
+      "bytes": 7802,
+      "sha256": "a4ce2800eca034f78d6ed7436ccf992394fbcc3012f113034d893b12abcc0dff",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_icon_s3.webp",
+      "bytes": 8282,
+      "sha256": "1461f25e84a78ad5715f30c358b72cea948aeeacf75f46255534a0a1513918a8",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_item.webp",
+      "bytes": 36704,
+      "sha256": "da5a642d700396eb6436290869bef40e1a17810fdbe427635b3350b4c81a93e6",
+      "size": [
+        192,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_s1.webp",
+      "bytes": 54858,
+      "sha256": "6205bb211facc57d779e07e4055b56b2cdbb0fa2f5b44f223f837898da994c9f",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_s2.webp",
+      "bytes": 68850,
+      "sha256": "76fe41c35caf9840c4ae9d897f08de4213d05bbd9751301e53dbe7875e7dad2c",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ironboar_s3.webp",
+      "bytes": 97268,
+      "sha256": "67f960d3d5603e5c3ec9dc12a08a7fa05a545055590e17cdf184a437f5f5114f",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ],
+  "package": {
+    "originalFileId": "file_00000000975881f5a07fcf233561ca15",
+    "packageFileId": "file_00000000240c81f5be627da6aa38d44e",
+    "originalSha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a"
+  },
+  "scope": "original and eight lossless WebP derivatives created in conversation cloud, not uploaded as binary to repository; GitHub stores registry/QA only",
+  "checks": "Pillow decode, alpha range, individual cell bounds, actual SHA256, visual preview",
+  "limitations": "no game integration or browser/physical iPhone acceptance; card frame template pending approval; remaining 11 species not generated"
+}

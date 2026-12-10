@@ -95,7 +95,12 @@
         "3": "Элитный массивный конструкт, выразительный многослойный панцирь и гребень, тёплый свет в швах; без смены формы"
       },
       "crop": "Морда, янтарный глаз, передняя часть стальных пластин",
-      "approval": "pending"
+      "approval": "owner approved evolution atlas V1; derived card/icon template pending review",
+      "artifact": {
+        "originalFileId": "file_00000000975881f5a07fcf233561ca15",
+        "packageFileId": "file_00000000240c81f5be627da6aa38d44e",
+        "originalSha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a"
+      }
     },
     {
       "id": "iceowl",
