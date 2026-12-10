@@ -1,0 +1,544 @@
+{
+  "testedCommit": "dda449c5307349c146e9f25b9674057a25da720c",
+  "run": 48504412429,
+  "engines": [
+    {
+      "engine": "chromium",
+      "job": 149006508411,
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 367,
+            "originalsUnchanged": 340,
+            "coreHash": "ad4a22779497c0c039f4bc83f9708598f8269b5e83b7e5239b700962deb7f889"
+          }
+        },
+        {
+          "name": "320 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "320 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 517.5,
+              "contentHeight": 516,
+              "first": 536.515625,
+              "last": 1052.015625,
+              "top": 535.515625,
+              "bottom": 1053.015625,
+              "bodyScroll": 1325,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 520.25,
+              "contentHeight": 518,
+              "first": 421.3125,
+              "last": 939.5625,
+              "top": 420.3125,
+              "bottom": 940.5625,
+              "bodyScroll": 1231,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 all card windows, real stages and saves",
+          "pass": true,
+          "detail": {
+            "windowCounts": {
+              "book": 12,
+              "inventory": 12,
+              "shop": 12,
+              "market": 3,
+              "warehouse": 3,
+              "reward": 12
+            },
+            "realEvolution": true,
+            "saveUnchanged": true,
+            "migrations": 9
+          }
+        },
+        {
+          "name": "393 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "393 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 490,
+              "contentHeight": 488,
+              "first": 536.515625,
+              "last": 1024.515625,
+              "top": 535.515625,
+              "bottom": 1025.515625,
+              "bodyScroll": 1248,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 479,
+              "contentHeight": 477,
+              "first": 404.515625,
+              "last": 881.515625,
+              "top": 403.515625,
+              "bottom": 882.515625,
+              "bodyScroll": 1105,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 all card windows, real stages and saves",
+          "pass": true,
+          "detail": {
+            "windowCounts": {
+              "book": 12,
+              "inventory": 12,
+              "shop": 12,
+              "market": 3,
+              "warehouse": 3,
+              "reward": 12
+            },
+            "realEvolution": true,
+            "saveUnchanged": true,
+            "migrations": 9
+          }
+        },
+        {
+          "name": "430 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "430 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 490,
+              "contentHeight": 488,
+              "first": 519.71875,
+              "last": 1007.71875,
+              "top": 518.71875,
+              "bottom": 1008.71875,
+              "bodyScroll": 1214,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 479,
+              "contentHeight": 477,
+              "first": 404.515625,
+              "last": 881.515625,
+              "top": 403.515625,
+              "bottom": 882.515625,
+              "bodyScroll": 1105,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 all card windows, real stages and saves",
+          "pass": true,
+          "detail": {
+            "windowCounts": {
+              "book": 12,
+              "inventory": 12,
+              "shop": 12,
+              "market": 3,
+              "warehouse": 3,
+              "reward": 12
+            },
+            "realEvolution": true,
+            "saveUnchanged": true,
+            "migrations": 9
+          }
+        },
+        {
+          "name": "actual service worker activation, 367 resources, offline restart and saved state",
+          "pass": true,
+          "detail": {
+            "cached": 367,
+            "offlineReload": true,
+            "sameSave": true,
+            "active": "activated",
+            "standaloneManifest": true,
+            "physicalIosInstall": false,
+            "method": "origin connection terminated; no Playwright offline emulation",
+            "blockedRequests": 1
+          }
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "job": 149006508523,
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 367,
+            "originalsUnchanged": 340,
+            "coreHash": "ad4a22779497c0c039f4bc83f9708598f8269b5e83b7e5239b700962deb7f889"
+          }
+        },
+        {
+          "name": "320 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "320 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 504,
+              "contentHeight": 502,
+              "first": 534.125,
+              "last": 1036.125,
+              "top": 533.125,
+              "bottom": 1037.125,
+              "bodyScroll": 1298,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 506,
+              "contentHeight": 504,
+              "first": 418.125,
+              "last": 922.125,
+              "top": 417.125,
+              "bottom": 923.125,
+              "bodyScroll": 1202,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 all card windows, real stages and saves",
+          "pass": true,
+          "detail": {
+            "windowCounts": {
+              "book": 12,
+              "inventory": 12,
+              "shop": 12,
+              "market": 3,
+              "warehouse": 3,
+              "reward": 12
+            },
+            "realEvolution": true,
+            "saveUnchanged": true,
+            "migrations": 9
+          }
+        },
+        {
+          "name": "393 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "393 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 478,
+              "contentHeight": 476,
+              "first": 534.125,
+              "last": 1010.125,
+              "top": 533.125,
+              "bottom": 1011.125,
+              "bodyScroll": 1224,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 467,
+              "contentHeight": 465,
+              "first": 402.125,
+              "last": 867.125,
+              "top": 401.125,
+              "bottom": 868.125,
+              "bodyScroll": 1081,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 all card windows, real stages and saves",
+          "pass": true,
+          "detail": {
+            "windowCounts": {
+              "book": 12,
+              "inventory": 12,
+              "shop": 12,
+              "market": 3,
+              "warehouse": 3,
+              "reward": 12
+            },
+            "realEvolution": true,
+            "saveUnchanged": true,
+            "migrations": 9
+          }
+        },
+        {
+          "name": "430 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "430 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 478,
+              "contentHeight": 476,
+              "first": 518.125,
+              "last": 994.125,
+              "top": 517.125,
+              "bottom": 995.125,
+              "bodyScroll": 1192,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 467,
+              "contentHeight": 465,
+              "first": 402.125,
+              "last": 867.125,
+              "top": 401.125,
+              "bottom": 868.125,
+              "bodyScroll": 1081,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 all card windows, real stages and saves",
+          "pass": true,
+          "detail": {
+            "windowCounts": {
+              "book": 12,
+              "inventory": 12,
+              "shop": 12,
+              "market": 3,
+              "warehouse": 3,
+              "reward": 12
+            },
+            "realEvolution": true,
+            "saveUnchanged": true,
+            "migrations": 9
+          }
+        },
+        {
+          "name": "actual service worker activation, 367 resources, offline restart and saved state",
+          "pass": true,
+          "detail": {
+            "cached": 367,
+            "offlineReload": true,
+            "sameSave": true,
+            "active": "activated",
+            "standaloneManifest": true,
+            "physicalIosInstall": false,
+            "method": "origin connection terminated; no Playwright offline emulation",
+            "blockedRequests": 11
+          }
+        }
+      ]
+    }
+  ],
+  "status": "Passed on pre-grid-fix game; final compact layout acceptance open",
+  "limitations": [
+    "Physical iPhone not tested",
+    "Legacy saves synthetic",
+    "Grid correction not committed"
+  ]
+}
