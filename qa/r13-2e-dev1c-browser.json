@@ -1,0 +1,2492 @@
+{
+  "testedGameCommit": "db841b151a93b121d73530e97d58dead0e93c6e1",
+  "qaCommit": "2ba03ce03bcb4d3fff67df292ea7f11d9ddc73b2",
+  "run": 48499353069,
+  "engines": [
+    {
+      "id": 148989498744,
+      "name": "browser (webkit)",
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 343
+          }
+        },
+        {
+          "name": "320 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "320 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 493,
+              "contentHeight": 491,
+              "first": 534.125,
+              "last": 1025.125,
+              "top": 533.125,
+              "bottom": 1026.125,
+              "bodyScroll": 1287,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 506,
+              "contentHeight": 504,
+              "first": 418.125,
+              "last": 922.125,
+              "top": 417.125,
+              "bottom": 923.125,
+              "bodyScroll": 1202,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 all 12 pet skill descriptions, combat controls and saves",
+          "pass": true,
+          "detail": {
+            "species": 12,
+            "results": [
+              {
+                "id": "wolf",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "skel",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fairy",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mistlynx",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ironboar",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "iceowl",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "starbat",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "griffin",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "titan",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "seraph",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "cerberus",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "wyrm",
+                "manualCd": 9,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "393 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "393 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 467,
+              "contentHeight": 465,
+              "first": 534.125,
+              "last": 999.125,
+              "top": 533.125,
+              "bottom": 1000.125,
+              "bodyScroll": 1213,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 467,
+              "contentHeight": 465,
+              "first": 402.125,
+              "last": 867.125,
+              "top": 401.125,
+              "bottom": 868.125,
+              "bodyScroll": 1081,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 all 12 pet skill descriptions, combat controls and saves",
+          "pass": true,
+          "detail": {
+            "species": 12,
+            "results": [
+              {
+                "id": "wolf",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "skel",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fairy",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mistlynx",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ironboar",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "iceowl",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "starbat",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "griffin",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "titan",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "seraph",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "cerberus",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "wyrm",
+                "manualCd": 9,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "430 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "430 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 467,
+              "contentHeight": 465,
+              "first": 518.125,
+              "last": 983.125,
+              "top": 517.125,
+              "bottom": 984.125,
+              "bodyScroll": 1181,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 467,
+              "contentHeight": 465,
+              "first": 402.125,
+              "last": 867.125,
+              "top": 401.125,
+              "bottom": 868.125,
+              "bodyScroll": 1081,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 all 12 pet skill descriptions, combat controls and saves",
+          "pass": true,
+          "detail": {
+            "species": 12,
+            "results": [
+              {
+                "id": "wolf",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "skel",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fairy",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mistlynx",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ironboar",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "iceowl",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "starbat",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "griffin",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "titan",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "seraph",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "cerberus",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "wyrm",
+                "manualCd": 9,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "actual service worker activation, 343 resources, offline restart and saved state",
+          "pass": false,
+          "error": "page.goto: WebKit encountered an internal error\nCall log:\n  - navigating to \"http://127.0.0.1:40009/index.html\", waiting until \"load\"\n\n    at pwaScenario (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r13-2e-dev1c-browser.cjs:78:82)\n    at async check (/home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r13-2e-dev1c-browser.cjs:5:68)\n    at async /home/runner/work/legacy-of-summoners/legacy-of-summoners/qa/r13-2e-dev1c-browser.cjs:84:1038"
+        }
+      ]
+    },
+    {
+      "id": 148989499213,
+      "name": "browser (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 343
+          }
+        },
+        {
+          "name": "320 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "320 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 506.5,
+              "contentHeight": 505,
+              "first": 536.515625,
+              "last": 1041.015625,
+              "top": 535.515625,
+              "bottom": 1042.015625,
+              "bodyScroll": 1314,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 320,
+            "documentWidth": 320,
+            "sheet": 320,
+            "bodyWidth": 302,
+            "bodyScroll": 302,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 520.25,
+              "contentHeight": 518,
+              "first": 421.3125,
+              "last": 939.5625,
+              "top": 420.3125,
+              "bottom": 940.5625,
+              "bodyScroll": 1231,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "320 all 12 pet skill descriptions, combat controls and saves",
+          "pass": true,
+          "detail": {
+            "species": 12,
+            "results": [
+              {
+                "id": "wolf",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "skel",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fairy",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mistlynx",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ironboar",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "iceowl",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "starbat",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "griffin",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "titan",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "seraph",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "cerberus",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "wyrm",
+                "manualCd": 9,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 320,
+                  "doc": 320,
+                  "width": 294,
+                  "scroll": 294,
+                  "hintWidth": 294,
+                  "hintScroll": 294,
+                  "buttons": [
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    },
+                    {
+                      "w": 145,
+                      "h": 44,
+                      "client": 143,
+                      "scroll": 143
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "393 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "393 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 479,
+              "contentHeight": 477,
+              "first": 536.515625,
+              "last": 1013.515625,
+              "top": 535.515625,
+              "bottom": 1014.515625,
+              "bodyScroll": 1237,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 393,
+            "documentWidth": 393,
+            "sheet": 393,
+            "bodyWidth": 375,
+            "bodyScroll": 375,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 479,
+              "contentHeight": 477,
+              "first": 404.515625,
+              "last": 881.515625,
+              "top": 403.515625,
+              "bottom": 882.515625,
+              "bodyScroll": 1105,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "393 all 12 pet skill descriptions, combat controls and saves",
+          "pass": true,
+          "detail": {
+            "species": 12,
+            "results": [
+              {
+                "id": "wolf",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "skel",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fairy",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mistlynx",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ironboar",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "iceowl",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "starbat",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "griffin",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "titan",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "seraph",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "cerberus",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "wyrm",
+                "manualCd": 9,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 393,
+                  "doc": 393,
+                  "width": 359,
+                  "scroll": 359,
+                  "hintWidth": 359,
+                  "hintScroll": 359,
+                  "buttons": [
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    },
+                    {
+                      "w": 177,
+                      "h": 44,
+                      "client": 175,
+                      "scroll": 175
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "430 empty collection, all species, page navigation and source",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": null
+          }
+        },
+        {
+          "name": "430 species comparison, selection and read-only state",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 479,
+              "contentHeight": 477,
+              "first": 519.71875,
+              "last": 996.71875,
+              "top": 518.71875,
+              "bottom": 997.71875,
+              "bodyScroll": 1203,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 owned comparison and collection controls preserved",
+          "pass": true,
+          "detail": {
+            "viewport": 430,
+            "documentWidth": 430,
+            "sheet": 430,
+            "bodyWidth": 412,
+            "bodyScroll": 412,
+            "smallButtons": [],
+            "broken": [],
+            "bounds": {
+              "rows": 14,
+              "tableHeight": 479,
+              "contentHeight": 477,
+              "first": 404.515625,
+              "last": 881.515625,
+              "top": 403.515625,
+              "bottom": 882.515625,
+              "bodyScroll": 1105,
+              "bodyClient": 735
+            }
+          }
+        },
+        {
+          "name": "430 all 12 pet skill descriptions, combat controls and saves",
+          "pass": true,
+          "detail": {
+            "species": 12,
+            "results": [
+              {
+                "id": "wolf",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "skel",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fairy",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mistlynx",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ironboar",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "iceowl",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "starbat",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "griffin",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "titan",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "seraph",
+                "manualCd": 8,
+                "autoCd": 8,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "cerberus",
+                "manualCd": 6,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "wyrm",
+                "manualCd": 9,
+                "autoCd": 6,
+                "layout": {
+                  "vw": 430,
+                  "doc": 430,
+                  "width": 396,
+                  "scroll": 396,
+                  "hintWidth": 396,
+                  "hintScroll": 396,
+                  "buttons": [
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    },
+                    {
+                      "w": 195.5,
+                      "h": 44,
+                      "client": 194,
+                      "scroll": 194
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "actual service worker activation, 343 resources, offline restart and saved state",
+          "pass": true,
+          "detail": {
+            "cached": 343,
+            "offlineReload": true,
+            "sameSave": true,
+            "active": "activated",
+            "standaloneManifest": true,
+            "physicalIosInstall": false
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16380601663,
+      "name": "r13-2e-dev1c-webkit",
+      "size": 15316066,
+      "expired": false
+    },
+    {
+      "id": 16379916299,
+      "name": "r13-2e-dev1c-chromium",
+      "size": 4254100,
+      "expired": false
+    }
+  ],
+  "retry": {
+    "commit": "cd9dbb7b352ffa2b58d31d069c8a076155fc102f",
+    "run": 48499893672,
+    "jobs": [
+      {
+        "id": 148991295889,
+        "name": "browser (webkit)",
+        "status": "completed",
+        "conclusion": "success",
+        "checks": [
+          {
+            "name": "integrity and unchanged core/art",
+            "pass": true,
+            "detail": {
+              "files": 343
+            }
+          },
+          {
+            "name": "actual service worker activation, 343 resources, offline restart and saved state",
+            "pass": true,
+            "detail": {
+              "cached": 343,
+              "offlineReload": true,
+              "sameSave": true,
+              "active": "activated",
+              "standaloneManifest": true,
+              "physicalIosInstall": false,
+              "method": "origin connection terminated; no Playwright offline emulation",
+              "blockedRequests": 11
+            }
+          }
+        ]
+      }
+    ],
+    "method": "Local HTTP server destroys connections while browser network emulation is not enabled; separate network probe must fail."
+  },
+  "visualReview": {
+    "engine": "chromium",
+    "width": 393,
+    "files": [
+      "393-all-book.png",
+      "393-owned-compare.png",
+      "393-battle-wyrm.png",
+      "393-wyrm.png",
+      "pwa-offline.png",
+      "pwa-offline-book.png"
+    ],
+    "result": "No obvious clipping/overflow in reviewed screenshots; combat uses isolated synthetic fixture with artificially long attack intervals."
+  },
+  "limits": [
+    "Linux Playwright mobile emulation, not real iPhone Safari or installed home-screen app.",
+    "Actual legacy user saves were not provided; synthetic versions and browser reload tested.",
+    "Acquisition-level tests use freshly granted pets, three representative profiles, not actual taming or full progression."
+  ]
+}
