@@ -1,0 +1,40 @@
+name: BATTLE VFX pilot browser checks
+on:
+  push:
+    branches: [dev/battle-vfx]
+    paths: ['design/battle-vfx/pilot.html','qa/battle-vfx-2.cjs','.github/workflows/battle-vfx-2.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/battle-vfx-2.cjs ${{ matrix.engine }}
+      - name: Convert review frames to lossless WebP
+        if: always()
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path('qa-artifacts').rglob('*.png'):
+              Image.open(p).save(p.with_suffix('.webp'),lossless=True)
+              p.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battle-vfx-2-${{ matrix.engine }}
+          path: qa-artifacts/
+          retention-days: 7

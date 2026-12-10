@@ -1,0 +1,47 @@
+{
+  "stage": "BATTLE.VFX.2 V0.1",
+  "base": "a1bcfcf9a5f6f026eb13388ab17296eb114277e4",
+  "implementation": "isolated self-contained HTML with CSS/SVG/WAAPI, synthetic events",
+  "assets": [
+    {
+      "id": "warrior",
+      "path": "assets/r11art/portrait/warrior.webp",
+      "blob": "2362114f0792bc7c224e0ba03d4f0151f8f3a521",
+      "base64Chars": 20248
+    },
+    {
+      "id": "pyro",
+      "path": "assets/r11art/portrait/pyro.webp",
+      "blob": "85704239df4ef25ee7520c4fa0e156c93bceac0d",
+      "base64Chars": 21056
+    },
+    {
+      "id": "oracle",
+      "path": "assets/r11art/portrait/oracle.webp",
+      "blob": "071ef3b4d20cf742c781dadae1c30afca72b1099",
+      "base64Chars": 22584
+    },
+    {
+      "id": "enemy",
+      "path": "assets/enemy/skel.png",
+      "blob": "26682ab6bfde930cebfb80f7c945084b8e6f1186",
+      "base64Chars": 119208
+    },
+    {
+      "id": "pet",
+      "path": "assets/pet/mistlynx_s1.png",
+      "blob": "8943d1f427a0193eb011cf40b34189a4a1287b28",
+      "base64Chars": 82664
+    }
+  ],
+  "approxHtmlBytes": 279702,
+  "tests": "CI workflow added; not yet confirmed",
+  "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "codex": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "limitations": [
+    "no game integration",
+    "no actual combat events",
+    "no physical iPhone test or FPS benchmark",
+    "visual owner approval pending"
+  ]
+}
