@@ -1,0 +1,98 @@
+{
+  "stage": "V0.13 RC1 pre-release assessment — draft, not approval",
+  "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
+  "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "branch": "dev/r13-4-pet-evolutions",
+  "technicalDirections": {
+    "migration": "PASS 15 specs, 180 pet records, 56 protected fields",
+    "manualEvolution": "PASS Chromium/WebKit",
+    "rolesAndFarm": "PASS Chromium/WebKit, farm XP 7/7",
+    "fullInventory": "PASS Chromium/WebKit, 120 items and one reserved claim",
+    "pwa": "Chromium complete PASS; WebKit forward and offline PASS; rollback pending"
+  },
+  "evidence": {
+    "mobileUI": {
+      "runs": [
+        48585487008,
+        48585487308,
+        48585487095
+      ],
+      "jobs": "15/15 PASS"
+    },
+    "migration": {
+      "run": 48587954099,
+      "job": 149299588041,
+      "artifact": 16425731806
+    },
+    "bag": {
+      "run": 48588570360,
+      "jobs": [
+        149301790836,
+        149301791776
+      ]
+    },
+    "pwa": {
+      "run": 48592729095,
+      "chromium": {
+        "job": 149316824786,
+        "artifact": 16426754291,
+        "status": "PASS",
+        "oldCount": 367,
+        "newCount": 403,
+        "updateWaiting": true,
+        "oldClientStable": true,
+        "newWorkerActivated": true,
+        "offlineOriginBlocked": true,
+        "blockedRequests": 5,
+        "rollbackCache": true,
+        "exportImport": true,
+        "protectedFields": 56
+      },
+      "webkit": {
+        "job": 149316825268,
+        "artifact": 16427332780,
+        "status": "partial PASS",
+        "oldExport": true,
+        "updateWaiting": true,
+        "oldClientStable": true,
+        "newWorkerActivated": true,
+        "offlineOriginBlocked": true,
+        "blockedRequests": 6,
+        "protectedState": true,
+        "rollback": "not reached: auxiliary launcher had active controller but getRegistration returned null and caches empty after offline recovery"
+      },
+      "diagnosis": "Auxiliary WebKit page inconsistency; not established as application defect. Existing game page showed activated registration and 403 cache entries. Use same controlled game document for rollback, verify origin restored with exact RC SW SHA before switching, retain waiting/dual-cache/old-client-hash/activation/import checks.",
+      "retry": "WebKit PWA only; forward setup necessary to recreate same-context rollback",
+      "runtimeChanged": false
+    }
+  },
+  "freeze": {
+    "gameBlob": "d1b742c5b7dab3b6d9e04bf40d774100a4126695",
+    "gameSha256": "c2a61a3aab2a8d50727ae8c660af447626849d88130db342e6ba6379378e4888",
+    "swSha256": "d6282206d2b2fc316731727ad5e5e5b98f357de5f6aba02d5fcb01b2897c45c2",
+    "cacheSuffix": "3f15e15635618bf5",
+    "cacheEntries": 403,
+    "cacheBytes": 34289375,
+    "verifiedNewAssets": 96,
+    "allRuntimeTreeBlobsEqual": true
+  },
+  "releaseGate": [
+    "WebKit rollback and actual import PASS",
+    "Owner physical iPhone 16 standalone and OS lock/resume test; emulation not equivalent",
+    "Owner explicit approval to publish; Issue #2 remains open until acceptance"
+  ],
+  "publicationPlan": [
+    "Export actual user save on existing installation and retain original file outside browser storage",
+    "Only after owner approval verify main still pinned and exact candidate tree; preserve old main commit as rollback target",
+    "Publish approved candidate through existing deployment workflow; no deployment attempted now",
+    "On HTTPS launcher verify 403/403 cache and active version; close all old tabs and standalone instance, reopen online first; do not clear Safari storage",
+    "Verify user progress and offline restart. If rollback needed restore pinned old release through separately approved non-destructive change, reopen online, import pre-update backup if required; do not assume arbitrary later saves compatible"
+  ],
+  "limitations": [
+    "Synthetic V9 fixtures, not real user saves",
+    "No physical device or production HTTPS deployment tested",
+    "No proven total RAM reduction",
+    "WebKit rollback remains blocking"
+  ],
+  "published": false
+}

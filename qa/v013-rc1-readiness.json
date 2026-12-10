@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "RC1: bag PASS both engines; PWA lifecycle retry pending",
+  "status": "RC1: Chromium complete; WebKit update/offline PASS; WebKit rollback pending",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -395,6 +395,40 @@
       ],
       "diagnosis": "not yet established whether test lifecycle or runtime; require explicit controller/scope, old launcher anchor, complete old and new caches with waiting state, exact requested SW hash and old/new runtime hashes; use Node-side polling of resolved snapshots rather than immediate cache assertion",
       "retry": "PWA only both engines",
+      "runtimeChanged": false
+    },
+    "dev3b": {
+      "run": 48592729095,
+      "chromium": {
+        "job": 149316824786,
+        "artifact": 16426754291,
+        "status": "PASS",
+        "oldCount": 367,
+        "newCount": 403,
+        "updateWaiting": true,
+        "oldClientStable": true,
+        "newWorkerActivated": true,
+        "offlineOriginBlocked": true,
+        "blockedRequests": 5,
+        "rollbackCache": true,
+        "exportImport": true,
+        "protectedFields": 56
+      },
+      "webkit": {
+        "job": 149316825268,
+        "artifact": 16427332780,
+        "status": "partial PASS",
+        "oldExport": true,
+        "updateWaiting": true,
+        "oldClientStable": true,
+        "newWorkerActivated": true,
+        "offlineOriginBlocked": true,
+        "blockedRequests": 6,
+        "protectedState": true,
+        "rollback": "not reached: auxiliary launcher had active controller but getRegistration returned null and caches empty after offline recovery"
+      },
+      "diagnosis": "Auxiliary WebKit page inconsistency; not established as application defect. Existing game page showed activated registration and 403 cache entries. Use same controlled game document for rollback, verify origin restored with exact RC SW SHA before switching, retain waiting/dual-cache/old-client-hash/activation/import checks.",
+      "retry": "WebKit PWA only; forward setup necessary to recreate same-context rollback",
       "runtimeChanged": false
     }
   }
