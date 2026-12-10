@@ -1,0 +1,18 @@
+name: DEV-3 offline economy sample
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3-economy.cjs', '.github/workflows/dev3-economy.yml']
+permissions:
+  contents: read
+jobs:
+  economy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3-economy.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3-economy
+          path: dev3-economy.json
