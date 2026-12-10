@@ -11,9 +11,11 @@ const ownedPet=(G,s,id)=>s.pets?.[id]?pet(G.petSpecies(s,id),s.pets[id].stage):n
 const region=i=>Number.isInteger(i)?lookup('region','region_'+i):null;
 const dungeon=id=>lookup('dungeon',id);
 const resource=id=>lookup('resource',({potion:'potions',crystals:'crystal'})[id]||id);
-const petCard=species=>{const key=({wolf:'cardWolf',skel:'cardSkel',fairy:'cardFairy'})[species];return key?resource(key):pet(species,1);};
+const cardSpecies=new Set(["wolf","skel","fairy","mistlynx","ironboar","iceowl","starbat","griffin","titan","seraph","cerberus","wyrm"]);
+const petCard=species=>cardSpecies.has(species)?'assets/petcard/'+species+'_item.webp':null;
+const petBookCard=species=>cardSpecies.has(species)?'assets/petcard/'+species+'_book.webp':null;
 // Context decides which key symbol to display; no change to the actual inventory key.
 const dungeonKey=(G,dungeonId,context='regular')=>Object.hasOwn(G.dungeons,dungeonId)?resource(context==='hidden'?'hiddenKey':'dungeonKey'):null;
-const api=Object.freeze({lookup,gear,enemy,skill,pet,ownedPet,region,dungeon,resource,petCard,dungeonKey});
+const api=Object.freeze({lookup,gear,enemy,skill,pet,ownedPet,region,dungeon,resource,petCard,petBookCard,dungeonKey});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.R10eAssets=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
