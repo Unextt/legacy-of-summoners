@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3b DEV-2a corrected after real screenshot review",
+  "stage": "MOBILE.UI.3b DEV-2b corrected listing specificity; acceptance pending",
   "baseline": "f792457427cbfc0031c8ecc200660e65702e7eba",
   "previousRegression": {
     "run": 48574508816,
@@ -17,11 +17,11 @@
     "artScriptUnchanged": true,
     "inlineScriptsParse": true,
     "cacheEntries": 403,
-    "cacheSuffix": "fa4f8c5c28c22e87",
+    "cacheSuffix": "d49a54dedeb56df1",
     "assetsUnchanged": true
   },
   "pending": [
-    "corrected before/after browser acceptance",
+    "confirm corrected listing and full target acceptance",
     "physical iPhone"
   ],
   "mainChanged": false,
@@ -46,5 +46,73 @@
       }
     ],
     "reason": "Side price column squeezed text in existing two-column market grid. Reject. Listing third button still spans both columns. Restore two-row card and explicitly reset third span."
+  },
+  "dev2a": {
+    "run": 48579015732,
+    "chromiumArtifact": 16421380805,
+    "webkitArtifact": 16420263484,
+    "measurement393px": {
+      "chromium": {
+        "settings": [
+          2877,
+          2174
+        ],
+        "farm": [
+          1451,
+          839
+        ],
+        "shortcuts": [
+          92,
+          44
+        ],
+        "petDetail": [
+          801,
+          818
+        ],
+        "market": [
+          346,
+          322
+        ],
+        "listings": [
+          413,
+          413
+        ]
+      },
+      "webkit": {
+        "settings": [
+          2858,
+          2146
+        ],
+        "farm": [
+          1448,
+          828
+        ],
+        "shortcuts": [
+          92,
+          44
+        ],
+        "petDetail": [
+          792,
+          810
+        ],
+        "market": [
+          346,
+          322
+        ],
+        "listings": [
+          413,
+          413
+        ]
+      }
+    },
+    "actionsVerifiedAllSixScenarios": {
+      "farm": 25,
+      "market": 10,
+      "equipment": 40,
+      "settingsPersist": true,
+      "evolution3": true,
+      "allRoutesUnchanged": true
+    },
+    "failure": "Only listing height criterion failed at all six widths; baseline CSS .item .grid>button:last-child:nth-child(3) outranks previous override."
   }
 }
