@@ -1,0 +1,650 @@
+{
+  "stage": "BATTLE.VFX.2b V0.2",
+  "base": "e38d6939056e9a716a1da7ac13f71dd263f22f84",
+  "testedCommit": "15b15ee554b7a3c4ce1b81b4664556f357464b72",
+  "firstRun": 48526107151,
+  "firstFailure": "viewport coordinates changed due to Playwright auto-scroll; test corrected to document coordinates",
+  "finalRun": 48526350727,
+  "chromium": {
+    "job": 149081979708,
+    "rows": [
+      {
+        "width": 320,
+        "check": "actual combat DOM, images, layout",
+        "pass": true,
+        "layout": {
+          "overflow": false,
+          "controls": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "portraits": [
+            64,
+            64
+          ],
+          "images": [
+            192,
+            281,
+            194,
+            228
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "check": "hit",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "crit",
+        "pass": true,
+        "font": 14
+      },
+      {
+        "width": 320,
+        "check": "magic",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "heal",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "shield",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "pet",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "bleed",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "miss",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "dodge",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "boss",
+        "pass": true,
+        "font": 0
+      },
+      {
+        "width": 320,
+        "check": "enemy",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "off/reduced, replay, stop, no errors or network",
+        "pass": true
+      },
+      {
+        "width": 393,
+        "check": "actual combat DOM, images, layout",
+        "pass": true,
+        "layout": {
+          "overflow": false,
+          "controls": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "portraits": [
+            70.734375,
+            70.734375
+          ],
+          "images": [
+            192,
+            281,
+            194,
+            228
+          ]
+        }
+      },
+      {
+        "width": 393,
+        "check": "hit",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "crit",
+        "pass": true,
+        "font": 14
+      },
+      {
+        "width": 393,
+        "check": "magic",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "heal",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "shield",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "pet",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "bleed",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "miss",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "dodge",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "boss",
+        "pass": true,
+        "font": 0
+      },
+      {
+        "width": 393,
+        "check": "enemy",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "off/reduced, replay, stop, no errors or network",
+        "pass": true
+      },
+      {
+        "width": 430,
+        "check": "actual combat DOM, images, layout",
+        "pass": true,
+        "layout": {
+          "overflow": false,
+          "controls": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "portraits": [
+            77.390625,
+            77.390625
+          ],
+          "images": [
+            192,
+            281,
+            194,
+            228
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "check": "hit",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "crit",
+        "pass": true,
+        "font": 14
+      },
+      {
+        "width": 430,
+        "check": "magic",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "heal",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "shield",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "pet",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "bleed",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "miss",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "dodge",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "boss",
+        "pass": true,
+        "font": 0
+      },
+      {
+        "width": 430,
+        "check": "enemy",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "off/reduced, replay, stop, no errors or network",
+        "pass": true
+      }
+    ]
+  },
+  "webkit": {
+    "job": 149081980072,
+    "rows": [
+      {
+        "width": 320,
+        "check": "actual combat DOM, images, layout",
+        "pass": true,
+        "layout": {
+          "overflow": false,
+          "controls": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "portraits": [
+            64,
+            64
+          ],
+          "images": [
+            192,
+            281,
+            194,
+            228
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "check": "hit",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "crit",
+        "pass": true,
+        "font": 14
+      },
+      {
+        "width": 320,
+        "check": "magic",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "heal",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "shield",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "pet",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "bleed",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "miss",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "dodge",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 320,
+        "check": "boss",
+        "pass": true,
+        "font": 0
+      },
+      {
+        "width": 320,
+        "check": "enemy",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 320,
+        "check": "off/reduced, replay, stop, no errors or network",
+        "pass": true
+      },
+      {
+        "width": 393,
+        "check": "actual combat DOM, images, layout",
+        "pass": true,
+        "layout": {
+          "overflow": false,
+          "controls": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "portraits": [
+            70.734375,
+            70.734375
+          ],
+          "images": [
+            192,
+            281,
+            194,
+            228
+          ]
+        }
+      },
+      {
+        "width": 393,
+        "check": "hit",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "crit",
+        "pass": true,
+        "font": 14
+      },
+      {
+        "width": 393,
+        "check": "magic",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "heal",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "shield",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "pet",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "bleed",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "miss",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "dodge",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 393,
+        "check": "boss",
+        "pass": true,
+        "font": 0
+      },
+      {
+        "width": 393,
+        "check": "enemy",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 393,
+        "check": "off/reduced, replay, stop, no errors or network",
+        "pass": true
+      },
+      {
+        "width": 430,
+        "check": "actual combat DOM, images, layout",
+        "pass": true,
+        "layout": {
+          "overflow": false,
+          "controls": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ],
+          "portraits": [
+            77.390625,
+            77.390625
+          ],
+          "images": [
+            192,
+            281,
+            194,
+            228
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "check": "hit",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "crit",
+        "pass": true,
+        "font": 14
+      },
+      {
+        "width": 430,
+        "check": "magic",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "heal",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "shield",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "pet",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "bleed",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "miss",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "dodge",
+        "pass": true,
+        "font": 10
+      },
+      {
+        "width": 430,
+        "check": "boss",
+        "pass": true,
+        "font": 0
+      },
+      {
+        "width": 430,
+        "check": "enemy",
+        "pass": true,
+        "font": 11
+      },
+      {
+        "width": 430,
+        "check": "off/reduced, replay, stop, no errors or network",
+        "pass": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 16394946811,
+      "name": "battle-vfx-2b-chromium",
+      "expires": "2026-12-17T10:35:13Z"
+    },
+    {
+      "id": 16394279737,
+      "name": "battle-vfx-2b-webkit",
+      "expires": "2026-12-17T10:35:32Z"
+    }
+  ],
+  "gameBlob": "726aa61239ab633a0f73b3a67c27d3a50763f6ec",
+  "visualReview": "Chromium actual WebP frames inspected: small numbers and glow legible; text may overlay faces, but does not expand layout. User approval pending.",
+  "limitations": [
+    "synthetic single-event fixture, no real combat integration",
+    "no physical iPhone or FPS benchmark",
+    "portable HTML includes original CSS and embedded assets, 1158709 bytes, not added to game cache",
+    "local Chromium file navigation blocked by administrator; CI used instead"
+  ]
+}
