@@ -1,0 +1,203 @@
+{
+  "base": "18228f9ca9e2994c46166ccbed0bdacc676e23f8",
+  "game": "457e9af514f748cdcb2e4557bd003d814246ccac",
+  "tested": "873734bd880530b6fc2abeb4974543d394669349",
+  "branch": "codex/guild-market-hunt",
+  "engine": {
+    "command": "node qa/guild-market.cjs",
+    "passed": [
+      "previous V9 saves and unrelated combat remain compatible",
+      "the board covers every region, familiar and dungeon",
+      "older candidates preserve claimed and ready contracts without a second payout",
+      "five specific cards are counted in the bag and consumed only on claim",
+      "regional victories count only after acceptance and cap across reloads",
+      "dungeon progress counts three complete clears, even when potions are used",
+      "buyers prevent repeated and stale sales; current order pays exact gold",
+      "pet cue follows a valid cast and expires in simulation time",
+      "offline hunting credits regional victories and wolf drops"
+    ]
+  },
+  "chromium": {
+    "command": "QA_CHROMIUM_PATH=/usr/bin/chromium node qa/r13-3c-browser.cjs --guild chromium",
+    "checks": [
+      {
+        "name": "integrity and unchanged art",
+        "pass": true,
+        "detail": {
+          "files": 367,
+          "unchanged": 366,
+          "coreHash": "8078eab862fd2969db5fb47960beb5c1559743d1d165f613aeaf95afa9c53f28",
+          "html": {
+            "path": "summoners-v010c-demo.html",
+            "sha256": "df514ef66816061aff0f9402122bb48e7720998c8b28c081648e5a7ba6b36aee",
+            "bytes": 673806
+          },
+          "suffix": "cdc37ac03b421e00"
+        }
+      },
+      {
+        "name": "320 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "regions": 14,
+          "lateContractLocked": true,
+          "cardDelivery": true,
+          "huntProgress": true,
+          "orders": 3,
+          "compactOrders": true,
+          "salePersists": true,
+          "statusIconDetails": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "393 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "regions": 14,
+          "lateContractLocked": true,
+          "cardDelivery": true,
+          "huntProgress": true,
+          "orders": 3,
+          "compactOrders": true,
+          "salePersists": true,
+          "statusIconDetails": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "430 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "regions": 14,
+          "lateContractLocked": true,
+          "cardDelivery": true,
+          "huntProgress": true,
+          "orders": 3,
+          "compactOrders": true,
+          "salePersists": true,
+          "statusIconDetails": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "actual service worker activation, 367 resources, offline restart and saved state",
+        "pass": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "sameSave": true,
+          "active": "activated",
+          "standaloneManifest": true,
+          "physicalIosInstall": false,
+          "method": "origin connection terminated; no Playwright offline emulation",
+          "blockedRequests": 1
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "command": "node qa/r13-3c-browser.cjs --guild webkit",
+    "run": 48517969332,
+    "job": 149052907155,
+    "artifacts": [
+      {
+        "id": 16390367181,
+        "name": "r13-3c-dev2-webkit",
+        "expires_at": "2026-12-17T09:47:39Z"
+      }
+    ],
+    "checks": [
+      {
+        "name": "integrity and unchanged art",
+        "pass": true,
+        "detail": {
+          "files": 367,
+          "unchanged": 366,
+          "coreHash": "8078eab862fd2969db5fb47960beb5c1559743d1d165f613aeaf95afa9c53f28",
+          "html": {
+            "path": "summoners-v010c-demo.html",
+            "sha256": "df514ef66816061aff0f9402122bb48e7720998c8b28c081648e5a7ba6b36aee",
+            "bytes": 673806
+          },
+          "suffix": "cdc37ac03b421e00"
+        }
+      },
+      {
+        "name": "320 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "regions": 14,
+          "lateContractLocked": true,
+          "cardDelivery": true,
+          "huntProgress": true,
+          "orders": 3,
+          "compactOrders": true,
+          "salePersists": true,
+          "statusIconDetails": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "393 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "regions": 14,
+          "lateContractLocked": true,
+          "cardDelivery": true,
+          "huntProgress": true,
+          "orders": 3,
+          "compactOrders": true,
+          "salePersists": true,
+          "statusIconDetails": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "430 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "regions": 14,
+          "lateContractLocked": true,
+          "cardDelivery": true,
+          "huntProgress": true,
+          "orders": 3,
+          "compactOrders": true,
+          "salePersists": true,
+          "statusIconDetails": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "actual service worker activation, 367 resources, offline restart and saved state",
+        "pass": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "sameSave": true,
+          "active": "activated",
+          "standaloneManifest": true,
+          "physicalIosInstall": false,
+          "method": "origin connection terminated; no Playwright offline emulation",
+          "blockedRequests": 12
+        }
+      }
+    ]
+  },
+  "earlierWebKitRun": {
+    "run": 48517642067,
+    "passed": 2,
+    "failed": 3,
+    "fix": "Тест проверяет выбранное значение списка и название контракта отдельно. Игровые файлы в прогонах одинаковы."
+  },
+  "limitations": [
+    "Проверены синтетические сохранения. Физический iPhone не проверялся.",
+    "Размеры новых наград подлежат оценке владельцем."
+  ]
+}
