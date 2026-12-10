@@ -1,7 +1,7 @@
 {
   "stage": "R13.4a V0.1",
   "base": "5c34d2db22e7c95d7b5272cbff83cd1527a574d3",
-  "status": "12/12 atlases approved by owner; consolidation DEV-1 pending final review",
+  "status": "12/12 atlases approved by owner; consolidation DEV-2 technical candidate, owner visual approval pending",
   "scope": "all 12 pets; 36 unique stage images, 24 cards, 36 small portraits derived from stages, 12 original enemy assets as fixed visual reference",
   "rules": {
     "identity": "Source enemy remains canonical. Preserve silhouette, anatomy, palette and signature traits. No source enemy repaint.",
@@ -33,11 +33,16 @@
         "originalSha256": "00c2d2c979fcfdb5a9a92a2c91a5309f4eec3e42647c77748caa67b150700e79"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "approved original newly recorded",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -61,11 +66,16 @@
         "originalSha256": "18ca7f96deea2fc7fb3b98d38c8367eb2261353283dcfb21ceba74e2aa37cc13"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "approved original newly recorded",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -89,11 +99,16 @@
         "originalSha256": "c977c24620fb81281d055f81a7a814a298d82e7cc0cc5aa53cd900551c0b435b"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "approved original newly recorded",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -115,19 +130,25 @@
       "artifact": {
         "originalFileId": "file_00000000d97081f59f21a635c29dfbcf",
         "packageFileId": "file_00000000635481f5a90bd966a67d93c4",
-        "originalSha256": "a831beee95063c935e892f85db8462c38069a6a9c85cf7259cf622333dc87fb2"
+        "originalSha256": "a831beee95063c935e892f85db8462c38069a6a9c85cf7259cf622333dc87fb2",
+        "packageSha256": "103d206fde2fc53209301940877d84bbd3ea9ed4bdeddb5389ab0e7f053d3f0b"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "reference copy only; original SHA not recovered",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
+        "recoveredArchive": {
+          "archive": "R13_4_mistlynx_V1.zip",
+          "fileId": "file_00000000635481f5a90bd966a67d93c4",
+          "sha256": "103d206fde2fc53209301940877d84bbd3ea9ed4bdeddb5389ab0e7f053d3f0b"
+        },
         "candidateAssets": 8,
-        "review": "pending",
-        "referenceCopySha256": "61a28723c549e41850ac70ff9074a5cfa6d3d425185e35aed459826616fa84f7",
-        "referenceCopySize": [
-          2048,
-          682
-        ]
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -149,19 +170,25 @@
       "artifact": {
         "originalFileId": "file_0000000037e881f59541daf6a811e255",
         "packageFileId": "file_0000000077b081f59627282611657a4b",
-        "originalSha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a"
+        "originalSha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a",
+        "packageSha256": "72ae0b94e34e40498daf7c64a26fa292d612a4dbf16b61ada36cac19453cf3b4"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "reference copy only; original SHA not recovered",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
+        "recoveredArchive": {
+          "archive": "R13_4_ironboar_V1.zip",
+          "fileId": "file_0000000077b081f59627282611657a4b",
+          "sha256": "72ae0b94e34e40498daf7c64a26fa292d612a4dbf16b61ada36cac19453cf3b4"
+        },
         "candidateAssets": 8,
-        "review": "pending",
-        "referenceCopySha256": "6d12d230af9379ec97469d1277c36db8ac837ec1ac29a81cd44d7b70b59570d8",
-        "referenceCopySize": [
-          2048,
-          682
-        ]
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -182,20 +209,26 @@
       "approval": "owner approved atlas and derivative kit in chat",
       "artifact": {
         "originalFileId": "file_00000000584c81f597ccc8d0b823b679",
-        "packageFileId": "file_00000000434881f5a1b739b68318d38f",
-        "originalSha256": "3c8ecec1c0eb381957896cf74102a97253a4854928b4ea25ea55d5ff55217795"
+        "packageFileId": "file_00000000da5481f5ad5fc23ad5d9c94e",
+        "originalSha256": "3c8ecec1c0eb381957896cf74102a97253a4854928b4ea25ea55d5ff55217795",
+        "packageSha256": "5b4eaa05fd4a27a8b2102dfe266e8acfa6e70d0de0950c90ddb457460bc62b71"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "reference copy only; original SHA not recovered",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
+        "recoveredArchive": {
+          "archive": "R13_4_iceowl_V1.zip",
+          "fileId": "file_00000000da5481f5ad5fc23ad5d9c94e",
+          "sha256": "5b4eaa05fd4a27a8b2102dfe266e8acfa6e70d0de0950c90ddb457460bc62b71"
+        },
         "candidateAssets": 8,
-        "review": "pending",
-        "referenceCopySha256": "be8c54b827f8191ec163af2dc8bc99df333c44b547238880ce40730a854cf421",
-        "referenceCopySize": [
-          2048,
-          682
-        ]
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -222,11 +255,16 @@
         "storage": "conversation artifacts; not runtime integrated"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "original SHA matches registry",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -253,11 +291,16 @@
         "storage": "conversation artifacts; not runtime integrated"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "original SHA matches registry",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -284,11 +327,16 @@
         "storage": "conversation artifacts; not runtime integrated"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "original SHA matches registry",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -315,11 +363,16 @@
         "storage": "conversation artifacts; not runtime integrated"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "original SHA matches registry",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -346,11 +399,16 @@
         "storage": "conversation artifacts; not runtime integrated"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "original SHA matches registry",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     },
     {
@@ -377,33 +435,64 @@
         "storage": "conversation artifacts; not runtime integrated"
       },
       "consolidation": {
-        "stage": "R13.4c DEV-1",
+        "stage": "R13.4c DEV-2",
         "sourceEnemyBlobVerified": true,
-        "sourceAtlasStatus": "original SHA matches registry",
+        "sourceAtlasStatus": "exact original SHA-256 matched registry",
+        "sourceAtlasSize": [
+          2172,
+          724
+        ],
         "candidateAssets": 8,
-        "review": "pending"
+        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "runtimeIntegrated": false
       }
     }
   ],
   "consolidation": {
-    "status": "DEV-1 candidate, not release-ready",
+    "status": "DEV-2 candidate, technical QA passed; owner visual approval and runtime integration pending",
     "ownerApprovedAtlases": 12,
     "sourceEnemyBlobsVerified": 12,
-    "originalAtlasHashesMatched": 6,
-    "newlyRecordedApprovedOriginals": 3,
-    "referenceCopiesPendingRecovery": 3,
+    "exactOriginalsVerified": 12,
+    "restoredOriginals": 3,
+    "referenceCopiesPendingRecovery": 0,
     "gameImages": 96,
     "distinctAssetHashes": 96,
-    "assetBytes": 4437216,
-    "zipFileId": "file_00000000a99c81f598b2574f55f99d31",
-    "zipSha256": "0a9ef81ac5387ebefbdcf0cd299d5cce73524626a672512c26609a22194f106e",
-    "catalogFileId": "file_00000000873881f5a6525cf83b9cbc1d",
-    "template": "candidate raster interpretation of historical R13.3b six tier palette and diamonds; uniform 3:4, neutral background",
+    "assetBytes": 4647176,
+    "archive": {
+      "name": "R13.4c_DEV2_candidate.zip",
+      "sha256": "490e5a99ea99d1e4a0e99c062cf11be27be59eafe8c55db78f988099cdcd8e48",
+      "bytes": 30614407,
+      "manifest": "manifest.json",
+      "storage": "conversation artifact; original PNG and 96 WebP inside, not runtime"
+    },
+    "catalog": {
+      "name": "R13.4c_DEV2_catalog.png",
+      "sha256": "b8f7a2434a5699b03ccdf7b6c2be000b4793baa16fce5f27287863b3dbb7c209"
+    },
+    "visualProofs": [
+      {
+        "name": "R13.4c_DEV2_icons.png",
+        "sha256": "ad07a9ba305736109f0d49d9d5d9135000bbcf49edc9dba93a0fe3db00fdd298"
+      },
+      {
+        "name": "R13.4c_DEV2_cards.png",
+        "sha256": "520de1bf5b9e82deda846e31881da0841d5383a6e7a8a5f011e2485c0d1b27f9"
+      }
+    ],
+    "delta": {
+      "replacedStagesFromRecoveredExports": 9,
+      "unchangedStages": 27,
+      "recroppedIcons": 36,
+      "rerenderedCards": 24
+    },
+    "template": "3:4 raster adaptation of historical palette and rarity diamonds; thin double border, restrained rings, same E1 art at maximum 178x218 and identical placement on item/book; pending owner approval",
+    "checks": [
+      "12 original hashes and dimensions; 96 game assets unique, RGBA and alpha 0–255; visible bbox inside canvas; ZIP CRC and 108 image hashes match manifest; visual proof all stages 320px, icons 64/32px, cards 192x256 and 48x64",
+      "GitHub compare with verified MOBILE.UI.2 baseline 8f481d6: ahead 24, behind 0, documentation/QA files only before DEV-2 update"
+    ],
     "issues": [
-      "recover exact ironboar/mistlynx/iceowl originals, preserve registered hashes",
-      "review and refine icon crops e.g. griffin, mistlynx, ironboar",
-      "review card scale/background and frame, owner approval",
-      "verify no regression against MOBILE.UI.2 baseline before runtime integration"
+      "fairy original soft glow remains; dark small thumbnails lose some detail at 32px",
+      "final owner approval of unified derivative styling and runtime tests pending"
     ],
     "newGenerations": 0,
     "runtimeIntegrated": 0
