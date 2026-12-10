@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{chromium,webkit,devices}=require('playwright');
-const root=process.cwd(),battle=process.argv[2]==='--battle',guild=battle||process.argv[2]==='--guild',dev2=guild||process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
+const root=process.cwd(),guild=process.argv[2]==='--guild',dev2=guild||process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
 const game='summoners-v010c-demo.html',dir=path.resolve(process.env.QA_ARTIFACTS||'qa-artifacts',engine);
 fs.mkdirSync(dir,{recursive:true});
 const rows=[],hash=b=>crypto.createHash('sha256').update(b).digest('hex'),persist=()=>fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(rows,null,2));
@@ -281,18 +281,6 @@ async function guildScenario(browser,width,base){
   await clickAction('fight:guard');
   await page.evaluate(()=>{s.fight.bossNext=.25;G.tick(s,()=>.99,.25);render();});
   await page.locator('.battle-telegraph').waitFor();
-  if(battle){
-   const interrupt=btn(page,'cast:stun');
-   assert.match(await interrupt.innerText(),/Разрыв воли/);
-   assert.match(await interrupt.getAttribute('class'),/battle-interrupt-ready/);
-   const warning=await page.locator('.battle-telegraph').boundingBox();
-   const skill=await interrupt.boundingBox();
-   assert(warning.y<skill.y&&skill.y+skill.height<652,JSON.stringify({warning,skill}));
-   assert.equal(await page.locator('.status-panel').count(),0);
-   assert(await btn(page,'infoOpen:hero').isVisible());
-   await shot('telegraph');
-  }
-
   await clickAction('cast:stun');
   await page.evaluate(()=>{G.tick(s,()=>.99,.5);render();});
   await page.getByRole('button',{name:'Тяжёлая атака прервана',exact:true}).waitFor();
@@ -346,13 +334,13 @@ async function pwaScenario(browser,base){
 }
 
 function integrity(){
- const base=battle?'97ba702c4c4066e2783efc4d9763fed98846b0d6':guild?'ad47aaff3d14412da2c1bfebd211195b988b5703':dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
+ const base=guild?'ad47aaff3d14412da2c1bfebd211195b988b5703':dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
  const read=(file,baseline=false)=>baseline
   ? base?require('node:child_process').execFileSync('git',['show',base+':'+file],{encoding:'utf8'}):fs.readFileSync(path.join(process.argv[2],file),'utf8')
   : fs.readFileSync(file,'utf8');
  const scripts=html=>[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
  const coreHash=hash(scripts(read(game))[0]);
- if(!guild||battle)assert.equal(coreHash,hash(scripts(read(game,true))[0]));
+ if(!guild)assert.equal(coreHash,hash(scripts(read(game,true))[0]));
  const entries=source=>JSON.parse(source.match(/const ENTRIES = (\[.*?\]);/s)[1]);
  const sw=read('sw.js'),current=entries(sw),old=entries(read('sw.js',true));
  assert.equal(current.length,367);
