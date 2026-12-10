@@ -1,0 +1,102 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 51,
+  "rows": [
+    {
+      "pet": "ironboar",
+      "target": "moonmage",
+      "weak": 0,
+      "base": {
+        "shield": 410,
+        "budget": 0,
+        "damage": 396,
+        "remaining": 0
+      },
+      "E": {
+        "shield": 410,
+        "budget": 41,
+        "damage": 355,
+        "remaining": 0
+      }
+    },
+    {
+      "pet": "ironboar",
+      "target": "moonmage",
+      "weak": 5,
+      "base": {
+        "shield": 410,
+        "budget": 0,
+        "damage": 255,
+        "remaining": 0
+      },
+      "E": {
+        "shield": 410,
+        "budget": 41,
+        "damage": 255,
+        "remaining": 41
+      }
+    },
+    {
+      "pet": "ironboar",
+      "target": "glassking",
+      "weak": 0,
+      "base": {
+        "shield": 410,
+        "budget": 0,
+        "damage": 556,
+        "remaining": 0
+      },
+      "E": {
+        "shield": 410,
+        "budget": 41,
+        "damage": 556,
+        "remaining": 41
+      }
+    },
+    {
+      "pet": "ironboar",
+      "target": "glassking",
+      "weak": 5,
+      "base": {
+        "shield": 410,
+        "budget": 0,
+        "damage": 370,
+        "remaining": 0
+      },
+      "E": {
+        "shield": 410,
+        "budget": 41,
+        "damage": 370,
+        "remaining": 41
+      }
+    },
+    {
+      "pet": "iceowl",
+      "weak": 0,
+      "base": {
+        "heal": 678,
+        "enemyNext": 0.75,
+        "telegraph": 0.75
+      },
+      "E": {
+        "heal": 678,
+        "enemyNext": 0.7875,
+        "telegraph": 0.75
+      }
+    },
+    {
+      "pet": "iceowl",
+      "weak": 5,
+      "base": {
+        "heal": 678,
+        "enemyNext": 0.75,
+        "telegraph": 0.75
+      },
+      "E": {
+        "heal": 678,
+        "enemyNext": 0.75,
+        "telegraph": 0.75
+      }
+    }
+  ]
+}
