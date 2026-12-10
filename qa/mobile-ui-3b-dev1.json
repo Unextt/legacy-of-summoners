@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3b DEV-1 targeted comparison passed; owner visual approval pending",
+  "stage": "MOBILE.UI.3b DEV-1 owner approved; full regression PASS",
   "baseline": "f5cb4a5409cd81c5ccbabe8a8d9c64a4c5db2abf",
   "reviewedBaselineRun": 48571098898,
   "previousRegression": {
@@ -22,12 +22,7 @@
     "cacheSuffix": "09779294c1f24556",
     "assetsUnchanged": true
   },
-  "pending": [
-    "owner visual approval",
-    "remaining UI.3b density/usability improvements for settings/farm, long catalogs and pet evolution alignment; don't change combat stable layout",
-    "physical iPhone standalone test",
-    "browser (webkit, issue-2) regression in_progress"
-  ],
+  "pending": [],
   "mainChanged": false,
   "acceptance": {
     "run": 48574770087,
@@ -131,14 +126,8 @@
   "regression": {
     "run": 48574508816,
     "core": "success",
-    "browserPassed": 9,
+    "browserPassed": 10,
     "browserTotal": 10,
-    "pendingOrFailed": [
-      {
-        "name": "browser (webkit, issue-2)",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
+    "pendingOrFailed": []
   }
 }

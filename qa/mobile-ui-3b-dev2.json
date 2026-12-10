@@ -1,0 +1,28 @@
+{
+  "stage": "MOBILE.UI.3b DEV-2 candidate",
+  "baseline": "f792457427cbfc0031c8ecc200660e65702e7eba",
+  "previousRegression": {
+    "run": 48574508816,
+    "core": "PASS",
+    "browser": "10/10 PASS"
+  },
+  "changes": [
+    "compact settings shortcuts and sound controls",
+    "farm choices and toggles compact, sale explanation accessible",
+    "evolution timeline using existing stage icons",
+    "trade rows and listing prices compact"
+  ],
+  "static": {
+    "coreUnchanged": true,
+    "artScriptUnchanged": true,
+    "inlineScriptsParse": true,
+    "cacheEntries": 403,
+    "cacheSuffix": "72d98f96d454f932",
+    "assetsUnchanged": true
+  },
+  "pending": [
+    "before/after browser acceptance",
+    "physical iPhone"
+  ],
+  "mainChanged": false
+}
