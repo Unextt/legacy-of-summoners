@@ -1,0 +1,18 @@
+name: DEV-3c targeted remaining race gap
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3c-race.cjs', '.github/workflows/dev3c-race.yml']
+permissions:
+  contents: read
+jobs:
+  races:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3c-race.cjs B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3c-race
+          path: dev3c-race.json
