@@ -1,0 +1,33 @@
+name: DEV-3d consolidated R3 elite dungeon and economy
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3d-*.cjs', '.github/workflows/dev3d.yml']
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3d-combat.cjs B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3d-combat
+          path: dev3d-combat.json
+  economy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        option: [F0, F1, F2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3d-economy.cjs ${{ matrix.option }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3d-econ-${{ matrix.option }}
+          path: dev3d-econ-${{ matrix.option }}.json
