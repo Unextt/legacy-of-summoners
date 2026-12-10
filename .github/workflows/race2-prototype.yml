@@ -1,0 +1,21 @@
+name: RACE.2 isolated prototype
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/race2-*.cjs', '.github/workflows/race2-prototype.yml']
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/race2-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: race2-results
+          path: race2-results.json
