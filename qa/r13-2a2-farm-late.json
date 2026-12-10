@@ -1,0 +1,246 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "shard": "late",
+  "base": {
+    "rows": [
+      {
+        "lv": 100,
+        "pet": "mistlynx",
+        "path": "warrior",
+        "spec": "ranger",
+        "target": "celestialseraph",
+        "online": {
+          "sec": 487.5,
+          "kills": 32,
+          "gold": 22944,
+          "jp": 8350,
+          "xp": 52142,
+          "lv": 102,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        },
+        "offline": {
+          "sec": 487.5,
+          "kills": 32,
+          "gold": 22944,
+          "jp": 8350,
+          "xp": 52142,
+          "lv": 102,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        }
+      },
+      {
+        "lv": 150,
+        "pet": "mistlynx",
+        "path": "warrior",
+        "spec": "ranger",
+        "target": "eternalshade",
+        "online": {
+          "sec": 319,
+          "kills": 14,
+          "gold": 15232,
+          "jp": 9646,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        },
+        "offline": {
+          "sec": 319,
+          "kills": 14,
+          "gold": 15232,
+          "jp": 9646,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        }
+      },
+      {
+        "lv": 150,
+        "pet": "ironboar",
+        "path": "summoner",
+        "spec": "spirit",
+        "target": "eternalshade",
+        "online": {
+          "sec": 759.25,
+          "kills": 22,
+          "gold": 23936,
+          "jp": 14928,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        },
+        "offline": {
+          "sec": 759.25,
+          "kills": 22,
+          "gold": 23936,
+          "jp": 14928,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        }
+      },
+      {
+        "lv": 150,
+        "pet": "iceowl",
+        "path": "summoner",
+        "spec": "spirit",
+        "target": "eternalshade",
+        "online": {
+          "sec": 7200,
+          "kills": 204,
+          "gold": 221952,
+          "jp": 119396,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "",
+          "pending": false
+        },
+        "offline": {
+          "sec": 7200,
+          "kills": 204,
+          "gold": 221952,
+          "jp": 119396,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "",
+          "pending": false
+        }
+      }
+    ],
+    "checks": 36
+  },
+  "F": {
+    "rows": [
+      {
+        "lv": 100,
+        "pet": "mistlynx",
+        "path": "warrior",
+        "spec": "ranger",
+        "target": "celestialseraph",
+        "online": {
+          "sec": 487.5,
+          "kills": 32,
+          "gold": 22944,
+          "jp": 8350,
+          "xp": 52142,
+          "lv": 102,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        },
+        "offline": {
+          "sec": 487.5,
+          "kills": 32,
+          "gold": 22944,
+          "jp": 8350,
+          "xp": 52142,
+          "lv": 102,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        }
+      },
+      {
+        "lv": 150,
+        "pet": "mistlynx",
+        "path": "warrior",
+        "spec": "ranger",
+        "target": "eternalshade",
+        "online": {
+          "sec": 319,
+          "kills": 14,
+          "gold": 15232,
+          "jp": 9646,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        },
+        "offline": {
+          "sec": 319,
+          "kills": 14,
+          "gold": 15232,
+          "jp": 9646,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        }
+      },
+      {
+        "lv": 150,
+        "pet": "ironboar",
+        "path": "summoner",
+        "spec": "spirit",
+        "target": "eternalshade",
+        "online": {
+          "sec": 759.25,
+          "kills": 22,
+          "gold": 23936,
+          "jp": 14928,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        },
+        "offline": {
+          "sec": 759.25,
+          "kills": 22,
+          "gold": 23936,
+          "jp": 14928,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "Низкое здоровье",
+          "pending": false
+        }
+      },
+      {
+        "lv": 150,
+        "pet": "iceowl",
+        "path": "summoner",
+        "spec": "spirit",
+        "target": "eternalshade",
+        "online": {
+          "sec": 7200,
+          "kills": 204,
+          "gold": 221952,
+          "jp": 119396,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "",
+          "pending": false
+        },
+        "offline": {
+          "sec": 7200,
+          "kills": 204,
+          "gold": 221952,
+          "jp": 119396,
+          "xp": 0,
+          "lv": 150,
+          "petXp": 0,
+          "reason": "",
+          "pending": false
+        }
+      }
+    ],
+    "checks": 36
+  }
+}
