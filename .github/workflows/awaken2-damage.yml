@@ -1,0 +1,18 @@
+name: AWAKEN.1 actual damage and lifesteal caps
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/awaken2-damage.cjs', '.github/workflows/awaken2-damage.yml']
+permissions:
+  contents: read
+jobs:
+  damage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/awaken2-damage.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awaken2-damage
+          path: awaken2-damage.json
