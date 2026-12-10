@@ -1,0 +1,2007 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "summary": [
+    {
+      "id": "F",
+      "seed": 161803,
+      "sec": 2406.25,
+      "kills": 157,
+      "damagePerKill": 1288.8407643312103,
+      "drops": 47,
+      "used": 59,
+      "skillHeal": 2043,
+      "potionHeal": 193697,
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 161803,
+      "sec": 1425.25,
+      "kills": 96,
+      "damagePerKill": 1218.4583333333333,
+      "drops": 21,
+      "used": 33,
+      "skillHeal": 2043,
+      "potionHeal": 108339,
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 161803,
+      "sec": 2406.25,
+      "kills": 157,
+      "damagePerKill": 1288.8407643312103,
+      "drops": 47,
+      "used": 59,
+      "skillHeal": 2043,
+      "potionHeal": 193697,
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 161803,
+      "sec": 2406.25,
+      "kills": 157,
+      "damagePerKill": 1288.8407643312103,
+      "drops": 47,
+      "used": 59,
+      "skillHeal": 2043,
+      "potionHeal": 193697,
+      "checks": 6
+    },
+    {
+      "id": "F",
+      "seed": 4397,
+      "sec": 1609.25,
+      "kills": 108,
+      "damagePerKill": 1235.4814814814815,
+      "drops": 26,
+      "used": 38,
+      "skillHeal": 2043,
+      "potionHeal": 124754,
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 4397,
+      "sec": 931.5,
+      "kills": 65,
+      "damagePerKill": 1142.8307692307692,
+      "drops": 8,
+      "used": 20,
+      "skillHeal": 2043,
+      "potionHeal": 65660,
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 4397,
+      "sec": 1609.25,
+      "kills": 108,
+      "damagePerKill": 1235.4814814814815,
+      "drops": 26,
+      "used": 38,
+      "skillHeal": 2043,
+      "potionHeal": 124754,
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 4397,
+      "sec": 1609.25,
+      "kills": 108,
+      "damagePerKill": 1235.4814814814815,
+      "drops": 26,
+      "used": 38,
+      "skillHeal": 2043,
+      "potionHeal": 124754,
+      "checks": 6
+    },
+    {
+      "id": "F",
+      "seed": 271828,
+      "sec": 2179.5,
+      "kills": 142,
+      "damagePerKill": 1286.6478873239437,
+      "drops": 41,
+      "used": 53,
+      "skillHeal": 2043,
+      "potionHeal": 173999,
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 271828,
+      "sec": 1500.25,
+      "kills": 100,
+      "damagePerKill": 1235.2,
+      "drops": 23,
+      "used": 35,
+      "skillHeal": 2043,
+      "potionHeal": 114905,
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 271828,
+      "sec": 2179.5,
+      "kills": 142,
+      "damagePerKill": 1286.6478873239437,
+      "drops": 41,
+      "used": 53,
+      "skillHeal": 2043,
+      "potionHeal": 173999,
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 271828,
+      "sec": 2179.5,
+      "kills": 142,
+      "damagePerKill": 1286.6478873239437,
+      "drops": 41,
+      "used": 53,
+      "skillHeal": 2043,
+      "potionHeal": 173999,
+      "checks": 6
+    },
+    {
+      "id": "F",
+      "seed": 314159,
+      "sec": 1666.25,
+      "kills": 111,
+      "damagePerKill": 1250.2702702702702,
+      "drops": 27,
+      "used": 39,
+      "skillHeal": 4086,
+      "potionHeal": 128037,
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 314159,
+      "sec": 1484.5,
+      "kills": 98,
+      "damagePerKill": 1248.5714285714287,
+      "drops": 22,
+      "used": 34,
+      "skillHeal": 4086,
+      "potionHeal": 111622,
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 314159,
+      "sec": 1666.25,
+      "kills": 111,
+      "damagePerKill": 1250.2702702702702,
+      "drops": 27,
+      "used": 39,
+      "skillHeal": 4086,
+      "potionHeal": 128037,
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 314159,
+      "sec": 1666.25,
+      "kills": 111,
+      "damagePerKill": 1250.2702702702702,
+      "drops": 27,
+      "used": 39,
+      "skillHeal": 4086,
+      "potionHeal": 128037,
+      "checks": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "F",
+      "seed": 161803,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 2406.25,
+      "kills": 157,
+      "gold": 185616,
+      "jp": 92418,
+      "hp": 687,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654273970,
+        "hitCount": 1774,
+        "damage": 202348,
+        "absorbed": 1260,
+        "potionsUsed": 59,
+        "potionHeal": 193697,
+        "potionsDropped": 47,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 335,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 6138,
+        "rewardCalls": 1169,
+        "wins": 157,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 54
+          },
+          {
+            "kill": 3,
+            "hp": 6371,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5951,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 108
+          },
+          {
+            "kill": 5,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 137
+          },
+          {
+            "kill": 6,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 166
+          },
+          {
+            "kill": 7,
+            "hp": 5363,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 194
+          },
+          {
+            "kill": 8,
+            "hp": 5111,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 223
+          },
+          {
+            "kill": 9,
+            "hp": 6734,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 253
+          },
+          {
+            "kill": 10,
+            "hp": 6398,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 281
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 161803,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1425.25,
+      "kills": 96,
+      "gold": 111248,
+      "jp": 57404,
+      "hp": 705,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654273970,
+        "hitCount": 1038,
+        "damage": 116972,
+        "absorbed": 1260,
+        "potionsUsed": 33,
+        "potionHeal": 108339,
+        "potionsDropped": 21,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 212,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 3679,
+        "rewardCalls": 717,
+        "wins": 96,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 54
+          },
+          {
+            "kill": 3,
+            "hp": 6371,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5951,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 108
+          },
+          {
+            "kill": 5,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 137
+          },
+          {
+            "kill": 6,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 166
+          },
+          {
+            "kill": 7,
+            "hp": 5363,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 194
+          },
+          {
+            "kill": 8,
+            "hp": 5111,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 223
+          },
+          {
+            "kill": 9,
+            "hp": 6734,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 253
+          },
+          {
+            "kill": 10,
+            "hp": 6398,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 281
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 161803,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 2406.25,
+      "kills": 157,
+      "gold": 185616,
+      "jp": 92418,
+      "hp": 687,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654273970,
+        "hitCount": 1774,
+        "damage": 202348,
+        "absorbed": 1260,
+        "potionsUsed": 59,
+        "potionHeal": 193697,
+        "potionsDropped": 47,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 335,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 6138,
+        "rewardCalls": 1169,
+        "wins": 157,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 54
+          },
+          {
+            "kill": 3,
+            "hp": 6371,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5951,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 108
+          },
+          {
+            "kill": 5,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 137
+          },
+          {
+            "kill": 6,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 166
+          },
+          {
+            "kill": 7,
+            "hp": 5363,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 194
+          },
+          {
+            "kill": 8,
+            "hp": 5111,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 223
+          },
+          {
+            "kill": 9,
+            "hp": 6734,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 253
+          },
+          {
+            "kill": 10,
+            "hp": 6398,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 281
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 161803,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 2406.25,
+      "kills": 157,
+      "gold": 185616,
+      "jp": 92418,
+      "hp": 687,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654273970,
+        "hitCount": 1774,
+        "damage": 202348,
+        "absorbed": 1260,
+        "potionsUsed": 59,
+        "potionHeal": 193697,
+        "potionsDropped": 47,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 335,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 6138,
+        "rewardCalls": 1169,
+        "wins": 157,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 54
+          },
+          {
+            "kill": 3,
+            "hp": 6371,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5951,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 108
+          },
+          {
+            "kill": 5,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 137
+          },
+          {
+            "kill": 6,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 166
+          },
+          {
+            "kill": 7,
+            "hp": 5363,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 194
+          },
+          {
+            "kill": 8,
+            "hp": 5111,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 223
+          },
+          {
+            "kill": 9,
+            "hp": 6734,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 253
+          },
+          {
+            "kill": 10,
+            "hp": 6398,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 281
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "F",
+      "seed": 4397,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1609.25,
+      "kills": 108,
+      "gold": 151904,
+      "jp": 64292,
+      "hp": 660,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654431380,
+        "hitCount": 1180,
+        "damage": 133432,
+        "absorbed": 1176,
+        "potionsUsed": 38,
+        "potionHeal": 124754,
+        "potionsDropped": 26,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 235,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 4169,
+        "rewardCalls": 816,
+        "wins": 108,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6959,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 26
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 52
+          },
+          {
+            "kill": 3,
+            "hp": 6287,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5867,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 109
+          },
+          {
+            "kill": 5,
+            "hp": 5615,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 138
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 167
+          },
+          {
+            "kill": 7,
+            "hp": 5195,
+            "potions": 13,
+            "rewardCalls": 8,
+            "combatCalls": 196
+          },
+          {
+            "kill": 8,
+            "hp": 6986,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 226
+          },
+          {
+            "kill": 9,
+            "hp": 6650,
+            "potions": 13,
+            "rewardCalls": 9,
+            "combatCalls": 255
+          },
+          {
+            "kill": 10,
+            "hp": 6230,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 286
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 4397,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 931.5,
+      "kills": 65,
+      "gold": 78720,
+      "jp": 39610,
+      "hp": 714,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654431380,
+        "hitCount": 669,
+        "damage": 74284,
+        "absorbed": 1176,
+        "potionsUsed": 20,
+        "potionHeal": 65660,
+        "potionsDropped": 8,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 151,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 2418,
+        "rewardCalls": 479,
+        "wins": 65,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6959,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 26
+          },
+          {
+            "kill": 2,
+            "hp": 6707,
+            "potions": 12,
+            "rewardCalls": 8,
+            "combatCalls": 52
+          },
+          {
+            "kill": 3,
+            "hp": 6371,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5951,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 109
+          },
+          {
+            "kill": 5,
+            "hp": 5783,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 137
+          },
+          {
+            "kill": 6,
+            "hp": 5531,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 166
+          },
+          {
+            "kill": 7,
+            "hp": 5279,
+            "potions": 12,
+            "rewardCalls": 8,
+            "combatCalls": 196
+          },
+          {
+            "kill": 8,
+            "hp": 5027,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 225
+          },
+          {
+            "kill": 9,
+            "hp": 6786,
+            "potions": 12,
+            "rewardCalls": 9,
+            "combatCalls": 252
+          },
+          {
+            "kill": 10,
+            "hp": 6366,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 281
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 4397,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1609.25,
+      "kills": 108,
+      "gold": 151904,
+      "jp": 64292,
+      "hp": 660,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654431380,
+        "hitCount": 1180,
+        "damage": 133432,
+        "absorbed": 1176,
+        "potionsUsed": 38,
+        "potionHeal": 124754,
+        "potionsDropped": 26,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 235,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 4169,
+        "rewardCalls": 816,
+        "wins": 108,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6959,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 26
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 52
+          },
+          {
+            "kill": 3,
+            "hp": 6287,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5867,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 109
+          },
+          {
+            "kill": 5,
+            "hp": 5615,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 138
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 167
+          },
+          {
+            "kill": 7,
+            "hp": 5195,
+            "potions": 13,
+            "rewardCalls": 8,
+            "combatCalls": 196
+          },
+          {
+            "kill": 8,
+            "hp": 6986,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 226
+          },
+          {
+            "kill": 9,
+            "hp": 6650,
+            "potions": 13,
+            "rewardCalls": 9,
+            "combatCalls": 255
+          },
+          {
+            "kill": 10,
+            "hp": 6230,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 286
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 4397,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1609.25,
+      "kills": 108,
+      "gold": 151904,
+      "jp": 64292,
+      "hp": 660,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654431380,
+        "hitCount": 1180,
+        "damage": 133432,
+        "absorbed": 1176,
+        "potionsUsed": 38,
+        "potionHeal": 124754,
+        "potionsDropped": 26,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 235,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 4169,
+        "rewardCalls": 816,
+        "wins": 108,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6959,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 26
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 52
+          },
+          {
+            "kill": 3,
+            "hp": 6287,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 79
+          },
+          {
+            "kill": 4,
+            "hp": 5867,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 109
+          },
+          {
+            "kill": 5,
+            "hp": 5615,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 138
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 167
+          },
+          {
+            "kill": 7,
+            "hp": 5195,
+            "potions": 13,
+            "rewardCalls": 8,
+            "combatCalls": 196
+          },
+          {
+            "kill": 8,
+            "hp": 6986,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 226
+          },
+          {
+            "kill": 9,
+            "hp": 6650,
+            "potions": 13,
+            "rewardCalls": 9,
+            "combatCalls": 255
+          },
+          {
+            "kill": 10,
+            "hp": 6230,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 286
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "F",
+      "seed": 271828,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 2179.5,
+      "kills": 142,
+      "gold": 160096,
+      "jp": 83808,
+      "hp": 633,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654166125,
+        "hitCount": 1604,
+        "damage": 182704,
+        "absorbed": 1344,
+        "potionsUsed": 53,
+        "potionHeal": 173999,
+        "potionsDropped": 41,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 305,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 8,
+          "drain": 1
+        },
+        "combatCalls": 5545,
+        "rewardCalls": 1049,
+        "wins": 142,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6455,
+            "potions": 12,
+            "rewardCalls": 9,
+            "combatCalls": 60
+          },
+          {
+            "kill": 3,
+            "hp": 6035,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 89
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 118
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 147
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 174
+          },
+          {
+            "kill": 7,
+            "hp": 5111,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 203
+          },
+          {
+            "kill": 8,
+            "hp": 6818,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 232
+          },
+          {
+            "kill": 9,
+            "hp": 6482,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 260
+          },
+          {
+            "kill": 10,
+            "hp": 6062,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 291
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 271828,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1500.25,
+      "kills": 100,
+      "gold": 108800,
+      "jp": 59700,
+      "hp": 723,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654166125,
+        "hitCount": 1094,
+        "damage": 123520,
+        "absorbed": 1176,
+        "potionsUsed": 35,
+        "potionHeal": 114905,
+        "potionsDropped": 23,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 222,
+          "curse": 15,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 7,
+          "drain": 1
+        },
+        "combatCalls": 3858,
+        "rewardCalls": 747,
+        "wins": 100,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6455,
+            "potions": 12,
+            "rewardCalls": 9,
+            "combatCalls": 60
+          },
+          {
+            "kill": 3,
+            "hp": 6035,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 89
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 118
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 147
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 174
+          },
+          {
+            "kill": 7,
+            "hp": 5111,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 203
+          },
+          {
+            "kill": 8,
+            "hp": 6818,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 232
+          },
+          {
+            "kill": 9,
+            "hp": 6482,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 259
+          },
+          {
+            "kill": 10,
+            "hp": 6062,
+            "potions": 14,
+            "rewardCalls": 8,
+            "combatCalls": 289
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 271828,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 2179.5,
+      "kills": 142,
+      "gold": 160096,
+      "jp": 83808,
+      "hp": 633,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654166125,
+        "hitCount": 1604,
+        "damage": 182704,
+        "absorbed": 1344,
+        "potionsUsed": 53,
+        "potionHeal": 173999,
+        "potionsDropped": 41,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 305,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 8,
+          "drain": 1
+        },
+        "combatCalls": 5545,
+        "rewardCalls": 1049,
+        "wins": 142,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6455,
+            "potions": 12,
+            "rewardCalls": 9,
+            "combatCalls": 60
+          },
+          {
+            "kill": 3,
+            "hp": 6035,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 89
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 118
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 147
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 174
+          },
+          {
+            "kill": 7,
+            "hp": 5111,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 203
+          },
+          {
+            "kill": 8,
+            "hp": 6818,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 232
+          },
+          {
+            "kill": 9,
+            "hp": 6482,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 260
+          },
+          {
+            "kill": 10,
+            "hp": 6062,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 291
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 271828,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 2179.5,
+      "kills": 142,
+      "gold": 160096,
+      "jp": 83808,
+      "hp": 633,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654166125,
+        "hitCount": 1604,
+        "damage": 182704,
+        "absorbed": 1344,
+        "potionsUsed": 53,
+        "potionHeal": 173999,
+        "potionsDropped": 41,
+        "skillHeal": 2043,
+        "skillCasts": {
+          "bolt": 305,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 8,
+          "drain": 1
+        },
+        "combatCalls": 5545,
+        "rewardCalls": 1049,
+        "wins": 142,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 29
+          },
+          {
+            "kill": 2,
+            "hp": 6455,
+            "potions": 12,
+            "rewardCalls": 9,
+            "combatCalls": 60
+          },
+          {
+            "kill": 3,
+            "hp": 6035,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 89
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 118
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 147
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 174
+          },
+          {
+            "kill": 7,
+            "hp": 5111,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 203
+          },
+          {
+            "kill": 8,
+            "hp": 6818,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 232
+          },
+          {
+            "kill": 9,
+            "hp": 6482,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 260
+          },
+          {
+            "kill": 10,
+            "hp": 6062,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 291
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "F",
+      "seed": 314159,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1666.25,
+      "kills": 111,
+      "gold": 137968,
+      "jp": 66014,
+      "hp": 638,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654188182,
+        "hitCount": 1224,
+        "damage": 138780,
+        "absorbed": 1092,
+        "potionsUsed": 39,
+        "potionHeal": 128037,
+        "potionsDropped": 27,
+        "skillHeal": 4086,
+        "skillCasts": {
+          "bolt": 245,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 13,
+          "ward": 7,
+          "drain": 2
+        },
+        "combatCalls": 4281,
+        "rewardCalls": 820,
+        "wins": 111,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 8,
+            "combatCalls": 31
+          },
+          {
+            "kill": 2,
+            "hp": 6539,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 57
+          },
+          {
+            "kill": 3,
+            "hp": 6119,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 87
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 116
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 8,
+            "combatCalls": 146
+          },
+          {
+            "kill": 6,
+            "hp": 5279,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 175
+          },
+          {
+            "kill": 7,
+            "hp": 5027,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 204
+          },
+          {
+            "kill": 8,
+            "hp": 6618,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 235
+          },
+          {
+            "kill": 9,
+            "hp": 6282,
+            "potions": 17,
+            "rewardCalls": 7,
+            "combatCalls": 263
+          },
+          {
+            "kill": 10,
+            "hp": 5862,
+            "potions": 17,
+            "rewardCalls": 9,
+            "combatCalls": 294
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "M",
+      "seed": 314159,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1484.5,
+      "kills": 98,
+      "gold": 111824,
+      "jp": 58552,
+      "hp": 643,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654188182,
+        "hitCount": 1082,
+        "damage": 122360,
+        "absorbed": 1008,
+        "potionsUsed": 34,
+        "potionHeal": 111622,
+        "potionsDropped": 22,
+        "skillHeal": 4086,
+        "skillCasts": {
+          "bolt": 221,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 14,
+          "ward": 6,
+          "drain": 2
+        },
+        "combatCalls": 3796,
+        "rewardCalls": 723,
+        "wins": 98,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 8,
+            "combatCalls": 31
+          },
+          {
+            "kill": 2,
+            "hp": 6623,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 56
+          },
+          {
+            "kill": 3,
+            "hp": 6203,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 85
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 13,
+            "rewardCalls": 8,
+            "combatCalls": 115
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 8,
+            "combatCalls": 147
+          },
+          {
+            "kill": 6,
+            "hp": 5363,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 173
+          },
+          {
+            "kill": 7,
+            "hp": 5111,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 202
+          },
+          {
+            "kill": 8,
+            "hp": 6734,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 232
+          },
+          {
+            "kill": 9,
+            "hp": 6314,
+            "potions": 15,
+            "rewardCalls": 8,
+            "combatCalls": 262
+          },
+          {
+            "kill": 10,
+            "hp": 5894,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 291
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "O",
+      "seed": 314159,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1666.25,
+      "kills": 111,
+      "gold": 137968,
+      "jp": 66014,
+      "hp": 638,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654188182,
+        "hitCount": 1224,
+        "damage": 138780,
+        "absorbed": 1092,
+        "potionsUsed": 39,
+        "potionHeal": 128037,
+        "potionsDropped": 27,
+        "skillHeal": 4086,
+        "skillCasts": {
+          "bolt": 245,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 13,
+          "ward": 7,
+          "drain": 2
+        },
+        "combatCalls": 4281,
+        "rewardCalls": 820,
+        "wins": 111,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 8,
+            "combatCalls": 31
+          },
+          {
+            "kill": 2,
+            "hp": 6539,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 57
+          },
+          {
+            "kill": 3,
+            "hp": 6119,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 87
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 116
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 8,
+            "combatCalls": 146
+          },
+          {
+            "kill": 6,
+            "hp": 5279,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 175
+          },
+          {
+            "kill": 7,
+            "hp": 5027,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 204
+          },
+          {
+            "kill": 8,
+            "hp": 6618,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 235
+          },
+          {
+            "kill": 9,
+            "hp": 6282,
+            "potions": 17,
+            "rewardCalls": 7,
+            "combatCalls": 263
+          },
+          {
+            "kill": 10,
+            "hp": 5862,
+            "potions": 17,
+            "rewardCalls": 9,
+            "combatCalls": 294
+          }
+        ]
+      },
+      "checks": 6
+    },
+    {
+      "id": "P",
+      "seed": 314159,
+      "split": false,
+      "kind": "online",
+      "profile": "spirit",
+      "lv": 150,
+      "sec": 1666.25,
+      "kills": 111,
+      "gold": 137968,
+      "jp": 66014,
+      "hp": 638,
+      "initialHp": 7295,
+      "potions": 0,
+      "initialPotions": 12,
+      "reason": "Низкое здоровье",
+      "telemetry": {
+        "split": false,
+        "rewardSeed": 2654188182,
+        "hitCount": 1224,
+        "damage": 138780,
+        "absorbed": 1092,
+        "potionsUsed": 39,
+        "potionHeal": 128037,
+        "potionsDropped": 27,
+        "skillHeal": 4086,
+        "skillCasts": {
+          "bolt": 245,
+          "curse": 14,
+          "stun": 14,
+          "bond": 14,
+          "pack": 13,
+          "ward": 7,
+          "drain": 2
+        },
+        "combatCalls": 4281,
+        "rewardCalls": 820,
+        "wins": 111,
+        "first": [
+          {
+            "kill": 1,
+            "hp": 6875,
+            "potions": 12,
+            "rewardCalls": 8,
+            "combatCalls": 31
+          },
+          {
+            "kill": 2,
+            "hp": 6539,
+            "potions": 12,
+            "rewardCalls": 7,
+            "combatCalls": 57
+          },
+          {
+            "kill": 3,
+            "hp": 6119,
+            "potions": 13,
+            "rewardCalls": 7,
+            "combatCalls": 87
+          },
+          {
+            "kill": 4,
+            "hp": 5783,
+            "potions": 14,
+            "rewardCalls": 7,
+            "combatCalls": 116
+          },
+          {
+            "kill": 5,
+            "hp": 5531,
+            "potions": 14,
+            "rewardCalls": 8,
+            "combatCalls": 146
+          },
+          {
+            "kill": 6,
+            "hp": 5279,
+            "potions": 15,
+            "rewardCalls": 7,
+            "combatCalls": 175
+          },
+          {
+            "kill": 7,
+            "hp": 5027,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 204
+          },
+          {
+            "kill": 8,
+            "hp": 6618,
+            "potions": 16,
+            "rewardCalls": 7,
+            "combatCalls": 235
+          },
+          {
+            "kill": 9,
+            "hp": 6282,
+            "potions": 17,
+            "rewardCalls": 7,
+            "combatCalls": 263
+          },
+          {
+            "kill": 10,
+            "hp": 5862,
+            "potions": 17,
+            "rewardCalls": 9,
+            "combatCalls": 294
+          }
+        ]
+      },
+      "checks": 6
+    }
+  ]
+}
