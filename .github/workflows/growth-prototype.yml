@@ -1,0 +1,18 @@
+name: Growth prototype isolated
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/growth-*.cjs', '.github/workflows/growth-prototype.yml']
+permissions:
+  contents: read
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/growth-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: growth-results
+          path: growth-results.json
