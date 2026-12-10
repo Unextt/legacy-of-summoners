@@ -1,0 +1,330 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 529,
+  "rows": [
+    {
+      "kind": "toggle",
+      "pet": "wolf",
+      "race": "shadow",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "skel",
+      "race": "shadow",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "fairy",
+      "race": "shadow",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "mistlynx",
+      "race": "shadow",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "ironboar",
+      "race": "shadow",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "iceowl",
+      "race": "shadow",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "starbat",
+      "race": "shadow",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "griffin",
+      "race": "shadow",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "titan",
+      "race": "shadow",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "seraph",
+      "race": "shadow",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "cerberus",
+      "race": "shadow",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "wyrm",
+      "race": "shadow",
+      "cd": 9
+    },
+    {
+      "kind": "retreat",
+      "race": "shadow"
+    },
+    {
+      "kind": "load",
+      "race": "shadow"
+    },
+    {
+      "kind": "defeat",
+      "race": "shadow"
+    },
+    {
+      "kind": "otherKill",
+      "race": "shadow"
+    },
+    {
+      "kind": "lethal",
+      "race": "shadow",
+      "threshold": 1
+    },
+    {
+      "kind": "lethal",
+      "race": "shadow",
+      "threshold": 1316
+    },
+    {
+      "kind": "lethal",
+      "race": "shadow",
+      "threshold": 2105
+    },
+    {
+      "kind": "fraction",
+      "race": "shadow",
+      "damage": 2416
+    },
+    {
+      "kind": "toggle",
+      "pet": "wolf",
+      "race": "dawn",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "skel",
+      "race": "dawn",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "fairy",
+      "race": "dawn",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "mistlynx",
+      "race": "dawn",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "ironboar",
+      "race": "dawn",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "iceowl",
+      "race": "dawn",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "starbat",
+      "race": "dawn",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "griffin",
+      "race": "dawn",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "titan",
+      "race": "dawn",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "seraph",
+      "race": "dawn",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "cerberus",
+      "race": "dawn",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "wyrm",
+      "race": "dawn",
+      "cd": 9
+    },
+    {
+      "kind": "retreat",
+      "race": "dawn"
+    },
+    {
+      "kind": "load",
+      "race": "dawn"
+    },
+    {
+      "kind": "defeat",
+      "race": "dawn"
+    },
+    {
+      "kind": "otherKill",
+      "race": "dawn"
+    },
+    {
+      "kind": "lethal",
+      "race": "dawn",
+      "threshold": 1
+    },
+    {
+      "kind": "lethal",
+      "race": "dawn",
+      "threshold": 1316
+    },
+    {
+      "kind": "lethal",
+      "race": "dawn",
+      "threshold": 2105
+    },
+    {
+      "kind": "fraction",
+      "race": "dawn",
+      "damage": 2416
+    },
+    {
+      "kind": "toggle",
+      "pet": "wolf",
+      "race": "wild",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "skel",
+      "race": "wild",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "fairy",
+      "race": "wild",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "mistlynx",
+      "race": "wild",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "ironboar",
+      "race": "wild",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "iceowl",
+      "race": "wild",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "starbat",
+      "race": "wild",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "griffin",
+      "race": "wild",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "titan",
+      "race": "wild",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "seraph",
+      "race": "wild",
+      "cd": 8
+    },
+    {
+      "kind": "toggle",
+      "pet": "cerberus",
+      "race": "wild",
+      "cd": 6
+    },
+    {
+      "kind": "toggle",
+      "pet": "wyrm",
+      "race": "wild",
+      "cd": 9
+    },
+    {
+      "kind": "retreat",
+      "race": "wild"
+    },
+    {
+      "kind": "load",
+      "race": "wild"
+    },
+    {
+      "kind": "defeat",
+      "race": "wild"
+    },
+    {
+      "kind": "otherKill",
+      "race": "wild"
+    },
+    {
+      "kind": "lethal",
+      "race": "wild",
+      "threshold": 1
+    },
+    {
+      "kind": "lethal",
+      "race": "wild",
+      "threshold": 1316
+    },
+    {
+      "kind": "lethal",
+      "race": "wild",
+      "threshold": 2105
+    },
+    {
+      "kind": "fraction",
+      "race": "wild",
+      "damage": 2631
+    }
+  ]
+}
