@@ -1,0 +1,18 @@
+name: DEV-3 wild race ablation
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3-wild.cjs', '.github/workflows/dev3-wild.yml']
+permissions:
+  contents: read
+jobs:
+  wild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3-wild.cjs B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3-wild
+          path: dev3-wild.json
