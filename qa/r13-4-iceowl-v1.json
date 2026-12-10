@@ -1,0 +1,166 @@
+{
+  "stage": "R13.4b iceowl V1",
+  "id": "iceowl",
+  "source_enemy": "frostmage",
+  "art_status": "owner approved atlas; derivatives pending visual review",
+  "atlas": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "split_x": [
+      0,
+      655,
+      1387,
+      2172
+    ],
+    "alpha_bboxes_threshold16": [
+      [
+        67,
+        61,
+        587,
+        703
+      ],
+      [
+        724,
+        45,
+        1361,
+        714
+      ],
+      [
+        1414,
+        1,
+        2141,
+        716
+      ]
+    ],
+    "edge_note": "Stage 3 visible alpha begins y=1, no alpha>16 at source top/bottom; faint alpha touches source edges, retained in original."
+  },
+  "exports": [
+    {
+      "name": "iceowl_atlas_V1.png",
+      "bytes": 2558271,
+      "sha256": "3c8ecec1c0eb381957896cf74102a97253a4854928b4ea25ea55d5ff55217795",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_book.webp",
+      "bytes": 36076,
+      "sha256": "b8d35c04fa9c933d3dfe7fa2c5599a06a530fd1d6768657e2b1ef42455ebbc63",
+      "size": [
+        192,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_icon_s1.webp",
+      "bytes": 8416,
+      "sha256": "a59228ff890c5e6fa4425240498820dacbb30717373d7f5e17f3a45b8874d44d",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_icon_s2.webp",
+      "bytes": 8954,
+      "sha256": "e2f2a6dfb2c453e704d5fe7ab95303e894ead2781481e9e9cb7ba2d6bd6818a8",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_icon_s3.webp",
+      "bytes": 9614,
+      "sha256": "b50d8d3f7a64c78ef0be658f5a3cf53de1f90b4eaf305443fd0044165174089a",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_item.webp",
+      "bytes": 36640,
+      "sha256": "6e0de5f1dc39b934f2f4e6978b5882403dec94a5db18c9cdf71e592ec768d227",
+      "size": [
+        192,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_s1.webp",
+      "bytes": 80282,
+      "sha256": "16720e0c190b0147fbb2538d24de5670e400bd8f08a3007577eb5e569daab7f9",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_s2.webp",
+      "bytes": 110310,
+      "sha256": "8b31ca46d1d90b35bf034c8196d5afc27f6d295289e48ac6d76b99d355c51426",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "iceowl_s3.webp",
+      "bytes": 148022,
+      "sha256": "0814e7ac07feb60c0fb8436f63e0625f0538897faf57ce3c6f2852cdfd6339cf",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ],
+  "artifact": {
+    "originalFileId": "file_00000000584c81f597ccc8d0b823b679",
+    "packageFileId": "file_00000000434881f5a1b739b68318d38f",
+    "packageSha256": "5b4eaa05fd4a27a8b2102dfe266e8acfa6e70d0de0950c90ddb457460bc62b71"
+  },
+  "checks": "decoded RGBA, alpha extrema, actual SHA256, split at empty columns, exact E1 shared by both cards; review inspected; ZIP CRC verified",
+  "limitations": "no gameplay integration; frame rendered to match approved template; derived card/icon review pending; binary assets stored in conversation archive"
+}

@@ -78,10 +78,10 @@
         "3": "Развитая дымовая грива и когти, всё ещё четыре лапы и волчий силуэт"
       },
       "crop": "Морда с характерными дымовыми гребнями",
-      "approval": "owner approved atlas V1; derivatives exported, pending visual review",
+      "approval": "owner approved atlas V1 and derivative card/icon template",
       "artifact": {
-        "originalFileId": "file_00000000027081f5ae25d223af75154b",
-        "packageFileId": "file_00000000a8ac81f5acb0c2518a364282",
+        "originalFileId": "file_00000000d97081f59f21a635c29dfbcf",
+        "packageFileId": "file_00000000635481f5a90bd966a67d93c4",
         "originalSha256": "a831beee95063c935e892f85db8462c38069a6a9c85cf7259cf622333dc87fb2"
       }
     },
@@ -122,7 +122,12 @@
         "3": "Величественная кристаллическая корона поверх капюшона и усиленная мантия, без ног и птичьих деталей"
       },
       "crop": "Капюшон и ледяные наплечники",
-      "approval": "pending"
+      "approval": "owner approved atlas V1; derivatives exported, pending visual review",
+      "artifact": {
+        "originalFileId": "file_00000000584c81f597ccc8d0b823b679",
+        "packageFileId": "file_00000000434881f5a1b739b68318d38f",
+        "originalSha256": "3c8ecec1c0eb381957896cf74102a97253a4854928b4ea25ea55d5ff55217795"
+      }
     },
     {
       "id": "starbat",
