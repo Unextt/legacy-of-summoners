@@ -2,7 +2,7 @@ name: R13.4d integrated pet and mobile acceptance
 on:
   push:
     branches: [dev/r13-4-pet-evolutions]
-    paths: ['qa/r13-4d*.cjs','.github/workflows/r13-4d.yml','summoners-v010c-demo.html','r10e-assets.js','sw.js','pwa.js','assets/pet-r134/**']
+    paths: ['qa/r13-4d*.cjs','summoners-v010c-demo.html','r10e-assets.js','sw.js','pwa.js','assets/pet-r134/**']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node qa/r13-4d-integrity.cjs
-      - run: node qa/battle-vfx-3-core.cjs
+      - run: node qa/r134d-core.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

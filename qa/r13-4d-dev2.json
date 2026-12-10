@@ -1,0 +1,160 @@
+{
+  "stage": "R13.4d DEV-2",
+  "runtimeCommit": "5807b472e23b89ad5c4587855575ef0807a2aa23",
+  "qaCommit": "7ba24d47fb3d5fd9591e3924cd5e94d1328f965e",
+  "coreQaCommit": "2b3c30738a785d8fb0c7f764c4d86e89e2932806",
+  "branch": "dev/r13-4-pet-evolutions",
+  "mainBefore": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "mainAfter": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "archiveSha256": "490e5a99ea99d1e4a0e99c062cf11be27be59eafe8c55db78f988099cdcd8e48",
+  "transfer": {
+    "assets": 96,
+    "allGitBlobShaMatched": true,
+    "treeSizesAndHashesMatched": true,
+    "originalsUnchanged": true,
+    "newGenerations": 0
+  },
+  "integrity": {
+    "coreSha256": "01007224e6ee788ecf7cb94727708be2f4680d1d28e960fc9f4df7e3488c83a1",
+    "coreByteEqualBaseline": "8f481d6ac063fd564cdd3a7fea815c83bafc6015",
+    "cacheEntries": 403,
+    "previousEntries": 367,
+    "retainedExact": 304,
+    "retiredPrecachePathsPreservedInGit": 60,
+    "cacheSuffix": "527114a31e5f11e3",
+    "cacheBytes": 34276981,
+    "previousCacheBytes": 34373520,
+    "assetBytes": 4647176,
+    "actualSWPassed": true
+  },
+  "browser": {
+    "run": 48566378777,
+    "passed": 78,
+    "total": 78,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "suites": [
+      {
+        "name": "Issue #2",
+        "perEngine": 7,
+        "jobs": [
+          149222170904,
+          149222170672
+        ],
+        "all108RoutesDecoded": true,
+        "actualTaming": 12,
+        "offlineOneTap": true,
+        "offlineNoDuplicate": true,
+        "originalProfilesPreserved": true,
+        "decodeMs": {
+          "chromium": [
+            1825,
+            1852,
+            1842
+          ],
+          "webkit": [
+            220,
+            249,
+            227
+          ]
+        }
+      },
+      {
+        "name": "Cards and book",
+        "perEngine": 8,
+        "jobs": [
+          149222171056,
+          149222171169
+        ],
+        "windows": {
+          "book": 12,
+          "inventory": 12,
+          "shop": 12,
+          "market": 3,
+          "warehouse": 3,
+          "reward": 12
+        },
+        "ownedStageRoutes": true,
+        "profileBeltBattleIcon": true,
+        "migrations": 9,
+        "offline": true
+      },
+      {
+        "name": "MOBILE.UI.1",
+        "perEngine": 7,
+        "jobs": [
+          149222170849,
+          149222171049
+        ],
+        "inventorySafety": true,
+        "gestureGuard": true,
+        "comparison": true
+      },
+      {
+        "name": "BATTLE.VFX.3",
+        "perEngine": 10,
+        "jobs": [
+          149222171395,
+          149222171054
+        ],
+        "offlineVfx": true,
+        "reducedMotion": true
+      },
+      {
+        "name": "BATTLE.VFX.4a",
+        "perEngine": 7,
+        "jobs": [
+          149222171251,
+          149222171351
+        ],
+        "updates": 120,
+        "driftPx": 0,
+        "simulatedSeconds": 600
+      }
+    ]
+  },
+  "core": {
+    "run": 48566844166,
+    "job": 149223830487,
+    "passed": 99,
+    "total": 99,
+    "skills": 26,
+    "pets": 12,
+    "bosses": 32,
+    "allPass": true
+  },
+  "qaCorrections": [
+    {
+      "run": 48566378777,
+      "job": 149222170152,
+      "cause": "historic test hardcoded 367 cache entries; shared exact manifest validation passed 403"
+    },
+    {
+      "run": 48566699175,
+      "job": 149223300767,
+      "cause": "stale reporting variable a.length after cache validation refactor; report written but summary threw; only QA corrected"
+    }
+  ],
+  "artifacts": {
+    "cardsChromium": 16415986386,
+    "cardsWebkit": 16415007302,
+    "identityChromium": 16414229940,
+    "identityWebkit": 16414013426,
+    "expiration": "2026-12-17"
+  },
+  "limitations": [
+    "Browser emulation is not a physical iPhone 16 or standalone OS acceptance.",
+    "108-image decode times measure test contact sheet in CI, not FPS or device loading benchmark.",
+    "Actual stage rendering verified using prepared pet state; end-to-end manual evolution button and dedicated farm role/stop-on-full-bag scenarios remain targeted follow-up.",
+    "Screenshots saved by CI; no manual visual review of new runtime screenshots in this step.",
+    "Issue #2 remains open until user/RC acceptance."
+  ],
+  "mainPublished": false
+}
