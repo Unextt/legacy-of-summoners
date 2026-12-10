@@ -1,0 +1,18 @@
+name: AWAKEN.1 same-enchantment combat comparison
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/awaken2-combat.cjs', '.github/workflows/awaken2-combat.yml']
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/awaken2-combat.cjs B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awaken2-combat
+          path: awaken2-combat.json
