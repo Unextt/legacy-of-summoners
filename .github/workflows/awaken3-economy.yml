@@ -1,0 +1,18 @@
+name: AWAKEN.1 paid budget and offline economy
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/awaken3-economy.cjs','.github/workflows/awaken3-economy.yml']
+permissions:
+  contents: read
+jobs:
+  economy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/awaken3-economy.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awaken3-economy
+          path: awaken3-economy.json
