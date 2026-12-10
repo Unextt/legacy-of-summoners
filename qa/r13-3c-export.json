@@ -1,0 +1,144 @@
+{
+  "entries": 367,
+  "newAssets": [
+    {
+      "path": "assets/petcard/cerberus_book.webp",
+      "sha256": "072969c00fecdde2a65d63aabbc0a09c468ad2833ed00d54b1edce80ab140e1d",
+      "bytes": 16670
+    },
+    {
+      "path": "assets/petcard/cerberus_item.webp",
+      "sha256": "694c21b7f53d656533e109ef806c805c69adf38665e97479e3582888f4aaf9a4",
+      "bytes": 16612
+    },
+    {
+      "path": "assets/petcard/fairy_book.webp",
+      "sha256": "9f9025c40f35b183a231a85df8993028a484df64f8a2afec5b292086afcf1889",
+      "bytes": 14520
+    },
+    {
+      "path": "assets/petcard/fairy_item.webp",
+      "sha256": "dcd4b30994a80275855be496a04a3b5d059beba782d6ecf00337ae00945a0666",
+      "bytes": 15226
+    },
+    {
+      "path": "assets/petcard/griffin_book.webp",
+      "sha256": "582a105f47689476d2efb0861b8dd8124d0263cd70acecdfae285bb6b27b44f8",
+      "bytes": 14946
+    },
+    {
+      "path": "assets/petcard/griffin_item.webp",
+      "sha256": "810d5ffbbf8cad749c208e4657ee54c4f70e52f6e42a78fc4292b91c63852b4a",
+      "bytes": 15048
+    },
+    {
+      "path": "assets/petcard/iceowl_book.webp",
+      "sha256": "dc392e5507aa41980e9723a1eb2a29add6373fc8b3f128d305bc10581522f163",
+      "bytes": 16948
+    },
+    {
+      "path": "assets/petcard/iceowl_item.webp",
+      "sha256": "5bb8f0157f740924bcde648129667a40cb67f56ba392d2fcd87c5ab06e294bf6",
+      "bytes": 16528
+    },
+    {
+      "path": "assets/petcard/ironboar_book.webp",
+      "sha256": "aa8853076f03ff508601f924cad61c194b180e853a1cdc49fb6b3362a7978ca2",
+      "bytes": 14662
+    },
+    {
+      "path": "assets/petcard/ironboar_item.webp",
+      "sha256": "8927790c91845ab4252318f70318b21523420b41793670e249cfe4ee4e039081",
+      "bytes": 15046
+    },
+    {
+      "path": "assets/petcard/mistlynx_book.webp",
+      "sha256": "90b7be56449b874964fe213f75f23b1f14318731090cc2bc1ec4668ccbcbcbcf",
+      "bytes": 13166
+    },
+    {
+      "path": "assets/petcard/mistlynx_item.webp",
+      "sha256": "3790f8b57327b067aed6c8dd1efc9edccbec8d574c1b447ca3a5137d1a80ad37",
+      "bytes": 14120
+    },
+    {
+      "path": "assets/petcard/seraph_book.webp",
+      "sha256": "fe4eac2a14f1a373df58a4b9fb41de45e6e43206cffdfee30311390beb7a1146",
+      "bytes": 16476
+    },
+    {
+      "path": "assets/petcard/seraph_item.webp",
+      "sha256": "1ed2388c1a627e6fbae4d4d4f7eea6f45700a6ddd0413685c617b9ee6b9cf450",
+      "bytes": 16362
+    },
+    {
+      "path": "assets/petcard/skel_book.webp",
+      "sha256": "43c6ea4400a67152bb95651c7e675b579e8cafafc68bec53b966271e9186734e",
+      "bytes": 15018
+    },
+    {
+      "path": "assets/petcard/skel_item.webp",
+      "sha256": "4cc6256c4933425d0ca008ddfc8cd37b4e817e05687ea5ac3ec54d9d9b4f81bb",
+      "bytes": 14894
+    },
+    {
+      "path": "assets/petcard/starbat_book.webp",
+      "sha256": "bde28a521df449c688413e9fd2483ff85302adf7c13fea2014d9681492b56fcd",
+      "bytes": 14594
+    },
+    {
+      "path": "assets/petcard/starbat_item.webp",
+      "sha256": "39f3e8d68125c87b31718b67d9b170df43321d2f5b1f75b9970ff62f889638db",
+      "bytes": 15400
+    },
+    {
+      "path": "assets/petcard/titan_book.webp",
+      "sha256": "c3780c3794ca1eaad84a35f704541eff394c762c9d4e8a493b6528e55e9c3a49",
+      "bytes": 15516
+    },
+    {
+      "path": "assets/petcard/titan_item.webp",
+      "sha256": "b36acbf75c14bb49dc394e3bcfb68548b7054296eba3b978f33b28e9bc8a44ca",
+      "bytes": 15436
+    },
+    {
+      "path": "assets/petcard/wolf_book.webp",
+      "sha256": "cbe22f9721ed93636781f51d1d7a494f86b71fdf6437fd06d608a471c5da22ef",
+      "bytes": 17148
+    },
+    {
+      "path": "assets/petcard/wolf_item.webp",
+      "sha256": "b07294fff7ec0ac5da149d47edf4f2d4935b9351a8ae5a4a854b104f75ef7811",
+      "bytes": 15754
+    },
+    {
+      "path": "assets/petcard/wyrm_book.webp",
+      "sha256": "46a5c71302be5c92084e4c40d88bdd0d59ea626cc375f3d68e9d4528d55d3418",
+      "bytes": 16742
+    },
+    {
+      "path": "assets/petcard/wyrm_item.webp",
+      "sha256": "1f2db5473034d1dc50634753e9cad26155cdc7c5482080c07c9465ae31537e9a",
+      "bytes": 16492
+    }
+  ],
+  "newBytes": 373324,
+  "unchanged": 340,
+  "updated": [
+    {
+      "path": "summoners-v010c-demo.html",
+      "sha256": "a0384e75cfe95b6935328a1b30322c12631aee366e82376aab4800644860cc78",
+      "bytes": 659207
+    },
+    {
+      "path": "r10e-assets.js",
+      "sha256": "5f190a2984e2aa29c50acc56d30ccab88d5980a97e986b67e79aaca674220e66",
+      "bytes": 14734
+    },
+    {
+      "path": "pwa.js",
+      "sha256": "311b448068cd711aa73fed6aab974e91083d5ba19cd3f47e37760b120d78802a",
+      "bytes": 3898
+    }
+  ]
+}
