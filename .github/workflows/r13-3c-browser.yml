@@ -1,0 +1,36 @@
+name: R13.3c full card browser and offline acceptance
+on:
+  push:
+    branches:
+      - dev/r13-3-card-integration
+    paths:
+      - 'qa/r13-3c-browser.cjs'
+      - '.github/workflows/r13-3c-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git worktree add --detach ../r13-base 8b371216fadf157d95d12675adf025a8d2d501fa
+      - run: npm install --no-save playwright@1.51.1
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: node qa/r13-3c-browser.cjs ../r13-base ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r13-3c-${{ matrix.engine }}
+          path: qa-artifacts/
+          retention-days: 7
