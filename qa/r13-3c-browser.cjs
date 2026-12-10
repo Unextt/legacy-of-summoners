@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{chromium,webkit,devices}=require('playwright');
-const root=process.cwd(),dev2=process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
+const root=process.cwd(),petSearch=process.argv[2]==='--pet-search',dev2=petSearch||process.argv[2]==='--dev2',engine=process.argv[3]||'chromium';
 const game='summoners-v010c-demo.html',dir=path.resolve(process.env.QA_ARTIFACTS||'qa-artifacts',engine);
 fs.mkdirSync(dir,{recursive:true});
 const rows=[],hash=b=>crypto.createHash('sha256').update(b).digest('hex'),persist=()=>fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(rows,null,2));
@@ -201,6 +201,57 @@ async function dev2Book(browser,width,base){
  }finally{await ctx.close();}
 }
 
+async function petSearchScenario(browser,width,base){
+ const ctx=await browser.newContext({
+  ...(engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1}),
+  viewport:{width,height:852},serviceWorkers:'block'
+ });
+ const page=await ctx.newPage(),errors=[];
+ page.on('pageerror',error=>errors.push(String(error)));
+ try{
+  await page.goto(base+'/'+game);
+  await page.getByPlaceholder('Имя героя').fill('QA Поиск');
+  await page.locator('#create button').click();
+  await page.evaluate(()=>{G.grantPet(s,'wolf');save();render();});
+  const before=await fields(page);
+  await click(page,'tab:pets');
+  await click(page,'infoOpen:petbook');
+  const search=page.getByRole('searchbox',{name:'Поиск по имени питомца'});
+  await click(page,'petBookPick:species:wolf');
+  await click(page,'petBookPage:next');
+  await search.pressSequentially('ЗВЕЗДНЫЙ  НЕТ');
+  assert.equal(await search.inputValue(),'ЗВЕЗДНЫЙ  НЕТ');
+  assert.equal(await search.evaluate(node=>document.activeElement===node),true);
+  await bookGrid(page,['starbat']);
+  assert.equal(await page.locator('.petbook-pages').count(),0);
+  assert.equal(await page.locator('.petbook-search [role=status]').innerText(),'Найдено: 1');
+  await click(page,'petBookFilter:owned');
+  await bookGrid(page,[]);
+  assert.match(await page.locator('.petbook-empty').innerText(),/Нет совпадений/);
+  await click(page,'petBookFilter:missing');
+  await bookGrid(page,['starbat']);
+  const buttons=await page.locator('.petbook-search input, .petbook-search button').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+  assert(buttons.every(height=>height>=44));
+  if(width===393)await page.screenshot({path:path.join(dir,'393-pet-search.png'),scale:'css'});
+  await click(page,'infoOpen:petkind/starbat');
+  await click(page,'infoBack');
+  assert.equal(await search.inputValue(),'ЗВЕЗДНЫЙ  НЕТ');
+  await click(page,'petBookSearchClear');
+  assert.equal(await search.inputValue(),'');
+  assert.equal(await search.evaluate(node=>document.activeElement===node),true);
+  await click(page,'petBookFilter:all');
+  assert.equal(await btn(page,'petBookPick:species:wolf').getAttribute('aria-pressed'),'true');
+  await search.fill('волк');
+  await bookGrid(page,['wolf']);
+  assert.equal(await fields(page),before);
+  await page.reload();
+  await page.waitForFunction(()=>!!s);
+  assert.equal(await fields(page),before);
+  assert.deepEqual(errors,[]);
+  return {caseAndYo:true,liveInput:true,filters:true,reset:true,detailsReturn:true,selectionRetained:true,saveUnchanged:true};
+ }finally{await ctx.close();}
+}
+
 async function pwaScenario(browser,base){
  const ctx=await browser.newContext({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width:393,height:852},serviceWorkers:'allow'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  try{
@@ -218,13 +269,17 @@ async function pwaScenario(browser,base){
  // A new uncached URL must fail at the HTTP server, independently of the SW.
  const probe=await ctx.request.get(base+'/__network_probe__',{timeout:5000,maxRetries:0}).then(()=>false,()=>true);assert(probe);assert(blockedRequests>0);
  const q=await ctx.newPage();q.on('pageerror',e=>errors.push(String(e)));await q.goto(base+'/index.html?offline-check=1');await q.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('367/367'),null,{timeout:30000});await q.screenshot({path:path.join(dir,'pwa-offline.png')});await q.getByRole('link',{name:'Войти в игру'}).click();await q.waitForFunction(()=>!!s);
- assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});if(dev2)await bookGrid(q,(await q.evaluate(()=>Object.keys(G.pets))).slice(0,6));assert.deepEqual(errors,[]);
+ assert.equal(await fields(q),before);await click(q,'tab:pets');await click(q,'infoOpen:petbook');assert.equal(await q.locator('.petbook-card').count(),6);await q.locator('.petbook-open img').evaluateAll(async xs=>{for(const i of xs){await i.decode();if(!i.src.includes('_book.webp'))throw Error('fallback');}});await q.screenshot({path:path.join(dir,'pwa-offline-book.png')});if(dev2)await bookGrid(q,(await q.evaluate(()=>Object.keys(G.pets))).slice(0,6));
+ if(petSearch){
+  await q.getByRole('searchbox',{name:'Поиск по имени питомца'}).fill('вирм');
+  await bookGrid(q,['wyrm']);
+ }assert.deepEqual(errors,[]);
  return {cached:367,offlineReload:true,sameSave:true,active:state.active,standaloneManifest:true,physicalIosInstall:false,method:'origin connection terminated; no Playwright offline emulation',blockedRequests};
  }finally{serverOffline=false;await ctx.close();}
 }
 
 function integrity(){
- const base=dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
+ const base=petSearch?'ad47aaff3d14412da2c1bfebd211195b988b5703':dev2?'30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8':null;
  const read=(file,baseline=false)=>baseline
   ? base?require('node:child_process').execFileSync('git',['show',base+':'+file],{encoding:'utf8'}):fs.readFileSync(path.join(process.argv[2],file),'utf8')
   : fs.readFileSync(file,'utf8');
@@ -261,7 +316,10 @@ function integrity(){
   chromium.launch({...(executablePath?{executablePath}:{channel:'chrome'}),headless:true,args:['--no-sandbox']}));
  try{
   for(const width of [320,393,430]){
-   if(dev2)await check(width+' book layout, pagination, filters and comparisons',()=>dev2Book(browser,width,base));
+   if(dev2){
+    await check(width+' book layout, pagination, filters and comparisons',()=>dev2Book(browser,width,base));
+    if(petSearch)await check(width+' pet search, filters, focus and saved progress',()=>petSearchScenario(browser,width,base));
+   }
    else{
     await scenario(browser,width,base);
     await check(width+' all card windows, real stages and saves',()=>cardWindows(browser,width,base));
