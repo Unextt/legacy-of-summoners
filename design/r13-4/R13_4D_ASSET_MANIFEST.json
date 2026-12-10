@@ -1,0 +1,587 @@
+{
+  "archiveSha256": "490e5a99ea99d1e4a0e99c062cf11be27be59eafe8c55db78f988099cdcd8e48",
+  "assets": [
+    {
+      "path": "assets/pet-r134/wolf/wolf_book.webp",
+      "sha256": "a13ae571ef4849613028adec848fdfb935bad301f28c2e610512970d38e7cfad",
+      "bytes": 31678,
+      "gitBlobSha": "6f8d8d978dbcf0b19b65e8e27c91e96f83e0fdd3"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_icon_s1.webp",
+      "sha256": "3b482fbee41638212dabf75e3e2c585f26da42672d4f0b4ba06fa08b0a78cff0",
+      "bytes": 6508,
+      "gitBlobSha": "273e777bdf21aed4e442a1b4627646fce4c62bff"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_icon_s2.webp",
+      "sha256": "21bcfd3b65af26a6013fb718c6b884ab3dc892f5d1cbcf93f478b8ffb2885bfb",
+      "bytes": 6680,
+      "gitBlobSha": "e83d9aecd81db4a16dd312486feabe610b9281a9"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_icon_s3.webp",
+      "sha256": "5d166a91a4706e0f75b9ff4fba704a1bb1e8440d68a3ee502c1f29e5ec821430",
+      "bytes": 6560,
+      "gitBlobSha": "ad3049e6b8b8867962942cb5fb1e8fe7de1468ac"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_item.webp",
+      "sha256": "1541ce134e44e841ad72cbabec517bad87fb5ca376fd7817a9ec7bc88cc89a7e",
+      "bytes": 31856,
+      "gitBlobSha": "273e9621e68cb7a0d8501dd091d18c30d14c1eeb"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_s1.webp",
+      "sha256": "5cd3d17c6c1c126ab0ed89600124571c3eece026540d2ceff780d1c251e3045d",
+      "bytes": 76574,
+      "gitBlobSha": "e744932cd843d2cb5beb5730f2bc229c634d2e3a"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_s2.webp",
+      "sha256": "7e361e66d4db63a619e1d715833647141d4ed25367ef0f5d51bf31c5469778f2",
+      "bytes": 78970,
+      "gitBlobSha": "7bfa67d746575835a18488666d8a5bac7b6b2d36"
+    },
+    {
+      "path": "assets/pet-r134/wolf/wolf_s3.webp",
+      "sha256": "475eefca2daa8e4dec47d80769ae1cf3c919ba4224f3bcceb438fa524925691e",
+      "bytes": 89780,
+      "gitBlobSha": "eaf6a4c29e48d9a54df435fe582ba0c458f5e5f5"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_book.webp",
+      "sha256": "4aa23e689c34348daa0eca58e5da8b19f5a42c894c0f6dfb20aecb54a3e28bdc",
+      "bytes": 34840,
+      "gitBlobSha": "ccdb3cf50560ab70b234511e2f720b99ded6aaa2"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_icon_s1.webp",
+      "sha256": "661b6b85a5ea7d03db5dfae229de974a0cbab4012c88a90dadbc3a707959f264",
+      "bytes": 6062,
+      "gitBlobSha": "ef7c12f9928d101897a6eb1cbd301dd742f7c8be"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_icon_s2.webp",
+      "sha256": "53e2e35bdc7410ecfb4d2779bbde243c694c37704a9de2ed3dc14143a754f515",
+      "bytes": 7592,
+      "gitBlobSha": "891e6913ea88fae4eb16e5a341d52028d49ad41b"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_icon_s3.webp",
+      "sha256": "372f43938909d5cd30f00e2818230f02d64c8a1396a709d5e84c309212d4a30b",
+      "bytes": 6898,
+      "gitBlobSha": "1279bc2e621d1e8fe6512974c0386ad7f7728453"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_item.webp",
+      "sha256": "0702dce26b9b25e9ab92b7d15226014a6a109285b383591f7c97d9f415907ab1",
+      "bytes": 34746,
+      "gitBlobSha": "da0e9f795996c257518638087ebbe87dbb3cf6c5"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_s1.webp",
+      "sha256": "6aa0aba368cb1e70dab8291bddb2f2266d431676e7809558a040f6d48265826f",
+      "bytes": 70918,
+      "gitBlobSha": "23d5721baa4503c9328c0fb60d19d1685f5dd115"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_s2.webp",
+      "sha256": "a66660a8d89d682cd5c8641a4dec6e23bec6a410f23aba6787a3201622470d84",
+      "bytes": 86786,
+      "gitBlobSha": "39602748834fded7a07eac3071377700e70cd322"
+    },
+    {
+      "path": "assets/pet-r134/skel/skel_s3.webp",
+      "sha256": "dd4bdae3a2b783f3c823c691fc61c4333e4bcf79787ccb7072b29270960dd5dd",
+      "bytes": 88538,
+      "gitBlobSha": "da1d816f74666e1295b515b7e2747000e0035a41"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_book.webp",
+      "sha256": "0c515d743a8c4b5be9ff6f15b8e67031af99fde7c15b5505f6188ffb4895af4d",
+      "bytes": 48966,
+      "gitBlobSha": "2198f883ae00e9a1bd0e6c187ae15b9070ab6074"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_icon_s1.webp",
+      "sha256": "a68849ac3f15647a3719dbefa9dbb6d69db70b4091d43c08c24ec5c172adf540",
+      "bytes": 6674,
+      "gitBlobSha": "7f357aef6ff8017604e26d61f108ca40bb7d7b6e"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_icon_s2.webp",
+      "sha256": "5e5df33c79872ca3902306076bdaf1cd026a1896c331e75ee59e96fbc7a2ef2d",
+      "bytes": 8068,
+      "gitBlobSha": "44080bbb89279ea4ae665f869ee92bf8fa5b1b07"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_icon_s3.webp",
+      "sha256": "77a07dd52440495bdca35186a1c4330965ab1a85999e63fee6deb8a4e64f6f36",
+      "bytes": 7230,
+      "gitBlobSha": "5014d4b5ca28e81d20365399c87ae0601ba4e2dd"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_item.webp",
+      "sha256": "71ecb315c712a6f07caccf604d55e9fc13475ea2b5f761778e5bade9b0f2a6de",
+      "bytes": 48456,
+      "gitBlobSha": "e686df181e2f38b10e79d59d5dcb179e9a20ec84"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_s1.webp",
+      "sha256": "d0149a7242316fc924b7ac456862e91af271327a23f93dfbaae8948e615b5e57",
+      "bytes": 105164,
+      "gitBlobSha": "951e42a784ce0683a322756872d0f73aa53d5b41"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_s2.webp",
+      "sha256": "565cb8bb31b38ff7e6ba24caddd6adda4355dc0136c84c01d8b5fb61e0f059c0",
+      "bytes": 131898,
+      "gitBlobSha": "f5e64de269834e219fd41f0d3e5ba673e1f6dbca"
+    },
+    {
+      "path": "assets/pet-r134/fairy/fairy_s3.webp",
+      "sha256": "b14e311fb173a4df4ca27e757a113c2a65d999baaa6c94c1ccffb350691625be",
+      "bytes": 131994,
+      "gitBlobSha": "b60b5bb2fad0fcaa96028d44ca05a63c3f68fadb"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_book.webp",
+      "sha256": "5464bacd1f8a9403bae26744138b2d2278d696e417aac23faeb71e8cf630a826",
+      "bytes": 33002,
+      "gitBlobSha": "0cf9f4b9dbd53c516818e4ba9d122e36b66cdc4c"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_icon_s1.webp",
+      "sha256": "77e55e3aed92d953f7295b8883268c2e920ec46e75909af3bbb0daba10f5b860",
+      "bytes": 6254,
+      "gitBlobSha": "e4cc4c5e2a24b4c4e131cf345758b4c32bac761c"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_icon_s2.webp",
+      "sha256": "4e58d126444f924a07bae0ef498c4d8d6154d7417b81223e9adf552ab9c91dd7",
+      "bytes": 6766,
+      "gitBlobSha": "585d77aede2706596a1210748f9b34826539d04a"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_icon_s3.webp",
+      "sha256": "9c0a06dc3fe9888132c1f30f818e36e6933c9eadf17f845224dde94806f59439",
+      "bytes": 7352,
+      "gitBlobSha": "0721fb77ff838da08945c71f5cc5b1016728133e"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_item.webp",
+      "sha256": "360df0f2e9f6c8ef6e23ca39df1b015fbecd9de40e9f75a6c43f37661e67f2f6",
+      "bytes": 33136,
+      "gitBlobSha": "0386fe80d3bd2712aa042a5895178a97dd029be9"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_s1.webp",
+      "sha256": "c21dfd0214eead29887733f7da73bfb7d51fa2ca91ce4d7fcc9fdd362bb7d051",
+      "bytes": 54806,
+      "gitBlobSha": "0c8e377ba55e725050f7b970a3e9f960e637e90b"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_s2.webp",
+      "sha256": "653dd679dab332f575e8546310e9229265b501adefdd8be49954bacd58869b3b",
+      "bytes": 72418,
+      "gitBlobSha": "b29191e656fe08ef701731eedad4a4d2c3c5c9ae"
+    },
+    {
+      "path": "assets/pet-r134/mistlynx/mistlynx_s3.webp",
+      "sha256": "957ada08e6a24d2f3a4c19141da22b1a005a3b5f5461111ce3c9bd0795c9f09e",
+      "bytes": 104620,
+      "gitBlobSha": "4add091641683ec926ca2705f749b266a65421fc"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_book.webp",
+      "sha256": "d6ebb51d69f930aa9675a01c965d3e9c9fdbfb1557ffa98cff4c6120af1aadf5",
+      "bytes": 35412,
+      "gitBlobSha": "4a2c34c59c25a0f3b140a6e62767fdd14f26b41f"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_icon_s1.webp",
+      "sha256": "ab0f47967e4fb4d587b8b984d226f9e19074bc231225a26df3ec0a858d5a17f9",
+      "bytes": 6126,
+      "gitBlobSha": "a693675f9fa2bc06f2aab6d51a256a25d6f346a8"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_icon_s2.webp",
+      "sha256": "503412837c8bc7d08e171d00a1e2aea2896443ed57e191dc3175fcdd636f02bc",
+      "bytes": 6476,
+      "gitBlobSha": "7c43b096c998fb028abe348ab2dc26de7de3e09e"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_icon_s3.webp",
+      "sha256": "fd7dc2e5543cd105b205a12a2dd775e14db4d9b55d1f2950613b86a5b52e2a25",
+      "bytes": 7408,
+      "gitBlobSha": "275c5a6bd767e0012086512dc9103de7783f1843"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_item.webp",
+      "sha256": "985a438f762f0add16b33f9b17a7dec4660ae8d64bb5b227233b64fbdb3dfcfa",
+      "bytes": 35554,
+      "gitBlobSha": "920d5d11c3c37d0d0c630c16846dcfd50aac06ac"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_s1.webp",
+      "sha256": "6205bb211facc57d779e07e4055b56b2cdbb0fa2f5b44f223f837898da994c9f",
+      "bytes": 54858,
+      "gitBlobSha": "26cd6983cfa2f02bc62208cfef23555cf1598608"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_s2.webp",
+      "sha256": "76fe41c35caf9840c4ae9d897f08de4213d05bbd9751301e53dbe7875e7dad2c",
+      "bytes": 68850,
+      "gitBlobSha": "d0c7008966e9b4f3a9aff0c2949aeb62f540d256"
+    },
+    {
+      "path": "assets/pet-r134/ironboar/ironboar_s3.webp",
+      "sha256": "67f960d3d5603e5c3ec9dc12a08a7fa05a545055590e17cdf184a437f5f5114f",
+      "bytes": 97268,
+      "gitBlobSha": "711e6c0f07493d8611b43e109b3b4bbb8dda976f"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_book.webp",
+      "sha256": "1250b18a596e3048b096b34dbd0f878ff2fa364d871dc2f4fac687f4c17ff385",
+      "bytes": 53108,
+      "gitBlobSha": "9c793a381192e324f27be470bdac83f03bba97f4"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_icon_s1.webp",
+      "sha256": "7ef518cb9714c432cf64cfea2ca200afe42905e55748665ad6f2f455a0d1177a",
+      "bytes": 7390,
+      "gitBlobSha": "17fef11e854e064fea735982e92c04155e90283d"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_icon_s2.webp",
+      "sha256": "484ab27cbb26cb1b7b3935bc39ad66c12441716c78fc6bb92ceeee19e6bcb2b5",
+      "bytes": 9310,
+      "gitBlobSha": "a0bb4b2ad5b8cfd73616c0284fd0991e645d91f6"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_icon_s3.webp",
+      "sha256": "ddd4e2d359a9562d33e71fbf0c7d4f2ef00abba6316c4cdfeaf8f4f39725826d",
+      "bytes": 9494,
+      "gitBlobSha": "157b119fc79635fd3baa581e635abba1f308f5d8"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_item.webp",
+      "sha256": "e9276dc38832121fdf45520d1e2fd99cab43fa47f944868e0cfb327dbfc6717f",
+      "bytes": 53134,
+      "gitBlobSha": "3a2bbadb287239d83a3d2ac00a7748cbba25edec"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_s1.webp",
+      "sha256": "16720e0c190b0147fbb2538d24de5670e400bd8f08a3007577eb5e569daab7f9",
+      "bytes": 80282,
+      "gitBlobSha": "40ccf1de69b771cf1d65d592bbbb650d66384c77"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_s2.webp",
+      "sha256": "8b31ca46d1d90b35bf034c8196d5afc27f6d295289e48ac6d76b99d355c51426",
+      "bytes": 110310,
+      "gitBlobSha": "c7e2fef1c897e461f8caccc9064b239055d52c91"
+    },
+    {
+      "path": "assets/pet-r134/iceowl/iceowl_s3.webp",
+      "sha256": "0814e7ac07feb60c0fb8436f63e0625f0538897faf57ce3c6f2852cdfd6339cf",
+      "bytes": 148022,
+      "gitBlobSha": "9816426d1ab12efbb81f8f563f170f67cbe68640"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_book.webp",
+      "sha256": "3016f93a4d29e2cc7c5f112a426f49d7be8ff853406347f77e800e8a84fb4211",
+      "bytes": 38218,
+      "gitBlobSha": "3a13393d6abf43032ce9ef26d8e586fb91443a7f"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_icon_s1.webp",
+      "sha256": "7911f6d33104614c5fa6b5c2031783a5dbdf482540ed5e7ef07616c155ad1dc1",
+      "bytes": 7046,
+      "gitBlobSha": "529049c0b75f0d05983fb4eded7f22b25ce3fb98"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_icon_s2.webp",
+      "sha256": "08ed9a4f53b29b21ad423960e936bebbcf935c05092bb6245b4ec9999c5d5107",
+      "bytes": 7378,
+      "gitBlobSha": "367f9c3284f2e81f727fb7707bdbdba877200d68"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_icon_s3.webp",
+      "sha256": "0d3d283f7ce19a2fe7572bb4accd7a573ee421043ce778a7f40236c181fcdc64",
+      "bytes": 8058,
+      "gitBlobSha": "ace0b7e2de0c09142f8f1ac3e59bdccd73ba343e"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_item.webp",
+      "sha256": "96e2d934c290759f4f5b1a6dd49165b56290e03012fa6dc381aa746d2fcdc7c5",
+      "bytes": 38564,
+      "gitBlobSha": "751d4c40583146c2e8c4af24734c84dd3dc6cf28"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_s1.webp",
+      "sha256": "949b355a7f7451852cb50bf5429114c8be15b171215e409a76e41005d550ec86",
+      "bytes": 67614,
+      "gitBlobSha": "379c0e93d5ba0e935d3025525ab120cd45726f91"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_s2.webp",
+      "sha256": "20d4ebb4730e42c7c8a36825c8b1b99479a7dc2ebb72943430a15409299ef167",
+      "bytes": 84450,
+      "gitBlobSha": "0d9572be5311cc5510ccc4e7aa4ee5266c668fed"
+    },
+    {
+      "path": "assets/pet-r134/starbat/starbat_s3.webp",
+      "sha256": "df272a5cdb362a8ab4dbd9fd0744fc6f265a3601a4db61cb6f0e4c474f4f3384",
+      "bytes": 107192,
+      "gitBlobSha": "8a8178b524dd57db518c02e3ecca013e302cb68a"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_book.webp",
+      "sha256": "c1dccc47125223ebcdbff9c50ddb378e8d2cf6f4cc749727fc0904834e4b5ac0",
+      "bytes": 45726,
+      "gitBlobSha": "e7bbd75a10a8bdda2fc7d0263927d1fca50a448a"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_icon_s1.webp",
+      "sha256": "2c80fee2a506e7e1007558637720209ecb78a5a97f9f7cfe7d08607c96a35a71",
+      "bytes": 7074,
+      "gitBlobSha": "4f9fd6e532fc01ad79fa26180550474aeddf6bb7"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_icon_s2.webp",
+      "sha256": "cf9298a44e556674281b41fd0c06c9c7434aeae2190476f2c1baadfb13b491bc",
+      "bytes": 7258,
+      "gitBlobSha": "13518a0db83759aed64788c8bd09d09be79fc5d6"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_icon_s3.webp",
+      "sha256": "266e8482e47c74e00e4add43e80ec4ac3fd308818038d528f360f992ed8b96c9",
+      "bytes": 7556,
+      "gitBlobSha": "71f4b98631f35beef39aa754015c8fa9fcea5160"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_item.webp",
+      "sha256": "ec5ec85ed41c60ec6c4562564a6759a69c681588a15fea973ebfa96d63bb5044",
+      "bytes": 45830,
+      "gitBlobSha": "108b64f57651022aff75a68556f8df27d352fdb1"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_s1.webp",
+      "sha256": "ac4523f16ee21eab110f2d56b0a788888f9b19c865f6bfa62af9d426137c9f2f",
+      "bytes": 71704,
+      "gitBlobSha": "95cfff50098a1c20cfc3525209768816a15eeec5"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_s2.webp",
+      "sha256": "7e330a998592417676619aae1c3d9e2030d023aa6bc187c894df1997a40865c4",
+      "bytes": 85482,
+      "gitBlobSha": "8d6fb84303a1882b79911f1ec36492ceb6bb0a7e"
+    },
+    {
+      "path": "assets/pet-r134/griffin/griffin_s3.webp",
+      "sha256": "a0e4704de98e18b1aa1b6eff86bfd795b124a47f4db8191b78d622d9495af580",
+      "bytes": 102202,
+      "gitBlobSha": "d475e09a53beed03296ecc6ebb600b255df887fb"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_book.webp",
+      "sha256": "ea11de2668cc2cc946d3f64b7fdbefbb07ed62983bbb806aff7074835a78d461",
+      "bytes": 47188,
+      "gitBlobSha": "4d212cb977bc2f06640a36f46df38804ef315667"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_icon_s1.webp",
+      "sha256": "28d06d4e0b78dec9c103f357fee2e677f8128979737c04ad83147f2f864d1dcb",
+      "bytes": 7840,
+      "gitBlobSha": "1d3cac3b80a6d67efdec8645f780f724e86933aa"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_icon_s2.webp",
+      "sha256": "dffe682993f4c102a8748c7c2ebace9a931c00bb7c050cd9c39cb08c2544586a",
+      "bytes": 8254,
+      "gitBlobSha": "0d68b1e1945dd99e7df6c88cceef2365e89486b3"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_icon_s3.webp",
+      "sha256": "a776c5757fcbf05f6527c14179ee05f6aa43f02e3e447d2b71be1d1a0208f1e5",
+      "bytes": 8204,
+      "gitBlobSha": "b1b8965628c1f758341be4f200ae73823a4cc216"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_item.webp",
+      "sha256": "77fa43fa4bc2c78f1ab76cb288199ba08ce30bc3f2807005fadbbe7b7db960c8",
+      "bytes": 47226,
+      "gitBlobSha": "4da7be26ba396645e65d1f3c9a56856ba4c18398"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_s1.webp",
+      "sha256": "adf6294839461167784b73d7ab9b6ad220c3c87810086e358043b74339cded9b",
+      "bytes": 87338,
+      "gitBlobSha": "59ee5c9346f8c60ec99a3bb28064c4509d20bfa3"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_s2.webp",
+      "sha256": "c4c13e49831c6fa586262bc35864d223811100d8c65efa0a52c9f19ec553a175",
+      "bytes": 110134,
+      "gitBlobSha": "4fdc8082fb7a17889df3338aaf8096eeceb2d3c5"
+    },
+    {
+      "path": "assets/pet-r134/titan/titan_s3.webp",
+      "sha256": "d4c72eee2db4c13b53148035dabc41dc5e308098042e56ed23dfaabbb01c4af8",
+      "bytes": 125426,
+      "gitBlobSha": "6ba8a18ecf149284901b9d9bce13855e5073e7e1"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_book.webp",
+      "sha256": "be5e3b5d0920484ff160a8b731574339ca2930e7ea6ebb1a62a4f580d1cea751",
+      "bytes": 41814,
+      "gitBlobSha": "9af02c366191669d6a666000be9452885f5789ef"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_icon_s1.webp",
+      "sha256": "0a87d3f21e2e2e3e341461fb4f8835ced3beba4c720485f39cc004e1fe2a8afc",
+      "bytes": 8332,
+      "gitBlobSha": "1363efebef3e7f21334003bd1644ba5b6c0a0f10"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_icon_s2.webp",
+      "sha256": "89dddba94f591ad50b1ecac84bd77ee536ba6510106d2ff1c75a298797e59f50",
+      "bytes": 8770,
+      "gitBlobSha": "19e13a036c60e844f4f8c641137ee818794a9fb8"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_icon_s3.webp",
+      "sha256": "1c65e61baa0244a88c21b62fd4429aa08f5d728c2a3d64904950851645052dc8",
+      "bytes": 8798,
+      "gitBlobSha": "8d0a8fbc9692f99161697876df1eb5324080885a"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_item.webp",
+      "sha256": "14af79a033c1f06f90ae4d0ad8d90fe45d7384d22a80865e256c0c739456109c",
+      "bytes": 42172,
+      "gitBlobSha": "b470a35bd828e17186b8a45716a9183a8dbee2bc"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_s1.webp",
+      "sha256": "6899d91bd9f10ac8e29d901c7665b855d52ad1ae7a8af2cee081a471c71c0537",
+      "bytes": 79644,
+      "gitBlobSha": "c116de5974b7fd292f66821409c5c34f626a4d23"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_s2.webp",
+      "sha256": "18296e3102e3aa4f4f839f792cc63eb73b2853d70fc915769440fa515f8f7cd3",
+      "bytes": 119236,
+      "gitBlobSha": "5ebacb3b2c1326f5aa4370211409038984fec3a0"
+    },
+    {
+      "path": "assets/pet-r134/seraph/seraph_s3.webp",
+      "sha256": "4e539690b5ab7f97c8ef7fd901747094766783988ab50537fc4cf6581171d3d4",
+      "bytes": 140286,
+      "gitBlobSha": "6543ef7ca6ceb2cc179862a1c3b7863ae60d6ce8"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_book.webp",
+      "sha256": "17de7221255027eee0f2e7625885272fee0619ef400eb839af4e5744d7e4f491",
+      "bytes": 41768,
+      "gitBlobSha": "48043325b82ae9328c442f6647aeb1d7ec9ce5fa"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_icon_s1.webp",
+      "sha256": "b90ecec15c4519262238083da82a77babd54742fdfa1ea3b3d7c9b2ac0a74201",
+      "bytes": 5788,
+      "gitBlobSha": "4b4eeb7d3a16116d244b8333e02e2f1d692ca911"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_icon_s2.webp",
+      "sha256": "9fb08e2796f800e3b2c085a6fcbdb34c9683f2b45c3c5360a9b0c736852c1cdc",
+      "bytes": 6108,
+      "gitBlobSha": "3a0074c1c1ffa08007a47e028fc42be7e90a40a4"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+      "sha256": "bb8484218170294d1a1a5cbb3680136208ba9aa849dbd2a8d659a3958b1954d6",
+      "bytes": 6416,
+      "gitBlobSha": "fe3f748e89ce1bf401f2962778928f01c2f48717"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_item.webp",
+      "sha256": "dd2b0f5e8857e6f8e69b8d9654437132e92156344212e879080612eeeb737b23",
+      "bytes": 41734,
+      "gitBlobSha": "c5ed508a3ea166d59dea22bbbd6969bf70f7972c"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_s1.webp",
+      "sha256": "698de63c0be5297522cccdbd649fce5d4b781626c7140fedf23cdf3ebe96cc31",
+      "bytes": 68502,
+      "gitBlobSha": "4fe22f2f5a0c75b630de4f9010efff35dab519f6"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_s2.webp",
+      "sha256": "cde0c1e2def89e41e8d27420701557bf3981c844b892cc31cb32869f10157fb6",
+      "bytes": 92438,
+      "gitBlobSha": "49fb1e8b3ba3a5220036e246a00b617410264499"
+    },
+    {
+      "path": "assets/pet-r134/cerberus/cerberus_s3.webp",
+      "sha256": "d12749284b92da4e0fd44d394c558f0a0c01be66b4a0b4849e779663e09323f3",
+      "bytes": 103434,
+      "gitBlobSha": "bea8e555c7df8039a95fce369005b2a289ca8ce4"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_book.webp",
+      "sha256": "913d391c487a24c2944020ea019f5136e5e8ee684f2af162933077f000b14dc3",
+      "bytes": 41530,
+      "gitBlobSha": "1a14fecc58dcf42a1e76d3c471b68631202d0967"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_icon_s1.webp",
+      "sha256": "4ee7bfc1dd4c0e03e13fd4043c3f697ced45a0fae3b220af1de79ae2181187e9",
+      "bytes": 6372,
+      "gitBlobSha": "52e72fdd19c12ab448a948ee8456399eff34ae32"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_icon_s2.webp",
+      "sha256": "04c6aa21a60925f990d808be61d6ff88d9a1dd8fcab6510763e29f0f97272ffa",
+      "bytes": 6746,
+      "gitBlobSha": "5ffb5622823914dc5f9f1da5c9c36f621e22bcc2"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_icon_s3.webp",
+      "sha256": "902206e20c202f714cbc480ebc1de280d4a6e4cc6850ce92c02bf5f81dc4b4c2",
+      "bytes": 7254,
+      "gitBlobSha": "65c3b65a061e4f8507ddc61a98262217745191e2"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_item.webp",
+      "sha256": "1a797b05349e31ac5089703528e4975b3fc10e5bb3dad081520d1f51ea7b0726",
+      "bytes": 41718,
+      "gitBlobSha": "6459337b150758efabd21c0a6150644478f43708"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_s1.webp",
+      "sha256": "d561c2f3ea5c18a33b66c7e22ef20e48c5829fde18cbbec9cef97a9b673031bd",
+      "bytes": 87816,
+      "gitBlobSha": "6a1f06a7cbd4e2c47237655f3dd2e3fffeff2813"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_s2.webp",
+      "sha256": "87f952b731fc346a0374a2c681fe3ca4e1eea1210827261324e54ab832a5ccc4",
+      "bytes": 98974,
+      "gitBlobSha": "6ba0023212d6d5d272adc65c191891f0e06edcee"
+    },
+    {
+      "path": "assets/pet-r134/wyrm/wyrm_s3.webp",
+      "sha256": "00520d42adabd12ae8c82dd85e97d35ea13b27a48366642b0dbc5cbae031397b",
+      "bytes": 113772,
+      "gitBlobSha": "1dbafa56d56e49f1c719ccc86675bb95675bd7e0"
+    }
+  ],
+  "coreSha256": "01007224e6ee788ecf7cb94727708be2f4680d1d28e960fc9f4df7e3488c83a1",
+  "cacheEntries": 403,
+  "cacheSuffix": "527114a31e5f11e3",
+  "previousCacheEntries": 367,
+  "previousCacheBytes": 34373520,
+  "cacheBytes": 34276981
+}
