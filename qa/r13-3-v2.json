@@ -1,0 +1,713 @@
+{
+  "source": "09fee070f01c467371d3dfa67d16a325f99fcfcc",
+  "stage": "R13.3b Unified Cards V2",
+  "run": 48502698332,
+  "job": 149000696153,
+  "artifact": 16380896773,
+  "conclusion": "success",
+  "checks": [
+    {
+      "test": "item-v2",
+      "pass": true,
+      "doc": 1320,
+      "count": 12,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl",
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "mistlynx",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "ironboar",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "iceowl",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "starbat",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "griffin",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "titan",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "seraph",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "cerberus",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "wyrm",
+          "rank": 6,
+          "marks": 6
+        }
+      ],
+      "buttons": [],
+      "mini": [
+        41.912445068359375,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.9124755859375,
+        49.572265625,
+        41.9124755859375,
+        49.572265625,
+        41.912353515625,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.9124755859375,
+        49.572265625,
+        41.9124755859375,
+        49.572265625,
+        41.912353515625,
+        49.572265625
+      ]
+    },
+    {
+      "test": "before-after-v2",
+      "pass": true,
+      "doc": 1120,
+      "count": 3,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        }
+      ],
+      "buttons": [],
+      "mini": []
+    },
+    {
+      "test": "book-v2",
+      "pass": true,
+      "doc": 1320,
+      "count": 12,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl",
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "mistlynx",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "ironboar",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "iceowl",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "starbat",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "griffin",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "titan",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "seraph",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "cerberus",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "wyrm",
+          "rank": 6,
+          "marks": 6
+        }
+      ],
+      "buttons": [],
+      "mini": []
+    },
+    {
+      "test": "book-320-p1",
+      "pass": true,
+      "doc": 320,
+      "count": 6,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "mistlynx",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "ironboar",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "iceowl",
+          "rank": 3,
+          "marks": 3
+        }
+      ],
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mini": []
+    },
+    {
+      "test": "book-320-p2",
+      "pass": true,
+      "doc": 320,
+      "count": 6,
+      "ids": [
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "starbat",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "griffin",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "titan",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "seraph",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "cerberus",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "wyrm",
+          "rank": 6,
+          "marks": 6
+        }
+      ],
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mini": []
+    },
+    {
+      "test": "book-393-p1",
+      "pass": true,
+      "doc": 393,
+      "count": 6,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "mistlynx",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "ironboar",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "iceowl",
+          "rank": 3,
+          "marks": 3
+        }
+      ],
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mini": []
+    },
+    {
+      "test": "book-393-p2",
+      "pass": true,
+      "doc": 393,
+      "count": 6,
+      "ids": [
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "starbat",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "griffin",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "titan",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "seraph",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "cerberus",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "wyrm",
+          "rank": 6,
+          "marks": 6
+        }
+      ],
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mini": []
+    },
+    {
+      "test": "book-430-p1",
+      "pass": true,
+      "doc": 430,
+      "count": 6,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "mistlynx",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "ironboar",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "iceowl",
+          "rank": 3,
+          "marks": 3
+        }
+      ],
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mini": []
+    },
+    {
+      "test": "book-430-p2",
+      "pass": true,
+      "doc": 430,
+      "count": 6,
+      "ids": [
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "starbat",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "griffin",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "titan",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "seraph",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "cerberus",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "wyrm",
+          "rank": 6,
+          "marks": 6
+        }
+      ],
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mini": []
+    },
+    {
+      "test": "items-393",
+      "pass": true,
+      "doc": 393,
+      "count": 12,
+      "ids": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl",
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "broken": [],
+      "overflow": [],
+      "marks": [
+        {
+          "id": "wolf",
+          "rank": 1,
+          "marks": 1
+        },
+        {
+          "id": "skel",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "fairy",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "mistlynx",
+          "rank": 2,
+          "marks": 2
+        },
+        {
+          "id": "ironboar",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "iceowl",
+          "rank": 3,
+          "marks": 3
+        },
+        {
+          "id": "starbat",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "griffin",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "titan",
+          "rank": 4,
+          "marks": 4
+        },
+        {
+          "id": "seraph",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "cerberus",
+          "rank": 5,
+          "marks": 5
+        },
+        {
+          "id": "wyrm",
+          "rank": 6,
+          "marks": 6
+        }
+      ],
+      "buttons": [],
+      "mini": [
+        41.91244125366211,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.91241455078125,
+        49.572265625,
+        41.91244125366211,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.91241455078125,
+        49.572265625,
+        41.91244125366211,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.91241455078125,
+        49.572265625,
+        41.91244125366211,
+        49.572265625,
+        41.912445068359375,
+        49.572265625,
+        41.91241455078125,
+        49.572265625
+      ]
+    }
+  ],
+  "mainHead": "728b434680137dc57026b869b29f85bd47d92dd4",
+  "changedPaths": [
+    ".github/workflows/r13-3-pilot.yml",
+    "ROADMAP_R12_R15.md",
+    "design/R13_3A_PET_CARD_PILOT_V1.md",
+    "design/r13-3/before-after-v2.html",
+    "design/r13-3/item-v2.html",
+    "design/r13-3/make-item-pilot.py",
+    "design/r13-3/pilot-v2.html",
+    "design/r13-3/pilot.html",
+    "design/r13-3/registry-v2.json",
+    "design/r13-3/registry.json",
+    "qa/r13-3-pilot.cjs",
+    "qa/r13-3-pilot.json",
+    "qa/r13-3-v2.cjs"
+  ],
+  "limits": [
+    "Isolated Chromium prototype, not integrated in game or physically tested on iPhone.",
+    "Miniature rotated bounding box 49.57px, nominal sample 48px; final optimized exports pending approval.",
+    "No new images generated; all source PNGs preserved."
+  ]
+}
