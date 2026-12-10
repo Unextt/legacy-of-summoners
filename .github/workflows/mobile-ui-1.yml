@@ -1,0 +1,29 @@
+name: MOBILE UI 1 inventory and stable sheets
+on:
+  push:
+    branches: [dev/battle-vfx]
+    paths: ['qa/mobile-ui-1.cjs','.github/workflows/mobile-ui-1.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/mobile-ui-1.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-ui-1-${{ matrix.engine }}
+          path: qa-artifacts/
+          retention-days: 7
