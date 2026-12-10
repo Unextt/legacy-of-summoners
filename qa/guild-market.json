@@ -1,0 +1,183 @@
+{
+  "base": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "game": "4aa9325542f94b71b0f1d8970c2ac3f27686c95c",
+  "tested": "7a490ef42996da58556e5220cd8f1c01b58c9d14",
+  "branch": "codex/guild-market-hunt",
+  "engine": {
+    "command": "node qa/guild-market.cjs",
+    "passed": [
+      "previous V9 saves and unrelated combat remain compatible",
+      "wolf contract requires a new drop and pays once through a reload",
+      "interrupt is tied to the same guard fight and a real heavy attack",
+      "crypt clears with potions are rejected; a clean run qualifies",
+      "buyers prevent repeated and stale sales; current order pays exact gold",
+      "pet cue follows a valid cast and expires in simulation time",
+      "offline hunting credits an eligible wolf drop"
+    ]
+  },
+  "chromium": {
+    "command": "QA_CHROMIUM_PATH=/usr/bin/chromium node qa/r13-3c-browser.cjs --guild chromium",
+    "checks": [
+      {
+        "name": "integrity and unchanged art",
+        "pass": true,
+        "detail": {
+          "files": 367,
+          "unchanged": 366,
+          "coreHash": "e72b8326f8d34956c05ebf3ff32707e1d6e5cc9bf63851d37aefbd9725107c85",
+          "html": {
+            "path": "summoners-v010c-demo.html",
+            "sha256": "ec748a28beaad844153d2c5259ea3eaf9185a9c6f7ffc8f8ccaf034e080b2822",
+            "bytes": 667576
+          },
+          "suffix": "1226662797b080df"
+        }
+      },
+      {
+        "name": "320 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "contracts": 3,
+          "orders": 3,
+          "dropAndClaim": true,
+          "salePersists": true,
+          "interruptAndPetCue": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "393 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "contracts": 3,
+          "orders": 3,
+          "dropAndClaim": true,
+          "salePersists": true,
+          "interruptAndPetCue": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "430 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "contracts": 3,
+          "orders": 3,
+          "dropAndClaim": true,
+          "salePersists": true,
+          "interruptAndPetCue": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "actual service worker activation, 367 resources, offline restart and saved state",
+        "pass": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "sameSave": true,
+          "active": "activated",
+          "standaloneManifest": true,
+          "physicalIosInstall": false,
+          "method": "origin connection terminated; no Playwright offline emulation",
+          "blockedRequests": 1
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "command": "node qa/r13-3c-browser.cjs --guild webkit",
+    "run": 48515220935,
+    "job": 149043429659,
+    "artifacts": [
+      {
+        "id": 16388745967,
+        "name": "r13-3c-dev2-webkit",
+        "expires_at": "2026-12-17T09:32:06Z"
+      }
+    ],
+    "checks": [
+      {
+        "name": "integrity and unchanged art",
+        "pass": true,
+        "detail": {
+          "files": 367,
+          "unchanged": 366,
+          "coreHash": "e72b8326f8d34956c05ebf3ff32707e1d6e5cc9bf63851d37aefbd9725107c85",
+          "html": {
+            "path": "summoners-v010c-demo.html",
+            "sha256": "ec748a28beaad844153d2c5259ea3eaf9185a9c6f7ffc8f8ccaf034e080b2822",
+            "bytes": 667576
+          },
+          "suffix": "1226662797b080df"
+        }
+      },
+      {
+        "name": "320 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "contracts": 3,
+          "orders": 3,
+          "dropAndClaim": true,
+          "salePersists": true,
+          "interruptAndPetCue": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "393 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "contracts": 3,
+          "orders": 3,
+          "dropAndClaim": true,
+          "salePersists": true,
+          "interruptAndPetCue": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "430 guild, market, hunt and battle cues",
+        "pass": true,
+        "detail": {
+          "contracts": 3,
+          "orders": 3,
+          "dropAndClaim": true,
+          "salePersists": true,
+          "interruptAndPetCue": true,
+          "zoneArt": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "name": "actual service worker activation, 367 resources, offline restart and saved state",
+        "pass": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "sameSave": true,
+          "active": "activated",
+          "standaloneManifest": true,
+          "physicalIosInstall": false,
+          "method": "origin connection terminated; no Playwright offline emulation",
+          "blockedRequests": 11
+        }
+      }
+    ]
+  },
+  "earlierWebKitRun": {
+    "run": 48514969544,
+    "passed": 2,
+    "failed": 3,
+    "fix": "Тест проверяет фактический фон и декодирует исходный файл без разбора строки CSS. Игровые файлы в прогонах одинаковы."
+  },
+  "limitations": [
+    "Проверены синтетические сохранения. Физический iPhone не проверялся.",
+    "Награды и цены нового функционала подлежат оценке владельцем."
+  ]
+}
