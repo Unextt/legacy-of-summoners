@@ -1,0 +1,159 @@
+{
+  "source": "71d86943c3acddd97db1c8b4fac26e781e4257be",
+  "mode": "all12-auto",
+  "counts": [
+    540,
+    540
+  ],
+  "checks": [
+    1080,
+    1080
+  ],
+  "identical": true,
+  "summary": [
+    {
+      "key": "150|wolf|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 169,
+      "potions": 169,
+      "timeouts": 0
+    },
+    {
+      "key": "150|skel|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 95,
+      "potions": 95,
+      "timeouts": 0
+    },
+    {
+      "key": "150|fairy|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 75,
+      "potions": 75,
+      "timeouts": 0
+    },
+    {
+      "key": "150|mistlynx|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 164,
+      "potions": 164,
+      "timeouts": 0
+    },
+    {
+      "key": "150|ironboar|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 81,
+      "potions": 81,
+      "timeouts": 0
+    },
+    {
+      "key": "150|iceowl|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 65,
+      "potions": 65,
+      "timeouts": 0
+    },
+    {
+      "key": "150|starbat|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 146,
+      "potions": 146,
+      "timeouts": 0
+    },
+    {
+      "key": "150|griffin|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 143,
+      "potions": 143,
+      "timeouts": 0
+    },
+    {
+      "key": "150|titan|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 75,
+      "potions": 75,
+      "timeouts": 0
+    },
+    {
+      "key": "150|seraph|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 60,
+      "potions": 60,
+      "timeouts": 0
+    },
+    {
+      "key": "150|cerberus|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 126,
+      "potions": 126,
+      "timeouts": 0
+    },
+    {
+      "key": "150|wyrm|basic|eternalking|auto",
+      "n": 45,
+      "baseWins": 45,
+      "wins": 45,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 122,
+      "potions": 122,
+      "timeouts": 0
+    }
+  ]
+}
