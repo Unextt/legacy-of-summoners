@@ -216,7 +216,14 @@
         "3": "Сложный сияющий нимб и торжественное одеяние, сохранить четыре основных крыла и глаз"
       },
       "crop": "Нимб, закрытое лицо и корни крыльев",
-      "approval": "pending"
+      "approval": "owner approved atlas V1; derivatives exported; provisional card frame and visual review pending",
+      "artifact": {
+        "originalFileId": "file_00000000d91881f59e335a970529f38e",
+        "packageFileId": "file_00000000bf9481f5aff265ef3c572e2e",
+        "originalSha256": "6837dd8ed653c60ed6656d765c99b95e1c2d2c78bd0c06e317527c10b2926e25",
+        "packageSha256": "85d622e2edd2e9905da0de8e83baa96a3bd4cb42f9c5b5e3592e7ac91bd27275",
+        "storage": "conversation artifacts; not runtime integrated"
+      }
     },
     {
       "id": "cerberus",
