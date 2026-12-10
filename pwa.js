@@ -42,7 +42,9 @@
       watch(reg.installing);reg.addEventListener('updatefound',()=>{watch(reg.installing);inspect(reg);});
       navigator.serviceWorker.addEventListener('controllerchange',()=>inspect(reg));
       await inspect(reg);
-      if(matches&&navigator.onLine)reg.update().catch(()=>{});
+      // navigator.onLine can be true even when the origin is unreachable.
+      // Only the launcher checks for updates, after an uncached HEAD probe.
+      if(status&&matches&&navigator.onLine){try{const probe=await fetch(expected,{method:'HEAD',cache:'no-store',credentials:'same-origin'});if(probe.ok)await reg.update();}catch{} }
     }catch{show('Не удалось установить офлайн-кэш. Проверьте HTTPS и интернет.',true);}
   }
   if(retry)retry.addEventListener('click',async()=>{if(registration?.active&&!registration.installing&&!registration.waiting){await inspect(registration,true);}else location.reload();});
