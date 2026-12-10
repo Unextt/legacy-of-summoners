@@ -1,0 +1,18 @@
+name: DEV-2 effects and regeneration
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev2-effects.cjs', '.github/workflows/dev2-effects.yml']
+permissions:
+  contents: read
+jobs:
+  effects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev2-effects.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-effects-results
+          path: dev2-effects-results.json
