@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "RC1 technical acceptance open; WebKit rollback not reached, intermittent offline reopen requires diagnostic",
+  "status": "RC1 automated technical acceptance complete; physical device and publication approval pending",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -85,7 +85,7 @@
       "full bag stop, reserved loot persists and claimed once",
       "same-origin main→RC→main worker update while old tab retained, actual offline reload, synthetic export/import"
     ],
-    "ci": "PWA-only retry pending",
+    "ci": "PASS across targeted scenarios",
     "physicalDevice": "owner acceptance pending",
     "dev2": {
       "stage": "V0.13 RC1 DEV-2",
@@ -440,6 +440,55 @@
       "failure": "line 24:295 page.waitForFunction 30s timeout after offline launcher cache ready and game link click; rollback not reached",
       "rootCause": "not established; rAF polling and inconsistent WebKit page state are hypotheses, not proof",
       "next": "independent real RC→main rollback/export/import, plus targeted offline reopen diagnostic due to latest timeout; Node polling records state/storage/controller/errors; no full forward cycle repeated",
+      "runtimeChanged": false
+    },
+    "final": {
+      "run": 48594183425,
+      "job": 149322057817,
+      "artifact": 16427059609,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "independent RC-to-main real worker rollback and actual synthetic export/import",
+          "pass": true,
+          "detail": {
+            "initial": "frozen RC",
+            "oldCount": 367,
+            "newCount": 403,
+            "waitingDualCaches": true,
+            "oldClientStable": true,
+            "rollbackCache": true,
+            "actualExportImport": true,
+            "mainReload": true,
+            "protectedFields": 56,
+            "scope": "independent RC-to-main scenario, no forced offline in rollback session",
+            "productionPublished": false
+          }
+        },
+        {
+          "name": "RC offline reopen diagnostic",
+          "pass": true,
+          "detail": {
+            "cache": 403,
+            "offlineOriginBlocked": true,
+            "blockedRequests": 8,
+            "protectedFields": 56,
+            "diagnostics": {
+              "url": "http://127.0.0.1:45499/summoners-v010c-demo.html",
+              "ready": "interactive",
+              "gameType": "object",
+              "stateType": "object",
+              "hasState": true,
+              "hasSave": true,
+              "saveLength": 5972,
+              "storageError": null,
+              "body": "\nRC1 synthetic · 150 ур.\nНочные ·  Страж · JLv 50\nПараметры\n 154826\n 417\n 1337\nHP\n4204 / 4204\nMP\n1546 / 1546\nEXP\nMAX\n Выносл.\n100/100\nJP 284537\n+20% EXP и JP\nОхота\nГорода\nПодземелья\nКарты боссов\nОхота"
+            },
+            "scope": "independent RC offline restart; retest necessary because previous CI timed out"
+          }
+        }
+      ],
+      "scope": "Separate WebKit rollback and offline restart contexts; combined same-session offline-to-rollback remains unverified. Earlier intermittent timeouts not proven fixed on physical device.",
       "runtimeChanged": false
     }
   }
