@@ -1,0 +1,164 @@
+{
+  "stage": "R13.4b mistlynx V1",
+  "id": "mistlynx",
+  "source_enemy": "mistwolf",
+  "art_status": "owner approved atlas; exports prepared from same source",
+  "atlas": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "split_x": [
+      0,
+      661,
+      1383,
+      2172
+    ],
+    "alpha_bboxes_threshold16": [
+      [
+        29,
+        161,
+        646,
+        644
+      ],
+      [
+        677,
+        79,
+        1368,
+        655
+      ],
+      [
+        1399,
+        16,
+        2165,
+        673
+      ]
+    ]
+  },
+  "exports": [
+    {
+      "name": "mistlynx_atlas_V1.png",
+      "bytes": 1931220,
+      "sha256": "a831beee95063c935e892f85db8462c38069a6a9c85cf7259cf622333dc87fb2",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_book.webp",
+      "bytes": 27334,
+      "sha256": "a95a0b58a49255dae51b9c19f2d3ac459a2d74688e473fb1d528ff14cbf2c552",
+      "size": [
+        192,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_icon_s1.webp",
+      "bytes": 7336,
+      "sha256": "0302231670ca3324e4aa94354269dbe31a051c9bc9ca7311cd7b945d8a652bfc",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_icon_s2.webp",
+      "bytes": 8172,
+      "sha256": "2472b8b8b4f8fb85691021975a0898020769d96c70a5fbf3a36a9fd4cc074d2d",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_icon_s3.webp",
+      "bytes": 8816,
+      "sha256": "d004cb94365bf1c03cc29af2e151df9ebc4e0477c2a71e5256d3aac580f88016",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_item.webp",
+      "bytes": 28506,
+      "sha256": "dd7c43e547f3ae93be96acfaac7fd9837dff66156371c1af0a386d4daf4a19ca",
+      "size": [
+        192,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_s1.webp",
+      "bytes": 54806,
+      "sha256": "c21dfd0214eead29887733f7da73bfb7d51fa2ca91ce4d7fcc9fdd362bb7d051",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_s2.webp",
+      "bytes": 72418,
+      "sha256": "653dd679dab332f575e8546310e9229265b501adefdd8be49954bacd58869b3b",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mistlynx_s3.webp",
+      "bytes": 104620,
+      "sha256": "957ada08e6a24d2f3a4c19141da22b1a005a3b5f5461111ce3c9bd0795c9f09e",
+      "size": [
+        320,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ],
+  "artifact": {
+    "originalFileId": "file_00000000027081f5ae25d223af75154b",
+    "packageFileId": "file_00000000a8ac81f5acb0c2518a364282"
+  },
+  "checks": "RGBA decode, SHA-256, three separate alpha silhouettes, manual split along actual empty columns; card composition derived from same E1; green accent for uncommon; no gameplay integration",
+  "limitations": "binary exports stored in conversation archive, not repository; device and runtime tests not run; 2/12 atlas approvals; final derivative visual review pending"
+}

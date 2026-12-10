@@ -78,7 +78,12 @@
         "3": "Развитая дымовая грива и когти, всё ещё четыре лапы и волчий силуэт"
       },
       "crop": "Морда с характерными дымовыми гребнями",
-      "approval": "pending"
+      "approval": "owner approved atlas V1; derivatives exported, pending visual review",
+      "artifact": {
+        "originalFileId": "file_00000000027081f5ae25d223af75154b",
+        "packageFileId": "file_00000000a8ac81f5acb0c2518a364282",
+        "originalSha256": "a831beee95063c935e892f85db8462c38069a6a9c85cf7259cf622333dc87fb2"
+      }
     },
     {
       "id": "ironboar",
@@ -95,10 +100,10 @@
         "3": "Элитный массивный конструкт, выразительный многослойный панцирь и гребень, тёплый свет в швах; без смены формы"
       },
       "crop": "Морда, янтарный глаз, передняя часть стальных пластин",
-      "approval": "owner approved evolution atlas V1; derived card/icon template pending review",
+      "approval": "owner approved atlas V1 and derivative card/icon template",
       "artifact": {
-        "originalFileId": "file_00000000975881f5a07fcf233561ca15",
-        "packageFileId": "file_00000000240c81f5be627da6aa38d44e",
+        "originalFileId": "file_0000000037e881f59541daf6a811e255",
+        "packageFileId": "file_0000000077b081f59627282611657a4b",
         "originalSha256": "560691193d9f968f82e261d2d0d81913105e820500ae8d5f510ca571969cdb5a"
       }
     },
