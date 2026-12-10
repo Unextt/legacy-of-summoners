@@ -1,0 +1,105 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 108,
+  "rows": [
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "path": "mage",
+      "hit": 92,
+      "hitAfter": 92,
+      "accuracy": 0,
+      "castSpeed": 8
+    },
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "path": "warrior",
+      "hit": 92,
+      "hitAfter": 96,
+      "accuracy": 4,
+      "castSpeed": 0
+    },
+    {
+      "pet": "starbat",
+      "race": "shadow",
+      "path": "summoner",
+      "hit": 92,
+      "hitAfter": 96,
+      "accuracy": 4,
+      "castSpeed": 0
+    },
+    {
+      "pet": "titan",
+      "race": "shadow",
+      "auto": 410,
+      "manual": 452
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "path": "mage",
+      "hit": 92,
+      "hitAfter": 92,
+      "accuracy": 0,
+      "castSpeed": 8
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "path": "warrior",
+      "hit": 92,
+      "hitAfter": 96,
+      "accuracy": 4,
+      "castSpeed": 0
+    },
+    {
+      "pet": "starbat",
+      "race": "dawn",
+      "path": "summoner",
+      "hit": 92,
+      "hitAfter": 96,
+      "accuracy": 4,
+      "castSpeed": 0
+    },
+    {
+      "pet": "titan",
+      "race": "dawn",
+      "auto": 451,
+      "manual": 497
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "path": "mage",
+      "hit": 92,
+      "hitAfter": 92,
+      "accuracy": 0,
+      "castSpeed": 8
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "path": "warrior",
+      "hit": 92,
+      "hitAfter": 96,
+      "accuracy": 4,
+      "castSpeed": 0
+    },
+    {
+      "pet": "starbat",
+      "race": "wild",
+      "path": "summoner",
+      "hit": 92,
+      "hitAfter": 96,
+      "accuracy": 4,
+      "castSpeed": 0
+    },
+    {
+      "pet": "titan",
+      "race": "wild",
+      "auto": 410,
+      "manual": 452
+    }
+  ]
+}
