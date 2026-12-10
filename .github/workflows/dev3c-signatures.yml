@@ -1,0 +1,18 @@
+name: DEV-3c targeted signature skill checks
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3c-signatures.cjs', '.github/workflows/dev3c-signatures.yml']
+permissions:
+  contents: read
+jobs:
+  signatures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3c-signatures.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3c-signatures
+          path: dev3c-signatures.json
