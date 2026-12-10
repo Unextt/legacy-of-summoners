@@ -1,0 +1,350 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "baselineReports": [
+    "qa/r13-2c-farm.json",
+    "qa/r13-2c-farm2.json"
+  ],
+  "pairs": 12,
+  "sessions": 24,
+  "fullSessions": 8,
+  "identical": true,
+  "checks": 108,
+  "rows": [
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "wild"
+      },
+      "pet": "seraph",
+      "online": {
+        "sec": 7200,
+        "kills": 367,
+        "gold": 488096,
+        "jp": 212958,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 7200,
+        "kills": 367,
+        "gold": 488096,
+        "jp": 212958,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "wild"
+      },
+      "pet": "cerberus",
+      "online": {
+        "sec": 1292,
+        "kills": 92,
+        "gold": 116096,
+        "jp": 55108,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 1292,
+        "kills": 92,
+        "gold": 116096,
+        "jp": 55108,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "wild"
+      },
+      "pet": "wyrm",
+      "online": {
+        "sec": 1424,
+        "kills": 107,
+        "gold": 138016,
+        "jp": 63718,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 1424,
+        "kills": 107,
+        "gold": 138016,
+        "jp": 63718,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "pet": "seraph",
+      "online": {
+        "sec": 7200,
+        "kills": 381,
+        "gold": 480928,
+        "jp": 220994,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 7200,
+        "kills": 381,
+        "gold": 480928,
+        "jp": 220994,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "pet": "cerberus",
+      "online": {
+        "sec": 2346.75,
+        "kills": 192,
+        "gold": 244496,
+        "jp": 112508,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 2346.75,
+        "kills": 192,
+        "gold": 244496,
+        "jp": 112508,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "pet": "wyrm",
+      "online": {
+        "sec": 2211,
+        "kills": 192,
+        "gold": 214496,
+        "jp": 112508,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 2211,
+        "kills": 192,
+        "gold": 214496,
+        "jp": 112508,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "pet": "seraph",
+      "online": {
+        "sec": 7200,
+        "kills": 336,
+        "gold": 414368,
+        "jp": 195164,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 7200,
+        "kills": 336,
+        "gold": 414368,
+        "jp": 195164,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "pet": "cerberus",
+      "online": {
+        "sec": 1453.5,
+        "kills": 97,
+        "gold": 113536,
+        "jp": 57978,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 1453.5,
+        "kills": 97,
+        "gold": 113536,
+        "jp": 57978,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "wild"
+      },
+      "pet": "wyrm",
+      "online": {
+        "sec": 1257.5,
+        "kills": 90,
+        "gold": 129120,
+        "jp": 53960,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 1257.5,
+        "kills": 90,
+        "gold": 129120,
+        "jp": 53960,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "wild"
+      },
+      "pet": "seraph",
+      "online": {
+        "sec": 7200,
+        "kills": 356,
+        "gold": 439328,
+        "jp": 206644,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 7200,
+        "kills": 356,
+        "gold": 439328,
+        "jp": 206644,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "wild"
+      },
+      "pet": "cerberus",
+      "online": {
+        "sec": 1789,
+        "kills": 119,
+        "gold": 159872,
+        "jp": 70606,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 1789,
+        "kills": 119,
+        "gold": 159872,
+        "jp": 70606,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    },
+    {
+      "profile": {
+        "path": "warrior",
+        "spec": "ranger",
+        "race": "wild"
+      },
+      "pet": "wyrm",
+      "online": {
+        "sec": 1287.5,
+        "kills": 93,
+        "gold": 112384,
+        "jp": 55682,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      },
+      "offline": {
+        "sec": 1287.5,
+        "kills": 93,
+        "gold": 112384,
+        "jp": 55682,
+        "xp": 0,
+        "lv": 150,
+        "petXp": 0,
+        "pending": false
+      }
+    }
+  ]
+}
