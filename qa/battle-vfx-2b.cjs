@@ -5,7 +5,7 @@ const engine=process.argv[2]||'chromium',out=path.resolve('qa-artifacts',engine)
 const ctx=await browser.newContext({viewport:{width,height:852},deviceScaleFactor:1,offline:engine==='chromium'});await ctx.route(/^https?:\/\//,r=>r.abort('internetdisconnected'));const p=await ctx.newPage(),errors=[],network=[];p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
 await p.goto(pathToFileURL(path.join(out,'BATTLE_VFX_2b_V02.html')).href);
 await p.locator('.combat-panel img').evaluateAll(imgs=>Promise.all(imgs.map(x=>x.decode())));
-const geometry=()=>p.evaluate(()=>[...document.querySelectorAll('.combat-panel,[data-vfx],.battle-skill-bar,.pet-tools')].map(x=>{const r=x.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
+const geometry=()=>p.evaluate(()=>[...document.querySelectorAll('.combat-panel,[data-vfx],.battle-skill-bar,.pet-tools')].map(x=>{const r=x.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}));
 const before=await geometry();
 const layout=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,controls:[...document.querySelectorAll('[data-demo]')].map(x=>x.getBoundingClientRect().height),portraits:[...document.querySelectorAll('[data-vfx]')].map(x=>x.getBoundingClientRect().width),images:[...document.querySelectorAll('.combat-panel img')].map(i=>i.naturalWidth)}));
 assert.equal(layout.overflow,false);assert(layout.controls.every(x=>x>=44));assert(layout.images.every(x=>x>0));assert.equal(layout.portraits.length,2);assert.equal(network.length,0);rows.push({width,check:'actual combat DOM, images, layout',pass:true,layout});
