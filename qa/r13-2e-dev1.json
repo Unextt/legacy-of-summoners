@@ -1,0 +1,875 @@
+{
+  "source": "f8cbcb450ba018d924797e72157e73c951f3270f",
+  "version": "R13-V0.13-dev-2e1",
+  "compiledInline": 3,
+  "compiledExternal": 2,
+  "systems": {
+    "progression": [],
+    "dungeons": [],
+    "bosses": [],
+    "economy": [
+      {
+        "checks": 168,
+        "market": true,
+        "warehouse": true
+      }
+    ],
+    "saves": [
+      {
+        "spec": "chaos",
+        "roundTrip": true
+      },
+      {
+        "spec": "oracle",
+        "roundTrip": true
+      },
+      {
+        "spec": "pyro",
+        "roundTrip": true
+      },
+      {
+        "spec": "frostseer",
+        "roundTrip": true
+      },
+      {
+        "spec": "bloodsage",
+        "roundTrip": true
+      },
+      {
+        "spec": "guardian",
+        "roundTrip": true
+      },
+      {
+        "spec": "ravager",
+        "roundTrip": true
+      },
+      {
+        "spec": "assassin",
+        "roundTrip": true
+      },
+      {
+        "spec": "templar",
+        "roundTrip": true
+      },
+      {
+        "spec": "ranger",
+        "roundTrip": true
+      },
+      {
+        "spec": "beast",
+        "roundTrip": true
+      },
+      {
+        "spec": "spirit",
+        "roundTrip": true
+      },
+      {
+        "spec": "dragonmaster",
+        "roundTrip": true
+      },
+      {
+        "spec": "wardenpet",
+        "roundTrip": true
+      },
+      {
+        "spec": "soulbinder",
+        "roundTrip": true
+      },
+      {
+        "version": 1,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 2,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 3,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 4,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 5,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 6,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 7,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 8,
+        "synthetic": true,
+        "accepted": true
+      },
+      {
+        "version": 9,
+        "synthetic": true,
+        "accepted": true
+      }
+    ],
+    "farm": [
+      {
+        "spec": "chaos",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 16,
+        "gold": 17408,
+        "jp": 11024,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 768,
+        "potions": 1,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "oracle",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 13,
+        "gold": 14144,
+        "jp": 8957,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 624,
+        "potions": 4,
+        "gear": 1,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "pyro",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 14,
+        "gold": 15232,
+        "jp": 9646,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 672,
+        "potions": 4,
+        "gear": 1,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "frostseer",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 14,
+        "gold": 15232,
+        "jp": 9646,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 672,
+        "potions": 4,
+        "gear": 1,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "bloodsage",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 13,
+        "gold": 14144,
+        "jp": 8957,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 624,
+        "potions": 2,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "guardian",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 14,
+        "gold": 15232,
+        "jp": 9646,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 672,
+        "potions": 3,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "ravager",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 15,
+        "gold": 16320,
+        "jp": 10335,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 720,
+        "potions": 2,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "assassin",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 13,
+        "gold": 14144,
+        "jp": 8957,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 624,
+        "potions": 3,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "templar",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 13,
+        "gold": 14144,
+        "jp": 8957,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 624,
+        "potions": 2,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "ranger",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 14,
+        "gold": 15232,
+        "jp": 9646,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 672,
+        "potions": 3,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "beast",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 14,
+        "gold": 15232,
+        "jp": 9646,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 672,
+        "potions": 2,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "spirit",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 12,
+        "gold": 13056,
+        "jp": 8268,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 576,
+        "potions": 2,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "dragonmaster",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 14,
+        "gold": 15232,
+        "jp": 9646,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 672,
+        "potions": 1,
+        "gear": 1,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "wardenpet",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 13,
+        "gold": 14144,
+        "jp": 8957,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 624,
+        "potions": 3,
+        "gear": 0,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      },
+      {
+        "spec": "soulbinder",
+        "elapsed": 120,
+        "simulated": 120,
+        "tradeSeconds": 120,
+        "reason": "Лимит времени",
+        "kills": 13,
+        "gold": 14144,
+        "jp": 8957,
+        "xp": 0,
+        "levels": 0,
+        "crystals": 3,
+        "souls": 624,
+        "potions": 4,
+        "gear": 2,
+        "cards": 0,
+        "market": 0,
+        "sold": 0,
+        "farmLevels": 0,
+        "farmXpDelta": 0,
+        "farmMinutes": 0
+      }
+    ]
+  },
+  "direct": {
+    "checks": 529,
+    "rows": [
+      {
+        "kind": "toggle",
+        "pet": "wolf",
+        "race": "shadow",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "skel",
+        "race": "shadow",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "fairy",
+        "race": "shadow",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "mistlynx",
+        "race": "shadow",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "ironboar",
+        "race": "shadow",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "iceowl",
+        "race": "shadow",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "starbat",
+        "race": "shadow",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "griffin",
+        "race": "shadow",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "titan",
+        "race": "shadow",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "seraph",
+        "race": "shadow",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "cerberus",
+        "race": "shadow",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "wyrm",
+        "race": "shadow",
+        "cd": 9
+      },
+      {
+        "kind": "retreat",
+        "race": "shadow"
+      },
+      {
+        "kind": "load",
+        "race": "shadow"
+      },
+      {
+        "kind": "defeat",
+        "race": "shadow"
+      },
+      {
+        "kind": "otherKill",
+        "race": "shadow"
+      },
+      {
+        "kind": "lethal",
+        "race": "shadow",
+        "threshold": 1
+      },
+      {
+        "kind": "lethal",
+        "race": "shadow",
+        "threshold": 1316
+      },
+      {
+        "kind": "lethal",
+        "race": "shadow",
+        "threshold": 2105
+      },
+      {
+        "kind": "fraction",
+        "race": "shadow",
+        "damage": 2416
+      },
+      {
+        "kind": "toggle",
+        "pet": "wolf",
+        "race": "dawn",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "skel",
+        "race": "dawn",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "fairy",
+        "race": "dawn",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "mistlynx",
+        "race": "dawn",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "ironboar",
+        "race": "dawn",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "iceowl",
+        "race": "dawn",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "starbat",
+        "race": "dawn",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "griffin",
+        "race": "dawn",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "titan",
+        "race": "dawn",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "seraph",
+        "race": "dawn",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "cerberus",
+        "race": "dawn",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "wyrm",
+        "race": "dawn",
+        "cd": 9
+      },
+      {
+        "kind": "retreat",
+        "race": "dawn"
+      },
+      {
+        "kind": "load",
+        "race": "dawn"
+      },
+      {
+        "kind": "defeat",
+        "race": "dawn"
+      },
+      {
+        "kind": "otherKill",
+        "race": "dawn"
+      },
+      {
+        "kind": "lethal",
+        "race": "dawn",
+        "threshold": 1
+      },
+      {
+        "kind": "lethal",
+        "race": "dawn",
+        "threshold": 1316
+      },
+      {
+        "kind": "lethal",
+        "race": "dawn",
+        "threshold": 2105
+      },
+      {
+        "kind": "fraction",
+        "race": "dawn",
+        "damage": 2416
+      },
+      {
+        "kind": "toggle",
+        "pet": "wolf",
+        "race": "wild",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "skel",
+        "race": "wild",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "fairy",
+        "race": "wild",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "mistlynx",
+        "race": "wild",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "ironboar",
+        "race": "wild",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "iceowl",
+        "race": "wild",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "starbat",
+        "race": "wild",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "griffin",
+        "race": "wild",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "titan",
+        "race": "wild",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "seraph",
+        "race": "wild",
+        "cd": 8
+      },
+      {
+        "kind": "toggle",
+        "pet": "cerberus",
+        "race": "wild",
+        "cd": 6
+      },
+      {
+        "kind": "toggle",
+        "pet": "wyrm",
+        "race": "wild",
+        "cd": 9
+      },
+      {
+        "kind": "retreat",
+        "race": "wild"
+      },
+      {
+        "kind": "load",
+        "race": "wild"
+      },
+      {
+        "kind": "defeat",
+        "race": "wild"
+      },
+      {
+        "kind": "otherKill",
+        "race": "wild"
+      },
+      {
+        "kind": "lethal",
+        "race": "wild",
+        "threshold": 1
+      },
+      {
+        "kind": "lethal",
+        "race": "wild",
+        "threshold": 1316
+      },
+      {
+        "kind": "lethal",
+        "race": "wild",
+        "threshold": 2105
+      },
+      {
+        "kind": "fraction",
+        "race": "wild",
+        "damage": 2631
+      }
+    ]
+  },
+  "checked": [
+    {
+      "id": "wolf",
+      "skill": "Кровавый укус",
+      "raw": 9.9,
+      "description": "Наносит удар и вызывает кровотечение на 4 с. Исходный эффект (авто): Удар 11.00 до защиты и крита; кровотечение 4 с, 2 урона за каждую секунду кровотечения."
+    },
+    {
+      "id": "skel",
+      "skill": "Костяной заслон",
+      "raw": 15.400000000000002,
+      "description": "Авто: Создаёт щит на 5 с, когда здоровье героя ниже 70%. Ручной: Создаёт щит на 5 с. Исходный эффект (авто): Щит до 18.00 ед. прочности на 5 с. Обновляет, но не суммирует щит."
+    },
+    {
+      "id": "fairy",
+      "skill": "Лунное исцеление",
+      "raw": 18.700000000000003,
+      "description": "Авто: Восстанавливает здоровье героя, если оно ниже 70%. Ручной: Восстанавливает здоровье героя. Исходный эффект (авто): Лечит до 19.00 здоровья, не выше максимума."
+    },
+    {
+      "id": "mistlynx",
+      "skill": "Засада",
+      "raw": 40.7,
+      "description": "Авто: Удар и кровотечение на 4 с. Шанс попадания героя повышается на 8 процентных пунктов на 4 с. Ручной: Удар и кровотечение на 4 с. Шанс попадания героя повышается на 8 процентных пунктов на 4 с. Не сокращает действующее кровотечение. Исходный эффект (авто): Удар 41.80 до защиты и крита; кровотечение 4 с, 2 урона за каждую секунду кровотечения."
+    },
+    {
+      "id": "ironboar",
+      "skill": "Железный покров",
+      "raw": 62.7,
+      "description": "Авто: При здоровье ниже 70% создаёт щит на 5 с. Резерв в 10% прочности щита поглощает до 35% оставшегося урона обычных врагов. Ручной: Создаёт щит на 5 с. Резерв в 10% прочности щита поглощает до 35% оставшегося урона обычных врагов. Не действует вместе с ослаблением врага. Исходный эффект (авто): Щит до 18.00 ед. прочности на 5 с. Обновляет, но не суммирует щит."
+    },
+    {
+      "id": "iceowl",
+      "skill": "Морозный покров",
+      "raw": 90.2,
+      "description": "Авто: При здоровье ниже 70% лечит героя и замедляет обычные атаки врага на 15% на 3 с. Ручной: Лечит героя и замедляет обычные атаки врага на 15% на 3 с. Не влияет на тяжёлые атаки босса и не складывается с ослаблением. Исходный эффект (авто): Лечит до 19.00 здоровья, не выше максимума."
+    },
+    {
+      "id": "starbat",
+      "skill": "Звёздный импульс",
+      "raw": 123.20000000000002,
+      "description": "Авто: Удар и кровотечение на 4 с. На 4 с: магам +8 процентных пунктов скорости колдовства, остальным +4 пункта к шансу попадания. Ручной: Удар и кровотечение на 4 с. На 4 с: магам +8 процентных пунктов скорости колдовства, остальным +4 пункта к шансу попадания. Действуют пределы характеристик. Исходный эффект (авто): Удар 124.30 до защиты и крита; кровотечение 4 с, 2 урона за каждую секунду кровотечения."
+    },
+    {
+      "id": "griffin",
+      "skill": "Пикирование",
+      "raw": 178.20000000000002,
+      "description": "Авто: Наносит удар и вызывает кровотечение на 4 с. Ручной: Мощный мгновенный удар вместо собственного кровотечения. Не сбрасывает кровотечение героя. Исходный эффект (авто): Удар 179.30 до защиты и крита; кровотечение 4 с, 2 урона за каждую секунду кровотечения."
+    },
+    {
+      "id": "titan",
+      "skill": "Рунный барьер",
+      "raw": 238.70000000000002,
+      "description": "Авто: При здоровье ниже 70% создаёт щит на 5 с. Ручной: Создаёт щит на 5 с. Если босс готовит тяжёлую атаку, щит на 10% прочнее. Не прерывает атаку. Исходный эффект (авто): Щит до 18.00 ед. прочности на 5 с. Обновляет, но не суммирует щит."
+    },
+    {
+      "id": "seraph",
+      "skill": "Благословение",
+      "raw": 321.20000000000005,
+      "description": "Авто: Восстанавливает здоровье героя, если оно ниже 70%. Ручной: Лечит героя. Если босс готовит тяжёлую атаку, остаток лечения сохраняется на 3,25 с и может восстановить здоровье после удара. Исходный эффект (авто): Лечит до 19.00 здоровья, не выше максимума."
+    },
+    {
+      "id": "cerberus",
+      "skill": "Тройной укус",
+      "raw": 387.20000000000005,
+      "description": "Авто: Наносит удар и вызывает кровотечение на 4 с. Ручной: Три попадания за 0,5 с (50/30/20% урона), один критический бросок на серию. Кровотечение на 2 с; не сокращает действующее. Исходный эффект (авто): Удар 388.30 до защиты и крита; кровотечение 4 с, 2 урона за каждую секунду кровотечения."
+    },
+    {
+      "id": "wyrm",
+      "skill": "Дыхание древних",
+      "raw": 486.20000000000005,
+      "description": "Авто: Наносит удар и вызывает кровотечение на 4 с. Ручной: Мощный одиночный удар вместо собственного кровотечения. Перезарядка 9 с. Исходный эффект (авто): Удар 487.30 до защиты и крита; кровотечение 4 с, 2 урона за каждую секунду кровотечения."
+    }
+  ],
+  "cacheEntries": 343,
+  "changedCacheEntries": [
+    {
+      "path": "summoners-v010c-demo.html",
+      "sha256": "b8505536e12f848949795f781e8d730f995e2ee930986c586e9f6bfafd58d159",
+      "bytes": 656478
+    },
+    {
+      "path": "pwa.js",
+      "sha256": "e9371adf3fb025c921225f07167e2c09d5438fde568f124b6a2e4b94ae455c67",
+      "bytes": 3898
+    }
+  ],
+  "otherEntriesUnchanged": 341,
+  "browserTested": false
+}
