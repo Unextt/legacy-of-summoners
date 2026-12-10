@@ -1,0 +1,108 @@
+{
+  "baseline": "5302d5c1d15e76b28b1d47d29c1e318a27236849",
+  "mode": "direct execution of exact GitHub core in JS isolate; not browser",
+  "passed": 15,
+  "total": 15,
+  "evolution": [
+    {
+      "id": "wolf",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "skel",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "fairy",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "mistlynx",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "ironboar",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "iceowl",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "starbat",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "griffin",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "titan",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "seraph",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "cerberus",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    },
+    {
+      "id": "wyrm",
+      "stage3": true,
+      "prematureRejected": true,
+      "lateBonusJP": 4,
+      "saveReload": true
+    }
+  ],
+  "farm": {
+    "roleExclusive": true,
+    "expectedXP": 7,
+    "actualXP": 7
+  },
+  "stopFull": {
+    "size": 120,
+    "reason": "Инвентарь заполнен",
+    "noKillsOrGold": true,
+    "restartBlocked": true
+  },
+  "pendingLoot": {
+    "reason": "Забери ценную добычу",
+    "reservePreserved": true,
+    "noDuplicate": true
+  }
+}
