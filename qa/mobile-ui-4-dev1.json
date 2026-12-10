@@ -1,0 +1,106 @@
+{
+  "stage": "MOBILE.UI.4b candidate 1 — pending CI",
+  "base": "5393ce20753b000876daa6d230ada9fa0483edf1",
+  "baselineRuntime": "fea86c950125b566f5367e5bc237f295c2d8d1f0",
+  "baselineRun": 48582062221,
+  "baselineJobs": {
+    "webkit": 149278213892,
+    "chromium": 149278214546
+  },
+  "baselineArtifacts": {
+    "webkit": 16423002147,
+    "chromium": 16421807665
+  },
+  "baselinePass": "6/6 viewport-engine combinations; 12 screens each",
+  "baseline393": {
+    "webkit": {
+      "shop": [
+        7,
+        9
+      ],
+      "petBook": [
+        6,
+        8
+      ],
+      "pets30": [
+        4,
+        5
+      ],
+      "worldMap": [
+        4,
+        5
+      ],
+      "bestiary": [
+        3,
+        5
+      ],
+      "inventory120": [
+        3,
+        7
+      ],
+      "market": [
+        3,
+        7
+      ],
+      "battleStatic": [
+        2,
+        3
+      ]
+    },
+    "chromium": {
+      "shop": [
+        2.3,
+        3.8
+      ],
+      "petBook": [
+        1.9,
+        2.8
+      ],
+      "pets30": [
+        1.2,
+        2.2
+      ],
+      "worldMap": [
+        2,
+        2.8
+      ],
+      "bestiary": [
+        1.4,
+        2.5
+      ],
+      "inventory120": [
+        1.2,
+        1.9
+      ],
+      "market": [
+        1.4,
+        2.4
+      ],
+      "battleStatic": [
+        0.8,
+        0.9
+      ]
+    },
+    "units": "median,p95 ms"
+  },
+  "baselineModalMaxMutationRecords": 10,
+  "cache": {
+    "entries": 403,
+    "gameBeforeSha256": "bc4a952b826979fd7ced2968d860484dff74b66899cf7ad9ccd8e3f5d7cc26de",
+    "gameAfterSha256": "a5f59bf9828246df5acf710f87ddeac93a672fd13508199d1a4b15da8be6eccc",
+    "gameAfterBytes": 696023,
+    "cacheSuffix": "160732ef4fc092b0"
+  },
+  "coreByteIdentical": true,
+  "candidate": [
+    "WeakMap cache of last decorated template per root, no skip of live reconciliation",
+    "preserve valid root inert flags during reconciliation, idempotent infoInert",
+    "add browser assertions for input, live DOM repair, modal focus/inert/close and redundant mutations"
+  ],
+  "pending": [
+    "candidate CI performance and full regression",
+    "compare medians/p95 and DOM mutations; independent runners are noisy",
+    "physical iPhone and live combat profiling"
+  ],
+  "mainChanged": false
+}

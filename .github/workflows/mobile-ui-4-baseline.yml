@@ -2,7 +2,7 @@ name: MOBILE.UI.4 performance baseline
 on:
   push:
     branches: [dev/r13-4-pet-evolutions]
-    paths: ['qa/mobile-ui-4-baseline.cjs', '.github/workflows/mobile-ui-4-baseline.yml']
+    paths: ['qa/mobile-ui-4-baseline.cjs', '.github/workflows/mobile-ui-4-baseline.yml', 'summoners-v010c-demo.html', 'sw.js']
 permissions:
   contents: read
 jobs:
