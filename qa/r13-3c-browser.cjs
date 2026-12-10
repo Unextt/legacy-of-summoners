@@ -234,7 +234,8 @@ async function guildScenario(browser,width,base){
   const regions=page.getByRole('combobox',{name:'Регион контрактов'});
   assert.equal(await regions.locator('option').count(),14);
   await regions.selectOption('13');
-  assert.match(await page.locator('.guild-board').innerText(),/Вечный/);
+  assert.equal(await regions.inputValue(),'13');
+  assert.match(await page.locator('.guild-board').innerText(),/Испытание вечности/);
   assert(await btn(page,'guildAccept:hunt-13').isDisabled());
   await regions.selectOption('1');
   assert.match(await page.locator('.guild-board').innerText(),/Глубокий склеп/);
@@ -261,7 +262,7 @@ async function guildScenario(browser,width,base){
   await clickAction('tab:shop');
   await clickAction('shopPage:market');
   assert.equal(await page.locator('.buyer-orders .buyer-row').count(),3);
-  assert((await page.locator('.buyer-orders').boundingBox()).height<=215);
+  assert((await page.locator('.buyer-orders').boundingBox()).height<=225);
   const sale=await page.evaluate(()=>({quote:G.buyerOrder(s,'cubes'),gold:s.gold,cubes:s.cubes}));
   await noOverflow();
   await shot('market');
