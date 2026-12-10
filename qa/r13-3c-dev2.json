@@ -1,0 +1,945 @@
+{
+  "stage": "R13.3c DEV-2",
+  "branch": "dev/r13-3-card-integration",
+  "baseCommit": "30cc3b97b2cae41a98d7b8a4172bfbeff87cf8b8",
+  "testedCommit": "9cc6f6f3b673eedc2a86674d6590fd25edd12518",
+  "engines": [
+    {
+      "engine": "chromium",
+      "passed": 5,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 367,
+            "unchanged": 366,
+            "coreHash": "ad4a22779497c0c039f4bc83f9708598f8269b5e83b7e5239b700962deb7f889",
+            "html": {
+              "path": "summoners-v010c-demo.html",
+              "sha256": "aa010d072cf1ce27a58083f2e3695b647a7c13252937dc1e9423a71db1cdcc48",
+              "bytes": 659757
+            },
+            "suffix": "1f4c64a117ea9ed8"
+          }
+        },
+        {
+          "name": "320 book layout, pagination, filters and comparisons",
+          "pass": true,
+          "detail": {
+            "first": {
+              "ids": [
+                "wolf",
+                "skel",
+                "fairy",
+                "mistlynx",
+                "ironboar",
+                "iceowl"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/wolf_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/skel_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/fairy_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/mistlynx_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/ironboar_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/iceowl_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                97.3281,
+                97.3281,
+                97.3438
+              ],
+              "tops": [
+                250.015625,
+                250.015625,
+                250.015625,
+                473.65625,
+                473.65625,
+                473.65625
+              ],
+              "height": 457
+            },
+            "second": {
+              "ids": [
+                "starbat",
+                "griffin",
+                "titan",
+                "seraph",
+                "cerberus",
+                "wyrm"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/starbat_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/griffin_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/titan_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/seraph_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/cerberus_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/wyrm_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                97.3281,
+                97.3281,
+                97.3438
+              ],
+              "tops": [
+                232.5,
+                232.5,
+                232.5,
+                484.28125,
+                484.28125,
+                484.28125
+              ],
+              "height": 485
+            },
+            "filtered": [
+              2,
+              6,
+              4
+            ],
+            "scrollReset": true,
+            "pickRetainsScroll": true,
+            "pagerFocus": true,
+            "speciesComparisonRows": 14,
+            "ownedComparisonRows": 14,
+            "portraits": [
+              "assets/pet/wolf_s3.png",
+              "assets/pet/wyrm_s2.png"
+            ],
+            "saveUnchanged": true
+          }
+        },
+        {
+          "name": "393 book layout, pagination, filters and comparisons",
+          "pass": true,
+          "detail": {
+            "first": {
+              "ids": [
+                "wolf",
+                "skel",
+                "fairy",
+                "mistlynx",
+                "ironboar",
+                "iceowl"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/wolf_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/skel_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/fairy_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/mistlynx_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/ironboar_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/iceowl_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                121.656,
+                121.672,
+                121.656
+              ],
+              "tops": [
+                250.015625,
+                250.015625,
+                250.015625,
+                473.65625,
+                473.65625,
+                473.65625
+              ],
+              "height": 442
+            },
+            "second": {
+              "ids": [
+                "starbat",
+                "griffin",
+                "titan",
+                "seraph",
+                "cerberus",
+                "wyrm"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/starbat_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/griffin_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/titan_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/seraph_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/cerberus_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/wyrm_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                121.656,
+                121.672,
+                121.656
+              ],
+              "tops": [
+                232.5,
+                232.5,
+                232.5,
+                470.53125,
+                470.53125,
+                470.53125
+              ],
+              "height": 457
+            },
+            "filtered": [
+              2,
+              6,
+              4
+            ],
+            "scrollReset": true,
+            "pickRetainsScroll": true,
+            "pagerFocus": true,
+            "speciesComparisonRows": 14,
+            "ownedComparisonRows": 14,
+            "portraits": [
+              "assets/pet/wolf_s3.png",
+              "assets/pet/wyrm_s2.png"
+            ],
+            "saveUnchanged": true
+          }
+        },
+        {
+          "name": "430 book layout, pagination, filters and comparisons",
+          "pass": true,
+          "detail": {
+            "first": {
+              "ids": [
+                "wolf",
+                "skel",
+                "fairy",
+                "mistlynx",
+                "ironboar",
+                "iceowl"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/wolf_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/skel_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/fairy_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/mistlynx_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/ironboar_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/iceowl_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                134,
+                134,
+                134
+              ],
+              "tops": [
+                250.015625,
+                250.015625,
+                250.015625,
+                473.65625,
+                473.65625,
+                473.65625
+              ],
+              "height": 442
+            },
+            "second": {
+              "ids": [
+                "starbat",
+                "griffin",
+                "titan",
+                "seraph",
+                "cerberus",
+                "wyrm"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/starbat_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/griffin_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/titan_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/seraph_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/cerberus_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/wyrm_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                134,
+                134,
+                134
+              ],
+              "tops": [
+                232.5,
+                232.5,
+                232.5,
+                470.53125,
+                470.53125,
+                470.53125
+              ],
+              "height": 457
+            },
+            "filtered": [
+              2,
+              6,
+              4
+            ],
+            "scrollReset": true,
+            "pickRetainsScroll": true,
+            "pagerFocus": true,
+            "speciesComparisonRows": 14,
+            "ownedComparisonRows": 14,
+            "portraits": [
+              "assets/pet/wolf_s3.png",
+              "assets/pet/wyrm_s2.png"
+            ],
+            "saveUnchanged": true
+          }
+        },
+        {
+          "name": "actual service worker activation, 367 resources, offline restart and saved state",
+          "pass": true,
+          "detail": {
+            "cached": 367,
+            "offlineReload": true,
+            "sameSave": true,
+            "active": "activated",
+            "standaloneManifest": true,
+            "physicalIosInstall": false,
+            "method": "origin connection terminated; no Playwright offline emulation",
+            "blockedRequests": 1
+          }
+        }
+      ],
+      "runtime": "Debian 13, Node.js 24.22.3, Playwright 1.51.1, Chromium 156.0.8078.79",
+      "command": "NODE_PATH=/workspace/scratch/r13-3c-tools/node_modules QA_CHROMIUM_PATH=/usr/bin/chromium QA_ARTIFACTS=/workspace/scratch/r13-3c-artifacts node qa/r13-3c-browser.cjs --dev2 chromium"
+    },
+    {
+      "engine": "webkit",
+      "passed": 5,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "integrity and unchanged core/art",
+          "pass": true,
+          "detail": {
+            "files": 367,
+            "unchanged": 366,
+            "coreHash": "ad4a22779497c0c039f4bc83f9708598f8269b5e83b7e5239b700962deb7f889",
+            "html": {
+              "path": "summoners-v010c-demo.html",
+              "sha256": "aa010d072cf1ce27a58083f2e3695b647a7c13252937dc1e9423a71db1cdcc48",
+              "bytes": 659757
+            },
+            "suffix": "1f4c64a117ea9ed8"
+          }
+        },
+        {
+          "name": "320 book layout, pagination, filters and comparisons",
+          "pass": true,
+          "detail": {
+            "first": {
+              "ids": [
+                "wolf",
+                "skel",
+                "fairy",
+                "mistlynx",
+                "ironboar",
+                "iceowl"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/wolf_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/skel_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/fairy_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/mistlynx_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/ironboar_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/iceowl_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                97.328125,
+                97.328125,
+                97.328125
+              ],
+              "tops": [
+                249.125,
+                249.125,
+                249.125,
+                484.125,
+                484.125,
+                484.125
+              ],
+              "height": 465
+            },
+            "second": {
+              "ids": [
+                "starbat",
+                "griffin",
+                "titan",
+                "seraph",
+                "cerberus",
+                "wyrm"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/starbat_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/griffin_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/titan_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/seraph_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/cerberus_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/wyrm_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                97.328125,
+                97.328125,
+                97.328125
+              ],
+              "tops": [
+                231.609375,
+                231.609375,
+                231.609375,
+                479.609375,
+                479.609375,
+                479.609375
+              ],
+              "height": 478
+            },
+            "filtered": [
+              2,
+              6,
+              4
+            ],
+            "scrollReset": true,
+            "pickRetainsScroll": true,
+            "pagerFocus": true,
+            "speciesComparisonRows": 14,
+            "ownedComparisonRows": 14,
+            "portraits": [
+              "assets/pet/wolf_s3.png",
+              "assets/pet/wyrm_s2.png"
+            ],
+            "saveUnchanged": true
+          }
+        },
+        {
+          "name": "393 book layout, pagination, filters and comparisons",
+          "pass": true,
+          "detail": {
+            "first": {
+              "ids": [
+                "wolf",
+                "skel",
+                "fairy",
+                "mistlynx",
+                "ironboar",
+                "iceowl"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/wolf_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/skel_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/fairy_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/mistlynx_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/ironboar_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/iceowl_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                121.65625,
+                121.671875,
+                121.671875
+              ],
+              "tops": [
+                249.125,
+                249.125,
+                249.125,
+                470.125,
+                470.125,
+                470.125
+              ],
+              "height": 451
+            },
+            "second": {
+              "ids": [
+                "starbat",
+                "griffin",
+                "titan",
+                "seraph",
+                "cerberus",
+                "wyrm"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/starbat_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/griffin_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/titan_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/seraph_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/cerberus_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/wyrm_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                121.65625,
+                121.671875,
+                121.671875
+              ],
+              "tops": [
+                231.609375,
+                231.609375,
+                231.609375,
+                466.609375,
+                466.609375,
+                466.609375
+              ],
+              "height": 451
+            },
+            "filtered": [
+              2,
+              6,
+              4
+            ],
+            "scrollReset": true,
+            "pickRetainsScroll": true,
+            "pagerFocus": true,
+            "speciesComparisonRows": 14,
+            "ownedComparisonRows": 14,
+            "portraits": [
+              "assets/pet/wolf_s3.png",
+              "assets/pet/wyrm_s2.png"
+            ],
+            "saveUnchanged": true
+          }
+        },
+        {
+          "name": "430 book layout, pagination, filters and comparisons",
+          "pass": true,
+          "detail": {
+            "first": {
+              "ids": [
+                "wolf",
+                "skel",
+                "fairy",
+                "mistlynx",
+                "ironboar",
+                "iceowl"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/wolf_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/skel_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/fairy_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/mistlynx_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/ironboar_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/iceowl_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                134,
+                134,
+                134
+              ],
+              "tops": [
+                250,
+                250,
+                250,
+                471,
+                471,
+                471
+              ],
+              "height": 437
+            },
+            "second": {
+              "ids": [
+                "starbat",
+                "griffin",
+                "titan",
+                "seraph",
+                "cerberus",
+                "wyrm"
+              ],
+              "images": [
+                {
+                  "path": "assets/petcard/starbat_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/griffin_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/titan_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/seraph_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/cerberus_book.webp",
+                  "width": 192,
+                  "height": 240
+                },
+                {
+                  "path": "assets/petcard/wyrm_book.webp",
+                  "width": 192,
+                  "height": 240
+                }
+              ],
+              "tracks": [
+                134,
+                134,
+                134
+              ],
+              "tops": [
+                231.609375,
+                231.609375,
+                231.609375,
+                466.609375,
+                466.609375,
+                466.609375
+              ],
+              "height": 451
+            },
+            "filtered": [
+              2,
+              6,
+              4
+            ],
+            "scrollReset": true,
+            "pickRetainsScroll": true,
+            "pagerFocus": true,
+            "speciesComparisonRows": 14,
+            "ownedComparisonRows": 14,
+            "portraits": [
+              "assets/pet/wolf_s3.png",
+              "assets/pet/wyrm_s2.png"
+            ],
+            "saveUnchanged": true
+          }
+        },
+        {
+          "name": "actual service worker activation, 367 resources, offline restart and saved state",
+          "pass": true,
+          "detail": {
+            "cached": 367,
+            "offlineReload": true,
+            "sameSave": true,
+            "active": "activated",
+            "standaloneManifest": true,
+            "physicalIosInstall": false,
+            "method": "origin connection terminated; no Playwright offline emulation",
+            "blockedRequests": 11
+          }
+        }
+      ],
+      "runtime": "GitHub Actions ubuntu-24.04, Node.js 22, Playwright 1.51.1 WebKit",
+      "command": "node qa/r13-3c-browser.cjs --dev2 webkit",
+      "workflow": ".github/workflows/r13-3c-browser.yml",
+      "testedCommit": "9cc6f6f3b673eedc2a86674d6590fd25edd12518",
+      "run": 48509971233,
+      "job": 149025451705,
+      "url": "https://github.com/Unextt/legacy-of-summoners/actions/runs/48509971233/job/149025451705",
+      "resultSource": "GitHub Actions check annotations produced by qa/r13-3c-browser.cjs",
+      "artifact": {
+        "id": 16384914613,
+        "name": "r13-3c-dev2-webkit",
+        "expiresAt": "2026-12-17T09:01:16Z"
+      },
+      "earlierRun": {
+        "run": 48509586183,
+        "job": 149024121593,
+        "conclusion": "failure",
+        "limitation": "Скачивание журнала и архива стало недоступно из-за политики среды. После добавления аннотаций тот же тестовый код прошёл 5/5."
+      }
+    }
+  ],
+  "screenshots": {
+    "format": "WebP Lossless (VP8L), Pillow lossless=True, method=6",
+    "pixelIdenticalToPng": true,
+    "files": [
+      {
+        "path": "qa/r13-3c-dev2-screens/chromium-320-book-1.webp",
+        "width": 320,
+        "height": 852,
+        "bytes": 115594,
+        "sha256": "869c4b79ed8911e20408336b4892407da669f4f15cd736b8adae0901080bf68c"
+      },
+      {
+        "path": "qa/r13-3c-dev2-screens/chromium-393-book-1.webp",
+        "width": 393,
+        "height": 852,
+        "bytes": 122496,
+        "sha256": "65acb3c87a86bc2dcb4ecfe0bbf4a00fd0458f2ed88567624e85a0ac85380270"
+      },
+      {
+        "path": "qa/r13-3c-dev2-screens/chromium-430-book-1.webp",
+        "width": 430,
+        "height": 852,
+        "bytes": 122486,
+        "sha256": "59b32529cf1667c1368c32ba2da79d9b5bc1692b94d9808cdf50da9330d75808"
+      },
+      {
+        "path": "qa/r13-3c-dev2-screens/chromium-393-book-2.webp",
+        "width": 393,
+        "height": 852,
+        "bytes": 127576,
+        "sha256": "42a078baa4766deefc3fac64021cf358ee657b9c96b3e52fa8bf30127379307c"
+      },
+      {
+        "path": "qa/r13-3c-dev2-screens/chromium-393-species-compare.webp",
+        "width": 393,
+        "height": 852,
+        "bytes": 62906,
+        "sha256": "9b4a605915160904a7af2a3d48bf06e4f57fa72634760d1384adbb5cd0c4e96a"
+      }
+    ]
+  },
+  "limitations": [
+    "Синтетические сохранения. Физический iPhone и установленное приложение Safari не проверялись.",
+    "Локальная загрузка Playwright WebKit заблокирована политикой сети. WebKit запущен через CI. Архив WebKit остаётся в CI: скачивание с хранилища артефактов заблокировано политикой среды.",
+    "Экспорт графики, массовый бой и проверки несвязанных систем не повторялись; предыдущие результаты — qa/r13-3c-handoff-evidence.json."
+  ]
+}
