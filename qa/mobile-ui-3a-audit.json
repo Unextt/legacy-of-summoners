@@ -1,0 +1,42 @@
+{
+  "stage": "MOBILE.UI.3a DEV-1",
+  "baseline": "dc8db38f6925faa91b1e15412a542f4ca9e7dd9e",
+  "screenshots": {
+    "run": 48566378777,
+    "artifacts": [
+      16415986386,
+      16415667179,
+      16416125911
+    ],
+    "reviewed393px": 15
+  },
+  "findings": [
+    "Book artwork uses 4:5 box for actual 3:4 asset; names vary by wrap",
+    "Cards in inventory and trade compressed into short square-like boxes",
+    "Comparison rows consume vertical space; picker can require scrolling",
+    "Battle stable geometry and inventory comparison preserved"
+  ],
+  "changes": [
+    "Book 3:4, align names, tighter spacing",
+    "Inventory and trade cards 3:4, larger visible art",
+    "Collection and profile portraits slightly larger",
+    "Unified radius on noncombat panels and tabular stats",
+    "Comparison spacing reduced"
+  ],
+  "staticChecks": {
+    "originalHtmlSha256Verified": true,
+    "allInlineScriptsByteIdentical": true,
+    "inlineScriptsParsed": 3,
+    "cacheEntries": 403,
+    "changedCacheEntry": "summoners-v010c-demo.html",
+    "cacheSuffix": "c11041012c763bc2",
+    "oldArtUnchanged": true
+  },
+  "pending": [
+    "Post-change Chromium/WebKit visual verification",
+    "Manual evolution, farm role and full-bag stop tests",
+    "Audit screens not in retained screenshots: skills, world map, dungeon, city, forge, quest, settings, character creation, help",
+    "Physical iPhone acceptance"
+  ],
+  "mainChanged": false
+}
