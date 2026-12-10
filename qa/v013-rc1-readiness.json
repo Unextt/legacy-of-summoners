@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "blocked until MOBILE.UI.4 final regression PASS",
+  "status": "blocked until final Chromium cards PASS",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -34,5 +34,46 @@
   ],
   "publish": false,
   "changeBalance": false,
-  "changeSave": false
+  "changeSave": false,
+  "coverageAudit": {
+    "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
+    "runtimeBlob": "d1b742c5b7dab3b6d9e04bf40d774100a4126695",
+    "currentCoreEqualTo": [
+      "e564e21b62dbad8142f9b84635b229f266b32540",
+      "8f481d6ac063fd564cdd3a7fea815c83bafc6015"
+    ],
+    "currentCoreDifferentFrom": [
+      "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+      "db841b151a93b121d73530e97d58dead0e93c6e1"
+    ],
+    "reuse": [
+      {
+        "evidence": "qa/r122-5b2-d-final-save-audit.json",
+        "scope": "15 historical final boss round trips, not current main-to-RC migration"
+      },
+      {
+        "evidence": "qa/r13-2d-systems.json",
+        "scope": "168 historical economic checks, 15 spec farms, 24 saves including synthetic versions 1–9"
+      },
+      {
+        "evidence": "qa/r13-2e-dev1c-fresh.json",
+        "scope": "historical 144 paired outcomes and nine synthetic migration versions; core differs from current"
+      },
+      {
+        "evidence": "qa/r13-4d-dev2.json",
+        "scope": "12 actual tamings, 108 routes, 78 historical browser scenarios; current core identical to 8f481d6; current CI confirms most suites"
+      },
+      {
+        "evidence": "qa/mobile-ui-4-dev4.json",
+        "scope": "paired profiles and static 6 combinations PASS, same battle/offline states, no duplicate fallback"
+      }
+    ],
+    "missing": [
+      "Direct synthetic save migration from actual main 97ba702c into frozen RC: all 15 specs and all 12 pet species with representative roles/stages and economy; compare protected fields and reload.",
+      "Targeted browser UI: actual evolve button at requirements, separate active/belt/farm roles and progression, save and reload; full inventory stop and pending loot claim with no loss/duplication; reuse previous HP/MP/potion and offline tests.",
+      "Local PWA version transition/rollback with synthetic export/import and pinned known main; no production deployment; do not assume backwards compatibility if new fields lost.",
+      "Physical iPhone standalone/lock/resume/thermals owner gate; no real user saves required."
+    ],
+    "decision": "No gameplay or balance modification; do not rerun already successful tests without changed dependency; start targeted RC CI only after final cards PASS."
+  }
 }

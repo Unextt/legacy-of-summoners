@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.4b DEV-5 pending last regression",
+  "stage": "MOBILE.UI.4b DEV-5 pending last Chromium cards",
   "base": "e9c78c255fb581d7982f6bc11f37a4beac7b1285",
   "previousProfile": {
     "run": 48584514724,
