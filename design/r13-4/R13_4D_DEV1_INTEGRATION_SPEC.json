@@ -1,0 +1,401 @@
+{
+  "stage": "R13.4d DEV-1 staged integration; not applied",
+  "branch": "dev/r13-4-pet-evolutions",
+  "baselineAncestor": "8f481d6ac063fd564cdd3a7fea815c83bafc6015",
+  "approvedArchive": {
+    "name": "R13.4c_DEV2_candidate.zip",
+    "sha256": "490e5a99ea99d1e4a0e99c062cf11be27be59eafe8c55db78f988099cdcd8e48",
+    "assets": 96,
+    "assetBytes": 4647176
+  },
+  "baseBlobs": {
+    "r10e-assets.js": "2353e81474c360ac32d6df45b43d5b64a4b44468",
+    "summoners-v010c-demo.html": "0ed971a1509766f46326a2815c849cb32d0ced4a",
+    "pwa.js": "d34e6b10b79724b2d5e515e21883718c3bdd1505",
+    "sw.js": "0a268f9096b17835124b71e08cf99df70246e93b"
+  },
+  "replacements": {
+    "r10e-assets.js": [
+      [
+        "const pet=(species,stage=1)=>Number.isInteger(stage)&&stage>=1&&stage<=3?(identitySource(species)&&(species!=='cerberus'||stage===1)?enemy(identitySource(species)):lookup('pet',species+'_s'+stage)):null;",
+        "const approvedPetIds=new Set([\"wolf\",\"skel\",\"fairy\",\"mistlynx\",\"ironboar\",\"iceowl\",\"starbat\",\"griffin\",\"titan\",\"seraph\",\"cerberus\",\"wyrm\"]);\nconst petAsset=(species,suffix)=>approvedPetIds.has(species)?'assets/pet-r134/'+species+'/'+species+'_'+suffix+'.webp':null;\nconst validStage=stage=>Number.isInteger(stage)&&stage>=1&&stage<=3;\nconst pet=(species,stage=1)=>validStage(stage)?petAsset(species,'s'+stage):null;\nconst petIcon=(species,stage=1)=>validStage(stage)?petAsset(species,'icon_s'+stage):null;"
+      ],
+      [
+        "const petCard=species=>cardSpecies.has(species)?(identitySource(species)?enemy(identitySource(species)):'assets/petcard/'+species+'_item.webp'):null;",
+        "const petCard=species=>petAsset(species,'item');"
+      ],
+      [
+        "const petBookCard=species=>cardSpecies.has(species)?(identitySource(species)?enemy(identitySource(species)):'assets/petcard/'+species+'_book.webp'):null;",
+        "const petBookCard=species=>petAsset(species,'book');"
+      ],
+      [
+        "\"wolf_s1\":\"assets/pet/wolf_s1.png\"",
+        "\"wolf_s1\":\"assets/pet-r134/wolf/wolf_s1.webp\""
+      ],
+      [
+        "\"wolf_s2\":\"assets/pet/wolf_s2.png\"",
+        "\"wolf_s2\":\"assets/pet-r134/wolf/wolf_s2.webp\""
+      ],
+      [
+        "\"wolf_s3\":\"assets/pet/wolf_s3.png\"",
+        "\"wolf_s3\":\"assets/pet-r134/wolf/wolf_s3.webp\""
+      ],
+      [
+        "\"skel_s1\":\"assets/pet/skel_s1.png\"",
+        "\"skel_s1\":\"assets/pet-r134/skel/skel_s1.webp\""
+      ],
+      [
+        "\"skel_s2\":\"assets/pet/skel_s2.png\"",
+        "\"skel_s2\":\"assets/pet-r134/skel/skel_s2.webp\""
+      ],
+      [
+        "\"skel_s3\":\"assets/pet/skel_s3.png\"",
+        "\"skel_s3\":\"assets/pet-r134/skel/skel_s3.webp\""
+      ],
+      [
+        "\"fairy_s1\":\"assets/pet/fairy_s1.png\"",
+        "\"fairy_s1\":\"assets/pet-r134/fairy/fairy_s1.webp\""
+      ],
+      [
+        "\"fairy_s2\":\"assets/pet/fairy_s2.png\"",
+        "\"fairy_s2\":\"assets/pet-r134/fairy/fairy_s2.webp\""
+      ],
+      [
+        "\"fairy_s3\":\"assets/pet/fairy_s3.png\"",
+        "\"fairy_s3\":\"assets/pet-r134/fairy/fairy_s3.webp\""
+      ],
+      [
+        "\"mistlynx_s1\":\"assets/pet/mistlynx_s1.png\"",
+        "\"mistlynx_s1\":\"assets/pet-r134/mistlynx/mistlynx_s1.webp\""
+      ],
+      [
+        "\"mistlynx_s2\":\"assets/pet/mistlynx_s2.png\"",
+        "\"mistlynx_s2\":\"assets/pet-r134/mistlynx/mistlynx_s2.webp\""
+      ],
+      [
+        "\"mistlynx_s3\":\"assets/pet/mistlynx_s3.png\"",
+        "\"mistlynx_s3\":\"assets/pet-r134/mistlynx/mistlynx_s3.webp\""
+      ],
+      [
+        "\"ironboar_s1\":\"assets/pet/ironboar_s1.png\"",
+        "\"ironboar_s1\":\"assets/pet-r134/ironboar/ironboar_s1.webp\""
+      ],
+      [
+        "\"ironboar_s2\":\"assets/pet/ironboar_s2.png\"",
+        "\"ironboar_s2\":\"assets/pet-r134/ironboar/ironboar_s2.webp\""
+      ],
+      [
+        "\"ironboar_s3\":\"assets/pet/ironboar_s3.png\"",
+        "\"ironboar_s3\":\"assets/pet-r134/ironboar/ironboar_s3.webp\""
+      ],
+      [
+        "\"iceowl_s1\":\"assets/pet/iceowl_s1.png\"",
+        "\"iceowl_s1\":\"assets/pet-r134/iceowl/iceowl_s1.webp\""
+      ],
+      [
+        "\"iceowl_s2\":\"assets/pet/iceowl_s2.png\"",
+        "\"iceowl_s2\":\"assets/pet-r134/iceowl/iceowl_s2.webp\""
+      ],
+      [
+        "\"iceowl_s3\":\"assets/pet/iceowl_s3.png\"",
+        "\"iceowl_s3\":\"assets/pet-r134/iceowl/iceowl_s3.webp\""
+      ],
+      [
+        "\"starbat_s1\":\"assets/pet/starbat_s1.png\"",
+        "\"starbat_s1\":\"assets/pet-r134/starbat/starbat_s1.webp\""
+      ],
+      [
+        "\"starbat_s2\":\"assets/pet/starbat_s2.png\"",
+        "\"starbat_s2\":\"assets/pet-r134/starbat/starbat_s2.webp\""
+      ],
+      [
+        "\"starbat_s3\":\"assets/pet/starbat_s3.png\"",
+        "\"starbat_s3\":\"assets/pet-r134/starbat/starbat_s3.webp\""
+      ],
+      [
+        "\"griffin_s1\":\"assets/pet/griffin_s1.png\"",
+        "\"griffin_s1\":\"assets/pet-r134/griffin/griffin_s1.webp\""
+      ],
+      [
+        "\"griffin_s2\":\"assets/pet/griffin_s2.png\"",
+        "\"griffin_s2\":\"assets/pet-r134/griffin/griffin_s2.webp\""
+      ],
+      [
+        "\"griffin_s3\":\"assets/pet/griffin_s3.png\"",
+        "\"griffin_s3\":\"assets/pet-r134/griffin/griffin_s3.webp\""
+      ],
+      [
+        "\"titan_s1\":\"assets/pet/titan_s1.png\"",
+        "\"titan_s1\":\"assets/pet-r134/titan/titan_s1.webp\""
+      ],
+      [
+        "\"titan_s2\":\"assets/pet/titan_s2.png\"",
+        "\"titan_s2\":\"assets/pet-r134/titan/titan_s2.webp\""
+      ],
+      [
+        "\"titan_s3\":\"assets/pet/titan_s3.png\"",
+        "\"titan_s3\":\"assets/pet-r134/titan/titan_s3.webp\""
+      ],
+      [
+        "\"seraph_s1\":\"assets/pet/seraph_s1.png\"",
+        "\"seraph_s1\":\"assets/pet-r134/seraph/seraph_s1.webp\""
+      ],
+      [
+        "\"seraph_s2\":\"assets/pet/seraph_s2.png\"",
+        "\"seraph_s2\":\"assets/pet-r134/seraph/seraph_s2.webp\""
+      ],
+      [
+        "\"seraph_s3\":\"assets/pet/seraph_s3.png\"",
+        "\"seraph_s3\":\"assets/pet-r134/seraph/seraph_s3.webp\""
+      ],
+      [
+        "\"cerberus_s1\":\"assets/pet/cerberus_s1.png\"",
+        "\"cerberus_s1\":\"assets/pet-r134/cerberus/cerberus_s1.webp\""
+      ],
+      [
+        "\"cerberus_s2\":\"assets/pet/cerberus_s2.png\"",
+        "\"cerberus_s2\":\"assets/pet-r134/cerberus/cerberus_s2.webp\""
+      ],
+      [
+        "\"cerberus_s3\":\"assets/pet/cerberus_s3.png\"",
+        "\"cerberus_s3\":\"assets/pet-r134/cerberus/cerberus_s3.webp\""
+      ],
+      [
+        "\"wyrm_s1\":\"assets/pet/wyrm_s1.png\"",
+        "\"wyrm_s1\":\"assets/pet-r134/wyrm/wyrm_s1.webp\""
+      ],
+      [
+        "\"wyrm_s2\":\"assets/pet/wyrm_s2.png\"",
+        "\"wyrm_s2\":\"assets/pet-r134/wyrm/wyrm_s2.webp\""
+      ],
+      [
+        "\"wyrm_s3\":\"assets/pet/wyrm_s3.png\"",
+        "\"wyrm_s3\":\"assets/pet-r134/wyrm/wyrm_s3.webp\""
+      ],
+      [
+        "\"cardWolf\":\"assets/resource/cardWolf.png\"",
+        "\"cardWolf\":\"assets/pet-r134/wolf/wolf_item.webp\""
+      ],
+      [
+        "\"cardSkel\":\"assets/resource/cardSkel.png\"",
+        "\"cardSkel\":\"assets/pet-r134/skel/skel_item.webp\""
+      ],
+      [
+        "\"cardFairy\":\"assets/resource/cardFairy.png\"",
+        "\"cardFairy\":\"assets/pet-r134/fairy/fairy_item.webp\""
+      ],
+      [
+        "pet,ownedPet,region,",
+        "pet,petIcon,ownedPet,region,"
+      ]
+    ],
+    "summoners-v010c-demo.html": [
+      [
+        "function identityCard(k,markup){return R10eAssets.identitySource(k)?markup.replace('class=\"art ','data-identity-rarity=\"'+petTierRank(k)+'\" class=\"identity-card art '):markup;}",
+        "function identityCard(k,markup){return markup;} // R13.4d: approved frames are baked into the card images."
+      ],
+      [
+        "function petArt(p,kind='tile',species=null,stage=1){const path=R10eAssets.pet(species,stage),markup=pngArt(path,symbolArt(p.icon,'#b8b0d7',kind),kind);return R10eAssets.identitySource(species)&&path===R10eAssets.enemy(R10eAssets.identitySource(species))?markup.replace('class=\"art ','class=\"identity-stage-'+stage+' art '):markup;}",
+        "function petArt(p,kind='tile',species=null,stage=1,full=false){const path=full||kind==='portrait'?R10eAssets.pet(species,stage):R10eAssets.petIcon(species,stage);return pngArt(path,symbolArt(p.icon,'#b8b0d7',kind),kind);}"
+      ],
+      [
+        "petArt(d,'tile',G.petSpecies(s,id),p.stage)",
+        "petArt(d,'tile',G.petSpecies(s,id),p.stage,true)"
+      ],
+      [
+        "petArt(G.pets[v.species],'tile',v.species,v.p.stage)",
+        "petArt(G.pets[v.species],'tile',v.species,v.p.stage,true)"
+      ]
+    ],
+    "pwa.js": [
+      [
+        "const BUILD = 'R13-V0.13-dev-3c1';",
+        "const BUILD = 'R13-V0.13-dev-3c1-r134d1';"
+      ]
+    ]
+  },
+  "routePaths": [
+    "assets/pet-r134/cerberus/cerberus_book.webp",
+    "assets/pet-r134/cerberus/cerberus_icon_s1.webp",
+    "assets/pet-r134/cerberus/cerberus_icon_s2.webp",
+    "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+    "assets/pet-r134/cerberus/cerberus_item.webp",
+    "assets/pet-r134/cerberus/cerberus_s1.webp",
+    "assets/pet-r134/cerberus/cerberus_s2.webp",
+    "assets/pet-r134/cerberus/cerberus_s3.webp",
+    "assets/pet-r134/fairy/fairy_book.webp",
+    "assets/pet-r134/fairy/fairy_icon_s1.webp",
+    "assets/pet-r134/fairy/fairy_icon_s2.webp",
+    "assets/pet-r134/fairy/fairy_icon_s3.webp",
+    "assets/pet-r134/fairy/fairy_item.webp",
+    "assets/pet-r134/fairy/fairy_s1.webp",
+    "assets/pet-r134/fairy/fairy_s2.webp",
+    "assets/pet-r134/fairy/fairy_s3.webp",
+    "assets/pet-r134/griffin/griffin_book.webp",
+    "assets/pet-r134/griffin/griffin_icon_s1.webp",
+    "assets/pet-r134/griffin/griffin_icon_s2.webp",
+    "assets/pet-r134/griffin/griffin_icon_s3.webp",
+    "assets/pet-r134/griffin/griffin_item.webp",
+    "assets/pet-r134/griffin/griffin_s1.webp",
+    "assets/pet-r134/griffin/griffin_s2.webp",
+    "assets/pet-r134/griffin/griffin_s3.webp",
+    "assets/pet-r134/iceowl/iceowl_book.webp",
+    "assets/pet-r134/iceowl/iceowl_icon_s1.webp",
+    "assets/pet-r134/iceowl/iceowl_icon_s2.webp",
+    "assets/pet-r134/iceowl/iceowl_icon_s3.webp",
+    "assets/pet-r134/iceowl/iceowl_item.webp",
+    "assets/pet-r134/iceowl/iceowl_s1.webp",
+    "assets/pet-r134/iceowl/iceowl_s2.webp",
+    "assets/pet-r134/iceowl/iceowl_s3.webp",
+    "assets/pet-r134/ironboar/ironboar_book.webp",
+    "assets/pet-r134/ironboar/ironboar_icon_s1.webp",
+    "assets/pet-r134/ironboar/ironboar_icon_s2.webp",
+    "assets/pet-r134/ironboar/ironboar_icon_s3.webp",
+    "assets/pet-r134/ironboar/ironboar_item.webp",
+    "assets/pet-r134/ironboar/ironboar_s1.webp",
+    "assets/pet-r134/ironboar/ironboar_s2.webp",
+    "assets/pet-r134/ironboar/ironboar_s3.webp",
+    "assets/pet-r134/mistlynx/mistlynx_book.webp",
+    "assets/pet-r134/mistlynx/mistlynx_icon_s1.webp",
+    "assets/pet-r134/mistlynx/mistlynx_icon_s2.webp",
+    "assets/pet-r134/mistlynx/mistlynx_icon_s3.webp",
+    "assets/pet-r134/mistlynx/mistlynx_item.webp",
+    "assets/pet-r134/mistlynx/mistlynx_s1.webp",
+    "assets/pet-r134/mistlynx/mistlynx_s2.webp",
+    "assets/pet-r134/mistlynx/mistlynx_s3.webp",
+    "assets/pet-r134/seraph/seraph_book.webp",
+    "assets/pet-r134/seraph/seraph_icon_s1.webp",
+    "assets/pet-r134/seraph/seraph_icon_s2.webp",
+    "assets/pet-r134/seraph/seraph_icon_s3.webp",
+    "assets/pet-r134/seraph/seraph_item.webp",
+    "assets/pet-r134/seraph/seraph_s1.webp",
+    "assets/pet-r134/seraph/seraph_s2.webp",
+    "assets/pet-r134/seraph/seraph_s3.webp",
+    "assets/pet-r134/skel/skel_book.webp",
+    "assets/pet-r134/skel/skel_icon_s1.webp",
+    "assets/pet-r134/skel/skel_icon_s2.webp",
+    "assets/pet-r134/skel/skel_icon_s3.webp",
+    "assets/pet-r134/skel/skel_item.webp",
+    "assets/pet-r134/skel/skel_s1.webp",
+    "assets/pet-r134/skel/skel_s2.webp",
+    "assets/pet-r134/skel/skel_s3.webp",
+    "assets/pet-r134/starbat/starbat_book.webp",
+    "assets/pet-r134/starbat/starbat_icon_s1.webp",
+    "assets/pet-r134/starbat/starbat_icon_s2.webp",
+    "assets/pet-r134/starbat/starbat_icon_s3.webp",
+    "assets/pet-r134/starbat/starbat_item.webp",
+    "assets/pet-r134/starbat/starbat_s1.webp",
+    "assets/pet-r134/starbat/starbat_s2.webp",
+    "assets/pet-r134/starbat/starbat_s3.webp",
+    "assets/pet-r134/titan/titan_book.webp",
+    "assets/pet-r134/titan/titan_icon_s1.webp",
+    "assets/pet-r134/titan/titan_icon_s2.webp",
+    "assets/pet-r134/titan/titan_icon_s3.webp",
+    "assets/pet-r134/titan/titan_item.webp",
+    "assets/pet-r134/titan/titan_s1.webp",
+    "assets/pet-r134/titan/titan_s2.webp",
+    "assets/pet-r134/titan/titan_s3.webp",
+    "assets/pet-r134/wolf/wolf_book.webp",
+    "assets/pet-r134/wolf/wolf_icon_s1.webp",
+    "assets/pet-r134/wolf/wolf_icon_s2.webp",
+    "assets/pet-r134/wolf/wolf_icon_s3.webp",
+    "assets/pet-r134/wolf/wolf_item.webp",
+    "assets/pet-r134/wolf/wolf_s1.webp",
+    "assets/pet-r134/wolf/wolf_s2.webp",
+    "assets/pet-r134/wolf/wolf_s3.webp",
+    "assets/pet-r134/wyrm/wyrm_book.webp",
+    "assets/pet-r134/wyrm/wyrm_icon_s1.webp",
+    "assets/pet-r134/wyrm/wyrm_icon_s2.webp",
+    "assets/pet-r134/wyrm/wyrm_icon_s3.webp",
+    "assets/pet-r134/wyrm/wyrm_item.webp",
+    "assets/pet-r134/wyrm/wyrm_s1.webp",
+    "assets/pet-r134/wyrm/wyrm_s2.webp",
+    "assets/pet-r134/wyrm/wyrm_s3.webp"
+  ],
+  "cache": {
+    "previousEntries": 367,
+    "removeFromPrecacheOnly": [
+      "assets/pet/cerberus_s1.png",
+      "assets/pet/cerberus_s2.png",
+      "assets/pet/cerberus_s3.png",
+      "assets/pet/fairy_s1.png",
+      "assets/pet/fairy_s2.png",
+      "assets/pet/fairy_s3.png",
+      "assets/pet/griffin_s1.png",
+      "assets/pet/griffin_s2.png",
+      "assets/pet/griffin_s3.png",
+      "assets/pet/iceowl_s1.png",
+      "assets/pet/iceowl_s2.png",
+      "assets/pet/iceowl_s3.png",
+      "assets/pet/ironboar_s1.png",
+      "assets/pet/ironboar_s2.png",
+      "assets/pet/ironboar_s3.png",
+      "assets/pet/mistlynx_s1.png",
+      "assets/pet/mistlynx_s2.png",
+      "assets/pet/mistlynx_s3.png",
+      "assets/pet/seraph_s1.png",
+      "assets/pet/seraph_s2.png",
+      "assets/pet/seraph_s3.png",
+      "assets/pet/skel_s1.png",
+      "assets/pet/skel_s2.png",
+      "assets/pet/skel_s3.png",
+      "assets/pet/starbat_s1.png",
+      "assets/pet/starbat_s2.png",
+      "assets/pet/starbat_s3.png",
+      "assets/pet/titan_s1.png",
+      "assets/pet/titan_s2.png",
+      "assets/pet/titan_s3.png",
+      "assets/pet/wolf_s1.png",
+      "assets/pet/wolf_s2.png",
+      "assets/pet/wolf_s3.png",
+      "assets/pet/wyrm_s1.png",
+      "assets/pet/wyrm_s2.png",
+      "assets/pet/wyrm_s3.png",
+      "assets/petcard/cerberus_book.webp",
+      "assets/petcard/cerberus_item.webp",
+      "assets/petcard/fairy_book.webp",
+      "assets/petcard/fairy_item.webp",
+      "assets/petcard/griffin_book.webp",
+      "assets/petcard/griffin_item.webp",
+      "assets/petcard/iceowl_book.webp",
+      "assets/petcard/iceowl_item.webp",
+      "assets/petcard/ironboar_book.webp",
+      "assets/petcard/ironboar_item.webp",
+      "assets/petcard/mistlynx_book.webp",
+      "assets/petcard/mistlynx_item.webp",
+      "assets/petcard/seraph_book.webp",
+      "assets/petcard/seraph_item.webp",
+      "assets/petcard/skel_book.webp",
+      "assets/petcard/skel_item.webp",
+      "assets/petcard/starbat_book.webp",
+      "assets/petcard/starbat_item.webp",
+      "assets/petcard/titan_book.webp",
+      "assets/petcard/titan_item.webp",
+      "assets/petcard/wolf_book.webp",
+      "assets/petcard/wolf_item.webp",
+      "assets/petcard/wyrm_book.webp",
+      "assets/petcard/wyrm_item.webp"
+    ],
+    "removedBytes": 4744150,
+    "expectedEntries": 403,
+    "version": "R13-V0.13-dev-3c1-r134d1",
+    "recomputeChangedFileHashes": true,
+    "preserveOldFilesInRepo": true
+  },
+  "verified": {
+    "exactSourceReplacements": 48,
+    "routeChecks": 96,
+    "distinctRoutes": 96,
+    "invalidInputRejected": true,
+    "inlineScriptsParse": 3,
+    "engineFirstScriptUnchanged": true
+  },
+  "pending": [
+    "transfer exact 96 binaries from approved archive to DEV checkout",
+    "apply code and cache together",
+    "verify every cache entry, run actual browser and gameplay tests, update Issue #2 route expectations without weakening behavior tests",
+    "iPhone standalone/offline acceptance"
+  ],
+  "installerSha256": "ebfcddb04bdc98ac757137d56bdf96cb557fd2c74c44a886935ffd23fc0dd57c",
+  "mainChanged": false
+}
