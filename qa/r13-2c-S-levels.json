@@ -1,0 +1,157 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "counts": [
+    180,
+    180
+  ],
+  "checks": [
+    360,
+    360
+  ],
+  "summary": [
+    {
+      "key": "91|seraph|basic|celestialseraph|auto",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 0,
+      "potions": 0,
+      "timeouts": 0
+    },
+    {
+      "key": "91|seraph|basic|celestialseraph|manual",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 0,
+      "potions": 0,
+      "timeouts": 0
+    },
+    {
+      "key": "91|seraph|basic|celestialking|auto",
+      "n": 15,
+      "baseWins": 9,
+      "wins": 9,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 73,
+      "potions": 73,
+      "timeouts": 0
+    },
+    {
+      "key": "91|seraph|basic|celestialking|manual",
+      "n": 15,
+      "baseWins": 11,
+      "wins": 11,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 57,
+      "potions": 59,
+      "timeouts": 0
+    },
+    {
+      "key": "101|cerberus|basic|abysshound|auto",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 0,
+      "potions": 0,
+      "timeouts": 0
+    },
+    {
+      "key": "101|cerberus|basic|abysshound|manual",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 0,
+      "potions": 0,
+      "timeouts": 0
+    },
+    {
+      "key": "101|cerberus|basic|abyssking|auto",
+      "n": 15,
+      "baseWins": 7,
+      "wins": 7,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 120,
+      "potions": 120,
+      "timeouts": 0
+    },
+    {
+      "key": "101|cerberus|basic|abyssking|manual",
+      "n": 15,
+      "baseWins": 7,
+      "wins": 7,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 121,
+      "potions": 121,
+      "timeouts": 0
+    },
+    {
+      "key": "121|wyrm|basic|voidwyrm|auto",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 0,
+      "potions": 0,
+      "timeouts": 0
+    },
+    {
+      "key": "121|wyrm|basic|voidwyrm|manual",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 0,
+      "potions": 0,
+      "timeouts": 0
+    },
+    {
+      "key": "121|wyrm|basic|voidking|auto",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 95,
+      "potions": 95,
+      "timeouts": 0
+    },
+    {
+      "key": "121|wyrm|basic|voidking|manual",
+      "n": 15,
+      "baseWins": 15,
+      "wins": 15,
+      "lost": [],
+      "gained": 0,
+      "medianPct": 0,
+      "basePotions": 95,
+      "potions": 93,
+      "timeouts": 0
+    }
+  ]
+}
