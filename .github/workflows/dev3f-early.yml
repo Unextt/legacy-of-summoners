@@ -1,0 +1,18 @@
+name: DEV-3f early progression and race identity
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3f-early.cjs','.github/workflows/dev3f-early.yml']
+permissions:
+  contents: read
+jobs:
+  early:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3f-early.cjs B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3f-early
+          path: dev3f-early.json
