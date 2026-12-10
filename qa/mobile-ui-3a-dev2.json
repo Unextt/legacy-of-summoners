@@ -1,0 +1,36 @@
+{
+  "stage": "MOBILE.UI.3a DEV-2 candidate",
+  "baseline": "40290715a01bad1c7c63ec97006e76112c766fe0",
+  "review": {
+    "run": 48569849707,
+    "jobsFailed": 2,
+    "reviewedWebkitFrames": 13,
+    "failures": [
+      "invClose matched backdrop, not dialog button, all widths",
+      "test clock dynamic: advanced before pagehide; offline reward assertion failed"
+    ],
+    "directCoreReproduction": {
+      "elapsed": 60,
+      "kills": 80,
+      "gold": 960
+    }
+  },
+  "changes": [
+    "compact boss card rows with 44px actions",
+    "collapsible profession explanation for specialized heroes only",
+    "fix precise modal selector",
+    "freeze clock per document and verify initialization after reopen/reload"
+  ],
+  "static": {
+    "gameCoreUnchanged": true,
+    "artScriptUnchanged": true,
+    "allScriptsParse": true,
+    "cacheEntries": 403,
+    "cacheSuffix": "4b6020b62b182dc6",
+    "assetsUnchanged": true
+  },
+  "pending": [
+    "new CI, all remaining frames, manual evolution and actual offline restart"
+  ],
+  "mainChanged": false
+}
