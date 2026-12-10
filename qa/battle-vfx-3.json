@@ -1,0 +1,214 @@
+{
+  "stage": "BATTLE.VFX.3 V0.2 integration",
+  "base": "c6665181d37c2943d3f6a456b82c1e10320794fe",
+  "testedCommit": "8cfbb123dd236a6b595324f2be6db96e65b33cc0",
+  "firstRun": 48528449062,
+  "firstRunResult": "97 deterministic checks passed; browser magic number absent when simultaneous periodic/previous numbers could occupy slots; UI priority and isolated test improved, not a balance change.",
+  "finalRun": 48528929237,
+  "core": {
+    "job": 149090944637,
+    "total": 99,
+    "skills": 26,
+    "pets": 12,
+    "bosses": 32,
+    "allPass": true,
+    "pwa": 367
+  },
+  "chromium": {
+    "job": 149090945147,
+    "rows": [
+      {
+        "name": "320 actual hits and skills, small numbers, no layout change",
+        "pass": true,
+        "detail": {
+          "text": "−1222!",
+          "font": 14
+        }
+      },
+      {
+        "name": "320 casting, boss warning and interrupt, cleanup and disabled setting",
+        "pass": true,
+        "detail": {
+          "disabled": true
+        }
+      },
+      {
+        "name": "320 reduced motion, repeated hits bounded, new fight cleanup",
+        "pass": true,
+        "detail": {
+          "maxNumbers": 4
+        }
+      },
+      {
+        "name": "393 actual hits and skills, small numbers, no layout change",
+        "pass": true,
+        "detail": {
+          "text": "−1222!",
+          "font": 14
+        }
+      },
+      {
+        "name": "393 casting, boss warning and interrupt, cleanup and disabled setting",
+        "pass": true,
+        "detail": {
+          "disabled": true
+        }
+      },
+      {
+        "name": "393 reduced motion, repeated hits bounded, new fight cleanup",
+        "pass": true,
+        "detail": {
+          "maxNumbers": 4
+        }
+      },
+      {
+        "name": "430 actual hits and skills, small numbers, no layout change",
+        "pass": true,
+        "detail": {
+          "text": "−1222!",
+          "font": 14
+        }
+      },
+      {
+        "name": "430 casting, boss warning and interrupt, cleanup and disabled setting",
+        "pass": true,
+        "detail": {
+          "disabled": true
+        }
+      },
+      {
+        "name": "430 reduced motion, repeated hits bounded, new fight cleanup",
+        "pass": true,
+        "detail": {
+          "maxNumbers": 4
+        }
+      },
+      {
+        "name": "PWA active worker, offline restart, saved progress, real VFX",
+        "pass": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "saveUnchanged": true,
+          "actualVfxOffline": true
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "job": 149090945027,
+    "rows": [
+      {
+        "name": "320 actual hits and skills, small numbers, no layout change",
+        "pass": true,
+        "detail": {
+          "text": "−1222!",
+          "font": 14
+        }
+      },
+      {
+        "name": "320 casting, boss warning and interrupt, cleanup and disabled setting",
+        "pass": true,
+        "detail": {
+          "disabled": true
+        }
+      },
+      {
+        "name": "320 reduced motion, repeated hits bounded, new fight cleanup",
+        "pass": true,
+        "detail": {
+          "maxNumbers": 4
+        }
+      },
+      {
+        "name": "393 actual hits and skills, small numbers, no layout change",
+        "pass": true,
+        "detail": {
+          "text": "−1222!",
+          "font": 14
+        }
+      },
+      {
+        "name": "393 casting, boss warning and interrupt, cleanup and disabled setting",
+        "pass": true,
+        "detail": {
+          "disabled": true
+        }
+      },
+      {
+        "name": "393 reduced motion, repeated hits bounded, new fight cleanup",
+        "pass": true,
+        "detail": {
+          "maxNumbers": 4
+        }
+      },
+      {
+        "name": "430 actual hits and skills, small numbers, no layout change",
+        "pass": true,
+        "detail": {
+          "text": "−1222!",
+          "font": 14
+        }
+      },
+      {
+        "name": "430 casting, boss warning and interrupt, cleanup and disabled setting",
+        "pass": true,
+        "detail": {
+          "disabled": true
+        }
+      },
+      {
+        "name": "430 reduced motion, repeated hits bounded, new fight cleanup",
+        "pass": true,
+        "detail": {
+          "maxNumbers": 4
+        }
+      },
+      {
+        "name": "PWA active worker, offline restart, saved progress, real VFX",
+        "pass": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "saveUnchanged": true,
+          "actualVfxOffline": true
+        }
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 16397882135,
+      "name": "battle-vfx-3-core",
+      "expires": "2026-12-17T10:49:10Z",
+      "size": 2661
+    },
+    {
+      "id": 16397717344,
+      "name": "battle-vfx-3-webkit",
+      "expires": "2026-12-17T10:50:00Z",
+      "size": 510071
+    },
+    {
+      "id": 16397283566,
+      "name": "battle-vfx-3-chromium",
+      "expires": "2026-12-17T10:49:55Z",
+      "size": 794461
+    }
+  ],
+  "gameBlob": "fa76b5be3a2db4de8351131f2434974e729e1557",
+  "swBlob": "7b2a4abbc6141ddf84ed06b7693624e9de347776",
+  "htmlSha256": "e279262c162fee5df4798b23733953af4ed01fe441a65a4dc6016b9521d9caae",
+  "htmlBytes": 668449,
+  "cacheSuffix": "adb1f4fea4744b6b",
+  "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "codex": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "limitations": [
+    "synthetic deterministic fixtures; no real user save read",
+    "physical iPhone and FPS not measured",
+    "browser manual scenarios drive actual game functions with interval suppressed for deterministic reproducibility; PWA offline restart used actual worker and active game",
+    "PWA restart tested retained gold field; complete state equality verified by core matrix",
+    "events with obsolete fight identity intentionally suppressed rather than shown on next enemy",
+    "owner visual acceptance of integrated version pending"
+  ]
+}
