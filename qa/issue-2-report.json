@@ -1,0 +1,481 @@
+{
+  "stage": "MOBILE.UI.2 / Issue #2",
+  "testedCommit": "8f481d6ac063fd564cdd3a7fea815c83bafc6015",
+  "base": "d902792f8e33febe24ba9993931e74eef696afd2",
+  "run": 48541160603,
+  "chromium": {
+    "job": 149133345031,
+    "rows": [
+      {
+        "name": "identity and all 12 numeric profiles",
+        "pass": true,
+        "detail": {
+          "species": 12,
+          "visualRoutes": 72,
+          "idsPreserved": true,
+          "statsPreserved": true,
+          "tamed": 12
+        }
+      },
+      {
+        "name": "one touch core, old/new exact rewards and stop conditions",
+        "pass": true,
+        "detail": {
+          "sameRewards": {
+            "elapsed": 60,
+            "simulated": 60,
+            "tradeSeconds": 60,
+            "reason": "Лимит времени",
+            "kills": 70,
+            "gold": 840,
+            "jp": 0,
+            "xp": 20,
+            "levels": 0,
+            "crystals": 0,
+            "souls": 70,
+            "potions": 25,
+            "gear": 9,
+            "cards": 0,
+            "market": 0,
+            "sold": 0,
+            "farmLevels": 0,
+            "farmXpDelta": 0,
+            "farmMinutes": 0
+          },
+          "exactState": true,
+          "noDuplicate": true,
+          "unsafeRefused": true,
+          "hpMpPotionStops": true,
+          "cap": 7200,
+          "capSimulated": 1135.75
+        }
+      },
+      {
+        "name": "integrity",
+        "pass": true,
+        "detail": {
+          "cache": 367,
+          "unchanged": 364
+        }
+      },
+      {
+        "name": "320 launch, visibility return and all pet graphics",
+        "pass": true,
+        "detail": {
+          "oneTap": true,
+          "checkpoint": {
+            "target": "rat",
+            "enabled": true,
+            "offline": true,
+            "auto": true,
+            "potionAt": 30,
+            "skills": [
+              "bolt"
+            ],
+            "stamp": 1796900000000
+          },
+          "visibilityReturn": true,
+          "rewardKills": 70,
+          "duplicatePrevented": true,
+          "decoded": 72
+        }
+      },
+      {
+        "name": "393 launch, visibility return and all pet graphics",
+        "pass": true,
+        "detail": {
+          "oneTap": true,
+          "checkpoint": {
+            "target": "rat",
+            "enabled": true,
+            "offline": true,
+            "auto": true,
+            "potionAt": 30,
+            "skills": [
+              "bolt"
+            ],
+            "stamp": 1796900000000
+          },
+          "visibilityReturn": true,
+          "rewardKills": 70,
+          "duplicatePrevented": true,
+          "decoded": 72
+        }
+      },
+      {
+        "name": "430 launch, visibility return and all pet graphics",
+        "pass": true,
+        "detail": {
+          "oneTap": true,
+          "checkpoint": {
+            "target": "rat",
+            "enabled": true,
+            "offline": true,
+            "auto": true,
+            "potionAt": 30,
+            "skills": [
+              "bolt"
+            ],
+            "stamp": 1796900000000
+          },
+          "visibilityReturn": true,
+          "rewardKills": 70,
+          "duplicatePrevented": true,
+          "decoded": 72
+        }
+      },
+      {
+        "name": "actual cached PWA close and offline reopen",
+        "pass": true,
+        "detail": {
+          "cache": 367,
+          "closedPage": true,
+          "networkBlocked": true,
+          "reloaded": true,
+          "rewardKills": 70,
+          "noDuplicate": true
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "job": 149133345506,
+    "rows": [
+      {
+        "name": "identity and all 12 numeric profiles",
+        "pass": true,
+        "detail": {
+          "species": 12,
+          "visualRoutes": 72,
+          "idsPreserved": true,
+          "statsPreserved": true,
+          "tamed": 12
+        }
+      },
+      {
+        "name": "one touch core, old/new exact rewards and stop conditions",
+        "pass": true,
+        "detail": {
+          "sameRewards": {
+            "elapsed": 60,
+            "simulated": 60,
+            "tradeSeconds": 60,
+            "reason": "Лимит времени",
+            "kills": 70,
+            "gold": 840,
+            "jp": 0,
+            "xp": 20,
+            "levels": 0,
+            "crystals": 0,
+            "souls": 70,
+            "potions": 25,
+            "gear": 9,
+            "cards": 0,
+            "market": 0,
+            "sold": 0,
+            "farmLevels": 0,
+            "farmXpDelta": 0,
+            "farmMinutes": 0
+          },
+          "exactState": true,
+          "noDuplicate": true,
+          "unsafeRefused": true,
+          "hpMpPotionStops": true,
+          "cap": 7200,
+          "capSimulated": 1135.75
+        }
+      },
+      {
+        "name": "integrity",
+        "pass": true,
+        "detail": {
+          "cache": 367,
+          "unchanged": 364
+        }
+      },
+      {
+        "name": "320 launch, visibility return and all pet graphics",
+        "pass": true,
+        "detail": {
+          "oneTap": true,
+          "checkpoint": {
+            "target": "rat",
+            "enabled": true,
+            "offline": true,
+            "auto": true,
+            "potionAt": 30,
+            "skills": [
+              "bolt"
+            ],
+            "stamp": 1796900000000
+          },
+          "visibilityReturn": true,
+          "rewardKills": 70,
+          "duplicatePrevented": true,
+          "decoded": 72
+        }
+      },
+      {
+        "name": "393 launch, visibility return and all pet graphics",
+        "pass": true,
+        "detail": {
+          "oneTap": true,
+          "checkpoint": {
+            "target": "rat",
+            "enabled": true,
+            "offline": true,
+            "auto": true,
+            "potionAt": 30,
+            "skills": [
+              "bolt"
+            ],
+            "stamp": 1796900000000
+          },
+          "visibilityReturn": true,
+          "rewardKills": 70,
+          "duplicatePrevented": true,
+          "decoded": 72
+        }
+      },
+      {
+        "name": "430 launch, visibility return and all pet graphics",
+        "pass": true,
+        "detail": {
+          "oneTap": true,
+          "checkpoint": {
+            "target": "rat",
+            "enabled": true,
+            "offline": true,
+            "auto": true,
+            "potionAt": 30,
+            "skills": [
+              "bolt"
+            ],
+            "stamp": 1796900000000
+          },
+          "visibilityReturn": true,
+          "rewardKills": 70,
+          "duplicatePrevented": true,
+          "decoded": 72
+        }
+      },
+      {
+        "name": "actual cached PWA close and offline reopen",
+        "pass": true,
+        "detail": {
+          "cache": 367,
+          "closedPage": true,
+          "networkBlocked": true,
+          "reloaded": true,
+          "rewardKills": 70,
+          "noDuplicate": true
+        }
+      }
+    ]
+  },
+  "regression": {
+    "run": 48541160595,
+    "core": "99/99",
+    "chromium": {
+      "job": 149133345817,
+      "rows": [
+        {
+          "name": "320 actual hits and skills, small numbers, no layout change",
+          "pass": true,
+          "detail": {
+            "text": "−1222!",
+            "font": 14
+          }
+        },
+        {
+          "name": "320 casting, boss warning and interrupt, cleanup and disabled setting",
+          "pass": true,
+          "detail": {
+            "disabled": true
+          }
+        },
+        {
+          "name": "320 reduced motion, repeated hits bounded, new fight cleanup",
+          "pass": true,
+          "detail": {
+            "maxNumbers": 4
+          }
+        },
+        {
+          "name": "393 actual hits and skills, small numbers, no layout change",
+          "pass": true,
+          "detail": {
+            "text": "−1222!",
+            "font": 14
+          }
+        },
+        {
+          "name": "393 casting, boss warning and interrupt, cleanup and disabled setting",
+          "pass": true,
+          "detail": {
+            "disabled": true
+          }
+        },
+        {
+          "name": "393 reduced motion, repeated hits bounded, new fight cleanup",
+          "pass": true,
+          "detail": {
+            "maxNumbers": 4
+          }
+        },
+        {
+          "name": "430 actual hits and skills, small numbers, no layout change",
+          "pass": true,
+          "detail": {
+            "text": "−1222!",
+            "font": 14
+          }
+        },
+        {
+          "name": "430 casting, boss warning and interrupt, cleanup and disabled setting",
+          "pass": true,
+          "detail": {
+            "disabled": true
+          }
+        },
+        {
+          "name": "430 reduced motion, repeated hits bounded, new fight cleanup",
+          "pass": true,
+          "detail": {
+            "maxNumbers": 4
+          }
+        },
+        {
+          "name": "PWA active worker, offline restart, saved progress, real VFX",
+          "pass": true,
+          "detail": {
+            "cached": 367,
+            "offlineReload": true,
+            "saveUnchanged": true,
+            "actualVfxOffline": true
+          }
+        }
+      ]
+    },
+    "webkit": {
+      "job": 149133345791,
+      "rows": [
+        {
+          "name": "320 actual hits and skills, small numbers, no layout change",
+          "pass": true,
+          "detail": {
+            "text": "−1222!",
+            "font": 14
+          }
+        },
+        {
+          "name": "320 casting, boss warning and interrupt, cleanup and disabled setting",
+          "pass": true,
+          "detail": {
+            "disabled": true
+          }
+        },
+        {
+          "name": "320 reduced motion, repeated hits bounded, new fight cleanup",
+          "pass": true,
+          "detail": {
+            "maxNumbers": 4
+          }
+        },
+        {
+          "name": "393 actual hits and skills, small numbers, no layout change",
+          "pass": true,
+          "detail": {
+            "text": "−1222!",
+            "font": 14
+          }
+        },
+        {
+          "name": "393 casting, boss warning and interrupt, cleanup and disabled setting",
+          "pass": true,
+          "detail": {
+            "disabled": true
+          }
+        },
+        {
+          "name": "393 reduced motion, repeated hits bounded, new fight cleanup",
+          "pass": true,
+          "detail": {
+            "maxNumbers": 4
+          }
+        },
+        {
+          "name": "430 actual hits and skills, small numbers, no layout change",
+          "pass": true,
+          "detail": {
+            "text": "−1222!",
+            "font": 14
+          }
+        },
+        {
+          "name": "430 casting, boss warning and interrupt, cleanup and disabled setting",
+          "pass": true,
+          "detail": {
+            "disabled": true
+          }
+        },
+        {
+          "name": "430 reduced motion, repeated hits bounded, new fight cleanup",
+          "pass": true,
+          "detail": {
+            "maxNumbers": 4
+          }
+        },
+        {
+          "name": "PWA active worker, offline restart, saved progress, real VFX",
+          "pass": true,
+          "detail": {
+            "cached": 367,
+            "offlineReload": true,
+            "saveUnchanged": true,
+            "actualVfxOffline": true
+          }
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16404115095,
+      "name": "issue-2-webkit",
+      "expires": "2026-12-17T12:02:13Z"
+    },
+    {
+      "id": 16402389401,
+      "name": "issue-2-chromium",
+      "expires": "2026-12-17T12:01:53Z"
+    }
+  ],
+  "changedCacheEntries": [
+    {
+      "path": "summoners-v010c-demo.html",
+      "sha256": "b75ed81f0fe47f640e848aa745e3d3fabd313167b572d7f72117919df01a7fbb",
+      "bytes": 684139
+    },
+    {
+      "path": "r10e-assets.js",
+      "sha256": "e4c49ce87370024715c71cc03e2bb2c0c47f166848987e724407a519a3d95d0c",
+      "bytes": 15323
+    },
+    {
+      "path": "pwa.js",
+      "sha256": "63a1b14290c17012f66dc38b39536ac66de6e6d68e6ec38ba91d4fe70c0d5240",
+      "bytes": 4170
+    }
+  ],
+  "cacheSuffix": "1ee7fe636b795f9d",
+  "codexAncestor": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+  "limitations": [
+    "Physical iPhone 16 PWA installation, OS lock and process termination not tested; simulated visibility lifecycle and actual browser page close/reopen with origin disconnected tested.",
+    "Five species use canonical source art in all stages temporarily, with stage styling only; distinct evolution and matching illustrated cards require owner artistic approval. Cerberus stage2/3 original retained.",
+    "Stop HP/MP/potions and unsafe target tested; inventory/valuable-loot logic unchanged, dedicated device-level stop scenario not verified.",
+    "Test fixtures synthetic, no user save accessed; broad 6-tab navigation/overflow checked, not exhaustive every menu/action.",
+    "Issue #2 remains open pending owner/device/art acceptance; no deployment."
+  ]
+}
