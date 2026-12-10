@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.4b candidate 1 — pending CI",
+  "stage": "MOBILE.UI.4b DEV-2 — performance PASS; manifest repair candidate",
   "base": "5393ce20753b000876daa6d230ada9fa0483edf1",
   "baselineRuntime": "fea86c950125b566f5367e5bc237f295c2d8d1f0",
   "baselineRun": 48582062221,
@@ -98,9 +98,322 @@
     "add browser assertions for input, live DOM repair, modal focus/inert/close and redundant mutations"
   ],
   "pending": [
-    "candidate CI performance and full regression",
-    "compare medians/p95 and DOM mutations; independent runners are noisy",
-    "physical iPhone and live combat profiling"
+    "verify targeted repair CI and any still pending original jobs",
+    "only after successful regression: live combat, memory, image and offline hunting profiling",
+    "physical iPhone"
   ],
-  "mainChanged": false
+  "mainChanged": false,
+  "candidateRuntime": "4346be66cbbcc0d65bf53af4d4197075cea44ec7",
+  "performance": {
+    "run": 48583054407,
+    "status": "success",
+    "jobs": {
+      "webkit": 149281807809,
+      "chromium": 149281808360
+    },
+    "combinations": "6/6",
+    "screensPerCombination": 12,
+    "allInvariantsPass": true,
+    "modalMutationRecordsMax": {
+      "before": 10,
+      "after": 0
+    },
+    "at393": {
+      "units": "median,p95 ms",
+      "before": {
+        "webkit": {
+          "hunt": [
+            2,
+            2
+          ],
+          "worldMap": [
+            4,
+            5
+          ],
+          "bestiary": [
+            3,
+            5
+          ],
+          "inventory120": [
+            3,
+            7
+          ],
+          "pets30": [
+            4,
+            5
+          ],
+          "petBook": [
+            6,
+            8
+          ],
+          "skills": [
+            3,
+            4
+          ],
+          "shop": [
+            7,
+            9
+          ],
+          "market": [
+            3,
+            7
+          ],
+          "warehouse": [
+            1,
+            2
+          ],
+          "settings": [
+            2,
+            3
+          ],
+          "battleStatic": [
+            2,
+            3
+          ]
+        },
+        "chromium": {
+          "hunt": [
+            0.9,
+            1.5
+          ],
+          "worldMap": [
+            2,
+            2.8
+          ],
+          "bestiary": [
+            1.4,
+            2.5
+          ],
+          "inventory120": [
+            1.2,
+            1.9
+          ],
+          "pets30": [
+            1.2,
+            2.2
+          ],
+          "petBook": [
+            1.9,
+            2.8
+          ],
+          "skills": [
+            1.1,
+            1.8
+          ],
+          "shop": [
+            2.3,
+            3.8
+          ],
+          "market": [
+            1.4,
+            2.4
+          ],
+          "warehouse": [
+            0.6,
+            0.8
+          ],
+          "settings": [
+            0.8,
+            1.1
+          ],
+          "battleStatic": [
+            0.8,
+            0.9
+          ]
+        }
+      },
+      "after": {
+        "webkit": {
+          "hunt": [
+            1,
+            1
+          ],
+          "worldMap": [
+            1,
+            2
+          ],
+          "bestiary": [
+            1,
+            1
+          ],
+          "inventory120": [
+            1,
+            2
+          ],
+          "pets30": [
+            1,
+            1
+          ],
+          "petBook": [
+            2,
+            3
+          ],
+          "skills": [
+            1,
+            2
+          ],
+          "shop": [
+            2,
+            2
+          ],
+          "market": [
+            1,
+            1
+          ],
+          "warehouse": [
+            0,
+            1
+          ],
+          "settings": [
+            1,
+            1
+          ],
+          "battleStatic": [
+            1,
+            1
+          ]
+        },
+        "chromium": {
+          "hunt": [
+            0.5,
+            0.8
+          ],
+          "worldMap": [
+            0.7,
+            1.1
+          ],
+          "bestiary": [
+            0.6,
+            0.9
+          ],
+          "inventory120": [
+            0.6,
+            1
+          ],
+          "pets30": [
+            0.5,
+            0.8
+          ],
+          "petBook": [
+            0.9,
+            1.2
+          ],
+          "skills": [
+            0.6,
+            1
+          ],
+          "shop": [
+            1.2,
+            1.9
+          ],
+          "market": [
+            0.6,
+            1
+          ],
+          "warehouse": [
+            0.3,
+            0.7
+          ],
+          "settings": [
+            0.4,
+            0.5
+          ],
+          "battleStatic": [
+            0.5,
+            0.9
+          ]
+        }
+      }
+    },
+    "limitations": "Independent CI runs, static synchronous render + forced layout, timers disabled; not physical iPhone or live FPS"
+  },
+  "regression": {
+    "run": 48583054365,
+    "jobs": [
+      {
+        "id": 149281807108,
+        "name": "core",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807420,
+        "name": "browser (chromium, issue-2)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807486,
+        "name": "browser (chromium, vfx)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149281807488,
+        "name": "browser (webkit, issue-2)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807494,
+        "name": "browser (chromium, cards)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807501,
+        "name": "browser (webkit, vfx)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 149281807512,
+        "name": "browser (webkit, mobile-ui)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149281807524,
+        "name": "browser (chromium, stable)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807605,
+        "name": "browser (webkit, stable)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807670,
+        "name": "browser (webkit, cards)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149281807730,
+        "name": "browser (chromium, mobile-ui)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "rootCause": "Stale manifest cacheSuffix; seven core/browser jobs fail at unchanged integrity assertion, after byte and asset verification",
+    "repair": {
+      "manifest": "design/r13-4/R13_4D_ASSET_MANIFEST.json",
+      "previousSuffix": "d49a54dedeb56df1",
+      "currentSuffix": "160732ef4fc092b0",
+      "previousBytes": 34288589,
+      "currentBytes": 34289035,
+      "assetsUnchanged": true,
+      "runtimeUnchanged": true,
+      "existingTestsUnchanged": true,
+      "selectedSuites": [
+        "core",
+        "issue-2",
+        "cards",
+        "stable"
+      ],
+      "status": "pending new CI"
+    }
+  }
 }
