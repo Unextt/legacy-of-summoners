@@ -1,0 +1,546 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "checks": 342,
+  "rows": [
+    {
+      "variant": "E",
+      "lv": 50,
+      "race": "shadow",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 50,
+      "race": "shadow",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 50,
+      "race": "dawn",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 50,
+      "race": "dawn",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 50,
+      "race": "wild",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 50,
+      "race": "wild",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 80,
+      "race": "shadow",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 80,
+      "race": "shadow",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 80,
+      "race": "dawn",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 80,
+      "race": "dawn",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 80,
+      "race": "wild",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 80,
+      "race": "wild",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 150,
+      "race": "shadow",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 150,
+      "race": "shadow",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 150,
+      "race": "dawn",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 150,
+      "race": "dawn",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 150,
+      "race": "wild",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "E",
+      "lv": 150,
+      "race": "wild",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 1
+      },
+      "tick": 0
+    },
+    {
+      "variant": "F",
+      "lv": 50,
+      "race": "shadow",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 75
+    },
+    {
+      "variant": "F",
+      "lv": 50,
+      "race": "shadow",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 75
+    },
+    {
+      "variant": "F",
+      "lv": 50,
+      "race": "dawn",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 75
+    },
+    {
+      "variant": "F",
+      "lv": 50,
+      "race": "dawn",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 75
+    },
+    {
+      "variant": "F",
+      "lv": 50,
+      "race": "wild",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 75
+    },
+    {
+      "variant": "F",
+      "lv": 50,
+      "race": "wild",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 75
+    },
+    {
+      "variant": "F",
+      "lv": 80,
+      "race": "shadow",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 120
+    },
+    {
+      "variant": "F",
+      "lv": 80,
+      "race": "shadow",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 120
+    },
+    {
+      "variant": "F",
+      "lv": 80,
+      "race": "dawn",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 120
+    },
+    {
+      "variant": "F",
+      "lv": 80,
+      "race": "dawn",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 120
+    },
+    {
+      "variant": "F",
+      "lv": 80,
+      "race": "wild",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 120
+    },
+    {
+      "variant": "F",
+      "lv": 80,
+      "race": "wild",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 120
+    },
+    {
+      "variant": "F",
+      "lv": 150,
+      "race": "shadow",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 225
+    },
+    {
+      "variant": "F",
+      "lv": 150,
+      "race": "shadow",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 225
+    },
+    {
+      "variant": "F",
+      "lv": 150,
+      "race": "dawn",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 225
+    },
+    {
+      "variant": "F",
+      "lv": 150,
+      "race": "dawn",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 225
+    },
+    {
+      "variant": "F",
+      "lv": 150,
+      "race": "wild",
+      "order": "hero-pet",
+      "prior": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 4.5,
+        "next": 0.5
+      },
+      "tick": 225
+    },
+    {
+      "variant": "F",
+      "lv": 150,
+      "race": "wild",
+      "order": "pet-hero",
+      "prior": {
+        "duration": 3.5,
+        "next": 0.5
+      },
+      "after": {
+        "duration": 5,
+        "next": 0.5
+      },
+      "tick": 225
+    }
+  ]
+}
