@@ -1,7 +1,7 @@
 {
   "stage": "R13.4a V0.1",
   "base": "5c34d2db22e7c95d7b5272cbff83cd1527a574d3",
-  "status": "12/12 atlases approved by owner; consolidation DEV-2 technical candidate, owner visual approval pending",
+  "status": "12/12 atlases and all 96 derived assets owner approved; R13.4d staged, runtime activation pending",
   "scope": "all 12 pets; 36 unique stage images, 24 cards, 36 small portraits derived from stages, 12 original enemy assets as fixed visual reference",
   "rules": {
     "identity": "Source enemy remains canonical. Preserve silhouette, anatomy, palette and signature traits. No source enemy repaint.",
@@ -41,7 +41,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -74,7 +74,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -107,7 +107,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -147,7 +147,7 @@
           "sha256": "103d206fde2fc53209301940877d84bbd3ea9ed4bdeddb5389ab0e7f053d3f0b"
         },
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -187,7 +187,7 @@
           "sha256": "72ae0b94e34e40498daf7c64a26fa292d612a4dbf16b61ada36cac19453cf3b4"
         },
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -227,7 +227,7 @@
           "sha256": "5b4eaa05fd4a27a8b2102dfe266e8acfa6e70d0de0950c90ddb457460bc62b71"
         },
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -263,7 +263,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -299,7 +299,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -335,7 +335,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -371,7 +371,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -407,7 +407,7 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     },
@@ -443,13 +443,13 @@
           724
         ],
         "candidateAssets": 8,
-        "review": "all stages, icons and cards visually reviewed; unified derivative template pending owner approval",
+        "review": "owner approved DEV-2 cards, icons and stages; exact original preserved",
         "runtimeIntegrated": false
       }
     }
   ],
   "consolidation": {
-    "status": "DEV-2 candidate, technical QA passed; owner visual approval and runtime integration pending",
+    "status": "DEV-2 owner approved; technical QA passed",
     "ownerApprovedAtlases": 12,
     "sourceEnemyBlobsVerified": 12,
     "exactOriginalsVerified": 12,
@@ -492,9 +492,38 @@
     ],
     "issues": [
       "fairy original soft glow remains; dark small thumbnails lose some detail at 32px",
-      "final owner approval of unified derivative styling and runtime tests pending"
+      "runtime tests pending"
     ],
     "newGenerations": 0,
     "runtimeIntegrated": 0
+  },
+  "integration": {
+    "stage": "R13.4d DEV-1 staged",
+    "approvedAssets": 96,
+    "uploadedRuntimeAssets": 0,
+    "runtimeIntegrated": 0,
+    "plannedPaths": 96,
+    "verifiedRouteChecks": 96,
+    "exactSourceReplacements": 48,
+    "inlineScriptsParse": 3,
+    "gameCoreCandidateUnchanged": true,
+    "baselineAncestor": "8f481d6ac063fd564cdd3a7fea815c83bafc6015",
+    "spec": "design/r13-4/R13_4D_DEV1_INTEGRATION_SPEC.json",
+    "installer": "design/r13-4/apply_r13_4d.py",
+    "cachePlan": {
+      "oldEntries": 367,
+      "newEntries": 403,
+      "retiredPrecacheEntries": 60,
+      "newEntriesAdded": 96,
+      "oldPetBytes": 4744150,
+      "approvedPetBytes": 4647176
+    },
+    "blocker": "Container has no GitHub network access; available GitHub connector cannot directly accept the local ZIP/binary paths. Exact binaries not yet transferred. No runtime files changed to avoid missing assets.",
+    "pending": [
+      "transfer 96 exact approved WebP files to DEV checkout",
+      "apply code/cache in one validated change",
+      "run gameplay, browser, PWA, save, offline and performance acceptance"
+    ],
+    "mainChanged": false
   }
 }
