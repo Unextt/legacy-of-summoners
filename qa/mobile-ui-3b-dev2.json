@@ -21,8 +21,10 @@
     "assetsUnchanged": true
   },
   "pending": [
-    "confirm corrected listing and full target acceptance",
-    "physical iPhone"
+    "confirm final DEV-2b target run including single row for three sale prices",
+    "review supplemental WebKit cards PWA navigation if still failing",
+    "owner approval and remaining MOBILE.UI.3b windows",
+    "physical iPhone standalone"
   ],
   "mainChanged": false,
   "rejectedCandidate": {
@@ -114,5 +116,89 @@
       "allRoutesUnchanged": true
     },
     "failure": "Only listing height criterion failed at all six widths; baseline CSS .item .grid>button:last-child:nth-child(3) outranks previous override."
+  },
+  "latest": {
+    "runtimeCommit": "fea86c950125b566f5367e5bc237f295c2d8d1f0",
+    "qaCommit": "cefbc377a99f17bcf72195f8bc9efe35f21340d5",
+    "targetedRun": 48579776880,
+    "regressionRun": 48579700777,
+    "targeted": [
+      {
+        "name": "targeted (chromium)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "targeted (webkit)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "regression": [
+      {
+        "name": "core",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (webkit, cards)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "browser (chromium, issue-2)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "browser (chromium, vfx)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (webkit, vfx)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (chromium, cards)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (webkit, mobile-ui)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (chromium, stable)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (chromium, mobile-ui)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (webkit, stable)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "browser (webkit, issue-2)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "priorRegressions": {
+    "runs": [
+      48577488137,
+      48579015670
+    ],
+    "core": "PASS",
+    "browser": "9/10 PASS on each; WebKit cards only",
+    "remaining": "WebKit cards PWA timed out waiting for s after clicking launcher link. Actual Issue #2 PWA passes on both engines. Not yet established whether intermittent navigation or application issue."
   }
 }
