@@ -1,0 +1,56 @@
+name: BATTLE VFX 3 real events acceptance
+on:
+  push:
+    branches: [dev/battle-vfx]
+    paths: ['summoners-v010c-demo.html','sw.js','qa/battle-vfx-3*.cjs','.github/workflows/battle-vfx-3.yml']
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/battle-vfx-3-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battle-vfx-3-core
+          path: qa-artifacts/
+          retention-days: 7
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/battle-vfx-3-browser.cjs ${{ matrix.engine }}
+      - name: Review frames as WebP lossless
+        if: always()
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path('qa-artifacts').rglob('*.png'):
+              Image.open(p).save(p.with_suffix('.webp'),lossless=True)
+              p.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battle-vfx-3-${{ matrix.engine }}
+          path: qa-artifacts/
+          retention-days: 7
