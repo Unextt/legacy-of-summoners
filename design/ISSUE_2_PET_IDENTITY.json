@@ -1,0 +1,80 @@
+{
+  "stage": "MOBILE.UI.2 / Issue #2",
+  "source": "d902792f8e33febe24ba9993931e74eef696afd2",
+  "auditScope": "12 source enemies, 36 stage PNG, 24 approved item/book WebP inspected directly",
+  "rows": [
+    {
+      "id": "wolf",
+      "enemy": "wolf",
+      "verdict": "consistent",
+      "canonicalCandidate": false
+    },
+    {
+      "id": "skel",
+      "enemy": "skel",
+      "verdict": "consistent",
+      "canonicalCandidate": false
+    },
+    {
+      "id": "fairy",
+      "enemy": "shade",
+      "verdict": "consistent",
+      "canonicalCandidate": false
+    },
+    {
+      "id": "mistlynx",
+      "enemy": "mistwolf",
+      "verdict": "different species and palette",
+      "canonicalCandidate": true
+    },
+    {
+      "id": "ironboar",
+      "enemy": "ironbeast",
+      "verdict": "armored feline-like construct vs boar",
+      "canonicalCandidate": true
+    },
+    {
+      "id": "iceowl",
+      "enemy": "frostmage",
+      "verdict": "humanoid ghost vs owl",
+      "canonicalCandidate": true
+    },
+    {
+      "id": "starbat",
+      "enemy": "starbeast",
+      "verdict": "quadruped vs bat",
+      "canonicalCandidate": true
+    },
+    {
+      "id": "griffin",
+      "enemy": "sungriffin",
+      "verdict": "consistent",
+      "canonicalCandidate": false
+    },
+    {
+      "id": "titan",
+      "enemy": "glassguard",
+      "verdict": "consistent type, gold vs blue rune palette",
+      "canonicalCandidate": false
+    },
+    {
+      "id": "seraph",
+      "enemy": "celestialseraph",
+      "verdict": "consistent",
+      "canonicalCandidate": false
+    },
+    {
+      "id": "cerberus",
+      "enemy": "abysshound",
+      "verdict": "2 vs 3 heads in stage1/card; stage2/3 consistent",
+      "canonicalCandidate": true
+    },
+    {
+      "id": "wyrm",
+      "enemy": "voidwyrm",
+      "verdict": "winged purple dragon vs wingless blue serpent",
+      "canonicalCandidate": true
+    }
+  ],
+  "decision": "Use existing source image with CSS rarity frame on six conflicting species; original cards and stage art preserved. Cerberus stages 2/3 retained. Other five stages temporarily reuse source; not a new illustrated evolution set. Rename four display labels to actual source; internal IDs preserved; owner art review pending."
+}

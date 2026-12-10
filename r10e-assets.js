@@ -6,16 +6,19 @@ const lookup=(category,id)=>typeof id==='string' && Object.hasOwn(categories,cat
 const gear=(G,instance)=>lookup('equipment',G.gearModel(instance));
 const enemy=e=>lookup('enemy',typeof e==='string'?e:e?.id);
 const skill=id=>lookup('skill',id);
-const pet=(species,stage=1)=>Number.isInteger(stage)&&stage>=1&&stage<=3?lookup('pet',species+'_s'+stage):null;
+// Issue #2: canonical enemy silhouettes; original art retained until approved new evolution art.
+const identitySources=Object.freeze({"mistlynx":"mistwolf","ironboar":"ironbeast","iceowl":"frostmage","starbat":"starbeast","cerberus":"abysshound","wyrm":"voidwyrm"});
+const identitySource=species=>Object.hasOwn(identitySources,species)?identitySources[species]:null;
+const pet=(species,stage=1)=>Number.isInteger(stage)&&stage>=1&&stage<=3?(identitySource(species)&&(species!=='cerberus'||stage===1)?enemy(identitySource(species)):lookup('pet',species+'_s'+stage)):null;
 const ownedPet=(G,s,id)=>s.pets?.[id]?pet(G.petSpecies(s,id),s.pets[id].stage):null;
 const region=i=>Number.isInteger(i)?lookup('region','region_'+i):null;
 const dungeon=id=>lookup('dungeon',id);
 const resource=id=>lookup('resource',({potion:'potions',crystals:'crystal'})[id]||id);
 const cardSpecies=new Set(["wolf","skel","fairy","mistlynx","ironboar","iceowl","starbat","griffin","titan","seraph","cerberus","wyrm"]);
-const petCard=species=>cardSpecies.has(species)?'assets/petcard/'+species+'_item.webp':null;
-const petBookCard=species=>cardSpecies.has(species)?'assets/petcard/'+species+'_book.webp':null;
+const petCard=species=>cardSpecies.has(species)?(identitySource(species)?enemy(identitySource(species)):'assets/petcard/'+species+'_item.webp'):null;
+const petBookCard=species=>cardSpecies.has(species)?(identitySource(species)?enemy(identitySource(species)):'assets/petcard/'+species+'_book.webp'):null;
 // Context decides which key symbol to display; no change to the actual inventory key.
 const dungeonKey=(G,dungeonId,context='regular')=>Object.hasOwn(G.dungeons,dungeonId)?resource(context==='hidden'?'hiddenKey':'dungeonKey'):null;
-const api=Object.freeze({lookup,gear,enemy,skill,pet,ownedPet,region,dungeon,resource,petCard,petBookCard,dungeonKey});
+const api=Object.freeze({lookup,gear,enemy,skill,pet,ownedPet,region,dungeon,resource,petCard,petBookCard,identitySource,dungeonKey});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.R10eAssets=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
