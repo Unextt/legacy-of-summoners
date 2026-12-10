@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3b DEV-2 candidate",
+  "stage": "MOBILE.UI.3b DEV-2a corrected after real screenshot review",
   "baseline": "f792457427cbfc0031c8ecc200660e65702e7eba",
   "previousRegression": {
     "run": 48574508816,
@@ -17,12 +17,34 @@
     "artScriptUnchanged": true,
     "inlineScriptsParse": true,
     "cacheEntries": 403,
-    "cacheSuffix": "72d98f96d454f932",
+    "cacheSuffix": "fa4f8c5c28c22e87",
     "assetsUnchanged": true
   },
   "pending": [
-    "before/after browser acceptance",
+    "corrected before/after browser acceptance",
     "physical iPhone"
   ],
-  "mainChanged": false
+  "mainChanged": false,
+  "rejectedCandidate": {
+    "run": 48577706337,
+    "chromiumArtifact": 16420062208,
+    "marketHeights": [
+      {
+        "width": 320,
+        "before": 395,
+        "after": 599
+      },
+      {
+        "width": 393,
+        "before": 346,
+        "after": 452
+      },
+      {
+        "width": 430,
+        "before": 346,
+        "after": 354
+      }
+    ],
+    "reason": "Side price column squeezed text in existing two-column market grid. Reject. Listing third button still spans both columns. Restore two-row card and explicitly reset third span."
+  }
 }
