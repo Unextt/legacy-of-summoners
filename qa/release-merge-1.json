@@ -1,6 +1,6 @@
 {
   "stage": "RELEASE.MERGE.1 DEV-1",
-  "status": "DEV-1 runtime frozen; core retry pending; initial browser jobs independent",
+  "status": "Migration and guild core PASS; guild UI PASS both; offline-only and affected battle/PWA transition pending",
   "branch": "dev/release-merge-1",
   "parents": [
     "7c76f70f552e097d2e76c3f27dcf7564a6aaa364",
@@ -72,5 +72,308 @@
       "fix": "exact canonical species path and 192x256 book dimensions; no runtime change",
       "retry": "offline-only"
     }
+  },
+  "dev3": {
+    "core": {
+      "run": 48606972598,
+      "job": 149368507778,
+      "artifact": 16433992832,
+      "rows": [
+        {
+          "spec": "chaos",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "oracle",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "pyro",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "frostseer",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "bloodsage",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "guardian",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "ravager",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "assassin",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "templar",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "ranger",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "beast",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "spirit",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "dragonmaster",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "wardenpet",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        },
+        {
+          "spec": "soulbinder",
+          "pets": 12,
+          "fields": 137,
+          "guildBoard": {
+            "guardWatch": 7,
+            "hunt-13": 19,
+            "wolfTrail": "legacy-ready",
+            "card-wyrm": 0,
+            "cryptRun": "claimed"
+          },
+          "buyerOrders": {
+            "potions": 0,
+            "cubes": 0
+          },
+          "pass": true
+        }
+      ],
+      "allPass": true,
+      "contracts": 44,
+      "orders": 3,
+      "cacheEntries": 403,
+      "assets": 96,
+      "guildChecks": 9
+    },
+    "guildBrowser": {
+      "run": 48606716856,
+      "jobs": [
+        149367577483,
+        149367578205
+      ],
+      "artifacts": [
+        16433559435,
+        16431924731
+      ],
+      "widths": [
+        320,
+        393,
+        430
+      ],
+      "allSixPass": true
+    },
+    "offline": {
+      "run": 48607139136,
+      "jobs": [
+        {
+          "id": 149369105790,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 149369106500,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "affected": "frozen RC vs merged deterministic VFX and combat with empty new fields; stable controls and actual VFX at three widths; isolated main→merged and rollback with populated guild/NPC fields. No duplicate guild or migration tests. Runtime unchanged."
   }
 }

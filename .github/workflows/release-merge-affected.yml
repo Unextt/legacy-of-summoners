@@ -1,0 +1,65 @@
+name: RELEASE.MERGE.1 DEV-3 affected battle and PWA transition
+on:
+  push:
+    branches: [dev/release-merge-1]
+    paths: ['qa/merge-vfx-core.cjs','qa/merge-stable.cjs','qa/merge-vfx-browser.cjs','qa/merge-pwa-transition.cjs','.github/workflows/release-merge-affected.yml']
+permissions:
+  contents: read
+jobs:
+  combat-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/merge-vfx-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merge-vfx-core
+          path: qa-artifacts/core/
+          retention-days: 7
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        suite: [stable,vfx,transition]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - if: matrix.suite == 'stable'
+        run: node qa/merge-stable.cjs ${{ matrix.engine }}
+      - if: matrix.suite == 'vfx'
+        run: node qa/merge-vfx-browser.cjs ${{ matrix.engine }}
+      - if: matrix.suite == 'transition'
+        run: node qa/merge-pwa-transition.cjs ${{ matrix.engine }} upgrade,rollback
+      - name: Lossless WebP evidence
+        if: always()
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path('qa-artifacts').rglob('*.png'):
+              Image.open(p).save(p.with_suffix('.webp'),lossless=True)
+              p.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merge-${{ matrix.suite }}-${{ matrix.engine }}
+          path: qa-artifacts/
+          retention-days: 7
