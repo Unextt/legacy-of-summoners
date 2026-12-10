@@ -14,7 +14,8 @@ function quote(s,G,id,action,locks=[],candidate='M'){
  const n=capacity(a.plus),lines=a.awaken?.lines||[];if(!n||!Array.isArray(locks)||locks.some(i=>!Number.isInteger(i)||i<0||i>=n)||new Set(locks).size!==locks.length)return null;
  let base;if(action==='unlock'){if(lines.length>=n||locks.length)return null;base=p[0];}else if(action==='reroll'){if(lines.length!==n||locks.length>=n)return null;base=p[1+locks.length];}else return null;
  // Rank-scaled; min rank1 is affordable, never tied to a player's current wallet.
- const cost=Math.max(500,Math.round(base*(g.rank/7)**2/100)*100);
+ const unit=Math.max(500,Math.round(base*(g.rank/7)**2/100)*100);
+ const cost=unit*(action==='unlock'?n-lines.length:1);
  return {cost,n,action,locks:[...locks],can:Number.isSafeInteger(s.gold)&&s.gold>=cost&&Number.isSafeInteger((a.awaken?.spent||0)+cost)};
 }
 function roll(slot,used,rng){const pool=pools[slot].filter(k=>!used.has(k));const stat=pool[Math.floor(rng()*pool.length)];if(!stat)throw Error('invalid RNG');let x=rng()*100,q=0;while(q<3&&x>=weights[q]){x-=weights[q];q++;}const min=q?ranges[stat][q-1]+1:1,max=ranges[stat][q];return {stat,quality:q,value:min+Math.floor(rng()*(max-min+1))};}

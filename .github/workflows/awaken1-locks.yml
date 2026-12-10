@@ -1,0 +1,18 @@
+name: AWAKEN.1 lock economy and threshold bypass checks
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/awaken1-locks.cjs', '.github/workflows/awaken1-locks.yml']
+permissions:
+  contents: read
+jobs:
+  locks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/awaken1-locks.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awaken1-lock-results
+          path: awaken1-lock-results.json
