@@ -240,7 +240,14 @@
         "3": "Элитные шипы и усиленная упряжь, три головы видны раздельно"
       },
       "crop": "Все три головы в одном кадре",
-      "approval": "pending"
+      "approval": "owner approved atlas V1; derivatives exported; provisional legendary card frame and visual review pending",
+      "artifact": {
+        "originalFileId": "file_000000000c9481f5ad9efbe43dc5f427",
+        "packageFileId": "file_000000009d3081f59e6c77d7318ea503",
+        "originalSha256": "e1333f3bcabe0b33c0a707845ef83f267377ce92f2e454509e49c5c016a72d35",
+        "packageSha256": "4ede51f35fd39de92516b90b6e78bc8cf84381a66cfeb52b7330ae1cac2b0d53",
+        "storage": "conversation artifacts; not runtime integrated"
+      }
     },
     {
       "id": "wyrm",
