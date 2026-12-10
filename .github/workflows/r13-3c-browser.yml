@@ -22,6 +22,20 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps webkit
       - run: node qa/r13-3c-browser.cjs --dev2 webkit
+      - name: Record check results
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const report = 'qa-artifacts/webkit/report.json';
+          if (fs.existsSync(report)) {
+            for (const row of JSON.parse(fs.readFileSync(report, 'utf8'))) {
+              const summary = JSON.stringify(row)
+                .replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+              console.log('::' + (row.pass ? 'notice' : 'error') + '::' + summary);
+            }
+          }
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
