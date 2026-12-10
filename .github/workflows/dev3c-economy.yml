@@ -1,0 +1,19 @@
+name: DEV-3c economy of race and speed builds
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3c-economy.cjs', '.github/workflows/dev3c-economy.yml']
+permissions:
+  contents: read
+jobs:
+  economy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3c-economy.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3c-economy
+          path: dev3c-economy.json
