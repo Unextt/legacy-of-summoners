@@ -1,0 +1,259 @@
+{
+  "source": "8b371216fadf157d95d12675adf025a8d2d501fa",
+  "stage": "R13.3b Unified Cards V2",
+  "sourceAssetCount": 39,
+  "existingItemCards": 3,
+  "missingDedicatedItemCards": 9,
+  "pets": [
+    {
+      "id": "wolf",
+      "name": "Серый волк",
+      "tier": "Обычный",
+      "rank": 1,
+      "style": "steel",
+      "portrait": "assets/pet/wolf_s1.png",
+      "background": "assets/region/region_0.png",
+      "location": "Лес пробуждения",
+      "original": "assets/resource/cardWolf.png",
+      "stages": [
+        "assets/pet/wolf_s1.png",
+        "assets/pet/wolf_s2.png",
+        "assets/pet/wolf_s3.png"
+      ]
+    },
+    {
+      "id": "skel",
+      "name": "Скелет",
+      "tier": "Необычный",
+      "rank": 2,
+      "style": "jade",
+      "portrait": "assets/pet/skel_s1.png",
+      "background": "assets/region/region_1.png",
+      "location": "Забытые катакомбы",
+      "original": "assets/resource/cardSkel.png",
+      "stages": [
+        "assets/pet/skel_s1.png",
+        "assets/pet/skel_s2.png",
+        "assets/pet/skel_s3.png"
+      ]
+    },
+    {
+      "id": "fairy",
+      "name": "Теневая фея",
+      "tier": "Редкий",
+      "rank": 3,
+      "style": "azure",
+      "portrait": "assets/pet/fairy_s1.png",
+      "background": "assets/region/region_1.png",
+      "location": "Забытые катакомбы",
+      "original": "assets/resource/cardFairy.png",
+      "stages": [
+        "assets/pet/fairy_s1.png",
+        "assets/pet/fairy_s2.png",
+        "assets/pet/fairy_s3.png"
+      ]
+    },
+    {
+      "id": "mistlynx",
+      "name": "Туманная рысь",
+      "tier": "Необычный",
+      "rank": 2,
+      "style": "jade",
+      "portrait": "assets/pet/mistlynx_s1.png",
+      "background": "assets/region/region_3.png",
+      "location": "Туманные земли",
+      "original": null,
+      "stages": [
+        "assets/pet/mistlynx_s1.png",
+        "assets/pet/mistlynx_s2.png",
+        "assets/pet/mistlynx_s3.png"
+      ]
+    },
+    {
+      "id": "ironboar",
+      "name": "Железный вепрь",
+      "tier": "Редкий",
+      "rank": 3,
+      "style": "azure",
+      "portrait": "assets/pet/ironboar_s1.png",
+      "background": "assets/region/region_4.png",
+      "location": "Железные пустоши",
+      "original": null,
+      "stages": [
+        "assets/pet/ironboar_s1.png",
+        "assets/pet/ironboar_s2.png",
+        "assets/pet/ironboar_s3.png"
+      ]
+    },
+    {
+      "id": "iceowl",
+      "name": "Ледяная сова",
+      "tier": "Редкий",
+      "rank": 3,
+      "style": "azure",
+      "portrait": "assets/pet/iceowl_s1.png",
+      "background": "assets/region/region_5.png",
+      "location": "Северный предел",
+      "original": null,
+      "stages": [
+        "assets/pet/iceowl_s1.png",
+        "assets/pet/iceowl_s2.png",
+        "assets/pet/iceowl_s3.png"
+      ]
+    },
+    {
+      "id": "starbat",
+      "name": "Звёздный нетопырь",
+      "tier": "Исключительный",
+      "rank": 4,
+      "style": "amethyst",
+      "portrait": "assets/pet/starbat_s1.png",
+      "background": "assets/region/region_6.png",
+      "location": "Край угасших звёзд",
+      "original": null,
+      "stages": [
+        "assets/pet/starbat_s1.png",
+        "assets/pet/starbat_s2.png",
+        "assets/pet/starbat_s3.png"
+      ]
+    },
+    {
+      "id": "griffin",
+      "name": "Грифон рассвета",
+      "tier": "Исключительный",
+      "rank": 4,
+      "style": "amethyst",
+      "portrait": "assets/pet/griffin_s1.png",
+      "background": "assets/region/region_7.png",
+      "location": "Земли рассвета",
+      "original": null,
+      "stages": [
+        "assets/pet/griffin_s1.png",
+        "assets/pet/griffin_s2.png",
+        "assets/pet/griffin_s3.png"
+      ]
+    },
+    {
+      "id": "titan",
+      "name": "Рунный титан",
+      "tier": "Исключительный",
+      "rank": 4,
+      "style": "amethyst",
+      "portrait": "assets/pet/titan_s1.png",
+      "background": "assets/region/region_8.png",
+      "location": "Стеклянная пустыня",
+      "original": null,
+      "stages": [
+        "assets/pet/titan_s1.png",
+        "assets/pet/titan_s2.png",
+        "assets/pet/titan_s3.png"
+      ]
+    },
+    {
+      "id": "seraph",
+      "name": "Серафим",
+      "tier": "Легендарный",
+      "rank": 5,
+      "style": "gold",
+      "portrait": "assets/pet/seraph_s1.png",
+      "background": "assets/region/region_10.png",
+      "location": "Небесный разлом",
+      "original": null,
+      "stages": [
+        "assets/pet/seraph_s1.png",
+        "assets/pet/seraph_s2.png",
+        "assets/pet/seraph_s3.png"
+      ]
+    },
+    {
+      "id": "cerberus",
+      "name": "Цербер бездны",
+      "tier": "Легендарный",
+      "rank": 5,
+      "style": "gold",
+      "portrait": "assets/pet/cerberus_s1.png",
+      "background": "assets/region/region_11.png",
+      "location": "Бездонный каньон",
+      "original": null,
+      "stages": [
+        "assets/pet/cerberus_s1.png",
+        "assets/pet/cerberus_s2.png",
+        "assets/pet/cerberus_s3.png"
+      ]
+    },
+    {
+      "id": "wyrm",
+      "name": "Древний вирм",
+      "tier": "Мифический",
+      "rank": 6,
+      "style": "astral",
+      "portrait": "assets/pet/wyrm_s1.png",
+      "background": "assets/region/region_12.png",
+      "location": "Предел пустоты",
+      "original": null,
+      "stages": [
+        "assets/pet/wyrm_s1.png",
+        "assets/pet/wyrm_s2.png",
+        "assets/pet/wyrm_s3.png"
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "rank": 1,
+      "name": "Обычный",
+      "id": "steel",
+      "light": "#a9b5b9",
+      "dark": "#62747b",
+      "design": "Сталь, один ромб"
+    },
+    {
+      "rank": 2,
+      "name": "Необычный",
+      "id": "jade",
+      "light": "#96c6a8",
+      "dark": "#507b62",
+      "design": "Бронза и нефрит, две насечки"
+    },
+    {
+      "rank": 3,
+      "name": "Редкий",
+      "id": "azure",
+      "light": "#a8d8ff",
+      "dark": "#407ca9",
+      "design": "Серебро и сапфир, три насечки"
+    },
+    {
+      "rank": 4,
+      "name": "Исключительный",
+      "id": "amethyst",
+      "light": "#d9b7fa",
+      "dark": "#9460b7",
+      "design": "Аметист и гравировка, четыре насечки"
+    },
+    {
+      "rank": 5,
+      "name": "Легендарный",
+      "id": "gold",
+      "light": "#f5d389",
+      "dark": "#b28a37",
+      "design": "Двойная золотая рамка, пять насечек"
+    },
+    {
+      "rank": 6,
+      "name": "Мифический",
+      "id": "astral",
+      "light": "#f3d9ff",
+      "dark": "#bb7ada",
+      "design": "Обсидиан, серебро, астральный ореол и шесть насечек"
+    }
+  ],
+  "constraints": {
+    "generatedImages": 0,
+    "gameChanged": false,
+    "originalsChanged": false,
+    "cardRarityIsSpeciesTier": true
+  },
+  "uniformItemCards": 12,
+  "oldItemCardsStatus": "archive originals, not final visual exceptions"
+}
