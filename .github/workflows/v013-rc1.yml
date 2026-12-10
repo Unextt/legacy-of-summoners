@@ -1,4 +1,4 @@
-name: V0.13 RC1 DEV-3b WebKit rollback acceptance
+name: V0.13 RC1 DEV-3c WebKit isolated rollback and offline diagnostic
 on:
   push:
     branches: [dev/r13-4-pet-evolutions]
@@ -23,7 +23,7 @@ jobs:
       - run: node --check qa/v013-rc1-browser.cjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: node qa/v013-rc1-browser.cjs '${{ matrix.engine }}' 'pwa'
+      - run: node qa/v013-rc1-browser.cjs '${{ matrix.engine }}' 'rollback,offline-reopen'
       - name: Lossless WebP evidence
         if: always()
         run: |

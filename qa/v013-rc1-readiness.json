@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "RC1: Chromium complete; WebKit update/offline PASS; WebKit rollback pending",
+  "status": "RC1 technical acceptance open; WebKit rollback not reached, intermittent offline reopen requires diagnostic",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -429,6 +429,17 @@
       },
       "diagnosis": "Auxiliary WebKit page inconsistency; not established as application defect. Existing game page showed activated registration and 403 cache entries. Use same controlled game document for rollback, verify origin restored with exact RC SW SHA before switching, retain waiting/dual-cache/old-client-hash/activation/import checks.",
       "retry": "WebKit PWA only; forward setup necessary to recreate same-context rollback",
+      "runtimeChanged": false
+    },
+    "dev3c": {
+      "run": 48593449396,
+      "job": 149319442488,
+      "artifact": 16427254107,
+      "conclusion": "failure",
+      "forwardUpdate": "PASS 367→403; dual caches and old client hash verified",
+      "failure": "line 24:295 page.waitForFunction 30s timeout after offline launcher cache ready and game link click; rollback not reached",
+      "rootCause": "not established; rAF polling and inconsistent WebKit page state are hypotheses, not proof",
+      "next": "independent real RC→main rollback/export/import, plus targeted offline reopen diagnostic due to latest timeout; Node polling records state/storage/controller/errors; no full forward cycle repeated",
       "runtimeChanged": false
     }
   }

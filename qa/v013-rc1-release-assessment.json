@@ -1,5 +1,5 @@
 {
-  "stage": "V0.13 RC1 pre-release assessment — draft, not approval",
+  "stage": "V0.13 RC1 pre-release assessment — incomplete, not approval",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
   "branch": "dev/r13-4-pet-evolutions",
@@ -8,7 +8,7 @@
     "manualEvolution": "PASS Chromium/WebKit",
     "rolesAndFarm": "PASS Chromium/WebKit, farm XP 7/7",
     "fullInventory": "PASS Chromium/WebKit, 120 items and one reserved claim",
-    "pwa": "Chromium complete PASS; WebKit forward and offline PASS; rollback pending"
+    "pwa": "Chromium complete PASS; WebKit forward PASS, earlier offline PASS but latest offline timeout; rollback pending"
   },
   "evidence": {
     "mobileUI": {
@@ -64,6 +64,17 @@
       "diagnosis": "Auxiliary WebKit page inconsistency; not established as application defect. Existing game page showed activated registration and 403 cache entries. Use same controlled game document for rollback, verify origin restored with exact RC SW SHA before switching, retain waiting/dual-cache/old-client-hash/activation/import checks.",
       "retry": "WebKit PWA only; forward setup necessary to recreate same-context rollback",
       "runtimeChanged": false
+    },
+    "dev3c": {
+      "run": 48593449396,
+      "job": 149319442488,
+      "artifact": 16427254107,
+      "conclusion": "failure",
+      "forwardUpdate": "PASS 367→403; dual caches and old client hash verified",
+      "failure": "line 24:295 page.waitForFunction 30s timeout after offline launcher cache ready and game link click; rollback not reached",
+      "rootCause": "not established; rAF polling and inconsistent WebKit page state are hypotheses, not proof",
+      "next": "independent real RC→main rollback/export/import, plus targeted offline reopen diagnostic due to latest timeout; Node polling records state/storage/controller/errors; no full forward cycle repeated",
+      "runtimeChanged": false
     }
   },
   "freeze": {
@@ -77,7 +88,7 @@
     "allRuntimeTreeBlobsEqual": true
   },
   "releaseGate": [
-    "WebKit rollback and actual import PASS",
+    "WebKit isolated rollback and actual import PASS; resolve latest offline reopen timeout",
     "Owner physical iPhone 16 standalone and OS lock/resume test; emulation not equivalent",
     "Owner explicit approval to publish; Issue #2 remains open until acceptance"
   ],
@@ -92,7 +103,8 @@
     "Synthetic V9 fixtures, not real user saves",
     "No physical device or production HTTPS deployment tested",
     "No proven total RAM reduction",
-    "WebKit rollback remains blocking"
+    "WebKit rollback remains blocking",
+    "Latest WebKit DEV-3b did not repeat previous offline PASS; root cause unresolved. Separate RC→main scenario cannot establish same-session offline-to-rollback behavior."
   ],
   "published": false
 }
