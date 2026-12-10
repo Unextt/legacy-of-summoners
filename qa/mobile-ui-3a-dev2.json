@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3a DEV-2 targeted acceptance passed; one supplemental QA wait corrected pending rerun",
+  "stage": "MOBILE.UI.3a DEV-2 owner approved; remaining WebKit cards regression passed",
   "baseline": "40290715a01bad1c7c63ec97006e76112c766fe0",
   "review": {
     "run": 48569849707,
@@ -30,7 +30,6 @@
     "assetsUnchanged": true
   },
   "pending": [
-    "supplemental cards WebKit confirmation",
     "MOBILE.UI.3b further density and usability of skills, pet collection, help and warehouse",
     "physical iPhone standalone acceptance"
   ],
@@ -79,5 +78,13 @@
     "browserJobsTotal": 10,
     "issue2BothEngines": "success",
     "remainingFailure": "WebKit cards PWA waitForFunction references s before declaration; six layout/card scenarios and integrity pass; fixed QA wait only, retest pending"
+  },
+  "finalSupplemental": {
+    "run": 48571959504,
+    "job": 149242091840,
+    "conclusion": "success",
+    "cached": 403,
+    "offlineReload": true,
+    "sameSave": true
   }
 }

@@ -1,0 +1,31 @@
+{
+  "stage": "MOBILE.UI.3b DEV-1 candidate",
+  "baseline": "f5cb4a5409cd81c5ccbabe8a8d9c64a4c5db2abf",
+  "reviewedBaselineRun": 48571098898,
+  "previousRegression": {
+    "run": 48571959504,
+    "webkitCards": "PASS"
+  },
+  "changes": [
+    "pet role row and compact growth",
+    "profession actions side by side, preserve expanded explanation on rerender",
+    "warehouse controls one row",
+    "22 help topics in four groups/two columns",
+    "active/passive skill row density"
+  ],
+  "guideTopics": 22,
+  "static": {
+    "coreUnchanged": true,
+    "artScriptUnchanged": true,
+    "allInlineScriptsParse": true,
+    "cacheEntries": 403,
+    "cacheSuffix": "09779294c1f24556",
+    "assetsUnchanged": true
+  },
+  "pending": [
+    "real before/after layout measurements and interaction acceptance",
+    "remaining visual polish",
+    "physical iPhone"
+  ],
+  "mainChanged": false
+}
