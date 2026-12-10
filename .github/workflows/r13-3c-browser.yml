@@ -3,8 +3,11 @@ on:
   push:
     branches:
       - dev/r13-3-card-integration
+      - codex/guild-market-hunt
     paths:
       - 'qa/r13-3c-browser.cjs'
+      - 'qa/guild-market.cjs'
+      - 'summoners-v010c-demo.html'
       - '.github/workflows/r13-3c-browser.yml'
 permissions:
   contents: read
@@ -21,7 +24,9 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps webkit
-      - run: node qa/r13-3c-browser.cjs --dev2 webkit
+      - if: github.ref_name == 'codex/guild-market-hunt'
+        run: node qa/guild-market.cjs
+      - run: node qa/r13-3c-browser.cjs "${{ github.ref_name == 'codex/guild-market-hunt' && '--guild' || '--dev2' }}" webkit
       - name: Record check results
         if: always()
         run: |
