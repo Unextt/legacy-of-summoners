@@ -1,0 +1,193 @@
+{
+  "base": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+  "tested": "658006e6e68bd5c9b246d6c932ca557b3f64e77c",
+  "branch": "codex/pet-book-search",
+  "chromium": {
+    "command": "QA_CHROMIUM_PATH=/usr/bin/chromium node qa/r13-3c-browser.cjs --pet-search chromium",
+    "checks": [
+      {
+        "name": "integrity and unchanged core/art",
+        "pass_": true,
+        "detail": {
+          "files": 367,
+          "unchanged": 366,
+          "coreHash": "ad4a22779497c0c039f4bc83f9708598f8269b5e83b7e5239b700962deb7f889",
+          "html": {
+            "path": "summoners-v010c-demo.html",
+            "sha256": "65dfa771da608ba649d27f7570a1a2d9b2db25906c7b32a66ffb56c0ec6e3956",
+            "bytes": 661198
+          },
+          "suffix": "f53da602bdc6f1d7"
+        }
+      },
+      {
+        "name": "320 book layout, pagination, filters and comparisons",
+        "pass_": true
+      },
+      {
+        "name": "320 pet search, filters, focus and saved progress",
+        "pass_": true,
+        "detail": {
+          "caseAndYo": true,
+          "liveInput": true,
+          "filters": true,
+          "reset": true,
+          "detailsReturn": true,
+          "selectionRetained": true,
+          "saveUnchanged": true
+        }
+      },
+      {
+        "name": "393 book layout, pagination, filters and comparisons",
+        "pass_": true
+      },
+      {
+        "name": "393 pet search, filters, focus and saved progress",
+        "pass_": true,
+        "detail": {
+          "caseAndYo": true,
+          "liveInput": true,
+          "filters": true,
+          "reset": true,
+          "detailsReturn": true,
+          "selectionRetained": true,
+          "saveUnchanged": true
+        }
+      },
+      {
+        "name": "430 book layout, pagination, filters and comparisons",
+        "pass_": true
+      },
+      {
+        "name": "430 pet search, filters, focus and saved progress",
+        "pass_": true,
+        "detail": {
+          "caseAndYo": true,
+          "liveInput": true,
+          "filters": true,
+          "reset": true,
+          "detailsReturn": true,
+          "selectionRetained": true,
+          "saveUnchanged": true
+        }
+      },
+      {
+        "name": "actual service worker activation, 367 resources, offline restart and saved state",
+        "pass_": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "sameSave": true,
+          "active": "activated",
+          "standaloneManifest": true,
+          "physicalIosInstall": false,
+          "method": "origin connection terminated; no Playwright offline emulation",
+          "blockedRequests": 1
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "command": "node qa/r13-3c-browser.cjs --pet-search webkit",
+    "run": 48513314273,
+    "job": 149036850595,
+    "artifacts": [
+      {
+        "id": 16387826049,
+        "name": "r13-3c-dev2-webkit",
+        "expires_at": "2026-12-17T09:20:39Z"
+      }
+    ],
+    "checks": [
+      {
+        "name": "integrity and unchanged core/art",
+        "pass_": true,
+        "detail": {
+          "files": 367,
+          "unchanged": 366,
+          "coreHash": "ad4a22779497c0c039f4bc83f9708598f8269b5e83b7e5239b700962deb7f889",
+          "html": {
+            "path": "summoners-v010c-demo.html",
+            "sha256": "65dfa771da608ba649d27f7570a1a2d9b2db25906c7b32a66ffb56c0ec6e3956",
+            "bytes": 661198
+          },
+          "suffix": "f53da602bdc6f1d7"
+        }
+      },
+      {
+        "name": "320 book layout, pagination, filters and comparisons",
+        "pass_": true
+      },
+      {
+        "name": "320 pet search, filters, focus and saved progress",
+        "pass_": true,
+        "detail": {
+          "caseAndYo": true,
+          "liveInput": true,
+          "filters": true,
+          "reset": true,
+          "detailsReturn": true,
+          "selectionRetained": true,
+          "saveUnchanged": true
+        }
+      },
+      {
+        "name": "393 book layout, pagination, filters and comparisons",
+        "pass_": true
+      },
+      {
+        "name": "393 pet search, filters, focus and saved progress",
+        "pass_": true,
+        "detail": {
+          "caseAndYo": true,
+          "liveInput": true,
+          "filters": true,
+          "reset": true,
+          "detailsReturn": true,
+          "selectionRetained": true,
+          "saveUnchanged": true
+        }
+      },
+      {
+        "name": "430 book layout, pagination, filters and comparisons",
+        "pass_": true
+      },
+      {
+        "name": "430 pet search, filters, focus and saved progress",
+        "pass_": true,
+        "detail": {
+          "caseAndYo": true,
+          "liveInput": true,
+          "filters": true,
+          "reset": true,
+          "detailsReturn": true,
+          "selectionRetained": true,
+          "saveUnchanged": true
+        }
+      },
+      {
+        "name": "actual service worker activation, 367 resources, offline restart and saved state",
+        "pass_": true,
+        "detail": {
+          "cached": 367,
+          "offlineReload": true,
+          "sameSave": true,
+          "active": "activated",
+          "standaloneManifest": true,
+          "physicalIosInstall": false,
+          "method": "origin connection terminated; no Playwright offline emulation",
+          "blockedRequests": 11
+        }
+      }
+    ]
+  },
+  "initialWebKitRun": {
+    "run": 48512992490,
+    "passed": 7,
+    "failed": 1,
+    "fix": "Тест дождался инициализации состояния после офлайн-навигации. Игровые файлы между прогонами одинаковы."
+  },
+  "limitations": [
+    "Проверены синтетические сохранения. Физический iPhone не проверялся."
+  ]
+}
