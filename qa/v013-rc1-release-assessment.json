@@ -148,8 +148,9 @@
     ]
   },
   "releaseGate": [
-    "Owner physical iPhone 16 standalone and OS lock/resume test; emulation not equivalent",
-    "Owner explicit approval to publish; Issue #2 remains open until acceptance"
+    "Reconcile main-only guild and NPC order state and complete targeted integration acceptance",
+    "Verify actual Pages configuration and published SHA before any deployment",
+    "Owner explicitly confirms publication; physical device check immediately after controlled release (or separately authorized isolated preview)"
   ],
   "publicationPlan": [
     "Export actual user save on existing installation and retain original file outside browser storage",
@@ -162,8 +163,84 @@
     "Synthetic V9 fixtures, not real user saves",
     "No physical device or production HTTPS deployment tested",
     "No proven total RAM reduction",
-    "WebKit rollback and offline restart PASS in separate contexts; combined same-session offline-to-rollback not demonstrated in WebKit. Earlier intermittent failure root cause not conclusively established. Do not claim eliminated on iOS."
+    "WebKit rollback and offline restart PASS in separate contexts; combined same-session offline-to-rollback not demonstrated in WebKit. Earlier intermittent failure root cause not conclusively established. Do not claim eliminated on iOS.",
+    "Critical coverage gap discovered during prepublication: frozen RC lacks guildBoard/buyerOrders from main. Previous technical PASS remains scoped to RC, not safe direct replacement of current main."
   ],
   "published": false,
-  "technicalAcceptance": "PASS for scoped automated criteria, not unrestricted release approval"
+  "technicalAcceptance": "PASS for scoped automated criteria, not unrestricted release approval",
+  "publicationPreparation": {
+    "status": "BLOCKED — must reconcile current main before any publication",
+    "approval": "Owner approved scoped RC1 technical acceptance, expressly withheld publication",
+    "base": "ad47aaff3d14412da2c1bfebd211195b988b5703",
+    "rollback": {
+      "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+      "tree": "fdb97f763f97c8dda26d0b2fb1de54520ff4251e",
+      "gameBlob": "9c5fe170f7862f2812840b9a05b22da58c97c14a",
+      "gameSha256": "df514ef66816061aff0f9402122bb48e7720998c8b28c081648e5a7ba6b36aee",
+      "cacheSuffix": "cdc37ac03b421e00",
+      "cacheEntries": 367,
+      "method": "retain exact old commit in history; after separately authorized publication use a new revert/restoration commit, no force push; pre-update exported actual save kept separately by owner"
+    },
+    "candidate": {
+      "ref": "60f45c0c6d3f579718caea65d258c6f693081e91",
+      "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
+      "tree": "9b9291aa6182135c481e45d690c23e57508e3313",
+      "gameBlob": "d1b742c5b7dab3b6d9e04bf40d774100a4126695",
+      "cacheEntries": 403,
+      "cacheSuffix": "3f15e15635618bf5"
+    },
+    "comparison": {
+      "status": "diverged",
+      "ahead": 88,
+      "behind": 6,
+      "mainCommits": [
+        "4aa9325542f94b71b0f1d8970c2ac3f27686c95c",
+        "7a490ef42996da58556e5220cd8f1c01b58c9d14",
+        "18228f9ca9e2994c46166ccbed0bdacc676e23f8",
+        "457e9af514f748cdcb2e4557bd003d814246ccac",
+        "873734bd880530b6fc2abeb4974543d394669349",
+        "97ba702c4c4066e2783efc4d9763fed98846b0d6"
+      ],
+      "mainOnlyEvidence": [
+        "qa/guild-market.cjs",
+        "qa/guild-market.json",
+        "qa/guild-campaign.json",
+        "qa/guild-market-screens/",
+        "qa/guild-campaign-screens/"
+      ],
+      "conflicts": [
+        "summoners-v010c-demo.html",
+        "sw.js",
+        "ROADMAP_R12_R15.md",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "missingInCandidate": {
+        "guildBoard": true,
+        "buyerOrders": true,
+        "guildContractCountInMain": 44,
+        "regions": 14,
+        "npcOrders": 3,
+        "scope": "main has guild accept/record/claim/load and buyer order state; frozen RC omits both fields and guild UI. Existing 56-field migration did not include these fields and must not be interpreted as full main save safety."
+      }
+    },
+    "deployment": {
+      "verified": false,
+      "reason": "GitHub connector rejects Pages and deployments API endpoints; no Pages workflow present in current .github/workflows listing. Do not infer branch or deployment status. Verify actual Pages source and last deployed SHA before approval."
+    },
+    "next": [
+      "Create isolated reconciliation candidate from pinned main or merge with both histories, preserve frozen RC; no direct main writes, no force push.",
+      "Integrate exact guild contracts, progress/reward guards, NPC orders and compact UI from main with pet art, VFX and mobile optimizations from RC. Preserve IDs, existing reward values and state; do not design new mechanics or rebalance.",
+      "Update exact SW manifest and hash/cache suffix only for merged runtime; keep approved 96 assets intact and all required 403 resources or documented count if dependencies genuinely change.",
+      "Target new integration risks: guildBoard/buyerOrders active, ready, claimed, legacy-ready, cycle expiry, 44 contracts/14 regions and 3 NPC orders; no duplicate rewards, old saves with missing fields, actual main→reconciled migration comparing all durable fields including 2 missed fields, offline contract credit, pet and market UI interactions, SW upgrade/rollback. Reuse earlier evidence where dependencies unchanged; rerun affected tests only.",
+      "Review runtime diff and exact release manifest; do not publish until owner confirms after updated candidate acceptance."
+    ],
+    "physicalDevice": [
+      "Export current save from actual installed PWA Settings, save JSON to Files outside browser; record level, currencies, active pet, contracts and NPC orders. Do not clear Safari or delete PWA.",
+      "After separately authorized release: online open same installed PWA, close other old tabs and standalone instances; confirm new cache fully ready, expected count from reconciled manifest; reopen and compare recorded progress and guild state.",
+      "Check touch/navigation at 393 CSS px, one real evolution if eligible, role/portrait consistency, battle cues, market/order and guild contract, manual and auto-hunt, reserve if naturally occurs.",
+      "Check offline restart by airplane mode with Wi-Fi off, app close/reopen, restore internet, confirm no duplicated loot or missing progress; lock screen/resume during auto-hunt, compare report and resources. No need to risk actual save with forced rollback.",
+      "If missing data, blank screen, inconsistent reward or offline failure, stop playing, preserve original export, record screenshots and exact steps; do not reset/clear storage. Request rollback separately."
+    ],
+    "published": false
+  }
 }

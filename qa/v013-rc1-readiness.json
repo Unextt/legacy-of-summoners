@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "RC1 automated technical acceptance complete; physical device and publication approval pending",
+  "status": "Owner approved scoped technical acceptance; publication BLOCKED by main divergence and missing save fields",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -491,5 +491,11 @@
       "scope": "Separate WebKit rollback and offline restart contexts; combined same-session offline-to-rollback remains unverified. Earlier intermittent timeouts not proven fixed on physical device.",
       "runtimeChanged": false
     }
+  },
+  "publicationPreparation": {
+    "status": "BLOCKED — must reconcile current main before any publication",
+    "rollback": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
+    "report": "docs/V013_PUBLICATION_PLAN.md",
+    "audit": "qa/v013-publication-preflight.json"
   }
 }
