@@ -667,3 +667,7 @@ CI 48594183425 job 149322057817 SUCCESS, artifact 16427059609. WebKit isolated r
 
 ### RELEASE.MERGE.1 DEV-2 — целевое исправление QA (10.12.2026)
 CI 48606716856 core 149367578078 FAILURE на полном сравнении строк contract.name: 4 утверждённых переименования RC (ironboar, mistlynx, iceowl, starbat); показанные ID/цели/золото совпадают. Не возвращать старые имена. Новый qa/merge-core-dev2.cjs сравнивает все остальные поля точно, новые имена только с canonical frozen RC, ровно четыре; полная миграция и guild checks остаются обязательными. Отдельный core-only workflow, первоначальные browser jobs не дублировать. Runtime 4c28606 неизменен; PASS ещё не подтверждён. Main и frozen RC не менялись.
+
+
+### RELEASE.MERGE.1 DEV-2 — Chromium UI PASS, targeted offline QA (10.12.2026)
+48606716856 / 149367577483 Chromium integrity 403, 402 unchanged PASS; guild/market/hunt/cues at 320/393/430 PASS, compact NPC orders, real stage icon, reduced-motion and progress preserved. Offline reached actual new art; legacy bookGrid expected assets/petcard and 192×240. New offline-only QA asserts exact canonical pet-r134/<species>/<species>_book.webp 192×256. Full guild UI not repeated. WebKit original job status independently tracked. Runtime unchanged, no publication. Separate core retry 48606972598.

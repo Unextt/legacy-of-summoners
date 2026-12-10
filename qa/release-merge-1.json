@@ -58,6 +58,19 @@
         "status": "in_progress",
         "conclusion": null
       }
-    ]
+    ],
+    "offline": {
+      "run": 48606716856,
+      "chromiumJob": 149367577483,
+      "passed": [
+        "403 integrity",
+        "320 guild",
+        "393 guild",
+        "430 guild"
+      ],
+      "failure": "bookGrid expected old petcard path and height 240; actual canonical pet-r134/wolf/wolf_book.webp",
+      "fix": "exact canonical species path and 192x256 book dimensions; no runtime change",
+      "retry": "offline-only"
+    }
   }
 }
