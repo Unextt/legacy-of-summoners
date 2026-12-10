@@ -247,13 +247,33 @@
     "persisted": true
   },
   "bag": {
-    "status": "retry pending",
+    "status": "PASS both engines",
     "cause": "test assumed released base item ID could never be reused; putGear intentionally reuses free model ID",
-    "fix": "compare IDs and full existing item records immediately after sale; verify exact reserved item, unique IDs, gold unchanged during claim, one claim and reload"
+    "fix": "compare IDs and full existing item records immediately after sale; verify exact reserved item, unique IDs, gold unchanged during claim, one claim and reload",
+    "run": 48588570360,
+    "jobs": [
+      149301790836,
+      149301791776
+    ],
+    "artifacts": [
+      16425638017,
+      16426352475
+    ],
+    "detail": {
+      "full": 120,
+      "stop": "Инвентарь заполнен",
+      "reservePersisted": true,
+      "claimOnce": true,
+      "claimed": "robe",
+      "released": "robe",
+      "reusedBaseId": true,
+      "existingItemsPreserved": true
+    }
   },
   "pwa": {
-    "status": "not reached in DEV-1",
-    "fix": "explicitly alter synthetic name and gold before import; wait for restored name and verify protected state; execute independently from bag failure"
+    "status": "failed before export due to ambiguous test selector in main; no runtime defect established",
+    "fix": "explicitly alter synthetic name and gold before import; wait for restored name and verify protected state; execute independently from bag failure",
+    "run": 48588570360
   },
   "runtimeChanged": false,
   "mainChanged": false

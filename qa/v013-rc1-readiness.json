@@ -1,6 +1,6 @@
 {
   "stage": "V0.13 RC1 readiness plan",
-  "status": "RC1 DEV-2: migration and roles PASS; targeted bag/PWA retry pending",
+  "status": "RC1 DEV-3: migration, roles and reserved loot PASS; PWA-only retry",
   "runtime": "e564e21b62dbad8142f9b84635b229f266b32540",
   "branch": "dev/r13-4-pet-evolutions",
   "gate": {
@@ -85,7 +85,7 @@
       "full bag stop, reserved loot persists and claimed once",
       "same-origin main→RC→main worker update while old tab retained, actual offline reload, synthetic export/import"
     ],
-    "ci": "targeted retry pending",
+    "ci": "PWA-only retry pending",
     "physicalDevice": "owner acceptance pending",
     "dev2": {
       "stage": "V0.13 RC1 DEV-2",
@@ -336,16 +336,44 @@
         "persisted": true
       },
       "bag": {
-        "status": "retry pending",
+        "status": "PASS both engines",
         "cause": "test assumed released base item ID could never be reused; putGear intentionally reuses free model ID",
-        "fix": "compare IDs and full existing item records immediately after sale; verify exact reserved item, unique IDs, gold unchanged during claim, one claim and reload"
+        "fix": "compare IDs and full existing item records immediately after sale; verify exact reserved item, unique IDs, gold unchanged during claim, one claim and reload",
+        "run": 48588570360,
+        "jobs": [
+          149301790836,
+          149301791776
+        ],
+        "artifacts": [
+          16425638017,
+          16426352475
+        ],
+        "detail": {
+          "full": 120,
+          "stop": "Инвентарь заполнен",
+          "reservePersisted": true,
+          "claimOnce": true,
+          "claimed": "robe",
+          "released": "robe",
+          "reusedBaseId": true,
+          "existingItemsPreserved": true
+        }
       },
       "pwa": {
-        "status": "not reached in DEV-1",
-        "fix": "explicitly alter synthetic name and gold before import; wait for restored name and verify protected state; execute independently from bag failure"
+        "status": "failed before export due to ambiguous test selector in main; no runtime defect established",
+        "fix": "explicitly alter synthetic name and gold before import; wait for restored name and verify protected state; execute independently from bag failure",
+        "run": 48588570360
       },
       "runtimeChanged": false,
       "mainChanged": false
+    },
+    "dev3": {
+      "stage": "DEV-3",
+      "previousRun": 48588570360,
+      "bagPass": true,
+      "pwaCause": "both main settings buttons share data-act=tab:settings; Playwright strict mode",
+      "qaFix": "scope both navigation clicks to #nav, preserve actual export/import, log passed PWA phases",
+      "runtimeChanged": false
     }
   }
 }
