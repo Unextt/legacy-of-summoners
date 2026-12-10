@@ -1,0 +1,220 @@
+{
+  "stage": "R13.4a V0.1",
+  "base": "5c34d2db22e7c95d7b5272cbff83cd1527a574d3",
+  "status": "art direction draft, pending owner approval",
+  "scope": "all 12 pets; 36 unique stage images, 24 cards, 36 small portraits derived from stages, 12 original enemy assets as fixed visual reference",
+  "rules": {
+    "identity": "Source enemy remains canonical. Preserve silhouette, anatomy, palette and signature traits. No source enemy repaint.",
+    "stages": "Every species has three visibly distinct stages, common perceived scale and rendering; preserve anatomy; evolution enhances size/mass, armor, texture or magic. No CSS recolor as evolution substitute.",
+    "production": "One species per original atlas; 3 equal cells, consistent facing and scale, transparent background, no captions or frames. Approve artwork first; derive item/book and small portrait from exact approved E1/stage image, not independent generation. No mixed runtime routes.",
+    "card": "Same approved E1 sprite in both cards, same aspect 3:4, uniform placement and restrained background; item and book differ only in frame/presentation. Six rarity accents use existing tier values. No rank or economy changes.",
+    "export": "Game derived WebP with alpha; 256px stage long side minimum target, 64px icons, item/book cards consistent 192x256 nominal; verify crop, alpha, all real paths and byte hashes. Final sizes subject to readability/budget tests.",
+    "release": "No runtime asset changes until all 12 complete and approved. Replace routes atomically, preserve historical originals. Test 320/393/430, all surfaces, offline cache hashes, exact Game core unchanged. main, Codex and saves untouched."
+  },
+  "rows": [
+    {
+      "id": "wolf",
+      "name": "Серый волк",
+      "tier": "Обычный",
+      "enemy": "wolf",
+      "source": "assets/enemy/wolf.png",
+      "sourceBlob": "bea12cf40f65f30b68f5432b4f2693a1365f11a7",
+      "identity": "Серый волк: четыре лапы, острые уши, длинная морда, янтарные глаза, взъерошенная тёмно-серая шерсть.",
+      "palette": "Графит, серый, янтарь",
+      "stages": {
+        "1": "Природная форма, лёгкий ошейник без изменения силуэта",
+        "2": "Более мощная шея, густая грива, небольшие кожано-стальные накладки",
+        "3": "Матёрый волк, усиленные накладки и гребень шерсти, прежние глаза и морда"
+      },
+      "crop": "Морда и оба уха",
+      "approval": "pending"
+    },
+    {
+      "id": "skel",
+      "name": "Скелет",
+      "tier": "Необычный",
+      "enemy": "skel",
+      "source": "assets/enemy/skel.png",
+      "sourceBlob": "26682ab6bfde930cebfb80f7c945084b8e6f1186",
+      "identity": "Человеческий скелет в состаренной броне, меч, круглый щит, открытый череп.",
+      "palette": "Кость, тёмная сталь, бронза",
+      "stages": {
+        "1": "Исходный костяной воин",
+        "2": "Укреплённые наплечники и обод щита",
+        "3": "Ветеран в целой усиленной броне с круглым щитом и мечом"
+      },
+      "crop": "Череп, край наплечника",
+      "approval": "pending"
+    },
+    {
+      "id": "fairy",
+      "name": "Теневая фея",
+      "tier": "Редкий",
+      "enemy": "shade",
+      "source": "assets/enemy/shade.png",
+      "sourceBlob": "ed55232638e5ce8c1b55a35daf91492b25ec072b",
+      "identity": "Миниатюрная эльфоподобная фея, фиолетовые перепончатые крылья, тёмные развевающиеся волосы, магическая сфера.",
+      "palette": "Слива, фиолетовый, серебристая кожа",
+      "stages": {
+        "1": "Исходная фея, небольшая сфера",
+        "2": "Более развитые узорчатые крылья и украшение одежды",
+        "3": "Богатые крылья того же типа, более сложный венец и магический фокус"
+      },
+      "crop": "Лицо, корни крыльев",
+      "approval": "pending"
+    },
+    {
+      "id": "mistlynx",
+      "name": "Туманный хищник",
+      "tier": "Необычный",
+      "enemy": "mistwolf",
+      "source": "assets/enemy/mistwolf.png",
+      "sourceBlob": "849166c4bc2028b5fc6c977a3f75866aef1449c9",
+      "identity": "Четвероногий призрачный волкоподобный зверь, угловатая дымчатая шкура, фиолетовые трещины, дымовые гребни; не рысь.",
+      "palette": "Графит, холодная лаванда, фиолетовый",
+      "stages": {
+        "1": "Исходный призрачный хищник, короткий дымовой гребень",
+        "2": "Более массивные лапы и ярче энергетические прожилки",
+        "3": "Развитая дымовая грива и когти, всё ещё четыре лапы и волчий силуэт"
+      },
+      "crop": "Морда с характерными дымовыми гребнями",
+      "approval": "pending"
+    },
+    {
+      "id": "ironboar",
+      "name": "Железный зверь",
+      "tier": "Редкий",
+      "enemy": "ironbeast",
+      "source": "assets/enemy/ironbeast.png",
+      "sourceBlob": "aa2998c6fc0a2cb9b42f3fd1d8d72a8d5dbdd810",
+      "identity": "Четвероногий хищный железный конструкт: кошачье-драконья низкая морда, клыки, пластинчатая сталь, спинные шипы, длинный сегментированный загнутый хвост, янтарные глаза и жар в сочленениях. Не кабан, не носорог.",
+      "palette": "Тёмная сталь, серебро, тёплая медь, янтарь",
+      "stages": {
+        "1": "Точная исходная анатомия, лёгкие литые пластины, 3–4 крупных спинных шипа",
+        "2": "Утолщённые плечи, дополнительные перекрывающиеся пластины, усиленные когти, тот же хвост",
+        "3": "Элитный массивный конструкт, выразительный многослойный панцирь и гребень, тёплый свет в швах; без смены формы"
+      },
+      "crop": "Морда, янтарный глаз, передняя часть стальных пластин",
+      "approval": "pending"
+    },
+    {
+      "id": "iceowl",
+      "name": "Ледяной призрак",
+      "tier": "Редкий",
+      "enemy": "frostmage",
+      "source": "assets/enemy/frostmage.png",
+      "sourceBlob": "59b7ff6e20f83910345ae01fb5f28904fc8e7ab5",
+      "identity": "Парящий гуманоидный дух, закрытый капюшоном тёмный лик, острые ледяные плечи, длинная полупрозрачная мантия вместо ног.",
+      "palette": "Ледяной голубой, синий, бирюза",
+      "stages": {
+        "1": "Исходный дух с тонкой кристаллической бронёй",
+        "2": "Увеличенные ледяные наплечники, развитые узоры мантии",
+        "3": "Величественная кристаллическая корона поверх капюшона и усиленная мантия, без ног и птичьих деталей"
+      },
+      "crop": "Капюшон и ледяные наплечники",
+      "approval": "pending"
+    },
+    {
+      "id": "starbat",
+      "name": "Пожиратель света",
+      "tier": "Исключительный",
+      "enemy": "starbeast",
+      "source": "assets/enemy/starbeast.png",
+      "sourceBlob": "376fe93fc81937e31aa89f132bb573f3a5ea83f4",
+      "identity": "Четвероногий тёмный космический хищник, широкая пасть с фиолетовой сферой, длинные задние гребни/отростки, яркий глаз.",
+      "palette": "Чёрный графит, тёмная фиолетовая магия, пурпур",
+      "stages": {
+        "1": "Исходный хищник с маленьким ядром в пасти",
+        "2": "Развитые спинные отростки, укреплённые лапы, интенсивнее ядро",
+        "3": "Мощная элитная форма того же хищника, выразительная пасть и космический гребень; не летучая мышь"
+      },
+      "crop": "Пасть и светящееся ядро",
+      "approval": "pending"
+    },
+    {
+      "id": "griffin",
+      "name": "Грифон рассвета",
+      "tier": "Исключительный",
+      "enemy": "sungriffin",
+      "source": "assets/enemy/sungriffin.png",
+      "sourceBlob": "de73de6ee9dc68a9a9c779ab8ad511a1cb82ace4",
+      "identity": "Орлиная голова и передние когти, львиное тело, две перьевые золотистые крылья, кисточка хвоста, золотая броня.",
+      "palette": "Слоновая кость, золото, охра",
+      "stages": {
+        "1": "Исходный бело-золотой грифон",
+        "2": "Развитые перья и броня груди/лап",
+        "3": "Королевский гребень и изящные многослойные золотые доспехи, прежняя анатомия"
+      },
+      "crop": "Орлиная голова и перьевой гребень",
+      "approval": "pending"
+    },
+    {
+      "id": "titan",
+      "name": "Рунный титан",
+      "tier": "Исключительный",
+      "enemy": "glassguard",
+      "source": "assets/enemy/glassguard.png",
+      "sourceBlob": "04ad4144296d79cc35a461338a67a062c66f3011",
+      "identity": "Двуногий каменный голем с тяжёлыми кулаками, серыми каменными плитами и золотыми руническими швами.",
+      "palette": "Серо-каменный, янтарно-золотые руны",
+      "stages": {
+        "1": "Исходный каменный титан",
+        "2": "Утолщённые плиты рук и плеч, дополнительные золотые руны",
+        "3": "Монументальный голем с усиленной грудной плитой и мощными руками; те же золотые руны"
+      },
+      "crop": "Голова и центральная грудная руна",
+      "approval": "pending"
+    },
+    {
+      "id": "seraph",
+      "name": "Серафим",
+      "tier": "Легендарный",
+      "enemy": "celestialseraph",
+      "source": "assets/enemy/celestialseraph.png",
+      "sourceBlob": "74899e6f8d774ad79b0ed2649480674ea2e393e1",
+      "identity": "Парящий золотой ангельский гуманоид, четыре основные белые перьевые крылья, золотой нимб с глазом, длинное одеяние.",
+      "palette": "Белый, перламутр, золото",
+      "stages": {
+        "1": "Исходный серафим с умеренным нимбом",
+        "2": "Более развитое оперение и золотая филигрань",
+        "3": "Сложный сияющий нимб и торжественное одеяние, сохранить четыре основных крыла и глаз"
+      },
+      "crop": "Нимб, закрытое лицо и корни крыльев",
+      "approval": "pending"
+    },
+    {
+      "id": "cerberus",
+      "name": "Цербер бездны",
+      "tier": "Легендарный",
+      "enemy": "abysshound",
+      "source": "assets/enemy/abysshound.png",
+      "sourceBlob": "71199e848b94f9633b5dc3e65f6501917bd99549",
+      "identity": "Трёхголовый четвероногий пёс, тёмная чешуйчатая шкура, фиолетовые пасти, золотые цепи и подвеска, длинный хвост.",
+      "palette": "Графит, фиолетовый, старое золото",
+      "stages": {
+        "1": "Все три головы сразу, исходные цепи",
+        "2": "Более массивный корпус, выраженные гребни всех трёх голов",
+        "3": "Элитные шипы и усиленная упряжь, три головы видны раздельно"
+      },
+      "crop": "Все три головы в одном кадре",
+      "approval": "pending"
+    },
+    {
+      "id": "wyrm",
+      "name": "Древний вирм",
+      "tier": "Мифический",
+      "enemy": "voidwyrm",
+      "source": "assets/enemy/voidwyrm.png",
+      "sourceBlob": "41a7d776372c1035b960f98b08a3f5daee17dfb6",
+      "identity": "Четвероногий крылатый дракон, две перепончатые крылья, шипастая голова, длинный чешуйчатый хвост, фиолетовое ядро.",
+      "palette": "Тёмный фиолетовый, графит, пурпурный свет",
+      "stages": {
+        "1": "Исходный крылатый дракон, видны лапы и хвост",
+        "2": "Крупнее чешуя, гребень, развиты крылья и ядро",
+        "3": "Древняя элитная форма с массивными пластинами чешуи и развитыми крыльями; не змей"
+      },
+      "crop": "Драконья голова, край крыла и пурпурное ядро",
+      "approval": "pending"
+    }
+  ]
+}
