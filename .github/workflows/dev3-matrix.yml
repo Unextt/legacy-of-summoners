@@ -1,0 +1,23 @@
+name: GROWTH DEV-3 paired combat matrix
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3-matrix.cjs', '.github/workflows/dev3-matrix.yml']
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [A, B, C]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3-matrix.cjs ${{ matrix.candidate }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3-${{ matrix.candidate }}
+          path: dev3-${{ matrix.candidate }}.json
