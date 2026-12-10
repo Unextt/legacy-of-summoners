@@ -1,0 +1,18 @@
+name: AWAKEN.1 DEV-2 combat mapping
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/awaken2-*.cjs', '.github/workflows/awaken2.yml']
+permissions:
+  contents: read
+jobs:
+  effects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/awaken2-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awaken2-effects
+          path: awaken2-effects.json
