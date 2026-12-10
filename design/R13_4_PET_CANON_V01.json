@@ -264,7 +264,14 @@
         "3": "Древняя элитная форма с массивными пластинами чешуи и развитыми крыльями; не змей"
       },
       "crop": "Драконья голова, край крыла и пурпурное ядро",
-      "approval": "pending"
+      "approval": "owner approved atlas V1; derivatives exported; provisional mythic card frame and visual review pending",
+      "artifact": {
+        "originalFileId": "file_000000006a1881f59a8de2d68926536d",
+        "packageFileId": "file_0000000054a481f593fae1a742d1dd76",
+        "originalSha256": "995ff748718c46c422f1311df1693bacb943820e4ca89be686445b3fa250507a",
+        "packageSha256": "d9fda9923e283e7a1cb5edb479fc7f44b9060edbffc7930b7fe3e1051ce3b0a7",
+        "storage": "conversation artifacts; not runtime integrated"
+      }
     }
   ]
 }
