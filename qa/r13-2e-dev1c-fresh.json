@@ -1,0 +1,2752 @@
+{
+  "source": "db841b151a93b121d73530e97d58dead0e93c6e1",
+  "reference": "71d86943c3acddd97db1c8b4fac26e781e4257be",
+  "referenceMethod": "R13.2d U patch applied to pinned original",
+  "seed": 271828,
+  "profiles": 3,
+  "counts": [
+    144,
+    144
+  ],
+  "identical": true,
+  "saveMigration": [
+    {
+      "version": 1,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 2,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 3,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 4,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 5,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 6,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 7,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 8,
+      "synthetic": true,
+      "pass": true
+    },
+    {
+      "version": 9,
+      "synthetic": true,
+      "pass": true
+    }
+  ],
+  "differences": [],
+  "summary": [
+    {
+      "species": "wolf",
+      "lv": 3,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "pairs": 12,
+      "wins": 12,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "pairs": 12,
+      "wins": 6,
+      "timeouts": 0,
+      "savePass": 12
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "pairs": 12,
+      "wins": 10,
+      "timeouts": 0,
+      "savePass": 12
+    }
+  ],
+  "raw": [
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "wolf",
+      "mode": "auto",
+      "won": true,
+      "t": 1,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "wolf",
+      "mode": "manual",
+      "won": true,
+      "t": 1,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "guard",
+      "mode": "auto",
+      "won": false,
+      "t": 10.5,
+      "minHp": 0.006097560975609756,
+      "potions": 1,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "guard",
+      "mode": "manual",
+      "won": false,
+      "t": 10.5,
+      "minHp": 0.006097560975609756,
+      "potions": 1,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "wolf",
+      "mode": "auto",
+      "won": true,
+      "t": 1,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "wolf",
+      "mode": "manual",
+      "won": true,
+      "t": 1,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "guard",
+      "mode": "auto",
+      "won": false,
+      "t": 19,
+      "minHp": 0.005555555555555556,
+      "potions": 3,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "guard",
+      "mode": "manual",
+      "won": false,
+      "t": 19,
+      "minHp": 0.005555555555555556,
+      "potions": 3,
+      "petCasts": 4,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "wolf",
+      "mode": "auto",
+      "won": true,
+      "t": 1,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "wolf",
+      "mode": "manual",
+      "won": true,
+      "t": 1,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "guard",
+      "mode": "auto",
+      "won": false,
+      "t": 10.5,
+      "minHp": 0.006097560975609756,
+      "potions": 1,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wolf",
+      "lv": 3,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "guard",
+      "mode": "manual",
+      "won": false,
+      "t": 10.5,
+      "minHp": 0.006097560975609756,
+      "potions": 1,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "skel",
+      "mode": "auto",
+      "won": true,
+      "t": 2.25,
+      "minHp": 0.9527896995708155,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "skel",
+      "mode": "manual",
+      "won": true,
+      "t": 2.25,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "warden",
+      "mode": "auto",
+      "won": false,
+      "t": 10.5,
+      "minHp": 0.004291845493562232,
+      "potions": 1,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "warden",
+      "mode": "manual",
+      "won": false,
+      "t": 15,
+      "minHp": 0.004291845493562232,
+      "potions": 2,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "skel",
+      "mode": "auto",
+      "won": true,
+      "t": 2.25,
+      "minHp": 0.9609375,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "skel",
+      "mode": "manual",
+      "won": true,
+      "t": 2.25,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "warden",
+      "mode": "auto",
+      "won": false,
+      "t": 9,
+      "minHp": 0.00390625,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "warden",
+      "mode": "manual",
+      "won": false,
+      "t": 22.5,
+      "minHp": 0.00390625,
+      "potions": 3,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "skel",
+      "mode": "auto",
+      "won": true,
+      "t": 2.25,
+      "minHp": 0.9527896995708155,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "skel",
+      "mode": "manual",
+      "won": true,
+      "t": 2.25,
+      "minHp": 1,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "warden",
+      "mode": "auto",
+      "won": false,
+      "t": 10.5,
+      "minHp": 0.004291845493562232,
+      "potions": 1,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "skel",
+      "lv": 6,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "warden",
+      "mode": "manual",
+      "won": false,
+      "t": 15,
+      "minHp": 0.004291845493562232,
+      "potions": 2,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "shade",
+      "mode": "auto",
+      "won": true,
+      "t": 3.75,
+      "minHp": 0.8200692041522492,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "shade",
+      "mode": "manual",
+      "won": true,
+      "t": 3.75,
+      "minHp": 0.8200692041522492,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "warden",
+      "mode": "auto",
+      "won": true,
+      "t": 27.5,
+      "minHp": 0.13978494623655913,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "warden",
+      "mode": "manual",
+      "won": true,
+      "t": 27.5,
+      "minHp": 0.17562724014336917,
+      "potions": 4,
+      "petCasts": 4,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "shade",
+      "mode": "auto",
+      "won": true,
+      "t": 3.75,
+      "minHp": 0.832807570977918,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "shade",
+      "mode": "manual",
+      "won": true,
+      "t": 3.75,
+      "minHp": 0.832807570977918,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "warden",
+      "mode": "auto",
+      "won": true,
+      "t": 31,
+      "minHp": 0.19607843137254902,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "warden",
+      "mode": "manual",
+      "won": true,
+      "t": 28.75,
+      "minHp": 0.21241830065359477,
+      "potions": 3,
+      "petCasts": 4,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "shade",
+      "mode": "auto",
+      "won": true,
+      "t": 3.75,
+      "minHp": 0.8200692041522492,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "shade",
+      "mode": "manual",
+      "won": true,
+      "t": 3.75,
+      "minHp": 0.8200692041522492,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "warden",
+      "mode": "auto",
+      "won": true,
+      "t": 28.75,
+      "minHp": 0.13978494623655913,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "fairy",
+      "lv": 8,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "warden",
+      "mode": "manual",
+      "won": true,
+      "t": 28.75,
+      "minHp": 0.16129032258064516,
+      "potions": 4,
+      "petCasts": 4,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "mistwolf",
+      "mode": "auto",
+      "won": true,
+      "t": 5.5,
+      "minHp": 0.8081632653061225,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "mistwolf",
+      "mode": "manual",
+      "won": true,
+      "t": 4,
+      "minHp": 0.8367346938775511,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "mistking",
+      "mode": "auto",
+      "won": false,
+      "t": 36.5,
+      "minHp": 0.0020408163265306124,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "mistking",
+      "mode": "manual",
+      "won": false,
+      "t": 36.5,
+      "minHp": 0.0020408163265306124,
+      "potions": 4,
+      "petCasts": 7,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "mistwolf",
+      "mode": "auto",
+      "won": true,
+      "t": 4.75,
+      "minHp": 0.8460111317254174,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "mistwolf",
+      "mode": "manual",
+      "won": true,
+      "t": 4.75,
+      "minHp": 0.8460111317254174,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "mistking",
+      "mode": "auto",
+      "won": false,
+      "t": 35.5,
+      "minHp": 0.0018552875695732839,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "mistking",
+      "mode": "manual",
+      "won": false,
+      "t": 35.5,
+      "minHp": 0.0018552875695732839,
+      "potions": 4,
+      "petCasts": 6,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "mistwolf",
+      "mode": "auto",
+      "won": true,
+      "t": 7,
+      "minHp": 0.7918367346938775,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "mistwolf",
+      "mode": "manual",
+      "won": true,
+      "t": 7,
+      "minHp": 0.7918367346938775,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "mistking",
+      "mode": "auto",
+      "won": false,
+      "t": 36.5,
+      "minHp": 0.0020408163265306124,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "mistlynx",
+      "lv": 16,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "mistking",
+      "mode": "manual",
+      "won": false,
+      "t": 35.5,
+      "minHp": 0.0020408163265306124,
+      "potions": 5,
+      "petCasts": 6,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "ironbeast",
+      "mode": "auto",
+      "won": true,
+      "t": 7,
+      "minHp": 0.8128491620111732,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "ironbeast",
+      "mode": "manual",
+      "won": true,
+      "t": 7.5,
+      "minHp": 0.8575418994413407,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "ironking",
+      "mode": "auto",
+      "won": false,
+      "t": 55.5,
+      "minHp": 0.0013966480446927375,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "ironking",
+      "mode": "manual",
+      "won": false,
+      "t": 56,
+      "minHp": 0.0013966480446927375,
+      "potions": 5,
+      "petCasts": 7,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "ironbeast",
+      "mode": "auto",
+      "won": true,
+      "t": 7.75,
+      "minHp": 0.8196078431372549,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "ironbeast",
+      "mode": "manual",
+      "won": true,
+      "t": 8.25,
+      "minHp": 0.8418300653594771,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "ironking",
+      "mode": "auto",
+      "won": false,
+      "t": 55.5,
+      "minHp": 0.00130718954248366,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "ironking",
+      "mode": "manual",
+      "won": false,
+      "t": 53,
+      "minHp": 0.00130718954248366,
+      "potions": 4,
+      "petCasts": 7,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "ironbeast",
+      "mode": "auto",
+      "won": true,
+      "t": 10,
+      "minHp": 0.7959770114942529,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "ironbeast",
+      "mode": "manual",
+      "won": true,
+      "t": 10.5,
+      "minHp": 0.8074712643678161,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "ironking",
+      "mode": "auto",
+      "won": false,
+      "t": 45.5,
+      "minHp": 0.0014367816091954023,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "ironboar",
+      "lv": 23,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "ironking",
+      "mode": "manual",
+      "won": false,
+      "t": 56,
+      "minHp": 0.0014367816091954023,
+      "potions": 6,
+      "petCasts": 7,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "frostmage",
+      "mode": "auto",
+      "won": true,
+      "t": 10.5,
+      "minHp": 0.8014375561545373,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "frostmage",
+      "mode": "manual",
+      "won": true,
+      "t": 10.5,
+      "minHp": 0.8168498168498168,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "frostking",
+      "mode": "auto",
+      "won": false,
+      "t": 83.75,
+      "minHp": 0.0009157509157509158,
+      "potions": 6,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "frostking",
+      "mode": "manual",
+      "won": false,
+      "t": 83.25,
+      "minHp": 0.0009157509157509158,
+      "potions": 6,
+      "petCasts": 11,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "frostmage",
+      "mode": "auto",
+      "won": true,
+      "t": 13,
+      "minHp": 0.7846930193439865,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "frostmage",
+      "mode": "manual",
+      "won": true,
+      "t": 13,
+      "minHp": 0.7994858611825193,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "frostking",
+      "mode": "auto",
+      "won": false,
+      "t": 86.75,
+      "minHp": 0.000856898029134533,
+      "potions": 7,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "frostking",
+      "mode": "manual",
+      "won": false,
+      "t": 103.75,
+      "minHp": 0.000856898029134533,
+      "potions": 11,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "frostmage",
+      "mode": "auto",
+      "won": true,
+      "t": 16,
+      "minHp": 0.6758241758241759,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "frostmage",
+      "mode": "manual",
+      "won": true,
+      "t": 16.25,
+      "minHp": 0.7619047619047619,
+      "potions": 0,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "frostking",
+      "mode": "auto",
+      "won": false,
+      "t": 74,
+      "minHp": 0.0009157509157509158,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "iceowl",
+      "lv": 36,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "frostking",
+      "mode": "manual",
+      "won": false,
+      "t": 84.5,
+      "minHp": 0.0009157509157509158,
+      "potions": 7,
+      "petCasts": 11,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "starbeast",
+      "mode": "auto",
+      "won": true,
+      "t": 12.25,
+      "minHp": 0.8192219679633868,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "starbeast",
+      "mode": "manual",
+      "won": true,
+      "t": 11.25,
+      "minHp": 0.8192219679633868,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "starking",
+      "mode": "auto",
+      "won": false,
+      "t": 76,
+      "minHp": 0.0007627765064836003,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "starking",
+      "mode": "manual",
+      "won": false,
+      "t": 76,
+      "minHp": 0.0007627765064836003,
+      "potions": 4,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "starbeast",
+      "mode": "auto",
+      "won": true,
+      "t": 11,
+      "minHp": 0.8178571428571428,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "starbeast",
+      "mode": "manual",
+      "won": true,
+      "t": 11,
+      "minHp": 0.8178571428571428,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "starking",
+      "mode": "auto",
+      "won": false,
+      "t": 80.5,
+      "minHp": 0.0007142857142857143,
+      "potions": 6,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "starking",
+      "mode": "manual",
+      "won": false,
+      "t": 73.75,
+      "minHp": 0.0007142857142857143,
+      "potions": 5,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "starbeast",
+      "mode": "auto",
+      "won": true,
+      "t": 13,
+      "minHp": 0.8146453089244852,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "starbeast",
+      "mode": "manual",
+      "won": true,
+      "t": 14,
+      "minHp": 0.8146453089244852,
+      "potions": 0,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "starking",
+      "mode": "auto",
+      "won": false,
+      "t": 67.5,
+      "minHp": 0.0007627765064836003,
+      "potions": 4,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "starbat",
+      "lv": 41,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "starking",
+      "mode": "manual",
+      "won": false,
+      "t": 67.5,
+      "minHp": 0.0007627765064836003,
+      "potions": 4,
+      "petCasts": 12,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "sungriffin",
+      "mode": "auto",
+      "won": true,
+      "t": 13,
+      "minHp": 0.7945131791285638,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "sungriffin",
+      "mode": "manual",
+      "won": true,
+      "t": 11.25,
+      "minHp": 0.8407746100053792,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "sunking",
+      "mode": "auto",
+      "won": false,
+      "t": 82,
+      "minHp": 0.0005379236148466917,
+      "potions": 6,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "sunking",
+      "mode": "manual",
+      "won": false,
+      "t": 82,
+      "minHp": 0.0005379236148466917,
+      "potions": 6,
+      "petCasts": 14,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "sungriffin",
+      "mode": "auto",
+      "won": true,
+      "t": 10.25,
+      "minHp": 0.8199189345686161,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "sungriffin",
+      "mode": "manual",
+      "won": true,
+      "t": 10.25,
+      "minHp": 0.8199189345686161,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "sunking",
+      "mode": "auto",
+      "won": false,
+      "t": 66,
+      "minHp": 0.0005790387955993051,
+      "potions": 8,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "sunking",
+      "mode": "manual",
+      "won": false,
+      "t": 66,
+      "minHp": 0.0005790387955993051,
+      "potions": 8,
+      "petCasts": 11,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "sungriffin",
+      "mode": "auto",
+      "won": true,
+      "t": 13,
+      "minHp": 0.8127109111361079,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "sungriffin",
+      "mode": "manual",
+      "won": true,
+      "t": 13,
+      "minHp": 0.8127109111361079,
+      "potions": 0,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "sunking",
+      "mode": "auto",
+      "won": false,
+      "t": 74.5,
+      "minHp": 0.0005624296962879641,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "griffin",
+      "lv": 51,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "sunking",
+      "mode": "manual",
+      "won": false,
+      "t": 74.5,
+      "minHp": 0.0005624296962879641,
+      "potions": 5,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "glassguard",
+      "mode": "auto",
+      "won": true,
+      "t": 15.5,
+      "minHp": 0.7931303669008587,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "glassguard",
+      "mode": "manual",
+      "won": true,
+      "t": 15.75,
+      "minHp": 0.8071818891491023,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "glassking",
+      "mode": "auto",
+      "won": false,
+      "t": 101,
+      "minHp": 0.00039032006245121,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "glassking",
+      "mode": "manual",
+      "won": false,
+      "t": 102.5,
+      "minHp": 0.00039032006245121,
+      "potions": 4,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "glassguard",
+      "mode": "auto",
+      "won": true,
+      "t": 12,
+      "minHp": 0.8157439446366782,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "glassguard",
+      "mode": "manual",
+      "won": true,
+      "t": 12,
+      "minHp": 0.8546712802768166,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "glassking",
+      "mode": "auto",
+      "won": false,
+      "t": 86.5,
+      "minHp": 0.00043252595155709344,
+      "potions": 9,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "glassking",
+      "mode": "manual",
+      "won": false,
+      "t": 92.5,
+      "minHp": 0.00043252595155709344,
+      "potions": 10,
+      "petCasts": 12,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "glassguard",
+      "mode": "auto",
+      "won": true,
+      "t": 19,
+      "minHp": 0.6861224489795918,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "glassguard",
+      "mode": "manual",
+      "won": true,
+      "t": 19.5,
+      "minHp": 0.7861224489795918,
+      "potions": 0,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "glassking",
+      "mode": "auto",
+      "won": false,
+      "t": 93.5,
+      "minHp": 0.00040816326530612246,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "titan",
+      "lv": 66,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "glassking",
+      "mode": "manual",
+      "won": false,
+      "t": 104,
+      "minHp": 0.00040816326530612246,
+      "potions": 6,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "celestialseraph",
+      "mode": "auto",
+      "won": true,
+      "t": 15,
+      "minHp": 0.8000553863195791,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "celestialseraph",
+      "mode": "manual",
+      "won": true,
+      "t": 14.75,
+      "minHp": 0.7951467268623025,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "celestialking",
+      "mode": "auto",
+      "won": false,
+      "t": 101.75,
+      "minHp": 0.0002821670428893905,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "celestialking",
+      "mode": "manual",
+      "won": false,
+      "t": 100.75,
+      "minHp": 0.0002821670428893905,
+      "potions": 4,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "celestialseraph",
+      "mode": "auto",
+      "won": true,
+      "t": 11.75,
+      "minHp": 0.7266032525314514,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "celestialseraph",
+      "mode": "manual",
+      "won": true,
+      "t": 11.75,
+      "minHp": 0.7953359926357778,
+      "potions": 0,
+      "petCasts": 1,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "celestialking",
+      "mode": "auto",
+      "won": false,
+      "t": 92.5,
+      "minHp": 0.00031269543464665416,
+      "potions": 8,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "celestialking",
+      "mode": "manual",
+      "won": false,
+      "t": 83.5,
+      "minHp": 0.00031269543464665416,
+      "potions": 5,
+      "petCasts": 11,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "celestialseraph",
+      "mode": "auto",
+      "won": true,
+      "t": 19.5,
+      "minHp": 0.6640117994100295,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "celestialseraph",
+      "mode": "manual",
+      "won": true,
+      "t": 19.25,
+      "minHp": 0.8194690265486726,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "celestialking",
+      "mode": "auto",
+      "won": false,
+      "t": 97,
+      "minHp": 0.0002949852507374631,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "seraph",
+      "lv": 91,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "celestialking",
+      "mode": "manual",
+      "won": false,
+      "t": 93.5,
+      "minHp": 0.0002949852507374631,
+      "potions": 4,
+      "petCasts": 11,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "abysshound",
+      "mode": "auto",
+      "won": true,
+      "t": 15.75,
+      "minHp": 0.7982239763196842,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "abysshound",
+      "mode": "manual",
+      "won": true,
+      "t": 15.75,
+      "minHp": 0.7982239763196842,
+      "potions": 0,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "abyssking",
+      "mode": "auto",
+      "won": false,
+      "t": 102.75,
+      "minHp": 0.000246669955599408,
+      "potions": 9,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "abyssking",
+      "mode": "manual",
+      "won": false,
+      "t": 102.75,
+      "minHp": 0.000246669955599408,
+      "potions": 9,
+      "petCasts": 18,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "abysshound",
+      "mode": "auto",
+      "won": true,
+      "t": 11.75,
+      "minHp": 0.8179332968835429,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "abysshound",
+      "mode": "manual",
+      "won": true,
+      "t": 11.75,
+      "minHp": 0.8179332968835429,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "abyssking",
+      "mode": "auto",
+      "won": false,
+      "t": 90.5,
+      "minHp": 0.0002733734281027884,
+      "potions": 12,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "abyssking",
+      "mode": "manual",
+      "won": false,
+      "t": 90.5,
+      "minHp": 0.0002733734281027884,
+      "potions": 12,
+      "petCasts": 16,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "abysshound",
+      "mode": "auto",
+      "won": true,
+      "t": 17,
+      "minHp": 0.7153171738009283,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "abysshound",
+      "mode": "manual",
+      "won": true,
+      "t": 17.75,
+      "minHp": 0.6985559566787004,
+      "potions": 0,
+      "petCasts": 3,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "abyssking",
+      "mode": "auto",
+      "won": false,
+      "t": 92,
+      "minHp": 0.00025786487880350697,
+      "potions": 7,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "cerberus",
+      "lv": 101,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "abyssking",
+      "mode": "manual",
+      "won": false,
+      "t": 92,
+      "minHp": 0.00025786487880350697,
+      "potions": 7,
+      "petCasts": 16,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "voidwyrm",
+      "mode": "auto",
+      "won": true,
+      "t": 15.75,
+      "minHp": 0.8167998440849736,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "voidwyrm",
+      "mode": "manual",
+      "won": true,
+      "t": 15.75,
+      "minHp": 0.8167998440849736,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "voidking",
+      "mode": "auto",
+      "won": true,
+      "t": 105,
+      "minHp": 0.2900019489378289,
+      "potions": 5,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "warrior",
+        "spec": "guardian",
+        "race": "shadow"
+      },
+      "target": "voidking",
+      "mode": "manual",
+      "won": true,
+      "t": 103.75,
+      "minHp": 0.2900019489378289,
+      "potions": 5,
+      "petCasts": 12,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "voidwyrm",
+      "mode": "auto",
+      "won": true,
+      "t": 11.75,
+      "minHp": 0.8097603109479594,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "voidwyrm",
+      "mode": "manual",
+      "won": true,
+      "t": 11.75,
+      "minHp": 0.8097603109479594,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "voidking",
+      "mode": "auto",
+      "won": true,
+      "t": 87.25,
+      "minHp": 0.11250269920103649,
+      "potions": 11,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "mage",
+        "spec": "chaos",
+        "race": "dawn"
+      },
+      "target": "voidking",
+      "mode": "manual",
+      "won": true,
+      "t": 86.5,
+      "minHp": 0.11250269920103649,
+      "potions": 11,
+      "petCasts": 10,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "voidwyrm",
+      "mode": "auto",
+      "won": true,
+      "t": 17.75,
+      "minHp": 0.6389568052159739,
+      "potions": 0,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "voidwyrm",
+      "mode": "manual",
+      "won": true,
+      "t": 18,
+      "minHp": 0.6389568052159739,
+      "potions": 0,
+      "petCasts": 2,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "voidking",
+      "mode": "auto",
+      "won": false,
+      "t": 109.5,
+      "minHp": 0.00020374898125509371,
+      "potions": 6,
+      "petCasts": 0,
+      "timeout": false,
+      "save": true
+    },
+    {
+      "species": "wyrm",
+      "lv": 121,
+      "profile": {
+        "path": "summoner",
+        "spec": "spirit",
+        "race": "wild"
+      },
+      "target": "voidking",
+      "mode": "manual",
+      "won": false,
+      "t": 109.5,
+      "minHp": 0.00020374898125509371,
+      "potions": 6,
+      "petCasts": 13,
+      "timeout": false,
+      "save": true
+    }
+  ]
+}
