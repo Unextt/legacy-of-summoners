@@ -1,5 +1,5 @@
 {
-  "stage": "MOBILE.UI.3a DEV-2 candidate",
+  "stage": "MOBILE.UI.3a DEV-2 targeted acceptance passed; one supplemental QA wait corrected pending rerun",
   "baseline": "40290715a01bad1c7c63ec97006e76112c766fe0",
   "review": {
     "run": 48569849707,
@@ -30,7 +30,54 @@
     "assetsUnchanged": true
   },
   "pending": [
-    "new CI, all remaining frames, manual evolution and actual offline restart"
+    "supplemental cards WebKit confirmation",
+    "MOBILE.UI.3b further density and usability of skills, pet collection, help and warehouse",
+    "physical iPhone standalone acceptance"
   ],
-  "mainChanged": false
+  "mainChanged": false,
+  "targeted": {
+    "run": 48571098898,
+    "passed": 8,
+    "total": 8,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "views": 26,
+    "layoutObservations": 156,
+    "frames": 52,
+    "allFramesReviewed": true,
+    "visibleShortButtons": 0,
+    "horizontalOverflow": 0,
+    "manualWolfEvolution": [
+      2,
+      3
+    ],
+    "farmRoleAfterReload": true,
+    "fullBagDisabled": true,
+    "pendingLootDisabled": true,
+    "offline": {
+      "cache": 403,
+      "reopen": true,
+      "noDuplicate": true,
+      "kills": 80
+    },
+    "artifacts": {
+      "chromium": 16415539551,
+      "webkit": 16415729691
+    }
+  },
+  "regression": {
+    "run": 48571098986,
+    "core": "success",
+    "browserJobsPassed": 9,
+    "browserJobsTotal": 10,
+    "issue2BothEngines": "success",
+    "remainingFailure": "WebKit cards PWA waitForFunction references s before declaration; six layout/card scenarios and integrity pass; fixed QA wait only, retest pending"
+  }
 }
