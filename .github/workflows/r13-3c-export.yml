@@ -1,0 +1,43 @@
+name: R13.3c export approved card assets
+on:
+  push:
+    branches:
+      - dev/r13-3-card-integration
+    paths:
+      - 'qa/r13-3c-export.cjs'
+      - '.github/workflows/r13-3c-export.yml'
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.51.1
+      - run: python -m pip install Pillow==11.3.0
+      - run: node qa/r13-3c-export.cjs
+      - run: python qa/r13-3c-optimize.py
+      - run: node qa/r13-3c-cache.cjs
+      - name: Commit only approved derived assets and cache to DEV
+        run: |
+          test "$GITHUB_REF" = "refs/heads/dev/r13-3-card-integration"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/petcard/ sw.js qa/r13-3c-export.json
+          git commit -m "R13.3c: export 24 approved V2 WebP resources and verified PWA cache"
+          git push origin HEAD:refs/heads/dev/r13-3-card-integration
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r13-3c-export
+          path: |
+            assets/petcard/
+            qa/r13-3c-export.json
+          retention-days: 7
