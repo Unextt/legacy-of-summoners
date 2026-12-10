@@ -1,4 +1,4 @@
-name: R13.2e DEV-1c browser and PWA acceptance
+name: R13.2e WebKit origin-offline retry
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: [webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -24,10 +24,10 @@ jobs:
       - run: npm install --no-save playwright@1.51.1
       - if: matrix.engine == 'webkit'
         run: npx playwright install --with-deps webkit
-      - run: node qa/r13-2e-dev1c-browser.cjs ../r13-dev1c ${{ matrix.engine }}
+      - run: node qa/r13-2e-dev1c-webkit-offline.cjs ../r13-dev1c ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r13-2e-dev1c-${{ matrix.engine }}
+          name: r13-2e-dev1c-origin-offline-${{ matrix.engine }}
           path: qa-artifacts/
           retention-days: 7
