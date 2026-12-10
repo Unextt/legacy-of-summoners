@@ -1,0 +1,735 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "mode": "all12-farm",
+  "seed": 98765,
+  "pairs": 12,
+  "onlineOfflinePairs": 24,
+  "sessions": 48,
+  "identical": true,
+  "groups": [
+    {
+      "group": [
+        "wolf",
+        "skel",
+        "fairy",
+        "mistlynx",
+        "ironboar",
+        "iceowl"
+      ],
+      "checks": [
+        54,
+        54
+      ],
+      "raw": {
+        "T": {
+          "rows": [
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "wolf",
+              "online": {
+                "sec": 1264.75,
+                "kills": 70,
+                "gold": 97760,
+                "jp": 42480,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1264.75,
+                "kills": 70,
+                "gold": 97760,
+                "jp": 42480,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "skel",
+              "online": {
+                "sec": 3654.5,
+                "kills": 148,
+                "gold": 179424,
+                "jp": 87252,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 3654.5,
+                "kills": 148,
+                "gold": 179424,
+                "jp": 87252,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "fairy",
+              "online": {
+                "sec": 7200,
+                "kills": 299,
+                "gold": 353712,
+                "jp": 173926,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 7200,
+                "kills": 299,
+                "gold": 353712,
+                "jp": 173926,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "mistlynx",
+              "online": {
+                "sec": 937.75,
+                "kills": 56,
+                "gold": 71328,
+                "jp": 34444,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 937.75,
+                "kills": 56,
+                "gold": 71328,
+                "jp": 34444,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "ironboar",
+              "online": {
+                "sec": 4398.25,
+                "kills": 185,
+                "gold": 224080,
+                "jp": 108490,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 4398.25,
+                "kills": 185,
+                "gold": 224080,
+                "jp": 108490,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "iceowl",
+              "online": {
+                "sec": 7200,
+                "kills": 313,
+                "gold": 413744,
+                "jp": 181962,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 7200,
+                "kills": 313,
+                "gold": 413744,
+                "jp": 181962,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            }
+          ],
+          "checks": 54
+        },
+        "U": {
+          "rows": [
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "wolf",
+              "online": {
+                "sec": 1264.75,
+                "kills": 70,
+                "gold": 97760,
+                "jp": 42480,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1264.75,
+                "kills": 70,
+                "gold": 97760,
+                "jp": 42480,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "skel",
+              "online": {
+                "sec": 3654.5,
+                "kills": 148,
+                "gold": 179424,
+                "jp": 87252,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 3654.5,
+                "kills": 148,
+                "gold": 179424,
+                "jp": 87252,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "fairy",
+              "online": {
+                "sec": 7200,
+                "kills": 299,
+                "gold": 353712,
+                "jp": 173926,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 7200,
+                "kills": 299,
+                "gold": 353712,
+                "jp": 173926,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "mistlynx",
+              "online": {
+                "sec": 937.75,
+                "kills": 56,
+                "gold": 71328,
+                "jp": 34444,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 937.75,
+                "kills": 56,
+                "gold": 71328,
+                "jp": 34444,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "ironboar",
+              "online": {
+                "sec": 4398.25,
+                "kills": 185,
+                "gold": 224080,
+                "jp": 108490,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 4398.25,
+                "kills": 185,
+                "gold": 224080,
+                "jp": 108490,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "iceowl",
+              "online": {
+                "sec": 7200,
+                "kills": 313,
+                "gold": 413744,
+                "jp": 181962,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 7200,
+                "kills": 313,
+                "gold": 413744,
+                "jp": 181962,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            }
+          ],
+          "checks": 54
+        }
+      }
+    },
+    {
+      "group": [
+        "starbat",
+        "griffin",
+        "titan",
+        "seraph",
+        "cerberus",
+        "wyrm"
+      ],
+      "checks": [
+        54,
+        54
+      ],
+      "raw": {
+        "T": {
+          "rows": [
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "starbat",
+              "online": {
+                "sec": 1170.5,
+                "kills": 76,
+                "gold": 82688,
+                "jp": 45924,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1170.5,
+                "kills": 76,
+                "gold": 82688,
+                "jp": 45924,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "griffin",
+              "online": {
+                "sec": 2135.25,
+                "kills": 139,
+                "gold": 159232,
+                "jp": 82086,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 2135.25,
+                "kills": 139,
+                "gold": 159232,
+                "jp": 82086,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "titan",
+              "online": {
+                "sec": 6453.25,
+                "kills": 300,
+                "gold": 358800,
+                "jp": 174500,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 6453.25,
+                "kills": 300,
+                "gold": 358800,
+                "jp": 174500,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "seraph",
+              "online": {
+                "sec": 7200,
+                "kills": 379,
+                "gold": 454352,
+                "jp": 219846,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 7200,
+                "kills": 379,
+                "gold": 454352,
+                "jp": 219846,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "cerberus",
+              "online": {
+                "sec": 1347.5,
+                "kills": 112,
+                "gold": 148656,
+                "jp": 66588,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1347.5,
+                "kills": 112,
+                "gold": 148656,
+                "jp": 66588,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "wyrm",
+              "online": {
+                "sec": 1901,
+                "kills": 165,
+                "gold": 203520,
+                "jp": 97010,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1901,
+                "kills": 165,
+                "gold": 203520,
+                "jp": 97010,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            }
+          ],
+          "checks": 54
+        },
+        "U": {
+          "rows": [
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "starbat",
+              "online": {
+                "sec": 1170.5,
+                "kills": 76,
+                "gold": 82688,
+                "jp": 45924,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1170.5,
+                "kills": 76,
+                "gold": 82688,
+                "jp": 45924,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "griffin",
+              "online": {
+                "sec": 2135.25,
+                "kills": 139,
+                "gold": 159232,
+                "jp": 82086,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 2135.25,
+                "kills": 139,
+                "gold": 159232,
+                "jp": 82086,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "titan",
+              "online": {
+                "sec": 6453.25,
+                "kills": 300,
+                "gold": 358800,
+                "jp": 174500,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 6453.25,
+                "kills": 300,
+                "gold": 358800,
+                "jp": 174500,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "seraph",
+              "online": {
+                "sec": 7200,
+                "kills": 379,
+                "gold": 454352,
+                "jp": 219846,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 7200,
+                "kills": 379,
+                "gold": 454352,
+                "jp": 219846,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "cerberus",
+              "online": {
+                "sec": 1347.5,
+                "kills": 112,
+                "gold": 148656,
+                "jp": 66588,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1347.5,
+                "kills": 112,
+                "gold": 148656,
+                "jp": 66588,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            },
+            {
+              "profile": {
+                "path": "summoner",
+                "spec": "spirit",
+                "race": "wild"
+              },
+              "pet": "wyrm",
+              "online": {
+                "sec": 1901,
+                "kills": 165,
+                "gold": 203520,
+                "jp": 97010,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              },
+              "offline": {
+                "sec": 1901,
+                "kills": 165,
+                "gold": 203520,
+                "jp": 97010,
+                "xp": 0,
+                "lv": 150,
+                "petXp": 0,
+                "pending": false
+              }
+            }
+          ],
+          "checks": 54
+        }
+      }
+    }
+  ]
+}
