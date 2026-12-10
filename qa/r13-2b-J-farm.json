@@ -1,0 +1,957 @@
+{
+  "source": "1d2487abe7df666f85af3274fd604a780c45f102",
+  "candidate": {
+    "batPower": 1,
+    "castSpeed": 8,
+    "castTime": 4,
+    "griffinTicks": 4,
+    "titanMult": 1.1,
+    "titanTime": 5
+  },
+  "base": {
+    "rows": [
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 14,
+          "gold": 8274,
+          "jp": 4546,
+          "xp": 37634,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 14,
+          "gold": 8274,
+          "jp": 4546,
+          "xp": 37634,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 7,
+          "gold": 4137,
+          "jp": 2387,
+          "xp": 45199,
+          "lv": 80,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 7,
+          "gold": 4137,
+          "jp": 2387,
+          "xp": 45199,
+          "lv": 80,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 16,
+          "gold": 9456,
+          "jp": 5152,
+          "xp": 49130,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 16,
+          "gold": 9456,
+          "jp": 5152,
+          "xp": 49130,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 10,
+          "gold": 5910,
+          "jp": 3334,
+          "xp": 14642,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 10,
+          "gold": 5910,
+          "jp": 3334,
+          "xp": 14642,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        }
+      }
+    ],
+    "checks": 144
+  },
+  "J": {
+    "rows": [
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 14,
+          "gold": 8274,
+          "jp": 4546,
+          "xp": 37634,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 14,
+          "gold": 8274,
+          "jp": 4546,
+          "xp": 37634,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "mage",
+          "spec": "chaos",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "guardian",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 7,
+          "gold": 4137,
+          "jp": 2387,
+          "xp": 45199,
+          "lv": 80,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 7,
+          "gold": 4137,
+          "jp": 2387,
+          "xp": 45199,
+          "lv": 80,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "warrior",
+          "spec": "ranger",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 16,
+          "gold": 9456,
+          "jp": 5152,
+          "xp": 49130,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 16,
+          "gold": 9456,
+          "jp": 5152,
+          "xp": 49130,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "beast",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 10,
+          "gold": 5910,
+          "jp": 3334,
+          "xp": 14642,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 10,
+          "gold": 5910,
+          "jp": 3334,
+          "xp": 14642,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "spirit",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 9,
+          "gold": 5319,
+          "jp": 3031,
+          "xp": 8894,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "starbat",
+        "online": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 12,
+          "gold": 7092,
+          "jp": 3940,
+          "xp": 26138,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "griffin",
+        "online": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 13,
+          "gold": 7683,
+          "jp": 4243,
+          "xp": 31886,
+          "lv": 81,
+          "petXp": 0
+        }
+      },
+      {
+        "profile": {
+          "path": "summoner",
+          "spec": "soulbinder",
+          "race": "wild"
+        },
+        "pet": "titan",
+        "online": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        },
+        "offline": {
+          "sec": 120,
+          "kills": 11,
+          "gold": 6501,
+          "jp": 3637,
+          "xp": 20390,
+          "lv": 81,
+          "petXp": 0
+        }
+      }
+    ],
+    "checks": 144
+  }
+}
