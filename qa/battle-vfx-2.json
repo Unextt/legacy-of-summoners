@@ -37,18 +37,39 @@
   "approxHtmlBytes": 279702,
   "tests": {
     "initialRun": 48523704753,
+    "secondRun": 48523982381,
+    "thirdRun": 48524423874,
+    "issues": [
+      "WebKit file navigation with offline:true; HTTP(S) blocked via route instead",
+      "one element lingered after WAAPI pause/resume; cleanup watchdog added",
+      "waitForFunction blocked by CSP; replaced with locator polling without weakening CSP"
+    ],
+    "finalRun": 48524583176,
+    "testedCommit": "51f569e9769428cd31980f073a854cd701c3c8a5",
     "chromium": {
-      "job": 149072797827,
+      "job": 149075829883,
       "pass": 24,
       "total": 24,
-      "artifact": 16393227747
+      "step": "success"
     },
     "webkit": {
-      "job": 149072797340,
-      "pass": 0,
-      "reason": "file:// goto internal error with Playwright offline:true, test did not reach UI"
+      "job": 149075829526,
+      "pass": 24,
+      "total": 24,
+      "step": "success"
     },
-    "retry": "WebKit with HTTP(S) requests blocked via route and no external network requests asserted, Chromium retains offline:true; verify hero decode after change; pending"
+    "artifacts": [
+      {
+        "id": 16393793176,
+        "name": "battle-vfx-2-chromium",
+        "expires": "2026-12-17T10:25:26Z"
+      },
+      {
+        "id": 16393268549,
+        "name": "battle-vfx-2-webkit",
+        "expires": "2026-12-17T10:25:09Z"
+      }
+    ]
   },
   "main": "97ba702c4c4066e2783efc4d9763fed98846b0d6",
   "codex": "ad47aaff3d14412da2c1bfebd211195b988b5703",
@@ -57,5 +78,16 @@
     "no actual combat events",
     "no physical iPhone test or FPS benchmark",
     "visual owner approval pending"
-  ]
+  ],
+  "visualReview": {
+    "source": "Chromium 393px six actual WebP lossless screenshots from artifact 16393227747, inspected visually; graphics unchanged after cleanup patch",
+    "notes": [
+      "shield, heal, claw legible",
+      "ordinary and critical distinguishable",
+      "meteor geometric, improve art after owner review",
+      "numbers overlap upper portrait; consider positioning in future"
+    ]
+  },
+  "pilotBlob": "854838800884ad529eecb36f1eb21a86b7c1b2bb",
+  "portableBytes": 279940
 }
