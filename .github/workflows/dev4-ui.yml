@@ -1,0 +1,26 @@
+name: DEV4 experimental awakening mobile UI
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev4-ui*.cjs','qa/art-skill1-map.json','.github/workflows/dev4-ui.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps webkit
+      - run: node qa/dev4-ui-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev4-mobile-awakening
+          path: |
+            dev4-ui-results.json
+            dev4-awaken-*.png
