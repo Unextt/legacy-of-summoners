@@ -61,7 +61,8 @@ async function run(){
     assert(await page.locator('.inv-detail-art').count()>0);
     assert(await page.locator('.inv-detail-art').first().evaluate(el=>!getComputedStyle(el).backgroundImage.includes('data:image')&&getComputedStyle(el,'::after').backgroundImage.includes('collection-frames/')&&getComputedStyle(el.querySelector('img.item-frame-art')).backgroundImage==='none'));
     if(width===393)await page.screenshot({path:out+'/'+engine+'-393-item-frame.png',animations:'disabled'});
-    await click(page,'invClose');
+    await page.locator('.inv-sheet-head button[data-act="invClose"]').click();
+    assert.equal(await page.locator('.inv-sheet').count(),0);
     if(width===393)await page.screenshot({path:out+'/'+engine+'-393-inventory.png',animations:'disabled'});
     await click(page,'tab:hunt');
     await click(page,'world:rifts');
