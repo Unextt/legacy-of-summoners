@@ -1,0 +1,29 @@
+name: R14.FIX targeted acceptance
+on:
+  push:
+    branches: [dev/r14-echoes]
+    paths:
+      - '.github/workflows/r14-fix.yml'
+      - 'qa/r14-fix.cjs'
+      - 'summoners-v010c-demo.html'
+      - 'index.html'
+      - 'sw.js'
+permissions:
+  contents: read
+jobs:
+  focused:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/r14-cache.cjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node qa/r14-fix.cjs ${{ matrix.browser }}
