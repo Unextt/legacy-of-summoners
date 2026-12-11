@@ -84,6 +84,11 @@ async function battle(browser,origin){
         assert(m.minHeight>=43.9&&m.minWidth>=43.9,JSON.stringify(m));
         assert.equal(m.pets,Math.min(i,2));
         assert.equal(m.skills,skills+[0,1,2,4][i]);
+        const polish=await p.evaluate(()=>{const q=s=>document.querySelector(s),bar=q('.battle-skill-bar'),nav=q('nav'),btn=q('.battle-skill'),img=btn?.querySelector('img,.skill-sprite,.art-tile');return {skillBottom:bar.getBoundingClientRect().bottom,navTop:nav.getBoundingClientRect().top,skillHeight:btn?.getBoundingClientRect().height,artWidth:img?.getBoundingClientRect().width,actionsBottom:q('.battle-actions').getBoundingClientRect().bottom};});
+        assert(polish.skillBottom<=polish.navTop+1,JSON.stringify(polish));
+        assert(polish.actionsBottom<=polish.skillBottom,JSON.stringify(polish));
+        if(width>=393&&height>=725){assert(polish.skillHeight>=55);assert(polish.artWidth>=44);assert(m.portrait[0].width>=90);assert(polish.navTop-polish.skillBottom<=70,JSON.stringify(polish));}
+        m.polish=polish;
         for(let j=0;j<2;j++){assert(m.portrait[j].width+.1>=old.portrait[j].width);assert(m.portrait[j].height+.1>=old.portrait[j].height);}
         if(name==='maximum'){assert(m.effects>=5);assert(m.available<m.skills);}
         if(width===393&&height===852)await screen(p,`0${i+1}-battle-${name}`);
@@ -115,6 +120,7 @@ async function windows(browser,origin){
       e.put(s,a,'hunt');e.put(s,b,'hunt');e.equip(s,'x1');e.put(s,e.createItem(s,'wing',5,()=>.52),'chest');e.equip(s,'x3');s.echo.chests.ancient=3;s.echo.essence=22;
       e.changeQuality(s,s.activePet,3);save();tab='inventory';inventoryPage='gear';render();
     });
+    assert(await p.locator('.inv-equipped .echo-entry').isVisible());assert.equal(await p.locator('.inv-tabgrid').evaluate(e=>new Set([...e.children].map(c=>Math.round(c.getBoundingClientRect().top))).size),1);
     await screen(p,'05-inventory-slots',true);
     await click(p,'echoEquipped:x1');await click(p,'echoPick:x2');assert(await p.locator('.echo-compare').isVisible());await screen(p,'06-relic-comparison',true);
     await click(p,'echoMode:collection');await click(p,'echoFilter:wing');await screen(p,'07-wing-collection',true);
@@ -123,9 +129,9 @@ async function windows(browser,origin){
     await p.evaluate(()=>{window.originalStorageWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='legacy-summoners-v014')throw Error('quota');return window.originalStorageWrite.call(this,k,v);};});
     await click(p,'echoOpen:ancient:1');await p.waitForFunction(()=>!echoBusy);assert.match(await p.locator('.toast').innerText(),/Ресурсы возвращены/);assert.equal(await p.evaluate(()=>s.echo.chests.ancient),3);
     await p.evaluate(()=>{Storage.prototype.setItem=window.originalStorageWrite;});
-    await click(p,'echoOpen:ancient:3');await p.locator('.echo-reveal').waitFor();assert.equal(await p.evaluate(()=>s.echo.chests.ancient),0);await screen(p,'08-opening-chest',true);
+    await click(p,'echoOpen:ancient:3');await p.locator('.echo-reveal').waitFor();assert.equal(await p.evaluate(()=>s.echo.chests.ancient),0);assert(await p.locator('.echo-reveal-grid>div').count()===3);assert(await p.locator('.echo-reveal').evaluate(e=>e.getBoundingClientRect().top<innerHeight));await screen(p,'08-opening-chest',true);
     await p.reload();assert.equal(await p.evaluate(()=>s.echo.chests.ancient),0);assert(await p.evaluate(()=>Object.keys(s.echo.items).length===6&&s.echo.found.length>=4));
-    await click(p,'tab:pets');assert.match(await p.locator('.echo-pet').first().innerText(),/Совершенный/);await screen(p,'09-pet-quality',true);
+    await click(p,'tab:pets');assert.match(await p.locator('.echo-pet').first().innerText(),/Совершенный/);assert(await p.locator('.growth-pet-detail .echo-pet').isVisible());assert(await p.locator('.growth-pet-card .echo-quality-label').count()>0);await screen(p,'09-pet-quality',true);
     await p.locator('.echo-pet').first().screenshot({path:path.join(out,`${engine}-10-pet-talents.png`),animations:'disabled'});
     await p.evaluate(()=>{s.encounterMeta.pending={kind:'keeper',enemy:G.enemies.filter(e=>!e.boss&&!e.dungeonOnly).at(-1).id};tab='hunt';render();});
     assert(await button(p,'encounterAccept').isVisible());await screen(p,'11-rare-encounter',true);
