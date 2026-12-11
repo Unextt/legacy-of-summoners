@@ -1,0 +1,22 @@
+name: DEV-3g offensive summoner bounded survival
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3g-survival*.cjs','.github/workflows/dev3g-survival.yml']
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [S3, S4]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3g-survival-test.cjs ${{ matrix.variant }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3g-survival-${{ matrix.variant }}
+          path: dev3g-survival-${{ matrix.variant }}.json
