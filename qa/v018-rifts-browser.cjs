@@ -57,6 +57,24 @@ async function run(){
      test.remove();return real;
     });
     assert(frameChecks,'single approved artwork layer for all equipment rarities');
+    // Verify that rarity glow uses the existing artwork layer, is static, and obeys the effect setting.
+    const glowChecks=await page.evaluate(()=>{
+      const fixture=document.createElement('div');fixture.id='qa-rarity-glow';fixture.style.cssText='display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:8px;max-width:100%;background:#151b23';
+      const source=document.querySelector('.inv-cell img.item-frame-art');
+      for(let i=0;i<6;i++){const cell=document.createElement('div');cell.className='inv-cell inv-q'+i;const im=source.cloneNode(true);im.className='art art-tile item-frame-art item-frame-q'+i;cell.append(im);fixture.append(cell);}
+      document.querySelector('main').append(fixture);
+      const nodes=[...fixture.children],wasOff=document.body.classList.contains('collection-fx-off');
+      const read=()=>nodes.map(el=>{const a=getComputedStyle(el),b=getComputedStyle(el,'::after');return {filter:b.filter,shadow:a.boxShadow,border:a.borderTopColor,frame:b.backgroundImage,image:getComputedStyle(el.firstElementChild).backgroundImage,animation:b.animationName};});
+      document.body.classList.remove('collection-fx-off');const on=read();
+      document.body.classList.add('collection-fx-off');const off=read();
+      document.body.classList.toggle('collection-fx-off',wasOff);
+      const empty=document.querySelector('.inv-cell.inv-empty');
+      return {layers:on.every((x,i)=>x.frame.includes('collection-frames/item-'+(i+1)+'.webp')&&x.image==='none'&&x.border==='rgba(0, 0, 0, 0)'),distinct:new Set(on.map(x=>x.filter)).size===6&&on.every(x=>x.filter.includes('drop-shadow')&&x.animation==='none'),disabled:off.every(x=>x.filter==='none'&&x.shadow==='none'),empty:!empty||getComputedStyle(empty,'::after').backgroundImage==='none'};
+    });
+    for(const k of ['layers','distinct','disabled','empty'])assert(glowChecks[k],k+': '+JSON.stringify(glowChecks));
+    if(width===393)await page.locator('#qa-rarity-glow').screenshot({path:out+'/'+engine+'-393-rarity-glow.png',animations:'disabled'});
+    await page.evaluate(()=>document.querySelector('#qa-rarity-glow').remove());
+
     await slots.first().click();
     assert(await page.locator('.inv-detail-art').count()>0);
     assert(await page.locator('.inv-detail-art').first().evaluate(el=>!getComputedStyle(el).backgroundImage.includes('data:image')&&getComputedStyle(el,'::after').backgroundImage.includes('collection-frames/')&&getComputedStyle(el.querySelector('img.item-frame-art')).backgroundImage==='none'));

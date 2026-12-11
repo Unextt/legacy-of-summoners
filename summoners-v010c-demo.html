@@ -852,7 +852,20 @@ img.item-frame-art{background:var(--item-frame) center/100% 100% no-repeat!impor
 .inv-cell:focus-visible{outline:2px solid #f1dbab;outline-offset:1px}
 body:not(.collection-fx-off) .inv-cell:active img.item-frame-art{filter:brightness(1.13)}
 @keyframes itemFrameGlow{0%,76%,100%{filter:drop-shadow(0 0 1px var(--frame-accent))}88%{filter:drop-shadow(0 0 4px var(--frame-accent))}}
-body:not(.collection-fx-off) .inv-detail-art:is(.inv-q3,.inv-q4,.inv-q5)::after{animation:itemFrameGlow 6s ease-in-out infinite}
+/* V0.19.1 — rarity glow follows the alpha of the existing frame, never draws another border. */
+.inv-q0{--frame-halo:1px;--frame-halo-opacity:32%;--frame-bright:1.04;--frame-spread:2px;--frame-ambient:10%}
+.inv-q1{--frame-halo:2px;--frame-halo-opacity:75%;--frame-bright:1.15;--frame-spread:3px;--frame-ambient:22%}
+.inv-q2{--frame-halo:3px;--frame-halo-opacity:85%;--frame-bright:1.25;--frame-spread:4px;--frame-ambient:33%}
+.inv-q3{--frame-halo:3.5px;--frame-halo-opacity:95%;--frame-bright:1.33;--frame-spread:5px;--frame-ambient:42%}
+.inv-q4{--frame-halo:4px;--frame-halo-opacity:100%;--frame-bright:1.4;--frame-spread:6px;--frame-ambient:52%}
+.inv-q5{--frame-halo:4.5px;--frame-halo-opacity:100%;--frame-bright:1.45;--frame-spread:7px;--frame-ambient:62%}
+body:not(.collection-fx-off) :is(.inv-cell,.inv-detail-art):is(.inv-q0,.inv-q1,.inv-q2,.inv-q3,.inv-q4,.inv-q5)::after{
+  filter:brightness(var(--frame-bright)) drop-shadow(0 0 var(--frame-halo) color-mix(in srgb,var(--frame-accent) var(--frame-halo-opacity),transparent));
+  animation:none;
+}
+body:not(.collection-fx-off) :is(.inv-cell,.inv-detail-art):is(.inv-q0,.inv-q1,.inv-q2,.inv-q3,.inv-q4,.inv-q5):not(.inv-marked):not(.inv-exclusive){
+  box-shadow:0 0 var(--frame-spread) color-mix(in srgb,var(--frame-accent) var(--frame-ambient),transparent),inset 0 0 var(--frame-spread) color-mix(in srgb,var(--frame-accent) var(--frame-ambient),transparent);
+}
 body.collection-fx-off .pet-frame-art,body.collection-fx-off .item-frame-art,body.collection-fx-off .inv-detail-art::after{animation:none!important;filter:none!important}
 body.collection-fx-paused .pet-frame-art,body.collection-fx-paused .item-frame-art,body.collection-fx-paused .inv-detail-art::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.inv-detail-art::after{animation:none!important}}
