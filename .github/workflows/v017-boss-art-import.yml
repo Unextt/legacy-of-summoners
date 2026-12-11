@@ -2,7 +2,7 @@ name: V0.17 BOSS.ART.2 import and acceptance
 on:
   push:
     branches: [dev/v017-boss-collection]
-    paths: ['BOSS_ART_2_IMPORT.zip']
+    paths: ['BOSS_ART_2_IMPORT.zip', 'qa/v0151-release.cjs', '.github/workflows/v017-boss-art-import.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,20 +25,18 @@ jobs:
           test "$(git branch --show-current)" = "dev/v017-boss-collection"
           python3 qa/import-v017-boss-art.py BOSS_ART_2_IMPORT.zip
           node qa/import-v017-boss-art.cjs
+          node -e "const fs=require('fs');const s=fs.readFileSync('sw.js','utf8');if(!s.includes(\"const CACHE = PREFIX+VERSION+'-62132fd25e5a34e6';\"))throw Error('Runtime differs from CI 48854210491; full acceptance required')"
           git worktree add --detach ../summoners-v0162-base a278de64116ab9a18af5ad18966a276a465a6bae
-      - name: Install Chromium and WebKit
+      - name: Install WebKit for targeted offline retry
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
-          npx playwright install --with-deps chromium webkit
-      - name: Catalog acceptance, all 32 cards, and PWA upgrade and cold offline
+          npx playwright install --with-deps webkit
+      - name: WebKit PWA upgrade and cold offline retry (prior catalog and Chromium PASS)
         env:
           R14_BASE_PATH: ../summoners-v0162-base
           QA_OUT: qa-output/v017
         run: |
-          for browser in chromium webkit; do
-            node qa/v017-boss-browser.cjs "$browser"
-            node qa/v0151-release.cjs "$browser" pwa
-          done
+          node qa/v0151-release.cjs webkit pwa
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,12 +47,13 @@ jobs:
       - name: Commit only accepted artwork to the isolated DEV branch
         run: |
           test "$(git branch --show-current)" = "dev/v017-boss-collection"
-          node -e "const fs=require('fs');const p='design/boss-cards/manifest.json';const m=JSON.parse(fs.readFileSync(p));m.state='Chromium and WebKit technical acceptance passed';m.acceptanceRun=process.env.GITHUB_RUN_ID;fs.writeFileSync(p,JSON.stringify(m,null,2)+'\\n')"
-          printf '\n### V0.17 — BOSS.ART.2 DEV-2\nAll 32 owner-approved WebP cards integrated. Exact mapping, cache 725, Chromium/WebKit mobile catalog and PWA upgrade/cold offline PASS, CI %s. Game engine unchanged. No main publication. Physical iPhone visual acceptance remains.\n' "$GITHUB_RUN_ID" >> docs/DEV_CHECKPOINT.md
+          node -e "const fs=require('fs');const p='design/boss-cards/manifest.json';const m=JSON.parse(fs.readFileSync(p));m.state='Chromium and WebKit technical acceptance passed';m.acceptanceRun=process.env.GITHUB_RUN_ID;m.priorAcceptanceRun='48854210491';m.runtimeCache='62132fd25e5a34e6';fs.writeFileSync(p,JSON.stringify(m,null,2)+'\\n')"
+          printf '\n### V0.17 — BOSS.ART.2 DEV-2\nAll 32 owner-approved WebP cards integrated. Cache 725, suffix 62132fd25e5a34e6. Catalog Chromium/WebKit and Chromium PWA PASS in CI 48854210491; targeted WebKit PWA PASS in CI %s. Game engine unchanged. V0.17 RC1 technical candidate; no main publication. Physical iPhone visual acceptance remains.\n' "$GITHUB_RUN_ID" >> docs/DEV_CHECKPOINT.md
+          printf '\n### V0.17 — RC1 technical candidate\n32 boss cards, 7 sets, 725 cached resources. CI 48854210491 plus targeted WebKit retest %s. Runtime unchanged between those checks; visual acceptance on physical iPhone remains. Main not published.\n' "$GITHUB_RUN_ID" >> ROADMAP_R12_R15.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/boss-cards design/boss-cards/manifest.json summoners-v010c-demo.html sw.js qa/r14-cache.cjs qa/v0151-release.cjs qa/v017-boss-browser.cjs docs/DEV_CHECKPOINT.md
+          git add assets/boss-cards design/boss-cards/manifest.json summoners-v010c-demo.html sw.js qa/r14-cache.cjs qa/v0151-release.cjs qa/v017-boss-browser.cjs docs/DEV_CHECKPOINT.md ROADMAP_R12_R15.md
           git rm BOSS_ART_2_IMPORT.zip
           rm boss_art_import.json
-          git commit -m "feat: integrate accepted 32 boss cards and offline cache"
+          git commit -m "feat: integrate accepted 32 boss cards and prepare V0.17 RC1"
           git push origin HEAD:refs/heads/dev/v017-boss-collection

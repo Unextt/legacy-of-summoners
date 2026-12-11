@@ -25,8 +25,9 @@ const browserType = {chromium,webkit}[engine];
 const types = {'.js':'application/javascript','.html':'text/html; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
 const OLD = 'legacy-summoners-v0131', KEY = 'legacy-summoners-v014';
 let release='candidate',blocked=false,blockedCount=0;
+const blockedRequests=[];
 const server = http.createServer((request,response)=>{
-  if(blocked){blockedCount++;request.socket.destroy();return;}
+  if(blocked){blockedCount++;blockedRequests.push({path:new URL(request.url,'http://127.0.0.1').pathname,method:request.method});request.socket.destroy();return;}
   const url = new URL(request.url,'http://127.0.0.1');
   const parts=url.pathname.split('/').filter(Boolean), root=parts[0]==='before'?(parts.shift(),base):release==='candidate'?candidate:base;
   try {
@@ -171,8 +172,18 @@ async function until(page,expected){const end=Date.now()+90000;let got;while(Dat
 async function pwa(origin){
   const profile=fs.mkdtempSync(path.join(os.tmpdir(),'echoes-pwa-')),errors=[];
   let ctx;
+  const workerDiagnostics=[];
+  const workerUrl=new URL('sw.js',origin);
+  const knownWorkerMessages=new Set(['/'+workerUrl.host+workerUrl.pathname+' due to access control checks.',workerUrl.href+' due to access control checks.']);
+  const observePwa=page=>{
+    page.on('pageerror',err=>{
+      if(isBossCollection&&engine==='webkit'&&blocked&&knownWorkerMessages.has(err.message)){workerDiagnostics.push(err.message);return;}
+      errors.push(err.message);
+    });
+    page.on('dialog',dialog=>dialog.accept());return page;
+  };
   const launch=async()=>{ctx=await browserType.launchPersistentContext(profile,options());await installTimers(ctx);};
-  const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
+  const start=async v=>{const p=observePwa(await ctx.newPage());await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
     assert.equal(versions.base,isBossCollection?'V0.16.2':isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isBossCollection?'V0.17':isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix||isBossCollection?693:678);assert.equal(counts.candidate,isCity?693:678);
@@ -200,7 +211,13 @@ async function pwa(origin){
     const bytes=await p.evaluate(key=>localStorage.getItem(key),KEY);
     await ctx.close();ctx=null;blocked=true;
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
-    await launch();p=await start('candidate');await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
+    await launch();p=await start('candidate');
+    if(isBossCollection){
+      await p.waitForFunction(count=>document.getElementById('pwa-status')?.textContent?.includes('Офлайн-кэш готов: '+count+'/'+count+' файлов.'),counts.candidate);
+      assert.equal(await p.evaluate(()=>navigator.serviceWorker.controller?.scriptURL),workerUrl.href);
+      record('offline launcher confirms complete cache',{count:counts.candidate,worker:workerUrl.pathname});
+    }
+    await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),OLD),clean);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),bytes);
     if(isBossCollection){assert.deepEqual(await p.evaluate(()=>({rank:G.BossCollection.rank(s,'guard'),miss:G.BossCollection.misses(s,'guard'),active:s.bossCard})),{rank:3,miss:1,active:'guard'});await click(p,'world:boss');await click(p,'infoOpen:bosscard/guard');assert(await p.locator('.boss-detail').isVisible());await p.locator('#info-overlay button.info-close[data-act="infoClose"]').click();await p.locator('#info-overlay').waitFor({state:'hidden'});record('offline boss card rank and modal navigation',{rank:3,miss:1,active:'guard'});}
     const assets=isCity?fs.readdirSync('assets/city').map(name=>'assets/city/'+name):(()=>{
@@ -216,6 +233,10 @@ async function pwa(origin){
       assert(await p.locator('#city-viewed').isVisible());
     }
     record('all newly cached graphics decode offline',{count:decoded.length});
+    if(workerDiagnostics.length){
+      assert(blockedRequests.some(r=>r.path===workerUrl.pathname),'WebKit diagnostic without an actually blocked service worker request');
+      record('expected WebKit offline worker network diagnostic',{messages:workerDiagnostics,blockedWorkerRequests:blockedRequests.filter(r=>r.path===workerUrl.pathname)});
+    }
     assert.deepEqual(errors,[]);record('same-scope upgrade, process restart, and cold offline save',{versions,cache:counts.candidate,blockedCount,legacyByteExact:true,newByteExact:true});
   }finally{blocked=false;if(ctx)await ctx.close();fs.rmSync(profile,{recursive:true,force:true});}
 }
