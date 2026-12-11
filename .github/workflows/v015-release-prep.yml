@@ -1,0 +1,106 @@
+name: V0.15 release preparation
+on:
+  push:
+    branches: [dev/v015-release-prep]
+    paths: ['.github/workflows/v015-release-prep.yml']
+permissions:
+  contents: write
+jobs:
+  release-candidate:
+    if: github.ref == 'refs/heads/dev/v015-release-prep'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare version-only release candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = dev/v015-release-prep
+          git merge-base --is-ancestor 2bdc2b89a104ee25654abf5702891f0be9e2cb74 HEAD
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 73b5b129ef7e21994cd7cae579c81051c7a18c7e
+          git worktree add --detach ../summoners-v0141-baseline 73b5b129ef7e21994cd7cae579c81051c7a18c7e
+          node qa/r14-cache.cjs
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+          const {execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
+          const base='2bdc2b89a104ee25654abf5702891f0be9e2cb74',main='73b5b129ef7e21994cd7cae579c81051c7a18c7e',game='summoners-v010c-demo.html';
+          const get=(sha,p)=>execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:10*1024*1024});
+          const read=p=>fs.readFileSync(p,'utf8'),write=(p,s)=>fs.writeFileSync(p,s);
+          const core=x=>x.match(/<script>(\/\* Legacy of Summoners[\s\S]*?)<\/script>/)[1];
+          const hash=x=>createHash('sha256').update(x).digest('hex');
+          const old=read(game);
+          assert.equal(old,get(base,game));assert.equal(core(old),core(get(main,game)));
+          for(const p of [game,'index.html']){
+            const original=read(p),updated=original.replaceAll('V0.14.1 · Эхо древних','V0.15 · Живой мир').replaceAll('V0.14.1','V0.15');
+            assert.notEqual(updated,original);write(p,updated);
+          }
+          assert.equal(core(read(game)),core(old));
+          for(const m of read(game).matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+          const oldSw=read('sw.js'),entries=JSON.parse(oldSw.match(/const ENTRIES = (\[[^\n]+\]);/)[1]);
+          assert.equal(entries.length,678);assert(oldSw.includes('const VERSION = "V0.14.1";'));
+          write('sw.js',oldSw.replace('const VERSION = "V0.14.1";','const VERSION = "V0.15";'));
+          const mb=Math.ceil(entries.reduce((n,x)=>n+x.bytes,0)/1000000);
+          const pwa=read('pwa.js');assert(pwa.includes("const BUILD = 'V0.14.1';"));
+          write('pwa.js',pwa.replace("const BUILD = 'V0.14.1';","const BUILD = 'V0.15';").replace('около 41 МБ','около '+mb+' МБ'));
+          const manifest=read('manifest.webmanifest'),m=JSON.parse(manifest);
+          write('manifest.webmanifest',manifest.replace('Наследие призывателей — Эхо древних','Наследие призывателей — Живой мир').replace('Призыватели V0.14','Призыватели V0.15'));
+          const newM=JSON.parse(read('manifest.webmanifest'));for(const k of Object.keys(m))if(!['name','short_name'].includes(k))assert.deepEqual(newM[k],m[k]);
+          execFileSync(process.execPath,['qa/r14-cache.cjs','--write'],{stdio:'inherit'});
+          const sw=read('sw.js'),newEntries=JSON.parse(sw.match(/const ENTRIES = (\[[^\n]+\]);/)[1]),allowed=new Set([game,'index.html','pwa.js','manifest.webmanifest']);
+          assert.deepEqual(newEntries.map(x=>x.path),entries.map(x=>x.path));const changed=newEntries.filter((x,i)=>JSON.stringify(x)!==JSON.stringify(entries[i])).map(x=>x.path);assert.equal(changed.length,4);assert(changed.every(x=>allowed.has(x)));
+          const evidence={stage:'V0.15 RELEASE.PREP RC1',base,main,version:'V0.15',coreSha256:hash(core(old)),coreByteExact:true,cacheEntries:678,cacheBytes:newEntries.reduce((n,x)=>n+x.bytes,0),cacheSuffix:sw.match(/const CACHE = PREFIX\+VERSION\+'([^-]*-)?([0-9a-f]{16})';/)?.[2]||sw.match(/const CACHE = PREFIX\+VERSION\+'-([0-9a-f]{16})';/)[1],changedCacheEntries:changed,manifestIdentityPreserved:true,physicalIphone:'not tested',published:false};
+          fs.mkdirSync('qa-output/v015-release',{recursive:true});write('qa-output/v015-release/static.json',JSON.stringify(evidence,null,2)+'\n');
+          JS
+          git rm -- BATTLE_SCENE_4_DEV1.zip
+          node qa/r14-cache.cjs
+          node --check qa/v015-release.cjs
+          git diff --check
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Chromium upgrade and cold offline
+        run: node qa/v015-release.cjs chromium pwa
+      - name: WebKit upgrade and cold offline
+        run: node qa/v015-release.cjs webkit pwa
+      - name: Record and commit release candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path('qa-output/v015-release')
+          e=json.loads((d/'static.json').read_text())
+          e['ciRun']=os.environ['GITHUB_RUN_ID']
+          e['browsers']={}
+          for b in ('chromium','webkit'):
+              r=json.loads((d/f'{b}-pwa.json').read_text())
+              assert not r.get('error')
+              assert len(r['rows'])==2 and all(x['status']=='pass' for x in r['rows'])
+              e['browsers'][b]=r['rows']
+          Path('qa/v015-release-evidence.json').write_text(json.dumps(e,ensure_ascii=False,indent=2)+'\n')
+          note=f'\n\n### V0.15 «Живой мир» — RELEASE.PREP RC1 (11.12.2026)\n\nИзолированная ветка dev/v015-release-prep, база BATTLE.SCENE.4 {e["base"]}, опубликованная база V0.14.1 {e["main"]}. Версии launcher/HTML/SW/BUILD/manifest согласованы; имя приложения обновлено без изменения идентификатора, start_url и scope. Ядро идентично обеим базам, графика и баланс не менялись. Из 678 записей кэша изменились только четыре файла оболочки, новый суффикс {e["cacheSuffix"]}. CI {e["ciRun"]}: Chromium и WebKit, обновление с реальной V0.14.1 в том же scope, ожидание старого worker до закрытия клиента, байтовая сохранность синтетического сохранения, cold offline, декодирование всех 70 новых ресурсов (38 героев/портретов + 32 фона). Тесты визуальной геометрии уже пройдены в CI 48796327531, повторно не запускались. Исходный передаточный ZIP исключён из релизного дерева, сохранён в dev/battle-scene-4-backgrounds и истории. Доказательства qa/v015-release-evidence.json. Main и Pages не менялись. Физический iPhone не проверялся; публикация только по отдельному разрешению владельца.\n'
+          for f in ('ROADMAP_R12_R15.md','docs/DEV_CHECKPOINT.md'):
+              with open(f,'a',encoding='utf8') as out:out.write(note)
+          PY
+          git add -- summoners-v010c-demo.html index.html pwa.js manifest.webmanifest sw.js qa/v015-release-evidence.json ROADMAP_R12_R15.md docs/DEV_CHECKPOINT.md
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "release: prepare V0.15 Living World RC1 after upgrade acceptance"
+          git push origin HEAD:refs/heads/dev/v015-release-prep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v015-release-prep-evidence
+          path: qa-output/v015-release/
+          if-no-files-found: warn
+          retention-days: 7
