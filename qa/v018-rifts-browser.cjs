@@ -124,6 +124,29 @@ async function run(){
      return states;
     });
     assert(shifts.length===4&&shifts.every(Boolean),'battle skill geometry shifted: '+JSON.stringify(shifts));
+
+    if(await page.evaluate(()=>typeof v019Effect==='function')){
+     const effects=await page.evaluate(()=>{
+       const before=JSON.stringify(s),f=s.fight;
+       const g=()=>[...document.querySelectorAll('.battle-skill')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.act,r.x,r.y,r.width,r.height]});
+       const geom=JSON.stringify(g());vfxClear();render();
+       const event=(type,source,target,extra={})=>({fight:f,type,source,target,...extra});
+       const rows=[event('hit','hero','enemy',{amount:123}),event('hit','hero','enemy',{amount:345,magic:true,crit:true}),event('hit','pet','enemy',{amount:90}),event('heal','hero','hero',{amount:72}),event('shield','hero','hero',{amount:40}),event('bossImpact','enemy','hero',{amount:70}),event('castStart','hero','hero',{skillId:'bolt'})];
+       paintBattleVfx(rows);
+       const types=[...document.querySelectorAll('.v019-fx')].map(e=>e.classList[1]);
+       const capped=()=>document.querySelectorAll('.v019-fx').length<=8&&document.querySelectorAll('.vfx-float').length<=4;
+       paintBattleVfx(Array.from({length:20},()=>rows[0]));
+       const limit=capped(),unchanged=before===JSON.stringify(s),stable=geom===JSON.stringify(g());
+       vfxClear();const cleaned=!document.querySelector('.v019-fx,.vfx-float');
+       render();const atmos=document.querySelector('.scene-backdrop')?.dataset.atmos;
+       return {types,limit,unchanged,stable,cleaned,atmos};
+     });
+     for(const kind of ['slash','magic','pet','heal','shield','boss','cast'])assert(effects.types.includes(kind),JSON.stringify(effects));
+     assert(effects.limit&&effects.unchanged&&effects.stable&&effects.cleaned&&effects.atmos,JSON.stringify(effects));
+     await page.emulateMedia({reducedMotion:'reduce'});
+     assert(await page.evaluate(()=>getComputedStyle(document.querySelector('.scene-backdrop'),'::before').animationName==='none'));
+     await page.emulateMedia({reducedMotion:'no-preference'});
+    }
     const skillGeometry=()=>page.locator('.battle-skill').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
     const skillBefore=await skillGeometry();
     await click(page,'cast:bolt');
