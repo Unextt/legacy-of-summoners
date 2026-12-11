@@ -1,0 +1,48 @@
+{
+  "stage": "BOSS.1 DEV-1",
+  "base": "a278de64116ab9a18af5ad18966a276a465a6bae",
+  "branch": "dev/v017-boss-collection",
+  "checks": {
+    "noCards": 18,
+    "migration": 32,
+    "permanent": 32,
+    "pity": 32,
+    "ranks": 32,
+    "roundtrip": 32,
+    "invalid": 64,
+    "fullCollection": [
+      {
+        "rank": 1,
+        "bonuses": {
+          "hp": 4.8,
+          "mp": 4.6,
+          "atk": 5.4,
+          "def": 4.4,
+          "resist": 5.2
+        }
+      },
+      {
+        "rank": 5,
+        "bonuses": {
+          "hp": 9.6,
+          "mp": 9.2,
+          "atk": 10.8,
+          "def": 8.8,
+          "resist": 10.4
+        }
+      }
+    ]
+  },
+  "syntax": "PASS",
+  "cache": {
+    "entries": 693,
+    "suffix": "25077a2159531076"
+  },
+  "limitations": [
+    "direct engine checks only; victory integration and combat simulations pending",
+    "legacy active card effects unchanged",
+    "sets and new artwork pending",
+    "browser and PWA acceptance pending"
+  ],
+  "published": false
+}
