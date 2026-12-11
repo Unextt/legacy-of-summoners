@@ -1,0 +1,56 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),vm=require('node:vm');
+const {execFileSync}=require('node:child_process');
+const {loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
+const {hero}=require('./r14-core.cjs');
+const {chromium,webkit,devices}=require('playwright');
+const BASE='73b5b129ef7e21994cd7cae579c81051c7a18c7e',html=fs.readFileSync(GAME,'utf8'),before=execFileSync('git',['show',BASE+':'+GAME],{encoding:'utf8',maxBuffer:10*1024*1024});
+const core=x=>x.match(/<script>(\/\* Legacy of Summoners[\s\S]*?)<\/script>/)[1];
+assert.equal(core(html),core(before));
+for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+const G=loadEngine(html),engine=process.argv[2]||'chromium',type={chromium,webkit}[engine],out=path.join('qa-output','battle-scene-1',engine);
+fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+let blocked=false,requests=0;
+const server=http.createServer((req,res)=>{if(blocked){requests++;req.socket.destroy();return;}try{
+ const u=new URL(req.url,'http://127.0.0.1'),f=path.resolve('.',u.pathname==='/'?'index.html':'.'+u.pathname);
+ if(!f.startsWith(process.cwd()+path.sep))return res.writeHead(403).end();
+ res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('cache-control','no-store');res.end(fs.readFileSync(f));
+}catch{res.writeHead(404).end();}});
+const opt=(width,height)=>({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width,height},serviceWorkers:'allow'});
+const rows=[];
+async function imageReady(p,selector){await p.waitForFunction(sel=>{const a=[...document.querySelectorAll(sel)];return a.length>0&&a.every(im=>im.complete&&im.naturalWidth>0&&im.getAttribute('src').startsWith('assets/'));},selector);return p.locator(selector).evaluateAll(xs=>xs.map(x=>({src:x.getAttribute('src'),width:x.naturalWidth,height:x.naturalHeight})));}
+async function setup(p,profession,target){
+ const state=hero(G,72,profession,'dawn','major');
+ await p.evaluate(({profile,target})=>{s=G.load(profile);tab='hunt';if(!G.start(s,target))throw Error('fixture battle');s.fight.heroNext=50;s.fight.enemyNext=50;render();},{profile:JSON.stringify(state),target});
+}
+const warrior=['warrior','guardian'],summoner=['summoner','beast'];
+(async()=>{let browser,ctx;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ browser=await type.launch();
+ for(const [width,height] of [[320,568],[393,852],[393,725],[430,932]]){
+  ctx=await browser.newContext(opt(width,height));await ctx.addInitScript(()=>{window.setInterval=()=>0;});
+  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(origin+'/'+GAME);
+  await setup(p,warrior,'cryptguard');
+  const images=await imageReady(p,'.scene-pilot .scene-backdrop img,.scene-pilot .battle-portrait img');
+  assert(images.some(x=>x.src==='assets/battle-scene/pilot-warrior.webp'));assert(images.some(x=>x.src==='assets/enemy/cryptguard.png'));assert(images.some(x=>x.src==='assets/region/region_1.png'));
+  const geometry=await p.evaluate(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom};};const nav=rect('nav');return {scene:rect('.scene-backdrop'),hero:rect('[data-vfx="hero"]'),enemy:rect('[data-vfx="enemy"]'),actions:rect('.battle-actions'),skills:rect('.battle-skill-bar'),nav,overflow:document.documentElement.scrollWidth-innerWidth,buttons:[...document.querySelectorAll('.battle-skill,.battle-actions button')].map(b=>({w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height}))};});
+  assert(geometry.overflow<=1,JSON.stringify(geometry));assert(geometry.scene.h>=100);assert(geometry.hero.h>=geometry.scene.h-10);assert(geometry.enemy.h>=geometry.scene.h-10);
+  assert(geometry.skills.bottom<=geometry.actions.y+1,'skill/action order');assert(geometry.buttons.every(b=>b.w>=43&&b.h>=43),JSON.stringify(geometry.buttons));
+  if(width===393&&height===852)assert(geometry.actions.bottom<=geometry.nav.y+1,JSON.stringify(geometry));
+  await p.screenshot({path:path.join(out,'warrior-'+width+'x'+height+'.png'),animations:'disabled',fullPage:true});
+  await p.locator('button[data-act="echoBattleOptions"]').click();assert(await p.locator('.echo-pause').isVisible());assert(await p.locator('button[data-act="potion"]').isDisabled());await p.locator('button[data-act="echoBattleOptions"]').click();assert.equal(await p.locator('.echo-pause').count(),0);
+  await setup(p,summoner,'eternalking');const fallback=await imageReady(p,'.scene-pilot .battle-portrait img');assert(fallback.some(x=>x.src==='assets/r11art/portrait/beast.webp'));assert(fallback.some(x=>x.src==='assets/enemy/eternalking.png'));assert(await p.locator('.scene-fallback').count()===1);assert(await p.locator('.boss-frame').count()===1);assert(await p.locator('.echo-battle-pet').count()>=1);
+  if(width===393&&height===852)await p.screenshot({path:path.join(out,'summoner-fallback-boss.png'),animations:'disabled',fullPage:true});
+  assert.deepEqual(errors,[]);rows.push({width,height,geometry,images,pause:'PASS',fallback:'PASS'});await ctx.close();ctx=null;
+ }
+ // Install actual worker and check cached pilot with a blocked origin; no changes to save schema.
+ ctx=await browser.newContext(opt(393,852));const p=await ctx.newPage();
+ await p.goto(origin+'/');await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).length===1,{},{timeout:90000});
+ const cache=await p.evaluate(async()=>{const name=(await caches.keys())[0],c=await caches.open(name),keys=await c.keys();return {name,entries:keys.length,pilot:!!await c.match(new URL('assets/battle-scene/pilot-warrior.webp',location.href))};});
+ assert.equal(cache.entries,608);assert(cache.pilot);
+ blocked=true;const net=await new Promise(r=>http.get(origin+'/network-probe',()=>r(false)).on('error',()=>r(true)));assert(net);
+ const offline=await ctx.newPage();await offline.goto(origin+'/'+GAME);await setup(offline,warrior,'cryptguard');await imageReady(offline,'.scene-pilot .scene-backdrop img,.scene-pilot .battle-portrait img');assert(requests>0);
+ console.log(JSON.stringify({status:'PASS',engine,cache,rows,blockedRequests:requests}));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status:'PASS',base:BASE,engine,cache,rows,blockedRequests:requests},null,2));
+}finally{blocked=false;if(ctx)await ctx.close();if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
