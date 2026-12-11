@@ -1,0 +1,28 @@
+name: INTEGRATION.1 WebKit PWA isolated scope and paid migration
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/integration1-browser.cjs','.github/workflows/integration1-browser.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/integration1-build.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps webkit
+      - run: node qa/integration1-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration1-browser
+          path: |
+            qa-output/integration1-browser.json
+            qa-output/integration1-*.png
+          retention-days: 14
