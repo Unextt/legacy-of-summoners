@@ -1,0 +1,52 @@
+name: R14.UI.POLISH targeted acceptance
+on:
+  push:
+    branches: [dev/r14-ui-polish]
+    paths: ['.github/workflows/r14-ui-polish.yml', 'summoners-v010c-demo.html', 'qa/r14-browser.cjs']
+permissions:
+  contents: write
+jobs:
+  focused:
+    if: github.ref == 'refs/heads/dev/r14-ui-polish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node qa/r14-cache.cjs --write
+          node qa/r14-cache.cjs
+          node qa/r14-art.cjs
+          python3 - <<'PY'
+          import subprocess,pathlib,re,hashlib
+          p='summoners-v010c-demo.html'
+          old=subprocess.check_output(['git','show','021cd6cb7a44a5db1e32ee047b60c5e9f8ee0eef:'+p])
+          new=pathlib.Path(p).read_bytes()
+          engine=lambda x: re.search(rb'<script>/\* Legacy of Summoners[^\n]*\*/[\s\S]*?</script>',x).group(0)
+          assert engine(old)==engine(new)
+          print('PASS unchanged deterministic game engine')
+          PY
+      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node qa/r14-browser.cjs chromium ui
+      - run: node qa/r14-browser.cjs webkit ui
+      - run: node qa/r14-browser.cjs chromium pwa
+      - run: node qa/r14-browser.cjs webkit pwa
+      - name: Save verified cache in staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          git diff --cached --quiet || git commit -m "R14.UI.POLISH: rebuild verified cache after UI acceptance"
+          git push origin HEAD:refs/heads/dev/r14-ui-polish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R14_UI_POLISH_screens_and_reports
+          path: qa-output/r14-browser/
+          if-no-files-found: warn
