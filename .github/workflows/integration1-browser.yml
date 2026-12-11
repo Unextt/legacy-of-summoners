@@ -2,7 +2,7 @@ name: INTEGRATION.1 WebKit PWA isolated scope and paid migration
 on:
   push:
     branches: [dev/v0131-race]
-    paths: ['qa/integration1-browser.cjs','.github/workflows/integration1-browser.yml']
+    paths: ['qa/integration1.cjs','qa/integration1-build.cjs','qa/integration1-browser.cjs','.github/workflows/integration1-browser.yml']
 permissions:
   contents: read
 jobs:
