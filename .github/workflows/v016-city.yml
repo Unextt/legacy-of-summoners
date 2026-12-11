@@ -32,6 +32,7 @@ jobs:
           git worktree add --detach ../summoners-v0151-base c28ff4396957d286f942b9f5f633ad8824405037
           node qa/r14-cache.cjs
           node qa/v016-city.cjs
+          node qa/v016-rc2.cjs
       - name: Install browser
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1

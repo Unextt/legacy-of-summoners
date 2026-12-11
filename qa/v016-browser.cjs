@@ -45,6 +45,32 @@ async function setup(p,url){
    await ctx.addInitScript(now=>{Date.now=()=>now;window.setInterval=()=>0;},T);
    try{
     const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+
+    // RACE.UI.1: actual native form, each race and saved hero, before the City fixture.
+    await p.goto(url);
+    await p.locator('.race-grid').waitFor();
+    assert.equal(await p.locator('.race-card').count(),3);
+    await assertFit(p);
+    for(const race of ['shadow','dawn','wild']){
+     const card=p.locator('.race-card[data-race="'+race+'"]');
+     await card.click();
+     assert.equal(await p.locator('input[name=race]:checked').inputValue(),race);
+     assert.equal(await p.locator('.race-detail:visible').count(),1);
+     assert.equal(await p.locator('.race-detail:visible').getAttribute('data-race'),race);
+     const loaded=await card.locator('img').evaluate(async image=>{await image.decode();return image.naturalWidth>0&&image.getAttribute('src').endsWith('.webp');});
+     assert(loaded,'Race asset '+race);
+     assert(await card.evaluate(e=>e.getBoundingClientRect().height)>=44);
+     await assertFit(p);
+     await p.locator('#create input[name=name]').fill('RC2 '+race);
+     if(width===393&&height===852)await p.screenshot({path:path.join(out,'00-race-'+race+'.png'),animations:'disabled'});
+     await p.locator('#create button').click();
+     await p.waitForFunction(()=>!!s);
+     assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).race),race);
+     assert.equal(await p.evaluate(()=>s.name),'RC2 '+race);
+     await p.evaluate(()=>{s=null;localStorage.removeItem(KEY);storageBytes=null;render();});
+     await p.locator('.race-grid').waitFor();
+    }
+
     await setup(p,url);
     const screen=async name=>{if(width===393&&height===852)await p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});};
     const before=await p.evaluate(()=>({zone:s.zone,target:s.offlineTarget,enemySelected}));

@@ -1,0 +1,38 @@
+{
+  "stage": "CITY.RC2 + RACE.UI.1 DEV",
+  "base": "be369732f63519897e714b38c832f1031ef40504",
+  "localEconomy": {
+    "cities": 14,
+    "regularDiscounts": 9,
+    "supplyContracts": 14,
+    "gearChests": 14,
+    "rankClaims": 70,
+    "repeatedClaims": 14,
+    "rankPotential": [
+      965,
+      1150,
+      970,
+      920,
+      920,
+      920,
+      920,
+      920,
+      920,
+      830,
+      920,
+      920,
+      1105,
+      1035
+    ]
+  },
+  "inlineSyntax": "PASS",
+  "cache": {
+    "entries": 693,
+    "htmlBytes": 883463,
+    "htmlSha256": "ec06158bfdb5c497aae04a6ba2aef083233f83877f67bce10f8d92db8b5d10c7",
+    "suffix": "f9144a04d072140a"
+  },
+  "browser": "PENDING",
+  "physicalIphone": "not tested",
+  "published": false
+}
