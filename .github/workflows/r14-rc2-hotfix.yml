@@ -23,5 +23,5 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node qa/r14-rc2-hotfix.cjs ${{ matrix.browser }}
-      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: git worktree add --detach ../summoners-r14-baseline 14d787d98d3e860a3cdb385bf53a91b654c9021b
       - run: node qa/r14-browser.cjs ${{ matrix.browser }} pwa
