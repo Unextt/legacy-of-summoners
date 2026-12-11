@@ -1,0 +1,32 @@
+name: RC1 persistent profile on Apple WebKit
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['.github/workflows/rc1-pwa-apple-webkit.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: macos-15
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [cold, transition]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/integration1b-build.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install webkit
+      - run: node qa/rc1-pwa.cjs webkit ${{ matrix.kind }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc1-apple-webkit-${{ matrix.kind }}
+          path: |
+            qa-output/rc1-*.json
+            qa-output/rc1-*.png
+          retention-days: 30
