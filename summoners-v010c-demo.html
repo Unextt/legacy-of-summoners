@@ -887,6 +887,7 @@ const MAX_LEVEL=150, ITEM_LIMIT=120;
 const rankSets=[{id:'silver',label:'Серебряный',rank:2,lv:20,price:850,atk:40,def:13,hp:85},{id:'rune',label:'Рунный',rank:3,lv:30,price:1700,atk:70,def:22,hp:145},{id:'frost',label:'Северный',rank:3,lv:40,price:3000,atk:110,def:34,hp:230},{id:'ember',label:'Огненный',rank:3,lv:50,price:4500,atk:155,def:48,hp:320},{id:'storm',label:'Грозовой',rank:4,lv:80,price:9000,atk:290,def:95,hp:570},{id:'ancient',label:'Древний',rank:5,lv:100,price:15000,atk:420,def:145,hp:850},{id:'abyss',label:'Бездонный',rank:6,lv:120,price:24000,atk:570,def:200,hp:1250},{id:'celestial',label:'Небесный',rank:7,lv:150,price:40000,atk:800,def:285,hp:1750}];
 rankSets.push({id:'obsidian',label:'Обсидиановый',rank:3,lv:65,price:6500,atk:215,def:68,hp:430},{id:'moon',label:'Лунный',rank:4,lv:90,price:11500,atk:350,def:120,hp:690},{id:'sun',label:'Солнечный',rank:5,lv:110,price:19000,atk:490,def:175,hp:1050},{id:'void',label:'Пустотный',rank:6,lv:135,price:32000,atk:680,def:240,hp:1500});rankSets.sort((a,b)=>a.lv-b.lv);
 for(const r of rankSets){for(const [suffix,label,slot,stat,mul,price] of [['staff','жезл','weapon','atk',1,1],['blade','клинок','weapon','atk',1.05,1],['armor','доспех','armor','def',1,.85],['head','шлем','head','def',.4,.65],['feet','сапоги','feet','def',.35,.6],['ring','перстень','ring','atk',.23,.7],['belt','пояс','belt','hp',1,.7]])gear[r.id+'_'+suffix]={name:r.label+' '+label,slot,rank:r.rank,lv:r.lv,price:Math.round(r.price*price),[stat]:Math.round(r[stat]*mul)};}
+gear.rift_watch_belt={name:'Пояс последнего дозора',slot:'belt',rank:7,lv:150,price:19000,hp:1350,dropOnly:true};
 const gearModel=k=>typeof k==='string'?k.split('~')[0]:null;
 const gearFor=k=>Object.hasOwn(gear,gearModel(k))?gear[gearModel(k)]:undefined;
 const validItemId=k=>typeof k==='string'&&!!gearFor(k)&&(/^[a-z0-9_]+$/.test(k)||/^[a-z0-9_]+~[1-9][0-9]*$/.test(k));
@@ -948,7 +949,7 @@ const setPatterns={
  celestial:[[2,'hp',.08],[4,'def',.09],[6,'atk',.07]]
 };
 const setCatalog=Object.fromEntries(rankSets.map(r=>[r.id,{id:r.id,name:r.label+' комплект',lv:r.lv,tiers:setPatterns[r.id].map(([count,stat,n])=>({count,stat,value:stat==='petPct'?n:Math.max(1,Math.floor(r[stat]*n))}))}]));
-const namedCatalog={relic:{name:'Пепельная печать',effects:{magic:3}},eternal_relic:{name:'Эхо Вечности',effects:{hp:120,petPct:3}}};
+const namedCatalog={relic:{name:'Пепельная печать',effects:{magic:3}},eternal_relic:{name:'Эхо Вечности',effects:{hp:120,petPct:3}},rift_watch_belt:{name:'Последний дозор',effects:{riftHeavy:12}}};
 const setFamily=k=>{const model=gearModel(k),g=gearFor(k),id=model?.split('_')[0];return g&&Object.hasOwn(setCatalog,id)?id:null;};
 function effectItems(s){const result=[],seen=new Set();for(const k of equipped(s)){const g=gearFor(k);if(!g||!s.items?.[k]||s.items[k].broken||seen.has(g.slot))continue;seen.add(g.slot);result.push(k);}return result;}
 function setCounts(s){const result={};for(const k of effectItems(s)){const id=setFamily(k);if(id)result[id]=(result[id]||0)+1;}return result;}
@@ -2469,7 +2470,7 @@ const Rifts = (() => {
     if(!forced&&rng()>=sources[source])return null;
     const best=Math.max(0,unlockedTier(s)),band=levels.findLastIndex(l=>Math.min(lv+8,s.lv+4)>=l);
     const tier=Math.min(7,Math.max(0,Math.min(band,best+(rng()<.18?1:0))));
-    const roll=rng()*(source==='hunt'?1:0.97);
+    const roll=rng()**(source==='hunt'?1:.86);
     const rarity=[.55,.80,.935,.985,.998,1].findIndex(p=>roll<p);
     const x={id:s.rifts.seq++,seed,rarity:Math.min(rarity,tier+2),tier,
       theme:pick(Object.values(themes).filter(t=>t.tier<=tier),rng).id,stored:false};
@@ -2729,6 +2730,11 @@ const Rifts = (() => {
     if(s.petFarm)petGain(s,s.petFarm,Math.floor(xp*.28));
     if(rng()<.25*factor){s.skillCubes++;loot.skillCubes=1;}
     if(x.tier>=3&&rng()<.12*factor){s.powder++;loot.powder=1;}
+    if(relevance>.5&&rng()<.14*lootFactor){
+      const family={venom:'amber',curse:'manastone',barrier:'sapphire',fury:'ruby'}[themes[x.theme].phase];
+      const id=stoneId(family,Math.min(3,Math.floor(x.tier/2)));
+      s[id]++;loot[id]=1;
+    }
     const copies=BossCollection.count(s,e.id);
     if(copies<18&&rng()<.028*lootFactor){
       BossCollection.onVictory(s,e,()=>0);
@@ -2738,8 +2744,9 @@ const Rifts = (() => {
     if(species.length&&rng()<.16*factor){loot.pet=pick(species,rng);s.cards[loot.pet]++;}
     if(relevance>.5){
       const models=Object.keys(gear).filter(k=>!gear[k].dropOnly&&gear[k].lv<=lv&&gear[k].lv>=lv-18);
-      if(models.length&&rng()<Math.min(.89,.25*lootFactor)){
-        const model=pick(models,rng);
+      const exclusiveGear=x.tier===7&&x.rarity>=4&&rng()<.023*lootFactor;
+      if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
+        const model=exclusiveGear?'rift_watch_belt':pick(models,rng);
         const id=grantGear(s,model,rng,true,{...e,lv,boss:false});
         if(id||s.pendingLoot)loot.gear=model;
       }
@@ -2774,11 +2781,9 @@ const Rifts = (() => {
     note(s,'Разлом закрыт: '+themes[x.theme].name);
   }
   function tick(s,dt){
-    if(!active(s)&&!follow(s)){
-      // Только прожитое в игре время восстанавливает бюджет отложенной симуляции.
-      if(!offlineRewardStates.has(s))s.rifts.offlineLeft=Math.min(7200,s.rifts.offlineLeft+dt);
-      return;
-    }
+    // Бюджет восстанавливается игровыми тиками, а не скачком системных часов.
+    if(!offlineRewardStates.has(s))s.rifts.offlineLeft=Math.min(7200,s.rifts.offlineLeft+dt);
+    if(!active(s)&&!follow(s))return;
     if(!s.fight&&s.rifts.auto)advance(s);
     if(s.fight)s.run.elapsed+=dt;
   }
@@ -3019,7 +3024,7 @@ Echo.petTick(s,f,dt,rng);if(s.fight!==f)return;
 if(f.r13Bite?.length){f.r13BiteNext-=dt;while(f.r13Bite.length&&f.r13BiteNext<=1e-8){const index=4-f.r13Bite.length,bite=f.r13Bite.shift();const before=f.hp;f.hp=Math.max(0,f.hp-bite);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);vfxEvent(s,f,'hit',{source:'pet',speciesId:'cerberus',skillId:'petcast',target:'enemy',amount:before-f.hp,crit:vfxObservers.get(s)?.biteCrit.get(f)===true,hitIndex:index});f.r13BiteNext+=.25;note(s,'Тройной укус '+index+'/3: '+bite);if(!f.hp){win(s,rng);return;}}}if(f.effects.bleed>0){f.bleedNext-=dt;if(f.bleedNext<=0){f.bleedNext=1;const before=f.hp;f.hp=Math.max(0,f.hp- Math.max(2,Math.floor((p?.lv||1)*1.5)));vfxEvent(s,f,'bleed',{source:'status',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}
 if(f.effects.r13Bless>0&&f.r13BlessBudget>0){f.r13BlessNext-=dt;if(f.r13BlessNext<=0){f.r13BlessNext=1;const heal=Math.min(f.r13BlessBudget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget-=heal;if(heal>0)vfxEvent(s,f,'heal',{source:'pet',speciesId:'seraph',skillId:'petcast',target:'hero',amount:heal});}}
 burstTick(f,dt);racialTick(s,dt,rng);if(s.fight!==f)return;identityTick(s,f,dt,rng);if(s.fight!==f)return;if(f.effects.stun>0)return;
-if(e.boss||meeting?.heavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9,true,rng,false):e.atk*1.9,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s);return;}}}else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
+if(e.boss||meeting?.heavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*1.9,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s);return;}}}else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 f.enemyNext-=dt*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
 function cast(s,k,rng=Math.random){rng=Rifts.random(s,rng);const f=s.fight,a=racialSkill(s,k),lv=s.skill[k];if(!f||!a||!lv||!canLearn(s,k)||((['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!s.pets[s.activePet])||!ready(f,k)||s.mp<skillMp(s,k))return false;s.mp-=skillMp(s,k);f.cd[k]=a.cd;Echo.cooldown(s,k);if(a.cast){const plan=speedPlan(a.cast,combatTraits(s).castSpeed,f.castCredit||0);f.castCredit=plan.credit;f.casting={key:k,left:plan.time};note(s,`Подготовка: ${a.name}`);vfxEvent(s,f,'castStart',{source:'hero',skillId:k,target:'hero'});}else resolve(s,k,rng);return true;}
@@ -3073,7 +3078,7 @@ function identityCard(k,markup){return markup.replace('class="','data-card-tier=
 function petCardArt(k,kind='tile'){return identityCard(k,pngArt(R10eAssets.petCard(k),art('scroll','#c8ad7b',kind),kind));}
 function petBookArt(k,kind='portrait'){return identityCard(k,pngArt(R10eAssets.petBookCard(k),symbolArt(G.pets[k].icon,'#b8b0d7',kind),kind)).replace('class="','class="petbook-illustration ');}
 const petTierRank=k=>['Обычный','Необычный','Редкий','Исключительный','Легендарный','Мифический'].indexOf(G.petMeta[k]?.tier)+1;
-function gearArt(id,rarity=null){const g=G.gearFor(id);if(!g)return '';const key=g.slot==='weapon'?(/клинок/i.test(g.name)?'blade':'staff'):({armor:'armor',head:'helm',feet:'boots',ring:'ring',belt:'belt'}[g.slot]||'gem');return pngArt(R10eAssets.gear(G,id),art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class="','class="item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');}
+function gearArt(id,rarity=null){const g=G.gearFor(id);if(!g)return '';const key=g.slot==='weapon'?(/клинок/i.test(g.name)?'blade':'staff'):({armor:'armor',head:'helm',feet:'boots',ring:'ring',belt:'belt'}[g.slot]||'gem');return pngArt(R10eAssets.gear(G,G.gearModel(id)==='rift_watch_belt'?'celestial_belt':id),art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class="','class="item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');}
 const skillSpritePositions={"bolt":[0,0],"drain":[20,0],"curse":[40,0],"ward":[60,0],"stun":[80,0],"arcane":[100,0],"cleave":[0,25],"bond":[20,25],"calamity":[40,25],"renewal":[60,25],"bastion":[80,25],"frenzy":[100,25],"huntcall":[0,50],"spiritward":[20,50],"sig_pyro":[40,50],"sig_frostseer":[60,50],"sig_bloodsage":[80,50],"sig_assassin":[100,50],"sig_templar":[0,75],"sig_ranger":[20,75],"sig_dragonmaster":[40,75],"sig_wardenpet":[60,75],"sig_soulbinder":[80,75],"astral":[100,75],"onslaught":[0,100],"pack":[20,100]};
 function skillArt(k){const id=typeof s!=='undefined'&&s?DEV_ART[s.race+':'+k]:null;if(id&&DEV_ART_ENABLED)return '<img class="dev-skill-art" src="assets/skill1/'+id+'.webp" width="36" height="36" alt="">';const p=skillSpritePositions[k];return p?'<span class="skill-sprite art-tile" aria-hidden="true" style="background-position:'+p[0]+'% '+p[1]+'%"></span>':art("magic","#b4a1db","tile");}
 function enemyArt(e,kind='tile'){return pngArt(R10eAssets.enemy(e),symbolArt(e.icon,REGION_COLORS[e.zone]||'#c8ad7b',kind),kind);}
@@ -3103,7 +3108,7 @@ function petIndividualText(id){const v=petIndividual[id];return v.auto===v.manua
 let s=null,tab='hunt',message='',storeOk=true,picking=false,forgeKey=null,inventoryPage='gear',gearPage=0,petSelected=null,worldPage="field",shopPage="shop",regionOpen=false,petCatalogOpen=false,gearFilter="all",lastPaint=0,messageTimer=0;const app=document.querySelector('#app'),nav=document.querySelector('#nav');const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let offlineReport=null,offlineLootExpanded=false,hiddenCheckpoint=false;
 function hasOfflineActivity(r){return !!r&&(r.simulated>0||['kills','gold','jp','xp','levels','crystals','souls','potions','gear','cards','market','sold','farmLevels','farmXpDelta'].some(k=>Number.isFinite(r[k])&&r[k]!==0)||Object.values(r.echo||{}).some(n=>Number.isFinite(n)&&n!==0));}
-function restoreOffline(resume=false){try{const raw=localStorage.getItem(KEY),loaded=G.load(raw);if(!loaded)return;const now=Date.now(),target=loaded.offlineTarget,elapsed=now-(loaded.offlineStamp??now);if(resume&&s&&!target&&elapsed<5000){save();return;}if(G.Rifts.active(loaded)){worldPage='rifts';tab='hunt';}const report=G.settleOffline(loaded,now);if(report)report.loot=G.rewardReport(loaded)?.session?.items||[];G.clearRewardReport(loaded);if(!report&&target){if(resume&&s&&G.farmActive(s)&&s.fight.id===target){save();return;}const result=G.startOfflineHunt(loaded,target);if(!result.ok)loaded.farmReason=result.reason;}else if(resume&&s&&!target&&!report?.simulated&&!s.offlineTarget){loaded.fight=s.fight;loaded.run=s.run;loaded.auto=s.auto;}G.checkpoint(loaded,now);if(battlePaused(loaded))loaded.offlineTarget=null;const bytes=JSON.stringify(loaded);if(localStorage.getItem(KEY)!==raw)return;localStorage.setItem(KEY,bytes);storageBytes=bytes;s=loaded;if(hasOfflineActivity(report)){offlineReport=report;offlineLootExpanded=false;message='';}storeOk=true;}catch{storeOk=false;}}
+function restoreOffline(resume=false){try{const raw=localStorage.getItem(KEY),loaded=G.load(raw);if(!loaded)return;const now=Date.now(),target=loaded.offlineTarget,elapsed=now-(loaded.offlineStamp??now);if(resume&&s&&!target&&elapsed<5000){save();return;}if(G.Rifts.active(loaded)||loaded.rifts.last){worldPage='rifts';tab='hunt';}const report=G.settleOffline(loaded,now);if(report)report.loot=G.rewardReport(loaded)?.session?.items||[];G.clearRewardReport(loaded);if(!report&&target){if(resume&&s&&G.farmActive(s)&&s.fight.id===target){save();return;}const result=G.startOfflineHunt(loaded,target);if(!result.ok)loaded.farmReason=result.reason;}else if(resume&&s&&!target&&!report?.simulated&&!s.offlineTarget){loaded.fight=s.fight;loaded.run=s.run;loaded.auto=s.auto;}G.checkpoint(loaded,now);if(battlePaused(loaded))loaded.offlineTarget=null;const bytes=JSON.stringify(loaded);if(localStorage.getItem(KEY)!==raw)return;localStorage.setItem(KEY,bytes);storageBytes=bytes;s=loaded;if(hasOfflineActivity(report)){offlineReport=report;offlineLootExpanded=false;message='';}storeOk=true;}catch{storeOk=false;}}
 const MIG=(()=>{'use strict';
 const OLD='legacy-summoners-v0131',ORIGINAL='legacy-summoners-v1',NEW='legacy-summoners-v014',FORMAT='summoners-v014-save',DEV='summoners-v0131-dev4',LEGACY='summoners-v0131-save',BACKUP=NEW+'-before-import';
 function decode(G,raw){
@@ -3221,8 +3226,8 @@ function infoRow(n,v,extra=''){return '<div class="info-row"><span>'+esc(n)+'</s
 function infoDelta(v){return Object.entries(v).filter(([,n])=>n!==0).map(([k,n])=>infoStatNames[k]+' '+infoSigned(n)).join(' · ')||'Без изменений';}
 
 /* R12.3: equipment collection overview and actual change in combat values. */
-const equipmentEffectNames={atk:'Базовая атака',def:'Защита и сопротивление',hp:'Базовый HP',petPct:'Атакующая сила питомца',magic:'Магический урон до защиты'};
-const effectLabel=(stat,n)=>equipmentEffectNames[stat]+' '+infoSigned(n)+(stat==='petPct'?'%':'');
+const equipmentEffectNames={atk:'Базовая атака',def:'Защита и сопротивление',hp:'Базовый HP',petPct:'Атакующая сила питомца',magic:'Магический урон до защиты',riftHeavy:'Снижение урона тяжёлых атак хранителей разломов'};
+const effectLabel=(stat,n)=>equipmentEffectNames[stat]+' '+infoSigned(n)+(stat==='petPct'||stat==='riftHeavy'?'%':'');
 function setTierRows(family,count){return family.tiers.map(t=>'<div class="info-row set-tier '+(count>=t.count?'set-active':'set-inactive')+'"><span>'+(count>=t.count?'✓ ':'○ ')+t.count+'/6 · '+esc(equipmentEffectNames[t.stat])+'</span><b>+'+infoNum(t.value)+(t.stat==='petPct'?'%':'')+'</b></div>').join('');}
 function equipmentEffectView(){const counts=G.setCounts(s),named=G.equipped(s).filter(k=>G.namedCatalog[G.gearModel(k)]&&!s.items[k]?.broken);return '<small>Засчитываются разные надетые исправные слоты одного семейства. Бонусы 2/4/6 складываются. Атака и HP до общих множителей; защита учитывается и в сопротивлении.</small>'+Object.entries(counts).map(([id,count])=>'<div class="info-block"><h3>'+esc(G.setCatalog[id].name)+' · '+count+'/6</h3>'+setTierRows(G.setCatalog[id],count)+'</div>').join('')+(Object.keys(counts).length?'':'<p class="muted">Нет надетых частей комплекта.</p>')+named.map(k=>{const a=G.namedCatalog[G.gearModel(k)];return '<div class="info-block"><h3>'+esc(a.name)+'</h3><small>'+esc(G.gearFor(k).name)+'</small>'+Object.entries(a.effects).map(([st,n])=>infoRow(equipmentEffectNames[st],'+'+infoNum(n)+(st==='petPct'?'%':''))).join('')+'</div>';}).join('')+btn('Все 12 комплектов','infoOpen:setCatalog',false,'full');}
 function equipmentCatalogView(){const counts=G.setCounts(s);return Object.values(G.setCatalog).map(f=>'<div class="info-block"><h3>'+esc(f.name)+' · ур. '+f.lv+' · '+(counts[f.id]||0)+'/6</h3>'+setTierRows(f,counts[f.id]||0)+'</div>').join('');}
@@ -3826,7 +3831,7 @@ function riftDetail(x,trade){
     btn('На склад','riftMove:'+x.id+':store',busy||state.stones.filter(y=>y.stored).length>=rift.capacity)+btn('Продать за '+rift.salePrice(x),'riftSell:'+x.id,busy);
   const exclusive=x.tier>=6?'Часы Вечности':theme.phase==='barrier'?'Печать расколотого щита':'Сердце разлома';
   return '<article class="rift-detail"><div class="row">'+riftArt(x)+'<div><h3>'+esc(theme.name)+'</h3><small>Ступень '+(x.tier+1)+' · уровень '+rift.recommended(x)+' · добыча +'+rift.bonus(x)+'%</small></div></div>'+
-    (x.tier>=4&&x.rarity>=2?'<small>Редкая находка: '+exclusive+'</small>':'')+
+    (x.tier>=4&&x.rarity>=2?'<small>Редкая находка: '+exclusive+(x.tier===7&&x.rarity>=4?' · Пояс последнего дозора':'')+'</small>':'')+
     (x.tier>=5||x.rarity>=3?'<small class="danger">Высокая сложность. Проверь экипировку и запас зелий.</small>':'')+
     '<details><summary>Модификаторы ('+rift.modifiers(x).length+')</summary>'+riftModifiers(x)+'</details>'+
     (x.stored?'':'<div class="rift-actions">'+ (trade?btn('К разделу «Разломы»','riftOpen'):btn('Открыть разлом','riftEnter:'+x.id,!!reason,'primary')+
@@ -3848,7 +3853,7 @@ function riftPageView(){
       '<small>Доступная ступень '+(unlocked+1)+' из '+rift.levels.length+' · очередь '+state.queue.length+'/3</small>'+riftMode()+
       '<details><summary>Освоение</summary><p>'+state.wins+' побед · '+state.losses+' незавершённых · рекордная ступень '+(state.highest+1)+'</p>'+
       (Object.entries(state.best).map(([k,n])=>'<small>Ступень '+(+k+1)+' · '+Math.ceil(n)+' с</small>').join(' · ')||'<small>Первое прохождение ступени даёт древний куб и камень следующей ступени.</small>')+
-      '</details>')+'</section>'+(unlocked>=0?riftStock():'');
+      '</details><details><summary>Как работают разломы</summary><p>Камень расходуется при входе. Основные награды выдаются после победы над хранителем. Более опасные свойства увеличивают шанс добычи. Перековка использует золото и кубы.</p><p>Автобой применяет настроенные умения и зелья. Офлайн продолжается текущий маршрут и очередь до трёх выбранных камней, пока хватает времени и сил героя.</p></details>')+'</section>'+(unlocked>=0?riftStock():'');
 }
 function riftStrip(){
   const run=s.run,x=run.stone,room=rift.current(s),rows=rift.rooms(run),f=s.fight;

@@ -207,17 +207,25 @@ async function pwa(origin){
       await p.evaluate(()=>{s.questState.q1={status:'active',progress:3};tab='hunt';worldPage='city';infoStack=['quest/q1'];render();});
       await click(p,'cityClaim:q1');await p.waitForFunction(()=>!cityPending&&s.questState.q1.status==='claimed');
       record('V9 preservation and durable city claim',{oldQuestStates:Object.keys(a.questState).length});
+    }else if(isRifts){
+      const before=A.load(beforeUpgrade),after=C.load(await p.evaluate(key=>localStorage.getItem(key),KEY));
+      assert.deepEqual(protectedState(after),protectedState(before));
+      assert.deepEqual(JSON.parse(JSON.stringify(after.rifts)),JSON.parse(JSON.stringify(C.Rifts.blank())));
+      for(const k of ['echo','cityStory','bossCollection'])assert.equal(JSON.stringify(after[k]),JSON.stringify(before[k]),k);
+      record('V0.17.1 save migrated with only Rift state added',{oldQuestStates:Object.keys(before.questState).length});
     }else if(sameSave)assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),beforeUpgrade,'hotfix upgrade altered existing save');
     await p.evaluate(()=>{s.echo.chests.lost=1;G.Echo.open(s,'lost',1);if(!save())throw Error('save');});
     if(isRifts){
       await p.evaluate(()=>{
-        if(!G.Rifts.offer(s,'boss',150,true))throw Error('rift stone');
+        s.rifts.highest=6;if(!G.Rifts.offer(s,'boss',150,true))throw Error('rift stone');
         if(!G.Rifts.enter(s,s.rifts.stones[0].id)||!G.Rifts.begin(s))throw Error('rift start');
         G.tick(s,Math.random,2);
         if(!save())throw Error('rift save');
       });
     }
     const bytes=await p.evaluate(key=>localStorage.getItem(key),KEY);
+    for(const client of ctx.pages())await client.close();
+    if(engine==='webkit'&&isRifts)await new Promise(resolve=>setTimeout(resolve,1500));
     await ctx.close();ctx=null;blocked=true;
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
     await launch();p=await start('candidate');

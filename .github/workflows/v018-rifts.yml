@@ -69,3 +69,25 @@ jobs:
           path: qa-output/v018/
           if-no-files-found: warn
           retention-days: 7
+  preview:
+    if: github.ref == 'refs/heads/dev/v018-eternal-rifts'
+    needs: [engine, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the verified PWA without deploying
+        run: |
+          mkdir -p preview
+          for file in index.html summoners-v010c-demo.html manifest.webmanifest r10e-assets.js pwa.js sw.js; do
+            cp "$file" preview/
+          done
+          for file in apple-touch-icon.png icon-192.png icon-512.png; do
+            cp "$file" preview/
+          done
+          cp -r assets preview/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: V0.18-RC1-test-build
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
