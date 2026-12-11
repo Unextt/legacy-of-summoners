@@ -1,0 +1,38 @@
+name: RC1 persistent browser cold offline and real same-scope update
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/integration1b.cjs','qa/integration1b-build.cjs','qa/rc1-migration.cjs','qa/rc1-pwa.cjs','.github/workflows/rc1-pwa.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            kind: cold
+          - engine: chromium
+            kind: cold
+          - engine: chromium
+            kind: transition
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/integration1b-build.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/rc1-pwa.cjs ${{ matrix.engine }} ${{ matrix.kind }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc1-${{ matrix.engine }}-${{ matrix.kind }}
+          path: |
+            qa-output/rc1-*.json
+            qa-output/rc1-*.png
+          retention-days: 30
