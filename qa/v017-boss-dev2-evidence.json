@@ -1,0 +1,1055 @@
+{
+  "stage": "BOSS.2 DEV-2a",
+  "base": "23e95aef99a2ac529b81371841e02eba9dcbc087",
+  "branch": "dev/v017-boss-collection",
+  "checks": {
+    "triggers": 32,
+    "setChecks": 7,
+    "fullCollection": [
+      {
+        "rank": 1,
+        "bonuses": {
+          "hp": 5.4,
+          "mp": 5.4,
+          "atk": 6.8,
+          "def": 5,
+          "resist": 6.6
+        }
+      },
+      {
+        "rank": 5,
+        "bonuses": {
+          "hp": 10.2,
+          "mp": 10,
+          "atk": 12.2,
+          "def": 9.4,
+          "resist": 11.8
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "guard",
+      "kind": "startShield",
+      "trigger": true
+    },
+    {
+      "id": "warden",
+      "kind": "ordinaryGuard",
+      "trigger": true
+    },
+    {
+      "id": "dragon",
+      "kind": "hit",
+      "trigger": true
+    },
+    {
+      "id": "rootking",
+      "kind": "regen",
+      "trigger": true
+    },
+    {
+      "id": "cryptlord",
+      "kind": "magicGuard",
+      "trigger": true
+    },
+    {
+      "id": "ashlord",
+      "kind": "magicHit",
+      "trigger": true
+    },
+    {
+      "id": "nightlord",
+      "kind": "lowHeal",
+      "trigger": true
+    },
+    {
+      "id": "voidlord",
+      "kind": "heavyGuard",
+      "trigger": true
+    },
+    {
+      "id": "mistking",
+      "kind": "ordinaryGuard",
+      "trigger": true
+    },
+    {
+      "id": "mistDungeonBoss",
+      "kind": "lowMana",
+      "trigger": true
+    },
+    {
+      "id": "ironking",
+      "kind": "heavyGuard",
+      "trigger": true
+    },
+    {
+      "id": "ironDungeonBoss",
+      "kind": "lowShield",
+      "trigger": true
+    },
+    {
+      "id": "frostking",
+      "kind": "slow",
+      "trigger": true
+    },
+    {
+      "id": "frostDungeonBoss",
+      "kind": "magicGuard",
+      "trigger": true
+    },
+    {
+      "id": "starking",
+      "kind": "lowMana",
+      "trigger": true
+    },
+    {
+      "id": "starDungeonBoss",
+      "kind": "magicHit",
+      "trigger": true
+    },
+    {
+      "id": "sunking",
+      "kind": "physicalHit",
+      "trigger": true
+    },
+    {
+      "id": "sunlandDungeonBoss",
+      "kind": "startShield",
+      "trigger": true
+    },
+    {
+      "id": "glassking",
+      "kind": "critHit",
+      "trigger": true
+    },
+    {
+      "id": "glassDungeonBoss",
+      "kind": "magicGuard",
+      "trigger": true
+    },
+    {
+      "id": "moonking",
+      "kind": "lowHeal",
+      "trigger": true
+    },
+    {
+      "id": "moonlandDungeonBoss",
+      "kind": "regenMana",
+      "trigger": true
+    },
+    {
+      "id": "celestialking",
+      "kind": "magicHit",
+      "trigger": true
+    },
+    {
+      "id": "celestialDungeonBoss",
+      "kind": "heavyGuard",
+      "trigger": true
+    },
+    {
+      "id": "abyssking",
+      "kind": "execute",
+      "trigger": true
+    },
+    {
+      "id": "abysslandDungeonBoss",
+      "kind": "lowShield",
+      "trigger": true
+    },
+    {
+      "id": "voidking",
+      "kind": "magicHit",
+      "trigger": true
+    },
+    {
+      "id": "voidlandDungeonBoss",
+      "kind": "ordinaryGuard",
+      "trigger": true
+    },
+    {
+      "id": "eternalking",
+      "kind": "fatal",
+      "trigger": true
+    },
+    {
+      "id": "eternalDungeonBoss",
+      "kind": "regen",
+      "trigger": true
+    },
+    {
+      "id": "hiddenVoidBoss",
+      "kind": "lowHeal",
+      "trigger": true
+    },
+    {
+      "id": "eternalTrialBoss",
+      "kind": "bossHit",
+      "trigger": true
+    }
+  ],
+  "comparison": {
+    "noActiveIdentical": 42,
+    "activeCases": 42,
+    "baseWins": 12,
+    "candidateWins": 12,
+    "baseMeanSeconds": 7.196428571428571,
+    "candidateMeanSeconds": 7.196428571428571,
+    "changedWins": [],
+    "cases": [
+      {
+        "lv": 5,
+        "id": "rat",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 104,
+          "gold": 42
+        },
+        "candidate": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 104,
+          "gold": 42
+        }
+      },
+      {
+        "lv": 5,
+        "id": "rat",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 104,
+          "gold": 42
+        },
+        "candidate": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 104,
+          "gold": 42
+        }
+      },
+      {
+        "lv": 5,
+        "id": "rat",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": true,
+          "t": 0.75,
+          "hp": 240,
+          "mp": 94,
+          "gold": 42
+        },
+        "candidate": {
+          "win": true,
+          "t": 0.75,
+          "hp": 240,
+          "mp": 94,
+          "gold": 42
+        }
+      },
+      {
+        "lv": 5,
+        "id": "rat",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": true,
+          "t": 0.75,
+          "hp": 240,
+          "mp": 94,
+          "gold": 42
+        },
+        "candidate": {
+          "win": true,
+          "t": 0.75,
+          "hp": 240,
+          "mp": 94,
+          "gold": 42
+        }
+      },
+      {
+        "lv": 5,
+        "id": "rat",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 94,
+          "gold": 42
+        },
+        "candidate": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 94,
+          "gold": 42
+        }
+      },
+      {
+        "lv": 5,
+        "id": "rat",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 94,
+          "gold": 42
+        },
+        "candidate": {
+          "win": true,
+          "t": 0.75,
+          "hp": 218,
+          "mp": 94,
+          "gold": 42
+        }
+      },
+      {
+        "lv": 10,
+        "id": "guard",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": true,
+          "t": 9.75,
+          "hp": 92,
+          "mp": 138,
+          "gold": 90
+        },
+        "candidate": {
+          "win": true,
+          "t": 9.75,
+          "hp": 92,
+          "mp": 138,
+          "gold": 90
+        }
+      },
+      {
+        "lv": 10,
+        "id": "guard",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": true,
+          "t": 9.75,
+          "hp": 92,
+          "mp": 138,
+          "gold": 90
+        },
+        "candidate": {
+          "win": true,
+          "t": 9.75,
+          "hp": 92,
+          "mp": 138,
+          "gold": 90
+        }
+      },
+      {
+        "lv": 10,
+        "id": "guard",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": true,
+          "t": 11,
+          "hp": 116,
+          "mp": 125,
+          "gold": 90
+        },
+        "candidate": {
+          "win": true,
+          "t": 11,
+          "hp": 116,
+          "mp": 125,
+          "gold": 90
+        }
+      },
+      {
+        "lv": 10,
+        "id": "guard",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": true,
+          "t": 9.75,
+          "hp": 137,
+          "mp": 124,
+          "gold": 90
+        },
+        "candidate": {
+          "win": true,
+          "t": 9.75,
+          "hp": 137,
+          "mp": 124,
+          "gold": 90
+        }
+      },
+      {
+        "lv": 10,
+        "id": "guard",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": true,
+          "t": 10.75,
+          "hp": 66,
+          "mp": 125,
+          "gold": 90
+        },
+        "candidate": {
+          "win": true,
+          "t": 10.75,
+          "hp": 66,
+          "mp": 125,
+          "gold": 90
+        }
+      },
+      {
+        "lv": 10,
+        "id": "guard",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": true,
+          "t": 9.75,
+          "hp": 92,
+          "mp": 124,
+          "gold": 90
+        },
+        "candidate": {
+          "win": true,
+          "t": 9.75,
+          "hp": 92,
+          "mp": 124,
+          "gold": 90
+        }
+      },
+      {
+        "lv": 15,
+        "id": "dragon",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 197,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 197,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 15,
+        "id": "dragon",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 197,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 197,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 15,
+        "id": "dragon",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 15,
+        "id": "dragon",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 15,
+        "id": "dragon",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 15,
+        "id": "dragon",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 177,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 30,
+        "id": "ironking",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 343,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 343,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 30,
+        "id": "ironking",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 343,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 343,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 30,
+        "id": "ironking",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 30,
+        "id": "ironking",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 30,
+        "id": "ironking",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 30,
+        "id": "ironking",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 311,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 50,
+        "id": "starking",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 542,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 542,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 50,
+        "id": "starking",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 542,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 542,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 50,
+        "id": "starking",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 50,
+        "id": "starking",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 50,
+        "id": "starking",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 50,
+        "id": "starking",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 9,
+          "hp": 1,
+          "mp": 491,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 90,
+        "id": "moonking",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 947,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 947,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 90,
+        "id": "moonking",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 947,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 947,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 90,
+        "id": "moonking",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 7.5,
+          "hp": 1,
+          "mp": 855,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 7.5,
+          "hp": 1,
+          "mp": 855,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 90,
+        "id": "moonking",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 7.5,
+          "hp": 1,
+          "mp": 855,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 7.5,
+          "hp": 1,
+          "mp": 855,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 90,
+        "id": "moonking",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 860,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 860,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 90,
+        "id": "moonking",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 860,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 860,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 150,
+        "id": "eternalking",
+        "race": "shadow",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1546,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1546,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 150,
+        "id": "eternalking",
+        "race": "shadow",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1546,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1546,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 150,
+        "id": "eternalking",
+        "race": "dawn",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 150,
+        "id": "eternalking",
+        "race": "dawn",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 150,
+        "id": "eternalking",
+        "race": "wild",
+        "seed": 17,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        }
+      },
+      {
+        "lv": 150,
+        "id": "eternalking",
+        "race": "wild",
+        "seed": 41,
+        "base": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        },
+        "candidate": {
+          "win": false,
+          "t": 6,
+          "hp": 1,
+          "mp": 1406,
+          "gold": 29
+        }
+      }
+    ]
+  },
+  "cache": {
+    "entries": 693,
+    "suffix": "9dc219b3fe24f1be"
+  },
+  "limitations": [
+    "direct engine checks, no browser",
+    "fixture battles not full natural progression",
+    "active old stat retained",
+    "no new artwork"
+  ],
+  "published": false
+}
