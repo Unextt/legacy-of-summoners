@@ -21,7 +21,7 @@ const opt=(width,height)=>({...engine==='webkit'?devices['iPhone 15']:{isMobile:
 const rows=[];
 async function imageReady(p,selector){await p.waitForFunction(sel=>{const a=[...document.querySelectorAll(sel)];return a.length>0&&a.every(im=>im.complete&&im.naturalWidth>0&&im.getAttribute('src').startsWith('assets/'));},selector);return p.locator(selector).evaluateAll(xs=>xs.map(x=>({src:x.getAttribute('src'),width:x.naturalWidth,height:x.naturalHeight})));}
 async function setup(p,profession,target){
- const state=hero(G,72,profession,'dawn','major');
+ const state=hero(G,target==='eternalking'?150:72,profession,'dawn','major');
  await p.evaluate(({profile,target})=>{s=G.load(profile);tab='hunt';const e=G.enemies.find(e=>e.id===target);let ok;if(e.dungeonOnly){const [id,d]=Object.entries(G.dungeons).find(([,x])=>x.rooms.includes(target));s.zone=d.zone;s.run={id,room:d.rooms.indexOf(target)};ok=G.nextRoom(s);}else ok=G.start(s,target);if(!ok)throw Error('fixture battle '+target);s.fight.heroNext=50;s.fight.enemyNext=50;render();},{profile:JSON.stringify(state),target});
 }
 const warrior=['warrior','guardian'],summoner=['summoner','beast'];
