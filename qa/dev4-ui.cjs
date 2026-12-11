@@ -1,10 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {buildSummoner}=require('./dev3g-summoner.cjs');
+const {buildSummonSurvival}=require('./dev3g-survival.cjs');
 const map=require('./art-skill1-map.json');
 const DEV_KEY='legacy-summoners-v0131-dev4';
 function buildDev4(html,{summoner='S0',art=false}={}){
- let h=buildSummoner(html,summoner);const patch=(a,b)=>{if(h.split(a).length!==2)throw Error('anchor: '+a.slice(0,100));h=h.replace(a,()=>b);};
+ let h=['S3','S4'].includes(summoner)?buildSummonSurvival(html,summoner):buildSummoner(html,summoner);const patch=(a,b)=>{if(h.split(a).length!==2)throw Error('anchor: '+a.slice(0,100));h=h.replace(a,()=>b);};
  // Explicit separate storage and no service worker registration in the experimental page.
  patch("const G=Game,KEY='legacy-summoners-v1';","const G=Game,KEY='"+DEV_KEY+"';");
  patch('<script src="pwa.js" defer></script>','');
