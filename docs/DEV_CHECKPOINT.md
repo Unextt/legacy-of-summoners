@@ -365,3 +365,7 @@ CI 48854210491: exact approved archive imported; registry 32/32 PASS; 725 cached
 
 ### V0.17 — BOSS.ART.2 DEV-2
 All 32 owner-approved WebP cards integrated. Cache 725, suffix 62132fd25e5a34e6. Catalog Chromium/WebKit and Chromium PWA PASS in CI 48854210491; targeted WebKit PWA PASS in CI 48855314607. Game engine unchanged. V0.17 RC1 technical candidate; no main publication. Physical iPhone visual acceptance remains.
+
+
+### V0.17 — RELEASE.MAIN (11.12.2026)
+Владелец утвердил RC1 и разрешил публикацию в main. Резервная ветка backup/v0162-before-v017 указывает на a278de64116ab9a18af5ad18966a276a465a6bae. Релизное дерево соответствует технически принятому RC1 81c1604340b9ffb56ee47b9f8ae42e899255b81c; после приёмки изменена только документация. Публикация через fast-forward, без force. Pages и визуальная проверка физического iPhone подтверждаются отдельно.
