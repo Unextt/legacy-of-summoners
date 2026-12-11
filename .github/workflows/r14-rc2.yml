@@ -1,0 +1,80 @@
+name: V0.14 RC2 final integrated acceptance
+on:
+  push:
+    branches: [dev/r14-rc2]
+    paths: ['.github/workflows/r14-rc2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r14-rc2-final
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/dev/r14-rc2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact integrated engine and regressions
+        run: |
+          node qa/r14-text.cjs
+          node qa/r14-stones.cjs
+          node qa/r14-core.cjs
+      - name: Rebuild RC2 offline manifest
+        run: |
+          node qa/r14-cache.cjs --write
+          node qa/r14-cache.cjs
+          node qa/r14-art.cjs
+      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node qa/r14-browser.cjs chromium windows
+      - run: node qa/r14-browser.cjs webkit windows
+      - run: node qa/r14-browser.cjs chromium pwa
+      - run: node qa/r14-browser.cjs webkit pwa
+      - name: Freeze accepted cache and candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          git diff --cached --quiet || git commit -m "R14.RC2: freeze verified integrated cache"
+          git push origin HEAD:refs/heads/dev/r14-rc2
+      - name: Package exact accepted candidate
+        run: |
+          mkdir -p qa-output/package
+          git diff --binary 3934a2a1b758a8f8262398d84d1d34719ad2fb11 HEAD -- index.html manifest.webmanifest pwa.js sw.js r10e-assets.js summoners-v010c-demo.html assets/echoes > qa-output/package/V014_Echoes_RC2.patch
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, zipfile
+          P=pathlib.Path
+          items=json.loads(re.search(r'const ENTRIES = (\[[^\n]+\]);',P('sw.js').read_text())[1])
+          assert len(items)==607
+          names=['.nojekyll','sw.js',*(a['path'] for a in items)]
+          assert len(set(names))==len(names)
+          dest=P('qa-output/package/V014_Echoes_RC2.zip')
+          with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED) as z:
+              for name in names:z.write(name,name)
+          with zipfile.ZipFile(dest) as z:
+              assert z.testzip() is None
+              assert set(z.namelist())==set(names)
+              for a in items:
+                  data=z.read(a['path'])
+                  assert len(data)==a['bytes'] and hashlib.sha256(data).hexdigest()==a['sha256']
+          P('qa-output/package/BUILD.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD'],text=True))
+          print('RC2 archive verified: 607 manifest entries plus shell files')
+          PY
+          cd qa-output/package
+          sha256sum V014_Echoes_RC2.zip V014_Echoes_RC2.patch BUILD.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: V014_RC2_acceptance
+          path: qa-output/
+          if-no-files-found: warn
+          retention-days: 30
