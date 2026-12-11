@@ -1,0 +1,952 @@
+{
+  "stage": "BOSS.2 DEV-2a",
+  "baseV0162": "a278de64116ab9a18af5ad18966a276a465a6bae",
+  "baseBoss1": "23e95aef99a2ac529b81371841e02eba9dcbc087",
+  "testedRuntime": "82ec0d4ae268c2b265c3875ef34114bd68ab3ab3",
+  "fixture": "weaker synthetic profiles: +3/+5 gear, grade 3 rarity 1, skill rank 2, 3 potions; prior-region rank I collection; one seed per specialization/level; not natural campaign",
+  "summary": {
+    "cases": 30,
+    "legacyWins": 29,
+    "priorWins": 30,
+    "candidateWins": 30,
+    "signatureActivated": 20,
+    "changed": [],
+    "meanWonSeconds": {
+      "legacy": 78.26724137931035,
+      "prior": 76.025,
+      "candidate": 75.425
+    }
+  },
+  "rows": [
+    {
+      "lv": 50,
+      "path": "mage",
+      "spec": "chaos",
+      "race": "shadow",
+      "id": "starking",
+      "seed": 71,
+      "plus": 3,
+      "card": "ashlord",
+      "legacy": {
+        "win": true,
+        "t": 53.75,
+        "remainingHp": 52.8,
+        "used": 0,
+        "potions": -1
+      },
+      "prior": {
+        "win": true,
+        "t": 55,
+        "remainingHp": 65,
+        "used": 0,
+        "potions": -1
+      },
+      "candidate": {
+        "win": true,
+        "t": 53.75,
+        "remainingHp": 66.2,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "mage",
+      "spec": "chaos",
+      "race": "shadow",
+      "id": "eternalking",
+      "seed": 71,
+      "plus": 5,
+      "card": "celestialking",
+      "legacy": {
+        "win": true,
+        "t": 72.25,
+        "remainingHp": 46.1,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 69.5,
+        "remainingHp": 85.1,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 70.25,
+        "remainingHp": 65.7,
+        "used": 1,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 50,
+      "path": "mage",
+      "spec": "oracle",
+      "race": "dawn",
+      "id": "starking",
+      "seed": 72,
+      "plus": 3,
+      "card": "ashlord",
+      "legacy": {
+        "win": true,
+        "t": 78,
+        "remainingHp": 69.8,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 77.75,
+        "remainingHp": 58.7,
+        "used": 0,
+        "potions": -1
+      },
+      "candidate": {
+        "win": true,
+        "t": 77.5,
+        "remainingHp": 60.3,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "mage",
+      "spec": "oracle",
+      "race": "dawn",
+      "id": "eternalking",
+      "seed": 72,
+      "plus": 5,
+      "card": "celestialking",
+      "legacy": {
+        "win": true,
+        "t": 100.5,
+        "remainingHp": 73.5,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 96.25,
+        "remainingHp": 72.3,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 95,
+        "remainingHp": 70.9,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "mage",
+      "spec": "pyro",
+      "race": "wild",
+      "id": "starking",
+      "seed": 73,
+      "plus": 3,
+      "card": "ashlord",
+      "legacy": {
+        "win": true,
+        "t": 59,
+        "remainingHp": 74,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 54.25,
+        "remainingHp": 44.5,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 54.75,
+        "remainingHp": 59.3,
+        "used": 1,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "mage",
+      "spec": "pyro",
+      "race": "wild",
+      "id": "eternalking",
+      "seed": 73,
+      "plus": 5,
+      "card": "celestialking",
+      "legacy": {
+        "win": false,
+        "t": 75.5,
+        "remainingHp": 0,
+        "used": 0,
+        "potions": 3
+      },
+      "prior": {
+        "win": true,
+        "t": 72.5,
+        "remainingHp": 38.6,
+        "used": 0,
+        "potions": 2
+      },
+      "candidate": {
+        "win": true,
+        "t": 71.25,
+        "remainingHp": 62.6,
+        "used": 1,
+        "potions": 2
+      }
+    },
+    {
+      "lv": 50,
+      "path": "mage",
+      "spec": "frostseer",
+      "race": "shadow",
+      "id": "starking",
+      "seed": 74,
+      "plus": 3,
+      "card": "ashlord",
+      "legacy": {
+        "win": true,
+        "t": 64.5,
+        "remainingHp": 87.9,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 63.25,
+        "remainingHp": 78.5,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 62,
+        "remainingHp": 77.4,
+        "used": 1,
+        "potions": -1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "mage",
+      "spec": "frostseer",
+      "race": "shadow",
+      "id": "eternalking",
+      "seed": 74,
+      "plus": 5,
+      "card": "celestialking",
+      "legacy": {
+        "win": true,
+        "t": 85.25,
+        "remainingHp": 81.7,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 81.25,
+        "remainingHp": 88,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 79.5,
+        "remainingHp": 86.7,
+        "used": 1,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 50,
+      "path": "mage",
+      "spec": "bloodsage",
+      "race": "dawn",
+      "id": "starking",
+      "seed": 75,
+      "plus": 3,
+      "card": "ashlord",
+      "legacy": {
+        "win": true,
+        "t": 74,
+        "remainingHp": 74.2,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 74,
+        "remainingHp": 81,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 72.75,
+        "remainingHp": 81.3,
+        "used": 1,
+        "potions": -1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "mage",
+      "spec": "bloodsage",
+      "race": "dawn",
+      "id": "eternalking",
+      "seed": 75,
+      "plus": 5,
+      "card": "celestialking",
+      "legacy": {
+        "win": true,
+        "t": 91,
+        "remainingHp": 100,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 87,
+        "remainingHp": 63.3,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 87.25,
+        "remainingHp": 58.2,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "warrior",
+      "spec": "guardian",
+      "race": "wild",
+      "id": "starking",
+      "seed": 76,
+      "plus": 3,
+      "card": "ironking",
+      "legacy": {
+        "win": true,
+        "t": 70.75,
+        "remainingHp": 70.7,
+        "used": 0,
+        "potions": -1
+      },
+      "prior": {
+        "win": true,
+        "t": 68.75,
+        "remainingHp": 75.2,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 67.75,
+        "remainingHp": 75.3,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "warrior",
+      "spec": "guardian",
+      "race": "wild",
+      "id": "eternalking",
+      "seed": 76,
+      "plus": 5,
+      "card": "abyssking",
+      "legacy": {
+        "win": true,
+        "t": 81,
+        "remainingHp": 71.8,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 76.75,
+        "remainingHp": 57,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 76.75,
+        "remainingHp": 60.3,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "warrior",
+      "spec": "ravager",
+      "race": "shadow",
+      "id": "starking",
+      "seed": 77,
+      "plus": 3,
+      "card": "ironking",
+      "legacy": {
+        "win": true,
+        "t": 56,
+        "remainingHp": 62.8,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 56.5,
+        "remainingHp": 74.7,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 56.75,
+        "remainingHp": 61.8,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "warrior",
+      "spec": "ravager",
+      "race": "shadow",
+      "id": "eternalking",
+      "seed": 77,
+      "plus": 5,
+      "card": "abyssking",
+      "legacy": {
+        "win": true,
+        "t": 71.5,
+        "remainingHp": 77.1,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 67.75,
+        "remainingHp": 87.4,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 67.75,
+        "remainingHp": 44.8,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "warrior",
+      "spec": "assassin",
+      "race": "dawn",
+      "id": "starking",
+      "seed": 78,
+      "plus": 3,
+      "card": "ironking",
+      "legacy": {
+        "win": true,
+        "t": 69,
+        "remainingHp": 49.7,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 63,
+        "remainingHp": 39.3,
+        "used": 0,
+        "potions": 2
+      },
+      "candidate": {
+        "win": true,
+        "t": 64.75,
+        "remainingHp": 45.9,
+        "used": 1,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "warrior",
+      "spec": "assassin",
+      "race": "dawn",
+      "id": "eternalking",
+      "seed": 78,
+      "plus": 5,
+      "card": "abyssking",
+      "legacy": {
+        "win": true,
+        "t": 72.5,
+        "remainingHp": 42.1,
+        "used": 0,
+        "potions": 3
+      },
+      "prior": {
+        "win": true,
+        "t": 67.5,
+        "remainingHp": 49.6,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 66.5,
+        "remainingHp": 70.2,
+        "used": 1,
+        "potions": 2
+      }
+    },
+    {
+      "lv": 50,
+      "path": "warrior",
+      "spec": "templar",
+      "race": "wild",
+      "id": "starking",
+      "seed": 79,
+      "plus": 3,
+      "card": "ironking",
+      "legacy": {
+        "win": true,
+        "t": 76.75,
+        "remainingHp": 46.3,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 74.5,
+        "remainingHp": 52.1,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 72.75,
+        "remainingHp": 73.6,
+        "used": 1,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "warrior",
+      "spec": "templar",
+      "race": "wild",
+      "id": "eternalking",
+      "seed": 79,
+      "plus": 5,
+      "card": "abyssking",
+      "legacy": {
+        "win": true,
+        "t": 82.5,
+        "remainingHp": 69.7,
+        "used": 0,
+        "potions": -1
+      },
+      "prior": {
+        "win": true,
+        "t": 80.25,
+        "remainingHp": 73.3,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 79.5,
+        "remainingHp": 74.5,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "warrior",
+      "spec": "ranger",
+      "race": "shadow",
+      "id": "starking",
+      "seed": 80,
+      "plus": 3,
+      "card": "ironking",
+      "legacy": {
+        "win": true,
+        "t": 61.75,
+        "remainingHp": 38.1,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 59.25,
+        "remainingHp": 72.7,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 59.75,
+        "remainingHp": 80.8,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "warrior",
+      "spec": "ranger",
+      "race": "shadow",
+      "id": "eternalking",
+      "seed": 80,
+      "plus": 5,
+      "card": "abyssking",
+      "legacy": {
+        "win": true,
+        "t": 72,
+        "remainingHp": 74.1,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 71.25,
+        "remainingHp": 81.7,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 68.75,
+        "remainingHp": 41.9,
+        "used": 1,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "summoner",
+      "spec": "beast",
+      "race": "dawn",
+      "id": "starking",
+      "seed": 81,
+      "plus": 3,
+      "card": "nightlord",
+      "legacy": {
+        "win": true,
+        "t": 62.75,
+        "remainingHp": 59.3,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 62,
+        "remainingHp": 63.6,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 62,
+        "remainingHp": 64.5,
+        "used": 0,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "summoner",
+      "spec": "beast",
+      "race": "dawn",
+      "id": "eternalking",
+      "seed": 81,
+      "plus": 5,
+      "card": "hiddenVoidBoss",
+      "legacy": {
+        "win": true,
+        "t": 100.25,
+        "remainingHp": 18.1,
+        "used": 0,
+        "potions": 3
+      },
+      "prior": {
+        "win": true,
+        "t": 98,
+        "remainingHp": 39.5,
+        "used": 0,
+        "potions": 2
+      },
+      "candidate": {
+        "win": true,
+        "t": 97.75,
+        "remainingHp": 43.7,
+        "used": 0,
+        "potions": 2
+      }
+    },
+    {
+      "lv": 50,
+      "path": "summoner",
+      "spec": "spirit",
+      "race": "wild",
+      "id": "starking",
+      "seed": 82,
+      "plus": 3,
+      "card": "nightlord",
+      "legacy": {
+        "win": true,
+        "t": 73.25,
+        "remainingHp": 87.7,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 73.25,
+        "remainingHp": 84.9,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 73.25,
+        "remainingHp": 84,
+        "used": 0,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "summoner",
+      "spec": "spirit",
+      "race": "wild",
+      "id": "eternalking",
+      "seed": 82,
+      "plus": 5,
+      "card": "hiddenVoidBoss",
+      "legacy": {
+        "win": true,
+        "t": 110.25,
+        "remainingHp": 82.3,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 109.75,
+        "remainingHp": 84,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 108,
+        "remainingHp": 83.6,
+        "used": 0,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "race": "shadow",
+      "id": "starking",
+      "seed": 83,
+      "plus": 3,
+      "card": "nightlord",
+      "legacy": {
+        "win": true,
+        "t": 68.5,
+        "remainingHp": 66.7,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 70,
+        "remainingHp": 64,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 69,
+        "remainingHp": 73.3,
+        "used": 0,
+        "potions": 1
+      }
+    },
+    {
+      "lv": 150,
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "race": "shadow",
+      "id": "eternalking",
+      "seed": 83,
+      "plus": 5,
+      "card": "hiddenVoidBoss",
+      "legacy": {
+        "win": true,
+        "t": 101.5,
+        "remainingHp": 85.8,
+        "used": 0,
+        "potions": 2
+      },
+      "prior": {
+        "win": true,
+        "t": 100,
+        "remainingHp": 75.3,
+        "used": 0,
+        "potions": 2
+      },
+      "candidate": {
+        "win": true,
+        "t": 98.5,
+        "remainingHp": 65.4,
+        "used": 0,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "summoner",
+      "spec": "wardenpet",
+      "race": "dawn",
+      "id": "starking",
+      "seed": 84,
+      "plus": 3,
+      "card": "nightlord",
+      "legacy": {
+        "win": true,
+        "t": 77,
+        "remainingHp": 62.5,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 76.25,
+        "remainingHp": 83.7,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 76.25,
+        "remainingHp": 84.4,
+        "used": 0,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "summoner",
+      "spec": "wardenpet",
+      "race": "dawn",
+      "id": "eternalking",
+      "seed": 84,
+      "plus": 5,
+      "card": "hiddenVoidBoss",
+      "legacy": {
+        "win": true,
+        "t": 118,
+        "remainingHp": 69.4,
+        "used": 0,
+        "potions": 0
+      },
+      "prior": {
+        "win": true,
+        "t": 116,
+        "remainingHp": 94.6,
+        "used": 0,
+        "potions": 0
+      },
+      "candidate": {
+        "win": true,
+        "t": 116.75,
+        "remainingHp": 71.1,
+        "used": 0,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 50,
+      "path": "summoner",
+      "spec": "soulbinder",
+      "race": "wild",
+      "id": "starking",
+      "seed": 85,
+      "plus": 3,
+      "card": "nightlord",
+      "legacy": {
+        "win": true,
+        "t": 65,
+        "remainingHp": 59.4,
+        "used": 0,
+        "potions": 1
+      },
+      "prior": {
+        "win": true,
+        "t": 62.75,
+        "remainingHp": 53,
+        "used": 0,
+        "potions": 1
+      },
+      "candidate": {
+        "win": true,
+        "t": 60.25,
+        "remainingHp": 61.4,
+        "used": 0,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "path": "summoner",
+      "spec": "soulbinder",
+      "race": "wild",
+      "id": "eternalking",
+      "seed": 85,
+      "plus": 5,
+      "card": "hiddenVoidBoss",
+      "legacy": {
+        "win": true,
+        "t": 101.25,
+        "remainingHp": 16.5,
+        "used": 0,
+        "potions": 3
+      },
+      "prior": {
+        "win": true,
+        "t": 96.5,
+        "remainingHp": 43.5,
+        "used": 0,
+        "potions": 2
+      },
+      "candidate": {
+        "win": true,
+        "t": 96,
+        "remainingHp": 72.2,
+        "used": 0,
+        "potions": 2
+      }
+    }
+  ]
+}
