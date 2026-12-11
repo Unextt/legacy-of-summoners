@@ -11,5 +11,5 @@ const loop=s=>s.slice(s.indexOf('let last=performance.now(),saveElapsed=0,carry=
 assert.equal(loop(base),loop(next),'simulation scheduler changed');
 const visual=s=>s.slice(s.indexOf('/* Read-only visual clock'),s.indexOf('function render(){',s.indexOf('/* Read-only visual clock')));
 assert(visual(next).includes('requestAnimationFrame('));assert(visual(next).includes('cancelAnimationFrame('));assert(!visual(next).includes('setInterval('));
-assert.equal(base.replace(visual(base), '').replaceAll('V0.19.1 RC1','V0.19.2 RC1'),next.replace(visual(next),''),'non-visual code or artwork changed');
-console.log('PASS: engine scripts and 250ms scheduler identical; rAF clock present; all other code and artwork unchanged');
+assert.equal(base.replace(visual(base), '').replaceAll('V0.19.1 RC1','V0.19.2 RC1'),next.replace(visual(next),'').replace("<img class=\"menu-emblem\" src=\"assets/r11art/menu-logo.webp\" width=\"384\" height=\"384\" alt=\"\">",'').replace(".race-entry>.menu-emblem{display:block;width:clamp(72px,23vw,96px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:contain;margin:0 auto 6px}\n",''),'non-visual code or artwork changed');
+console.log('PASS: engine scripts and 250ms scheduler identical; rAF clock present; all other code and battle artwork unchanged; approved menu emblem excepted');
