@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "V0.17",
-  "state": "awaiting approved art",
+  "state": "Chromium and WebKit technical acceptance passed",
   "width": 256,
   "height": 384,
   "format": "WebP Lossless",
@@ -21,9 +21,21 @@
           "name": "Лесной страж",
           "sourceSprite": "assets/enemy/guard.png",
           "path": "assets/boss-cards/guard.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "cefcc31fdcbafc48a6090a6cb455950509eb4fc1618f6c50baeb577fc029db3f",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            14,
+            0,
+            355,
+            529
+          ],
+          "bytes": 191500
         },
         {
           "cell": 2,
@@ -31,9 +43,21 @@
           "name": "Хранитель склепа",
           "sourceSprite": "assets/enemy/warden.png",
           "path": "assets/boss-cards/warden.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "0fff6020ef18007943365432a71bdbad90c3a5a8c410a4ff2b2d5cea4e471da0",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            376,
+            0,
+            717,
+            529
+          ],
+          "bytes": 164028
         },
         {
           "cell": 3,
@@ -41,9 +65,21 @@
           "name": "Дракон пепла",
           "sourceSprite": "assets/enemy/dragon.png",
           "path": "assets/boss-cards/dragon.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "17668819627d5908f470f6c2fe4393aebc522b39cd2ba48fcc9fada1f5a2cc04",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            737,
+            0,
+            1078,
+            529
+          ],
+          "bytes": 179124
         },
         {
           "cell": 4,
@@ -51,9 +87,21 @@
           "name": "Сердце корней",
           "sourceSprite": "assets/enemy/rootking.png",
           "path": "assets/boss-cards/rootking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "0cea8fb214a8a70b87cf2f75355807a07d7c2e83c99ffa445c5a549f17ce67b0",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            1099,
+            0,
+            1439,
+            529
+          ],
+          "bytes": 182544
         },
         {
           "cell": 5,
@@ -61,9 +109,21 @@
           "name": "Владыка склепа",
           "sourceSprite": "assets/enemy/cryptlord.png",
           "path": "assets/boss-cards/cryptlord.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "f5e3f7fed413a8052aba6eacf3e1de2e9c41ba25bb7f995473683ac6b464c90b",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            14,
+            543,
+            355,
+            1071
+          ],
+          "bytes": 173334
         },
         {
           "cell": 6,
@@ -71,9 +131,21 @@
           "name": "Владыка пепла",
           "sourceSprite": "assets/enemy/ashlord.png",
           "path": "assets/boss-cards/ashlord.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "2ef098dc42734099bd5257de3febd69f45865286ec1ed634926802b15b92efb9",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            376,
+            543,
+            717,
+            1071
+          ],
+          "bytes": 174390
         },
         {
           "cell": 7,
@@ -81,9 +153,21 @@
           "name": "Безымянный король",
           "sourceSprite": "assets/enemy/nightlord.png",
           "path": "assets/boss-cards/nightlord.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "2ad940af51bf2c9e66eb0411c22f3f8241f5063897810bb5accd562f5fcffcc6",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            737,
+            543,
+            1078,
+            1071
+          ],
+          "bytes": 170984
         },
         {
           "cell": 8,
@@ -91,9 +175,21 @@
           "name": "Вестник пустоты",
           "sourceSprite": "assets/enemy/voidlord.png",
           "path": "assets/boss-cards/voidlord.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_highly_detailed_fantasy_illustration_collage_on.png",
+          "sha256": "8d26e3697a6ccd2fff683f3ac7563b5b67163cf72b7dbffb0786c205ae960714",
+          "sourceSha256": "1968985bba66d759404c3a66884b38668b225eb0094fe3460c3cc1c4371e85d8",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            1099,
+            543,
+            1439,
+            1071
+          ],
+          "bytes": 171712
         }
       ]
     },
@@ -107,9 +203,21 @@
           "name": "Князь тумана",
           "sourceSprite": "assets/enemy/mistking.png",
           "path": "assets/boss-cards/mistking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "d56add8a2d39e9750adf07d9f203fe968927a97f7ada1ccb1717c292e707f4b9",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            13,
+            3,
+            357,
+            542
+          ],
+          "bytes": 122204
         },
         {
           "cell": 2,
@@ -117,9 +225,21 @@
           "name": "Хранитель Затонувшей крепости",
           "sourceSprite": "assets/enemy/mistDungeonBoss.png",
           "path": "assets/boss-cards/mistDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "12cfb53b83055c0e8bff2719b180bf8411f3a6b9061ae03a8c15a18954334b1f",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            372,
+            3,
+            717,
+            542
+          ],
+          "bytes": 155622
         },
         {
           "cell": 3,
@@ -127,9 +247,21 @@
           "name": "Титан пустоши",
           "sourceSprite": "assets/enemy/ironking.png",
           "path": "assets/boss-cards/ironking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "cb95b8af1c8fbca390c84d832b19fe3cfd25257064f4e7a0bcc4b529aa3096bc",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            732,
+            3,
+            1077,
+            542
+          ],
+          "bytes": 142830
         },
         {
           "cell": 4,
@@ -137,9 +269,21 @@
           "name": "Хранитель Рунной шахты",
           "sourceSprite": "assets/enemy/ironDungeonBoss.png",
           "path": "assets/boss-cards/ironDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "1cf98e50e647cf598712bd2efc28a8b57b6091fa155591f59503db8cde299723",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            1092,
+            3,
+            1436,
+            542
+          ],
+          "bytes": 151934
         },
         {
           "cell": 5,
@@ -147,9 +291,21 @@
           "name": "Владыка зимы",
           "sourceSprite": "assets/enemy/frostking.png",
           "path": "assets/boss-cards/frostking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "ecd9cc19579d066201dac57966607deb466ce069a9ca8b371a097df7fd35fb7b",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            13,
+            542,
+            357,
+            1081
+          ],
+          "bytes": 146032
         },
         {
           "cell": 6,
@@ -157,9 +313,21 @@
           "name": "Хранитель Ледяной обители",
           "sourceSprite": "assets/enemy/frostDungeonBoss.png",
           "path": "assets/boss-cards/frostDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "e3f0b35bcf3c8e6f1adde16ef4eedd6a92492c3f886ad557b2a483ffe391359b",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            372,
+            542,
+            717,
+            1081
+          ],
+          "bytes": 145352
         },
         {
           "cell": 7,
@@ -167,9 +335,21 @@
           "name": "Архонт звёзд",
           "sourceSprite": "assets/enemy/starking.png",
           "path": "assets/boss-cards/starking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "bf2a3236404345079794a8366007bb8c769b56ed2037e62061d2c4c71603a195",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            733,
+            542,
+            1077,
+            1081
+          ],
+          "bytes": 154706
         },
         {
           "cell": 8,
@@ -177,9 +357,21 @@
           "name": "Хранитель Чертога Архонта",
           "sourceSprite": "assets/enemy/starDungeonBoss.png",
           "path": "assets/boss-cards/starDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "EDC7280A-3254-4225-909A-2272110B5A9A.jpeg",
+          "sha256": "781323594d9a31ff4cc6cb9ff7751037bb45a477baf102706135dc5bcfba6f62",
+          "sourceSha256": "0cf63b0144dad4fce01fc3c5ad6855a0b449bcf2a82b816e46405a6d7b8d2dcc",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            1092,
+            542,
+            1436,
+            1081
+          ],
+          "bytes": 146754
         }
       ]
     },
@@ -193,9 +385,21 @@
           "name": "Владыка рассвета",
           "sourceSprite": "assets/enemy/sunking.png",
           "path": "assets/boss-cards/sunking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "dd97ea0bbbf41b4e7ef0fab69a66fd68fffdbdfff89a441e011c410bd911e173",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            21,
+            2,
+            363,
+            507
+          ],
+          "bytes": 146396
         },
         {
           "cell": 2,
@@ -203,9 +407,21 @@
           "name": "Хранитель Золотого храма",
           "sourceSprite": "assets/enemy/sunlandDungeonBoss.png",
           "path": "assets/boss-cards/sunlandDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "051b86e3a270653ca312da5d80fe8cd94eaff4ddb526738e66bd7b30efe87490",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            406,
+            2,
+            747,
+            507
+          ],
+          "bytes": 148678
         },
         {
           "cell": 3,
@@ -213,9 +429,21 @@
           "name": "Стеклянный император",
           "sourceSprite": "assets/enemy/glassking.png",
           "path": "assets/boss-cards/glassking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "648360b41aada770e1013f94c67d7dac9d2b3ca98c6b8c1afcfa0ad235496e3e",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            790,
+            3,
+            1131,
+            507
+          ],
+          "bytes": 154660
         },
         {
           "cell": 4,
@@ -223,9 +451,21 @@
           "name": "Хранитель Хрустального лабиринта",
           "sourceSprite": "assets/enemy/glassDungeonBoss.png",
           "path": "assets/boss-cards/glassDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "94561b5969a73b8e402fef45eb98661919eef3446a878de181831393f5975afc",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            1175,
+            3,
+            1515,
+            507
+          ],
+          "bytes": 155996
         },
         {
           "cell": 5,
@@ -233,9 +473,21 @@
           "name": "Король полнолуния",
           "sourceSprite": "assets/enemy/moonking.png",
           "path": "assets/boss-cards/moonking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "90635b5f745be2fa74c71ef19e2fb6fef67d28fa7582dc94229e4f4b2677f30e",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            21,
+            515,
+            363,
+            1019
+          ],
+          "bytes": 143118
         },
         {
           "cell": 6,
@@ -243,9 +495,21 @@
           "name": "Хранитель Затонувшей луны",
           "sourceSprite": "assets/enemy/moonlandDungeonBoss.png",
           "path": "assets/boss-cards/moonlandDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "2d36fd816a233b1f713bcfd64f31c4d4a799c54fb3135f7e9e282f3f60cc4d25",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            406,
+            515,
+            747,
+            1019
+          ],
+          "bytes": 147478
         },
         {
           "cell": 7,
@@ -253,9 +517,21 @@
           "name": "Владыка небес",
           "sourceSprite": "assets/enemy/celestialking.png",
           "path": "assets/boss-cards/celestialking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "f1f7442c7dc848c8ad93ea1121fbffcd1caca37f7ff692d6c14395f8a7288d41",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            790,
+            515,
+            1131,
+            1020
+          ],
+          "bytes": 147446
         },
         {
           "cell": 8,
@@ -263,9 +539,21 @@
           "name": "Хранитель Врат небес",
           "sourceSprite": "assets/enemy/celestialDungeonBoss.png",
           "path": "assets/boss-cards/celestialDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "C232CA37-0C58-4F03-8BCC-E8C55B8B04A6.jpeg",
+          "sha256": "b9ac811c690a848c70271d6792e2bef2de8da7e94bf05560f95ef538bdfe6199",
+          "sourceSha256": "806a32112d86d8c02347177c726990d3f6d4cb00d5d276a5fc87563da3be25bf",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "cropBox": [
+            1175,
+            516,
+            1515,
+            1020
+          ],
+          "bytes": 160876
         }
       ]
     },
@@ -279,9 +567,21 @@
           "name": "Архонт бездны",
           "sourceSprite": "assets/enemy/abyssking.png",
           "path": "assets/boss-cards/abyssking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "3bd7326bff5f5609f2c163fc0c6631c79600c6008cec98db29ad1b80d73c7812",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            15,
+            7,
+            348,
+            534
+          ],
+          "bytes": 167578
         },
         {
           "cell": 2,
@@ -289,9 +589,21 @@
           "name": "Хранитель Чертога глубин",
           "sourceSprite": "assets/enemy/abysslandDungeonBoss.png",
           "path": "assets/boss-cards/abysslandDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "78fe4b8e7acdfbbb7e2ca9bd6d6509267f167ac0460272868fe7824f09ebe377",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            377,
+            7,
+            710,
+            535
+          ],
+          "bytes": 166050
         },
         {
           "cell": 3,
@@ -299,9 +611,21 @@
           "name": "Повелитель пустоты",
           "sourceSprite": "assets/enemy/voidking.png",
           "path": "assets/boss-cards/voidking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "74a8e8ba4488e16a7cbb29b7ae91de26786114dbdec144c3a504929fd329ec14",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            739,
+            7,
+            1072,
+            534
+          ],
+          "bytes": 167986
         },
         {
           "cell": 4,
@@ -309,9 +633,21 @@
           "name": "Хранитель Печати пустоты",
           "sourceSprite": "assets/enemy/voidlandDungeonBoss.png",
           "path": "assets/boss-cards/voidlandDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "dce1dd44f5c59b9cc659e91ca489555622ef83d39d3e6fc4be731dadd8479011",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            1101,
+            7,
+            1434,
+            535
+          ],
+          "bytes": 165804
         },
         {
           "cell": 5,
@@ -319,9 +655,21 @@
           "name": "Владыка вечности",
           "sourceSprite": "assets/enemy/eternalking.png",
           "path": "assets/boss-cards/eternalking.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "fd4b1469ba414594d8a0ec115af9057494b2c37e39c187c0d50b5aa670953285",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            15,
+            550,
+            348,
+            1078
+          ],
+          "bytes": 171016
         },
         {
           "cell": 6,
@@ -329,9 +677,21 @@
           "name": "Хранитель Престола вечности",
           "sourceSprite": "assets/enemy/eternalDungeonBoss.png",
           "path": "assets/boss-cards/eternalDungeonBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "a7e4668d7fa7d23481feea92555c8f1feddaa0e97532fe211f29f8547eae6feb",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            377,
+            550,
+            710,
+            1078
+          ],
+          "bytes": 168474
         },
         {
           "cell": 7,
@@ -339,9 +699,21 @@
           "name": "Владыка Скрытой печати пустоты",
           "sourceSprite": "assets/enemy/hiddenVoidBoss.png",
           "path": "assets/boss-cards/hiddenVoidBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "90005c677027e0e094cb1758b18cd85e218aa5fcb455d1dd14e23f86584ace18",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            739,
+            550,
+            1072,
+            1078
+          ],
+          "bytes": 170680
         },
         {
           "cell": 8,
@@ -349,11 +721,26 @@
           "name": "Владыка Испытания вечности",
           "sourceSprite": "assets/enemy/eternalTrialBoss.png",
           "path": "assets/boss-cards/eternalTrialBoss.webp",
-          "status": "pending",
-          "sourceAtlas": null,
-          "sha256": null
+          "status": "approved",
+          "sourceAtlas": "a_detailed_fantasy_illustration_an_epic_dark_purp.png",
+          "sha256": "16763b1ed7663f637f7ce2c138456bca4bd0046685c8470bc084ec614eb61e46",
+          "sourceSha256": "d41b02bc301ab0501085e56e26e8df85a5db03610c37a8294049a0622639c19d",
+          "sourceSize": [
+            1448,
+            1086
+          ],
+          "cropBox": [
+            1101,
+            550,
+            1434,
+            1078
+          ],
+          "bytes": 176010
         }
       ]
     }
-  ]
+  ],
+  "acceptanceRun": "48855314607",
+  "priorAcceptanceRun": "48854210491",
+  "runtimeCache": "62132fd25e5a34e6"
 }

@@ -186,7 +186,7 @@ async function pwa(origin){
   const start=async v=>{const p=observePwa(await ctx.newPage());await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    assert.equal(versions.base,isBossCollection?'V0.16.2':isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isBossCollection?'V0.17':isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix||isBossCollection?693:678);assert.equal(counts.candidate,isCity?693:678);
+    assert.equal(versions.base,isBossCollection?'V0.16.2':isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isBossCollection?'V0.17':isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix||isBossCollection?693:678);assert.equal(counts.candidate,isBossCollection?725:isCity?693:678);
     const sameSave=true,name=JSON.parse(clean).name;
     await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
@@ -224,9 +224,11 @@ async function pwa(origin){
       const manifest=JSON.parse(fs.readFileSync('design/battle-backgrounds/background_manifest.json','utf8')),heroes=JSON.parse(fs.readFileSync('design/hero-art/hero_manifest.json','utf8'));
       return [...manifest.assets.map(x=>x.path),...heroes.heroes.flatMap(x=>[x.sprite.path,x.portrait.path])];
     })();
-    assert.equal(assets.length,isCity?15:70);
+    if(isBossCollection)assets.push(...Object.keys(C.bossCards).map(id=>'assets/boss-cards/'+id+'.webp'));
+    assert.equal(assets.length,isBossCollection?47:isCity?15:70);
     const decoded=await p.evaluate(async paths=>await Promise.all(paths.map(async src=>{const im=new Image();im.src=src;await im.decode();return [src,im.naturalWidth,im.naturalHeight]})),assets);
     assert(decoded.every(x=>x[1]>0&&x[2]>0));
+    if(isBossCollection){const cards=decoded.filter(x=>x[0].startsWith('assets/boss-cards/'));assert.equal(cards.length,32);assert(cards.every(x=>x[1]===256&&x[2]===384));}
     if(isCity){
       await click(p,'world:city');await p.locator('.city-hub').waitFor();
       assert.equal(await p.evaluate(()=>s.questState.q1.status),'claimed');

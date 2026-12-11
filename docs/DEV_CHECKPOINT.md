@@ -362,3 +362,6 @@ CI 48843798187 окончательно SUCCESS в Chromium и WebKit, вклю�
 
 ### V0.17 — BOSS.ART.2 DEV-2 targeted WebKit retry
 CI 48854210491: exact approved archive imported; registry 32/32 PASS; 725 cached resources, 53 850 600 bytes, suffix 62132fd25e5a34e6; gameplay engine unchanged. Catalog 320/393/430 PASS in Chromium and WebKit, all 32 card detail and set assets verified; Chromium upgrade, save and cold offline PASS. WebKit migration, rank, 47 newly checked graphics and offline navigation passed, but final pageerror check reported /127.0.0.1:<port>/sw.js due to access control checks after origin was intentionally blocked. Final commit skipped. Retest separates only exact same-origin worker network diagnostic in WebKit while origin blocked, requires matching blocked /sw.js request if observed, still rejects all other pageerrors, checks exact offline launcher count and active controller. Runtime cache suffix must match prior CI. Targeted retry pending. No main changes. No RC1 claim before success.
+
+### V0.17 — BOSS.ART.2 DEV-2
+All 32 owner-approved WebP cards integrated. Cache 725, suffix 62132fd25e5a34e6. Catalog Chromium/WebKit and Chromium PWA PASS in CI 48854210491; targeted WebKit PWA PASS in CI 48855314607. Game engine unchanged. V0.17 RC1 technical candidate; no main publication. Physical iPhone visual acceptance remains.
