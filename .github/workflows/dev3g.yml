@@ -1,0 +1,22 @@
+name: DEV-3g summoner identity targeted candidates
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev3g-*.cjs','.github/workflows/dev3g.yml']
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [S1, S2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/dev3g-test.cjs ${{ matrix.variant }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev3g-${{ matrix.variant }}
+          path: dev3g-${{ matrix.variant }}.json
