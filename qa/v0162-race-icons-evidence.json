@@ -1,0 +1,16 @@
+{
+  "stage": "RACE.UI.2 DEV-1",
+  "base": "d248c6f8db5bdc96053d95f1c1f63778b564a24d",
+  "runtime": "61c103d79d318ca079ec0146bb2f0d2dfc2ef77e",
+  "branch": "dev/v0162-race-icons",
+  "local": {
+    "coreByteExact": true,
+    "inlineSyntax": "PASS",
+    "qaSyntax": "PASS",
+    "baseCacheHashVerified": true,
+    "entries": 693,
+    "cacheSuffix": "16985cd21de99e9f"
+  },
+  "browser": "PENDING",
+  "published": false
+}

@@ -1,7 +1,7 @@
 name: V0.16 City acceptance
 on:
   push:
-    branches: [dev/v016-heroes-and-legends, dev/v0161-city-details]
+    branches: [dev/v016-heroes-and-legends, dev/v0161-city-details, dev/v0162-race-icons]
     paths:
       - .github/workflows/v016-city.yml
       - summoners-v010c-demo.html
@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.ref == 'refs/heads/dev/v016-heroes-and-legends' || github.ref == 'refs/heads/dev/v0161-city-details'
+    if: github.ref == 'refs/heads/dev/v016-heroes-and-legends' || github.ref == 'refs/heads/dev/v0161-city-details' || github.ref == 'refs/heads/dev/v0162-race-icons'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
@@ -29,7 +29,9 @@ jobs:
           node-version: '24'
       - name: Confirm cache and migration
         run: |
-          if [ "$GITHUB_REF_NAME" = 'dev/v0161-city-details' ]; then
+          if [ "$GITHUB_REF_NAME" = 'dev/v0162-race-icons' ]; then
+            git worktree add --detach ../summoners-v0151-base d248c6f8db5bdc96053d95f1c1f63778b564a24d
+          elif [ "$GITHUB_REF_NAME" = 'dev/v0161-city-details' ]; then
             git worktree add --detach ../summoners-v0151-base 9e402cf60faa220564b8813fc02e40acfdf973fd
           else
             git worktree add --detach ../summoners-v0151-base c28ff4396957d286f942b9f5f633ad8824405037

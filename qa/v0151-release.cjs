@@ -14,7 +14,8 @@ const A = loadEngine(fs.readFileSync(path.join(base,GAME)));
 const clean = JSON.stringify(A.load(JSON.stringify(fixture(A,'summoner','beast','wild',0))));
 const versions = Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1]]));
 const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]).length]));
-const isHotfix=versions.candidate==='V0.16.1';
+const isRaceIcons=versions.candidate==='V0.16.2';
+const isHotfix=versions.candidate==='V0.16.1'||isRaceIcons;
 const isCity=versions.candidate==='V0.16'||isHotfix;
 const out = path.resolve(process.env.QA_OUT || 'qa-output', isCity?'v016':'v0151-release');
 const engine = process.argv[2] || 'webkit';
@@ -173,7 +174,7 @@ async function pwa(origin){
   const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    assert.equal(versions.base,isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix?693:678);assert.equal(counts.candidate,isCity?693:678);
+    assert.equal(versions.base,isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix?693:678);assert.equal(counts.candidate,isCity?693:678);
     const sameSave=true,name=JSON.parse(clean).name;
     await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);

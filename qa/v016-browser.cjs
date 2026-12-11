@@ -58,7 +58,7 @@ async function setup(p,url){
      assert.equal(await p.locator('input[name=race]:checked').inputValue(),race);
      assert.equal(await p.locator('.race-detail:visible').count(),1);
      assert.equal(await p.locator('.race-detail:visible').getAttribute('data-race'),race);
-     const loaded=await card.locator('img').evaluate(async image=>{await image.decode();return image.naturalWidth>0&&image.getAttribute('src').endsWith('.webp');});
+     const loaded=await card.locator('img').evaluate(async (image,race)=>{await image.decode();const expected={shadow:['moon','#b7a1db'],dawn:['sun','#e2c17c'],wild:['leaf','#87b18c']}[race];const svg=decodeURIComponent(image.getAttribute('src').split(',').slice(1).join(','));return image.naturalWidth>0&&image.getAttribute('src').startsWith('data:image/svg+xml,')&&svg.includes(ART_PATHS[expected[0]])&&svg.includes(expected[1]);},race);
      assert(loaded,'Race asset '+race);
      assert(await card.evaluate(e=>e.getBoundingClientRect().height)>=44);
      await assertFit(p);
