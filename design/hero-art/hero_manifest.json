@@ -1,0 +1,710 @@
+{
+  "stage": "BATTLE.SCENE.3",
+  "originals": [
+    {
+      "path": "originals/Атлас героев тёмного фэнтези(4).png",
+      "sha256": "385980d032fdc7a1f9c17262e0c80b5ae3a692a08f2185d8d82eab685b19ad13",
+      "bytes": 2055632,
+      "dimensions": [
+        1312,
+        1199
+      ]
+    },
+    {
+      "path": "originals/Атлас пяти магов в фэнтези-стиле(1).png",
+      "sha256": "d328687781bb130fd74bd6439f9f2b6b0c60ad8ee1469f304b45609a5df37783",
+      "bytes": 2909973,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "originals/Пятеро магов тёмного фэнтези(1).png",
+      "sha256": "8ee5a8306fc6cc5f8e519eb84d5c5551f823353d1f705eaf12a700d47c7ae4a8",
+      "bytes": 2376366,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "originals/Пять воинов на прозрачном фоне(1).png",
+      "sha256": "a2a3e15f34c645ce85cfac1443982ddbbc5cc9b2476b75deaa9e11149540ca7c",
+      "bytes": 2439456,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "heroes": [
+    {
+      "id": "seeker",
+      "source": "Атлас героев тёмного фэнтези(4).png",
+      "source_bounds": [
+        139,
+        9,
+        506,
+        562
+      ],
+      "portrait_crop": [
+        221,
+        16,
+        479,
+        274
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/seeker.webp",
+        "bytes": 155812,
+        "sha256": "5d9cf7c1ea08e737e7a01184555587e896f9140fec6261aa1944e4a6e5334cb2",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/seeker.webp",
+        "bytes": 58264,
+        "sha256": "6bc5f5bede1f1503ff9ea8a8b57bda0a73de5d193eebcbc9e2c09f680f49a44f",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "warrior",
+      "source": "Атлас героев тёмного фэнтези(4).png",
+      "source_bounds": [
+        699,
+        8,
+        1198,
+        562
+      ],
+      "portrait_crop": [
+        841,
+        16,
+        1099,
+        274
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/warrior.webp",
+        "bytes": 186796,
+        "sha256": "40a1b7f7ca04f83ae965af9b38512ef77e09cf84ff14f21a777c6a935dcaf96f",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/warrior.webp",
+        "bytes": 60634,
+        "sha256": "8c52d78668ca0fa5dd97e73308402d25f336a77d2dd7080e8570b9c4eb5c1417",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "mage",
+      "source": "Атлас героев тёмного фэнтези(4).png",
+      "source_bounds": [
+        114,
+        570,
+        590,
+        1162
+      ],
+      "portrait_crop": [
+        221,
+        583,
+        479,
+        841
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/mage.webp",
+        "bytes": 217402,
+        "sha256": "34b68c88dc192cc8877776cb73b204a79f55f65a503bcfa3fb7a250f3dbf5606",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/mage.webp",
+        "bytes": 63674,
+        "sha256": "28813d86ad6ca370529cb05ea99116ed621cef2bf9c5843f4921760210a21b6f",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "summoner",
+      "source": "Атлас героев тёмного фэнтези(4).png",
+      "source_bounds": [
+        699,
+        570,
+        1246,
+        1169
+      ],
+      "portrait_crop": [
+        836,
+        593,
+        1094,
+        851
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/summoner.webp",
+        "bytes": 251892,
+        "sha256": "976fbb956b4dd34572d63030667fee6acdf7abf5c50b80a944cbfe5a93803b53",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/summoner.webp",
+        "bytes": 69048,
+        "sha256": "b04505a879d05bc6c038fd081eac4a34bcf93a1f75f59384a299d1ff12627a36",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "chaos",
+      "source": "Атлас пяти магов в фэнтези-стиле(1).png",
+      "source_bounds": [
+        72,
+        9,
+        492,
+        495
+      ],
+      "portrait_crop": [
+        194,
+        20,
+        426,
+        253
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/chaos.webp",
+        "bytes": 251422,
+        "sha256": "8f8e508d940bd8337970dfa3d9d5ecec25ee2c20cbd572a7368f0d66d0832654",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/chaos.webp",
+        "bytes": 68368,
+        "sha256": "5abec6b9a974d06448a0ebfe01b9b6acf385a2abd5d1c16d4c2787d35341dabe",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "oracle",
+      "source": "Атлас пяти магов в фэнтези-стиле(1).png",
+      "source_bounds": [
+        550,
+        0,
+        972,
+        497
+      ],
+      "portrait_crop": [
+        680,
+        17,
+        920,
+        256
+      ],
+      "source_edge_contact": true,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/oracle.webp",
+        "bytes": 282350,
+        "sha256": "5bc5f62a7d42d7b89e6d8e95c8ce2326318dde0da50d29327d84f36b961b5526",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/oracle.webp",
+        "bytes": 74616,
+        "sha256": "eb234ea46c905ef12d530f97b96f5332d03a0dfd8351535f73b3a62b1fc3c805",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "pyro",
+      "source": "Атлас пяти магов в фэнтези-стиле(1).png",
+      "source_bounds": [
+        1052,
+        6,
+        1469,
+        494
+      ],
+      "portrait_crop": [
+        1168,
+        18,
+        1402,
+        252
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/pyro.webp",
+        "bytes": 256886,
+        "sha256": "4a03240d968f1951f0bee656dbfacd8512446653b058c69c3f1c71678e20f7ea",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/pyro.webp",
+        "bytes": 71954,
+        "sha256": "6bef2b82e37b56edcca1f9b69aff7d7d2c610746c908c65da18b0c952aedc2e7",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "frostseer",
+      "source": "Атлас пяти магов в фэнтези-стиле(1).png",
+      "source_bounds": [
+        54,
+        494,
+        495,
+        1024
+      ],
+      "portrait_crop": [
+        158,
+        501,
+        412,
+        755
+      ],
+      "source_edge_contact": true,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/frostseer.webp",
+        "bytes": 258478,
+        "sha256": "d6a2d7246d442a0efe4327dd6212e8478081701685cb31b859ccc673ea1686a3",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/frostseer.webp",
+        "bytes": 71046,
+        "sha256": "0e166868648d620f14333e7cb857a0cafe30c5840d9093ef2ef9c220f65159d9",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "bloodsage",
+      "source": "Атлас пяти магов в фэнтези-стиле(1).png",
+      "source_bounds": [
+        552,
+        495,
+        976,
+        1024
+      ],
+      "portrait_crop": [
+        673,
+        509,
+        927,
+        763
+      ],
+      "source_edge_contact": true,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/bloodsage.webp",
+        "bytes": 250120,
+        "sha256": "df4b10e6c3e732b034374d7ff8a1caa9a47891aa82dc38cd25e54474a49859ea",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/bloodsage.webp",
+        "bytes": 71022,
+        "sha256": "862cddad48e865d0e3a8100694b5e84c7dc2675b2373fdd4e846c5f438363088",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "beast",
+      "source": "Пятеро магов тёмного фэнтези(1).png",
+      "source_bounds": [
+        98,
+        3,
+        516,
+        506
+      ],
+      "portrait_crop": [
+        230,
+        27,
+        470,
+        268
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/beast.webp",
+        "bytes": 241518,
+        "sha256": "0348fd45fb8d1506db5874ea8976968455e9e45647b16c5106f9d3f8e85ec46b",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/beast.webp",
+        "bytes": 67430,
+        "sha256": "fb3d72c9ab20949d1f9a592c8af26463770f64974fd3fe75c21319304dbd4f8d",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "spirit",
+      "source": "Пятеро магов тёмного фэнтези(1).png",
+      "source_bounds": [
+        565,
+        4,
+        979,
+        508
+      ],
+      "portrait_crop": [
+        679,
+        32,
+        921,
+        274
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/spirit.webp",
+        "bytes": 241130,
+        "sha256": "e9fc60e8e330b0a481a536ce87497cd31151ba2191e5d678a0608ed63e83728e",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/spirit.webp",
+        "bytes": 68826,
+        "sha256": "7b481fec8f56d9dd286fd69d51a5ae32f049f17f0da668f24f0daef14c28c959",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "dragonmaster",
+      "source": "Пятеро магов тёмного фэнтези(1).png",
+      "source_bounds": [
+        1044,
+        4,
+        1500,
+        506
+      ],
+      "portrait_crop": [
+        1160,
+        27,
+        1400,
+        268
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/dragonmaster.webp",
+        "bytes": 282402,
+        "sha256": "3b106c09fd48cc42cf30355872f9c5ebcd446cc8e2d24a2be74079eefb216719",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/dragonmaster.webp",
+        "bytes": 73648,
+        "sha256": "c328fdb4152d3ff5fd9319e3bb365d507fcc95325d4b45a0e74cc976b54281e4",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "wardenpet",
+      "source": "Пятеро магов тёмного фэнтези(1).png",
+      "source_bounds": [
+        107,
+        506,
+        527,
+        992
+      ],
+      "portrait_crop": [
+        228,
+        528,
+        462,
+        761
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/wardenpet.webp",
+        "bytes": 254854,
+        "sha256": "7348894360e9c4b64b94ca28476f55488d0b0a90581427039bd2f7c69f407632",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/wardenpet.webp",
+        "bytes": 64442,
+        "sha256": "0e003afe50967f21621fdc4b9b6bb9f773ed35fc1182a9d3be83bb41e7e4d435",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "soulbinder",
+      "source": "Пятеро магов тёмного фэнтези(1).png",
+      "source_bounds": [
+        581,
+        513,
+        984,
+        992
+      ],
+      "portrait_crop": [
+        700,
+        529,
+        930,
+        759
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/soulbinder.webp",
+        "bytes": 244948,
+        "sha256": "f7216f34e5957e7e0b6117f6a76d99fd31850cf8c13199eea14565cbb584002f",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/soulbinder.webp",
+        "bytes": 62736,
+        "sha256": "f36469dade68d2d1135a7267467b821d64cb7d7d715bbe17b505271ecaa00e77",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "guardian",
+      "source": "Пять воинов на прозрачном фоне(1).png",
+      "source_bounds": [
+        38,
+        0,
+        460,
+        481
+      ],
+      "portrait_crop": [
+        190,
+        8,
+        420,
+        239
+      ],
+      "source_edge_contact": true,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/guardian.webp",
+        "bytes": 246048,
+        "sha256": "4461d510d9c9cb336ae1c8bb1f5a2a2e6f6aff0b8f2e1e6737c9ab78f6f6e39b",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/guardian.webp",
+        "bytes": 63330,
+        "sha256": "bded27b076b3c53327ac56ce2f0a1c2e3002b6785b59f74fe67ee1aea6d30c85",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "ravager",
+      "source": "Пять воинов на прозрачном фоне(1).png",
+      "source_bounds": [
+        525,
+        9,
+        1000,
+        482
+      ],
+      "portrait_crop": [
+        702,
+        20,
+        928,
+        247
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/ravager.webp",
+        "bytes": 239810,
+        "sha256": "02d6ffd5a0c6cd10d2691ec2f73e6ff557cb7042166d6a3cfc4a935297e01f32",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/ravager.webp",
+        "bytes": 67944,
+        "sha256": "b4fb7db5e8d01eded9a3b9e99da826ea4cdc77e4eb709bfa267369d7c72140ae",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "assassin",
+      "source": "Пять воинов на прозрачном фоне(1).png",
+      "source_bounds": [
+        1076,
+        8,
+        1472,
+        483
+      ],
+      "portrait_crop": [
+        1216,
+        19,
+        1444,
+        247
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/assassin.webp",
+        "bytes": 170988,
+        "sha256": "4953a411c4e0a95764e7d50c76ac752b519cb1f97000400e5dff2cd67035fda5",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/assassin.webp",
+        "bytes": 50842,
+        "sha256": "cef6ebedbfb93751319f769f8083087582d36f03ccb64028e8057549c536ff90",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "templar",
+      "source": "Пять воинов на прозрачном фоне(1).png",
+      "source_bounds": [
+        34,
+        478,
+        493,
+        1007
+      ],
+      "portrait_crop": [
+        161,
+        501,
+        415,
+        755
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/templar.webp",
+        "bytes": 234320,
+        "sha256": "314affd443abe1e713d22bcbb8bfef2bce96818b68e517b8a8327cf3d2e8f8a0",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/templar.webp",
+        "bytes": 72726,
+        "sha256": "bd82b5848c6a123d35c683f780cac038c8a6054a0502e23e992da0bbbcf0bd71",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    },
+    {
+      "id": "ranger",
+      "source": "Пять воинов на прозрачном фоне(1).png",
+      "source_bounds": [
+        556,
+        511,
+        991,
+        1010
+      ],
+      "portrait_crop": [
+        700,
+        526,
+        940,
+        766
+      ],
+      "source_edge_contact": false,
+      "sprite": {
+        "path": "assets/battle-scene/heroes/ranger.webp",
+        "bytes": 211872,
+        "sha256": "07d6a0090d6f353ba6810374a8336dc60afd865cff84f91513f4733ef2b217c5",
+        "dimensions": [
+          448,
+          480
+        ]
+      },
+      "portrait": {
+        "path": "assets/battle-scene/portraits/ranger.webp",
+        "bytes": 67088,
+        "sha256": "270448ba73347bb828dc70f923d7a4a40b166edb32e80193835f23ad72604491",
+        "dimensions": [
+          192,
+          192
+        ]
+      }
+    }
+  ],
+  "total_runtime_bytes": 5746686,
+  "note": "Source art unchanged. Alpha cleanup is conservative; source edge contact cannot be restored by export."
+}
