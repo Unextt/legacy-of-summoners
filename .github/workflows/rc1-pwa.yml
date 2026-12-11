@@ -26,7 +26,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - if: matrix.engine == 'chromium'
+        run: npx playwright install chromium
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
       - run: node qa/rc1-pwa.cjs ${{ matrix.engine }} ${{ matrix.kind }}
       - uses: actions/upload-artifact@v4
         if: always()
