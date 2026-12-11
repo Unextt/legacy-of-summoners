@@ -1,0 +1,26 @@
+name: INTEGRATION.1 cold offline reopen only
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/integration1-offline.cjs','.github/workflows/integration1-offline.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/integration1-build.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps webkit
+      - run: node qa/integration1-offline.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration1-offline
+          path: qa-output/integration1-offline.json
+          retention-days: 14
