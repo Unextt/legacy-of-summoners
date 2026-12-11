@@ -19,7 +19,8 @@ jobs:
         with:
           node-version: '22'
       - run: node qa/integration1b-build.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      # WebKit r2328 fixed disk-backed Cache Storage in persistent contexts.
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install webkit
       - run: node qa/rc1-pwa.cjs webkit ${{ matrix.kind }}
       - uses: actions/upload-artifact@v4
