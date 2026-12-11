@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{if(blocked){requests++;req.socket.des
  res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('cache-control','no-store');res.end(fs.readFileSync(f));
 }catch{res.writeHead(404).end();}});
 const opt=(width,height)=>({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width,height},serviceWorkers:'allow'});
-const rows=[];
+const rows=[],phase=process.argv[3]||'all';
 async function imageReady(p,selector){await p.waitForFunction(sel=>{const a=[...document.querySelectorAll(sel)];return a.length>0&&a.every(im=>im.complete&&im.naturalWidth>0&&im.getAttribute('src').startsWith('assets/'));},selector);return p.locator(selector).evaluateAll(xs=>xs.map(x=>({src:x.getAttribute('src'),width:x.naturalWidth,height:x.naturalHeight})));}
 async function setup(p,profession,target){
  const state=hero(G,target==='eternalking'?150:72,profession,'dawn','major');
@@ -27,6 +27,7 @@ async function setup(p,profession,target){
 const warrior=['warrior','guardian'],summoner=['summoner','beast'];
 (async()=>{let browser,ctx;try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ if(phase!=='pwa'){
  browser=await type.launch();
  for(const [width,height] of [[320,568],[393,852],[393,725],[430,932]]){
   ctx=await browser.newContext(opt(width,height));await ctx.addInitScript(()=>{window.setInterval=()=>0;});
@@ -45,12 +46,27 @@ const warrior=['warrior','guardian'],summoner=['summoner','beast'];
   if(width===393&&height===852)await p.screenshot({path:path.join(out,'summoner-fallback-boss.png'),animations:'disabled',fullPage:true});
   assert.deepEqual(errors,[]);rows.push({width,height,geometry,images,pause:'PASS',fallback:'PASS'});await ctx.close();ctx=null;
  }
+ console.log(JSON.stringify({status:'UI PASS',engine,rows}));
+ fs.writeFileSync(path.join(out,'ui-report.json'),JSON.stringify({status:'UI PASS',base:BASE,engine,rows},null,2));
+ await browser.close();browser=null;
+ }
+ if(phase==='ui')return;
  // Install actual worker and check cached pilot with a blocked origin; no changes to save schema.
- ctx=await browser.newContext(opt(393,852));const p=await ctx.newPage();
- await p.goto(origin+'/');await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).length===1,{},{timeout:90000});
+ const profile=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'battle-scene-'));
+ const launch=async()=>{ctx=await type.launchPersistentContext(profile,opt(393,852));await ctx.addInitScript(()=>{window.setInterval=()=>0;});};
+ await launch();const p=await ctx.newPage();
+ await p.goto(origin+'/');
+ const readCache=page=>page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys();return {controlled:navigator.serviceWorker.controller?.state,waiting:reg?.waiting?.state,installing:reg?.installing?.state,caches:await Promise.all(names.map(async name=>[name,(await (await caches.open(name)).keys()).length]))};});
+ const ready=async page=>{let got;const deadline=Date.now()+90000;while(Date.now()<deadline){got=await readCache(page);if(got.controlled==='activated'&&!got.waiting&&!got.installing&&got.caches.length===1&&got.caches[0][0].endsWith('a761fdd849da02f4')&&got.caches[0][1]===608)return got;await new Promise(r=>setTimeout(r,200));}throw Error('offline cache not ready '+JSON.stringify(got));};
+ await ready(p);
  const cache=await p.evaluate(async()=>{const name=(await caches.keys())[0],c=await caches.open(name),keys=await c.keys();return {name,entries:keys.length,pilot:!!await c.match(new URL('assets/battle-scene/pilot-warrior.webp',location.href))};});
  assert.equal(cache.entries,608);assert(cache.pilot);
+ const saved=JSON.stringify(G.fresh('Scene Offline','dawn'));
+ await p.evaluate(bytes=>localStorage.setItem('legacy-summoners-v014',bytes),saved);
+ await ctx.close();ctx=null;
  blocked=true;const net=await new Promise(r=>http.get(origin+'/network-probe',()=>r(false)).on('error',()=>r(true)));assert(net);
- const offline=await ctx.newPage();await offline.goto(origin+'/'+GAME);await setup(offline,warrior,'cryptguard');await imageReady(offline,'.scene-pilot .scene-backdrop img,.scene-pilot .battle-portrait img');assert(requests>0);
+ await launch();const offline=await ctx.newPage();await offline.goto(origin+'/');await ready(offline);await offline.getByRole('link',{name:'Войти в игру'}).click();await offline.waitForFunction(()=>s?.name==='Scene Offline');assert.equal(await offline.evaluate(()=>JSON.parse(localStorage.getItem('legacy-summoners-v014')).name),'Scene Offline');
+ await setup(offline,warrior,'cryptguard');await imageReady(offline,'.scene-pilot .scene-backdrop img,.scene-pilot .battle-portrait img');assert(requests>0);
+ await ctx.close();ctx=null;fs.rmSync(profile,{recursive:true,force:true});
  console.log(JSON.stringify({status:'PASS',engine,cache,rows,blockedRequests:requests}));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status:'PASS',base:BASE,engine,cache,rows,blockedRequests:requests},null,2));
 }finally{blocked=false;if(ctx)await ctx.close();if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
