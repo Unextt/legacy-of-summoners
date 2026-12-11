@@ -47,7 +47,7 @@ const root=process.cwd(),server=http.createServer((req,res)=>{try{
   assert(await p.locator('button[data-act="potion"]').isDisabled());assert(await p.locator('button[data-act="retreat"]').isDisabled());
   await p.evaluate(()=>{act('potion');act('retreat');act('petcast');restoreOffline(true);render();});assert.deepEqual(await snapshot(),frozen);
   await p.locator('button[data-act="infoOpen:autoskills"]').click();await p.waitForTimeout(650);assert.deepEqual(await snapshot(),frozen);
-  await p.locator('button[data-act="infoClose"]').first().click();assert(await p.locator('.echo-pause').isVisible());
+  await p.locator('.info-sheet button.info-close[data-act="infoClose"]').click();assert(await p.locator('.echo-pause').isVisible());
   await p.locator('.echo-battle-menu button[data-act="tab:settings"]').click();await p.waitForTimeout(700);assert.deepEqual(await snapshot(),frozen);
   await p.locator('button[data-act="tab:hunt"]').first().click();assert(await p.locator('.echo-pause').isVisible());
   await p.locator('button[data-act="echoBattleOptions"]').click();
