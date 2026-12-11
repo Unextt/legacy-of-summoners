@@ -2,10 +2,13 @@ name: V0.17.1 collection frames import
 on:
   push:
     branches: [dev/v0171-collection-frames]
-    paths: ['V0171_FRAME_IMPORT.zip']
+    paths: ['V0171_FRAME_IMPORT.zip', 'qa/v0171-frames.cjs', 'qa/import-v0171-frames.py', 'qa/v0171-frame-browser.cjs', 'design/collection-frames/frames.css', '.github/workflows/v0171-collection-frames.yml']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: v0171-collection-frames
+  cancel-in-progress: false
 jobs:
   import:
     if: github.ref == 'refs/heads/dev/v0171-collection-frames'
@@ -20,18 +23,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Preflight actual source and imports
+        run: |
+          python3 -m py_compile qa/import-v0171-frames.py
+          node --check qa/v0171-frame-browser.cjs
+          node qa/v0171-frames.cjs --preflight
       - name: Import and static validation
+        if: hashFiles('V0171_FRAME_IMPORT.zip') != ''
         run: |
           test "$(git branch --show-current)" = "dev/v0171-collection-frames"
           python3 -m pip install --user Pillow
           python3 qa/import-v0171-frames.py V0171_FRAME_IMPORT.zip
           node qa/v0171-frames.cjs
+          node qa/r14-cache.cjs
           git diff --check
       - name: Install browser engines
+        if: hashFiles('V0171_FRAME_IMPORT.zip') != ''
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
           npx playwright install --with-deps chromium webkit
       - name: Browser acceptance
+        if: hashFiles('V0171_FRAME_IMPORT.zip') != ''
         run: |
           node qa/v0171-frame-browser.cjs chromium
           node qa/v0171-frame-browser.cjs webkit
@@ -43,13 +55,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Save accepted candidate only to DEV
+        if: hashFiles('V0171_FRAME_IMPORT.zip') != ''
         run: |
           test "$(git branch --show-current)" = "dev/v0171-collection-frames"
           printf '\n### V0.17.1 collection frames RC — CI %s\n12 frames, 24 derived E1 cards, static/cache and browser acceptance passed. Game core unchanged. No main publication. Physical iPhone visual review remains.\n' "$GITHUB_RUN_ID" >> docs/DEV_CHECKPOINT.md
           printf '\n### V0.17.1 collection frames RC — CI %s\nUI-only: new item and pet frames, rarity glow/reveal, unchanged core, PWA manifest regenerated. Technical candidate, owner visual approval required.\n' "$GITHUB_RUN_ID" >> ROADMAP_R12_R15.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/collection-frames qa/v0171-frame-export.json qa/v0171-frame-static.json summoners-v010c-demo.html r10e-assets.js sw.js index.html pwa.js docs/DEV_CHECKPOINT.md ROADMAP_R12_R15.md
+          git add assets/collection-frames qa/v0171-frame-export.json qa/v0171-frame-static.json summoners-v010c-demo.html r10e-assets.js sw.js index.html pwa.js manifest.webmanifest docs/DEV_CHECKPOINT.md ROADMAP_R12_R15.md
           git rm V0171_FRAME_IMPORT.zip
           git commit -m "feat: integrate accepted collection frames and card effects"
           git push origin HEAD:refs/heads/dev/v0171-collection-frames

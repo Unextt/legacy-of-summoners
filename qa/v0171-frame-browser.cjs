@@ -25,8 +25,9 @@ const server=http.createServer((req,res)=>{
   const layout=()=>page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));
   let g=await layout();assert(g.scroll<=g.w+1,JSON.stringify(g));
   assert(await page.locator('.inv-cell[class*="inv-q"]').count()>0);
-  for(let i=0;i<6;i++)assert(await page.locator('.inv-cell.inv-q'+i).count()>0,'rarity '+i);
-  assert(await page.locator('.inv-cell.inv-q5').first().evaluate(e=>getComputedStyle(e,'::after').backgroundImage.includes('item-6.webp')));
+  for(let i=0;i<6;i++){const cells=page.locator('.inv-cell.inv-q'+i);assert(await cells.count()>0,'rarity '+i);assert(await cells.first().evaluate((e,rank)=>getComputedStyle(e,'::after').backgroundImage.includes('item-'+rank+'.webp'),i+1));}
+  await page.evaluate(async()=>{for(const i of document.querySelectorAll('.inv-cell img.item-frame-art')){i.loading='eager';await i.decode();if(!i.naturalWidth||i.src.startsWith('data:'))throw Error(i.src);}});
+  const before=await page.evaluate(()=>JSON.stringify(s));
   await page.screenshot({path:out+'/'+process.argv[2]+'-'+width+'-inventory.png',animations:'disabled'});
   await page.evaluate(()=>{inventoryPage='cards';render();});
   const all=await page.locator('.petcard-bag-cell img.pet-frame-art').count();assert.equal(all,12);
@@ -37,6 +38,17 @@ const server=http.createServer((req,res)=>{
   const detail=page.locator('.petbook-detail .pet-frame-art').first();await detail.waitFor();
   assert.equal(await detail.evaluate(e=>getComputedStyle(e).animationName),'collectionGlow');
   await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await detail.evaluate(e=>getComputedStyle(e).animationName),'none');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.evaluate(()=>{infoStack=[];tab='settings';render()});
+  await page.locator('button[data-act="collectionFxToggle"]').click();
+  assert(await page.evaluate(()=>document.body.classList.contains('collection-fx-off')&&localStorage.getItem('summoners-collection-fx-v0171')==='0'));
+  await page.evaluate(()=>{tab='pets';infoStack=['petkind/wyrm'];render()});
+  assert.equal(await detail.evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await page.evaluate(()=>JSON.stringify(s)),before,'collection UI mutated gameplay state');
+  assert(await page.evaluate(()=>Object.keys(G.pets).every(k=>[1,2,3].every(stage=>R10eAssets.pet(k,stage)==='assets/pet-r134/'+k+'/'+k+'_s'+stage+'.webp'))));
+  await page.evaluate(()=>{infoStack=[];tab='settings';render()});
+  await page.locator('button[data-act="collectionFxToggle"]').click();
+  await page.evaluate(()=>{tab='pets';infoStack=['petkind/wyrm'];render()});
   await page.screenshot({path:out+'/'+process.argv[2]+'-'+width+'-detail.png',animations:'disabled'});
   assert.deepEqual(errors,[]);
   if(width===393){
@@ -53,7 +65,7 @@ const server=http.createServer((req,res)=>{
     assert(probe&&probes>0,'origin not proven unavailable');blocked=false;
     await cold.close();
   }
-  results.push({width,inventory:'PASS',cards:all,glow:'PASS',reducedMotion:'PASS',offline:width===393?'PASS':'not repeated'});
+  results.push({width,inventory:'PASS',cards:all,glow:'PASS',reducedMotion:'PASS',independentToggle:'PASS',unchangedState:'PASS',unframedLiveStages:'PASS',offline:width===393?'PASS':'not repeated'});
   await context.close();
  }
  fs.writeFileSync(out+'/'+process.argv[2]+'.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));

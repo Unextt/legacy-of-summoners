@@ -5,7 +5,7 @@
 .inv-cell .inv-rank,.inv-cell .inv-star,.inv-cell .inv-plus,.inv-cell .inv-flag{z-index:2}
 .inv-cell.inv-marked{outline:2px solid #e3c58c;outline-offset:-3px}
 .inv-cell img.item-frame-art,.inv-detail-art img.item-frame-art{width:89%;height:89%;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
-img.item-frame-art{background:var(--item-frame) center/100% 100% no-repeat!important;padding:5%;border:0!important;box-shadow:none!important;border-radius:2px}
+img.item-frame-art{background:var(--item-frame) center/100% 100% no-repeat!important;padding:2px;border:0!important;box-shadow:none!important;border-radius:2px}
 .inv-detail-art:is(.inv-q3,.inv-q4,.inv-q5)::after{filter:drop-shadow(0 0 2px var(--frame-accent))}
 .pet-frame-art{background:transparent!important;border:0!important;box-shadow:none!important;object-fit:contain!important}
 .pet-frame-art:is([data-card-tier="3"],[data-card-tier="4"],[data-card-tier="5"],[data-card-tier="6"]){filter:drop-shadow(0 0 2px color-mix(in srgb,var(--card-accent) 45%,transparent))}
@@ -19,3 +19,13 @@ img.item-frame-art{background:var(--item-frame) center/100% 100% no-repeat!impor
 .petbook-detail .pet-frame-art:is([data-card-tier="4"],[data-card-tier="5"],[data-card-tier="6"]),.trade-profile .pet-frame-art:is([data-card-tier="4"],[data-card-tier="5"],[data-card-tier="6"]){animation:collectionGlow 4.8s ease-in-out infinite}
 .valuable-loot .pet-frame-art,.valuable-loot .item-frame-art{animation:collectionReveal .38s ease-out both}
 @media(prefers-reduced-motion:reduce){.pet-frame-art,.item-frame-art{animation:none!important;transition:none!important}}
+
+/* Collection effects are independent of combat effects and the game save. */
+.inv-cell.inv-exclusive:not(.inv-marked){box-shadow:inset 0 0 4px #d4ae7b55}
+.inv-cell:focus-visible{outline:2px solid #f1dbab;outline-offset:1px}
+body:not(.collection-fx-off) .inv-cell:active img.item-frame-art{filter:brightness(1.13)}
+@keyframes itemFrameGlow{0%,76%,100%{filter:drop-shadow(0 0 1px var(--frame-accent))}88%{filter:drop-shadow(0 0 4px var(--frame-accent))}}
+body:not(.collection-fx-off) .inv-detail-art:is(.inv-q3,.inv-q4,.inv-q5)::after{animation:itemFrameGlow 6s ease-in-out infinite}
+body.collection-fx-off .pet-frame-art,body.collection-fx-off .item-frame-art,body.collection-fx-off .inv-detail-art::after{animation:none!important;filter:none!important}
+body.collection-fx-paused .pet-frame-art,body.collection-fx-paused .item-frame-art,body.collection-fx-paused .inv-detail-art::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.inv-detail-art::after{animation:none!important}}

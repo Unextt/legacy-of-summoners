@@ -18,14 +18,21 @@ html=once(html,'function identityCard(k,markup){return markup;} // R13.4d: appro
 html=once(html,'function gearArt(id){','function gearArt(id,rarity=null){');
 html=once(html,"return pngArt(R10eAssets.gear(G,id),art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile'));}","return pngArt(R10eAssets.gear(G,id),art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class=\"','class=\"item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');}");
 html=once(html,'pic=gearArt(x.id);break;','pic=gearArt(x.id,x.rarity);break;');
+html=once(html,"gearArt(p.model)","gearArt(p.model,q)");
+html=once(html,"let vfxEnabled=true;","let collectionFxEnabled=true;try{collectionFxEnabled=localStorage.getItem('summoners-collection-fx-v0171')!=='0'}catch{}function toggleCollectionFx(){collectionFxEnabled=!collectionFxEnabled;try{localStorage.setItem('summoners-collection-fx-v0171',collectionFxEnabled?'1':'0')}catch{}render()}document.addEventListener('visibilitychange',()=>document.body.classList.toggle('collection-fx-paused',document.hidden));let vfxEnabled=true;");
+html=once(html,"function render(){","function render(){document.body.classList.toggle('collection-fx-off',!collectionFxEnabled);");
+html=once(html,"${btn('Боевые эффекты: '+(vfxEnabled?'ВКЛ':'ВЫКЛ'),'vfxToggle',false,'full')}","${btn('Боевые эффекты: '+(vfxEnabled?'ВКЛ':'ВЫКЛ'),'vfxToggle',false,'full')}${btn('Эффекты коллекций: '+(collectionFxEnabled?'ВКЛ':'ВЫКЛ'),'collectionFxToggle',false,'full')}");
+html=once(html,"if(b.dataset.act==='vfxToggle'){toggleVfx();return;}","if(b.dataset.act==='vfxToggle'){toggleVfx();return;}if(b.dataset.act==='collectionFxToggle'){toggleCollectionFx();return;}");
+html=once(html,"V0.13.1-RC1 · Тестовая сборка.","V0.17.1 RC · Грани коллекции.");
 html=once(html,'V0.17 DEV-2b · Наследие титанов','V0.17.1 RC · Грани коллекции');
 assert.equal(core(html),core(original));
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
-fs.writeFileSync(GAME,html);
 const assets='r10e-assets.js';let a=fs.readFileSync(assets,'utf8');
 a=once(a,"const petCard=species=>petAsset(species,'item');","const petCard=species=>approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_item.webp':null;");
 a=once(a,"const petBookCard=species=>petAsset(species,'book');","const petBookCard=species=>approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_book.webp':null;");
-new vm.Script(a);fs.writeFileSync(assets,a);
+new vm.Script(a);
+if(process.argv.includes('--preflight')){console.log('PASS: UI anchors, canonical 12 rarity tiers, identical game core, transformed JS syntax');process.exit(0);}
+fs.writeFileSync(GAME,html);fs.writeFileSync(assets,a);
 const swFile='sw.js';let sw=fs.readFileSync(swFile,'utf8');const re=/const ENTRIES = (\[[^\n]+\]);/;
 const old=JSON.parse(sw.match(re)[1]);
 assert.equal(old.length,725);
@@ -33,12 +40,12 @@ const paths=old.map(x=>x.path);
 for(let i=1;i<=6;i++)for(const type of ['item','pet'])paths.push('assets/collection-frames/'+type+'-'+i+'.webp');
 for(const id of Object.keys(G.pets))for(const type of ['item','book'])paths.push('assets/collection-frames/cards/'+id+'_'+type+'.webp');
 assert.equal(new Set(paths).size,761);
-for(const p of ['index.html','pwa.js']){
+for(const p of ['index.html','pwa.js','manifest.webmanifest']){
  let s=fs.readFileSync(p,'utf8');
- assert(s.includes('V0.17'));s=s.replaceAll('V0.17','V0.17.1');fs.writeFileSync(p,s);
+ assert(s.includes('V0.17'));s=s.replaceAll('V0.17','V0.17.1').replaceAll('Герои и легенды','Грани коллекции');fs.writeFileSync(p,s);
 }
 const rows=paths.sort().map(path=>{const b=fs.readFileSync(path);return{path,sha256:hash(b),bytes:b.length};});
-const changed=new Set([GAME,assets,'index.html','pwa.js']);
+const changed=new Set([GAME,assets,'index.html','pwa.js','manifest.webmanifest']);
 for(const row of old)if(!changed.has(row.path))assert.deepEqual(rows.find(x=>x.path===row.path),row,'untouched '+row.path);
 const serialized=JSON.stringify(rows),suffix=hash(serialized).slice(0,16);
 sw=once(sw,'const VERSION = "V0.17";','const VERSION = "V0.17.1";').replace(re,()=> 'const ENTRIES = '+serialized+';').replace(/const CACHE = PREFIX\+VERSION\+'-[0-9a-f]{16}';/,"const CACHE = PREFIX+VERSION+'-"+suffix+"';");
