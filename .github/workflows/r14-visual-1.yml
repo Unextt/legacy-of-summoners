@@ -1,0 +1,44 @@
+name: R14.VISUAL.1 real game captures
+on:
+  push:
+    branches: [dev/r14-visual-1]
+    paths: ['.github/workflows/r14-visual-1.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: node qa/r14-cache.cjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Capture actual game at iPhone 16 viewport
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('qa/r14-browser.cjs')
+          s=p.read_text()
+          s=s.replace('[[320,568],[393,852],[393,725],[430,932]]','[[393,852]]')
+          s=s.replace("await click(p,'echoMode:collection');", """await click(p,'echoMode:wing');await click(p,'echoPick:x3');await screen(p,'06a-wing-equipped',true);
+            await click(p,'echoMode:collection');""")
+          s=s.replace("await click(p,'echoMode:chests');", "await click(p,'echoMode:chests');await screen(p,'07a-chests-before',true);")
+          s=s.replace("await p.locator('.echo-pet').first().screenshot", """await p.locator('.pet-enchant-preview').first().screenshot({path:path.join(out,'chromium-10a-enchantment.png'),animations:'disabled'});
+            await p.locator('.echo-pet').first().screenshot""")
+          p.write_text(s)
+          PY
+          node qa/r14-browser.cjs chromium ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R14_VISUAL_1_real_screens
+          path: qa-output/r14-browser/
+          if-no-files-found: error
+          retention-days: 30
