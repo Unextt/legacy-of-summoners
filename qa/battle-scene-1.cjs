@@ -22,7 +22,7 @@ const rows=[];
 async function imageReady(p,selector){await p.waitForFunction(sel=>{const a=[...document.querySelectorAll(sel)];return a.length>0&&a.every(im=>im.complete&&im.naturalWidth>0&&im.getAttribute('src').startsWith('assets/'));},selector);return p.locator(selector).evaluateAll(xs=>xs.map(x=>({src:x.getAttribute('src'),width:x.naturalWidth,height:x.naturalHeight})));}
 async function setup(p,profession,target){
  const state=hero(G,72,profession,'dawn','major');
- await p.evaluate(({profile,target})=>{s=G.load(profile);tab='hunt';if(!G.start(s,target))throw Error('fixture battle');s.fight.heroNext=50;s.fight.enemyNext=50;render();},{profile:JSON.stringify(state),target});
+ await p.evaluate(({profile,target})=>{s=G.load(profile);tab='hunt';const e=G.enemies.find(e=>e.id===target);let ok;if(e.dungeonOnly){const [id,d]=Object.entries(G.dungeons).find(([,x])=>x.rooms.includes(target));s.zone=d.zone;s.run={id,room:d.rooms.indexOf(target)};ok=G.nextRoom(s);}else ok=G.start(s,target);if(!ok)throw Error('fixture battle '+target);s.fight.heroNext=50;s.fight.enemyNext=50;render();},{profile:JSON.stringify(state),target});
 }
 const warrior=['warrior','guardian'],summoner=['summoner','beast'];
 (async()=>{let browser,ctx;try{
@@ -34,7 +34,7 @@ const warrior=['warrior','guardian'],summoner=['summoner','beast'];
   await p.goto(origin+'/'+GAME);
   await setup(p,warrior,'cryptguard');
   const images=await imageReady(p,'.scene-pilot .scene-backdrop img,.scene-pilot .battle-portrait img');
-  assert(images.some(x=>x.src==='assets/battle-scene/pilot-warrior.webp'));assert(images.some(x=>x.src==='assets/enemy/cryptguard.png'));assert(images.some(x=>x.src==='assets/region/region_1.png'));
+  assert(images.some(x=>x.src==='assets/battle-scene/pilot-warrior.webp'));assert(images.some(x=>x.src==='assets/enemy/cryptguard.png'));assert(images.some(x=>x.src==='assets/dungeon/crypt.png'));
   const geometry=await p.evaluate(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom};};const nav=rect('nav');return {scene:rect('.scene-backdrop'),hero:rect('[data-vfx="hero"]'),enemy:rect('[data-vfx="enemy"]'),actions:rect('.battle-actions'),skills:rect('.battle-skill-bar'),nav,overflow:document.documentElement.scrollWidth-innerWidth,buttons:[...document.querySelectorAll('.battle-skill,.battle-actions button')].map(b=>({w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height}))};});
   assert(geometry.overflow<=1,JSON.stringify(geometry));assert(geometry.scene.h>=100);assert(geometry.hero.h>=geometry.scene.h-10);assert(geometry.enemy.h>=geometry.scene.h-10);
   assert(geometry.skills.bottom<=geometry.actions.y+1,'skill/action order');assert(geometry.buttons.every(b=>b.w>=43&&b.h>=43),JSON.stringify(geometry.buttons));
