@@ -72,6 +72,7 @@ const server=http.createServer((req,res)=>{
  assert.deepEqual(errors,[]);
  await ctx.close();ctx=null;await browser.close();browser=null;
  }
+ if(phase==='ui')return;
  // Real browser-process restart, not an offline reload (Chromium can bypass SW on reload).
  profile=fs.mkdtempSync(path.join(os.tmpdir(),'r14-fix-offline-'));
  const errors=[],open=async()=>{ctx=await type.launchPersistentContext(profile,options);const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(origin+'/');return p;};
