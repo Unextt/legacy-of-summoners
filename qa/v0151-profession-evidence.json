@@ -1,0 +1,64 @@
+{
+  "stage": "V0.15.1 PROFESSION.UI RC1",
+  "base": "0c8247a46c23630ebfebaec8d40d941a947f30a0",
+  "ciRun": "48802403894",
+  "coreByteExact": true,
+  "cacheEntries": 678,
+  "artChanged": false,
+  "published": false,
+  "physicalIphone": "not tested",
+  "browsers": {
+    "chromium": {
+      "uiStates": 36,
+      "upgrade": [
+        {
+          "name": "all new hero sprites, portraits and backgrounds decode offline",
+          "status": "pass",
+          "detail": {
+            "count": 70
+          }
+        },
+        {
+          "name": "same-scope upgrade, process restart, and cold offline save",
+          "status": "pass",
+          "detail": {
+            "versions": {
+              "base": "V0.15",
+              "candidate": "V0.15.1"
+            },
+            "cache": 678,
+            "blockedCount": 3,
+            "legacyByteExact": true,
+            "newByteExact": true
+          }
+        }
+      ]
+    },
+    "webkit": {
+      "uiStates": 36,
+      "upgrade": [
+        {
+          "name": "all new hero sprites, portraits and backgrounds decode offline",
+          "status": "pass",
+          "detail": {
+            "count": 70
+          }
+        },
+        {
+          "name": "same-scope upgrade, process restart, and cold offline save",
+          "status": "pass",
+          "detail": {
+            "versions": {
+              "base": "V0.15",
+              "candidate": "V0.15.1"
+            },
+            "cache": 678,
+            "blockedCount": 4,
+            "legacyByteExact": true,
+            "newByteExact": true
+          }
+        }
+      ]
+    }
+  }
+}
