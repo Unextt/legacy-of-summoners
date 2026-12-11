@@ -3694,7 +3694,7 @@ function worldQuestStatus(id,q){
 }
 function worldQuestDetail(id){
  const q=G.quests[id],a=s.questState[id],busy=!G.City.idle(s)||cityPending,ready=G.City.ready(s,id);
- return '<div class="city-quest-detail"><h3>'+esc(q.name)+'</h3><small>'+esc(G.cities[q.city].name+' · '+worldQuestStatus(id,q))+'</small><p>'+esc(q.type==='kill'&&q.desc.startsWith('Победи 5:')?'Цель: '+q.desc.slice(9).trim()+' · побед: '+q.need:q.desc)+'</p>'+ 
+ return '<div class="city-quest-detail"><h3>'+esc(q.name)+'</h3><small>'+esc(G.cities[q.city].name+' · '+worldQuestStatus(id,q))+'</small><p>'+esc(q.type==='kill'&&q.desc.startsWith('Победи 5:')?'Цель: '+q.desc.slice(9).trim()+' · побед: '+q.need:q.desc)+'</p>'+
  (a?.status==='active'?bar(a.progress,q.need,'mp'):'')+
  (!a&&q.prev?'<small>Выполни «'+esc(G.quests[q.prev].name)+'».</small>':'')+
  '<div class="city-rewards">'+[['gold',q.gold,'золота'],['skillCubes',q.jp,'JP'],['stamina',q.xp,'опыта']].filter(([,n])=>n).map(([k,n,l])=>'<span>'+resourceArt(k,'mini')+infoNum(n)+' '+l+'</span>').join('')+cityPrize(q.reward)+'</div>'+
