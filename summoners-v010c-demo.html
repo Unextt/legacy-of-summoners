@@ -651,6 +651,42 @@ button,select,.inv-cell{touch-action:manipulation}
  .echo-combat .battle-skill .dev-skill-art,.echo-combat .battle-skill .art-mini,.echo-combat .battle-skill .art-tile,.echo-combat .battle-skill .skill-sprite,.echo-combat .echo-pet-skill .echo-art{width:40px;height:40px}
  .echo-combat .battle-progress{display:none}
 }
+
+/* BATTLE.SCENE.1: presentation pilot. Existing enemy identities, shared terrain, no engine changes. */
+.echo-combat.scene-pilot{--scene-height:clamp(148px,51vw,230px)}
+.scene-pilot .combat{position:relative;isolation:isolate;gap:4px;padding:0;align-items:start}
+.scene-pilot .scene-backdrop{position:absolute;inset:0 0 auto;height:var(--scene-height);overflow:hidden;border:1px solid #665846;border-radius:8px;z-index:-1;background:radial-gradient(ellipse at 50% 25%,#52606a,#20272c 65%,#12191f)}
+.scene-pilot .scene-backdrop img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:.66}
+.scene-pilot .scene-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#12182055 0%,transparent 30%,#10171a33 65%,#11171ad9 100%);pointer-events:none}
+.scene-pilot .combat .battle-side{background:transparent;box-shadow:none;border:0;padding:0 3px 4px;gap:3px;position:relative}
+.scene-pilot .echo-portraits{height:var(--scene-height);min-height:var(--scene-height);align-items:flex-end;position:relative;isolation:isolate;overflow:visible}
+.echo-combat.scene-pilot .echo-portraits .battle-portrait{height:calc(var(--scene-height) - 8px);width:100%;max-width:100%;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:flex-end;justify-content:center;overflow:visible;position:relative}
+.scene-pilot .battle-portrait:before{content:'';position:absolute;width:72%;height:12px;bottom:1px;left:14%;background:radial-gradient(ellipse,#000a,transparent 70%);z-index:-1}
+.scene-pilot .combat .battle-portrait .art-portrait{display:block;max-height:100%;width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0;filter:drop-shadow(0 3px 4px #0009)}
+.scene-pilot .combat .battle-hero .scene-full .art-portrait{object-position:center bottom;padding-left:22px;box-sizing:border-box}
+.scene-pilot .combat .battle-hero .scene-fallback .art-portrait{max-height:100px;max-width:100px;align-self:center;border-radius:8px;background:#1a222b;border:1px solid #76684f}
+.scene-pilot .combat-normal .battle-portrait{border:0}
+.scene-pilot .battle-enemy .boss-frame .art-portrait{filter:drop-shadow(0 0 7px #d19b4977) drop-shadow(0 3px 4px #0009)}
+.scene-pilot .battle-enemy .rare-frame .art-portrait{filter:drop-shadow(0 0 6px #65a8ec77) drop-shadow(0 3px 4px #0009)}
+.scene-pilot .echo-battle-pet{left:0;right:auto;bottom:auto;top:7px;z-index:3;width:34px;background:#111b23e8;border:1px solid #827356;border-radius:6px;gap:0}
+.scene-pilot .echo-battle-pet.echo-pet-2{left:0;right:auto;top:67px}
+.scene-pilot .echo-battle-pet .art-mini{width:30px;height:30px}
+.scene-pilot .echo-battle-pet small{font-size:9px}
+.scene-pilot .battle-name{background:#121b24;border-bottom:1px solid #76644688;padding:2px 3px}
+.scene-pilot .battle-vital-label{padding:0 2px}
+.scene-pilot .battle-vital .bar{height:7px;border-radius:3px}
+.battle-stable .echo-combat.scene-pilot .battle-skill-bar{order:10;margin-top:auto}
+.battle-stable .echo-combat.scene-pilot .battle-actions{order:11}
+.scene-pilot .echo-battle-menu{order:12}
+@media(max-height:760px){.echo-combat.scene-pilot{--scene-height:clamp(108px,25vh,175px)}}
+@media(max-width:350px),(max-height:620px){
+ .echo-combat.scene-pilot{--scene-height:clamp(100px,24vh,140px)}
+ .scene-pilot .echo-battle-pet{width:26px;top:4px}
+ .scene-pilot .echo-battle-pet.echo-pet-2{top:48px}
+ .scene-pilot .echo-battle-pet .art-mini{width:22px;height:22px}
+ .scene-pilot .combat .battle-hero .scene-full .art-portrait{padding-left:12px}
+ .scene-pilot .combat .battle-hero .scene-fallback .art-portrait{max-height:66px;max-width:66px}
+}
 </style></head><body><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 const enemies=[
@@ -2219,6 +2255,9 @@ function echoPetSkillButton(id,i,special=false){
 var battleOptions=null;let battleLog=null;
 function battlePaused(state=s){return !!state?.fight&&battleOptions===state.fight;}
 function resetBattleClock(){last=performance.now();carry=0;}
+// Pilot artwork is a temporary cutout for the warrior path, not a final profession portrait.
+function sceneHeroArt(){const pilot=s.path==='warrior',fallback=heroArt();return pilot?pngArt('assets/battle-scene/pilot-warrior.webp',fallback,'portrait'):fallback;}
+function sceneBackdrop(e){const path=s.run?R10eAssets.dungeon(s.run.id):R10eAssets.region(e.zone);return '<div class="scene-backdrop" aria-hidden="true">'+pngArt(path,'','portrait')+'</div>';}
 function compactCombat(){
   const f=s.fight,e=G.enemies.find(a=>a.id===f.id),second=G.Echo.secondaryPet(s),primary=s.activePet,interval=G.stats(s).interval,paused=battlePaused();
   const title=G.Echo.meetings[f.echoMeeting]?.name||(f.elite?'Редкий противник':f.tame?'Приручение':e.boss?'Босс':'Сражение');
@@ -2230,7 +2269,7 @@ function compactCombat(){
   const casting=f.casting?`${esc(G.racialSkill(s,f.casting.key).name)} · ${G.ceilTime(f.casting.left)} с`:'';
   const status=f.telegraph||casting?`<div class="echo-casting ${w}">${f.telegraph?`<b>Тяжёлая атака · ${G.ceilTime(f.telegraph)} с</b>`:''}${casting?`<span>${casting}</span>`:''}</div>`:'';
   const settings=paused?`<section class="echo-battle-menu"><div class="echo-pause" role="status">Бой на паузе · время боя остановлено.</div><div class="echo-actions">${btn('Повтор: '+(s.auto?'вкл.':'выкл.'),'auto',!!s.run||!!f.elite)}${btn('Автонавыки','infoOpen:autoskills')}${btn('Автоохота','tab:settings')}${primary?btn('Питомцы: '+(s.petMode==='auto'?'авто':'вручную'),'petmode'):''}</div>${!e.boss&&!f.tame&&!f.elite&&!s.run?offlineHuntControl(e.id):''}</section>`:'';
-  return `<section class="panel combat-panel combat-${kind} echo-combat"><div class="battle-title"><h2>${esc(title)}</h2><small>${paused?'Пауза · ':''}${G.ceilTime(f.elapsed)} с</small></div><div class="battle-progress"><span>Опыт ${s.lv===G.MAX_LEVEL?100:Math.floor(s.xp/G.need(s)*100)}%</span>${bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')}<span>Выносл. ${Math.floor(s.stamina)}/100</span></div>${s.run?battleRoomStrip():''}<div class="combat"><div class="center battle-side battle-hero"><div class="echo-portraits">${echoBattlePet(primary,1)}<div class="big battle-portrait" data-vfx="hero">${heroArt()}</div>${echoBattlePet(second,2)}</div><div class="battle-name"><b>${esc(s.name)}</b><small>Ур. ${s.lv}</small></div>${battleVitals('Здоровье',s.hp,G.maxHp(s),'hp')}${battleVitals('Мана',Math.floor(s.mp),G.maxMp(s),'mp')}${timing(f.heroNext,interval,'mp')}</div><div class="center battle-side battle-enemy"><div class="echo-portraits"><div class="big battle-portrait ${e.boss?'boss-frame':f.elite?'rare-frame':''}" data-vfx="enemy">${enemyArt(e,'portrait')}</div></div><div class="battle-name"><b>${esc(e.name)}</b><small>Ур. ${e.lv}</small></div>${battleVitals('Здоровье',f.hp,f.maxHp||e.hp,'hp')}${timing(f.enemyNext,enemyInterval,'enemy-time')}</div></div><div class="combat-traits"><span>Попадание <b>${infoNum(G.hitChance(s,e,!!f.elite))}%</b></span><span>Уклонение <b>${infoNum(G.combatTraits(s).evasion)}%</b></span></div>${status}${battleStatusView()}<div class="battle-skill-bar" aria-label="Навыки героя и питомцев">${skillButtons}${pets}</div><div class="battle-actions">${btn(resourceArt('potions','mini')+' Зелье · '+s.potions+(f.potionCd?' · '+G.ceilTime(f.potionCd)+' с':''),'potion',paused||!s.potions||s.hp>=G.maxHp(s)||f.potionCd>0)}${btn('Отступить','retreat',paused)}${btn(paused?'Продолжить бой':'Настройки','echoBattleOptions',false,paused?'selected':'')}</div>${settings}</section><section class="echo-battle-journal">${btn('Журнал боя','echoBattleLog',false,battleLog===f?'selected':'')}${battleLog===f?`<div class="panel log">${s.log.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}</section>`;
+  return `<section class="panel combat-panel combat-${kind} echo-combat scene-pilot"><div class="battle-title"><h2>${esc(title)}</h2><small>${paused?'Пауза · ':''}${G.ceilTime(f.elapsed)} с</small></div><div class="battle-progress"><span>Опыт ${s.lv===G.MAX_LEVEL?100:Math.floor(s.xp/G.need(s)*100)}%</span>${bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')}<span>Выносл. ${Math.floor(s.stamina)}/100</span></div>${s.run?battleRoomStrip():''}<div class="combat">${sceneBackdrop(e)}<div class="center battle-side battle-hero"><div class="echo-portraits">${echoBattlePet(primary,1)}<div class="big battle-portrait ${s.path==='warrior'?'scene-full':'scene-fallback'}" data-vfx="hero">${sceneHeroArt()}</div>${echoBattlePet(second,2)}</div><div class="battle-name"><b>${esc(s.name)}</b><small>Ур. ${s.lv}</small></div>${battleVitals('Здоровье',s.hp,G.maxHp(s),'hp')}${battleVitals('Мана',Math.floor(s.mp),G.maxMp(s),'mp')}${timing(f.heroNext,interval,'mp')}</div><div class="center battle-side battle-enemy"><div class="echo-portraits"><div class="big battle-portrait ${e.boss?'boss-frame':f.elite?'rare-frame':''}" data-vfx="enemy">${enemyArt(e,'portrait')}</div></div><div class="battle-name"><b>${esc(e.name)}</b><small>Ур. ${e.lv}</small></div>${battleVitals('Здоровье',f.hp,f.maxHp||e.hp,'hp')}${timing(f.enemyNext,enemyInterval,'enemy-time')}</div></div><div class="combat-traits"><span>Попадание <b>${infoNum(G.hitChance(s,e,!!f.elite))}%</b></span><span>Уклонение <b>${infoNum(G.combatTraits(s).evasion)}%</b></span></div>${status}${battleStatusView()}<div class="battle-skill-bar" aria-label="Навыки героя и питомцев">${skillButtons}${pets}</div><div class="battle-actions">${btn(resourceArt('potions','mini')+' Зелье · '+s.potions+(f.potionCd?' · '+G.ceilTime(f.potionCd)+' с':''),'potion',paused||!s.potions||s.hp>=G.maxHp(s)||f.potionCd>0)}${btn('Отступить','retreat',paused)}${btn(paused?'Продолжить бой':'Настройки','echoBattleOptions',false,paused?'selected':'')}</div>${settings}</section><section class="echo-battle-journal">${btn('Журнал боя','echoBattleLog',false,battleLog===f?'selected':'')}${battleLog===f?`<div class="panel log">${s.log.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}</section>`;
 }
 async function echoTransaction(action){
   if(echoBusy||!s)return;
