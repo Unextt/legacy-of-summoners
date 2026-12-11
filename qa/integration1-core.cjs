@@ -20,7 +20,7 @@ for(const race of Object.keys(B.races))for(const [path,p] of Object.entries(B.pa
   // Real resolve without ticking other actors: check R3 effects against the numerical tooltip.
   const row=label=>q.rows.find(x=>x.label===label)?.value;
   G.resolve(z,k,()=>.99);assert(z.fight&&z.hp>0&&z.hp<=G.maxHp(z)&&z.mp>=0&&z.mp<=G.maxMp(z));
-  if(k==='curse'){if(race==='wild'){assert.equal(z.fight.racial.poison,row('Число тиков (раз в секунду)'));assert.equal(z.fight.racial.poisonDmg,row('Урон яда за тик'));}else{assert.equal(z.fight.racial.weakPct*100,row('Снижение урона врага'));assert.equal(z.fight.effects.weak,row('Длительность'));}}
+  if(k==='curse'){if(race==='wild'){assert.equal(z.fight.racial.poison,row('Число тиков (раз в секунду)'));assert.equal(z.fight.racial.poisonDmg,row('Урон яда за тик'));}else{assert(Math.abs(z.fight.racial.weakPct*100-row('Снижение урона врага'))<1e-9);assert.equal(z.fight.effects.weak,row('Длительность'));}}
   if(k==='ward')assert.equal(z.fight.shield,row('Щит до'));
   if(k==='stun')assert.equal(z.fight.effects.stun,row('Оглушение обычной цели'));
   casts++;
