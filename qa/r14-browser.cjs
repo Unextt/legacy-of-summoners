@@ -171,17 +171,19 @@ async function pwa(origin){
   const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v])&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    await p.evaluate(([key,bytes])=>localStorage.setItem(key,bytes),[OLD,clean]);
-    await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(()=>s?.name==='RC1 synthetic');
+    const sameSave=versions.base==='V0.14-RC2',name=JSON.parse(clean).name;
+    await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
+    await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
+    const beforeUpgrade=sameSave?await p.evaluate(key=>localStorage.getItem(key),KEY):null;
     release='candidate';await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
     await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.some(([k,n])=>k.includes(versions.base)&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate)&&n===counts.candidate));
     for(const client of ctx.pages())await client.close();await ctx.close();ctx=null;await launch();p=await start('candidate');
-    await p.getByRole('link',{name:'Войти в игру'}).click();await click(p,'migrateLegacy');await p.waitForFunction(()=>s?.name==='RC1 synthetic');
+    await p.getByRole('link',{name:'Войти в игру'}).click();if(!sameSave)await click(p,'migrateLegacy');await p.waitForFunction(name=>s?.name===name,name);if(sameSave)assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),beforeUpgrade,'hotfix upgrade altered existing save');
     await p.evaluate(()=>{s.echo.chests.lost=1;G.Echo.open(s,'lost',1);if(!save())throw Error('save');});
     const bytes=await p.evaluate(key=>localStorage.getItem(key),KEY);
     await ctx.close();ctx=null;blocked=true;
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
-    await launch();p=await start('candidate');await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(()=>s?.name==='RC1 synthetic');
+    await launch();p=await start('candidate');await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),OLD),clean);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),bytes);
     assert.deepEqual(errors,[]);record('same-scope upgrade, process restart, and cold offline save',{versions,cache:counts.candidate,blockedCount,legacyByteExact:true,newByteExact:true});
   }finally{blocked=false;if(ctx)await ctx.close();fs.rmSync(profile,{recursive:true,force:true});}
