@@ -1,0 +1,73 @@
+name: BATTLE.SCENE.4 background integration
+on:
+  push:
+    branches: [dev/battle-scene-4-backgrounds]
+    paths: ['.github/workflows/battle-scene-4.yml']
+permissions:
+  contents: write
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/dev/battle-scene-4-backgrounds'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and apply approved archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = dev/battle-scene-4-backgrounds
+          test "$(git hash-object BATTLE_SCENE_4_DEV1.zip)" = 2fee66f84b4ca66d5bcd0bf8e232473a7942a6c3
+          mkdir -p "$RUNNER_TEMP/battle-scene-4"
+          unzip -q BATTLE_SCENE_4_DEV1.zip -d "$RUNNER_TEMP/battle-scene-4"
+          python3 "$RUNNER_TEMP/battle-scene-4/apply_backgrounds.py" . --apply
+          node qa/r14-cache.cjs
+          node --check qa/battle-scene-4.cjs
+          git diff --check
+      - name: Install existing browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Chromium visual and offline acceptance
+        run: node qa/battle-scene-4.cjs chromium
+      - name: WebKit visual and offline acceptance
+        run: node qa/battle-scene-4.cjs webkit
+      - name: Record and commit validated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          manifest=Path('design/battle-backgrounds/background_manifest.json')
+          m=json.loads(manifest.read_text())
+          reports={b:json.loads(Path(f'qa-output/battle-scene-4/{b}/report.json').read_text()) for b in ('chromium','webkit')}
+          assert all(r['status']=='PASS' and r['cache']['entries']==678 for r in reports.values())
+          assert all(len({x['location'] for x in r['rows'] if 'location' in x})==32 for r in reports.values())
+          m['integration']['status']='Chromium/WebKit targeted UI and cold offline PASS'
+          manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          run=os.environ['GITHUB_RUN_ID']
+          evidence={'base':'ee289c54dbf5ab1a749141e6621c6106ea8529cc','archive_git_blob':'2fee66f84b4ca66d5bcd0bf8e232473a7942a6c3','ci_run':run,'integration':m['integration'],'browsers':{b:{'status':r['status'],'cases':len(r['rows']),'cache':r['cache'],'blockedRequests':r['blockedRequests']} for b,r in reports.items()},'physical_iphone':'not tested','published':False}
+          Path('qa/battle-scene-4-evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
+          note=f'\n\n### BATTLE.SCENE.4 DEV-1 — боевые фоны (11.12.2026)\n\nВетка dev/battle-scene-4-backgrounds, база BATTLE.SCENE.3 ee289c54; предыдущий CI 48788639942 завершён SUCCESS в Chromium и WebKit. По художественному утверждению владельца подключены 32 новых боевых WebP (14 регионов, 18 подземелий), сопоставление по содержанию и отклонения описаны в design/battle-backgrounds/background_manifest.json. Исходные карточки мира сохранены, fallback предусмотрен, ядро неизменно. Кэш 678 записей, суффикс {m["integration"]["cache_suffix"]}. CI {run}: Chromium/WebKit, все 32 фактические локации, четыре размера экрана, декодирование и cold offline PASS. Доказательства qa/battle-scene-4-evidence.json, скриншоты в артефакте CI. Основная игра не опубликована; визуальная приёмка владельца на iPhone и решение о публикации отдельно.\n'
+          for f in ('ROADMAP_R12_R15.md','docs/DEV_CHECKPOINT.md'):
+              with open(f,'a',encoding='utf-8') as out:out.write(note)
+          PY
+          git add -- summoners-v010c-demo.html sw.js assets/battle-scene/backgrounds design/battle-backgrounds/background_manifest.json qa/battle-scene-4-evidence.json ROADMAP_R12_R15.md docs/DEV_CHECKPOINT.md
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: integrate 32 approved battle backgrounds and record acceptance"
+          git push origin HEAD:refs/heads/dev/battle-scene-4-backgrounds
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battle-scene-4-evidence
+          path: qa-output/battle-scene-4/
+          if-no-files-found: warn
+          retention-days: 7
