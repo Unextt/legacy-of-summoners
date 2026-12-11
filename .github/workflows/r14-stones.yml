@@ -1,0 +1,37 @@
+name: R14.STONES candidate acceptance
+on:
+  push:
+    branches: [dev/r14-stones]
+    paths: ['.github/workflows/r14-stones.yml', 'summoners-v010c-demo.html', 'qa/r14-stones*.cjs']
+permissions:
+  contents: write
+jobs:
+  focused:
+    if: github.ref == 'refs/heads/dev/r14-stones'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/r14-stones.cjs
+      - run: node qa/r14-cache.cjs --write && node qa/r14-cache.cjs && node qa/r14-art.cjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node qa/r14-stones-browser.cjs
+      - name: Save verified cache in staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          git diff --cached --quiet || git commit -m "R14.STONES: save verified candidate B cache"
+          git push origin HEAD:refs/heads/dev/r14-stones
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R14_STONES_acceptance
+          path: qa-output/stones/
+          if-no-files-found: warn
