@@ -858,3 +858,6 @@ CI 48788639942 job 149995477763 SUCCESS: 114 UI scenarios, real profession and s
 
 ### V0.17 — RC1 technical candidate
 32 boss cards, 7 sets, 725 cached resources. CI 48854210491 plus targeted WebKit retest 48855314607. Runtime unchanged between those checks; visual acceptance on physical iPhone remains. Main not published.
+
+### V0.17.1 collection frames RC — CI 48865579427
+UI-only: new item and pet frames, rarity glow/reveal, unchanged core, PWA manifest regenerated. Technical candidate, owner visual approval required.

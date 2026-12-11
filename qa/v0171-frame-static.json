@@ -1,0 +1,15 @@
+{
+  "coreSha256": "bd7a5d65a1b4dcf949d017520bf01de5558c7ae76ef77af67067396b9a85d0cd",
+  "coreUnchanged": true,
+  "oldCache": 725,
+  "cache": 761,
+  "suffix": "147f57ef8ef09b12",
+  "changed": [
+    "summoners-v010c-demo.html",
+    "r10e-assets.js",
+    "index.html",
+    "pwa.js",
+    "manifest.webmanifest"
+  ],
+  "newAssets": 36
+}

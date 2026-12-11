@@ -19,8 +19,8 @@ const region=i=>Number.isInteger(i)?lookup('region','region_'+i):null;
 const dungeon=id=>lookup('dungeon',id);
 const resource=id=>lookup('resource',({potion:'potions',crystals:'crystal'})[id]||id);
 const cardSpecies=new Set(["wolf","skel","fairy","mistlynx","ironboar","iceowl","starbat","griffin","titan","seraph","cerberus","wyrm"]);
-const petCard=species=>petAsset(species,'item');
-const petBookCard=species=>petAsset(species,'book');
+const petCard=species=>approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_item.webp':null;
+const petBookCard=species=>approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_book.webp':null;
 // Context decides which key symbol to display; no change to the actual inventory key.
 const dungeonKey=(G,dungeonId,context='regular')=>Object.hasOwn(G.dungeons,dungeonId)?resource(context==='hidden'?'hiddenKey':'dungeonKey'):null;
 // Future atlas exports fill this mapping with paths under assets/echoes.

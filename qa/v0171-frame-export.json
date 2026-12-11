@@ -1,0 +1,213 @@
+{
+  "archiveSha256": "35fd3039eceaca11463688009b324857a79a95351c9a2772815e0b4044de09aa",
+  "frames": {
+    "item-1.webp": {
+      "sha256": "d501404009518b8f0c4b2d4be2e9a1081454421030d9e3928f8488fe5afa0836",
+      "bytes": 16256,
+      "size": [
+        256,
+        256
+      ]
+    },
+    "item-2.webp": {
+      "sha256": "d2943ee0b0a38925422ea11edf6fd2f5bad4e9dc0e25bb2d0f7d528137f8d00e",
+      "bytes": 19058,
+      "size": [
+        256,
+        256
+      ]
+    },
+    "item-3.webp": {
+      "sha256": "09758003907c8faac722a2c9bd3d1ff95c9b656881da16e62e3402fc98a5a318",
+      "bytes": 20468,
+      "size": [
+        256,
+        256
+      ]
+    },
+    "item-4.webp": {
+      "sha256": "f9b71e6d2a6534963b44080963f1c4ad86b56d3a0556de548c6e30037fe37008",
+      "bytes": 19934,
+      "size": [
+        256,
+        256
+      ]
+    },
+    "item-5.webp": {
+      "sha256": "7508779ec5a06d33319e79617753f87d497baabef3942f4dc3c96a353fbc9c20",
+      "bytes": 21342,
+      "size": [
+        256,
+        256
+      ]
+    },
+    "item-6.webp": {
+      "sha256": "e9c38a0defca87d99079aed0498a2a91f721c2f38b1fcb3c0378cecea9e4ffe5",
+      "bytes": 21358,
+      "size": [
+        256,
+        256
+      ]
+    },
+    "pet-1.webp": {
+      "sha256": "e14e15a56f82b297373c3a2e1e874bcd56214c87f8a1989a6e36690472db86b9",
+      "bytes": 32014,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "pet-2.webp": {
+      "sha256": "db480b2618dff09efd160b98756a96127eeaabef0fea2f27769a4a289f7e22da",
+      "bytes": 48590,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "pet-3.webp": {
+      "sha256": "5692723e3015ecefcd4866e5df5829d2acef18f06e796666c9c76cb18b0f4042",
+      "bytes": 50130,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "pet-4.webp": {
+      "sha256": "a5979549b7d2eae7a32f36f0fc20d21e639f73b865c3c8bfe709989e104f64c9",
+      "bytes": 55292,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "pet-5.webp": {
+      "sha256": "685eaa41cd1a38b989c66bf0173d380d1ad1f47f380618a6fea912a826122772",
+      "bytes": 66102,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "pet-6.webp": {
+      "sha256": "fa9e734d9ae87626d221bed95a2b59d91746bdc9c5959a14ff76773e91fa4904",
+      "bytes": 72220,
+      "size": [
+        256,
+        384
+      ]
+    }
+  },
+  "sourceSprites": {
+    "wolf": "5cd3d17c6c1c126ab0ed89600124571c3eece026540d2ceff780d1c251e3045d",
+    "skel": "6aa0aba368cb1e70dab8291bddb2f2266d431676e7809558a040f6d48265826f",
+    "fairy": "d0149a7242316fc924b7ac456862e91af271327a23f93dfbaae8948e615b5e57",
+    "mistlynx": "c21dfd0214eead29887733f7da73bfb7d51fa2ca91ce4d7fcc9fdd362bb7d051",
+    "ironboar": "6205bb211facc57d779e07e4055b56b2cdbb0fa2f5b44f223f837898da994c9f",
+    "iceowl": "16720e0c190b0147fbb2538d24de5670e400bd8f08a3007577eb5e569daab7f9",
+    "starbat": "949b355a7f7451852cb50bf5429114c8be15b171215e409a76e41005d550ec86",
+    "griffin": "ac4523f16ee21eab110f2d56b0a788888f9b19c865f6bfa62af9d426137c9f2f",
+    "titan": "adf6294839461167784b73d7ab9b6ad220c3c87810086e358043b74339cded9b",
+    "seraph": "6899d91bd9f10ac8e29d901c7665b855d52ad1ae7a8af2cee081a471c71c0537",
+    "cerberus": "698de63c0be5297522cccdbd649fce5d4b781626c7140fedf23cdf3ebe96cc31",
+    "wyrm": "d561c2f3ea5c18a33b66c7e22ef20e48c5829fde18cbbec9cef97a9b673031bd"
+  },
+  "cards": {
+    "cerberus_book.webp": {
+      "sha256": "df360f8d6d706c8bc2e7a9339e920741067822fa9eb4fa032352745c69965487",
+      "bytes": 106526
+    },
+    "cerberus_item.webp": {
+      "sha256": "106d32264d3743a944d7fd8812c131892083766315e99c037cd2cbf7a6a572dc",
+      "bytes": 107480
+    },
+    "fairy_book.webp": {
+      "sha256": "2bb72457bb176c531eea908e6779bdb54e2199099706563912b1b1088b2f007c",
+      "bytes": 110508
+    },
+    "fairy_item.webp": {
+      "sha256": "b10867edea689512fdaa37398da4f9dc3ec39f17a4aace5360618a78793c5622",
+      "bytes": 109606
+    },
+    "griffin_book.webp": {
+      "sha256": "61fc0df35831fea649768623c514d2c7d95901f9489f77330d90131f9157de6f",
+      "bytes": 104000
+    },
+    "griffin_item.webp": {
+      "sha256": "e67a8c99e37de1626fce029d682f46743cf6e9c0f9195fc12b754f9a90a10cd3",
+      "bytes": 102446
+    },
+    "iceowl_book.webp": {
+      "sha256": "a598b78d81f4be23c8571cf1c15e1ac60475671ea0537f7e00c76a3a9659efb6",
+      "bytes": 114966
+    },
+    "iceowl_item.webp": {
+      "sha256": "a836c518a5da94ec20644d2860c37fa83c2b0562805828bdf4f00a2a03d8ba48",
+      "bytes": 113620
+    },
+    "ironboar_book.webp": {
+      "sha256": "5d6b7bfc65ee7f408099b82edd6b3973fc69a4fa89341231d658bc29347475e0",
+      "bytes": 82692
+    },
+    "ironboar_item.webp": {
+      "sha256": "8b059ace6ec45feaa87c868119aad8ab4ea4db7d4db55ce943f4aa8b7e15a0b5",
+      "bytes": 81224
+    },
+    "mistlynx_book.webp": {
+      "sha256": "bfe21102f1c3856bc68ff24f4a5133137b4362c600815e26949bd08fd28da8fb",
+      "bytes": 85836
+    },
+    "mistlynx_item.webp": {
+      "sha256": "3f77b378b9d1a23328077eb95ac5c9c10479f4f8f84708f52fd3f73155c44d05",
+      "bytes": 84804
+    },
+    "seraph_book.webp": {
+      "sha256": "e31e7cac457efc396945bd5e1a9b0833c410fc11da1a87650bd3a862c50342b5",
+      "bytes": 106146
+    },
+    "seraph_item.webp": {
+      "sha256": "01c02c20e68f2eea38b451e9194269de70bb55810d961144cb580738034d046b",
+      "bytes": 107176
+    },
+    "skel_book.webp": {
+      "sha256": "dce85bb5277cfa76120bd6ccb1a967f2a2c475a7a146484bd4a534c089be8640",
+      "bytes": 88280
+    },
+    "skel_item.webp": {
+      "sha256": "2ca487f823fc5fb3affa66d8df7012cc6bf891914f6754d81a43d5bb65b1e04f",
+      "bytes": 86850
+    },
+    "starbat_book.webp": {
+      "sha256": "3be764fd4d5c946bb28d0087b977174aa45f78dc5f0cb8bb173af2f99edf605b",
+      "bytes": 89994
+    },
+    "starbat_item.webp": {
+      "sha256": "5ebdbfa2df6689153c495e7fb4d7d5830b349a86f7c5c84a68c8f61f9bc13851",
+      "bytes": 88474
+    },
+    "titan_book.webp": {
+      "sha256": "a3c2816b6778b4bf99ca01a51cd3c347deed7f8cf78da2336fc4475f6f71214f",
+      "bytes": 109450
+    },
+    "titan_item.webp": {
+      "sha256": "aab6db4fdfb3933a36ab4abbc7f2114dbe8c7f849655f5bbba299f9dc84ea541",
+      "bytes": 110026
+    },
+    "wolf_book.webp": {
+      "sha256": "82b458e36b17d1cd5f737e6ae7ef3cf32b417af6205f915dd6597d5057e2e204",
+      "bytes": 74328
+    },
+    "wolf_item.webp": {
+      "sha256": "9ae2885929445e4a08b65e5a6a4169277340726d398ab8b61123c4da598340fb",
+      "bytes": 73010
+    },
+    "wyrm_book.webp": {
+      "sha256": "51182018f5d7b57547214be689dedff262473b8e90a064ca93ef43c2af35e256",
+      "bytes": 111852
+    },
+    "wyrm_item.webp": {
+      "sha256": "9929988846173e80e33d7afff2e19eeeaf6d20df2b72191b3d0a1f8b29ffef47",
+      "bytes": 110682
+    }
+  }
+}

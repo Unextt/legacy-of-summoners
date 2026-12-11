@@ -376,3 +376,6 @@ Branch dev/v0171-collection-frames from published V0.17 f4b3375ea6d37513265333bf
 
 ### V0.17.1 — offline QA retry
 CI 48863615374: import and static verification PASS (12 frames, 24 cards, 761 cache entries); Chromium UI reached 393px, then cold navigation ERR_EMPTY_RESPONSE. Prior QA only checked registration.active and cache size, not actual control/activated state. Retry uses a separate persistent profile, launcher, verified activated controller and exact cache count, closes browser before blocking origin, independent HTTP probe, reloads launcher and game and checks all 36 new files and exact save bytes. No runtime, game core or approved artwork changes. Full technical acceptance pending.
+
+### V0.17.1 collection frames RC — CI 48865579427
+12 frames, 24 derived E1 cards, static/cache and browser acceptance passed. Game core unchanged. No main publication. Physical iPhone visual review remains.
