@@ -19,7 +19,7 @@ function buildIntegration(html){
  patch("При HP до 40%: снижение обычного входящего урона раз в 12 с.","При HP до 40%: −8% обычного входящего урона раз в 12 с, с учётом минимального урона.");
  const passLabels={attackSpeed:'Скорость атаки',castSpeed:'Скорость колдовства',hpRegen:'HP от максимума в секунду',mpRegen:'MP от максимума в секунду',linkedRegen:'HP от максимума в секунду с питомцем',lifesteal:'Вампиризм прямых атак героя',ordinaryGuard:'Защита от обычных ударов',healPower:'Сила собственного лечения',petPower:'Сила питомца',magicPen:'Игнорирование сопротивления',directPower:'Сила прямых атак героя'};
  patch("const innateLabels=", "const growthLabels="+JSON.stringify(passLabels)+";\nconst innateLabels=");
- patch("esc(d.name)+'</b><small>Ранг '+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small>'","esc(d.name)+'</b><small>Ранг '+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small><small>'+esc(growthLabels[d.stat]+' +'+infoNum(q.rank*d.per)+'%; за ранг +'+infoNum(d.per)+'%')+'</small>'");
+ patch("esc(d.name)+'</b><small>Ранг '+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small></div>'","esc(d.name)+'</b><small>Ранг '+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small><small>'+esc(growthLabels[d.stat]+' +'+infoNum(q.rank*d.per)+'%; за ранг +'+infoNum(d.per)+'%')+'</small></div>'");
  // Every sale/consume route must preserve awakened items until the player's explicit single-item choice.
  patch("&&!a.broken&&!a.plus&&a.grade===1&&a.affix==='plain'&&!a.stones.length);","&&!a.broken&&!a.plus&&a.grade===1&&a.affix==='plain'&&!a.stones.length&&!a.awaken?.lines.length);");
  // Show race-specific card names in the log as well as the visible inventory.
