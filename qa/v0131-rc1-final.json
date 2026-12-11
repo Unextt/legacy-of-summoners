@@ -1,0 +1,67 @@
+{
+  "stage": "V0.13.1 RC1 final technical acceptance",
+  "dateMoscow": "2026-12-11",
+  "status": "pass",
+  "branch": "dev/v0131-race",
+  "baseSha": "9080b500878f0ea7cd8267e1ada818e0583ba801",
+  "testedSha": "6523f0cd37e0a98399e8020abea8851608cb0e5a",
+  "commands": [
+    "node qa/integration1b-build.cjs",
+    "node qa/rc1-pwa.cjs webkit cold",
+    "node qa/rc1-pwa.cjs webkit transition"
+  ],
+  "candidate": {
+    "version": "V0.13.1-RC1",
+    "entries": 457,
+    "bytes": 35216134,
+    "cacheSuffix": "f241c59124b915b3",
+    "htmlSha256": "ddea410cb09b5ce21cafb89a487c940b0e93c0a0fdaaa12d966e96dedcc9b96f",
+    "serviceWorkerSha256": "2ad6eca27ffbb65b12fe30658039b12f87d5264de21755b8c492fc5d2a659dce"
+  },
+  "originalRun": {
+    "id": 48715412066,
+    "testedSha": "02a6d20c72654826b2490ea46deee49cf09869c9",
+    "chromiumCold": { "jobId": 149748599730, "artifactId": 16487502133, "expiresUtc": "2027-01-10T04:44:08Z", "status": "pass" },
+    "chromiumTransition": { "jobId": 149748599345, "artifactId": 16486843582, "expiresUtc": "2027-01-10T04:44:19Z", "status": "pass" },
+    "webkitCold": { "jobId": 149748599689, "artifactId": 16488740562, "expiresUtc": "2027-01-10T04:47:11Z", "status": "fail", "observed": "Active worker and zero Cache Storage entries at first online launch." }
+  },
+  "diagnosis": {
+    "localOldWebKit": "Playwright 1.51.1 / WebKit r2140 on Linux. A disk-backed profile reported 0/457 on the candidate and 0/403 on the old runtime. A plain page with no service worker also failed to read a just-written Response from a named cache, while an in-memory context could read it.",
+    "reproduction": "Open a loopback HTML page in launchPersistentContext. Open a named cache and await cache.put(new URL('/probe.txt', location.href), new Response('known body')). cache.keys() returns zero and cache.match() is undefined.",
+    "oldAppleRunId": 48718559044,
+    "upstreamFix": "https://github.com/microsoft/playwright/pull/41701",
+    "fixedVersion": "Playwright 1.62.1 / WebKit 26.5 r2336"
+  },
+  "webkitRun": {
+    "id": 48718846164,
+    "platform": "macOS 15 arm64",
+    "cold": { "jobId": 149759979203, "artifactId": 16489466037, "expiresUtc": "2027-01-10T05:12:32Z", "status": "pass" },
+    "transition": { "jobId": 149759979720, "artifactId": 16488224437, "expiresUtc": "2027-01-10T05:12:46Z", "status": "pass", "oldCache": 403, "newCache": 457, "oldClientRetainedWhileWaiting": true },
+    "common": { "processRestartWithSameProfile": true, "originProbeFailed": true, "blockedRequestsPerJob": 10, "offlineCache": 457, "skillImageDecoded": true, "legacySaveByteExact": true, "candidateSaveByteExact": true, "paidGold": 9750000, "paidJP": 99960, "pageErrors": 0 },
+    "coldMigrationQuotaFailurePreservedLegacy": true
+  },
+  "localFixedWebKit": { "platform": "Debian 13", "scenario": "cold", "status": "pass", "offlineCache": 457, "blockedRequests": 4, "legacySaveByteExact": true, "candidateSaveByteExact": true, "pageErrors": 0 },
+  "reusedCoreRun": { "id": 48715054853, "jobId": 149747416680, "status": "pass", "checks": 23 },
+  "production": {
+    "sha": "1a42a763f88cd1ca01115fc9cc89491c70fc52e9",
+    "deploymentId": 8450467498,
+    "deploymentStatusId": 24493076074,
+    "deploymentStatus": "success",
+    "url": "https://unextt.github.io/legacy-of-summoners/",
+    "httpsMatchesDeploymentRuntime": true,
+    "cacheEntries": 403,
+    "cacheSuffix": "95629c0a729851ed",
+    "verifiedHttpsSha256": {
+      "index.html": "2abe9497d4bf7975ea78dca51c52ee9c362ac45c0c118c15bf7aa25e66c2f07b",
+      "summoners-v010c-demo.html": "0bac879211406abd55a3478cb034c2af3e2900c2011a9848b092a3515c6d9e7b",
+      "sw.js": "3c92ba1d9b02454117c3c16430513cd92670983b7cc2798dcb4d78049baf5a10"
+    },
+    "pagesSourceSettingsVerified": false,
+    "publishedRc1": false
+  },
+  "pending": [
+    "HTTPS preview on a physical iPhone 16 installed from Safari, including update, offline reopen and reverse transition.",
+    "Confirm the Pages source settings and obtain the owner's release authorization."
+  ],
+  "publicationPlan": "docs/V0131_PUBLICATION_PLAN.md"
+}

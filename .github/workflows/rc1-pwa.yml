@@ -25,7 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      # WebKit r2328 fixed disk-backed Cache Storage in persistent contexts.
+      - run: npm install --no-save --no-package-lock playwright@${{ matrix.engine == 'webkit' && '1.62.1' || '1.51.1' }}
       - if: matrix.engine == 'chromium'
         run: npx playwright install chromium
       - if: matrix.engine == 'webkit'
