@@ -2,7 +2,7 @@ name: V0.13.1 INTEGRATION.1 isolated candidate
 on:
   push:
     branches: [dev/v0131-race]
-    paths: ['qa/integration1*.cjs','.github/workflows/integration1.yml']
+    paths: ['qa/integration1.cjs','qa/integration1-build.cjs','qa/integration1-core.cjs','qa/integration1-balance.cjs','qa/dev4-ui.cjs','qa/dev3g-summoner.cjs','qa/dev3g-survival.cjs','qa/awaken*.cjs','qa/race2-prototype.cjs','qa/growth*.cjs','qa/dev3b-*.cjs','qa/dev3c-prototype.cjs','qa/dev3d-prototype.cjs','qa/art-skill1-*.json','qa/art-skill1-install.cjs','summoners-v010c-demo.html','sw.js','pwa.js']
 permissions:
   contents: read
 jobs:
