@@ -2,6 +2,7 @@ name: V0.17 Boss acceptance
 on:
   push:
     branches: [dev/v017-boss-collection]
+    paths-ignore: ['BOSS_ART_2_IMPORT.zip']
   workflow_dispatch:
 permissions:
   contents: read
