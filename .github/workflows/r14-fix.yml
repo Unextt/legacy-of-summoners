@@ -12,6 +12,7 @@ permissions:
   contents: read
 jobs:
   focused:
+    if: ${{ !contains(github.event.head_commit.message, '[pwa-only]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -26,4 +27,29 @@ jobs:
       - run: node qa/r14-cache.cjs
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node qa/r14-fix.cjs ${{ matrix.browser }}
+      - run: node qa/r14-fix.cjs ${{ matrix.browser }} ui
+  pwa:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/r14-cache.cjs
+      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node qa/r14-browser.cjs ${{ matrix.browser }} pwa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-fix-pwa-${{ matrix.browser }}
+          path: qa-output/r14-browser/
+          if-no-files-found: warn
