@@ -44,6 +44,26 @@ async function run(){
     await page.goto(origin+'/'+GAME);
     await page.locator('[name="name"]').fill('Первый призыватель');
     await page.getByRole('button',{name:'Начать путешествие'}).click();
+    // Item frame regression: actual gear slots, all six rarities and item details.
+    await click(page,'tab:inventory');
+    await click(page,'invpage:gear');
+    const slots=page.locator('.inv-cell[class*="inv-q"]');
+    assert(await slots.count()>0);
+    const frameChecks=await page.evaluate(()=>{
+     const verify=(el,i)=>{const a=getComputedStyle(el),b=getComputedStyle(el,'::after'),img=el.querySelector('img.item-frame-art');return !a.backgroundImage.includes('data:image')&&!a.backgroundImage.includes('collection-frames')&&b.backgroundImage.includes('collection-frames/item-'+(i+1)+'.webp')&&a.borderTopColor==='rgba(0, 0, 0, 0)'&&!!img&&getComputedStyle(img).backgroundImage==='none';};
+     const real=[...document.querySelectorAll('.inv-cell[class*="inv-q"]')].every(el=>verify(el,Number(el.className.match(/inv-q([0-5])/)[1])));
+     const test=document.createElement('div');document.body.append(test);
+     for(const cls of ['inv-cell','inv-detail-art'])for(let i=0;i<6;i++){const el=document.createElement('div');el.className=cls+' inv-q'+i;const im=document.createElement('img');im.className='art art-tile item-frame-art item-frame-q'+i;el.append(im);test.append(el);if(!verify(el,i)){test.remove();return false;}}
+     test.remove();return real;
+    });
+    assert(frameChecks,'single approved artwork layer for all equipment rarities');
+    await slots.first().click();
+    assert(await page.locator('.inv-detail-art').count()>0);
+    assert(await page.locator('.inv-detail-art').first().evaluate(el=>!getComputedStyle(el).backgroundImage.includes('data:image')&&getComputedStyle(el,'::after').backgroundImage.includes('collection-frames/')&&getComputedStyle(el.querySelector('img.item-frame-art')).backgroundImage==='none'));
+    if(width===393)await page.screenshot({path:out+'/'+engine+'-393-item-frame.png',animations:'disabled'});
+    await click(page,'invClose');
+    if(width===393)await page.screenshot({path:out+'/'+engine+'-393-inventory.png',animations:'disabled'});
+    await click(page,'tab:hunt');
     await click(page,'world:rifts');
     assert(await page.getByText('Активность откроется на 18 уровне.').isVisible());
     const profile=make(G,150,builds[4],2,4);
