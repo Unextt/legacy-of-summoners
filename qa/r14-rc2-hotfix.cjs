@@ -23,7 +23,8 @@ const root=process.cwd(),server=http.createServer((req,res)=>{try{
   await p.goto(origin+'/'+GAME);await p.waitForFunction(()=>typeof G!=='undefined');
   await p.evaluate(()=>{s=G.fresh('Hotfix QA','wild');tab='inventory';inventoryPage='echo';echoMode='relic';render();});
   const slots=p.locator('.echo-inventory .echo-slots .echo-empty-slot img');assert.equal(await slots.count(),2);
-  assert(await slots.evaluateAll(async xs=>{await Promise.all(xs.map(x=>x.decode()));return xs.every(x=>x.naturalWidth>0&&x.getAttribute('src').startsWith('assets/echoes/'));}));
+  await p.waitForFunction(()=>{const xs=[...document.querySelectorAll('.echo-inventory .echo-slots .echo-empty-slot img')];return xs.length===2&&xs.every(x=>x.complete&&x.naturalWidth>0&&x.getAttribute('src').startsWith('assets/echoes/'));});
+  assert(await slots.evaluateAll(async xs=>{const srcs=xs.map(x=>x.src);const images=await Promise.all(srcs.map(async src=>{const im=new Image();im.src=src;await im.decode();return im.naturalWidth;}));return images.every(n=>n>0)&&xs.every((x,i)=>x.isConnected&&x.complete&&x.naturalWidth>0&&x.src===srcs[i]);}));
   assert.equal(await p.locator('.echo-inventory .echo-slots button').filter({hasText:'Пусто'}).count(),2);
   await p.locator('button[data-act="echoMode:chests"]').first().click();
   const lost=p.locator('[data-echo-details="chest-lost"]'),magic=p.locator('[data-echo-details="chest-magic"]');
@@ -34,8 +35,32 @@ const root=process.cwd(),server=http.createServer((req,res)=>{try{
   await lost.locator('summary').click();await p.evaluate(()=>render());assert(!(await lost.evaluate(x=>x.open)));assert(await magic.evaluate(x=>x.open));
   const stone=await p.evaluate(()=>{const rows=[];for(let q=0;q<6;q++){const a=G.stoneId('aimstone',q),b=G.stoneId('luckstone',q),x=G.stoneValue(a,7),y=G.stoneValue(b,7);rows.push({x,y,a:stoneEffect(a,7),b:stoneEffect(b,7),name:G.stoneTypes[a].name,stat:G.stoneTypes[a].stat});}return rows;});
   for(let q=0;q<6;q++){const r=stone[q];assert.equal(r.name,'Критический шанс');assert.equal(r.stat,'crit');assert.match(r.a,/Шанс критического удара \+/);assert.match(r.b,/Урон критического удара \+/);assert(!r.a.includes('Напр.'));if(q){assert(r.x>stone[q-1].x);assert(r.y>stone[q-1].y);}}
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
-  results.push({width,details:'PASS',emptySlotArt:'PASS',stoneQualities:6});await ctx.close();
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const target=await p.evaluate(()=>{const h=G.fresh('Pause QA','wild');s=h;tab='hunt';const e=G.enemies.find(e=>e.zone===0&&!e.boss&&!e.dungeonOnly);
+   if(!G.startOfflineHunt(s,e.id).ok)throw Error('offline hunt fixture');
+   s.fight.hp=100000;s.fight.heroNext=50;s.fight.enemyNext=50;if(!save())throw Error('fixture save');render();return e.id;});
+  await p.locator('button[data-act="echoBattleOptions"]').click();
+  assert(await p.locator('.echo-pause').isVisible());
+  const snapshot=()=>p.evaluate(()=>({fight:JSON.stringify(s.fight),hp:s.hp,mp:s.mp,kills:s.kills,gold:s.gold,jp:s.jp,echo:s.echo.time,target:s.offlineTarget,armed:s.farm.offline&&s.auto}));
+  const frozen=await snapshot();assert.equal(frozen.target,null);assert(frozen.armed);
+  await p.waitForTimeout(1400);assert.deepEqual(await snapshot(),frozen);
+  assert(await p.locator('button[data-act="potion"]').isDisabled());assert(await p.locator('button[data-act="retreat"]').isDisabled());
+  await p.evaluate(()=>{act('potion');act('retreat');act('petcast');restoreOffline(true);render();});assert.deepEqual(await snapshot(),frozen);
+  await p.locator('button[data-act="infoOpen:autoskills"]').click();await p.waitForTimeout(650);assert.deepEqual(await snapshot(),frozen);
+  await p.locator('button[data-act="infoClose"]').first().click();assert(await p.locator('.echo-pause').isVisible());
+  await p.locator('.echo-battle-menu button[data-act="tab:settings"]').click();await p.waitForTimeout(700);assert.deepEqual(await snapshot(),frozen);
+  await p.locator('button[data-act="tab:hunt"]').first().click();assert(await p.locator('.echo-pause').isVisible());
+  await p.locator('button[data-act="echoBattleOptions"]').click();
+  assert.equal(await p.locator('.echo-pause').count(),0);
+  assert.equal(await p.evaluate(()=>s.offlineTarget),target);
+  await p.waitForFunction(elapsed=>s.fight?.elapsed>elapsed,JSON.parse(frozen.fight).elapsed);
+  await p.locator('button[data-act="echoBattleOptions"]').click();
+  assert(await p.locator('.echo-pause').isVisible());
+  await p.locator('.echo-battle-menu button[data-act^="offlineStart:"]').click();
+  assert.equal(await p.locator('.echo-pause').count(),0);
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).offlineTarget),target);
+  assert.deepEqual(errors,[]);
+  results.push({width,details:'PASS',emptySlotArt:'PASS',stoneQualities:6,battlePause:'PASS',offlineArm:'PASS'});await ctx.close();
  }
  console.log(JSON.stringify({status:'PASS',engine,results}));
 }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
