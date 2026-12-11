@@ -23,6 +23,9 @@ const petCard=species=>petAsset(species,'item');
 const petBookCard=species=>petAsset(species,'book');
 // Context decides which key symbol to display; no change to the actual inventory key.
 const dungeonKey=(G,dungeonId,context='regular')=>Object.hasOwn(G.dungeons,dungeonId)?resource(context==='hidden'?'hiddenKey':'dungeonKey'):null;
-const api=Object.freeze({lookup,gear,enemy,skill,pet,petIcon,ownedPet,region,dungeon,resource,petCard,petBookCard,identitySource,dungeonKey});
+// Future atlas exports fill this mapping with paths under assets/echoes.
+const echoPaths=Object.freeze({});
+const echo=(id,type)=>echoPaths[type+'/'+id]||null;
+const api=Object.freeze({lookup,echo,gear,enemy,skill,pet,petIcon,ownedPet,region,dungeon,resource,petCard,petBookCard,identitySource,dungeonKey});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.R10eAssets=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
