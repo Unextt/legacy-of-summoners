@@ -102,6 +102,30 @@ function checks(){
     s.echo.dust=24;assert(E.recycle(s));assert.equal(s.echo.chests.magic,1);assert.equal(s.echo.dust,0);
     return {batch:5,repeatDenied:true,protectedDuplicate:true};
   });
+  test('chest guarantees advance once per committed opening',()=>{
+    const s=rich();
+    for(const [id,c] of Object.entries(E.chest)){
+      s.echo.chests[id]=1;s.echo.pity[id]=c.pity-1;
+      const [model]=E.open(s,id,1);assert(E.catalog[model].tier>=c.minimum);
+      assert.equal(s.echo.pity[id],0);assert.equal(E.open(G.load(JSON.stringify(s)),id,1),null);
+    }
+    return Object.fromEntries(Object.entries(E.chest).map(([k,c])=>[k,c.pity]));
+  });
+  test('localized skill projections across all specialization and race combinations',()=>{
+    let rows=0;
+    for(const [path,spec] of profiles)for(const race of races){
+      const s=fixture(G,path,spec,race,0);
+      for(const k of Object.keys(G.skills))if(G.canLearn(s,k)){
+        const def=G.racialSkill(s,k);assert(def.name&&def.cd>=0);
+        for(const rank of [1,3,5]){
+          const q=G.skillPreview(s,k,rank,0);assert(q&&Array.isArray(q.rows));
+          for(const row of q.rows)assert(row.label&&(row.value===null||Number.isFinite(row.value)));
+          rows++;
+        }
+      }
+    }
+    return {specializations:profiles.length,races:races.length,projections:rows};
+  });
   test('quality, second pet and special cooldown remain separate',()=>{
     const s=rich(),p=Object.keys(s.pets).find(id=>G.petRole(s,id)==='reserve');
     assert(E.setSecond(s,p));assert.equal(E.secondaryPet(s),p);assert.equal(G.petRole(s,p),'reserve');
@@ -140,7 +164,7 @@ function checks(){
   });
   test('offline rewards, report and checkpoint consumption',()=>{
     const s=hero(G,90,['warrior','guardian'],'dawn','major'),e=enemyNear(G,90,'normal');s.hp=G.maxHp(s);s.potions=100;
-    s.farm.stopHp=10;s.farm.skills=['cleave'];assert(G.startOfflineHunt(s,e.id).ok);G.checkpoint(s,T);
+    s.echo.rng=1;s.farm.stopHp=10;s.farm.skills=['cleave'];assert(G.startOfflineHunt(s,e.id).ok);G.checkpoint(s,T);
     const report=G.settleOffline(s,T+7200000,seed(5));assert(report.kills>10);const trail=plain(report.echo);
     assert(Object.values(trail).reduce((a,b)=>a+b,0)>0);assert.equal(G.settleOffline(s,T+7200000,seed(5)),null);
     assert(G.load(JSON.stringify(s)));return {simulated:report.simulated,kills:report.kills,echo:trail};
@@ -161,10 +185,29 @@ function matrix(){
   for(const [i,c] of profiles.entries())for(const [j,race] of races.entries())for(const lv of [50,100,150])for(const kind of ['elite','boss','dungeon']){
     for(const stage of ['base','major'])append(lv,c,race,kind,stage,911+i*3+j);
   }
+  // Every dungeon route and existing boss, with and without new items. A separate pressure
+  // pass runs without potions or the extra defensive safety net of an active pet.
+  for(const [id,dungeon] of Object.entries(G.dungeons))for(const stage of ['base','major']){
+    const game=stage==='base'?A:G,e=game.enemies.find(a=>a.id===dungeon.rooms.at(-1)),c=profiles[rows.length%profiles.length];
+    const s=hero(game,Math.max(e.lv,dungeon.lv||1),c,'dawn',stage==='base'?'legacy':stage);
+    s.zone=dungeon.zone;s.keys[dungeon.requires]=100;s.run={id,room:dungeon.rooms.length-1};
+    assert(game.nextRoom(s));const before=s.kills;let elapsed=0;
+    s.combatAuto.enabled=true;s.combatAuto.skills=Object.keys(game.skills).filter(k=>s.skill[k]&&game.canLearn(s,k));
+    const rng=seed(96);while(s.fight&&elapsed<180){game.tick(s,rng,.5);elapsed+=.5;}
+    rows.push({lv:s.lv,path:c[0],spec:c[1],race:'dawn',kind:'dungeonFinal',stage,enemy:e.id,route:id,win:s.kills>before,seconds:elapsed,gold:s.gold-25000,jp:s.jp});
+  }
+  for(const e of G.enemies.filter(e=>e.boss&&!e.dungeonOnly)){
+    for(const stage of ['base','major','pressure']){
+      const game=stage==='base'?A:G,lv=Math.max(e.lv,game.zones[e.zone].lv),c=profiles[e.lv%profiles.length],s=hero(game,lv,c,'shadow',stage==='major'?'major':'legacy');
+      if(stage==='pressure'){s.activePet=null;s.potions=0;for(const item of Object.values(s.items))item.plus=0;s.hp=game.maxHp(s)*.7;}
+      const result=combat(game,s,e,seed(517),'boss',180,stage!=='pressure');
+      rows.push({lv,path:c[0],spec:c[1],race:'shadow',kind:'allWorldBosses',stage,enemy:e.id,...result});
+    }
+  }
   const groups={};for(const r of rows){const g=groups[r.kind+':'+r.stage]??={n:0,wins:0,wonSeconds:0,gold:0,jp:0,seconds:0};g.n++;g.wins+=Number(r.win);g.wonSeconds+=r.win?r.seconds:0;g.seconds+=r.seconds;g.gold+=r.gold;g.jp+=r.jp;}
   const summary=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,{samples:v.n,wins:v.wins,meanWinSeconds:v.wins?+(v.wonSeconds/v.wins).toFixed(2):null,goldPerHour:Math.round(v.gold/v.seconds*3600),jpPerHour:Math.round(v.jp/v.seconds*3600)}]));
   const lootRows={};
-  for(const [kind,c] of Object.entries(E.chest))lootRows[kind]={perRarityPercent:plain(c.weights),averageOpensForMythic:Math.round(100/c.weights[5]),medianOpensForMythic:Math.ceil(Math.log(.5)/Math.log(1-c.weights[5]/100))};
+  for(const [kind,c] of Object.entries(E.chest))lootRows[kind]={perRarityPercent:plain(c.weights),averageOpensForMythic:Math.round(100/c.weights[5]),unprotectedMedianOpensForMythic:Math.ceil(Math.log(.5)/Math.log(1-c.weights[5]/100)),pityAfter:c.pity,minimumGuaranteedTier:c.minimum};
   return {base:BASE,assumptions:'Synthetic loadouts independently initialized per encounter; per-hour extrapolation excludes loading, movement and downtime. Baseline uses the published V0.13.1 engine.',samples:rows.length,profiles:profiles.length,races,levelCoverage:[1,150],summary,lootRows,rows};
 }
 if(require.main===module){const matrixRun=process.argv.includes('--matrix'),report=matrixRun?matrix():checks();const out=process.env.QA_OUT||'qa-output';fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/'+(matrixRun?'r14-balance.json':'r14-core.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(matrixRun?report.summary:report));}

@@ -68,13 +68,14 @@ function geometry(page){return page.evaluate(async()=>{
   return {screen:innerHeight,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,floor:rect('nav')?.top||innerHeight,portrait:[rect('[data-vfx="hero"]'),rect('[data-vfx="enemy"]')],battle:rect('.combat-panel'),skills:skills.length,minHeight:Math.min(...skills.map(x=>x.getBoundingClientRect().height)),minWidth:Math.min(...skills.map(x=>x.getBoundingClientRect().width)),pets:document.querySelectorAll('.echo-battle-pet').length,effects:document.querySelectorAll('.battle-status-button').length,available:skills.filter(x=>!x.disabled).length};
 });}
 async function battle(browser,origin){
+  const safeArea=async(page,width,height)=>{if(width===393&&height===725)await page.addStyleTag({content:'body:not(.art-entry) main{padding-top:65px} nav{padding-bottom:38px}'});};
   for(const [width,height] of [[320,568],[393,852],[393,725],[430,932]]){
     const ctx=await browser.newContext(options({width,height}));await installTimers(ctx);
     const errors=[],p=observe(await ctx.newPage(),errors);
     try{
-      await p.goto(origin+'before/'+GAME);await setup(p,'one');const old=await geometry(p);
+      await p.goto(origin+'before/'+GAME);await safeArea(p,width,height);await setup(p,'one');const old=await geometry(p);
       if(width===393&&height===852)await screen(p,'00-before-battle',true);
-      await p.goto(origin+GAME);
+      await p.goto(origin+GAME);await safeArea(p,width,height);
       for(const [i,name] of ['none','one','pair','maximum'].entries()){
         const skills=await setup(p,name),m=await geometry(p);
         assert.equal(m.width,width);assert.equal(m.scrollWidth,width);
@@ -125,7 +126,7 @@ async function windows(browser,origin){
     await p.evaluate(()=>{s.encounterMeta.pending={kind:'keeper',enemy:G.enemies.filter(e=>!e.boss&&!e.dungeonOnly).at(-1).id};tab='hunt';render();});
     assert(await button(p,'encounterAccept').isVisible());await screen(p,'11-rare-encounter',true);
     const farm=hero(C,90,['warrior','guardian'],'dawn','major'),target=enemyNear(C,90,'normal').id;
-    await p.evaluate(({profile,target})=>{s=G.load(profile);s.farm.stopHp=10;s.farm.skills=['cleave'];s.potions=100;
+    await p.evaluate(({profile,target})=>{s=G.load(profile);s.echo.rng=1;s.farm.stopHp=10;s.farm.skills=['cleave'];s.potions=100;
       if(!G.startOfflineHunt(s,target).ok)throw Error('farm');G.checkpoint(s,Date.now()-7200000);
       let x=5;offlineReport=G.settleOffline(s,Date.now(),()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;});
       if(!offlineReport?.kills)throw Error('missing offline wins');render();
