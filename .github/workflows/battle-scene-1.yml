@@ -22,7 +22,7 @@ jobs:
       - run: node qa/r14-cache.cjs
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node qa/battle-scene-1.cjs ${{ matrix.browser }}
+      - run: node qa/battle-scene-1.cjs ${{ matrix.browser }} pwa
       - uses: actions/upload-artifact@v4
         if: always()
         with:
