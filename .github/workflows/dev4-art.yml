@@ -1,0 +1,24 @@
+name: ART.SKILL.1 and isolated save export
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/dev4-art-test.cjs','.github/workflows/dev4-art.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps webkit
+      - run: node qa/dev4-art-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev4-art-skills
+          path: dev4-art-skills.png
