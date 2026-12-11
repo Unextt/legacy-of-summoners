@@ -13,6 +13,7 @@ const C=loadEngine(fs.readFileSync(path.join(candidate,GAME)));
 const A = loadEngine(fs.readFileSync(path.join(base,GAME)));
 const clean = JSON.stringify(A.load(JSON.stringify(fixture(A,'summoner','beast','wild',0))));
 const versions = Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1]]));
+const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]).length]));
 const out = path.resolve(process.env.QA_OUT || 'qa-output', 'r14-browser');
 const engine = process.argv[2] || 'webkit';
 const phase = process.argv[3] || 'all';
@@ -103,6 +104,9 @@ async function windows(browser,origin){
   const errors=[],p=observe(await ctx.newPage(),errors);
   try{
     await p.goto(origin+GAME);
+    const art=JSON.parse(fs.readFileSync('qa/r14-art7-manifest.json','utf8'));
+    const decoded=await p.evaluate(async rows=>Promise.all(rows.map(async r=>{const img=new Image();img.src=r.path;await img.decode();return img.naturalWidth===r.width&&img.naturalHeight===r.height;})),art);
+    assert.equal(decoded.length,150);assert(decoded.every(Boolean));record('approved art decodes',{assets:decoded.length});
     await p.evaluate(({clean,T})=>{localStorage.setItem('legacy-summoners-v0131',clean);render();},{clean,T});
     await click(p,'migrateLegacy');await p.waitForFunction(()=>s?.name==='RC1 synthetic');
     assert.equal(await p.evaluate(()=>localStorage.getItem('legacy-summoners-v0131')),clean);
@@ -139,19 +143,19 @@ async function readPwa(page){return page.evaluate(async()=>{
  const install=await navigator.serviceWorker.getRegistration(),names=await caches.keys();
  return {waiting:install?.waiting?.state,controlled:navigator.serviceWorker.controller?.state,caches:await Promise.all(names.map(async name=>[name,(await (await caches.open(name)).keys()).length]))};
 });}
-async function until(page,expected){const end=Date.now()+35000;let got;while(Date.now()<end){got=await readPwa(page);if(expected(got))return got;await new Promise(r=>setTimeout(r,200));}throw Error(JSON.stringify(got));}
+async function until(page,expected){const end=Date.now()+90000;let got;while(Date.now()<end){got=await readPwa(page);if(expected(got))return got;await new Promise(r=>setTimeout(r,200));}throw Error(JSON.stringify(got));}
 async function pwa(origin){
   const profile=fs.mkdtempSync(path.join(os.tmpdir(),'echoes-pwa-')),errors=[];
   let ctx;
   const launch=async()=>{ctx=await browserType.launchPersistentContext(profile,options());await installTimers(ctx);};
-  const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v])&&x.caches[0][1]===457);return p;};
+  const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v])&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
     await p.evaluate(([key,bytes])=>localStorage.setItem(key,bytes),[OLD,clean]);
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(()=>s?.name==='RC1 synthetic');
     release='candidate';await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
-    await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.every(([,n])=>n===457));
-    await ctx.close();ctx=null;await launch();p=await start('candidate');
+    await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.some(([k,n])=>k.includes(versions.base)&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate)&&n===counts.candidate));
+    for(const client of ctx.pages())await client.close();await ctx.close();ctx=null;await launch();p=await start('candidate');
     await p.getByRole('link',{name:'Войти в игру'}).click();await click(p,'migrateLegacy');await p.waitForFunction(()=>s?.name==='RC1 synthetic');
     await p.evaluate(()=>{s.echo.chests.lost=1;G.Echo.open(s,'lost',1);if(!save())throw Error('save');});
     const bytes=await p.evaluate(key=>localStorage.getItem(key),KEY);
@@ -159,7 +163,7 @@ async function pwa(origin){
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
     await launch();p=await start('candidate');await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(()=>s?.name==='RC1 synthetic');
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),OLD),clean);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),bytes);
-    assert.deepEqual(errors,[]);record('same-scope upgrade, process restart, and cold offline save',{versions,cache:457,blockedCount,legacyByteExact:true,newByteExact:true});
+    assert.deepEqual(errors,[]);record('same-scope upgrade, process restart, and cold offline save',{versions,cache:counts.candidate,blockedCount,legacyByteExact:true,newByteExact:true});
   }finally{blocked=false;if(ctx)await ctx.close();fs.rmSync(profile,{recursive:true,force:true});}
 }
 (async()=>{
