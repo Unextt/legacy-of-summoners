@@ -1,0 +1,684 @@
+{
+  "stage": "V0.14 RC1 Echoes of the Ancients",
+  "status": "technical acceptance passed in tested scope",
+  "baseSha": "3934a2a1b758a8f8262398d84d1d34719ad2fb11",
+  "testedBuildSha": "8187876b9420d060c35234646d3bff046e36cdaf",
+  "cache": {
+    "entries": 457,
+    "bytes": 35271622,
+    "suffix": "b50b9afe9317b622"
+  },
+  "gameSha256": "d8c11b918f7176508037caeedf47263ccd15afe533204707e5a81effd1aa4fdc",
+  "swSha256": "b315dfaaf13741bf10eea6a1ab8cabf27224e2ecc004615d4115c66a654879fc",
+  "package": {
+    "runId": 48730905664,
+    "jobId": 149799717334,
+    "artifactId": 16494532746,
+    "expiresUtc": "2027-01-10T06:46:21Z"
+  },
+  "core": [
+    {
+      "name": "catalog and weighted tables",
+      "status": "pass",
+      "detail": {
+        "relics": 60,
+        "wings": 48,
+        "relicEffectFamilies": 20,
+        "relicEffectVariants": 80,
+        "petTalentFamilies": 10,
+        "petTalentVariants": 40
+      }
+    },
+    {
+      "name": "legacy and repeated save migration",
+      "status": "pass",
+      "detail": {
+        "rich": 45,
+        "versions": 9
+      }
+    },
+    {
+      "name": "existing combat formulas for a build without Echoes",
+      "status": "pass",
+      "detail": {
+        "pairs": 45,
+        "exclusions": "legacy RNG, rewards and battle exact for these fixtures; rare additions tracked separately"
+      }
+    },
+    {
+      "name": "equipment and reserve transaction",
+      "status": "pass",
+      "detail": {
+        "inventoryLimit": 120,
+        "retainsReserve": true
+      }
+    },
+    {
+      "name": "chest batches, protected duplicates, dust and reloading",
+      "status": "pass",
+      "detail": {
+        "batch": 5,
+        "repeatDenied": true,
+        "protectedDuplicate": true
+      }
+    },
+    {
+      "name": "chest guarantees advance once per committed opening",
+      "status": "pass",
+      "detail": {
+        "lost": 12,
+        "magic": 30,
+        "ancient": 120
+      }
+    },
+    {
+      "name": "localized skill projections across all specialization and race combinations",
+      "status": "pass",
+      "detail": {
+        "specializations": 15,
+        "races": 3,
+        "projections": 1080
+      }
+    },
+    {
+      "name": "quality, second pet and special cooldown remain separate",
+      "status": "pass",
+      "detail": {
+        "talentsPerPerfect": 3,
+        "secondRole": true
+      }
+    },
+    {
+      "name": "legacy trade and card refund protect marked cards",
+      "status": "pass",
+      "detail": {
+        "oneRank3Refund": true
+      }
+    },
+    {
+      "name": "fatal protection persists and cannot trigger twice",
+      "status": "pass",
+      "detail": {
+        "persistentCombatSeconds": 600
+      }
+    },
+    {
+      "name": "all six encounters can be accepted without disturbing another encounter",
+      "status": "pass",
+      "detail": {
+        "encounters": 6
+      }
+    },
+    {
+      "name": "offline rewards, report and checkpoint consumption",
+      "status": "pass",
+      "detail": {
+        "simulated": 1764.75,
+        "kills": 77,
+        "echo": {
+          "relic": 0,
+          "chest": 0,
+          "card": 0,
+          "essence": 1,
+          "meeting": 0
+        }
+      }
+    }
+  ],
+  "isolatedMechanics": {
+    "relicEffects": 80,
+    "petTalents": 40,
+    "rareEncounterWins": [
+      "goblin",
+      "mimic",
+      "golden",
+      "awakened",
+      "rift",
+      "keeper"
+    ]
+  },
+  "simulation": {
+    "samples": 1338,
+    "profiles": 15,
+    "races": [
+      "shadow",
+      "dawn",
+      "wild"
+    ],
+    "levelCoverage": [
+      1,
+      150
+    ],
+    "summary": {
+      "normal:base": {
+        "samples": 150,
+        "wins": 150,
+        "meanWinSeconds": 10.77,
+        "goldPerHour": 198470,
+        "jpPerHour": 137917
+      },
+      "normal:rare": {
+        "samples": 150,
+        "wins": 150,
+        "meanWinSeconds": 10.75,
+        "goldPerHour": 198840,
+        "jpPerHour": 138173
+      },
+      "normal:major": {
+        "samples": 150,
+        "wins": 150,
+        "meanWinSeconds": 10.56,
+        "goldPerHour": 202418,
+        "jpPerHour": 140660
+      },
+      "elite:base": {
+        "samples": 135,
+        "wins": 135,
+        "meanWinSeconds": 36.97,
+        "goldPerHour": 112533,
+        "jpPerHour": 50278
+      },
+      "elite:major": {
+        "samples": 135,
+        "wins": 135,
+        "meanWinSeconds": 35.31,
+        "goldPerHour": 117821,
+        "jpPerHour": 52641
+      },
+      "boss:base": {
+        "samples": 135,
+        "wins": 135,
+        "meanWinSeconds": 68.32,
+        "goldPerHour": 73983,
+        "jpPerHour": 43157
+      },
+      "boss:major": {
+        "samples": 135,
+        "wins": 135,
+        "meanWinSeconds": 66.28,
+        "goldPerHour": 76257,
+        "jpPerHour": 44483
+      },
+      "dungeon:base": {
+        "samples": 135,
+        "wins": 135,
+        "meanWinSeconds": 15.83,
+        "goldPerHour": 175225,
+        "jpPerHour": 122627
+      },
+      "dungeon:major": {
+        "samples": 135,
+        "wins": 135,
+        "meanWinSeconds": 15.27,
+        "goldPerHour": 181729,
+        "jpPerHour": 127179
+      },
+      "dungeonFinal:base": {
+        "samples": 18,
+        "wins": 12,
+        "meanWinSeconds": 52.5,
+        "goldPerHour": 171120,
+        "jpPerHour": 81850
+      },
+      "dungeonFinal:major": {
+        "samples": 18,
+        "wins": 13,
+        "meanWinSeconds": 50.5,
+        "goldPerHour": 214651,
+        "jpPerHour": 97745
+      },
+      "allWorldBosses:base": {
+        "samples": 14,
+        "wins": 14,
+        "meanWinSeconds": 52.39,
+        "goldPerHour": 65040,
+        "jpPerHour": 38518
+      },
+      "allWorldBosses:major": {
+        "samples": 14,
+        "wins": 14,
+        "meanWinSeconds": 51.07,
+        "goldPerHour": 66723,
+        "jpPerHour": 39514
+      },
+      "allWorldBosses:pressure": {
+        "samples": 14,
+        "wins": 0,
+        "meanWinSeconds": null,
+        "goldPerHour": -545455,
+        "jpPerHour": 0
+      }
+    }
+  },
+  "browsers": {
+    "chromium": {
+      "status": "pass",
+      "scenarios": 22,
+      "maxLayout": [
+        {
+          "width": 320,
+          "height": 568,
+          "baselineBottom": 871.765625,
+          "screen": 568,
+          "scrollWidth": 320,
+          "floor": 511,
+          "portrait": [
+            {
+              "width": 64,
+              "height": 64,
+              "bottom": 116,
+              "top": 52
+            },
+            {
+              "width": 64,
+              "height": 64,
+              "bottom": 116,
+              "top": 52
+            }
+          ],
+          "battle": {
+            "width": 308,
+            "height": 486.84375,
+            "bottom": 498.84375,
+            "top": 12
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 47.328125,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        },
+        {
+          "width": 393,
+          "height": 852,
+          "baselineBottom": 882.5,
+          "screen": 852,
+          "scrollWidth": 393,
+          "floor": 795,
+          "portrait": [
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 124.734375,
+              "top": 54
+            },
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 124.734375,
+              "top": 54
+            }
+          ],
+          "battle": {
+            "width": 377,
+            "height": 458.578125,
+            "bottom": 470.578125,
+            "top": 12
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 49.5625,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        },
+        {
+          "width": 393,
+          "height": 725,
+          "baselineBottom": 941.5,
+          "screen": 725,
+          "scrollWidth": 393,
+          "floor": 634,
+          "portrait": [
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 183.734375,
+              "top": 113
+            },
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 183.734375,
+              "top": 113
+            }
+          ],
+          "battle": {
+            "width": 377,
+            "height": 458.578125,
+            "bottom": 529.578125,
+            "top": 71
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 49.5625,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "baselineBottom": 889.15625,
+          "screen": 932,
+          "scrollWidth": 430,
+          "floor": 875,
+          "portrait": [
+            {
+              "width": 77.390625,
+              "height": 77.390625,
+              "bottom": 131.390625,
+              "top": 54
+            },
+            {
+              "width": 77.390625,
+              "height": 77.390625,
+              "bottom": 131.390625,
+              "top": 54
+            }
+          ],
+          "battle": {
+            "width": 414,
+            "height": 465.234375,
+            "bottom": 477.234375,
+            "top": 12
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 47.75,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        }
+      ],
+      "render": [
+        {
+          "width": 320,
+          "height": 568,
+          "medianMs": 2,
+          "p95Ms": 4,
+          "nodes": 107
+        },
+        {
+          "width": 393,
+          "height": 852,
+          "medianMs": 1.3000000000465661,
+          "p95Ms": 2.199999999953434,
+          "nodes": 107
+        },
+        {
+          "width": 393,
+          "height": 725,
+          "medianMs": 1.7000000001862645,
+          "p95Ms": 2.5999999998603016,
+          "nodes": 107
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "medianMs": 1.2999999998137355,
+          "p95Ms": 1.8000000000465661,
+          "nodes": 107
+        }
+      ],
+      "migrationAndQuota": {
+        "width": 393,
+        "lootScreens": 8,
+        "legacyCopyExact": true,
+        "quotaRollback": true,
+        "chestNoReplay": true
+      },
+      "coldOffline": {
+        "versions": {
+          "base": "V0.13.1-RC1",
+          "candidate": "V0.14-RC1"
+        },
+        "cache": 457,
+        "blockedCount": 2,
+        "legacyByteExact": true,
+        "newByteExact": true
+      },
+      "coldOfflineOnFinalSha": {
+        "versions": {
+          "base": "V0.13.1-RC1",
+          "candidate": "V0.14-RC1"
+        },
+        "cache": 457,
+        "blockedCount": 2,
+        "legacyByteExact": true,
+        "newByteExact": true
+      }
+    },
+    "webkit": {
+      "status": "pass",
+      "scenarios": 22,
+      "maxLayout": [
+        {
+          "width": 320,
+          "height": 568,
+          "baselineBottom": 871.75,
+          "screen": 568,
+          "scrollWidth": 320,
+          "floor": 511,
+          "portrait": [
+            {
+              "width": 64,
+              "height": 64,
+              "bottom": 116,
+              "top": 52
+            },
+            {
+              "width": 64,
+              "height": 64,
+              "bottom": 116,
+              "top": 52
+            }
+          ],
+          "battle": {
+            "width": 308,
+            "height": 486.84375,
+            "bottom": 498.84375,
+            "top": 12
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 47.328125,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        },
+        {
+          "width": 393,
+          "height": 852,
+          "baselineBottom": 882.484375,
+          "screen": 852,
+          "scrollWidth": 393,
+          "floor": 795,
+          "portrait": [
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 124.734375,
+              "top": 54
+            },
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 124.734375,
+              "top": 54
+            }
+          ],
+          "battle": {
+            "width": 377,
+            "height": 458.578125,
+            "bottom": 470.578125,
+            "top": 12
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 49.5625,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        },
+        {
+          "width": 393,
+          "height": 725,
+          "baselineBottom": 941.484375,
+          "screen": 725,
+          "scrollWidth": 393,
+          "floor": 634,
+          "portrait": [
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 183.734375,
+              "top": 113
+            },
+            {
+              "width": 70.734375,
+              "height": 70.734375,
+              "bottom": 183.734375,
+              "top": 113
+            }
+          ],
+          "battle": {
+            "width": 377,
+            "height": 458.578125,
+            "bottom": 529.578125,
+            "top": 71
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 49.5625,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "baselineBottom": 889.140625,
+          "screen": 932,
+          "scrollWidth": 430,
+          "floor": 875,
+          "portrait": [
+            {
+              "width": 77.390625,
+              "height": 77.390625,
+              "bottom": 131.390625,
+              "top": 54
+            },
+            {
+              "width": 77.390625,
+              "height": 77.390625,
+              "bottom": 131.390625,
+              "top": 54
+            }
+          ],
+          "battle": {
+            "width": 414,
+            "height": 465.234375,
+            "bottom": 477.234375,
+            "top": 12
+          },
+          "skills": 12,
+          "minHeight": 44,
+          "minWidth": 47.75,
+          "pets": 2,
+          "effects": 9,
+          "available": 4
+        }
+      ],
+      "render": [
+        {
+          "width": 320,
+          "height": 568,
+          "medianMs": 4,
+          "p95Ms": 5,
+          "nodes": 107
+        },
+        {
+          "width": 393,
+          "height": 852,
+          "medianMs": 2,
+          "p95Ms": 3,
+          "nodes": 107
+        },
+        {
+          "width": 393,
+          "height": 725,
+          "medianMs": 2,
+          "p95Ms": 4,
+          "nodes": 107
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "medianMs": 2,
+          "p95Ms": 2,
+          "nodes": 107
+        }
+      ],
+      "migrationAndQuota": {
+        "width": 393,
+        "lootScreens": 8,
+        "legacyCopyExact": true,
+        "quotaRollback": true,
+        "chestNoReplay": true
+      },
+      "coldOffline": {
+        "versions": {
+          "base": "V0.13.1-RC1",
+          "candidate": "V0.14-RC1"
+        },
+        "cache": 457,
+        "blockedCount": 3,
+        "legacyByteExact": true,
+        "newByteExact": true
+      },
+      "coldOfflineOnFinalSha": {
+        "versions": {
+          "base": "V0.13.1-RC1",
+          "candidate": "V0.14-RC1"
+        },
+        "cache": 457,
+        "blockedCount": 3,
+        "legacyByteExact": true,
+        "newByteExact": true
+      }
+    }
+  },
+  "screenshots": [
+    "webkit-00-before-battle.png",
+    "webkit-01-battle-none.png",
+    "webkit-02-battle-one.png",
+    "webkit-03-battle-pair.png",
+    "webkit-04-battle-maximum.png",
+    "webkit-05-inventory-slots.png",
+    "webkit-06-relic-comparison.png",
+    "webkit-07-wing-collection.png",
+    "webkit-08-opening-chest.png",
+    "webkit-09-pet-quality.png",
+    "webkit-10-pet-talents.png",
+    "webkit-11-rare-encounter.png",
+    "webkit-12-offline-report.png",
+    "chromium-00-before-battle.png",
+    "chromium-04-battle-maximum.png"
+  ],
+  "limitations": [
+    "Physical iPhone acceptance pending. Safe areas were approximated at 393×725 CSS px with 59 px top and 34 px bottom allowances.",
+    "Progression modeled using separate level snapshots and predefined loadouts, not one uninterrupted save.",
+    "Text pass focused on active skills, requested terminology, existing system help and new content. Full line-by-line editing of all existing lore and quests pending.",
+    "Incoming attacks against pets remain outside the project combat model."
+  ],
+  "uiAndSimulationSha": "6a24013c1dd360aa1545cabb6511be8d2c3d9711",
+  "privatePreview": {
+    "url": "https://summoners-echoes-rc1-6a24013.transparentmesa32.chatgpt.site/",
+    "deploymentId": "appgdep_6b1b9c5992ec8191a4e84dcc49243f24",
+    "status": "deployed privately",
+    "verification": "The HTTPS entry showed the owner login gate. Browser tests of the game used the same files on an isolated test origin."
+  },
+  "lastRevision": "Changed four skill preview labels. Targeted core, effect, integrity and cold-PWA checks rerun; screenshots and balance matrix use preceding mechanically identical revision."
+}

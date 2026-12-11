@@ -1,0 +1,78 @@
+name: R14.UI.POLISH targeted acceptance
+on:
+  push:
+    branches: [dev/r14-ui-polish]
+    paths: ['.github/workflows/r14-ui-polish.yml', 'summoners-v010c-demo.html', 'qa/r14-browser.cjs']
+permissions:
+  contents: write
+jobs:
+  focused:
+    if: github.ref == 'refs/heads/dev/r14-ui-polish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node qa/r14-cache.cjs --write
+          node qa/r14-cache.cjs
+          node qa/r14-art.cjs
+          python3 - <<'PY'
+          import subprocess,pathlib,re,hashlib
+          p='summoners-v010c-demo.html'
+          old=subprocess.check_output(['git','show','021cd6cb7a44a5db1e32ee047b60c5e9f8ee0eef:'+p])
+          new=pathlib.Path(p).read_bytes()
+          engine=lambda x: re.search(rb'<script>/\* Legacy of Summoners[^\n]*\*/[\s\S]*?</script>',x).group(0)
+          assert engine(old)==engine(new)
+          print('PASS unchanged deterministic game engine')
+          PY
+      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      # Chromium UI already passed on identical game HTML in 48749234052.
+      - name: Stabilize live image decoding across WebKit source transitions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('qa/r14-browser.cjs')
+          s=p.read_text()
+          old="  await Promise.all([...document.querySelectorAll('.combat-panel img')].map(img=>img.decode()));"
+          new="""  const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+          await frame();await frame();
+          let pending=[];
+          for(let attempt=0;attempt<4;attempt++){
+            const images=[...document.querySelectorAll('.combat-panel img')];
+            const sources=images.map(img=>img.currentSrc||img.src);
+            const results=await Promise.allSettled(images.map(img=>img.decode()));
+            pending=images.flatMap((img,i)=>results[i].status==='fulfilled'&&img.isConnected&&img.complete&&img.naturalWidth>0&&(img.currentSrc||img.src)===sources[i]?[]:[{src:sources[i],reason:String(results[i].reason||'image changed or incomplete'),current:img.currentSrc||img.src}]);
+            const current=[...document.querySelectorAll('.combat-panel img')];
+            if(!pending.length&&current.length===images.length&&current.every((img,i)=>img===images[i]))break;
+            if(!pending.length)pending=[{reason:'DOM images changed'}];
+            await new Promise(resolve=>setTimeout(resolve,100));
+            await frame();
+          }
+          if(pending.length)throw Error('Live combat art decode failed: '+JSON.stringify(pending));"""
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
+          node --check qa/r14-browser.cjs
+      - run: node qa/r14-browser.cjs webkit ui
+      - run: node qa/r14-browser.cjs chromium pwa
+      - run: node qa/r14-browser.cjs webkit pwa
+      - name: Save verified cache in staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js qa/r14-browser.cjs
+          git diff --cached --quiet || git commit -m "R14.UI.POLISH: save verified cache and stable live image QA"
+          git push origin HEAD:refs/heads/dev/r14-ui-polish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R14_UI_POLISH_screens_and_reports
+          path: qa-output/r14-browser/
+          if-no-files-found: warn

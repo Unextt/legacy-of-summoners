@@ -1,0 +1,49 @@
+name: V0.14 RC1 package
+on:
+  push:
+    branches: [dev/r14-echoes]
+    paths:
+      - '.github/workflows/r14-rc1-package.yml'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'pwa.js'
+      - 'sw.js'
+      - 'r10e-assets.js'
+      - 'summoners-v010c-demo.html'
+      - 'assets/echoes/**'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/r14-cache.cjs
+      - run: node qa/r14-art.cjs
+      - name: Package the exact RC1 app and production patch
+        run: |
+          mkdir -p qa-output/package
+          git diff --binary 3934a2a1b758a8f8262398d84d1d34719ad2fb11 HEAD -- index.html manifest.webmanifest pwa.js sw.js r10e-assets.js summoners-v010c-demo.html assets/echoes > qa-output/package/V014_Echoes_RC1.patch
+          python3 - <<'PY'
+          import json, pathlib, re, zipfile
+          items = json.loads(re.search(r'const ENTRIES = (\[[^\n]+\]);', pathlib.Path('sw.js').read_text())[1])
+          with zipfile.ZipFile('qa-output/package/V014_Echoes_RC1.zip', 'w', compression=zipfile.ZIP_DEFLATED) as out:
+              for name in ['.nojekyll', 'sw.js', *(a['path'] for a in items)]:
+                  out.write(name, name)
+          with zipfile.ZipFile('qa-output/package/V014_Echoes_RC1.zip') as out:
+              assert out.testzip() is None
+          PY
+          cd qa-output/package
+          sha256sum V014_Echoes_RC1.patch V014_Echoes_RC1.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: V014_Echoes_RC1
+          path: qa-output/package/
+          if-no-files-found: error
+          retention-days: 30

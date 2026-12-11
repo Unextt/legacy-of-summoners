@@ -1,7 +1,7 @@
 /* R10f.4: shell only; never reads or writes gameplay state. */
 (() => {
   'use strict';
-  const BUILD = 'V0.13.1-RC1';
+  const BUILD = 'V0.14-RC2';
   const status = document.getElementById('pwa-status');
   const retry = document.getElementById('pwa-retry');
   const show = (text, canRetry=false) => {if(status)status.textContent=text;if(retry)retry.hidden=!canRetry;};
@@ -14,7 +14,7 @@
   });
   async function inspect(reg, repair=false) {
     if(!status)return;
-    if(reg.installing){show('Загружаем файлы для офлайн-режима (около 35 МБ). Не закрывайте страницу.');return;}
+    if(reg.installing){show('Загружаем файлы для офлайн-режима (около 41 МБ). Не закрывайте страницу.');return;}
     if(reg.waiting){show('Обновление готово. Закройте все открытые окна игры и откройте снова.',true);return;}
     if(!reg.active){show('Офлайн-кэш пока не готов. Проверьте подключение.',true);return;}
     try{if(repair)show('Восстанавливаем недостающие файлы…');

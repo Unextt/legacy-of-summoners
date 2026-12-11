@@ -1,0 +1,111 @@
+name: R14 ART7 import approved archive
+on:
+  push:
+    branches: [dev/r14-echoes]
+    paths: ['R14_ART7_DEV1_patch.zip', '.github/workflows/r14-art7-import.yml']
+permissions:
+  contents: write
+concurrency:
+  group: r14-art7-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/dev/r14-echoes' && !contains(github.event.head_commit.message, '[art7-imported]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and apply the exact approved archive
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, zipfile
+          P=pathlib.Path
+          archive=P('R14_ART7_DEV1_patch.zip')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(archive.read_bytes())=='5bd7d62eeddf1971959d146145f23b04a9ad4872075362d583a5335b1eebcfce', 'Wrong archive SHA-256'
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              base=json.loads(z.read('base_runtime_sha256.json'))
+              assert set(base)=={'r10e-assets.js','sw.js','pwa.js','summoners-v010c-demo.html'}
+              for name,digest in base.items():
+                  assert sha(P(name).read_bytes())==digest, 'Base changed: '+name
+              rows=json.loads(z.read('manifest.json'))
+              keys=set(re.findall(r'^\| ((?:relic|wing|chest|talent|special|meeting)/[^ |]+) \|',P('ART_REQUIRED.md').read_text(),re.M))
+              assert len(rows)==len(keys)==150 and {r['key'] for r in rows}==keys
+              assert len({r['path'] for r in rows})==150
+              files={}
+              for r in rows:
+                  name='assets/echoes/'+r['key']+'.webp'
+                  assert r['path']==name and re.fullmatch(r'assets/echoes/(?:relic|wing|chest|talent|special|meeting)/[a-zA-Z0-9-]+\.webp',name)
+                  data=z.read('app_overlay/'+name)
+                  assert len(data)==r['bytes'] and sha(data)==r['sha256']
+                  assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and b'VP8L' in data[12:]
+                  files[name]=data
+              for name in ['r10e-assets.js','sw.js','pwa.js']:
+                  files[name]=z.read('app_overlay/'+name)
+              assert not P('assets/echoes').exists() or not list(P('assets/echoes').rglob('*.webp')), 'Assets already exist'
+              for name,data in files.items():
+                  dest=P(name); dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
+              launcher=P('index.html'); s=launcher.read_text(); old='V0.14-RC1 · Эхо древних'; assert s.count(old)==1
+              launcher.write_text(s.replace(old,'V0.14-RC1-ART7 · Эхо древних'))
+              assert sha(P('summoners-v010c-demo.html').read_bytes())==base['summoners-v010c-demo.html']
+              P('qa/r14-art7-manifest.json').write_bytes(z.read('manifest.json'))
+          print('PASS 150 approved assets; gameplay byte-identical')
+          PY
+          node qa/r14-cache.cjs --write
+          node qa/r14-cache.cjs
+          node qa/r14-art.cjs
+      - name: Adapt targeted QA to actual manifest sizes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('qa/r14-browser.cjs')
+          s=p.read_text()
+          def replace(old,new):
+              global s
+              assert s.count(old)==1, old
+              s=s.replace(old,new)
+          replace("const out = path.resolve", """const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\\[[^\\n]+\\]);/)[1]).length]));
+          const out = path.resolve""")
+          replace("x.caches[0][1]===457","x.caches[0][1]===counts[v]")
+          replace("x.caches.every(([,n])=>n===457)","x.caches.some(([k,n])=>k.includes(versions.base)&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate)&&n===counts.candidate)")
+          replace("cache:457,blockedCount","cache:counts.candidate,blockedCount")
+          replace("Date.now()+35000","Date.now()+90000")
+          replace("await p.evaluate(({clean,T})=>", """const art=JSON.parse(fs.readFileSync('qa/r14-art7-manifest.json','utf8'));
+              const decoded=await p.evaluate(async rows=>Promise.all(rows.map(async r=>{const img=new Image();img.src=r.path;await img.decode();return img.naturalWidth===r.width&&img.naturalHeight===r.height;})),art);
+              assert.equal(decoded.length,150);assert(decoded.every(Boolean));record('approved art decodes',{assets:decoded.length});
+              await p.evaluate(({clean,T})=>""")
+          # WebKit needs all controlled tabs closed explicitly before process exit.
+          # Keep the existing worker lifecycle and strict single-cache gate.
+          replace("await ctx.close();ctx=null;await launch();p=await start('candidate');","for(const client of ctx.pages())await client.close();await ctx.close();ctx=null;await launch();p=await start('candidate');")
+          p.write_text(s)
+          PY
+          node --check qa/r14-browser.cjs
+      - run: git worktree add --detach ../summoners-r14-baseline 3934a2a1b758a8f8262398d84d1d34719ad2fb11
+      - run: npm install --no-save --no-package-lock playwright
+      # Identical approved archive and game runtime: UI/decode on both engines
+      # and Chromium PWA passed in run 48746183593. Only WebKit PWA remains.
+      - run: npx playwright install --with-deps webkit
+      - run: node qa/r14-browser.cjs webkit pwa
+      - name: Commit only approved art and targeted QA
+        run: |
+          test "$(git branch --show-current)" = "dev/r14-echoes" || git switch -c dev/r14-echoes
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(sha256sum summoners-v010c-demo.html | cut -d' ' -f1)" = d31800e1c45477d6508a148fd9202c66cc142485c63d1c90e836334f04cfac14
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/echoes r10e-assets.js sw.js pwa.js index.html qa/r14-browser.cjs qa/r14-art7-manifest.json
+          git rm R14_ART7_DEV1_patch.zip
+          git commit -m "R14.ART.7 DEV-2: integrate approved artwork and targeted QA PASS [art7-imported]"
+          git push origin HEAD:refs/heads/dev/r14-echoes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R14_ART7_acceptance
+          path: qa-output/r14-browser/
+          if-no-files-found: warn

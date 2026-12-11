@@ -243,3 +243,23 @@ Core retry 48606972598 job 149368507778 PASS: 15/15 specs, all 137 normalized st
 
 ### RELEASE.MERGE.1 COMPLETE — интеграционная техническая приёмка PASS (10.12.2026)
 Runtime 4c2860659d04fe48724bf9d50c7e60cb07cf51e4, ветка dev/release-merge-1. CI 48607534269 7/7 PASS: 99 core (26 skills,12 pets,32 bosses), 18 VFX checks, 6 stability combinations 120 renders/14 controls/zero drift and scroll drift/600 simulated seconds each/no overflow/peak 2; transition Chromium/WebKit actual 367→403 upgrade and independent rollback 403→367, 58 protected fields incl guildBoard/buyerOrders and actual export/import/reload. Offline 48607139136 2/2 PASS (403 cache, blocked requests 5/10, sameSave); artifacts 16434636738/16434756696. Earlier 48606972598 15 profiles ×137 fields/180 pet records, 44 contracts/3 orders, 9 guild checks PASS, 6 guild browser UI checks PASS. Exact runtime unchanged since integration commit; 402 cache entries and 96 assets unchanged. Full evidence qa/release-merge-1.json. Prepublication merge blocker resolved for this candidate only. Main 97ba702c4c4066e2783efc4d9763fed98846b0d6 and frozen RC 7c76f70f552e097d2e76c3f27dcf7564a6aaa364 unchanged. Next RELEASE.READY: verify actual Pages configuration/deployed SHA, confirm owner save export and explicit publication permission. Physical device and HTTPS not tested; WebKit separate contexts, same-session chain unverified; no post-merge paired performance benchmark. No publication or Issue #2 closure.
+
+### V0.14 «Эхо древних» — DEV1
+
+Ветка `dev/r14-echoes`, база `3934a2a1b758a8f8262398d84d1d34719ad2fb11`. Механики интегрированы в игровую страницу и офлайн-кэш. Первый набор проверок ядра прошёл. В процессе целевая браузерная проверка, симуляции, реестр графики и выпуск кандидата. [Аудит](R14_AUDIT.md).
+
+### V0.14 RC1 — техническая приёмка и пакет
+
+Ветка `dev/r14-echoes`, игровой снимок `8187876b9420d060c35234646d3bff046e36cdaf`. GitHub Actions `48730905664`, пакет `16494532746`. Кэш 457 записей `b50b9afe9317b622`. Миграция 45 богатых профилей и V1–V9, 45 парных боёв без нового снаряжения, 1 338 симуляций, UI и PWA Chromium/WebKit. Основная V0.13.1 на `3934a2a1b758a8f8262398d84d1d34719ad2fb11`. Следующая точка — приёмка на физическом iPhone, замена заглушек и отдельное решение о публикации. [Материалы передачи](../V0.14_HANDOFF.md)
+
+### R14.FIX DEV-1 — исправления сохранены, целевой CI ожидается
+
+RC1 база `db3e49595`; игровое изменение `f83f5779`, лаунчер `ed11c689`, кэш `b9a315eb` (`83958565e486c2a5`, 457 записей), сценарии `acf35775`, workflow `0511c7e2`. Ветка интеграции `dev/r14-echoes`, промежуточная `dev/r14-fix-staging`. Проверить текущий HEAD и фактические результаты `R14.FIX targeted acceptance`, упаковки RC1. Не повторять старую матрицу. Визуальная приёмка физического iPhone и графика остаются открыты. Main `3934a2a` не изменять.
+
+### R14.FIX DEV-3 — четыре исправления подтверждены, PWA gate
+
+Runtime `922857e`, пакет `16496326921`, Chromium/WebKit UI PASS по логам CI `48734566368`. Дополнительно прямые 72 проверки зачарования и реальные тесты ядра idle/hunt/farm PASS. Chromium offline reload FAIL; отдельная диагностика browser restart `48734864039` FAIL в обоих движках, причина не доказана. CI `48735267214` проверяет только ранее утверждённый сценарий PWA upgrade/restart на DEV-3 `c068f6c`, UI job SKIPPED намеренно. Следующая точка — прочитать результаты PWA, закрыть при PASS, затем художественная приёмка. Main/графика/баланс не изменены.
+
+### R14.FIX — scoped technical acceptance PASS
+
+CI 48735267214 завершён: Chromium job 149814051431 PASS (457 cache, 3 blocked requests), WebKit job 149814050659 PASS (457 cache, 2 blocked requests). В обоих: V0.13.1 RC1→V0.14 RC1, смена worker на том же origin, перезапуск процесса при заблокированном сервере, старое и новое сохранения побайтово совпадают. UI ранее PASS по логам CI 48734566368; 72 прямые проверки зачарования и idle/hunt/farm PASS. Повтор UI намеренно SKIPPED. Пакет с тем же runtime `922857e`: artifact 16496326921, cache 83958565e486c2a5. Прежние ошибки упрощённого сценария не воспроизводятся в утверждённом PWA-сценарии, их точная причина не доказана. R14.FIX технически закрыт в проверенном объёме. Следующий шаг — визуальная приёмка iPhone 16 и ART_REQUIRED.md. Графика, баланс и main не изменены; публикация только после согласования.

@@ -1,0 +1,37 @@
+name: R14.TEXT.PERCENT acceptance
+on:
+  push:
+    branches: [dev/r14-text]
+    paths: ['.github/workflows/r14-text.yml','summoners-v010c-demo.html','qa/r14-text*.cjs']
+permissions:
+  contents: write
+jobs:
+  focused:
+    if: github.ref == 'refs/heads/dev/r14-text'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/r14-text.cjs
+      - run: node qa/r14-cache.cjs --write && node qa/r14-cache.cjs && node qa/r14-art.cjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node qa/r14-text-browser.cjs
+      - name: Save verified cache in staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          git diff --cached --quiet || git commit -m "R14.TEXT.PERCENT: save verified description cache"
+          git push origin HEAD:refs/heads/dev/r14-text
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R14_TEXT_acceptance
+          path: qa-output/text/
+          if-no-files-found: warn

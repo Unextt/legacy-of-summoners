@@ -1,0 +1,1352 @@
+[
+  {
+    "key": "chest/lost",
+    "path": "assets/echoes/chest/lost.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "779b3a538856fdc5ca02c781b122e3d8e529e1a1c5a6aa0e987b8c49fa808be7",
+    "bytes": 32602,
+    "transparent_fraction": 0.557
+  },
+  {
+    "key": "chest/magic",
+    "path": "assets/echoes/chest/magic.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "4bd4b3223f36d9bb0f4f065e9dedd3a823d96fa4df95a249f9fc42a54ffbc1fb",
+    "bytes": 34890,
+    "transparent_fraction": 0.5572
+  },
+  {
+    "key": "chest/ancient",
+    "path": "assets/echoes/chest/ancient.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d3a298c07e6e0c6bdc0732ae2a87cadbeb56412166b0e630fea93e1a8436e7b3",
+    "bytes": 42732,
+    "transparent_fraction": 0.5167
+  },
+  {
+    "key": "wing/w0-0",
+    "path": "assets/echoes/wing/w0-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "e944c0878bad039426468022d45710b8c0a642dbec19c1daca8746589a6c9543",
+    "bytes": 31664,
+    "transparent_fraction": 0.5943
+  },
+  {
+    "key": "wing/w0-1",
+    "path": "assets/echoes/wing/w0-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "9926b0d218551b675dd9df2aa7a3fc22aa91771af7e55ab7636553d2ffcfc572",
+    "bytes": 25294,
+    "transparent_fraction": 0.701
+  },
+  {
+    "key": "wing/w0-2",
+    "path": "assets/echoes/wing/w0-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "434cc950f066a330c8e350a5e166abd4847ce3f4c491490d10eecf7cc178dd0a",
+    "bytes": 27434,
+    "transparent_fraction": 0.672
+  },
+  {
+    "key": "wing/w0-3",
+    "path": "assets/echoes/wing/w0-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "02ecec61f46d40f09fd9e2b033cdeebcfc16bcacb7c3fb1d1deec14b140b2c4c",
+    "bytes": 28752,
+    "transparent_fraction": 0.6654
+  },
+  {
+    "key": "wing/w0-4",
+    "path": "assets/echoes/wing/w0-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "e142ecd3f717e3007c4df86ef4c184ecc799e01c1088b3f821b76757ef431931",
+    "bytes": 23876,
+    "transparent_fraction": 0.7206
+  },
+  {
+    "key": "wing/w0-5",
+    "path": "assets/echoes/wing/w0-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "bf78810828872c22f27fa784de270114e8b5bcf04947ee9782e0bf9b71336f5c",
+    "bytes": 28756,
+    "transparent_fraction": 0.6242
+  },
+  {
+    "key": "wing/w0-6",
+    "path": "assets/echoes/wing/w0-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "62db49d653c43e2dac6c8b6b79ab0f8acfe9090d7e572bee0cc6bffffdfb51cf",
+    "bytes": 26558,
+    "transparent_fraction": 0.6647
+  },
+  {
+    "key": "wing/w0-7",
+    "path": "assets/echoes/wing/w0-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "3a615f9894087935d713547a8f3fd1ce68e29f5401436282a87188c5bfabd5bd",
+    "bytes": 30388,
+    "transparent_fraction": 0.6267
+  },
+  {
+    "key": "wing/w1-0",
+    "path": "assets/echoes/wing/w1-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "1769e2d06549505920988d72901fefcaed0591854ea5f94d861edda3713155a4",
+    "bytes": 37366,
+    "transparent_fraction": 0.5432
+  },
+  {
+    "key": "wing/w1-1",
+    "path": "assets/echoes/wing/w1-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "bc9deb15021a13ab69204d5cfc4f71290d9f669d6ea642b6c11aa30c0e0f02b5",
+    "bytes": 29202,
+    "transparent_fraction": 0.6591
+  },
+  {
+    "key": "wing/w1-2",
+    "path": "assets/echoes/wing/w1-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "331b8792c0e05766c84b1facf9ccc3bd427dda43185d4a2c2cc1490361842593",
+    "bytes": 34534,
+    "transparent_fraction": 0.6073
+  },
+  {
+    "key": "wing/w1-3",
+    "path": "assets/echoes/wing/w1-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "58266bc2b5f85471a03b12f9f7d0aba1a8fb9c3cc4128aa14516a1d178307d74",
+    "bytes": 33600,
+    "transparent_fraction": 0.6147
+  },
+  {
+    "key": "wing/w1-4",
+    "path": "assets/echoes/wing/w1-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "14a25a02487d4e2a69f58ceabe496151e5eb3a0e27e6114fba85e9b6dc1f7861",
+    "bytes": 32406,
+    "transparent_fraction": 0.6349
+  },
+  {
+    "key": "wing/w1-5",
+    "path": "assets/echoes/wing/w1-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "c07a4cd0cc6a449831ddac572685aa583ab3a6b0f5b4e30a70efc0c56520d55c",
+    "bytes": 36320,
+    "transparent_fraction": 0.5366
+  },
+  {
+    "key": "wing/w1-6",
+    "path": "assets/echoes/wing/w1-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "ebd30d3f57fe22df8d792011bd3749660fdfa9a6bcf5c96337d35c9807744816",
+    "bytes": 31858,
+    "transparent_fraction": 0.6174
+  },
+  {
+    "key": "wing/w1-7",
+    "path": "assets/echoes/wing/w1-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "00c4a00c8ecdec19c37af7b79645d8e0ebbe02b7c676ab294dacafc15ac161c9",
+    "bytes": 37538,
+    "transparent_fraction": 0.5653
+  },
+  {
+    "key": "wing/w2-0",
+    "path": "assets/echoes/wing/w2-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "b76fab17cc0cfd1f3599a9c140c02cbbf4280600749beff5b0f7e22c6cc002a0",
+    "bytes": 56764,
+    "transparent_fraction": 0.4515
+  },
+  {
+    "key": "wing/w2-1",
+    "path": "assets/echoes/wing/w2-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5f62dc3110a426944e9d890e35ea6a7846f16397e1c4574cee6bf0496f80a1fb",
+    "bytes": 52350,
+    "transparent_fraction": 0.4771
+  },
+  {
+    "key": "wing/w2-2",
+    "path": "assets/echoes/wing/w2-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5a13017fb4778477ef42477f5ddfc5a4d53c498d0c7012b6d41f9074dbaa9050",
+    "bytes": 64318,
+    "transparent_fraction": 0.425
+  },
+  {
+    "key": "wing/w2-3",
+    "path": "assets/echoes/wing/w2-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f71ed591beecd81b8a2f383cfd0eeffc06006610622a9935689a78d463b61cbc",
+    "bytes": 54194,
+    "transparent_fraction": 0.4534
+  },
+  {
+    "key": "wing/w2-4",
+    "path": "assets/echoes/wing/w2-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "ba20a84f751a903b6c2db4c5af4f539cb86050dcdc44f01a9c2ddc984982e8eb",
+    "bytes": 49978,
+    "transparent_fraction": 0.5161
+  },
+  {
+    "key": "wing/w2-5",
+    "path": "assets/echoes/wing/w2-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f5b0c65aee7d83ab85fa526c84be598d14f7c293bcdc8a61029de4357cc0cae9",
+    "bytes": 53894,
+    "transparent_fraction": 0.4573
+  },
+  {
+    "key": "wing/w2-6",
+    "path": "assets/echoes/wing/w2-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5fbf774e4bbe62ab150c5ce730001e1daefb491a6936cbce705c220365b7b4f6",
+    "bytes": 52360,
+    "transparent_fraction": 0.4898
+  },
+  {
+    "key": "wing/w2-7",
+    "path": "assets/echoes/wing/w2-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "8a6e3b078d7530d9c622643fc82ed796676a25c3d3e2b71f835e254d98cfdf66",
+    "bytes": 57978,
+    "transparent_fraction": 0.4551
+  },
+  {
+    "key": "wing/w3-0",
+    "path": "assets/echoes/wing/w3-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5c7531f59b345332654e753fda5ff245045b6b41f30e5d1f5091430fada7189a",
+    "bytes": 58808,
+    "transparent_fraction": 0.4013
+  },
+  {
+    "key": "wing/w3-1",
+    "path": "assets/echoes/wing/w3-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "142c20957687cebff2c16adbcf15d9a83dfd5bdd5648f397d72497252d411a63",
+    "bytes": 66272,
+    "transparent_fraction": 0.3512
+  },
+  {
+    "key": "wing/w3-2",
+    "path": "assets/echoes/wing/w3-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "08152e7a5219b2216fb2e1accf4ff14e33cc74e271cd0d4fa8bcab51e22b968d",
+    "bytes": 68222,
+    "transparent_fraction": 0.4106
+  },
+  {
+    "key": "wing/w3-3",
+    "path": "assets/echoes/wing/w3-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "79d4d466a64336e71f7f8401a2cbcd31b31b3e829fb121ea576381fe2f007892",
+    "bytes": 61066,
+    "transparent_fraction": 0.3954
+  },
+  {
+    "key": "wing/w3-4",
+    "path": "assets/echoes/wing/w3-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0b20f863516bae55ad273e221f6173991e8cef4cf5d7d89ae0831e53ccbf0ebc",
+    "bytes": 47524,
+    "transparent_fraction": 0.5476
+  },
+  {
+    "key": "wing/w3-5",
+    "path": "assets/echoes/wing/w3-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "c9f2f1fc5c844264ab33d09c87e346b099222820524b5851a55bd2dc34c9b3db",
+    "bytes": 53838,
+    "transparent_fraction": 0.472
+  },
+  {
+    "key": "wing/w3-6",
+    "path": "assets/echoes/wing/w3-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "fcff4ae49bb01f1767e667059c868848e904cc051ef7c03a3f7ca105cbcb5959",
+    "bytes": 46478,
+    "transparent_fraction": 0.5447
+  },
+  {
+    "key": "wing/w3-7",
+    "path": "assets/echoes/wing/w3-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "7b56b214e7d4502c69af1086ab6b0ede81cdbc461bbd2b1cd63594cb6a0ced6a",
+    "bytes": 64634,
+    "transparent_fraction": 0.4319
+  },
+  {
+    "key": "wing/w4-0",
+    "path": "assets/echoes/wing/w4-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "cce58d68b967583926feb6615cab214813ae6dece3cff211423ba91e747c2a33",
+    "bytes": 65806,
+    "transparent_fraction": 0.4106
+  },
+  {
+    "key": "wing/w4-1",
+    "path": "assets/echoes/wing/w4-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d61de3c1112d12f5fd21f86b8ddcabaae7b9b900e3c6186b13752449767f718e",
+    "bytes": 66772,
+    "transparent_fraction": 0.4237
+  },
+  {
+    "key": "wing/w4-2",
+    "path": "assets/echoes/wing/w4-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "802ec0d1e081a05fa8f291d22f6edf5ae10d0086c05969b70986141f9e756faa",
+    "bytes": 59930,
+    "transparent_fraction": 0.4766
+  },
+  {
+    "key": "wing/w4-3",
+    "path": "assets/echoes/wing/w4-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5becd24caf6c5cc6e390f1de55620d80b7b7977a47180615d0948bb15d61418c",
+    "bytes": 68450,
+    "transparent_fraction": 0.4301
+  },
+  {
+    "key": "wing/w4-4",
+    "path": "assets/echoes/wing/w4-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "8b8cebcb1804be15c62abf2773a5d4c86cbe8073f7b76a3812fd330d41b41691",
+    "bytes": 67242,
+    "transparent_fraction": 0.4117
+  },
+  {
+    "key": "wing/w4-5",
+    "path": "assets/echoes/wing/w4-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0ea58537ca25969f63b11aaf9aa10a475afaf1ef048aabe68f74795e4fd6d649",
+    "bytes": 60724,
+    "transparent_fraction": 0.4782
+  },
+  {
+    "key": "wing/w4-6",
+    "path": "assets/echoes/wing/w4-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "9eb18bb1d0aafc49599789cf1b08e61e2abbd1822828137ffe03ce02772b2320",
+    "bytes": 49796,
+    "transparent_fraction": 0.5618
+  },
+  {
+    "key": "wing/w4-7",
+    "path": "assets/echoes/wing/w4-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "476224b0af6e0a676353526755d10fdd0f1791c96f75736a9aece3cc55a46f50",
+    "bytes": 66584,
+    "transparent_fraction": 0.442
+  },
+  {
+    "key": "wing/w5-0",
+    "path": "assets/echoes/wing/w5-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5cc7600363871a47fdf61274357232c6d5934e3490edddc3dedde855e3a15b6f",
+    "bytes": 72156,
+    "transparent_fraction": 0.3598
+  },
+  {
+    "key": "wing/w5-1",
+    "path": "assets/echoes/wing/w5-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "6e8ed0fb9589cf39659cdf4ab34156400aa401f01f046ab599c37005c5972ca0",
+    "bytes": 77540,
+    "transparent_fraction": 0.285
+  },
+  {
+    "key": "wing/w5-2",
+    "path": "assets/echoes/wing/w5-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f4684ee89254fad613bb07404a1cc8cd98c19135a150481e5c700ac605ca4d6b",
+    "bytes": 56952,
+    "transparent_fraction": 0.5077
+  },
+  {
+    "key": "wing/w5-3",
+    "path": "assets/echoes/wing/w5-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "6029370013e8df00c76dab2b2c53c5fcc20035c670a0735b99d0b61a97b5a89e",
+    "bytes": 74258,
+    "transparent_fraction": 0.3532
+  },
+  {
+    "key": "wing/w5-4",
+    "path": "assets/echoes/wing/w5-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "31c907c7267bb155167db24f83c4518c18e622eac571794d6ae5690c6522e101",
+    "bytes": 64880,
+    "transparent_fraction": 0.4577
+  },
+  {
+    "key": "wing/w5-5",
+    "path": "assets/echoes/wing/w5-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "33e915bc036390fce9d1618ad4f1b7e5aeab73b43c1c45e3df7164edeec50378",
+    "bytes": 60274,
+    "transparent_fraction": 0.462
+  },
+  {
+    "key": "wing/w5-6",
+    "path": "assets/echoes/wing/w5-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "cb80ab4c87963813e75024cbb1ddd9b725acd2eb640732289509cbbeb5b02a31",
+    "bytes": 69348,
+    "transparent_fraction": 0.4058
+  },
+  {
+    "key": "wing/w5-7",
+    "path": "assets/echoes/wing/w5-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0ad615dfa5a0b81345eb2f736d4984f8984d5de248f90cfa4372502fdf2f32e7",
+    "bytes": 74430,
+    "transparent_fraction": 0.3742
+  },
+  {
+    "key": "relic/r0-0",
+    "path": "assets/echoes/relic/r0-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "dd9f1ce85b96f7c467f28a25812ef61cd5f28c792f50d91c8db46d0a98a183d6",
+    "bytes": 44192,
+    "transparent_fraction": 0.4636
+  },
+  {
+    "key": "relic/r0-1",
+    "path": "assets/echoes/relic/r0-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d2dba380d5adb2e887eb3558fab85e31ad0db29afa9b138edd9ef0684d29b38d",
+    "bytes": 33600,
+    "transparent_fraction": 0.6056
+  },
+  {
+    "key": "relic/r0-2",
+    "path": "assets/echoes/relic/r0-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d1178bf1a9e441c89c19c7303bafe52e8eb482147e258898d7f555eb001dc625",
+    "bytes": 40164,
+    "transparent_fraction": 0.5389
+  },
+  {
+    "key": "relic/r0-3",
+    "path": "assets/echoes/relic/r0-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d48066ba2e8e12810ea5092547adb7b78146c2e0e68768e426de74451580ecde",
+    "bytes": 43022,
+    "transparent_fraction": 0.431
+  },
+  {
+    "key": "relic/r0-4",
+    "path": "assets/echoes/relic/r0-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "25375b879a48f603a0ac402f2dc4a765577798058218300c762715da33e76743",
+    "bytes": 30552,
+    "transparent_fraction": 0.6398
+  },
+  {
+    "key": "relic/r0-5",
+    "path": "assets/echoes/relic/r0-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "be6da38ea90b5cc5ff4e658b8f56a057e0168dd6919898591a86cf4106d06caf",
+    "bytes": 44588,
+    "transparent_fraction": 0.4202
+  },
+  {
+    "key": "relic/r0-6",
+    "path": "assets/echoes/relic/r0-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "3de8607ed5ad8e42a028b8ec2ed1fe409451bbcb49463ecd7fb7d33141d484ab",
+    "bytes": 31620,
+    "transparent_fraction": 0.6291
+  },
+  {
+    "key": "relic/r0-7",
+    "path": "assets/echoes/relic/r0-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5af662e99f90bb62b4056b75f6a2779eedd45f81ed1e622da2d3f9ff9bdd2115",
+    "bytes": 27150,
+    "transparent_fraction": 0.7287
+  },
+  {
+    "key": "relic/r0-8",
+    "path": "assets/echoes/relic/r0-8.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0f97026429c19c8d74d49de610f9872fc7b3cfcbaf4bf9dc1e6bfb639512e4e0",
+    "bytes": 41626,
+    "transparent_fraction": 0.4797
+  },
+  {
+    "key": "relic/r0-9",
+    "path": "assets/echoes/relic/r0-9.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "de51915e4d06c944487cb97c60d4a00a78a3784772192dd5938f33b97920bb1e",
+    "bytes": 40984,
+    "transparent_fraction": 0.5006
+  },
+  {
+    "key": "relic/r1-0",
+    "path": "assets/echoes/relic/r1-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "fc2bce6fb05294b901289a4948642fa31214752272e05e8eae7e5173b54bf6c4",
+    "bytes": 40914,
+    "transparent_fraction": 0.5306
+  },
+  {
+    "key": "relic/r1-1",
+    "path": "assets/echoes/relic/r1-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "269916af67717f5b91f16928590b41492207c285ce9777ddfb028190507a95c3",
+    "bytes": 24542,
+    "transparent_fraction": 0.722
+  },
+  {
+    "key": "relic/r1-2",
+    "path": "assets/echoes/relic/r1-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "bd4ee50aa6327ff2d3bacd7686964c2a39963858786cb9233ac4c6b2f577a6a3",
+    "bytes": 35310,
+    "transparent_fraction": 0.6331
+  },
+  {
+    "key": "relic/r1-3",
+    "path": "assets/echoes/relic/r1-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "9079bc326e0e1cff2d9743b85fba8f1337daa8ad9d0ff1885299589c0ec14af1",
+    "bytes": 46806,
+    "transparent_fraction": 0.4064
+  },
+  {
+    "key": "relic/r1-4",
+    "path": "assets/echoes/relic/r1-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "9456d36722e504a38ab0f787dd1f0bab3606ca7b86ddb90288c50f28938a8bec",
+    "bytes": 32602,
+    "transparent_fraction": 0.6238
+  },
+  {
+    "key": "relic/r1-5",
+    "path": "assets/echoes/relic/r1-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "baedbbac2ad8423037228d184610a437a97f8177d982c181fc689459209ed24f",
+    "bytes": 44548,
+    "transparent_fraction": 0.4482
+  },
+  {
+    "key": "relic/r1-6",
+    "path": "assets/echoes/relic/r1-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0aff7744abf51875998e525beca572f6dfc391295a0755f0031c43a51450dd83",
+    "bytes": 34598,
+    "transparent_fraction": 0.5936
+  },
+  {
+    "key": "relic/r1-7",
+    "path": "assets/echoes/relic/r1-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "1e0b84f18c4945fdb52fa8534b08bb525f8cf3f2709f2e7f1a20475db217a393",
+    "bytes": 28878,
+    "transparent_fraction": 0.7456
+  },
+  {
+    "key": "relic/r1-8",
+    "path": "assets/echoes/relic/r1-8.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "b181d9c1f30f7467fdf482bd094827c64b84c6d2285d84cf063de96ac3cf6dc3",
+    "bytes": 38982,
+    "transparent_fraction": 0.5366
+  },
+  {
+    "key": "relic/r1-9",
+    "path": "assets/echoes/relic/r1-9.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f10a6b6a841486f7af74681cd87899e9e042379eba41e12eb56486bc4a1cd678",
+    "bytes": 41740,
+    "transparent_fraction": 0.5027
+  },
+  {
+    "key": "relic/r2-0",
+    "path": "assets/echoes/relic/r2-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "8f1c594e9764992c2bb03ba2c4e814cf46623c4c6dc69af41ef397a672d5b8d6",
+    "bytes": 41948,
+    "transparent_fraction": 0.5174
+  },
+  {
+    "key": "relic/r2-1",
+    "path": "assets/echoes/relic/r2-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "dafb4337344dd39c91623b0532106897db09cf096a8b6976a1775f1a376d005b",
+    "bytes": 30958,
+    "transparent_fraction": 0.6627
+  },
+  {
+    "key": "relic/r2-2",
+    "path": "assets/echoes/relic/r2-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "896b3452a968a9c360181eebdef676d4be404f8fda2eefd9adddda1941e61e1a",
+    "bytes": 36536,
+    "transparent_fraction": 0.6108
+  },
+  {
+    "key": "relic/r2-3",
+    "path": "assets/echoes/relic/r2-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5a3586924c0dd1e4a2bca5acaaa714025bd8a5f344fccf3c1b1b03f9eb9c293f",
+    "bytes": 46640,
+    "transparent_fraction": 0.4389
+  },
+  {
+    "key": "relic/r2-4",
+    "path": "assets/echoes/relic/r2-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d5d3c9121b2522dfc8341dc24a445af1aab9b7dc233ae1e69d689e51511553c6",
+    "bytes": 35902,
+    "transparent_fraction": 0.6005
+  },
+  {
+    "key": "relic/r2-5",
+    "path": "assets/echoes/relic/r2-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "5938fe8a84cb4ebaaa92268eb005f889b5d455dad02c9f066595058764c050f9",
+    "bytes": 44710,
+    "transparent_fraction": 0.4582
+  },
+  {
+    "key": "relic/r2-6",
+    "path": "assets/echoes/relic/r2-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "74897ae39c1a27a5632146e0e88ede0881bd680346ddef0f08eb7a10046b920e",
+    "bytes": 36716,
+    "transparent_fraction": 0.5884
+  },
+  {
+    "key": "relic/r2-7",
+    "path": "assets/echoes/relic/r2-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "e467118f31a93c5fc0207d82c85092f08c81c7790b436855a258c3b59c4d9bbe",
+    "bytes": 32916,
+    "transparent_fraction": 0.6793
+  },
+  {
+    "key": "relic/r2-8",
+    "path": "assets/echoes/relic/r2-8.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "662dc465397655085bc5b924195bf1f776d95d3855708e696b0d62bf1e87cb9f",
+    "bytes": 38208,
+    "transparent_fraction": 0.5473
+  },
+  {
+    "key": "relic/r2-9",
+    "path": "assets/echoes/relic/r2-9.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "16a5cfe430928a13044330b348c3aabc5b48aa0452411bf0c2c606e4c1295b3f",
+    "bytes": 46234,
+    "transparent_fraction": 0.4943
+  },
+  {
+    "key": "relic/r3-0",
+    "path": "assets/echoes/relic/r3-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "ce02afbf3ee2712cb1d71f2dfb0238c9093efb18e21f4759e66700ee57c8d206",
+    "bytes": 39300,
+    "transparent_fraction": 0.5557
+  },
+  {
+    "key": "relic/r3-1",
+    "path": "assets/echoes/relic/r3-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "b8d920daab432e8c759efe2bb4e82701edd3aa7f64183c1747612657b3366613",
+    "bytes": 31576,
+    "transparent_fraction": 0.6533
+  },
+  {
+    "key": "relic/r3-2",
+    "path": "assets/echoes/relic/r3-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "70b07ab4e489e53ed86886eb8f7db2a4bc065687fa9d6dbd45b79f8010c153ae",
+    "bytes": 40020,
+    "transparent_fraction": 0.5738
+  },
+  {
+    "key": "relic/r3-3",
+    "path": "assets/echoes/relic/r3-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0a6c64443314b652ebafaf4e99cfc926dd01f493ee7022d2080e44d936399daf",
+    "bytes": 47028,
+    "transparent_fraction": 0.4463
+  },
+  {
+    "key": "relic/r3-4",
+    "path": "assets/echoes/relic/r3-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "17ac55bb70df79fad643708147f005cbc1eae953c4c0ec4676700a9ac1e4a17c",
+    "bytes": 35798,
+    "transparent_fraction": 0.6095
+  },
+  {
+    "key": "relic/r3-5",
+    "path": "assets/echoes/relic/r3-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "1dfd6666073f9bcc91556e1b59c8c86a1e56c4e04061df59cac3f1da95f92758",
+    "bytes": 44420,
+    "transparent_fraction": 0.4682
+  },
+  {
+    "key": "relic/r3-6",
+    "path": "assets/echoes/relic/r3-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "1f80a4667daa34c286ab06ff014d31d04df0ae7f1aaebe394c36f39af7d116a9",
+    "bytes": 35654,
+    "transparent_fraction": 0.5992
+  },
+  {
+    "key": "relic/r3-7",
+    "path": "assets/echoes/relic/r3-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d166172df31aad433f23116b2d6c8e83a0f222bb0f18e05862672ba1109dffc3",
+    "bytes": 30216,
+    "transparent_fraction": 0.7065
+  },
+  {
+    "key": "relic/r3-8",
+    "path": "assets/echoes/relic/r3-8.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "07ef729e0d7525aa4311fe6de0785fb224f85ee9d4851a39f8f622ced13c45ad",
+    "bytes": 43788,
+    "transparent_fraction": 0.4959
+  },
+  {
+    "key": "relic/r3-9",
+    "path": "assets/echoes/relic/r3-9.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "fb898a5dbfe181a5ba3a783dcee6ad2ab2816de07898c3c48e35f77dda0b3169",
+    "bytes": 46296,
+    "transparent_fraction": 0.5021
+  },
+  {
+    "key": "relic/r4-0",
+    "path": "assets/echoes/relic/r4-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "bb9c50d5b6f4476accd6b270eddad77b17300e7f03faf311a5ffcddfd4dd0049",
+    "bytes": 43042,
+    "transparent_fraction": 0.5338
+  },
+  {
+    "key": "relic/r4-1",
+    "path": "assets/echoes/relic/r4-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0da9fe872f171902a4e6caf4f12e6d5a35fd63f29c75f74ddb300a4a80634ed6",
+    "bytes": 35100,
+    "transparent_fraction": 0.6374
+  },
+  {
+    "key": "relic/r4-2",
+    "path": "assets/echoes/relic/r4-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "b7114117b0e122d76ebe983f7f57f9168c083925cdfedd295c8ecad337825c4e",
+    "bytes": 38858,
+    "transparent_fraction": 0.6232
+  },
+  {
+    "key": "relic/r4-3",
+    "path": "assets/echoes/relic/r4-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "7774293fd223716738e3fdb7068de3786593c0903c47bd8b89c0dc53cd6b050a",
+    "bytes": 53306,
+    "transparent_fraction": 0.3863
+  },
+  {
+    "key": "relic/r4-4",
+    "path": "assets/echoes/relic/r4-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f734b916292c946596bc1a1eec523378972ebf64c2b6485eb890cf5b0207402c",
+    "bytes": 38346,
+    "transparent_fraction": 0.5904
+  },
+  {
+    "key": "relic/r4-5",
+    "path": "assets/echoes/relic/r4-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "52bdd4a455afe1223549bb947050899439c0e48b6786bd9f45d5c506a042b1f7",
+    "bytes": 49278,
+    "transparent_fraction": 0.4296
+  },
+  {
+    "key": "relic/r4-6",
+    "path": "assets/echoes/relic/r4-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "05b039703bd8974b4e7fb0424ecd150d99f0dedf9d01c390c9dce7cfee1f570e",
+    "bytes": 39778,
+    "transparent_fraction": 0.5758
+  },
+  {
+    "key": "relic/r4-7",
+    "path": "assets/echoes/relic/r4-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "e6f16e708d474b6c3e258f10ad7dd33f243bf9a1c2d1bc2bc4c5697512aba42b",
+    "bytes": 39220,
+    "transparent_fraction": 0.6437
+  },
+  {
+    "key": "relic/r4-8",
+    "path": "assets/echoes/relic/r4-8.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "8a47df2b11f0b301fb48d7d0653f7981b14e59479cc032f53829b3c883edeb39",
+    "bytes": 47054,
+    "transparent_fraction": 0.4928
+  },
+  {
+    "key": "relic/r4-9",
+    "path": "assets/echoes/relic/r4-9.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "3bd3fa4ab6bb82d34e2510e4ad6f4cd0f63a72db455e1f40afa799da2ffe2365",
+    "bytes": 46520,
+    "transparent_fraction": 0.5023
+  },
+  {
+    "key": "relic/r5-0",
+    "path": "assets/echoes/relic/r5-0.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "fd8006f67fe06f94b1ee293f84d69f8b671b1be416c4bdf66f6c90d67e5ae8ee",
+    "bytes": 40994,
+    "transparent_fraction": 0.5551
+  },
+  {
+    "key": "relic/r5-1",
+    "path": "assets/echoes/relic/r5-1.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f064fcae42474db3f6ef94254ea533bd33340ace7aa1452dbb785dbc4e9cd280",
+    "bytes": 33124,
+    "transparent_fraction": 0.6522
+  },
+  {
+    "key": "relic/r5-2",
+    "path": "assets/echoes/relic/r5-2.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "da5db72ef2d6f548ffa460a0f0cd8defeae445f94b20bcef2d57b755308e044c",
+    "bytes": 41658,
+    "transparent_fraction": 0.5943
+  },
+  {
+    "key": "relic/r5-3",
+    "path": "assets/echoes/relic/r5-3.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "f838b829c7abe195620d955356916432e9e21e8209785f3785bff16673ce798c",
+    "bytes": 48858,
+    "transparent_fraction": 0.4263
+  },
+  {
+    "key": "relic/r5-4",
+    "path": "assets/echoes/relic/r5-4.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "b82cf9dac83701e7b2c8a56b911bcbdd9adb4675a9a10684438d22f2253c4d19",
+    "bytes": 42632,
+    "transparent_fraction": 0.5503
+  },
+  {
+    "key": "relic/r5-5",
+    "path": "assets/echoes/relic/r5-5.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "17378fc02d54ad4a8d1cdee9421a41760bea91834088549dc176a3a97e995b39",
+    "bytes": 48162,
+    "transparent_fraction": 0.4468
+  },
+  {
+    "key": "relic/r5-6",
+    "path": "assets/echoes/relic/r5-6.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "531a148fb1298d220977d8c769a4e54a18d9ad716718485f34455c86ef9e7471",
+    "bytes": 38792,
+    "transparent_fraction": 0.5929
+  },
+  {
+    "key": "relic/r5-7",
+    "path": "assets/echoes/relic/r5-7.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "6b424110ec7be3ecf1dc1c799182fc22d4607760bf32bb5367308cf4f3f577c9",
+    "bytes": 35102,
+    "transparent_fraction": 0.6691
+  },
+  {
+    "key": "relic/r5-8",
+    "path": "assets/echoes/relic/r5-8.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "22913ffd53cfd6e3643857b006b79c95a3c0d4ea549080fe44899ec89a1c80f1",
+    "bytes": 46228,
+    "transparent_fraction": 0.5055
+  },
+  {
+    "key": "relic/r5-9",
+    "path": "assets/echoes/relic/r5-9.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "300c6af6be9bcdbe3b3279ae28d63b8d93afc62d8cb186d5915370cf99c7de4c",
+    "bytes": 47036,
+    "transparent_fraction": 0.5147
+  },
+  {
+    "key": "talent/relic-phys",
+    "path": "assets/echoes/talent/relic-phys.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "6de3743b00d2f45a743c7f91a6058b274ecdb0dded0047895a2d9d43b484814d",
+    "bytes": 13776,
+    "transparent_fraction": 0.5202
+  },
+  {
+    "key": "talent/relic-magic",
+    "path": "assets/echoes/talent/relic-magic.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "4d7772692135c71156ee7d91c52be4bd3360e45a0f29f4b5ac430ed2d9e6a624",
+    "bytes": 16896,
+    "transparent_fraction": 0.4058
+  },
+  {
+    "key": "talent/relic-critical",
+    "path": "assets/echoes/talent/relic-critical.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "2c31201368a66a2b66a2a22a0d405dc9a56c9aa9a286eea0464df0588f2b0145",
+    "bytes": 12094,
+    "transparent_fraction": 0.5218
+  },
+  {
+    "key": "talent/relic-execute",
+    "path": "assets/echoes/talent/relic-execute.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "70525e2f109e1e9d5e6796d6ae947b24a0060131a84688c0f1d364c295fbd240",
+    "bytes": 12084,
+    "transparent_fraction": 0.5412
+  },
+  {
+    "key": "talent/relic-resolve",
+    "path": "assets/echoes/talent/relic-resolve.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "accac1dec4551776371300eba9dce20ac090d27ae420a46f1041337d6fe8b3d5",
+    "bytes": 15850,
+    "transparent_fraction": 0.3687
+  },
+  {
+    "key": "talent/relic-boss",
+    "path": "assets/echoes/talent/relic-boss.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "91b91b8332b0ca67e0a4b3f412792006f7a351959c79751a90ce54b484af6622",
+    "bytes": 16290,
+    "transparent_fraction": 0.39
+  },
+  {
+    "key": "talent/relic-elite",
+    "path": "assets/echoes/talent/relic-elite.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "3c958caadc0c59f1c92943c8665e113f309f0b02ab750bdf2e7599eb73626864",
+    "bytes": 14162,
+    "transparent_fraction": 0.4576
+  },
+  {
+    "key": "talent/relic-guard",
+    "path": "assets/echoes/talent/relic-guard.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "d98ebde78b1d53d22269e114445c31c35cec693ca3a169317d48ea43c8793023",
+    "bytes": 14746,
+    "transparent_fraction": 0.4115
+  },
+  {
+    "key": "talent/relic-ward",
+    "path": "assets/echoes/talent/relic-ward.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "d12b6d0d0e9cd08cdf9cc1ca9826b9ef592fbc48fc3396d66b83701f7a7aa1a6",
+    "bytes": 14210,
+    "transparent_fraction": 0.4831
+  },
+  {
+    "key": "talent/relic-brace",
+    "path": "assets/echoes/talent/relic-brace.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "a806cd01a6d9fe0bf2bf077ab8d33bda6e92ac3e60592b6310b17f0bed1922a1",
+    "bytes": 14820,
+    "transparent_fraction": 0.4379
+  },
+  {
+    "key": "talent/relic-leech",
+    "path": "assets/echoes/talent/relic-leech.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "90c4f818d889cdcc6ccfd52ecc87a145d0fd2336b0e434a296f6298fccc5a081",
+    "bytes": 16868,
+    "transparent_fraction": 0.4154
+  },
+  {
+    "key": "talent/relic-critHeal",
+    "path": "assets/echoes/talent/relic-critHeal.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "de7c00391c169c855d07af83c41e8df55b9b9b2400fb0754ca631d8b374cab6b",
+    "bytes": 13472,
+    "transparent_fraction": 0.5076
+  },
+  {
+    "key": "talent/relic-mana",
+    "path": "assets/echoes/talent/relic-mana.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "a29696dd9c5b56b03e056d2a969a2ab992703903d84dc30faa77a1da9f00ddea",
+    "bytes": 15828,
+    "transparent_fraction": 0.4549
+  },
+  {
+    "key": "talent/relic-tempo",
+    "path": "assets/echoes/talent/relic-tempo.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "21867fc1b880264b9d8815a99f94d000a6837e7605ae234b51c0b5eab2761399",
+    "bytes": 15788,
+    "transparent_fraction": 0.4391
+  },
+  {
+    "key": "talent/relic-echo",
+    "path": "assets/echoes/talent/relic-echo.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "5659d038d6ade803ab655664dde00a77f366fb80fce89b638f21a7731eeec0ed",
+    "bytes": 11700,
+    "transparent_fraction": 0.5839
+  },
+  {
+    "key": "talent/relic-pack",
+    "path": "assets/echoes/talent/relic-pack.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "2e033566d287a0a770fa47ee1b57d6ac1ff133edb68bfaacda3d753582d5a441",
+    "bytes": 13460,
+    "transparent_fraction": 0.5199
+  },
+  {
+    "key": "talent/relic-duet",
+    "path": "assets/echoes/talent/relic-duet.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "3d6d1edae4a2417f735a9cc5ae31b41fb674e9e25412879da5f98bb92412edbf",
+    "bytes": 15330,
+    "transparent_fraction": 0.4601
+  },
+  {
+    "key": "talent/relic-kill",
+    "path": "assets/echoes/talent/relic-kill.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "2e250cacfc0d9517e1ce8694faf20a8131fc4ceb03831c577412d426914f504d",
+    "bytes": 15720,
+    "transparent_fraction": 0.4538
+  },
+  {
+    "key": "talent/relic-find",
+    "path": "assets/echoes/talent/relic-find.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "be75533e17492794f566090fa1469fe19dc48c51955a4dad014e35570eecf283",
+    "bytes": 13226,
+    "transparent_fraction": 0.4832
+  },
+  {
+    "key": "talent/relic-save",
+    "path": "assets/echoes/talent/relic-save.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "cd712302bc4662e7d7843bcc3845bc0a0b093055d68c19eb6beb79bb5f02fb8f",
+    "bytes": 16858,
+    "transparent_fraction": 0.3964
+  },
+  {
+    "key": "talent/pet-bite",
+    "path": "assets/echoes/talent/pet-bite.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "02954549e9cb41fd1249101d30ba55fe221dbedf4d97396d58aadee165529c9b",
+    "bytes": 15910,
+    "transparent_fraction": 0.3779
+  },
+  {
+    "key": "talent/pet-boss",
+    "path": "assets/echoes/talent/pet-boss.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "5cb4e4f7fac4be72e314bde2328b8d2bb0378557fafaaa688f14891399140ff3",
+    "bytes": 14958,
+    "transparent_fraction": 0.4111
+  },
+  {
+    "key": "talent/pet-finish",
+    "path": "assets/echoes/talent/pet-finish.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "5646a9dd45ee48f620bc65c056b854e04b74f4b5fa33aaf36172e62680f3da2d",
+    "bytes": 14858,
+    "transparent_fraction": 0.482
+  },
+  {
+    "key": "talent/pet-pair",
+    "path": "assets/echoes/talent/pet-pair.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "d725d70fab93009a3bd2de0d802442f388a8b57636df259d66b786601638407b",
+    "bytes": 16788,
+    "transparent_fraction": 0.3523
+  },
+  {
+    "key": "talent/pet-crit",
+    "path": "assets/echoes/talent/pet-crit.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "a2407423311f41625b13633e9dad3238702c5e80d502b2dc747fb1f01514fa42",
+    "bytes": 15146,
+    "transparent_fraction": 0.4781
+  },
+  {
+    "key": "talent/pet-heal",
+    "path": "assets/echoes/talent/pet-heal.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "018ac7d5cf490e573d4d463f44339126d7a8a66b329b6278464973094815f7f6",
+    "bytes": 16504,
+    "transparent_fraction": 0.3819
+  },
+  {
+    "key": "talent/pet-ward",
+    "path": "assets/echoes/talent/pet-ward.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "11b41e39d2df06135709b27d81c9eb8d053d9a56a310ad6701a4e3ac344d7c47",
+    "bytes": 15970,
+    "transparent_fraction": 0.3545
+  },
+  {
+    "key": "talent/pet-find",
+    "path": "assets/echoes/talent/pet-find.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "3eb4b79eacd4b3f7f396ac81b913c1308a59de17aec6226b267666fd74a637ee",
+    "bytes": 13108,
+    "transparent_fraction": 0.4946
+  },
+  {
+    "key": "talent/pet-follow",
+    "path": "assets/echoes/talent/pet-follow.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "56b5e1dd48188cb753692676bab6e43c9d1bc6b53404d222aea2a37866671480",
+    "bytes": 14380,
+    "transparent_fraction": 0.4672
+  },
+  {
+    "key": "talent/pet-weaken",
+    "path": "assets/echoes/talent/pet-weaken.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "0ccb501a2f636c0a155062690139205628e4a893cab30561678aa462a5eba422",
+    "bytes": 16068,
+    "transparent_fraction": 0.3921
+  },
+  {
+    "key": "special/attack",
+    "path": "assets/echoes/special/attack.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "bfd33e5f56c9e261180cdbd3c783ef047be1bb3c8f57b1edea280e51226d97c8",
+    "bytes": 19216,
+    "transparent_fraction": 0.3
+  },
+  {
+    "key": "special/heal",
+    "path": "assets/echoes/special/heal.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "a3fc59f9d46eb6b1b25df37aae38d74e6099833c4869d94a17325e468f9fb2cb",
+    "bytes": 18218,
+    "transparent_fraction": 0.3123
+  },
+  {
+    "key": "special/guard",
+    "path": "assets/echoes/special/guard.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "7bb70f766667443489270eb92459a8a485c26322af67afbd9bc9e11ad5ca7e4c",
+    "bytes": 16644,
+    "transparent_fraction": 0.3685
+  },
+  {
+    "key": "meeting/goblin",
+    "path": "assets/echoes/meeting/goblin.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "81445625b61622bbf9fef23f16799d63a32afe56bd362d1bb3582d19f4ddf804",
+    "bytes": 50490,
+    "transparent_fraction": 0.4659
+  },
+  {
+    "key": "meeting/mimic",
+    "path": "assets/echoes/meeting/mimic.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "0ccc3ed40054974fe5df4e749ce276fc2b8d9293dc01556d1c1da2ef41eed473",
+    "bytes": 54476,
+    "transparent_fraction": 0.41
+  },
+  {
+    "key": "meeting/golden",
+    "path": "assets/echoes/meeting/golden.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "41250bcfb67f905f1f7020bb39e01515a09871afe5608712f55ecc359b9abe76",
+    "bytes": 54984,
+    "transparent_fraction": 0.4735
+  },
+  {
+    "key": "meeting/awakened",
+    "path": "assets/echoes/meeting/awakened.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "d8253e9b0a4412ad470690beef74fc6ebdc7d3af791578dfc9b0b5d96047594f",
+    "bytes": 55242,
+    "transparent_fraction": 0.4531
+  },
+  {
+    "key": "meeting/rift",
+    "path": "assets/echoes/meeting/rift.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "9e8a6c722cec1864aeba7cf19ff20a27a6a4996a68beb540b9f3f94b56b478ad",
+    "bytes": 52206,
+    "transparent_fraction": 0.4863
+  },
+  {
+    "key": "meeting/keeper",
+    "path": "assets/echoes/meeting/keeper.webp",
+    "width": 192,
+    "height": 192,
+    "sha256": "3ef4820ebd34cb773beb1b1424999e5b6b7e441f9dc2bb7a00da0573e9e53701",
+    "bytes": 56036,
+    "transparent_fraction": 0.3944
+  }
+]
