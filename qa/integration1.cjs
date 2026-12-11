@@ -9,6 +9,20 @@ function buildIntegration(html){
  patch("dawn:['Урон и ослабление следующей обычной атаки','Лечение героя','Снижает урон врага','Усиленный щит','Оглушает и ослабляет следующую обычную атаку']","dawn:['Урон и ослабление следующей обычной атаки','Магический удар и лечение героя','Снижает урон врага','Усиленный щит','Оглушает и ослабляет следующую обычную атаку']");
  patch("wild:['Физический урон','Мгновенное и постепенное лечение','Периодический урон ядом','Щит и ускорение атак','Прерывание и замедление обычного врага']","wild:['Физический урон','Физический удар, мгновенное и постепенное лечение','Яд и снижение урона врага, пока действует яд','Щит и ускорение атак','Прерывание и замедление обычного врага']");
  patch("+a.name,'farmSet:skills:", "+G.racialSkill(s,k).name,'farmSet:skills:");
+
+ // Preserve the old catalog but show real new values and units instead of an obsolete cap.
+ patch("atCap=Object.hasOwn(G.traitCaps,d.stat)&&G.combatTraits(s)[d.stat]>=G.traitCaps[d.stat]","atCap=Object.hasOwn(G.traitCaps,d.stat)&&G.combatTraits({...s,fight:null})[d.stat]>=({attackSpeed:175,castSpeed:75}[d.stat]??G.traitCaps[d.stat])");
+ patch("['Восстановление MP', '+'+infoNum(G.stoneBonus(s,'regen'))+'%']","['Регенерация HP в бою',infoNum(G.growthRegenRates(s).hp)+' HP/с'],['Регенерация MP в бою',infoNum(G.growthRegenRates(s).mp)+' MP/с']");
+ patch("Базовый множитель 1,65, с камнями до 1,71.","Базовый множитель 1,65; камни и пробуждение повышают его.");
+ patch("Дробная экономия накапливается в бою шагами 0,25 с.","Шаг боя 0,25 с. Скорость атаки имеет предел 175% постоянно и 300% с боевым разгоном; скорость колдовства — 75% постоянно и 100% временно.");
+ patch("Раз в 12 с: усиление следующего прямого расового удара по раненой цели.","Раз в 12 с: +6% сырого урона прямого расового удара по цели с HP ниже 35%.");
+ patch("При HP до 40%: снижение обычного входящего урона раз в 12 с.","При HP до 40%: −8% обычного входящего урона раз в 12 с, с учётом минимального урона.");
+ const passLabels={attackSpeed:'Скорость атаки',castSpeed:'Скорость колдовства',hpRegen:'HP от максимума в секунду',mpRegen:'MP от максимума в секунду',linkedRegen:'HP от максимума в секунду с питомцем',lifesteal:'Вампиризм прямых атак героя',ordinaryGuard:'Защита от обычных ударов',healPower:'Сила собственного лечения',petPower:'Сила питомца',magicPen:'Игнорирование сопротивления',directPower:'Сила прямых атак героя'};
+ patch("const innateLabels=", "const growthLabels="+JSON.stringify(passLabels)+";\nconst innateLabels=");
+ patch("esc(d.name)+'</b><small>Ранг '+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small>'","esc(d.name)+'</b><small>Ранг '+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small><small>'+esc(growthLabels[d.stat]+' +'+infoNum(q.rank*d.per)+'%; за ранг +'+infoNum(d.per)+'%')+'</small>'");
+ // Every sale/consume route must preserve awakened items until the player's explicit single-item choice.
+ patch("&&!a.broken&&!a.plus&&a.grade===1&&a.affix==='plain'&&!a.stones.length);","&&!a.broken&&!a.plus&&a.grade===1&&a.affix==='plain'&&!a.stones.length&&!a.awaken?.lines.length);");
+ // Show race-specific card names in the log as well as the visible inventory.
  patch("KEY='legacy-summoners-v0131-dev4'","KEY='"+KEY+"'");
  h=h.replaceAll("summoners-world-favorites-dev4","summoners-world-favorites-rc0").replaceAll("summoners-art-sound-dev4","summoners-art-sound-rc0").replaceAll("summoners-vfx-enabled-dev4","summoners-vfx-enabled-rc0");
  h=h.replaceAll("V0.13-dev · Эпоха призывателей",VERSION+" · Тестовая сборка");

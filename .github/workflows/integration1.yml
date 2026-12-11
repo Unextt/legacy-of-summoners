@@ -1,0 +1,22 @@
+name: V0.13.1 INTEGRATION.1 isolated candidate
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/integration1*.cjs','.github/workflows/integration1.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/integration1-build.cjs
+      - run: node qa/integration1-core.cjs
+      - run: node qa/integration1-balance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0131-integration-rc0
+          path: qa-output/
+          retention-days: 14
