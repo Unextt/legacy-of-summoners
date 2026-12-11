@@ -1,0 +1,189 @@
+{
+  "stage": "BOSS.2 DEV-2b",
+  "testedRuntime": "06b844cf5f6260d7632dfe0da4bc86a5be75e0a6",
+  "checks": {
+    "actualVictory": 32,
+    "rewardHistory": 32,
+    "roundTrip": 32,
+    "rankEconomy": 32,
+    "offline": [
+      {
+        "race": "shadow",
+        "card": "guard",
+        "kills": 132,
+        "gold": 1584,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "shadow",
+        "card": "dragon",
+        "kills": 132,
+        "gold": 1584,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "shadow",
+        "card": "nightlord",
+        "kills": 132,
+        "gold": 1584,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "dawn",
+        "card": "guard",
+        "kills": 131,
+        "gold": 1572,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "dawn",
+        "card": "dragon",
+        "kills": 131,
+        "gold": 1572,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "dawn",
+        "card": "nightlord",
+        "kills": 131,
+        "gold": 1572,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "wild",
+        "card": "guard",
+        "kills": 131,
+        "gold": 1572,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "wild",
+        "card": "dragon",
+        "kills": 131,
+        "gold": 1572,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      },
+      {
+        "race": "wild",
+        "card": "nightlord",
+        "kills": 131,
+        "gold": 1572,
+        "seconds": 120,
+        "reason": "Лимит времени"
+      }
+    ],
+    "progression": [
+      {
+        "id": "guard",
+        "lv": 5,
+        "win": true,
+        "seconds": 7.25,
+        "owned": 1
+      },
+      {
+        "id": "warden",
+        "lv": 10,
+        "win": true,
+        "seconds": 10,
+        "owned": 2
+      },
+      {
+        "id": "dragon",
+        "lv": 15,
+        "win": true,
+        "seconds": 16.5,
+        "owned": 3
+      },
+      {
+        "id": "mistking",
+        "lv": 22,
+        "win": true,
+        "seconds": 35.25,
+        "owned": 4
+      },
+      {
+        "id": "ironking",
+        "lv": 30,
+        "win": true,
+        "seconds": 46,
+        "owned": 5
+      },
+      {
+        "id": "frostking",
+        "lv": 40,
+        "win": true,
+        "seconds": 55.25,
+        "owned": 6
+      },
+      {
+        "id": "starking",
+        "lv": 50,
+        "win": true,
+        "seconds": 58,
+        "owned": 7
+      },
+      {
+        "id": "sunking",
+        "lv": 65,
+        "win": true,
+        "seconds": 75.5,
+        "owned": 8
+      },
+      {
+        "id": "glassking",
+        "lv": 80,
+        "win": true,
+        "seconds": 58.75,
+        "owned": 9
+      },
+      {
+        "id": "moonking",
+        "lv": 90,
+        "win": true,
+        "seconds": 71,
+        "owned": 10
+      },
+      {
+        "id": "celestialking",
+        "lv": 100,
+        "win": true,
+        "seconds": 64.75,
+        "owned": 11
+      },
+      {
+        "id": "abyssking",
+        "lv": 120,
+        "win": true,
+        "seconds": 70.75,
+        "owned": 12
+      },
+      {
+        "id": "voidking",
+        "lv": 135,
+        "win": true,
+        "seconds": 66,
+        "owned": 13
+      },
+      {
+        "id": "eternalking",
+        "lv": 150,
+        "win": true,
+        "seconds": 72.75,
+        "owned": 14
+      }
+    ],
+    "duplicateReward": 32
+  },
+  "limitations": [
+    "quick victory tests use 1 HP targets; progression uses actual combat but externally provisioned gear and level, not full natural leveling",
+    "offline tests execute settleOffline in JS, not actual browser cold start"
+  ]
+}
