@@ -63,7 +63,21 @@ async function setup(page,which){
   },{clean,which});
 }
 function geometry(page){return page.evaluate(async()=>{
-  await Promise.all([...document.querySelectorAll('.combat-panel img')].map(img=>img.decode()));
+  const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+await frame();await frame();
+let pending=[];
+for(let attempt=0;attempt<4;attempt++){
+  const images=[...document.querySelectorAll('.combat-panel img')];
+  const sources=images.map(img=>img.currentSrc||img.src);
+  const results=await Promise.allSettled(images.map(img=>img.decode()));
+  pending=images.flatMap((img,i)=>results[i].status==='fulfilled'&&img.isConnected&&img.complete&&img.naturalWidth>0&&(img.currentSrc||img.src)===sources[i]?[]:[{src:sources[i],reason:String(results[i].reason||'image changed or incomplete'),current:img.currentSrc||img.src}]);
+  const current=[...document.querySelectorAll('.combat-panel img')];
+  if(!pending.length&&current.length===images.length&&current.every((img,i)=>img===images[i]))break;
+  if(!pending.length)pending=[{reason:'DOM images changed'}];
+  await new Promise(resolve=>setTimeout(resolve,100));
+  await frame();
+}
+if(pending.length)throw Error('Live combat art decode failed: '+JSON.stringify(pending));
   const rect=look=>{const r=document.querySelector(look)?.getBoundingClientRect();return r&&{width:r.width,height:r.height,bottom:r.bottom,top:r.top};};
   const skills=[...document.querySelectorAll('.battle-skill')];
   return {screen:innerHeight,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,floor:rect('nav')?.top||innerHeight,portrait:[rect('[data-vfx="hero"]'),rect('[data-vfx="enemy"]')],battle:rect('.combat-panel'),skills:skills.length,minHeight:Math.min(...skills.map(x=>x.getBoundingClientRect().height)),minWidth:Math.min(...skills.map(x=>x.getBoundingClientRect().width)),pets:document.querySelectorAll('.echo-battle-pet').length,effects:document.querySelectorAll('.battle-status-button').length,available:skills.filter(x=>!x.disabled).length};
