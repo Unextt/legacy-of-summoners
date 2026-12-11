@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "version": "V0.17",
+  "state": "awaiting approved art",
+  "width": 256,
+  "height": 384,
+  "format": "WebP Lossless",
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "order": "row-major"
+  },
+  "atlases": [
+    {
+      "atlas": "BC-01",
+      "name": "Древние хранители",
+      "cards": [
+        {
+          "cell": 1,
+          "id": "guard",
+          "name": "Лесной страж",
+          "sourceSprite": "assets/enemy/guard.png",
+          "path": "assets/boss-cards/guard.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 2,
+          "id": "warden",
+          "name": "Хранитель склепа",
+          "sourceSprite": "assets/enemy/warden.png",
+          "path": "assets/boss-cards/warden.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 3,
+          "id": "dragon",
+          "name": "Дракон пепла",
+          "sourceSprite": "assets/enemy/dragon.png",
+          "path": "assets/boss-cards/dragon.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 4,
+          "id": "rootking",
+          "name": "Сердце корней",
+          "sourceSprite": "assets/enemy/rootking.png",
+          "path": "assets/boss-cards/rootking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 5,
+          "id": "cryptlord",
+          "name": "Владыка склепа",
+          "sourceSprite": "assets/enemy/cryptlord.png",
+          "path": "assets/boss-cards/cryptlord.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 6,
+          "id": "ashlord",
+          "name": "Владыка пепла",
+          "sourceSprite": "assets/enemy/ashlord.png",
+          "path": "assets/boss-cards/ashlord.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 7,
+          "id": "nightlord",
+          "name": "Безымянный король",
+          "sourceSprite": "assets/enemy/nightlord.png",
+          "path": "assets/boss-cards/nightlord.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 8,
+          "id": "voidlord",
+          "name": "Вестник пустоты",
+          "sourceSprite": "assets/enemy/voidlord.png",
+          "path": "assets/boss-cards/voidlord.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "atlas": "BC-02",
+      "name": "Повелители стихий",
+      "cards": [
+        {
+          "cell": 1,
+          "id": "mistking",
+          "name": "Князь тумана",
+          "sourceSprite": "assets/enemy/mistking.png",
+          "path": "assets/boss-cards/mistking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 2,
+          "id": "mistDungeonBoss",
+          "name": "Хранитель Затонувшей крепости",
+          "sourceSprite": "assets/enemy/mistDungeonBoss.png",
+          "path": "assets/boss-cards/mistDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 3,
+          "id": "ironking",
+          "name": "Титан пустоши",
+          "sourceSprite": "assets/enemy/ironking.png",
+          "path": "assets/boss-cards/ironking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 4,
+          "id": "ironDungeonBoss",
+          "name": "Хранитель Рунной шахты",
+          "sourceSprite": "assets/enemy/ironDungeonBoss.png",
+          "path": "assets/boss-cards/ironDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 5,
+          "id": "frostking",
+          "name": "Владыка зимы",
+          "sourceSprite": "assets/enemy/frostking.png",
+          "path": "assets/boss-cards/frostking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 6,
+          "id": "frostDungeonBoss",
+          "name": "Хранитель Ледяной обители",
+          "sourceSprite": "assets/enemy/frostDungeonBoss.png",
+          "path": "assets/boss-cards/frostDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 7,
+          "id": "starking",
+          "name": "Архонт звёзд",
+          "sourceSprite": "assets/enemy/starking.png",
+          "path": "assets/boss-cards/starking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 8,
+          "id": "starDungeonBoss",
+          "name": "Хранитель Чертога Архонта",
+          "sourceSprite": "assets/enemy/starDungeonBoss.png",
+          "path": "assets/boss-cards/starDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "atlas": "BC-03",
+      "name": "Небесные легенды",
+      "cards": [
+        {
+          "cell": 1,
+          "id": "sunking",
+          "name": "Владыка рассвета",
+          "sourceSprite": "assets/enemy/sunking.png",
+          "path": "assets/boss-cards/sunking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 2,
+          "id": "sunlandDungeonBoss",
+          "name": "Хранитель Золотого храма",
+          "sourceSprite": "assets/enemy/sunlandDungeonBoss.png",
+          "path": "assets/boss-cards/sunlandDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 3,
+          "id": "glassking",
+          "name": "Стеклянный император",
+          "sourceSprite": "assets/enemy/glassking.png",
+          "path": "assets/boss-cards/glassking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 4,
+          "id": "glassDungeonBoss",
+          "name": "Хранитель Хрустального лабиринта",
+          "sourceSprite": "assets/enemy/glassDungeonBoss.png",
+          "path": "assets/boss-cards/glassDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 5,
+          "id": "moonking",
+          "name": "Король полнолуния",
+          "sourceSprite": "assets/enemy/moonking.png",
+          "path": "assets/boss-cards/moonking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 6,
+          "id": "moonlandDungeonBoss",
+          "name": "Хранитель Затонувшей луны",
+          "sourceSprite": "assets/enemy/moonlandDungeonBoss.png",
+          "path": "assets/boss-cards/moonlandDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 7,
+          "id": "celestialking",
+          "name": "Владыка небес",
+          "sourceSprite": "assets/enemy/celestialking.png",
+          "path": "assets/boss-cards/celestialking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 8,
+          "id": "celestialDungeonBoss",
+          "name": "Хранитель Врат небес",
+          "sourceSprite": "assets/enemy/celestialDungeonBoss.png",
+          "path": "assets/boss-cards/celestialDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "atlas": "BC-04",
+      "name": "Наследие вечности",
+      "cards": [
+        {
+          "cell": 1,
+          "id": "abyssking",
+          "name": "Архонт бездны",
+          "sourceSprite": "assets/enemy/abyssking.png",
+          "path": "assets/boss-cards/abyssking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 2,
+          "id": "abysslandDungeonBoss",
+          "name": "Хранитель Чертога глубин",
+          "sourceSprite": "assets/enemy/abysslandDungeonBoss.png",
+          "path": "assets/boss-cards/abysslandDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 3,
+          "id": "voidking",
+          "name": "Повелитель пустоты",
+          "sourceSprite": "assets/enemy/voidking.png",
+          "path": "assets/boss-cards/voidking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 4,
+          "id": "voidlandDungeonBoss",
+          "name": "Хранитель Печати пустоты",
+          "sourceSprite": "assets/enemy/voidlandDungeonBoss.png",
+          "path": "assets/boss-cards/voidlandDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 5,
+          "id": "eternalking",
+          "name": "Владыка вечности",
+          "sourceSprite": "assets/enemy/eternalking.png",
+          "path": "assets/boss-cards/eternalking.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 6,
+          "id": "eternalDungeonBoss",
+          "name": "Хранитель Престола вечности",
+          "sourceSprite": "assets/enemy/eternalDungeonBoss.png",
+          "path": "assets/boss-cards/eternalDungeonBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 7,
+          "id": "hiddenVoidBoss",
+          "name": "Владыка Скрытой печати пустоты",
+          "sourceSprite": "assets/enemy/hiddenVoidBoss.png",
+          "path": "assets/boss-cards/hiddenVoidBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        },
+        {
+          "cell": 8,
+          "id": "eternalTrialBoss",
+          "name": "Владыка Испытания вечности",
+          "sourceSprite": "assets/enemy/eternalTrialBoss.png",
+          "path": "assets/boss-cards/eternalTrialBoss.webp",
+          "status": "pending",
+          "sourceAtlas": null,
+          "sha256": null
+        }
+      ]
+    }
+  ]
+}
