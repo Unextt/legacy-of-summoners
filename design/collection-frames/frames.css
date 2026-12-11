@@ -1,0 +1,21 @@
+
+/* UI.VISUAL.MINI.1 — owner-approved frame artwork, presentation only */
+.inv-cell[class*="inv-q"],.inv-detail-art[class*="inv-q"]{position:relative;isolation:isolate;border-color:transparent;box-shadow:none;border-radius:4px}
+.inv-cell[class*="inv-q"]::after,.inv-detail-art[class*="inv-q"]::after{content:"";position:absolute;inset:0;background:var(--item-frame) center/100% 100% no-repeat;z-index:1;pointer-events:none}
+.inv-cell .inv-rank,.inv-cell .inv-star,.inv-cell .inv-plus,.inv-cell .inv-flag{z-index:2}
+.inv-cell.inv-marked{outline:2px solid #e3c58c;outline-offset:-3px}
+.inv-cell img.item-frame-art,.inv-detail-art img.item-frame-art{width:89%;height:89%;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+img.item-frame-art{background:var(--item-frame) center/100% 100% no-repeat!important;padding:5%;border:0!important;box-shadow:none!important;border-radius:2px}
+.inv-detail-art:is(.inv-q3,.inv-q4,.inv-q5)::after{filter:drop-shadow(0 0 2px var(--frame-accent))}
+.pet-frame-art{background:transparent!important;border:0!important;box-shadow:none!important;object-fit:contain!important}
+.pet-frame-art:is([data-card-tier="3"],[data-card-tier="4"],[data-card-tier="5"],[data-card-tier="6"]){filter:drop-shadow(0 0 2px color-mix(in srgb,var(--card-accent) 45%,transparent))}
+.petbook-card .petbook-open .pet-frame-art{aspect-ratio:2/3;width:auto;max-width:100%;height:100px}
+.petcard-bag-cell .pet-frame-art{width:51px;height:76px}
+.petbook-detail .info-art .pet-frame-art{width:69px;height:104px}
+.petbook-compare-head .pet-frame-art{width:43px;height:64px}
+@media(max-width:350px){.petbook-card .petbook-open .pet-frame-art{height:88px}.petcard-bag-cell .pet-frame-art{height:68px;width:45px}}
+@keyframes collectionGlow{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--card-accent) 35%,transparent))}50%{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--card-accent) 70%,transparent))}}
+@keyframes collectionReveal{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.petbook-detail .pet-frame-art:is([data-card-tier="4"],[data-card-tier="5"],[data-card-tier="6"]),.trade-profile .pet-frame-art:is([data-card-tier="4"],[data-card-tier="5"],[data-card-tier="6"]){animation:collectionGlow 4.8s ease-in-out infinite}
+.valuable-loot .pet-frame-art,.valuable-loot .item-frame-art{animation:collectionReveal .38s ease-out both}
+@media(prefers-reduced-motion:reduce){.pet-frame-art,.item-frame-art{animation:none!important;transition:none!important}}

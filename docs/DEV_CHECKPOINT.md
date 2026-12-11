@@ -369,3 +369,7 @@ All 32 owner-approved WebP cards integrated. Cache 725, suffix 62132fd25e5a34e6.
 
 ### V0.17 — RELEASE.MAIN (11.12.2026)
 Владелец утвердил RC1 и разрешил публикацию в main. Резервная ветка backup/v0162-before-v017 указывает на a278de64116ab9a18af5ad18966a276a465a6bae. Релизное дерево соответствует технически принятому RC1 81c1604340b9ffb56ee47b9f8ae42e899255b81c; после приёмки изменена только документация. Публикация через fast-forward, без force. Pages и визуальная проверка физического iPhone подтверждаются отдельно.
+
+
+### V0.17.1 — UI.VISUAL.MINI.1 DEV preparation
+Branch dev/v0171-collection-frames from published V0.17 f4b3375ea6d37513265333bf81e4897d586c2c92. Owner approved both frame atlases. 12 exact WebP exports prepared externally; importer, runtime patch, rarity animation and browser checks staged. Awaiting V0171_FRAME_IMPORT.zip (SHA-256 35fd3039eceaca11463688009b324857a79a95351c9a2772815e0b4044de09aa). No runtime change or acceptance yet; main untouched. Next: upload archive into isolated branch; CI imports, verifies and commits only after tests pass.
