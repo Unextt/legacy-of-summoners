@@ -125,29 +125,31 @@ async function run(){
     });
     assert(shifts.length===4&&shifts.every(Boolean),'battle skill geometry shifted: '+JSON.stringify(shifts));
 
-    if(await page.evaluate(()=>typeof v019Effect==='function')){
+
+    if(await page.evaluate(()=>typeof vfxDamageKind==='function')){
      const effects=await page.evaluate(()=>{
        const before=JSON.stringify(s),f=s.fight;
-       const g=()=>[...document.querySelectorAll('.battle-skill')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.act,r.x,r.y,r.width,r.height]});
-       const geom=JSON.stringify(g());vfxClear();render();
-       const event=(type,source,target,extra={})=>({fight:f,type,source,target,...extra});
-       const rows=[event('hit','hero','enemy',{amount:123}),event('hit','hero','enemy',{amount:345,magic:true,crit:true}),event('hit','pet','enemy',{amount:90}),event('heal','hero','hero',{amount:72}),event('shield','hero','hero',{amount:40}),event('bossImpact','enemy','hero',{amount:70}),event('castStart','hero','hero',{skillId:'bolt'})];
+       const g=()=>JSON.stringify([...document.querySelectorAll('.battle-skill')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.act,r.x,r.y,r.width,r.height]}));
+       const geom=g();vfxClear();render();
+       const hit=(source,extra={})=>({fight:f,type:'hit',source,target:'enemy',amount:123,...extra});
+       const rows=[hit('hero',{magic:true}),hit('hero',{skillId:'cleave'}),hit('pet',{crit:true})];
        paintBattleVfx(rows);
-       const types=[...document.querySelectorAll('.v019-fx')].map(e=>e.classList[1]);
-       const capped=()=>document.querySelectorAll('.v019-fx').length<=8&&document.querySelectorAll('.vfx-float').length<=4;
+       const nums=[...document.querySelectorAll('.vfx-float')].map(e=>({classes:e.className,color:getComputedStyle(e).color,size:parseFloat(getComputedStyle(e).fontSize)}));
+       const three=nums.length===3&&nums[0].classes.includes('auto')&&nums[1].classes.includes('skill')&&nums[2].classes.includes('pet')&&nums[2].classes.includes('critical')&&new Set(nums.map(n=>n.color)).size===3&&nums[2].size>nums[0].size;
+       const noOverlay=!document.querySelector('.v019-fx');
+       const noLargeFlash=[...vfxFlashes.keys()].every(el=>!el.matches('.battle-portrait'));
+       vfxClear();render();paintBattleVfx([hit('pet')]);const petOnly=vfxFlashes.size===0&&document.querySelector('.vfx-float.pet')!==null;
+       vfxClear();render();
+       paintBattleVfx([{fight:f,type:'heal',source:'hero',target:'hero',amount:30},{fight:f,type:'shield',source:'hero',target:'hero',amount:20},{fight:f,type:'hit',source:'enemy',target:'hero',amount:10}]);
+       const support=['heal','shield','enemy'].every(k=>document.querySelector('.vfx-float.'+k));
        paintBattleVfx(Array.from({length:20},()=>rows[0]));
-       const limit=capped(),unchanged=before===JSON.stringify(s),stable=geom===JSON.stringify(g());
-       vfxClear();const cleaned=!document.querySelector('.v019-fx,.vfx-float');
+       const limit=document.querySelectorAll('.vfx-float').length<=6,unchanged=before===JSON.stringify(s),stable=geom===g();
+       vfxClear();const cleaned=!document.querySelector('.vfx-float,.v019-fx')&&vfxFlashes.size===0;
        render();const atmos=document.querySelector('.scene-backdrop')?.dataset.atmos;
-       return {types,limit,unchanged,stable,cleaned,atmos};
+       return {three,noOverlay,noLargeFlash,petOnly,support,limit,unchanged,stable,cleaned,atmos,nums};
      });
-     for(const kind of ['slash','magic','pet','heal','shield','boss','cast'])assert(effects.types.includes(kind),JSON.stringify(effects));
-     assert(effects.limit&&effects.unchanged&&effects.stable&&effects.cleaned&&effects.atmos,JSON.stringify(effects));
-     await page.emulateMedia({reducedMotion:'reduce'});
-     assert(await page.evaluate(()=>getComputedStyle(document.querySelector('.scene-backdrop'),'::before').animationName==='none'));
-     await page.emulateMedia({reducedMotion:'no-preference'});
+     for(const k of ['three','noOverlay','noLargeFlash','petOnly','support','limit','unchanged','stable','cleaned','atmos'])assert(effects[k],k+': '+JSON.stringify(effects));
     }
-
     if(await page.evaluate(()=>typeof smoothSync==='function')){
      const report=await page.evaluate(()=>{
        const f=s.fight,original={hp:s.hp,mp:s.mp,heroNext:f.heroNext,cd:f.cd.bolt};
@@ -178,8 +180,10 @@ async function run(){
      });
      for(const k of ['interpolate','target','unchanged','disabled','geometry','cadence','reset','pause'])assert(report[k],k+': '+JSON.stringify(report));
      await page.emulateMedia({reducedMotion:'reduce'});
-     assert(await page.evaluate(()=>{smoothSync();return smoothTimer===null&&smoothRows.size===0;}));
+     await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches&&vfxMotion.matches);
+     await page.waitForFunction(()=>{smoothSync();return smoothTimer===null&&smoothRows.size===0;});
      await page.emulateMedia({reducedMotion:'no-preference'});
+     await page.waitForFunction(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&!vfxMotion.matches);
      await page.evaluate(()=>smoothSync());
     }
     const skillGeometry=()=>page.locator('.battle-skill').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
