@@ -1,0 +1,45 @@
+name: V0.17 Boss acceptance
+on:
+  push:
+    branches: [dev/v017-boss-collection]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/dev/v017-boss-collection'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm cache and baseline
+        run: |
+          git worktree add --detach ../summoners-v0162-base a278de64116ab9a18af5ad18966a276a465a6bae
+          node qa/r14-cache.cjs
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Boss catalog mobile acceptance
+        run: node qa/v017-boss-browser.cjs ${{ matrix.browser }}
+      - name: Upgrade and cold offline launch
+        env:
+          R14_BASE_PATH: ../summoners-v0162-base
+          QA_OUT: qa-output/v017
+        run: node qa/v0151-release.cjs ${{ matrix.browser }} pwa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v017-${{ matrix.browser }}
+          path: qa-output/v017/
+          if-no-files-found: warn
+          retention-days: 7

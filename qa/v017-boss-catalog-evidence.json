@@ -1,0 +1,20 @@
+{
+  "stage": "BOSS.CATALOG.1 DEV",
+  "base": "06b844cf5f6260d7632dfe0da4bc86a5be75e0a6",
+  "engineEvidence": "qa/v017-boss-dev2b-engine.json",
+  "checks": {
+    "syntax": "PASS",
+    "details": 32,
+    "filters": "PASS",
+    "pagination": "PASS",
+    "summary": "PASS",
+    "core": "text-only"
+  },
+  "cache": {
+    "entries": 693,
+    "suffix": "afb4a3aad6500351"
+  },
+  "browser": "PENDING",
+  "art": "existing enemy art",
+  "published": false
+}

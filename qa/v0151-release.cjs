@@ -11,12 +11,13 @@ const base = path.resolve(process.env.R14_BASE_PATH || '../summoners-v015-baseli
 const { hero, enemyNear } = require('./r14-core.cjs');
 const C=loadEngine(fs.readFileSync(path.join(candidate,GAME)));
 const A = loadEngine(fs.readFileSync(path.join(base,GAME)));
-const clean = JSON.stringify(A.load(JSON.stringify(fixture(A,'summoner','beast','wild',0))));
+const clean = (()=>{const s=fixture(A,'summoner','beast','wild',0);if(C.BossCollection&&!A.BossCollection){s.bossCards=['guard','dragon'];s.bossCard='guard';}return JSON.stringify(A.load(JSON.stringify(s)));})();
 const versions = Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1]]));
 const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]).length]));
+const isBossCollection=versions.candidate==='V0.17';
 const isRaceIcons=versions.candidate==='V0.16.2';
 const isHotfix=versions.candidate==='V0.16.1'||isRaceIcons;
-const isCity=versions.candidate==='V0.16'||isHotfix;
+const isCity=versions.candidate==='V0.16'||isHotfix||isBossCollection;
 const out = path.resolve(process.env.QA_OUT || 'qa-output', isCity?'v016':'v0151-release');
 const engine = process.argv[2] || 'webkit';
 const phase = process.argv[3] || 'pwa';
@@ -174,7 +175,7 @@ async function pwa(origin){
   const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    assert.equal(versions.base,isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix?693:678);assert.equal(counts.candidate,isCity?693:678);
+    assert.equal(versions.base,isBossCollection?'V0.16.2':isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isBossCollection?'V0.17':isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix||isBossCollection?693:678);assert.equal(counts.candidate,isCity?693:678);
     const sameSave=true,name=JSON.parse(clean).name;
     await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
@@ -190,6 +191,7 @@ async function pwa(origin){
       const a=protectedState(A.load(beforeUpgrade)),b=protectedState(C.load(afterUpgrade));
       for(const [key,value] of Object.entries(a))if(key!=='questState')assert.deepEqual(b[key],value,key);
       for(const [key,value] of Object.entries(a.questState))assert.deepEqual(b.questState[key],value,key);
+      if(isBossCollection){assert.deepEqual(await p.evaluate(()=>({owned:s.bossCards,active:s.bossCard,rank:G.BossCollection.rank(s,'guard'),state:s.bossCollection})),{owned:['guard','dragon'],active:'guard',rank:1,state:{copies:{},misses:{}}});await p.evaluate(()=>{s.bossCollection.copies.guard=5;s.bossCollection.misses.guard=1;if(!save())throw Error('boss save');});}
       await p.evaluate(()=>{s.questState.q1={status:'active',progress:3};tab='hunt';worldPage='city';infoStack=['quest/q1'];render();});
       await click(p,'cityClaim:q1');await p.waitForFunction(()=>!cityPending&&s.questState.q1.status==='claimed');
       record('V9 preservation and durable city claim',{oldQuestStates:Object.keys(a.questState).length});
@@ -200,6 +202,7 @@ async function pwa(origin){
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
     await launch();p=await start('candidate');await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),OLD),clean);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),bytes);
+    if(isBossCollection){assert.deepEqual(await p.evaluate(()=>({rank:G.BossCollection.rank(s,'guard'),miss:G.BossCollection.misses(s,'guard'),active:s.bossCard})),{rank:3,miss:1,active:'guard'});await click(p,'world:boss');await click(p,'infoOpen:bosscard/guard');assert(await p.locator('.boss-detail').isVisible());await click(p,'infoClose');}
     const assets=isCity?fs.readdirSync('assets/city').map(name=>'assets/city/'+name):(()=>{
       const manifest=JSON.parse(fs.readFileSync('design/battle-backgrounds/background_manifest.json','utf8')),heroes=JSON.parse(fs.readFileSync('design/hero-art/hero_manifest.json','utf8'));
       return [...manifest.assets.map(x=>x.path),...heroes.heroes.flatMap(x=>[x.sprite.path,x.portrait.path])];
