@@ -115,6 +115,39 @@ test('manual/auto/offline through actual combat',()=>{
  assert.equal(G.settleOffline(offline,T+90000,seed(2)),null);
  return {manual:manual.kills,auto:auto.kills,offline:report.kills,ready:report.questsReady};
 });
+test('every quest completion and claim obeys its own event and amount',()=>{
+ let checked=0;
+ for(const [id,q] of Object.entries(G.quests)){
+  const s=full();s.questState[id]={status:'active',progress:0};
+  G.City.event(s,q.type,'unrelated');
+  assert.equal(s.questState[id].progress,0,id);
+  G.City.event(s,q.type,q.target,q.need);
+  assert(G.City.ready(s,id),id);
+  G.City.event(s,q.type,q.target,q.need);
+  assert.equal(s.questState[id].progress,q.need,id);
+  s.zone=(q.city+1)%G.cities.length;
+  assert(G.claimQuest(s,id,'stones'),id);
+  assert.equal(G.claimQuest(s,id,'forge'),false,id);
+  checked++;
+ }
+ return {checked};
+});
+test('equipped title changes actual hero statistics and battle rewards',()=>{
+ const s=G.fresh('Бонусы');
+ s.cityStory.titles.push('region-5','region-0','region-13');
+ const baseHp=G.maxHp(s),baseMp=G.maxMp(s);
+ assert(G.City.equipTitle(s,'region-5'));
+ assert.equal(G.maxHp(s),Math.floor(baseHp*1.04));
+ assert.equal(G.maxMp(s),baseMp);
+ assert(G.City.equipTitle(s,'region-13'));
+ assert.equal(G.maxHp(s),Math.floor(baseHp*1.03));
+ assert.equal(G.maxMp(s),Math.floor(baseMp*1.03));
+ const a=hero(G,12,['mage','chaos'],'dawn'),b=hero(G,12,['mage','chaos'],'dawn');
+ b.cityStory.titles.push('region-0');assert(G.City.equipTitle(b,'region-0'));
+ for(const hero of [a,b]){assert(G.start(hero,'rat'));finish(hero,seed(22));}
+ assert(b.xp>=a.xp);assert.equal(a.jp,b.jp);assert.equal(a.gold,b.gold);
+ return {baseHp,baseMp,activeOnly:true,rewardXp:[a.xp,b.xp]};
+});
 test('old source integrity and decoded runtime asset dimensions',()=>{
  const old=get(base,'sw.js').toString(),newer=fs.readFileSync('sw.js','utf8');
  const entries=s=>JSON.parse(s.match(/const ENTRIES = (\[[^\n]+\]);/)[1]);

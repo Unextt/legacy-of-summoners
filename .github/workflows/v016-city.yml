@@ -1,0 +1,55 @@
+name: V0.16 City acceptance
+on:
+  push:
+    branches: [dev/v016-heroes-and-legends]
+    paths:
+      - .github/workflows/v016-city.yml
+      - summoners-v010c-demo.html
+      - sw.js
+      - assets/city/**
+      - qa/v016-*.cjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/dev/v016-heroes-and-legends'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm cache and migration
+        run: |
+          git worktree add --detach ../summoners-v0151-base c28ff4396957d286f942b9f5f633ad8824405037
+          node qa/r14-cache.cjs
+          node qa/v016-city.cjs
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: City actions and mobile layout
+        run: node qa/v016-browser.cjs ${{ matrix.browser }}
+      - name: Profession selection regression
+        run: node qa/v0151-profession.cjs ${{ matrix.browser }}
+      - name: Update and cold offline start
+        env:
+          R14_BASE_PATH: ../summoners-v0151-base
+        run: node qa/v0151-release.cjs ${{ matrix.browser }} pwa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v016-${{ matrix.browser }}
+          path: |
+            qa-output/v016/
+            qa-output/v0151-profession/
+          if-no-files-found: warn
+          retention-days: 7
