@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const p='summoners-v010c-demo.html';
+const base=execFileSync('git',['show','c5161bac7137bb98f378461038d21e8da1cf771e:'+p],{encoding:'utf8',maxBuffer:8*1024*1024});
+const next=fs.readFileSync(p,'utf8');
+const scripts=s=>[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const a=scripts(base),b=scripts(next);
+assert.equal(a.length,b.length);for(const code of b)new Function(code);
+for(let i=0;i<a.length-1;i++)assert.equal(a[i],b[i],'gameplay engine changed');
+const loop=s=>s.slice(s.indexOf('let last=performance.now(),saveElapsed=0,carry=0;'),s.indexOf("document.addEventListener('visibilitychange',()=>{",s.indexOf('let last=performance.now(),saveElapsed=0,carry=0;')));
+assert.equal(loop(base),loop(next),'simulation scheduler changed');
+const visual=s=>s.slice(s.indexOf('/* Read-only visual clock'),s.indexOf('function render(){',s.indexOf('/* Read-only visual clock')));
+assert(visual(next).includes('requestAnimationFrame('));assert(visual(next).includes('cancelAnimationFrame('));assert(!visual(next).includes('setInterval('));
+assert.equal(base.replace(visual(base), '').replaceAll('V0.19.1 RC1','V0.19.2 RC1'),next.replace(visual(next),''),'non-visual code or artwork changed');
+console.log('PASS: engine scripts and 250ms scheduler identical; rAF clock present; all other code and artwork unchanged');

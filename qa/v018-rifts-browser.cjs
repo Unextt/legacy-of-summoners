@@ -36,7 +36,7 @@ async function run(){
   for(const width of [320,393,430]){
    const mobile={...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width,height:852},serviceWorkers:'block'};
    const context=await browser.newContext(mobile),errors=[];
-   await context.addInitScript(now=>{Date.now=()=>now;window.setInterval=()=>0;},T);
+   await context.addInitScript(now=>{Date.now=()=>now;window.qaNativeInterval=window.setInterval.bind(window);window.setInterval=()=>0;},T);
    try{
     const page=await context.newPage();
     page.on('pageerror',e=>errors.push(e.message));
@@ -183,13 +183,13 @@ async function run(){
          s.hp=Math.floor(G.maxHp(s)*.5);s.mp=Math.floor(G.maxMp(s)*.5);f.heroNext=Math.max(0,f.heroNext-.25);f.cd.bolt=Math.max(.25,f.cd.bolt-.25);
          render();const t=performance.now();for(const row of smoothRows.values())row.at=t;
          const state=JSON.stringify(s),storage=localStorage.getItem(KEY),samples=[];
-         for(let i=1;i<=4;i++){smoothFrame(t+i*50);samples.push(sample());}
+         for(let i=1;i<=12;i++){smoothFrame(t+i*(200/12)+.001);samples.push(sample());}
          const last=samples.at(-1),first=samples[0];result.samples=samples;
          result.interpolate=before[0]>first[0]&&first[0]>last[0]&&before[1]>first[1]&&first[1]>last[1]&&before[2]<first[2]&&first[2]<last[2]&&before[3]>first[3]&&first[3]>last[3];
          result.target=Math.abs(last[0]-s.hp/G.maxHp(s))<.001&&Math.abs(last[1]-Math.floor(s.mp)/G.maxMp(s))<.001;
          result.unchanged=state===JSON.stringify(s)&&storage===localStorage.getItem(KEY);
          result.disabled=el(cd).disabled;result.geometry=geometry===geom();
-         result.cadence=SMOOTH_INTERVAL_MS===50&&SMOOTH_DURATION_MS===200;
+         result.cadence=SMOOTH_TARGET_FPS===60&&SMOOTH_DURATION_MS===200;
          f.heroNext=G.stats(s).interval;f.cd.bolt=G.racialSkill(s,'bolt').cd;render();
          result.reset=val(attack)<.001&&Math.abs(val(cd,'--smooth-cd')-1)<.001;
          battleOptions=f;render();result.pause=smoothTimer===null&&smoothRows.size===0&&!el(hp).hasAttribute('data-smooth-gauge');
@@ -203,6 +203,39 @@ async function run(){
      await page.emulateMedia({reducedMotion:'no-preference'});
      await page.waitForFunction(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&!vfxMotion.matches);
      await page.evaluate(()=>smoothSync());
+     // Same confirmed gauge workload, previous 50ms timer versus production rAF.
+     if(width===393){
+      const perf=await page.evaluate(async()=>{
+       const f=s.fight,original={hp:s.hp,mp:s.mp,heroNext:f.heroNext,cd:f.cd.bolt};
+       const nativeFrame=smoothFrame,wait=ms=>new Promise(r=>setTimeout(r,ms));
+       const records={timer:[],raf:[]};
+       const pct=(sel,prop)=>parseFloat(document.querySelector(sel).style.getPropertyValue(prop));
+       const hp=()=>pct('.battle-hero .battle-vital .hp','--smooth-scale');
+       try{
+        for(let trial=0;trial<3;trial++)for(const mode of (trial%2?['raf','timer']:['timer','raf'])){
+         s.hp=G.maxHp(s);s.mp=G.maxMp(s);f.heroNext=G.stats(s).interval;f.cd.bolt=G.racialSkill(s,'bolt').cd;render();smoothStop();smoothSync();
+         const values=[],durations=[],stamps=[];
+         smoothFrame=function(now=performance.now()){const start=performance.now(),active=nativeFrame(now);durations.push(performance.now()-start);values.push(hp());stamps.push(now);return active;};
+         s.hp=Math.floor(G.maxHp(s)*.5);s.mp=Math.floor(G.maxMp(s)*.5);f.heroNext=Math.max(0,f.heroNext-.25);f.cd.bolt=Math.max(.25,f.cd.bolt-.25);
+         render();const state=JSON.stringify(s),storage=localStorage.getItem(KEY);
+         let handle=null;
+         if(mode==='timer'){if(smoothTimer!==null){cancelAnimationFrame(smoothTimer);smoothTimer=null;}handle=qaNativeInterval(()=>smoothFrame(),50);}
+         try{await wait(275);}finally{if(handle!==null)clearInterval(handle);}
+         const end=hp(),expected=s.hp/G.maxHp(s);
+         const settled=mode==='raf'?smoothTimer===null:true;
+         const beforeIdle=stamps.length;await wait(80);
+         const idle=mode!=='raf'||stamps.length===beforeIdle;
+         records[mode].push({calls:stamps.length,distinct:new Set(values.filter(Number.isFinite)).size,meanMs:durations.reduce((a,b)=>a+b,0)/Math.max(1,durations.length),maxMs:Math.max(0,...durations),intervals:stamps.slice(1).map((v,i)=>v-stamps[i]),settled,idle,correct:Math.abs(end-expected)<.001,unchanged:state===JSON.stringify(s)&&storage===localStorage.getItem(KEY)});
+         smoothFrame=nativeFrame;smoothStop();
+        }
+       }finally{smoothFrame=nativeFrame;s.hp=original.hp;s.mp=original.mp;f.heroNext=original.heroNext;f.cd.bolt=original.cd;smoothStop();render();}
+       return records;
+      });
+      for(const row of [...perf.timer,...perf.raf])assert(row.correct&&row.unchanged&&row.calls>0,JSON.stringify(perf));
+      for(const row of perf.raf)assert(row.settled&&row.idle&&row.distinct>=2,JSON.stringify(perf));
+      fs.writeFileSync(out+'/'+engine+'-smooth-perf.json',JSON.stringify(perf,null,2)+'\n');
+      console.log('V0.19.2 comparative visual benchmark '+JSON.stringify(perf));
+     }
     }
     const skillGeometry=()=>page.locator('.battle-skill').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
     const skillBefore=await skillGeometry();
