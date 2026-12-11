@@ -861,3 +861,7 @@ CI 48788639942 job 149995477763 SUCCESS: 114 UI scenarios, real profession and s
 
 ### V0.17.1 collection frames RC — CI 48865579427
 UI-only: new item and pet frames, rarity glow/reveal, unchanged core, PWA manifest regenerated. Technical candidate, owner visual approval required.
+
+
+### V0.17.1 — RELEASE.MAIN (11.12.2026)
+Владелец утвердил V0.17.1 RC1 «Грани коллекции» и разрешил публикацию. Проверенный RC1 e90de917a25c4e3dd7e0bbbc8cf317c1fb4e9717, CI 48865579427, Chromium/WebKit 320/393/430 и холодный офлайн-запуск PASS; 761 ресурс, 36 новых файлов, хэш кэша 147f57ef8ef09b12, ядро неизменно. Резервная ветка backup/v017-before-v0171 указывает на f4b3375ea6d37513265333bf81e4897d586c2c92. Релизный коммит отличается от RC1 только документацией; публикация fast-forward без force. Физический iPhone, обновление существующего пользовательского профиля на устройстве и Pages проверяются отдельно.
