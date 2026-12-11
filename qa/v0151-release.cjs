@@ -15,6 +15,7 @@ const clean = (()=>{const s=fixture(A,'summoner','beast','wild',0);if(C.BossColl
 const versions = Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1]]));
 const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]).length]));
 const isBossCollection=versions.candidate==='V0.17';
+const isRifts=versions.candidate==='V0.18 RC1';
 const isRaceIcons=versions.candidate==='V0.16.2';
 const isHotfix=versions.candidate==='V0.16.1'||isRaceIcons;
 const isCity=versions.candidate==='V0.16'||isHotfix||isBossCollection;
@@ -177,7 +178,7 @@ async function pwa(origin){
   const knownWorkerMessages=new Set(['/'+workerUrl.host+workerUrl.pathname+' due to access control checks.',workerUrl.href+' due to access control checks.']);
   const observePwa=page=>{
     page.on('pageerror',err=>{
-      if(isBossCollection&&engine==='webkit'&&blocked&&knownWorkerMessages.has(err.message)){workerDiagnostics.push(err.message);return;}
+      if((isBossCollection||isRifts)&&engine==='webkit'&&blocked&&knownWorkerMessages.has(err.message)){workerDiagnostics.push(err.message);return;}
       errors.push(err.message);
     });
     page.on('dialog',dialog=>dialog.accept());return page;
@@ -186,7 +187,7 @@ async function pwa(origin){
   const start=async v=>{const p=observePwa(await ctx.newPage());await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    assert.equal(versions.base,isBossCollection?'V0.16.2':isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isBossCollection?'V0.17':isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix||isBossCollection?693:678);assert.equal(counts.candidate,isBossCollection?725:isCity?693:678);
+    assert.equal(versions.base,isRifts?'V0.17.1':isBossCollection?'V0.16.2':isRaceIcons?'V0.16.1':isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isRifts?'V0.18 RC1':isBossCollection?'V0.17':isRaceIcons?'V0.16.2':isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isRifts?761:isHotfix||isBossCollection?693:678);assert.equal(counts.candidate,isRifts?761:isBossCollection?725:isCity?693:678);
     const sameSave=true,name=JSON.parse(clean).name;
     await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
@@ -194,7 +195,7 @@ async function pwa(origin){
     release='candidate';await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
     await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.some(([k,n])=>k.includes(versions.base+'-')&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate+'-')&&n===counts.candidate));
     for(const client of ctx.pages())await client.close();
-    if(engine==='webkit'&&isCity)await new Promise(resolve=>setTimeout(resolve,1500));
+    if(engine==='webkit'&&(isCity||isRifts))await new Promise(resolve=>setTimeout(resolve,1500));
     await ctx.close();ctx=null;await launch();p=await start('candidate');
     await p.getByRole('link',{name:'Войти в игру'}).click();if(!sameSave)await click(p,'migrateLegacy');await p.waitForFunction(name=>s?.name===name,name);if(isCity){
       const afterUpgrade=await p.evaluate(()=>JSON.stringify(s));
@@ -208,11 +209,19 @@ async function pwa(origin){
       record('V9 preservation and durable city claim',{oldQuestStates:Object.keys(a.questState).length});
     }else if(sameSave)assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),beforeUpgrade,'hotfix upgrade altered existing save');
     await p.evaluate(()=>{s.echo.chests.lost=1;G.Echo.open(s,'lost',1);if(!save())throw Error('save');});
+    if(isRifts){
+      await p.evaluate(()=>{
+        if(!G.Rifts.offer(s,'boss',150,true))throw Error('rift stone');
+        if(!G.Rifts.enter(s,s.rifts.stones[0].id)||!G.Rifts.begin(s))throw Error('rift start');
+        G.tick(s,Math.random,2);
+        if(!save())throw Error('rift save');
+      });
+    }
     const bytes=await p.evaluate(key=>localStorage.getItem(key),KEY);
     await ctx.close();ctx=null;blocked=true;
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
     await launch();p=await start('candidate');
-    if(isBossCollection){
+    if(isBossCollection||isRifts){
       await p.waitForFunction(count=>document.getElementById('pwa-status')?.textContent?.includes('Офлайн-кэш готов: '+count+'/'+count+' файлов.'),counts.candidate);
       assert.equal(await p.evaluate(()=>navigator.serviceWorker.controller?.scriptURL),workerUrl.href);
       record('offline launcher confirms complete cache',{count:counts.candidate,worker:workerUrl.pathname});
@@ -220,12 +229,21 @@ async function pwa(origin){
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),OLD),clean);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),bytes);
     if(isBossCollection){assert.deepEqual(await p.evaluate(()=>({rank:G.BossCollection.rank(s,'guard'),miss:G.BossCollection.misses(s,'guard'),active:s.bossCard})),{rank:3,miss:1,active:'guard'});await click(p,'world:boss');await click(p,'infoOpen:bosscard/guard');assert(await p.locator('.boss-detail').isVisible());await p.locator('#info-overlay button.info-close[data-act="infoClose"]').click();await p.locator('#info-overlay').waitFor({state:'hidden'});record('offline boss card rank and modal navigation',{rank:3,miss:1,active:'guard'});}
-    const assets=isCity?fs.readdirSync('assets/city').map(name=>'assets/city/'+name):(()=>{
+    if(isRifts){
+      assert(await p.locator('.rift-strip').isVisible());
+      assert.equal(await p.evaluate(()=>s.fight.elapsed),2);
+      record('active rift combat restored offline',{elapsed:2,stage:1});
+    }
+    const assets=isRifts?[
+      ...Array.from({length:6},(_,i)=>'assets/collection-frames/item-'+(i+1)+'.webp'),
+      ...new Set(Object.values(C.Rifts.themes).map(t=>'assets/battle-scene/backgrounds/world/region_'+t.zones[0]+'.webp')),
+      ...Object.keys(C.bossCards).map(id=>'assets/boss-cards/'+id+'.webp')
+    ]:isCity?fs.readdirSync('assets/city').map(name=>'assets/city/'+name):(()=>{
       const manifest=JSON.parse(fs.readFileSync('design/battle-backgrounds/background_manifest.json','utf8')),heroes=JSON.parse(fs.readFileSync('design/hero-art/hero_manifest.json','utf8'));
       return [...manifest.assets.map(x=>x.path),...heroes.heroes.flatMap(x=>[x.sprite.path,x.portrait.path])];
     })();
     if(isBossCollection)assets.push(...Object.keys(C.bossCards).map(id=>'assets/boss-cards/'+id+'.webp'));
-    assert.equal(assets.length,isBossCollection?47:isCity?15:70);
+    assert.equal(assets.length,isRifts?49:isBossCollection?47:isCity?15:70);
     const decoded=await p.evaluate(async paths=>await Promise.all(paths.map(async src=>{const im=new Image();im.src=src;await im.decode();return [src,im.naturalWidth,im.naturalHeight]})),assets);
     assert(decoded.every(x=>x[1]>0&&x[2]>0));
     if(isBossCollection){const cards=decoded.filter(x=>x[0].startsWith('assets/boss-cards/'));assert.equal(cards.length,32);assert(cards.every(x=>x[1]===256&&x[2]===384));}

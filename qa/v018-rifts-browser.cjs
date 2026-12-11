@@ -1,0 +1,111 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium,webkit,devices}=require('playwright');
+const {G,builds,make,stone}=require('./v018-rifts-balance.cjs');
+const {GAME,T}=require('./merge-pwa-fixture.cjs');
+const engine=process.argv[2],type={chromium,webkit}[engine];assert(type);
+const root=process.cwd(),out='qa-output/v018';
+fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{
+ const target=new URL(req.url,'http://localhost').pathname;
+ const file=path.join(root,target==='/'?'index.html':target);
+ if(!file.startsWith(root+path.sep))return res.writeHead(404).end();
+ try{res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}
+ catch{res.writeHead(404).end();}
+});
+const button=(p,act)=>p.locator(`button[data-act="${act}"]`).first();
+const click=(p,act)=>button(p,act).click();
+const layout=async p=>{
+ const x=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+ assert(x.scroll<=x.width+1,JSON.stringify(x));
+};
+const decode=async(p,selector)=>{
+ const info=await p.locator(selector).evaluateAll(async nodes=>await Promise.all(nodes.map(async img=>{
+  img.loading='eager';await img.decode();return [img.getAttribute('src'),img.naturalWidth];
+ })));
+ assert(info.length&&info.every(([p,w])=>p.startsWith('assets/')&&w>0),JSON.stringify(info));
+ return info.length;
+};
+async function run(){
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await type.launch();
+ const report=[];
+ try{
+  for(const width of [320,393,430]){
+   const mobile={...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true,deviceScaleFactor:1},viewport:{width,height:852},serviceWorkers:'block'};
+   const context=await browser.newContext(mobile),errors=[];
+   await context.addInitScript(now=>{Date.now=()=>now;window.setInterval=()=>0;},T);
+   try{
+    const page=await context.newPage();
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('dialog',dialog=>dialog.accept());
+    await page.goto(origin+'/'+GAME);
+    await page.locator('[name="name"]').fill('Первый призыватель');
+    await page.getByRole('button',{name:'Начать путешествие'}).click();
+    await click(page,'world:rifts');
+    assert(await page.getByText('Активность откроется на 18 уровне.').isVisible());
+    const profile=make(G,150,builds[4],2,4);
+    profile.rifts.highest=6;profile.cubes=200;profile.armorCubes=200;
+    for(let i=0;i<6;i++)stone(G,profile,5,i,108662+983*i,i%2?'sky':'ice');
+    await page.evaluate(raw=>{s=G.load(raw);if(!s||!save())throw Error('fixture');render();},JSON.stringify(profile));
+    await layout(page);
+    assert.equal(await page.locator('.rift-stone').count(),6);
+    const images=await decode(page,'.rift-grid img');
+    assert.deepEqual(await page.locator('.rift-grid .rift-frame').evaluateAll(img=>img.map(x=>x.getAttribute('src')).sort()),
+     Array.from({length:6},(_,i)=>'assets/collection-frames/item-'+(i+1)+'.webp'));
+    await page.locator('select[data-rift=filter]').selectOption('2');
+    assert.equal(await page.locator('.rift-stone').count(),1);
+    await page.locator('select[data-rift=filter]').selectOption('all');
+    await page.locator('select[data-rift=sort]').selectOption('rarity');
+    await click(page,'riftPick:6');
+    await page.getByText('Модификаторы', {exact:false}).first().click();
+    await layout(page);
+    if(width===393)await page.screenshot({path:out+'/'+engine+'-393-catalog.png',animations:'disabled'});
+    await page.getByText('Перековка',{exact:true}).click();
+    await click(page,'riftQuote:6:reroll');
+    const before=await page.evaluate(()=>({seed:s.rifts.stones.find(x=>x.id===6).seed,gold:s.gold}));
+    await click(page,'riftForge:6:reroll');
+    assert(await page.evaluate(before=>s.rifts.stones.find(x=>x.id===6).seed!==before.seed&&s.gold<before.gold,before));
+    await click(page,'riftMove:6:store');
+    await click(page,'tab:shop');
+    await click(page,'shopPage:warehouse');
+    assert(await button(page,'riftMove:6:bag').isVisible());
+    await click(page,'riftMove:6:bag');
+    await click(page,'tab:inventory');
+    await click(page,'invpage:rifts');
+    assert.equal(await page.locator('.rift-stone').count(),6);
+    await click(page,'riftOpen');
+    await click(page,'riftPick:6');
+    await click(page,'riftEnter:6');
+    assert(await page.locator('[data-rift-run]').isVisible());
+    await layout(page);
+    assert(await page.evaluate(()=>s.run.stone.id===6&&!s.rifts.stones.some(x=>x.id===6)));
+    await click(page,'riftNext');
+    assert(await page.locator('.combat-panel').isVisible());
+    await decode(page,'.scene-backdrop img, .battle-enemy [data-vfx] img');
+    await layout(page);
+    if(width===393)await page.screenshot({path:out+'/'+engine+'-393-battle.png',animations:'disabled'});
+    await click(page,'cast:bolt');
+    const battle=await page.evaluate(()=>JSON.parse(JSON.stringify(s.fight)));
+    assert(battle.cd.bolt>0);
+    await page.reload();
+    assert(await page.locator('.combat-panel').isVisible());
+    assert.deepEqual(await page.evaluate(()=>s.fight),battle);
+    const saved=await page.evaluate(()=>({gold:s.gold,lost:s.rifts.losses,room:s.run.room,bytes:localStorage.getItem(KEY)}));
+    await page.evaluate(()=>{const old=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===KEY)throw Error('quota');return old.call(this,k,v)};});
+    await click(page,'riftQuit');
+    assert(await page.evaluate(saved=>s.run.room===saved.room&&s.gold===saved.gold&&s.rifts.losses===saved.lost&&localStorage.getItem(KEY)===saved.bytes,saved));
+    await page.reload();await click(page,'riftQuit');
+    assert(await page.getByText('Отступление',{exact:true}).isVisible());
+    assert.equal(await page.evaluate(()=>s.rifts.losses),saved.lost+1);
+    await layout(page);assert.deepEqual(errors,[]);
+    report.push({width,images,layout:'PASS',forge:'PASS',warehouse:'PASS',save:'PASS',quotaRollback:'PASS'});
+   }finally{await context.close();}
+  }
+ }finally{await browser.close();}
+ fs.writeFileSync(out+'/'+engine+'-rift-ui.json',JSON.stringify(report,null,2)+'\n');
+ console.log(JSON.stringify({engine,report}));
+}
+run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
