@@ -1,0 +1,21 @@
+name: V0.13.1 RC1 targeted migration and signature gates
+on:
+  push:
+    branches: [dev/v0131-race]
+    paths: ['qa/integration1b.cjs','qa/integration1b-build.cjs','qa/rc1-migration.cjs','qa/rc1-core.cjs','.github/workflows/rc1-core.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node qa/integration1b-build.cjs
+      - run: node qa/rc1-core.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0131-rc1-candidate
+          path: qa-output/
+          retention-days: 30
