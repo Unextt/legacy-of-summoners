@@ -1,0 +1,1331 @@
+{
+  "base": "b672652d5cd1406b01ebf578c1ff9a44146f32b3",
+  "runtime": "e69d6c68c57dfa6eb340716ec1fb33f1602e40d6",
+  "branch": "dev/v018-eternal-rifts",
+  "ci": {
+    "run": 48873631557,
+    "conclusion": "success",
+    "jobs": {
+      "engine": 150297314432,
+      "chromium": 150297314191,
+      "webkit": 150297313838,
+      "preview": 150298598494
+    },
+    "artifacts": {
+      "balance": 16569736524,
+      "chromium": 16569436621,
+      "webkit": 16569655628,
+      "testBuild": 16566924876
+    }
+  },
+  "cache": {
+    "files": 761,
+    "bytes": 56707341,
+    "suffix": "2ddcefb9b7f16cba"
+  },
+  "automated": {
+    "routes": 512,
+    "themes": 12,
+    "modifiers": 54,
+    "individualModifierChecks": 54,
+    "bosses": 32,
+    "syntheticV9Migrations": 15,
+    "oldBrowserQuestStates": 29,
+    "offlineArtDecodes": 49,
+    "mobileWidths": [
+      320,
+      393,
+      430
+    ]
+  },
+  "balance": {
+    "scenarios": 675,
+    "baselinePairs": 120,
+    "byTierAndBuild": {
+      "0": {
+        "0": {
+          "runs": 45,
+          "wins": 16,
+          "winPct": 35.56,
+          "seconds": 64.18,
+          "goldHour": 18629.5,
+          "jpHour": 9767.87,
+          "xpHour": 28174.24,
+          "gearHour": 3.74,
+          "potionsHour": 228.12,
+          "normalSeconds": 10.25,
+          "eliteSeconds": 15.05,
+          "bossSeconds": 37.64,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 16,
+            "pet": 4,
+            "gear": 3,
+            "stage": 16
+          }
+        },
+        "1": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 38.83,
+          "goldHour": 88709.69,
+          "jpHour": 46519.27,
+          "xpHour": 134161.68,
+          "gearHour": 32.97,
+          "potionsHour": 8.24,
+          "normalSeconds": 6.24,
+          "eliteSeconds": 9.53,
+          "bossSeconds": 22.18,
+          "loot": {
+            "boss": 2,
+            "echo": 0,
+            "stone": 43,
+            "pet": 9,
+            "gear": 16,
+            "stage": 45
+          }
+        },
+        "2": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 24.71,
+          "goldHour": 139453.65,
+          "jpHour": 73120.4,
+          "xpHour": 210912.89,
+          "gearHour": 45.33,
+          "potionsHour": 0,
+          "normalSeconds": 4.1,
+          "eliteSeconds": 6.11,
+          "bossSeconds": 13.98,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 43,
+            "pet": 4,
+            "gear": 14,
+            "stage": 45
+          }
+        }
+      },
+      "2": {
+        "0": {
+          "runs": 45,
+          "wins": 34,
+          "winPct": 75.56,
+          "seconds": 157.91,
+          "goldHour": 31381.8,
+          "jpHour": 14685.23,
+          "xpHour": 166702.68,
+          "gearHour": 6.59,
+          "potionsHour": 68.9,
+          "normalSeconds": 16.31,
+          "eliteSeconds": 25.71,
+          "bossSeconds": 59.55,
+          "loot": {
+            "boss": 3,
+            "echo": 1,
+            "stone": 25,
+            "pet": 7,
+            "gear": 13,
+            "stage": 34
+          }
+        },
+        "1": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 96.68,
+          "goldHour": 72408.76,
+          "jpHour": 33882.99,
+          "xpHour": 384640.44,
+          "gearHour": 20.69,
+          "potionsHour": 6.62,
+          "normalSeconds": 10.33,
+          "eliteSeconds": 16.54,
+          "bossSeconds": 36.45,
+          "loot": {
+            "boss": 3,
+            "echo": 11,
+            "stone": 26,
+            "pet": 6,
+            "gear": 25,
+            "stage": 45
+          }
+        },
+        "2": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 62.44,
+          "goldHour": 112015.09,
+          "jpHour": 52421.64,
+          "xpHour": 595042.85,
+          "gearHour": 26.9,
+          "potionsHour": 0,
+          "normalSeconds": 6.81,
+          "eliteSeconds": 10.67,
+          "bossSeconds": 23.09,
+          "loot": {
+            "boss": 3,
+            "echo": 9,
+            "stone": 11,
+            "pet": 10,
+            "gear": 21,
+            "stage": 45
+          }
+        }
+      },
+      "4": {
+        "0": {
+          "runs": 45,
+          "wins": 29,
+          "winPct": 64.44,
+          "seconds": 214.83,
+          "goldHour": 40887.82,
+          "jpHour": 18779.32,
+          "xpHour": 652709.63,
+          "gearHour": 3.72,
+          "potionsHour": 70.38,
+          "normalSeconds": 21.9,
+          "eliteSeconds": 34.09,
+          "bossSeconds": 75.35,
+          "loot": {
+            "boss": 4,
+            "echo": 8,
+            "stone": 17,
+            "pet": 3,
+            "gear": 10,
+            "stage": 29
+          }
+        },
+        "1": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 159.52,
+          "goldHour": 97459.41,
+          "jpHour": 44763.72,
+          "xpHour": 1555783.26,
+          "gearHour": 13.04,
+          "potionsHour": 3.51,
+          "normalSeconds": 14.48,
+          "eliteSeconds": 23.32,
+          "bossSeconds": 48.46,
+          "loot": {
+            "boss": 4,
+            "echo": 14,
+            "stone": 19,
+            "pet": 16,
+            "gear": 26,
+            "stage": 45
+          }
+        },
+        "2": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 91.88,
+          "goldHour": 169301.65,
+          "jpHour": 77759.48,
+          "xpHour": 2702643.79,
+          "gearHour": 21.77,
+          "potionsHour": 0,
+          "normalSeconds": 8.09,
+          "eliteSeconds": 13.49,
+          "bossSeconds": 27.5,
+          "loot": {
+            "boss": 2,
+            "echo": 18,
+            "stone": 32,
+            "pet": 10,
+            "gear": 25,
+            "stage": 45
+          }
+        }
+      },
+      "6": {
+        "0": {
+          "runs": 45,
+          "wins": 23,
+          "winPct": 51.11,
+          "seconds": 206.87,
+          "goldHour": 42429.65,
+          "jpHour": 19392.97,
+          "xpHour": 0,
+          "gearHour": 4.25,
+          "potionsHour": 77.34,
+          "normalSeconds": 22.89,
+          "eliteSeconds": 35.3,
+          "bossSeconds": 82.09,
+          "loot": {
+            "boss": 1,
+            "echo": 2,
+            "stone": 8,
+            "pet": 5,
+            "gear": 11,
+            "stage": 23
+          }
+        },
+        "1": {
+          "runs": 45,
+          "wins": 39,
+          "winPct": 86.67,
+          "seconds": 199.61,
+          "goldHour": 85807.25,
+          "jpHour": 39221.06,
+          "xpHour": 0,
+          "gearHour": 9.22,
+          "potionsHour": 46.89,
+          "normalSeconds": 14.9,
+          "eliteSeconds": 24.77,
+          "bossSeconds": 56.87,
+          "loot": {
+            "boss": 2,
+            "echo": 10,
+            "stone": 14,
+            "pet": 11,
+            "gear": 23,
+            "stage": 39
+          }
+        },
+        "2": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 120.72,
+          "goldHour": 171057.74,
+          "jpHour": 78187.71,
+          "xpHour": 0,
+          "gearHour": 20.54,
+          "potionsHour": 3.98,
+          "normalSeconds": 8.88,
+          "eliteSeconds": 15.15,
+          "bossSeconds": 34.54,
+          "loot": {
+            "boss": 2,
+            "echo": 11,
+            "stone": 28,
+            "pet": 6,
+            "gear": 31,
+            "stage": 45
+          }
+        }
+      },
+      "7": {
+        "0": {
+          "runs": 45,
+          "wins": 11,
+          "winPct": 24.44,
+          "seconds": 187,
+          "goldHour": 21782.25,
+          "jpHour": 9956.79,
+          "xpHour": 0,
+          "gearHour": 2.57,
+          "potionsHour": 109.09,
+          "normalSeconds": 24.15,
+          "eliteSeconds": 36.88,
+          "bossSeconds": 85.34,
+          "loot": {
+            "boss": 1,
+            "echo": 4,
+            "stone": 6,
+            "pet": 1,
+            "gear": 6,
+            "stage": 0
+          }
+        },
+        "1": {
+          "runs": 45,
+          "wins": 33,
+          "winPct": 73.33,
+          "seconds": 205.96,
+          "goldHour": 65588.91,
+          "jpHour": 29979.28,
+          "xpHour": 0,
+          "gearHour": 5.44,
+          "potionsHour": 65.26,
+          "normalSeconds": 16.68,
+          "eliteSeconds": 26.88,
+          "bossSeconds": 61.39,
+          "loot": {
+            "boss": 4,
+            "echo": 6,
+            "stone": 16,
+            "pet": 4,
+            "gear": 14,
+            "stage": 0
+          }
+        },
+        "2": {
+          "runs": 45,
+          "wins": 45,
+          "winPct": 100,
+          "seconds": 141.86,
+          "goldHour": 145804.09,
+          "jpHour": 66645.82,
+          "xpHour": 0,
+          "gearHour": 13.53,
+          "potionsHour": 12.97,
+          "normalSeconds": 10.2,
+          "eliteSeconds": 18.08,
+          "bossSeconds": 38.81,
+          "loot": {
+            "boss": 2,
+            "echo": 14,
+            "stone": 24,
+            "pet": 6,
+            "gear": 24,
+            "stage": 0
+          }
+        }
+      }
+    },
+    "byRarity": {
+      "0": {
+        "runs": 90,
+        "wins": 84,
+        "winPct": 93.33,
+        "seconds": 65.85,
+        "goldHour": 66284.83,
+        "jpHour": 32231.9,
+        "xpHour": 270193.01,
+        "gearHour": 15.79,
+        "potionsHour": 41.3,
+        "normalSeconds": 9.1,
+        "eliteSeconds": 12.76,
+        "bossSeconds": 29.27,
+        "loot": {
+          "boss": 2,
+          "echo": 2,
+          "stone": 61,
+          "pet": 15,
+          "gear": 26,
+          "stage": 84
+        }
+      },
+      "1": {
+        "runs": 180,
+        "wins": 164,
+        "winPct": 91.11,
+        "seconds": 138.7,
+        "goldHour": 80838.68,
+        "jpHour": 37319.28,
+        "xpHour": 354924.05,
+        "gearHour": 7.93,
+        "potionsHour": 26.1,
+        "normalSeconds": 13.49,
+        "eliteSeconds": 20.56,
+        "bossSeconds": 43.65,
+        "loot": {
+          "boss": 6,
+          "echo": 21,
+          "stone": 101,
+          "pet": 23,
+          "gear": 55,
+          "stage": 125
+        }
+      },
+      "2": {
+        "runs": 90,
+        "wins": 75,
+        "winPct": 83.33,
+        "seconds": 74.01,
+        "goldHour": 59751.11,
+        "jpHour": 28948.63,
+        "xpHour": 250760.95,
+        "gearHour": 14.59,
+        "potionsHour": 58.37,
+        "normalSeconds": 9.27,
+        "eliteSeconds": 13.63,
+        "bossSeconds": 30.91,
+        "loot": {
+          "boss": 7,
+          "echo": 6,
+          "stone": 51,
+          "pet": 13,
+          "gear": 27,
+          "stage": 75
+        }
+      },
+      "3": {
+        "runs": 135,
+        "wins": 111,
+        "winPct": 82.22,
+        "seconds": 177.12,
+        "goldHour": 80504.95,
+        "jpHour": 36852.98,
+        "xpHour": 392007.91,
+        "gearHour": 9.03,
+        "potionsHour": 46.52,
+        "normalSeconds": 14.18,
+        "eliteSeconds": 22.91,
+        "bossSeconds": 51.64,
+        "loot": {
+          "boss": 12,
+          "echo": 30,
+          "stone": 58,
+          "pet": 20,
+          "gear": 60,
+          "stage": 79
+        }
+      },
+      "4": {
+        "runs": 45,
+        "wins": 36,
+        "winPct": 80,
+        "seconds": 121.67,
+        "goldHour": 55989.11,
+        "jpHour": 26200.89,
+        "xpHour": 297406.91,
+        "gearHour": 17.75,
+        "potionsHour": 59.83,
+        "normalSeconds": 10.94,
+        "eliteSeconds": 17.5,
+        "bossSeconds": 39.58,
+        "loot": {
+          "boss": 2,
+          "echo": 13,
+          "stone": 18,
+          "pet": 7,
+          "gear": 27,
+          "stage": 36
+        }
+      },
+      "5": {
+        "runs": 135,
+        "wins": 75,
+        "winPct": 55.56,
+        "seconds": 161.81,
+        "goldHour": 81844.07,
+        "jpHour": 37477.28,
+        "xpHour": 485182.34,
+        "gearHour": 11.04,
+        "potionsHour": 88.83,
+        "normalSeconds": 13.34,
+        "eliteSeconds": 22.79,
+        "bossSeconds": 50.89,
+        "loot": {
+          "boss": 4,
+          "echo": 36,
+          "stone": 39,
+          "pet": 24,
+          "gear": 67,
+          "stage": 57
+        }
+      }
+    },
+    "stableFarming": {
+      "18": {
+        "hunt": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 4.7,
+          "goldHour": 147063.83,
+          "jpHour": 108765.96,
+          "xpHour": 387574.47,
+          "gearHour": 102.13,
+          "potionsHour": 0,
+          "normalSeconds": 4.7,
+          "eliteSeconds": null,
+          "bossSeconds": null,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        },
+        "dungeon": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 17.05,
+          "goldHour": 181583.58,
+          "jpHour": 103460.41,
+          "xpHour": 194252.2,
+          "gearHour": 281.52,
+          "potionsHour": 0,
+          "normalSeconds": 2.63,
+          "eliteSeconds": null,
+          "bossSeconds": 11.78,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        }
+      },
+      "50": {
+        "hunt": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 8.32,
+          "goldHour": 174012.02,
+          "jpHour": 123799.6,
+          "xpHour": 1189082.16,
+          "gearHour": 28.86,
+          "potionsHour": 0,
+          "normalSeconds": 8.32,
+          "eliteSeconds": null,
+          "bossSeconds": null,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        },
+        "dungeon": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 69.38,
+          "goldHour": 174128.27,
+          "jpHour": 85663.22,
+          "xpHour": 573025.22,
+          "gearHour": 58.8,
+          "potionsHour": 3.46,
+          "normalSeconds": 11.86,
+          "eliteSeconds": null,
+          "bossSeconds": 45.67,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        }
+      },
+      "110": {
+        "hunt": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 12.5,
+          "goldHour": 244800,
+          "jpHour": 171072,
+          "xpHour": 5633568,
+          "gearHour": 19.2,
+          "potionsHour": 0,
+          "normalSeconds": 12.5,
+          "eliteSeconds": null,
+          "bossSeconds": null,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        },
+        "dungeon": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 76.28,
+          "goldHour": 303730.83,
+          "jpHour": 96555.82,
+          "xpHour": 1148098.75,
+          "gearHour": 47.19,
+          "potionsHour": 0,
+          "normalSeconds": 13.86,
+          "eliteSeconds": null,
+          "bossSeconds": 48.57,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        }
+      },
+      "150": {
+        "hunt": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 12.82,
+          "goldHour": 305602.08,
+          "jpHour": 193529.26,
+          "xpHour": 0,
+          "gearHour": 18.73,
+          "potionsHour": 0,
+          "normalSeconds": 12.82,
+          "eliteSeconds": null,
+          "bossSeconds": null,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        },
+        "dungeon": {
+          "runs": 15,
+          "wins": 15,
+          "winPct": 100,
+          "seconds": 97.87,
+          "goldHour": 350043.6,
+          "jpHour": 166671.66,
+          "xpHour": 0,
+          "gearHour": 44.14,
+          "potionsHour": 0,
+          "normalSeconds": 17.71,
+          "eliteSeconds": null,
+          "bossSeconds": 62.45,
+          "loot": {
+            "boss": 0,
+            "echo": 0,
+            "stone": 0,
+            "pet": 0,
+            "gear": 0,
+            "stage": 0
+          }
+        }
+      }
+    },
+    "mythic": {
+      "VII": [
+        0,
+        9,
+        15
+      ],
+      "VIII": [
+        0,
+        3,
+        15
+      ],
+      "profilesPerBand": 15
+    },
+    "influence": {
+      "stats": {
+        "equipped": {
+          "wins": 13,
+          "runs": 15,
+          "winSeconds": 175.19,
+          "potions": 36
+        },
+        "noPet": {
+          "wins": 13,
+          "runs": 15,
+          "winSeconds": 230.94,
+          "potions": 92
+        },
+        "noCards": {
+          "wins": 13,
+          "runs": 15,
+          "winSeconds": 202.71,
+          "potions": 59
+        },
+        "lowerEnhancement": {
+          "wins": 13,
+          "runs": 15,
+          "winSeconds": 180.52,
+          "potions": 38
+        }
+      },
+      "cases": [
+        {
+          "spec": "chaos",
+          "equipped": {
+            "win": true,
+            "seconds": 139.75,
+            "potions": 3,
+            "bossSeconds": 37.75
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 162.75,
+            "potions": 5,
+            "bossSeconds": 44
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 151.5,
+            "potions": 4,
+            "bossSeconds": 39.75
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 143,
+            "potions": 2,
+            "bossSeconds": 37
+          }
+        },
+        {
+          "spec": "oracle",
+          "equipped": {
+            "win": true,
+            "seconds": 223,
+            "potions": 0,
+            "bossSeconds": 48
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 244.25,
+            "potions": 1,
+            "bossSeconds": 54.5
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 248.25,
+            "potions": 1,
+            "bossSeconds": 51.75
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 228.75,
+            "potions": 0,
+            "bossSeconds": 48
+          }
+        },
+        {
+          "spec": "pyro",
+          "equipped": {
+            "win": true,
+            "seconds": 179.5,
+            "potions": 7,
+            "bossSeconds": 44.5
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 180.75,
+            "potions": 8,
+            "bossSeconds": 45
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 194.75,
+            "potions": 7,
+            "bossSeconds": 49.75
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 182,
+            "potions": 6,
+            "bossSeconds": 44.5
+          }
+        },
+        {
+          "spec": "frostseer",
+          "equipped": {
+            "win": true,
+            "seconds": 174.5,
+            "potions": 9,
+            "bossSeconds": 40.5
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 192,
+            "potions": 10,
+            "bossSeconds": 41.25
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 189.75,
+            "potions": 13,
+            "bossSeconds": 42.25
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 176.25,
+            "potions": 10,
+            "bossSeconds": 40.5
+          }
+        },
+        {
+          "spec": "bloodsage",
+          "equipped": {
+            "win": true,
+            "seconds": 180.5,
+            "potions": 2,
+            "bossSeconds": 46.5
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 206.75,
+            "potions": 3,
+            "bossSeconds": 59.25
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 197,
+            "potions": 3,
+            "bossSeconds": 53.25
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 181.75,
+            "potions": 2,
+            "bossSeconds": 48.25
+          }
+        },
+        {
+          "spec": "guardian",
+          "equipped": {
+            "win": true,
+            "seconds": 163.75,
+            "potions": 1,
+            "bossSeconds": 41
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 181.25,
+            "potions": 3,
+            "bossSeconds": 47.75
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 187.75,
+            "potions": 1,
+            "bossSeconds": 45
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 168.5,
+            "potions": 1,
+            "bossSeconds": 44
+          }
+        },
+        {
+          "spec": "ravager",
+          "equipped": {
+            "win": true,
+            "seconds": 146.75,
+            "potions": 2,
+            "bossSeconds": 40
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 154.75,
+            "potions": 8,
+            "bossSeconds": 41.25
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 160.75,
+            "potions": 4,
+            "bossSeconds": 43
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 152.75,
+            "potions": 3,
+            "bossSeconds": 40.5
+          }
+        },
+        {
+          "spec": "assassin",
+          "equipped": {
+            "win": true,
+            "seconds": 121,
+            "potions": 2,
+            "bossSeconds": 38
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 135,
+            "potions": 3,
+            "bossSeconds": 42.25
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 134,
+            "potions": 3,
+            "bossSeconds": 39.5
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 125.5,
+            "potions": 2,
+            "bossSeconds": 37.25
+          }
+        },
+        {
+          "spec": "templar",
+          "equipped": {
+            "win": true,
+            "seconds": 181.75,
+            "potions": 1,
+            "bossSeconds": 44
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 214,
+            "potions": 0,
+            "bossSeconds": 53
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 200.75,
+            "potions": 1,
+            "bossSeconds": 47
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 185.75,
+            "potions": 2,
+            "bossSeconds": 42.75
+          }
+        },
+        {
+          "spec": "ranger",
+          "equipped": {
+            "win": true,
+            "seconds": 135.5,
+            "potions": 1,
+            "bossSeconds": 38
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 136,
+            "potions": 3,
+            "bossSeconds": 37.25
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 149.25,
+            "potions": 3,
+            "bossSeconds": 42.25
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 141.5,
+            "potions": 2,
+            "bossSeconds": 41
+          }
+        },
+        {
+          "spec": "beast",
+          "equipped": {
+            "win": false,
+            "seconds": 284.75,
+            "potions": 1,
+            "bossSeconds": 55.5
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 432.75,
+            "potions": 17,
+            "bossSeconds": 105
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 317.75,
+            "potions": 5,
+            "bossSeconds": 73.5
+          },
+          "lowerEnhancement": {
+            "win": false,
+            "seconds": 290.25,
+            "potions": 1,
+            "bossSeconds": 55
+          }
+        },
+        {
+          "spec": "spirit",
+          "equipped": {
+            "win": true,
+            "seconds": 197,
+            "potions": 1,
+            "bossSeconds": 52.25
+          },
+          "noPet": {
+            "win": false,
+            "seconds": 307,
+            "potions": 5,
+            "bossSeconds": 63.5
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 210.75,
+            "potions": 3,
+            "bossSeconds": 54.75
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 200,
+            "potions": 1,
+            "bossSeconds": 53
+          }
+        },
+        {
+          "spec": "dragonmaster",
+          "equipped": {
+            "win": true,
+            "seconds": 165.25,
+            "potions": 3,
+            "bossSeconds": 38.75
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 357,
+            "potions": 14,
+            "bossSeconds": 74.25
+          },
+          "noCards": {
+            "win": false,
+            "seconds": 169.25,
+            "potions": 6,
+            "bossSeconds": 30.5
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 184,
+            "potions": 2,
+            "bossSeconds": 36.25
+          }
+        },
+        {
+          "spec": "wardenpet",
+          "equipped": {
+            "win": true,
+            "seconds": 269.25,
+            "potions": 0,
+            "bossSeconds": 59.5
+          },
+          "noPet": {
+            "win": true,
+            "seconds": 405,
+            "potions": 1,
+            "bossSeconds": 87
+          },
+          "noCards": {
+            "win": true,
+            "seconds": 293,
+            "potions": 1,
+            "bossSeconds": 64.5
+          },
+          "lowerEnhancement": {
+            "win": true,
+            "seconds": 277,
+            "potions": 1,
+            "bossSeconds": 62
+          }
+        },
+        {
+          "spec": "soulbinder",
+          "equipped": {
+            "win": false,
+            "seconds": 224,
+            "potions": 3,
+            "bossSeconds": 42
+          },
+          "noPet": {
+            "win": false,
+            "seconds": 274.5,
+            "potions": 11,
+            "bossSeconds": 40.75
+          },
+          "noCards": {
+            "win": false,
+            "seconds": 232.25,
+            "potions": 4,
+            "bossSeconds": 39.5
+          },
+          "lowerEnhancement": {
+            "win": false,
+            "seconds": 224,
+            "potions": 3,
+            "bossSeconds": 40.75
+          }
+        }
+      ]
+    },
+    "finalRewardSamples": {
+      "samples": [
+        {
+          "rarity": 0,
+          "runs": 90,
+          "gear": [
+            14,
+            6,
+            3,
+            4,
+            0,
+            0
+          ],
+          "echo": [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "boss": 2,
+          "pet": 8,
+          "stones": 17,
+          "exclusive": {}
+        },
+        {
+          "rarity": 1,
+          "runs": 90,
+          "gear": [
+            15,
+            10,
+            3,
+            2,
+            0,
+            0
+          ],
+          "echo": [
+            0,
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          "boss": 6,
+          "pet": 9,
+          "stones": 19,
+          "exclusive": {}
+        },
+        {
+          "rarity": 2,
+          "runs": 90,
+          "gear": [
+            11,
+            12,
+            4,
+            2,
+            0,
+            0
+          ],
+          "echo": [
+            0,
+            0,
+            0,
+            9,
+            0,
+            1
+          ],
+          "boss": 3,
+          "pet": 10,
+          "stones": 21,
+          "exclusive": {
+            "riftHourglass": 1
+          }
+        },
+        {
+          "rarity": 3,
+          "runs": 90,
+          "gear": [
+            24,
+            11,
+            8,
+            3,
+            0,
+            0
+          ],
+          "echo": [
+            0,
+            0,
+            0,
+            0,
+            14,
+            7
+          ],
+          "boss": 4,
+          "pet": 17,
+          "stones": 28,
+          "exclusive": {
+            "riftHourglass": 7
+          }
+        },
+        {
+          "rarity": 4,
+          "runs": 90,
+          "gear": [
+            27,
+            17,
+            7,
+            7,
+            6,
+            0
+          ],
+          "echo": [
+            0,
+            0,
+            0,
+            0,
+            21,
+            11
+          ],
+          "boss": 5,
+          "pet": 25,
+          "stones": 19,
+          "exclusive": {
+            "rift_watch_belt": 5,
+            "riftHourglass": 11
+          }
+        },
+        {
+          "rarity": 5,
+          "runs": 90,
+          "gear": [
+            36,
+            23,
+            12,
+            3,
+            8,
+            0
+          ],
+          "echo": [
+            0,
+            0,
+            0,
+            0,
+            21,
+            14
+          ],
+          "boss": 11,
+          "pet": 27,
+          "stones": 27,
+          "exclusive": {
+            "riftHourglass": 14,
+            "rift_watch_belt": 8
+          }
+        }
+      ]
+    }
+  },
+  "commands": [
+    "node qa/r14-cache.cjs",
+    "node qa/v017-boss-art.cjs --ready",
+    "node qa/v018-rifts.cjs",
+    "node qa/v018-rifts-balance.cjs",
+    "node qa/v018-rifts-build-influence.cjs",
+    "node qa/v018-rifts-loot.cjs",
+    "node qa/v018-rifts-browser.cjs chromium",
+    "node qa/v018-rifts-browser.cjs webkit",
+    "R14_BASE_PATH=../summoners-v0171-base node qa/v0151-release.cjs chromium pwa",
+    "R14_BASE_PATH=../summoners-v0171-base node qa/v0151-release.cjs webkit pwa"
+  ],
+  "limitations": [
+    "Физический iPhone 16 остаётся для визуальной приёмки.",
+    "Матрица использует синтетические профили и фиксированные seeds.",
+    "Времена и выработка за час учитывают встречи и поражения, без времени получения камней и подготовки.",
+    "Возраст версии до 18-го уровня покрывают миграция, старт профиля и доступность активности."
+  ]
+}

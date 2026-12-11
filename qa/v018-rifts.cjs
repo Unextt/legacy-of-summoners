@@ -41,6 +41,15 @@ for(let i=1;i<=512;i++){
 assert.equal(seen.size,Object.keys(R.mods).length);
 const cached=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]);
 const available=new Set(cached.map(x=>x.path));
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+assert.equal(manifest.id,'./');
+assert.equal(manifest.start_url,'./index.html');
+assert.equal(manifest.scope,'./');
+assert.equal(manifest.display,'standalone');
+assert.equal(manifest.orientation,'portrait');
+assert(manifest.short_name.includes('V0.18 RC1'));
+for(const icon of manifest.icons)assert(available.has(icon.src));
+
 const riftArt=[...Array.from({length:6},(_,i)=>'assets/collection-frames/item-'+(i+1)+'.webp'),
   ...Object.values(R.themes).map(t=>'assets/battle-scene/backgrounds/world/region_'+t.zones[0]+'.webp'),
   ...Object.keys(G.bossCards).map(id=>'assets/boss-cards/'+id+'.webp')];
@@ -133,4 +142,82 @@ for(const source of ['hunt','elite','dungeon','clear','boss','event']){
  assert(load(s));assert.equal(s.echo.history[0].source,'riftRun');
  assert(F.equip(s,Object.keys(s.echo.items).at(-1)));
 }
-console.log(JSON.stringify({result:'PASS',routes:512,mods:seen.size,types:Object.keys(R.themes).length,bosses:32,assets:new Set(riftArt).size,migrations:builds.length,sale:true,forge:true,save:true,offline:true}));
+const singleModSeeds=new Map();
+for(let seedCode=1;singleModSeeds.size<Object.keys(R.mods).length&&seedCode<4096;seedCode++){
+ const [m]=R.modifiers({seed:seedCode,rarity:1});
+ if(!singleModSeeds.has(m.id))singleModSeeds.set(m.id,seedCode);
+}
+assert.equal(singleModSeeds.size,Object.keys(R.mods).length);
+const within=(a,b,delta=.001)=>assert(Math.abs(a-b)<=delta,a+' ≠ '+b);
+for(const [id,seedCode] of singleModSeeds){
+ const mod=R.mods[id],group=mod.group,ratio=1+mod.value/100;
+ const setup=rarity=>{
+  const {s,x}=initial(6,rarity,seedCode,'ice');
+  enter(s,x);
+  const sought={boss:'boss',cast:'boss',event:'trial',elite:'elite'}[group];
+  if(sought)s.run.room=R.rooms(s.run).findIndex(row=>row.kind===sought);
+  if(sought==='trial')assert(R.choose(s,true));
+  else assert(R.begin(s));
+  return s;
+ };
+ const s=setup(1),a=setup(0),q=R.rules(s),b=R.rules(a);
+ const rareScale=1.04;
+ assert.equal(s.fight.id,a.fight.id);
+ switch(group){
+  case 'hp':within(q.maxHp,b.maxHp*rareScale*ratio,2);break;
+  case 'physical':case 'magic':within(R.hit(s,100,group==='magic',()=>1,false),100*ratio);break;
+  case 'armor':within(q.armor,b.armor*ratio);break;
+  case 'resist':within(q.resist,b.resist*ratio);break;
+  case 'accuracy':{
+   const evasion=G.combatTraits(s).evasion;
+   assert(Math.max(0,evasion-q.aff.accuracy)<=evasion);break;
+  }
+  case 'evasion':{
+   const e=G.enemies.find(e=>e.id===s.fight.id);
+   assert(G.hitChance(s,e)<=G.hitChance(a,e));break;
+  }
+  case 'haste':within(q.interval,Math.max(.85,b.interval/ratio));break;
+  case 'cast':{
+   s.fight.bossNext=.25;
+   G.tick(s,seed(1),.25);
+   within(s.fight.telegraph,2/ratio);
+   break;
+  }
+  case 'crit':
+   within(R.hit(s,100,false,()=>0,true),145);
+   within(R.hit(s,100,false,()=>1,true),100);
+   break;
+  case 'heal':s.hp=Math.floor(G.maxHp(s)/2);{
+   const hp=s.hp;assert(G.potion(s));
+   within(s.hp-hp,Math.ceil(G.maxHp(s)*.45*(2-ratio)));
+   break;
+  }
+  case 'poison':{
+   s.fight.riftPulse=.25;
+   G.tick(s,seed(1),.25);
+   assert(s.log.some(n=>n.startsWith('Порча разлома:')));
+   break;
+  }
+  case 'elite':case 'event':within(q.atk,b.atk*rareScale*ratio);break;
+  case 'boss':{
+   s.fight.hp=s.fight.maxHp*.6;
+   G.tick(s,seed(1),.25);
+   assert.equal(s.fight.riftPhase,1);
+   assert(s.fight.riftShield>s.fight.maxHp*.09);
+   break;
+  }
+  case 'adds':assert.equal(R.rooms(s.run).length-R.rooms(a.run).length,mod.value);break;
+  case 'mana':{
+   s.mp=100;a.mp=100;G.tick(s,seed(1),.25);G.tick(a,seed(1),.25);
+   within(s.mp-100,(a.mp-100)*(2-ratio));break;
+  }
+  case 'frost':case 'fire':
+   s.fight.riftSkill=group==='frost'?'sig_frostseer':'sig_pyro';
+   within(R.elementalRaw(s,100,true),100-mod.value);
+   within(R.elementalRaw(s,100,false),100);
+   break;
+  case 'potion':s.hp--;assert(G.potion(s));assert.equal(s.fight.potionCd,5+mod.value);break;
+  default:assert.fail(group);
+ }
+}
+console.log(JSON.stringify({result:'PASS',routes:512,mods:seen.size,individualModifierChecks:singleModSeeds.size,types:Object.keys(R.themes).length,bosses:32,assets:new Set(riftArt).size,migrations:builds.length,sale:true,forge:true,save:true,offline:true}));
