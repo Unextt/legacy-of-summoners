@@ -7,7 +7,7 @@ const A=loadEngine(Buffer.from(before)),G=loadEngine(Buffer.from(source));
 const plain=x=>JSON.parse(JSON.stringify(x));
 const eq=(a,b)=>assert.deepEqual(plain(a),plain(b));
 const engine=x=>x.match(/<script>(\/\* Legacy of Summoners[\s\S]*?)<\/script>/)[1];
-assert.equal(engine(source),engine(before).replace('stoneScale=[1,1.12,1.24,1.36,1.48,1.60]','stoneScale=[1,1.3,1.65,2.05,2.5,3]').replace('Math.floor(v*rank):Math.round(v*100)/100','Math.round(v*rank):Math.round(v*100)/100'));
+assert.equal(engine(source),require('./r14-text.cjs').normalizeStoneEngine(engine(before).replace('stoneScale=[1,1.12,1.24,1.36,1.48,1.60]','stoneScale=[1,1.3,1.65,2.05,2.5,3]').replace('Math.floor(v*rank):Math.round(v*100)/100','Math.round(v*rank):Math.round(v*100)/100')));
 eq(G.stoneCaps,A.stoneCaps);eq(G.stoneRanks,A.stoneRanks);eq(G.stoneLevels,A.stoneLevels);eq(G.stoneTypes,A.stoneTypes);
 assert.equal(Object.keys(G.stoneTypes).length,60);
 let rankChecks=0,operations=0,migrations=0;
