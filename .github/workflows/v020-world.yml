@@ -1,0 +1,65 @@
+name: V0.20 WORLD.1 acceptance
+on:
+  push:
+    branches: [dev/v020-living-world]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v020-world-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  engine:
+    if: github.ref == 'refs/heads/dev/v020-living-world'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: World persistence and offline cache
+        run: |
+          git diff --check 1f46017ddd06ce672e799dc27526b3173a0e6b44 HEAD
+          node qa/v020-world.cjs
+          node qa/r14-cache.cjs
+          node qa/v017-boss-art.cjs --ready
+          node qa/v018-rifts.cjs
+      - name: Existing specialization and Rift balance
+        run: node qa/v018-rifts-balance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v020-world-balance
+          path: qa-output/v018/balance.json
+          if-no-files-found: warn
+  browser:
+    if: github.ref == 'refs/heads/dev/v020-living-world'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: World migration, transactional storage and offline restart
+        run: node qa/v020-world-browser.cjs ${{ matrix.browser }}
+      - name: Existing mobile Rift interface and transactions
+        run: node qa/v018-rifts-browser.cjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v020-${{ matrix.browser }}
+          path: qa-output/v018/
+          if-no-files-found: warn
