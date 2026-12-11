@@ -2264,7 +2264,15 @@ function battlePaused(state=s){return !!state?.fight&&battleOptions===state.figh
 function resetBattleClock(){last=performance.now();carry=0;}
 // All 19 professions use the approved full-length export; legacy portrait is a fallback.
 function sceneHeroArt(){return pngArt(sceneHeroPath(),heroArt(),'portrait');}
-function sceneBackdrop(e){const path=s.run?R10eAssets.dungeon(s.run.id):R10eAssets.region(e.zone);return '<div class="scene-backdrop" aria-hidden="true">'+pngArt(path,'','portrait')+'</div>';}
+const battleDungeonBackgroundIds=new Set(["roots","crypt","hiddenCrypt","ash","hiddenAsh","mistDungeon","ironDungeon","frostDungeon","starDungeon","sunlandDungeon","glassDungeon","moonlandDungeon","celestialDungeon","abysslandDungeon","voidlandDungeon","hiddenVoid","eternalDungeon","eternalTrial"]);
+function sceneBackdrop(e){
+  const old=s.run?R10eAssets.dungeon(s.run.id):R10eAssets.region(e.zone);
+  const id=s.run?s.run.id:null;
+  const zone=e.zone;
+  const path=s.run?(battleDungeonBackgroundIds.has(id)?'assets/battle-scene/backgrounds/dungeon/'+id+'.webp':null):(Number.isInteger(zone)&&zone>=0&&zone<14?'assets/battle-scene/backgrounds/world/region_'+zone+'.webp':null);
+  const fallback=pngArt(old,'','portrait');
+  return '<div class="scene-backdrop" aria-hidden="true">'+pngArt(path,fallback,'portrait')+'</div>';
+}
 function compactCombat(){
   const f=s.fight,e=G.enemies.find(a=>a.id===f.id),second=G.Echo.secondaryPet(s),primary=s.activePet,interval=G.stats(s).interval,paused=battlePaused();
   const title=G.Echo.meetings[f.echoMeeting]?.name||(f.elite?'Редкий противник':f.tame?'Приручение':e.boss?'Босс':'Сражение');

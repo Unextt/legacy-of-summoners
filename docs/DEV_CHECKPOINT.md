@@ -292,3 +292,8 @@ CI 48768475080 не прошёл из-за ошибочного запуска d
 ### BATTLE.SCENE.3 DEV-1a — Chromium PASS
 
 CI 48788639942 job 149995477763 SUCCESS: 114 UI scenarios, real profession and specialization changes, 3 races, 4 viewport sizes, correct battle and profile image decoding, pause controls, no horizontal overflow; cold offline restart with preserved synthetic save and all 38 assets decoded, cache 646. Chromium screenshots and reports artifact 16523433675. Screenshot battle-chaos inspected: full body matches enemy style, no clipped figure; scene background and excess vertical space remain subsequent UI work. WebKit job 149995477303 not yet completed; no final acceptance or publication. Next: finish WebKit, then proceed to location backgrounds after visual acceptance.
+
+
+### BATTLE.SCENE.4 DEV-1 — боевые фоны (11.12.2026)
+
+Ветка dev/battle-scene-4-backgrounds, база BATTLE.SCENE.3 ee289c54; предыдущий CI 48788639942 завершён SUCCESS в Chromium и WebKit. По художественному утверждению владельца подключены 32 новых боевых WebP (14 регионов, 18 подземелий), сопоставление по содержанию и отклонения описаны в design/battle-backgrounds/background_manifest.json. Исходные карточки мира сохранены, fallback предусмотрен, ядро неизменно. Кэш 678 записей, суффикс e8bc974530bc3cb3. CI 48796327531: Chromium/WebKit, все 32 фактические локации, четыре размера экрана, декодирование и cold offline PASS. Доказательства qa/battle-scene-4-evidence.json, скриншоты в артефакте CI. Основная игра не опубликована; визуальная приёмка владельца на iPhone и решение о публикации отдельно.

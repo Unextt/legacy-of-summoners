@@ -1,0 +1,37 @@
+{
+  "base": "ee289c54dbf5ab1a749141e6621c6106ea8529cc",
+  "archive_git_blob": "2fee66f84b4ca66d5bcd0bf8e232473a7942a6c3",
+  "ci_run": "48796327531",
+  "integration": {
+    "cache_before": 646,
+    "cache_after": 678,
+    "cache_suffix": "e8bc974530bc3cb3",
+    "core_sha256": "ed53902b12ed1f879b87d6e7e6b67dda521769fe49828ee3a914c8246359c2f5",
+    "runtime_sha256": "80357239b36c28bac68e74d3d0d2c24636f1ec54361f0abfcac98b0df44dad78",
+    "status": "Chromium/WebKit targeted UI and cold offline PASS"
+  },
+  "browsers": {
+    "chromium": {
+      "status": "PASS",
+      "cases": 51,
+      "cache": {
+        "name": "legacy-summoners-pwa::http://127.0.0.1:40365/::V0.14.1-e8bc974530bc3cb3",
+        "entries": 678,
+        "pilot": true
+      },
+      "blockedRequests": 3
+    },
+    "webkit": {
+      "status": "PASS",
+      "cases": 51,
+      "cache": {
+        "name": "legacy-summoners-pwa::http://127.0.0.1:34147/::V0.14.1-e8bc974530bc3cb3",
+        "entries": 678,
+        "pilot": true
+      },
+      "blockedRequests": 4
+    }
+  },
+  "physical_iphone": "not tested",
+  "published": false
+}

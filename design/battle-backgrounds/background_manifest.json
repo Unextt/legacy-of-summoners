@@ -1,0 +1,822 @@
+{
+  "stage": "BATTLE.SCENE.4 DEV-1 asset candidate",
+  "base": "ee289c54dbf5ab1a749141e6621c6106ea8529cc",
+  "source_sha256": {
+    "a_wide_composite_fantasy_landscape_illustration_a.png": "cb762d62cfa7a5aafe5597c3eaca543fd4ceaa00946aaf4453f89abf7f4c97e5",
+    "a_high_detail_fantasy_game_background_compilation.png": "82e7e0db1a2aca5bb89df26cc4672beba4224a31f4aef012e52b1ae0e2e1a136",
+    "a_highly_detailed_fantasy_game_background_collage.png": "51aca51f7a75fe443b76ee84573dfb95c1ace552468bbe38799349c5f7b2b746",
+    "a_detailed_high_quality_fantasy_game_background_c.png": "e9efca5eada13be4aade3f60eb133cb5db1cb3834f5a73414395d153e3192772",
+    "a_high_detail_fantasy_game_background_atlas_a_sin.png": "d377067c93e20851a5db0b19e9b738d553f39264af468c77e7bc9de581c4d564",
+    "a_detailed_high_quality_digital_fantasy_landscape.png": "dff583c460bbc4c1e7c0fa0e4d5705afe233e4fb4433111a4a85e152060fa87b"
+  },
+  "assets": [
+    {
+      "id": "BG-W00",
+      "name": "Лес пробуждения",
+      "path": "assets/battle-scene/backgrounds/world/region_0.webp",
+      "source": "a_wide_composite_fantasy_landscape_illustration_a.png",
+      "cell": 1,
+      "crop_box": [
+        2,
+        2,
+        885,
+        441
+      ],
+      "final_crop_box": [
+        2,
+        0,
+        880,
+        439
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 102544,
+      "sha256": "1781c788bc669e0e8cedb19215cf40e6101594090fd62caa4f076aeafd9f655c",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-W01",
+      "name": "Забытые катакомбы",
+      "path": "assets/battle-scene/backgrounds/world/region_1.webp",
+      "source": "a_wide_composite_fantasy_landscape_illustration_a.png",
+      "cell": 2,
+      "crop_box": [
+        889,
+        2,
+        1772,
+        441
+      ],
+      "final_crop_box": [
+        2,
+        0,
+        880,
+        439
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 69532,
+      "sha256": "18dc1ef50a7aaad99603275c5526feebce4aae6cb05d0fc7b9c1f9fdb316d1d4",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-W02",
+      "name": "Пепельные руины",
+      "path": "assets/battle-scene/backgrounds/world/region_2.webp",
+      "source": "a_wide_composite_fantasy_landscape_illustration_a.png",
+      "cell": 3,
+      "crop_box": [
+        2,
+        445,
+        885,
+        885
+      ],
+      "final_crop_box": [
+        1,
+        0,
+        881,
+        440
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 65688,
+      "sha256": "a2b2f6a627a43f620a2723d566f791e977563ce85a433102da1a4a1302e8e887",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-W03",
+      "name": "Туманные земли",
+      "path": "assets/battle-scene/backgrounds/world/region_3.webp",
+      "source": "a_wide_composite_fantasy_landscape_illustration_a.png",
+      "cell": 4,
+      "crop_box": [
+        889,
+        445,
+        1772,
+        885
+      ],
+      "final_crop_box": [
+        1,
+        0,
+        881,
+        440
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 76824,
+      "sha256": "79781b6ebf62eebdd516749ca8507861208088c7338b236b472dd639f4630a73",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-W04",
+      "name": "Железные пустоши",
+      "path": "assets/battle-scene/backgrounds/world/region_4.webp",
+      "source": "a_high_detail_fantasy_game_background_compilation.png",
+      "cell": 2,
+      "crop_box": [
+        889,
+        2,
+        1772,
+        441
+      ],
+      "final_crop_box": [
+        2,
+        0,
+        880,
+        439
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 88772,
+      "sha256": "27b523690ccd591232a760195b1b4d31136533a7fbbcca4190b126d4e7d6b124",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Рыжие пустоши; без железных механизмов."
+    },
+    {
+      "id": "BG-W05",
+      "name": "Северный предел",
+      "path": "assets/battle-scene/backgrounds/world/region_5.webp",
+      "source": "a_high_detail_fantasy_game_background_compilation.png",
+      "cell": 1,
+      "crop_box": [
+        2,
+        2,
+        885,
+        441
+      ],
+      "final_crop_box": [
+        2,
+        0,
+        880,
+        439
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 107566,
+      "sha256": "49dda5414b8a234a22efdd89a1ee7065bfcb70e2df72047bcd0a28fa61e03ccd",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-W06",
+      "name": "Край угасших звёзд",
+      "path": "assets/battle-scene/backgrounds/world/region_6.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 11,
+      "crop_box": [
+        788,
+        531,
+        1130,
+        744
+      ],
+      "final_crop_box": [
+        0,
+        30,
+        342,
+        201
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 25726,
+      "sha256": "df43dab0e21d73b7d396e7d100f4d065f0ff892156ca5f8854b6c5e0335a376f",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Ночные руины; без обсерватории."
+    },
+    {
+      "id": "BG-W07",
+      "name": "Земли рассвета",
+      "path": "assets/battle-scene/backgrounds/world/region_7.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 12,
+      "crop_box": [
+        1170,
+        531,
+        1512,
+        744
+      ],
+      "final_crop_box": [
+        0,
+        30,
+        342,
+        201
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 25396,
+      "sha256": "c8e16857a18dd5f2bc97680eed388895abb390c0d248124999b4511c90e165c8",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Золотистый каньон вместо храма."
+    },
+    {
+      "id": "BG-W08",
+      "name": "Стеклянная пустыня",
+      "path": "assets/battle-scene/backgrounds/world/region_8.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 8,
+      "crop_box": [
+        1170,
+        280,
+        1512,
+        493
+      ],
+      "final_crop_box": [
+        0,
+        30,
+        342,
+        201
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 25078,
+      "sha256": "d274e37311fa86af6c286e29986d72544a09b195838425757646f1f12a557158",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Песчаные руины без кристаллов; близко к Железным пустошам."
+    },
+    {
+      "id": "BG-W09",
+      "name": "Лунные топи",
+      "path": "assets/battle-scene/backgrounds/world/region_9.webp",
+      "source": "a_highly_detailed_fantasy_game_background_collage.png",
+      "cell": 3,
+      "crop_box": [
+        2,
+        445,
+        885,
+        885
+      ],
+      "final_crop_box": [
+        1,
+        0,
+        881,
+        440
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 93362,
+      "sha256": "db5d3ffac6796fb6b2def5574be5ff6152b7ff76bc3f22cdde7ce5d05be60c61",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-W10",
+      "name": "Небесный разлом",
+      "path": "assets/battle-scene/backgrounds/world/region_10.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 10,
+      "crop_box": [
+        407,
+        531,
+        749,
+        744
+      ],
+      "final_crop_box": [
+        0,
+        30,
+        342,
+        201
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 29192,
+      "sha256": "f93e69f42a87f8a08b9c41b9dc9a13b641e502e38ce471a6f21152bbd11c2d65",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Светлая долина с парящими/высокими скалами; не терраса среди облаков."
+    },
+    {
+      "id": "BG-W11",
+      "name": "Бездонный каньон",
+      "path": "assets/battle-scene/backgrounds/world/region_11.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 6,
+      "crop_box": [
+        407,
+        280,
+        749,
+        493
+      ],
+      "final_crop_box": [
+        0,
+        30,
+        342,
+        201
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 23742,
+      "sha256": "04afff195b1fafb085d8fec2adff3c9f061c7960119342f1a913776fb3fa79e2",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Вулканическая равнина вместо каньона."
+    },
+    {
+      "id": "BG-W12",
+      "name": "Предел пустоты",
+      "path": "assets/battle-scene/backgrounds/world/region_12.webp",
+      "source": "a_detailed_high_quality_fantasy_game_background_c.png",
+      "cell": 1,
+      "crop_box": [
+        2,
+        2,
+        885,
+        441
+      ],
+      "final_crop_box": [
+        2,
+        0,
+        880,
+        439
+      ],
+      "width": 864,
+      "height": 432,
+      "bytes": 114758,
+      "sha256": "a824a5189cc5de090c7ddc7dd6426c605ab05d46bff34df4626d2e8a72c3f8b1",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Фиолетовые кристаллы и ночные руины вместо пространственного разлома."
+    },
+    {
+      "id": "BG-W13",
+      "name": "Вечный престол",
+      "path": "assets/battle-scene/backgrounds/world/region_13.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 3,
+      "crop_box": [
+        788,
+        25,
+        1130,
+        240
+      ],
+      "final_crop_box": [
+        0,
+        32,
+        342,
+        203
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 27328,
+      "sha256": "ee4f414203e47c2960b069533db33da4c55438a60a71d9dd632569b65b1fbe5f",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Двор у далёкой цитадели; не бело-золотой двор."
+    },
+    {
+      "id": "BG-D01",
+      "name": "Подземелье старых корней",
+      "path": "assets/battle-scene/backgrounds/dungeon/roots.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 9,
+      "crop_box": [
+        26,
+        531,
+        369,
+        744
+      ],
+      "final_crop_box": [
+        0,
+        30,
+        342,
+        201
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 28262,
+      "sha256": "6daebc7132991f4f35bea422bf3159cb895ca3937be9910829b1a93c9960cf7e",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Древнее дерево и лес; не подземный зал."
+    },
+    {
+      "id": "BG-D02",
+      "name": "Глубокий склеп",
+      "path": "assets/battle-scene/backgrounds/dungeon/crypt.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 13,
+      "crop_box": [
+        26,
+        782,
+        369,
+        992
+      ],
+      "final_crop_box": [
+        0,
+        28,
+        342,
+        199
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 23476,
+      "sha256": "9344bb78794f9a3cf72620eec53db1804d84c1c3ddd88ca3b64ba0c5983bda0b",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Каменные своды, без саркофагов."
+    },
+    {
+      "id": "BG-D03",
+      "name": "Скрытый склеп",
+      "path": "assets/battle-scene/backgrounds/dungeon/hiddenCrypt.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 5,
+      "crop_box": [
+        17,
+        269,
+        378,
+        500
+      ],
+      "final_crop_box": [
+        0,
+        37,
+        360,
+        217
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 25722,
+      "sha256": "b1f0980453156e47cbc6c972200c201584bf3d925bafcc26f2141173422f8da5",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Зелёный вместо фиолетового свет."
+    },
+    {
+      "id": "BG-D04",
+      "name": "Храм пепла",
+      "path": "assets/battle-scene/backgrounds/dungeon/ash.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 15,
+      "crop_box": [
+        788,
+        782,
+        1130,
+        992
+      ],
+      "final_crop_box": [
+        0,
+        28,
+        342,
+        199
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 23962,
+      "sha256": "4dcfaad4dc5312cd6d3311c7b745a2655107b2611f85c4107e52f82c91126db0",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Огненная пещера с руинами вместо полноценного храма."
+    },
+    {
+      "id": "BG-D05",
+      "name": "Скрытое святилище",
+      "path": "assets/battle-scene/backgrounds/dungeon/hiddenAsh.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 7,
+      "crop_box": [
+        780,
+        269,
+        1139,
+        500
+      ],
+      "final_crop_box": [
+        0,
+        37,
+        358,
+        216
+      ],
+      "width": 358,
+      "height": 179,
+      "bytes": 28350,
+      "sha256": "0bfac99e3e11ae50feaa9ce7129b0dc2323081cedbffef52820e824b4641281e",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Фиолетовая грибная пещера вместо ритуального зала; слабое соответствие."
+    },
+    {
+      "id": "BG-D06",
+      "name": "Затонувшая крепость",
+      "path": "assets/battle-scene/backgrounds/dungeon/mistDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 8,
+      "crop_box": [
+        1161,
+        269,
+        1520,
+        500
+      ],
+      "final_crop_box": [
+        0,
+        37,
+        358,
+        216
+      ],
+      "width": 358,
+      "height": 179,
+      "bytes": 26944,
+      "sha256": "4fd0ce9581957063d4ffb5125ddb54b9b08ce473f4e9afc5648ad49c5898b87c",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Водный храм; сухой пол ограничен передним краем."
+    },
+    {
+      "id": "BG-D07",
+      "name": "Рунная шахта",
+      "path": "assets/battle-scene/backgrounds/dungeon/ironDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 9,
+      "crop_box": [
+        17,
+        523,
+        378,
+        739
+      ],
+      "final_crop_box": [
+        0,
+        26,
+        360,
+        206
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 28322,
+      "sha256": "18e26c3f9efbe8dd53a6f585191f14eb55dc0afabd04eb320b5623cf241c64a3",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Шахта с кристаллами, без рунных механизмов."
+    },
+    {
+      "id": "BG-D08",
+      "name": "Ледяная обитель",
+      "path": "assets/battle-scene/backgrounds/dungeon/frostDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 11,
+      "crop_box": [
+        780,
+        523,
+        1139,
+        739
+      ],
+      "final_crop_box": [
+        0,
+        27,
+        358,
+        206
+      ],
+      "width": 358,
+      "height": 179,
+      "bytes": 30006,
+      "sha256": "776dd17aa44f587ebfd78c84bad846b330c686d8c31a3653bc6d9f821fca2155",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-D09",
+      "name": "Чертог Архонта",
+      "path": "assets/battle-scene/backgrounds/dungeon/starDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 4,
+      "crop_box": [
+        1161,
+        17,
+        1520,
+        246
+      ],
+      "final_crop_box": [
+        0,
+        36,
+        358,
+        215
+      ],
+      "width": 358,
+      "height": 179,
+      "bytes": 26584,
+      "sha256": "8e5f6f0e0a9804a31ad40a5cbabba5c979c1d8c29054473603ecb65551939f0b",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Золотой астральный механизм вместо индиго-серебряного."
+    },
+    {
+      "id": "BG-D10",
+      "name": "Золотой храм",
+      "path": "assets/battle-scene/backgrounds/dungeon/sunlandDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 6,
+      "crop_box": [
+        399,
+        269,
+        759,
+        500
+      ],
+      "final_crop_box": [
+        0,
+        37,
+        360,
+        217
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 27374,
+      "sha256": "097ca1090f7cdbca6cdb9df6109e447096450f4bb483c8f9693dfeebb93c5f5d",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-D11",
+      "name": "Хрустальный лабиринт",
+      "path": "assets/battle-scene/backgrounds/dungeon/glassDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 2,
+      "crop_box": [
+        399,
+        17,
+        759,
+        246
+      ],
+      "final_crop_box": [
+        0,
+        35,
+        360,
+        215
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 29022,
+      "sha256": "3a71b8b1993b4f3bbe68694d58a22c0e828d59a76d97a2567d3949e7b5d9d6e4",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Кристаллическая пещера."
+    },
+    {
+      "id": "BG-D12",
+      "name": "Затонувшая луна",
+      "path": "assets/battle-scene/backgrounds/dungeon/moonlandDungeon.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 4,
+      "crop_box": [
+        1170,
+        25,
+        1512,
+        240
+      ],
+      "final_crop_box": [
+        0,
+        32,
+        342,
+        203
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 26250,
+      "sha256": "1e56131a09d7bb2e4c4ebeb5ad3bea7b24455d2db88a21c19957e0dd4f354981",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Водная кристаллическая пещера вместо лунного храма."
+    },
+    {
+      "id": "BG-D13",
+      "name": "Врата небес",
+      "path": "assets/battle-scene/backgrounds/dungeon/celestialDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 12,
+      "crop_box": [
+        1161,
+        523,
+        1520,
+        739
+      ],
+      "final_crop_box": [
+        0,
+        27,
+        358,
+        206
+      ],
+      "width": 358,
+      "height": 179,
+      "bytes": 28618,
+      "sha256": "3345da71ca3ae143890cc3568644ad5b49e429496d603fd7165244cd221ada3b",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Светлое заросшее святилище вместо небесного чертога; слабое соответствие."
+    },
+    {
+      "id": "BG-D14",
+      "name": "Чертог глубин",
+      "path": "assets/battle-scene/backgrounds/dungeon/abysslandDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 10,
+      "crop_box": [
+        399,
+        523,
+        759,
+        739
+      ],
+      "final_crop_box": [
+        0,
+        26,
+        360,
+        206
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 28206,
+      "sha256": "23a0ac72f175f93e73ea9170c8483561de7b58097710c8114440e3892d2e77b4",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Огненный подземный зал с деревянными сооружениями."
+    },
+    {
+      "id": "BG-D15",
+      "name": "Печать пустоты",
+      "path": "assets/battle-scene/backgrounds/dungeon/voidlandDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 13,
+      "crop_box": [
+        17,
+        763,
+        378,
+        996
+      ],
+      "final_crop_box": [
+        0,
+        38,
+        360,
+        218
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 27052,
+      "sha256": "68880942b41c9bd1b12a0e6fa0eeeb1f8b0d1be49c0929a6aeaf976f6523cc9b",
+      "art_status": "approved style; candidate mapping",
+      "deviation": ""
+    },
+    {
+      "id": "BG-D16",
+      "name": "Скрытая печать пустоты",
+      "path": "assets/battle-scene/backgrounds/dungeon/hiddenVoid.webp",
+      "source": "a_high_detail_fantasy_game_background_atlas_a_sin.png",
+      "cell": 14,
+      "crop_box": [
+        407,
+        782,
+        749,
+        992
+      ],
+      "final_crop_box": [
+        0,
+        28,
+        342,
+        199
+      ],
+      "width": 342,
+      "height": 171,
+      "bytes": 25114,
+      "sha256": "16410709ab6b52505c5955b2756726d01441ed8ec9450efa6ac9fb8cf4eefab3",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Фиолетовая кристаллическая пещера вместо тайного святилища."
+    },
+    {
+      "id": "BG-D17",
+      "name": "Престол вечности",
+      "path": "assets/battle-scene/backgrounds/dungeon/eternalDungeon.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 1,
+      "crop_box": [
+        17,
+        17,
+        378,
+        246
+      ],
+      "final_crop_box": [
+        0,
+        35,
+        360,
+        215
+      ],
+      "width": 360,
+      "height": 180,
+      "bytes": 25982,
+      "sha256": "068c5c7ab0666a03b44fe994bc9ce363b106a38800b0cbe09790a1c99b47550b",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Монументальная аркада, без трона и позолоты; слабое соответствие."
+    },
+    {
+      "id": "BG-D18",
+      "name": "Испытание вечности",
+      "path": "assets/battle-scene/backgrounds/dungeon/eternalTrial.webp",
+      "source": "a_detailed_high_quality_digital_fantasy_landscape.png",
+      "cell": 16,
+      "crop_box": [
+        1161,
+        763,
+        1520,
+        996
+      ],
+      "final_crop_box": [
+        0,
+        39,
+        358,
+        218
+      ],
+      "width": 358,
+      "height": 179,
+      "bytes": 28290,
+      "sha256": "b97d966bf57a36857f2b81efe4ad7827e8766a4817b8b321c1007b0f76016b9d",
+      "art_status": "approved style; candidate mapping",
+      "deviation": "Небесный разлом с обелиском; открытое пространство вместо зала."
+    }
+  ],
+  "integration": {
+    "cache_before": 646,
+    "cache_after": 678,
+    "cache_suffix": "e8bc974530bc3cb3",
+    "core_sha256": "ed53902b12ed1f879b87d6e7e6b67dda521769fe49828ee3a914c8246359c2f5",
+    "runtime_sha256": "80357239b36c28bac68e74d3d0d2c24636f1ec54361f0abfcac98b0df44dad78",
+    "status": "Chromium/WebKit targeted UI and cold offline PASS"
+  }
+}
