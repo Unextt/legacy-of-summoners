@@ -1,0 +1,96 @@
+name: V0.19.3 Clarity acceptance
+on:
+  push:
+    branches: [dev/v0193-clarity]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v0193-clarity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  engine:
+    if: github.ref == 'refs/heads/dev/v0193-clarity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify cache assets, boss art, Rift rules and saves
+        run: |
+          git diff --check HEAD^ HEAD
+          node qa/r14-cache.cjs
+          node qa/v017-boss-art.cjs --ready
+          node qa/v018-rifts.cjs
+          node qa/v0193-clarity-static.cjs
+      - name: Compare all specializations and the stable build
+        run: node qa/v018-rifts-balance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0193-balance
+          path: qa-output/v018/balance.json
+          if-no-files-found: warn
+          retention-days: 7
+  browser:
+    if: github.ref == 'refs/heads/dev/v0193-clarity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser and prepare stable baseline
+        run: |
+          git worktree add --detach ../summoners-v0171-base b672652d5cd1406b01ebf578c1ff9a44146f32b3
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Mobile Rift interface and transactions
+        run: node qa/v018-rifts-browser.cjs ${{ matrix.browser }}
+      - name: Comparative text and mobile layout audit
+        run: node qa/v0193-clarity-browser.cjs ${{ matrix.browser }}
+      - name: Service Worker update and cold offline Rift resume
+        env:
+          R14_BASE_PATH: ../summoners-v0171-base
+          QA_OUT: qa-output/v018
+        run: node qa/v0151-release.cjs ${{ matrix.browser }} pwa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0193-${{ matrix.browser }}
+          path: qa-output/v018/
+          if-no-files-found: warn
+          retention-days: 7
+  preview:
+    if: github.ref == 'refs/heads/dev/v0193-clarity'
+    needs: [engine, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the verified PWA without deploying
+        run: |
+          mkdir -p preview
+          for file in index.html summoners-v010c-demo.html manifest.webmanifest r10e-assets.js pwa.js sw.js ASSET-CREDITS.md; do
+            cp "$file" preview/
+          done
+          for file in apple-touch-icon.png icon-192.png icon-512.png; do
+            cp "$file" preview/
+          done
+          cp -r assets preview/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: V0.19.3-RC1-test-build
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14

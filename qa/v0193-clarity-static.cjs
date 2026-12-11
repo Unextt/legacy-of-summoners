@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const p='summoners-v010c-demo.html',base=execFileSync('git',['show','1845603568817715595aa3726cf7c377cd268df1:'+p],{encoding:'utf8',maxBuffer:8*1024*1024}),next=fs.readFileSync(p,'utf8');
+const scripts=s=>[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]),a=scripts(base),b=scripts(next);
+assert.equal(a.length,b.length);for(const code of b)new Function(code);for(let i=0;i<a.length-1;i++)assert.equal(a[i],b[i],'engine script changed');
+const styles=s=>[...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]);assert.deepEqual(styles(base),styles(next),'CSS changed');
+const tail=s=>s.slice(s.indexOf('/* Read-only visual clock'),s.indexOf('function render(){',s.indexOf('/* Read-only visual clock')));assert.equal(tail(base),tail(next),'visual loop changed');
+const loop=s=>s.slice(s.indexOf('let last=performance.now(),saveElapsed=0,carry=0;'));assert.equal(loop(base),loop(next),'simulation scheduler changed');
+assert(next.includes('40–240 золота'));assert(next.includes('разлом сохраняет маршрут и бой'));assert(!next.includes('0/0/2/4/6/8%'));
+console.log('PASS: engine, CSS, visual and simulation clocks unchanged; corrected help present');
