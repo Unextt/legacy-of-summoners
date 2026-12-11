@@ -97,6 +97,22 @@ test('repeat guild and one-time reputation',()=>{
  }
  const p='wolfTrail';s.cards.wolf=5;s.echo.cards.wolf=[1,0,0];assert(G.guildAccept(s,p));assert(!G.guildStatus(s,p).ready);
  s.cards.wolf++;assert(G.guildClaim(s,p));assert.equal(s.cards.wolf,1);assert.equal(s.echo.cards.wolf[0],1);
+ const supply='city-contract-supply-0',order=G.guildContracts[supply];
+ const stock=s[order.supply]=order.goal;
+ assert(G.guildAccept(s,supply));assert(G.guildStatus(s,supply).ready);
+ assert(G.guildClaim(s,supply));assert.equal(s[order.supply],stock-order.goal);
+ assert(G.guildAccept(s,supply));assert.equal(G.guildStatus(s,supply).ready,false);
+ const training='city-contract-petGrowth-0';assert(G.guildAccept(s,training));
+ G.City.event(s,'petGrowth',0,3);assert(G.guildStatus(s,training).ready);
+ const hero='city-contract-heroic-13',quest=G.guildContracts[hero];
+ assert(G.guildAccept(s,hero));s.guildBoard[hero]=6;assert(G.guildClaim(s,hero));
+ assert(s.cityStory.titles.includes('guild-legend'));
+ const cardTrade=Object.entries(G.tradeGoods).filter(([,q])=>q.pet);
+ for(const [,trade] of cardTrade){
+  const q=Object.values(G.guildContracts).find(q=>q.pet===trade.pet);
+  assert(q.gold<.9*trade.base*q.goal);
+ }
+ for(const q of Object.values(G.guildContracts).filter(q=>q.supply))assert(q.gold<.9*G.tradeGoods[q.supply].base*q.goal);
  return {contracts:Object.keys(G.guildContracts).length};
 });
 test('manual/auto/offline through actual combat',()=>{

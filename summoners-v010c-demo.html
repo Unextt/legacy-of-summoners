@@ -1307,7 +1307,8 @@ const City = (() => {
   ['wizard','Повелитель стихий',{magic:3},2,'Изучи магический заряд до 5-го уровня',s=>s.skill.bolt>=5],
   ['keeper','Мастер призыва',{pet:4},4,'Доведи питомца до третьей стадии',s=>Object.values(s.pets).some(p=>p.stage===3)],
   ['antiquary','Знаток древностей',{jp:5},4,'Найди 12 моделей реликвий или крыльев',s=>s.echo.found.length>=12],
-  ['explorer','Легенда глубин',{dungeon:4,mp:2},5,'Покори 18 разных подземелий',s=>Object.keys(s.clears).length>=18]
+  ['explorer','Легенда глубин',{dungeon:4,mp:2},5,'Покори 18 разных подземелий',s=>Object.keys(s.clears).length>=18],
+  ['guild-legend','Герой гильдии',{boss:4,mp:2},5,'Сдай исключительное испытание гильдии в Вечной цитадели',s=>!!s.cityStory.first['guild:city-contract-heroic-13']]
  ];
  for(const [id,name,bonus,tier,source] of milestone)titles[id]={name,bonus,tier,source};
  const taskEntries=Object.entries(quests);
@@ -1584,10 +1585,14 @@ const cityContractIndex=new Map();
 for(const [i,z] of zones.entries()){
  const dungeon=Object.keys(dungeons).find(id=>dungeons[id].zone===i&&!dungeons[id].requires);
  const boss=enemies.find(e=>e.zone===i&&e.boss&&!e.dungeonOnly);
+ const material=['armorCubes','ruby','sapphire','amber'][i%4];
+ const supplyId='city-contract-supply-'+i,supplyGoal=2+Math.floor(i/6);
+ guildContracts[supplyId]={name:'Припасы для караула',target:'Передай материалы из сумки. '+tradeGoods[material].name+' ×'+supplyGoal+'.',zone:i,goal:supplyGoal,gold:Math.floor(tradeGoods[material].base*supplyGoal*.72),rank:'C',supply:material};
  const variety=[
   ['elite','Охота на элиту',i,2,Math.max(28,Math.round(boss.gold*.14)),'B','Победи двух элитных противников региона.'],
   ['boss','Дозор у печати',boss.id,2,Math.round(boss.gold*.24),'A','Дважды одолей регионального босса.'],
   ['rare','Охотник за редкостями',i,3,Math.max(35,Math.round(boss.gold*.16)),'C','Трижды получи ценную добычу в регионе.'],
+  ['petGrowth','Тренировка спутника',i,3,Math.max(35,Math.round(boss.gold*.1)),'C','Повысь уровень питомца трижды во время охоты или на ферме в этом регионе.'],
   ['heroic','Испытание гильдии',dungeon,2,Math.max(75,Math.round(dungeons[dungeon].gold*.18)),i>=10?'SS':'S','Дважды пройди подземелье и победи регионального босса.']
  ];
  if(enemies.some(e=>e.zone===i&&e.pet&&!e.dungeonOnly))
@@ -1609,7 +1614,7 @@ function guildLoad(raw){
   if(value==='claimed')board[id]=value;
   if((value==='legacy-ready'||value==='ready')&&Object.hasOwn(guildLegacyGold,id))board[id]='legacy-ready';
   if(value==='active')board[id]=0;
-  if(Number.isSafeInteger(value)&&value>=0&&value<=(q.type==='heroic'?6:q.goal)&&!(q.type==='heroic'&&value===3))board[id]=q.pet?0:value;
+  if(Number.isSafeInteger(value)&&value>=0&&value<=(q.type==='heroic'?6:q.goal)&&!(q.type==='heroic'&&value===3))board[id]=q.pet||q.supply?0:value;
  }
  return board;
 }
@@ -1617,8 +1622,8 @@ function guildStatus(s,id){
  if(!Object.hasOwn(guildContracts,id))return null;
  const q=guildContracts[id],value=s.guildBoard[id],legacy=value==='legacy-ready';
  const claimed=value==='claimed';
- const supply=q.pet?s.cards[q.pet]-(s.echo.cards[q.pet]?.reduce((sum,n)=>sum+n,0)||0):0;
- const progress=claimed||legacy?q.goal:value===undefined?0:q.pet?Math.min(q.goal,supply):q.type==='heroic'?(value&3)+(value>>2):value;
+ const supply=q.supply?goodsCount(s,q.supply):q.pet?s.cards[q.pet]-(s.echo.cards[q.pet]?.reduce((sum,n)=>sum+n,0)||0):0;
+ const progress=claimed||legacy?q.goal:value===undefined?0:q.pet||q.supply?Math.min(q.goal,supply):q.type==='heroic'?(value&3)+(value>>2):value;
  const ready=progress===q.goal&&!claimed,gold=legacy?guildLegacyGold[id]:q.gold;
  const d=q.dungeon?dungeons[q.dungeon]:null;
  const available=openZone(s,q.zone)&&(!d||s.lv>=d.lv&&(!d.requires||!!s.clears[d.requires]));
@@ -1652,9 +1657,11 @@ function guildClaim(s,id){
  if(!City.idle(s)||!status?.ready||s.gold>Number.MAX_SAFE_INTEGER-status.gold)return false;
  const q=guildContracts[id];
  if(q.pet&&!status.legacy)s.cards[q.pet]-=q.goal;
+ if(q.supply)changeGoods(s,q.supply,-q.goal);
  s.guildBoard[id]='claimed';
  s.gold+=status.gold;
  City.first(s,'guild',id,45);
+ if(id==='city-contract-heroic-13')City.scan(s);
  return true;
 }
 
@@ -2505,7 +2512,7 @@ function guildView(city=null){
  const rows=Object.entries(G.guildContracts).filter(([,q])=>q.zone===region).map(([id,q])=>{
   const status=G.guildStatus(s,id),d=q.dungeon?G.dungeons[q.dungeon]:null;
   const action=status.claimed?btn('Принять снова','guildAccept:'+id,busy||!status.available):
-   status.ready?btn(q.pet&&!status.legacy?'Сдать карты ×'+q.goal:'Забрать награду','guildClaim:'+id,busy):
+   status.ready?btn(q.pet&&!status.legacy?'Сдать карты ×'+q.goal:q.supply?'Передать припасы':'Забрать награду','guildClaim:'+id,busy):
    status.accepted?'<b class="guild-status">В работе</b>':
    btn('Принять','guildAccept:'+id,busy||!status.available);
   const target=status.legacy?'Выполнено в предыдущей сборке.':q.target;
