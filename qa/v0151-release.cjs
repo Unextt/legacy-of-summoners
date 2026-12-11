@@ -5,7 +5,7 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const { chromium, webkit, devices } = require('playwright');
-const { loadEngine, fixture, T, GAME } = require('./merge-pwa-fixture.cjs');
+const { loadEngine, fixture, protectedState, T, GAME } = require('./merge-pwa-fixture.cjs');
 const candidate = process.cwd();
 const base = path.resolve(process.env.R14_BASE_PATH || '../summoners-v015-baseline');
 const { hero, enemyNear } = require('./r14-core.cjs');
@@ -14,7 +14,8 @@ const A = loadEngine(fs.readFileSync(path.join(base,GAME)));
 const clean = JSON.stringify(A.load(JSON.stringify(fixture(A,'summoner','beast','wild',0))));
 const versions = Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1]]));
 const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]).length]));
-const out = path.resolve(process.env.QA_OUT || 'qa-output', 'v0151-release');
+const isCity=versions.candidate==='V0.16';
+const out = path.resolve(process.env.QA_OUT || 'qa-output', isCity?'v016':'v0151-release');
 const engine = process.argv[2] || 'webkit';
 const phase = process.argv[3] || 'pwa';
 const browserType = {chromium,webkit}[engine];
@@ -171,23 +172,44 @@ async function pwa(origin){
   const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v])&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    assert.equal(versions.base,'V0.15');assert.equal(versions.candidate,'V0.15.1');assert.equal(counts.base,678);assert.equal(counts.candidate,678);
+    assert.equal(versions.base,isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isCity?'V0.16':'V0.15.1');assert.equal(counts.base,678);assert.equal(counts.candidate,isCity?693:678);
     const sameSave=true,name=JSON.parse(clean).name;
     await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     const beforeUpgrade=sameSave?await p.evaluate(key=>localStorage.getItem(key),KEY):null;
     release='candidate';await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
     await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.some(([k,n])=>k.includes(versions.base)&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate)&&n===counts.candidate));
-    for(const client of ctx.pages())await client.close();await ctx.close();ctx=null;await launch();p=await start('candidate');
-    await p.getByRole('link',{name:'Войти в игру'}).click();if(!sameSave)await click(p,'migrateLegacy');await p.waitForFunction(name=>s?.name===name,name);if(sameSave)assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),beforeUpgrade,'hotfix upgrade altered existing save');
+    for(const client of ctx.pages())await client.close();
+    if(engine==='webkit'&&isCity)await new Promise(resolve=>setTimeout(resolve,1500));
+    await ctx.close();ctx=null;await launch();p=await start('candidate');
+    await p.getByRole('link',{name:'Войти в игру'}).click();if(!sameSave)await click(p,'migrateLegacy');await p.waitForFunction(name=>s?.name===name,name);if(isCity){
+      const afterUpgrade=await p.evaluate(()=>JSON.stringify(s));
+      const a=protectedState(A.load(beforeUpgrade)),b=protectedState(C.load(afterUpgrade));
+      for(const [key,value] of Object.entries(a))if(key!=='questState')assert.deepEqual(b[key],value,key);
+      for(const [key,value] of Object.entries(a.questState))assert.deepEqual(b.questState[key],value,key);
+      await p.evaluate(()=>{s.questState.q1={status:'active',progress:3};tab='hunt';worldPage='city';infoStack=['quest/q1'];render();});
+      await click(p,'cityClaim:q1');await p.waitForFunction(()=>!cityPending&&s.questState.q1.status==='claimed');
+      record('V9 preservation and durable city claim',{oldQuestStates:Object.keys(a.questState).length});
+    }else if(sameSave)assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),beforeUpgrade,'hotfix upgrade altered existing save');
     await p.evaluate(()=>{s.echo.chests.lost=1;G.Echo.open(s,'lost',1);if(!save())throw Error('save');});
     const bytes=await p.evaluate(key=>localStorage.getItem(key),KEY);
     await ctx.close();ctx=null;blocked=true;
     const offline=await new Promise(resolve=>{const req=http.get(origin+'network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(offline);
     await launch();p=await start('candidate');await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),OLD),clean);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),bytes);
-    const manifest=JSON.parse(fs.readFileSync('design/battle-backgrounds/background_manifest.json','utf8'));const heroes=JSON.parse(fs.readFileSync('design/hero-art/hero_manifest.json','utf8'));
-    const assets=[...manifest.assets.map(x=>x.path),...heroes.heroes.flatMap(x=>[x.sprite.path,x.portrait.path])];assert.equal(assets.length,70);const decoded=await p.evaluate(async paths=>await Promise.all(paths.map(async src=>{const im=new Image();im.src=src;await im.decode();return [src,im.naturalWidth,im.naturalHeight]})),assets);assert(decoded.every(x=>x[1]>0&&x[2]>0));record('all new hero sprites, portraits and backgrounds decode offline',{count:decoded.length});
+    const assets=isCity?fs.readdirSync('assets/city').map(name=>'assets/city/'+name):(()=>{
+      const manifest=JSON.parse(fs.readFileSync('design/battle-backgrounds/background_manifest.json','utf8')),heroes=JSON.parse(fs.readFileSync('design/hero-art/hero_manifest.json','utf8'));
+      return [...manifest.assets.map(x=>x.path),...heroes.heroes.flatMap(x=>[x.sprite.path,x.portrait.path])];
+    })();
+    assert.equal(assets.length,isCity?15:70);
+    const decoded=await p.evaluate(async paths=>await Promise.all(paths.map(async src=>{const im=new Image();im.src=src;await im.decode();return [src,im.naturalWidth,im.naturalHeight]})),assets);
+    assert(decoded.every(x=>x[1]>0&&x[2]>0));
+    if(isCity){
+      await click(p,'world:city');await p.locator('.city-hub').waitFor();
+      assert.equal(await p.evaluate(()=>s.questState.q1.status),'claimed');
+      assert(await p.locator('#city-viewed').isVisible());
+    }
+    record('all newly cached graphics decode offline',{count:decoded.length});
     assert.deepEqual(errors,[]);record('same-scope upgrade, process restart, and cold offline save',{versions,cache:counts.candidate,blockedCount,legacyByteExact:true,newByteExact:true});
   }finally{blocked=false;if(ctx)await ctx.close();fs.rmSync(profile,{recursive:true,force:true});}
 }
