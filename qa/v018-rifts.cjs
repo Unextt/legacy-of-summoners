@@ -47,7 +47,7 @@ assert.equal(manifest.start_url,'./index.html');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
 assert.equal(manifest.orientation,'portrait');
-assert(/V0\.(18|19) RC1/.test(manifest.short_name));
+assert(/V0\.(18|19(?:\.1)?) RC1/.test(manifest.short_name));
 for(const icon of manifest.icons)assert(available.has(icon.src));
 
 const riftArt=[...Array.from({length:6},(_,i)=>'assets/collection-frames/item-'+(i+1)+'.webp'),

@@ -147,6 +147,41 @@ async function run(){
      assert(await page.evaluate(()=>getComputedStyle(document.querySelector('.scene-backdrop'),'::before').animationName==='none'));
      await page.emulateMedia({reducedMotion:'no-preference'});
     }
+
+    if(await page.evaluate(()=>typeof smoothSync==='function')){
+     const report=await page.evaluate(()=>{
+       const f=s.fight,original={hp:s.hp,mp:s.mp,heroNext:f.heroNext,cd:f.cd.bolt};
+       const hp='.battle-hero .battle-vital .hp',mp='.battle-hero .battle-vital .mp',attack='.battle-hero .battle-timing .fill',cd='[data-act="cast:bolt"]';
+       const el=q=>document.querySelector(q),val=(q,k='--smooth-scale')=>parseFloat(el(q).style.getPropertyValue(k));
+       const geom=()=>JSON.stringify([...document.querySelectorAll('.battle-skill')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.act,r.x,r.y,r.width,r.height];}));
+       const sample=()=>[val(hp),val(mp),val(attack),val(cd,'--smooth-cd')];
+       const result={};
+       try{
+         s.hp=G.maxHp(s);s.mp=G.maxMp(s);f.heroNext=G.stats(s).interval;f.cd.bolt=G.racialSkill(s,'bolt').cd;
+         render();smoothStop();smoothSync();
+         const before=sample(),geometry=geom();
+         s.hp=Math.floor(G.maxHp(s)*.5);s.mp=Math.floor(G.maxMp(s)*.5);f.heroNext=Math.max(0,f.heroNext-.25);f.cd.bolt=Math.max(.25,f.cd.bolt-.25);
+         render();const t=performance.now();for(const row of smoothRows.values())row.at=t;
+         const state=JSON.stringify(s),storage=localStorage.getItem(KEY),samples=[];
+         for(let i=1;i<=4;i++){smoothFrame(t+i*50);samples.push(sample());}
+         const last=samples.at(-1),first=samples[0];result.samples=samples;
+         result.interpolate=before[0]>first[0]&&first[0]>last[0]&&before[1]>first[1]&&first[1]>last[1]&&before[2]<first[2]&&first[2]<last[2]&&before[3]>first[3]&&first[3]>last[3];
+         result.target=Math.abs(last[0]-s.hp/G.maxHp(s))<.001&&Math.abs(last[1]-Math.floor(s.mp)/G.maxMp(s))<.001;
+         result.unchanged=state===JSON.stringify(s)&&storage===localStorage.getItem(KEY);
+         result.disabled=el(cd).disabled;result.geometry=geometry===geom();
+         result.cadence=SMOOTH_INTERVAL_MS===50&&SMOOTH_DURATION_MS===200;
+         f.heroNext=G.stats(s).interval;f.cd.bolt=G.racialSkill(s,'bolt').cd;render();
+         result.reset=val(attack)<.001&&Math.abs(val(cd,'--smooth-cd')-1)<.001;
+         battleOptions=f;render();result.pause=smoothTimer===null&&smoothRows.size===0&&!el(hp).hasAttribute('data-smooth-gauge');
+       }finally{s.hp=original.hp;s.mp=original.mp;f.heroNext=original.heroNext;f.cd.bolt=original.cd;battleOptions=null;smoothStop();render();}
+       return result;
+     });
+     for(const k of ['interpolate','target','unchanged','disabled','geometry','cadence','reset','pause'])assert(report[k],k+': '+JSON.stringify(report));
+     await page.emulateMedia({reducedMotion:'reduce'});
+     assert(await page.evaluate(()=>{smoothSync();return smoothTimer===null&&smoothRows.size===0;}));
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     await page.evaluate(()=>smoothSync());
+    }
     const skillGeometry=()=>page.locator('.battle-skill').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
     const skillBefore=await skillGeometry();
     await click(page,'cast:bolt');

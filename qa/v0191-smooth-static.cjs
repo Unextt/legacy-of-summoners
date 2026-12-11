@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const p='summoners-v010c-demo.html';
+const base=execFileSync('git',['show','0e1320c9911db08d03c52384d8785d216f7dda6c:'+p],{encoding:'utf8',maxBuffer:8*1024*1024});
+const next=fs.readFileSync(p,'utf8');
+const scripts=s=>[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const a=scripts(base),b=scripts(next);
+assert.equal(a.length,b.length);for(const code of b)new Function(code);
+for(let i=0;i<a.length-1;i++)assert.equal(a[i],b[i],'gameplay engine changed');
+const loop=s=>s.slice(s.indexOf('let last=performance.now(),saveElapsed=0,carry=0;'),s.indexOf("document.addEventListener('visibilitychange',()=>{",s.indexOf('let last=performance.now(),saveElapsed=0,carry=0;')));
+assert.equal(loop(base),loop(next),'simulation scheduler changed');
+assert(next.includes('const SMOOTH_INTERVAL_MS=50,SMOOTH_DURATION_MS=200;'));
+console.log('PASS: engine scripts and 250ms scheduler identical; 50ms visual clock present');
