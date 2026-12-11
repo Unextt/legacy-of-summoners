@@ -1,20 +1,23 @@
 'use strict';
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),os=require('node:os');
 const {chromium,webkit,devices}=require('playwright');
 const engine=process.argv[2]||'chromium',type={chromium,webkit}[engine];
-const root=process.cwd();
+const root=process.cwd(),phase=process.argv[3]||'all';let blocked=false,blockedCount=0;
 const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.md':'text/plain; charset=utf-8'};
 const server=http.createServer((req,res)=>{
+ if(blocked){blockedCount++;req.socket.destroy();return;}
  try{const u=new URL(req.url,'http://127.0.0.1'),file=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname)));
  if(!file.startsWith(root+path.sep))return res.writeHead(403).end();
  const data=fs.readFileSync(file);res.setHeader('content-type',types[path.extname(file)]||'application/octet-stream');res.setHeader('cache-control','no-store');res.end(data);
  }catch{res.writeHead(404).end();}
 });
-(async()=>{let browser,ctx;try{
+(async()=>{let browser,ctx,profile;try{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
- browser=await type.launch();ctx=await browser.newContext({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true},viewport:{width:393,height:852},serviceWorkers:'allow'});
+ const options={...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true},viewport:{width:393,height:852},serviceWorkers:'allow'};
+ if(phase!=='offline'){
+ browser=await type.launch();ctx=await browser.newContext(options);
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin+'/index.html');
  await page.locator('.launch-help > summary').click();await page.locator('#credits > summary').click();
@@ -67,9 +70,23 @@ const server=http.createServer((req,res)=>{
  });
  console.log('PASS pet enchantment preview, six gear rarity colors, offline report',JSON.stringify(result));
  assert.deepEqual(errors,[]);
- await page.goto(origin+'/index.html');
- await page.waitForFunction(async()=>{const reg=await navigator.serviceWorker.getRegistration();return !!reg?.active&&!!navigator.serviceWorker.controller;},{},{timeout:180000});
- await page.waitForFunction(async()=>{for(const n of await caches.keys())if(n.includes('83958565e486c2a5')){const c=await caches.open(n);if((await c.keys()).length>=457)return true;}return false;},{},{timeout:180000});
- await ctx.setOffline(true);await page.reload();await page.getByRole('link',{name:'Войти в игру'}).click();await page.waitForFunction(()=>typeof G!=='undefined');
- assert.deepEqual(errors,[]);console.log('PASS cold offline with updated cache');
- }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+ await ctx.close();ctx=null;await browser.close();browser=null;
+ }
+ // Real browser-process restart, not an offline reload (Chromium can bypass SW on reload).
+ profile=fs.mkdtempSync(path.join(os.tmpdir(),'r14-fix-offline-'));
+ const errors=[],open=async()=>{ctx=await type.launchPersistentContext(profile,options);const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(origin+'/');return p;};
+ const ready=async p=>p.waitForFunction(async()=>{const reg=await navigator.serviceWorker.getRegistration();if(!reg?.active||navigator.serviceWorker.controller?.state!=='activated')return false;
+ for(const n of await caches.keys())if(n.includes('83958565e486c2a5')){const c=await caches.open(n);if((await c.keys()).length===457)return true;}return false;
+ },{},{timeout:180000});
+ let p=await open();await ready(p);
+ await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(()=>typeof G!=='undefined');
+ await p.evaluate(()=>{s=G.fresh('Offline FIX QA','wild');if(!save())throw Error('save');});
+ const bytes=await p.evaluate(()=>localStorage.getItem(KEY));assert(bytes);
+ await ctx.close();ctx=null;blocked=true;
+ const noNetwork=await new Promise(resolve=>{const req=http.get(origin+'/network-probe',()=>resolve(false));req.on('error',()=>resolve(true));});assert(noNetwork);
+ p=await open();await ready(p);await p.getByRole('link',{name:'Войти в игру'}).click();
+ await p.waitForFunction(()=>s?.name==='Offline FIX QA');
+ const after=await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)));
+ const before=JSON.parse(bytes);for(const field of ['name','lv','gold','jp','pets','items','echo'])assert.deepEqual(after[field],before[field],field);
+ assert(blockedCount>0);assert.deepEqual(errors,[]);console.log('PASS cold offline process restart, blocked requests '+blockedCount+', protected save unchanged');
+ }finally{blocked=false;if(ctx)await ctx.close();if(browser)await browser.close();if(profile)fs.rmSync(profile,{recursive:true,force:true});server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
