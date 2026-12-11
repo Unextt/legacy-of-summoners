@@ -1,0 +1,122 @@
+{
+  "stage": "V0.16 CITY RC1",
+  "base": "c28ff4396957d286f942b9f5f633ad8824405037",
+  "runtime": "3a4fb021f3ce4d4232180add6e32b4cdb74eec5c",
+  "runtimeTree": "198dc0edc50046b4c3f965474ec9e01d90a33d5b",
+  "cache": {
+    "entries": 693,
+    "bytes": 48690724,
+    "suffix": "b2e1f182d08b8b43",
+    "previousEntries": 678,
+    "previousBytes": 48194247
+  },
+  "ci": {
+    "run": 48811208875,
+    "chromium": {
+      "job": 150074753382,
+      "result": "PASS",
+      "artifact": 16535464824
+    },
+    "webkit": {
+      "job": 150074752791,
+      "result": "PASS",
+      "artifact": 16537815084
+    }
+  },
+  "coverage": {
+    "quests": 88,
+    "titles": 35,
+    "regions": 14,
+    "contracts": 139,
+    "migrationV9Profiles": 45,
+    "battlePairs": 840,
+    "offlinePairs": 45,
+    "fullDungeonsPerConfiguration": 18,
+    "cityViewports": 4,
+    "battleParityPerEngine": 12,
+    "professionStatesPerEngine": 36
+  },
+  "localCore": [
+    {
+      "name": "legacy V9 preservation and idempotence",
+      "detail": {
+        "profiles": 45,
+        "versions": 9
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "automatic acceptance and chain, manual claim, inventory overflow",
+      "detail": {
+        "questCount": 88
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "all cities, ranks, title categories and parcels",
+      "detail": {
+        "cities": 14,
+        "rankClaims": 70,
+        "titleModels": 35,
+        "parcelKinds": 8
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "repeat guild and one-time reputation",
+      "detail": {
+        "contracts": 139
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "manual/auto/offline through actual combat",
+      "detail": {
+        "manual": 3,
+        "auto": 3,
+        "offline": 264,
+        "ready": [
+          "q1",
+          "q8",
+          "city-route-0"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "every quest completion and claim obeys its own event and amount",
+      "detail": {
+        "checked": 88
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "equipped title changes actual hero statistics and battle rewards",
+      "detail": {
+        "baseHp": 100,
+        "baseMp": 71,
+        "activeOnly": true,
+        "rewardXp": [
+          21,
+          22
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "old source integrity and decoded runtime asset dimensions",
+      "detail": {
+        "original": 678,
+        "added": 15,
+        "retainedChecksums": 673
+      },
+      "status": "PASS"
+    }
+  ],
+  "limits": [
+    "Synthetic profiles only.",
+    "Physical iPhone not tested.",
+    "Historical absolute battle layout assertion fails identically on V0.15.1 and V0.16 at 320 CSS px. Comparative battle geometry passed.",
+    "No deployment. Main remained at the base commit."
+  ]
+}
