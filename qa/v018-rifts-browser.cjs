@@ -108,7 +108,27 @@ async function run(){
     await decode(page,'.scene-backdrop img, .battle-enemy [data-vfx] img');
     await layout(page);
     if(width===393)await page.screenshot({path:out+'/'+engine+'-393-battle.png',animations:'disabled'});
+    // Check geometry through the warning, casting and status transitions without altering saves.
+    const shifts=await page.evaluate(()=>{
+     const f=s.fight,original={telegraph:f.telegraph,casting:f.casting,effects:f.effects,shield:f.shield};
+     const geometry=()=>[...document.querySelectorAll('.battle-skill')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.act,r.x,r.y,r.width,r.height];});
+     const states=[];
+     try{
+      f.telegraph=0;f.casting=null;f.effects={};f.shield=0;render();
+      const base=geometry();if(!base.length)throw Error('missing skill buttons');
+      for(const variant of [{telegraph:9},{telegraph:1,casting:{key:'bolt',left:2}},{effects:{weak:7,stun:4,bleed:5,ward:6,bond:5,r13Accuracy:4,r13Iron:3,r13Frost:2,r13Cast:6,r13Bless:7},shield:12345},{effects:{},shield:0,telegraph:0,casting:null}]){
+       Object.assign(f,{telegraph:0,casting:null,effects:{},shield:0},variant);render();
+       const now=geometry();states.push(now.length===base.length&&now.every((v,i)=>v[0]===base[i][0]&&v.slice(1).every((n,j)=>Math.abs(n-base[i][j+1])<=1)));
+      }
+     }finally{Object.assign(f,original);render();}
+     return states;
+    });
+    assert(shifts.length===4&&shifts.every(Boolean),'battle skill geometry shifted: '+JSON.stringify(shifts));
+    const skillGeometry=()=>page.locator('.battle-skill').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
+    const skillBefore=await skillGeometry();
     await click(page,'cast:bolt');
+    const skillAfter=await skillGeometry();
+    assert(skillBefore.length===skillAfter.length&&skillAfter.every((v,i)=>v.every((n,j)=>Math.abs(n-skillBefore[i][j])<=1)),'skill geometry shifted on actual cast');
     const battle=await page.evaluate(()=>JSON.parse(JSON.stringify(s.fight)));
     assert(battle.cd.bolt>0);
     await page.reload();
