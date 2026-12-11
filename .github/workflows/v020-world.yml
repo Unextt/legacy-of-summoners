@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: v020-world-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   engine:
     if: github.ref == 'refs/heads/dev/v020-living-world'
@@ -23,7 +23,9 @@ jobs:
       - name: World persistence and offline cache
         run: |
           git diff --check 1f46017ddd06ce672e799dc27526b3173a0e6b44 HEAD
+          node qa/v020-world-v1-fixture.cjs
           node qa/v020-world.cjs
+          node qa/v020-world-load.cjs
           node qa/r14-cache.cjs
           node qa/v017-boss-art.cjs --ready
           node qa/v018-rifts.cjs
@@ -33,7 +35,9 @@ jobs:
         if: always()
         with:
           name: v020-world-balance
-          path: qa-output/v018/balance.json
+          path: |
+            qa-output/v018/balance.json
+            qa-output/world-load.json
           if-no-files-found: warn
   browser:
     if: github.ref == 'refs/heads/dev/v020-living-world'
