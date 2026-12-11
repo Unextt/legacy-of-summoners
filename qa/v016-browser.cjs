@@ -10,6 +10,7 @@ profile.questState.q1={status:'active',progress:3};
 profile.cityStory.reputation[0]=550;
 profile.cityStory.titles.push('region-0');
 profile.cityStory.parcels['supplies:0']=1;
+profile.cityStory.history=[{key:'gear:0',lines:['Проверочная находка']}];
 const raw=JSON.stringify(G.load(JSON.stringify(profile)));
 const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
@@ -105,6 +106,20 @@ async function setup(p,url){
     assert.equal(await second.evaluate(()=>s.questState.q1.status),'active');
     await second.close();
     await p.locator('.info-sheet [data-act="infoClose"]').click();
+    // HOTFIX: actual summary clicks; repeat the runtime render and move sibling content.
+    await p.selectOption('#city-filter','open');
+    const completed=p.locator('details[data-city-detail="quests-done"]');
+    await completed.locator('summary').click();
+    assert(await completed.evaluate(d=>d.open));
+    await p.evaluate(()=>{for(let i=0;i<6;i++)render();});
+    assert(await completed.evaluate(d=>d.open));
+    assert(await completed.locator('[data-act="infoOpen:quest/q1"]').isVisible());
+    await p.selectOption('#city-scope','local');
+    assert(await completed.evaluate(d=>d.open));
+    await screen('07-completed-quests-open');
+    await completed.locator('summary').click();
+    await p.evaluate(()=>{for(let i=0;i<6;i++)render();});
+    assert.equal(await completed.evaluate(d=>d.open),false);
     await click(p,'cityPage:reputation');
     await assertFit(p);await screen('03-reputation');
     await click(p,'cityRank:0:1');await idle(p);
@@ -122,6 +137,10 @@ async function setup(p,url){
     assert.equal(await p.evaluate(()=>s.cityStory.active),'region-0');
     await click(p,'tab:inventory');await click(p,'echoMode:chests');
     await p.locator('.city-parcels').waitFor();
+    const history=p.locator('details[data-city-detail="reward-history"]');
+    await history.locator('summary').click();
+    await p.evaluate(()=>{for(let i=0;i<6;i++)render();});
+    assert(await history.evaluate(d=>d.open));
     const count=await p.evaluate(()=>s.cityStory.parcels['supplies:0']);
     await p.evaluate(()=>{window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw Error('test quota');};});
     await click(p,'cityParcel:supplies:0');await idle(p);
@@ -130,8 +149,12 @@ async function setup(p,url){
     await click(p,'cityParcel:supplies:0');await idle(p);
     assert.equal(await p.evaluate(()=>s.cityStory.parcels['supplies:0']),count-1);
     await p.locator('.city-reveal').waitFor();await screen('06-echo-reward');
+    assert(await history.evaluate(d=>d.open),'History must survive inserted reward reveal');
+    await history.locator('summary').click();
+    await p.evaluate(()=>{for(let i=0;i<6;i++)render();});
+    assert.equal(await history.evaluate(d=>d.open),false);
     await assertFit(p);assert.deepEqual(errors,[]);
-    rows.push({width,height,assets:assets.length,cities:14,multiTab:true,quotaRollback:true});
+    rows.push({width,height,assets:assets.length,cities:14,multiTab:true,quotaRollback:true,completedDisclosure:true,historyDisclosure:true});
    }finally{await ctx.close();}
   }
   fs.writeFileSync(path.join(out,'ui.json'),JSON.stringify({engine,status:'PASS',rows},null,2)+'\n');

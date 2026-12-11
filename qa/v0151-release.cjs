@@ -14,7 +14,8 @@ const A = loadEngine(fs.readFileSync(path.join(base,GAME)));
 const clean = JSON.stringify(A.load(JSON.stringify(fixture(A,'summoner','beast','wild',0))));
 const versions = Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1]]));
 const counts=Object.fromEntries([['base',base],['candidate',candidate]].map(([k,root])=>[k,JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ENTRIES = (\[[^\n]+\]);/)[1]).length]));
-const isCity=versions.candidate==='V0.16';
+const isHotfix=versions.candidate==='V0.16.1';
+const isCity=versions.candidate==='V0.16'||isHotfix;
 const out = path.resolve(process.env.QA_OUT || 'qa-output', isCity?'v016':'v0151-release');
 const engine = process.argv[2] || 'webkit';
 const phase = process.argv[3] || 'pwa';
@@ -169,21 +170,22 @@ async function pwa(origin){
   const profile=fs.mkdtempSync(path.join(os.tmpdir(),'echoes-pwa-')),errors=[];
   let ctx;
   const launch=async()=>{ctx=await browserType.launchPersistentContext(profile,options());await installTimers(ctx);};
-  const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v])&&x.caches[0][1]===counts[v]);return p;};
+  const start=async v=>{const p=observe(await ctx.newPage(),errors);await p.goto(origin);await until(p,x=>x.controlled==='activated'&&!x.waiting&&x.caches.length===1&&x.caches[0][0].includes(versions[v]+'-')&&x.caches[0][1]===counts[v]);return p;};
   try{
     release='base';await launch();let p=await start('base');
-    assert.equal(versions.base,isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isCity?'V0.16':'V0.15.1');assert.equal(counts.base,678);assert.equal(counts.candidate,isCity?693:678);
+    assert.equal(versions.base,isHotfix?'V0.16':isCity?'V0.15.1':'V0.15');assert.equal(versions.candidate,isHotfix?'V0.16.1':isCity?'V0.16':'V0.15.1');assert.equal(counts.base,isHotfix?693:678);assert.equal(counts.candidate,isCity?693:678);
     const sameSave=true,name=JSON.parse(clean).name;
     await p.evaluate(({old,key,bytes,sameSave})=>{localStorage.setItem(old,bytes);if(sameSave)localStorage.setItem(key,bytes);},{old:OLD,key:KEY,bytes:clean,sameSave});
     await p.getByRole('link',{name:'Войти в игру'}).click();await p.waitForFunction(name=>s?.name===name,name);
     const beforeUpgrade=sameSave?await p.evaluate(key=>localStorage.getItem(key),KEY):null;
     release='candidate';await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).update());
-    await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.some(([k,n])=>k.includes(versions.base)&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate)&&n===counts.candidate));
+    await until(p,x=>x.waiting==='installed'&&x.caches.length===2&&x.caches.some(([k,n])=>k.includes(versions.base+'-')&&n===counts.base)&&x.caches.some(([k,n])=>k.includes(versions.candidate+'-')&&n===counts.candidate));
     for(const client of ctx.pages())await client.close();
     if(engine==='webkit'&&isCity)await new Promise(resolve=>setTimeout(resolve,1500));
     await ctx.close();ctx=null;await launch();p=await start('candidate');
     await p.getByRole('link',{name:'Войти в игру'}).click();if(!sameSave)await click(p,'migrateLegacy');await p.waitForFunction(name=>s?.name===name,name);if(isCity){
       const afterUpgrade=await p.evaluate(()=>JSON.stringify(s));
+      if(isHotfix)assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),beforeUpgrade,'UI-only hotfix altered save');
       const a=protectedState(A.load(beforeUpgrade)),b=protectedState(C.load(afterUpgrade));
       for(const [key,value] of Object.entries(a))if(key!=='questState')assert.deepEqual(b[key],value,key);
       for(const [key,value] of Object.entries(a.questState))assert.deepEqual(b.questState[key],value,key);

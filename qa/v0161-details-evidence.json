@@ -1,0 +1,18 @@
+{
+  "stage": "CITY.DETAILS HOTFIX DEV-1",
+  "base": "9e402cf60faa220564b8813fc02e40acfdf973fd",
+  "branch": "dev/v0161-city-details",
+  "runtime": "cd31454b6db15bc6c06ae9d98fee8a4a9b2c2850",
+  "local": {
+    "coreByteExact": true,
+    "inlineSyntax": "PASS",
+    "qaSyntax": "PASS",
+    "baseCacheHashVerified": true,
+    "entries": 693,
+    "cacheSuffix": "7f4a503584b7995e",
+    "changedCacheEntries": 4
+  },
+  "browser": "PENDING",
+  "physicalIphone": "not tested",
+  "published": false
+}
