@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium,webkit,devices}=require('playwright'),engine=process.argv[2],type={chromium,webkit}[engine];assert(type);
+const root=process.cwd(),T=1796900000000,GAME='summoners-v010c-demo.html';
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),file=path.join(root,u.pathname==='/'?'index.html':u.pathname);if(!file.startsWith(root+path.sep))return res.writeHead(404).end();try{res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await type.launch();const out='qa-output/v018';fs.mkdirSync(out,{recursive:true});
+try{for(const width of [320,393,430]){
+const ctx=await b.newContext({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true},viewport:{width,height:852},serviceWorkers:'block'}),errors=[];
+try{await ctx.addInitScript(t=>{Date.now=()=>Number(sessionStorage.getItem('qa-arena-clock')||t);window.setInterval=()=>0;},T);const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:'+server.address().port+'/'+GAME);
+await p.evaluate(()=>{s=G.fresh('Тест арены');save();render();});
+const click=a=>p.locator('button[data-act="'+a+'"]').first().click(),close=()=>p.locator('.info-sheet .info-close').click();
+await click('infoOpen:arena');assert.equal(await p.locator('#info-title').innerText(),'Арена');assert.equal(await p.locator('.arena-opponent').count(),3);await click('arenaTactic:aggressive');
+const before=await p.evaluate(()=>({hp:s.hp,mp:s.mp,gold:s.gold,potions:s.potions,arena:JSON.stringify(s.worldArena)}));
+const btn=p.locator('.arena-opponent button').first(),action=await btn.getAttribute('data-act');
+const rolled=await p.evaluate(action=>{const raw=localStorage.getItem(KEY),before=JSON.stringify(s),write=Storage.prototype.setItem;let attempted=false;Storage.prototype.setItem=function(k,v){if(k===KEY){attempted=true;throw Error('QA quota');}return write.call(this,k,v);};try{act(action);return attempted&&JSON.stringify(s)===before&&localStorage.getItem(KEY)===raw;}finally{Storage.prototype.setItem=write;}},action);assert(rolled);await p.evaluate(()=>{save();render();});
+await btn.click();assert.equal(await p.locator('.arena-result').count(),1);assert.equal(await p.locator('.arena-opponent button:enabled').count(),0);
+const first=await p.evaluate(()=>({hp:s.hp,mp:s.mp,gold:s.gold,potions:s.potions,arena:s.worldArena,chat:s.worldChat.rows}));assert.deepEqual([first.hp,first.mp,first.gold,first.potions],[before.hp,before.mp,before.gold,before.potions]);assert.equal(first.arena.seq,2);assert(first.chat.some(r=>r[3]==='rivalry'&&/арене/.test(r[2])));
+const size=()=>p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,sheet:document.querySelector('.info-sheet').scrollWidth,client:document.querySelector('.info-sheet').clientWidth}));const a=await size();assert(a.scroll<=a.w+1&&a.sheet<=a.client+1,JSON.stringify(a));if(width===393)await p.screenshot({path:out+'/'+engine+'-world-arena.png',animations:'disabled'});
+await click('arenaMode:history');assert.equal(await p.locator('.arena-result').count(),1);await click('arenaMode:rank');assert.equal(await p.locator('.world-rank-row').count(),21);await click('arenaPage:self');assert.equal(await p.locator('.world-rank-self').count(),2);await click('arenaMode:match');await p.evaluate(()=>{sessionStorage.setItem('qa-arena-clock',String(Date.now()+30000));render();});const rematch=p.locator('button[data-act^="arenaPlay:"][data-act$=":1"]');assert.equal(await rematch.count(),1);await rematch.click();assert.equal(await p.evaluate(()=>s.worldArena.seq),3);assert.equal(await rematch.count(),0);await close();
+const saved=await p.evaluate(()=>JSON.stringify(s.worldArena));await p.reload();assert.equal(await p.evaluate(()=>JSON.stringify(s.worldArena)),saved);await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.arena-entry').count(),0);assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',engine,width,arena:true,rank:true,rematch:true,rollback:true,persistence:true,pve:true}));
+}finally{await ctx.close();}
+}}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
