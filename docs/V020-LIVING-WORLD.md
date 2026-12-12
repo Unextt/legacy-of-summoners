@@ -44,3 +44,9 @@ CI 48904807609: all three jobs PASS.
 
 ## WORLD.3 DEV-1
 Virtual exchange for 500 actors: conserved wallets and inventories for 10 existing goods; deterministic 15-minute clearing, demand/supply pressure bounded to 90–120% base, 24 recent trades, 96-step offline cap. Rankings of 501 actors by level, gold, and explicitly approximate development score (not combat power). Virtual market is separate from the hero's existing auction: no player purchases/sales through the new exchange yet; prices, fees and rewards unchanged. Main unchanged. Browser acceptance pending.
+
+## WORLD.3 DEV-1 acceptance
+CI 48927513362: all three jobs PASS.
+
+## WORLD.3 DEV-2
+Hero purchases debit hero and credit named virtual seller, transfer one unit, preserve the old 120-second stock limit and price bounds. Purchase index = 75% old deterministic cycle + 25% virtual exchange. Hero listings retain base price rates, fees, timers and escrow; virtual buyer reserves funds on posting, cancellation refunds buyer, settlement transfers item and credits hero proceeds after existing tax. Legacy listings settle unchanged. Schema 1 migration, listing/buyer cross-validation, transactional UI rollback. Actual trades and sales leaderboard enter chat at most once per 45-second slot, disabled chat does not replay. Main unchanged; final CI pending.
