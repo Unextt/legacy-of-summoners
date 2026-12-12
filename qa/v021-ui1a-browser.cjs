@@ -40,7 +40,7 @@ await p.locator('.inv-equipped button[data-act="invOpen:twig"]').click();
 assert(await p.locator('.ui21-item-quick-actions button[data-act="equip:twig"]').isDisabled());
 assert(await p.locator('.ui21-item-quick-actions button[data-act="forge:twig"]').isVisible());
 assert(await p.locator('.ui21-item-quick-actions').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.inv-compare')) & Node.DOCUMENT_POSITION_FOLLOWING)));
-await check('inventory-item');await click('forge:twig');assert(await p.locator('#forge').isVisible());await click('invForgeBack');await click('invClose');
+await check('inventory-item');await click('forge:twig');assert(await p.locator('#forge').isVisible());await click('invForgeBack');await p.locator('#inv-overlay .inv-sheet-head button[data-act="invClose"]').click();assert.equal(await p.locator('#inv-overlay').count(),0);
 await click('gearFilter:favorite');assert.equal(await p.locator('.inv-bag-grid button.inv-cell').count(),0);await click('gearFilter:all');assert(await p.locator('.inv-bag-grid button.inv-cell').count()>0);await check('inventory-paper-doll');
 for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);if(id!=='shop')assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check(id);}
 assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
