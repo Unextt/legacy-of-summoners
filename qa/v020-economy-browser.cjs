@@ -16,7 +16,7 @@ await click('worldMarketMode:history');assert(await p.locator('.world-trade-row'
 await click('tab:shop');await click('shopPage:market');assert.equal(await p.locator('button[data-act="infoOpen:worldmarket"]').count(),1);assert.equal(await p.locator('button[data-act^="infoOpen:trade/marketBuy:"]').count(),10);
 const purchase=await p.evaluate(()=>({gold:s.gold,count:s.potions,quote:G.marketQuote(s,'potions'),world:JSON.stringify(s.worldEconomy),seller:G.LivingWorld.players(s.livingWorld).findIndex(p=>p.id===G.marketQuote(s,'potions').sellerId)}));
 await click('infoOpen:trade/marketBuy:potions');
-assert.equal(await p.locator('#info-title').innerText(),'Описание товара');
+assert.equal(await p.locator('#info-title').innerText(),'Описание товара');assert.deepEqual(await p.locator('.ui21-trade-quote b').allTextContents(),[purchase.quote.price+' золота',purchase.gold+' золота']);
 const confirm=p.locator('button[data-act="marketBuy:potions:'+purchase.quote.price+':'+purchase.quote.cycle+':'+purchase.quote.sellerId+'"]');
 assert.equal(await confirm.count(),1);await confirm.click();
 const purchased=await p.evaluate(()=>({gold:s.gold,count:s.potions,stock:G.marketQuote(s,'potions').stock,world:JSON.stringify(s.worldEconomy)}));
