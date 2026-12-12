@@ -29,6 +29,19 @@ await click('dungeonFilter:all');assert.equal(await p.locator('.dungeon-card').c
 if(width===393)await p.screenshot({path:out+'/'+engine+'-dungeon-open.png',animations:'disabled'});
 for(const kind of ['worldchat','arena']){await click('infoOpen:'+kind);assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();}
 for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check('world-'+id);}
+await click('tab:inventory');
+assert.equal(await p.locator('.ui21-paper-doll [data-slot]').count(),6);
+assert.equal(await p.locator('.ui21-hero-figure img').count(),1);
+assert(await p.locator('.ui21-hero-figure img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
+for(const el of await p.locator('.ui21-paper-doll button.inv-cell').all()){const rect=await el.boundingBox();assert(rect&&rect.width>=44&&rect.height>=44);}
+await click('infoOpen:hero');assert.equal(await p.locator('.ui21-hero-dossier .ui21-stat-grid>div').count(),15);assert(await p.locator('.ui21-hero-profile img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
+await check('hero-dossier');await p.locator('.info-sheet .info-close').click();
+await p.locator('.inv-equipped button[data-act="invOpen:twig"]').click();
+assert(await p.locator('.ui21-item-quick-actions button[data-act="equip:twig"]').isDisabled());
+assert(await p.locator('.ui21-item-quick-actions button[data-act="forge:twig"]').isVisible());
+assert(await p.locator('.ui21-item-quick-actions').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.inv-compare')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+await check('inventory-item');await click('forge:twig');assert(await p.locator('#forge').isVisible());await click('invForgeBack');await click('invClose');
+await click('gearFilter:favorite');assert.equal(await p.locator('.inv-bag-grid button.inv-cell').count(),0);await click('gearFilter:all');assert(await p.locator('.inv-bag-grid button.inv-cell').count()>0);await check('inventory-paper-doll');
 for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);if(id!=='shop')assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check(id);}
 assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
 await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),'combat');await check('combat');assert.deepEqual(errors,[]);
