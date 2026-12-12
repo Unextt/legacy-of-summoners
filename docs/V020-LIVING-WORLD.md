@@ -50,3 +50,9 @@ CI 48927513362: all three jobs PASS.
 
 ## WORLD.3 DEV-2
 Hero purchases debit hero and credit named virtual seller, transfer one unit, preserve the old 120-second stock limit and price bounds. Purchase index = 75% old deterministic cycle + 25% virtual exchange. Hero listings retain base price rates, fees, timers and escrow; virtual buyer reserves funds on posting, cancellation refunds buyer, settlement transfers item and credits hero proceeds after existing tax. Legacy listings settle unchanged. Schema 1 migration, listing/buyer cross-validation, transactional UI rollback. Actual trades and sales leaderboard enter chat at most once per 45-second slot, disabled chat does not replay. Main unchanged; final CI pending.
+
+## WORLD.3 DEV-2 acceptance
+CI 48945324375: all three jobs PASS.
+
+## WORLD.4 DEV-1 — Arena
+Isolated turn-based deterministic PvP simulation (not real online, and not yet animated combat). Uses current hero stats, offensive/healing skill previews and active pet contribution. Virtual opponent profiles use existing gear catalog by level, class, race and personality; three matchmaking offers and one consecutive rematch. Separate Elo-style rating, 501 ranked participants, per-rival records, last 24 results with 12 final battle events, 30-second cooldown and stale sequence rejection. No PvE resource consumption or rewards. Arena chat notices report completed duels; atomic save rollback and schema migration. Early balance: 288 simulations across 8 levels, all 15 specialization profiles exercised, both wins and losses at every tested level. Main unchanged. Browser acceptance pending.
