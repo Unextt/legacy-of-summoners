@@ -30,15 +30,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await ready(p);
   const perf=await p.evaluate(()=>{const W=G.LivingWorld,now=Date.now(),out=[];for(const n of [150,300,500,1000,2000]){const w=W.advance(W.blank('Нагрузка','shadow',n),now),a=performance.now(),next=W.advance(w,now+W.SLOT*96),b=performance.now(),raw=JSON.stringify(next),c=performance.now(),restored=W.restore(JSON.parse(raw),'Нагрузка','shadow',n),d=performance.now();if(!restored)throw Error('restore');out.push({n,catchupMs:b-a,serializeMs:c-b,restoreMs:d-c,chars:raw.length});}return out;});
   assert(perf.every(x=>x.catchupMs<5000&&x.restoreMs<500&&x.serializeMs<500));console.log('WORLD_BROWSER_LOAD '+JSON.stringify(perf));
-  const {now:resumeClock,expected}=await p.evaluate(()=>{const now=Date.now()+G.LivingWorld.SLOT*20;return {now,expected:G.LivingWorld.advance(s.livingWorld,now)};});
+  const {now:resumeClock,expected,chat:expectedChat}=await p.evaluate(()=>{const now=Date.now()+G.LivingWorld.SLOT*20;const expected=G.LivingWorld.advance(s.livingWorld,now);return {now,expected,chat:G.WorldChat.advance(s.worldChat,expected,now)};});
   assert.notDeepEqual(expected,result.next);
   if(process.argv[2]==='webkit')await new Promise(r=>setTimeout(r,1500));
   await ctx.close();ctx=null;await new Promise(r=>server.close(r));
   await launch(resumeClock);p=observe(await ctx.newPage());await p.goto(origin+'/',{waitUntil:'domcontentloaded'});await ready(p);await p.goto(origin+'/'+GAME,{waitUntil:'domcontentloaded'});
-  const resumed=await p.evaluate(()=>({world:s?.livingWorld,ids:G.LivingWorld.players(s?.livingWorld).map(x=>x.id),stored:JSON.parse(localStorage.getItem(KEY)).livingWorld}));
-  assert.deepEqual(resumed.world,expected);assert.deepEqual(resumed.stored,expected);assert.deepEqual(resumed.ids,base.ids);
+  const resumed=await p.evaluate(()=>({world:s?.livingWorld,ids:G.LivingWorld.players(s?.livingWorld).map(x=>x.id),stored:JSON.parse(localStorage.getItem(KEY)).livingWorld,chat:s?.worldChat,storedChat:JSON.parse(localStorage.getItem(KEY)).worldChat}));
+  assert.deepEqual(resumed.world,expected);assert.deepEqual(resumed.stored,expected);assert.deepEqual(resumed.ids,base.ids);assert.deepEqual(resumed.chat,expectedChat);assert.deepEqual(resumed.storedChat,expectedChat);
   await p.reload({waitUntil:'domcontentloaded'});
-  assert.deepEqual(await p.evaluate(()=>s.livingWorld),expected);assert.deepEqual(errors,[]);
+  assert.deepEqual(await p.evaluate(()=>s.livingWorld),expected);assert.deepEqual(await p.evaluate(()=>s.worldChat),expectedChat);assert.deepEqual(errors,[]);
   console.log(JSON.stringify({result:'PASS',browser:process.argv[2],migration:true,quotaRollback:true,offlineReload:true,noReplay:true,players:base.ids.length,saveBytes:result.bytes}));
  }finally{if(ctx)await ctx.close();if(server.listening)server.close();fs.rmSync(profile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
