@@ -25,3 +25,7 @@ DEV-1 approved: [CI 48996532574](https://github.com/Unextt/legacy-of-summoners/a
 | assets/ui12/nav-settings.webp | 21366 | 4e1a2ea58ebc2d4a167297396ea50159411ca5313484c9aab460dfefd87a1854 |
 | assets/ui12/shop-boost.webp | 19642 | 003f559699fd883b9db6e2161b2f6590d2c1b3d1ce26d11308152c8bb8b1367e |
 | assets/ui12/shop-village.webp | 18850 | ac2396fba06ac115a88dc47fba19ea229a2a6592efd403bc81b4d4fb9316ca1b |
+
+## UI.12 DEV-2 acceptance and V0.21.1 RC1
+
+CI [48998045715](https://github.com/Unextt/legacy-of-summoners/actions/runs/48998045715) on ec479e48b6007b83fa5df1b8231747c8a27f2219: Engine, Chromium and WebKit all PASS. Reviewed entry, premium shop and navigation captures for both browsers at 320/393/430 CSS px (18 screenshots). All seven icons are correctly mapped, no old portraits/placeholders or overlapping panels observed. At 320 px a long restoration-powder label wraps awkwardly; no functional obstruction; retained existing geometry. Physical iPhone not tested. DEV-2 accepted. RC1 preparation changes only release labels and corresponding cache hashes, plus version assertions and documentation. No game mechanics, assets or save format changed. Cache: 775 entries, 57690064 bytes, suffix 26fc69113cc1f1bf. Final RC1 CI pending. Main unchanged; publication not authorized.
