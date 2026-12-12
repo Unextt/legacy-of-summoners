@@ -1,4 +1,4 @@
-name: V0.20 WORLD.2 acceptance
+name: V0.20 WORLD.3 acceptance
 on:
   push:
     branches: [dev/v020-living-world]
@@ -27,6 +27,7 @@ jobs:
           node qa/v020-world.cjs
           node qa/v020-world-load.cjs
           node qa/v020-chat.cjs
+          node qa/v020-economy.cjs
           node qa/r14-cache.cjs
           node qa/v017-boss-art.cjs --ready
           node qa/v018-rifts.cjs
@@ -62,6 +63,8 @@ jobs:
         run: node qa/v020-world-browser.cjs ${{ matrix.browser }}
       - name: Local world chat mobile layout and persistence
         run: node qa/v020-chat-browser.cjs ${{ matrix.browser }}
+      - name: Virtual exchange and leaderboard mobile layout
+        run: node qa/v020-economy-browser.cjs ${{ matrix.browser }}
       - name: Existing mobile Rift interface and transactions
         run: node qa/v018-rifts-browser.cjs ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
