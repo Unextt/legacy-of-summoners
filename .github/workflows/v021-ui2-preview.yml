@@ -1,0 +1,30 @@
+name: V0.21 UI.2 component prototype
+on:
+  push:
+    branches: [dev/v021-ui2-staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/dev/v021-ui2-staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node qa/v021-ui2-preview.cjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui21-prototype-${{ matrix.browser }}
+          path: qa-output/v021-ui2/
