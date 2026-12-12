@@ -11,7 +11,7 @@ const manifestLine = /const ENTRIES = (\[[^\n]+\]);/;
 const cacheLine = /const CACHE = PREFIX\+VERSION\+'-([0-9a-f]{16})';/;
 const version = source.match(/const VERSION = "([^"]+)";/)[1];
 const old = JSON.parse(source.match(manifestLine)[1]);
-const assetDirs = ['assets/echoes/', 'assets/boss-cards/'];
+const assetDirs = ['assets/echoes/', 'assets/boss-cards/', 'assets/arena-ranks/'];
 const files = old.map(a => a.path).filter(p => !assetDirs.some(d => p.startsWith(d)));
 for (const assets of assetDirs) if (fs.existsSync(assets)) {
   for (const p of fs.readdirSync(assets, { recursive: true, withFileTypes: true })) {
