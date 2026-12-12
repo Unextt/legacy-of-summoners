@@ -1,7 +1,7 @@
-name: V0.20 WORLD.4 acceptance
+name: V0.20 WORLD.5 RC1 acceptance
 on:
   push:
-    branches: [dev/v020-living-world, dev/v020-world4-dev2-staging]
+    branches: [dev/v020-living-world, dev/v020-world4-dev2-staging, dev/v020-rc1]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   engine:
-    if: github.ref == 'refs/heads/dev/v020-living-world' || github.ref == 'refs/heads/dev/v020-world4-dev2-staging'
+    if: github.ref == 'refs/heads/dev/v020-living-world' || github.ref == 'refs/heads/dev/v020-world4-dev2-staging' || github.ref == 'refs/heads/dev/v020-rc1'
     runs-on: ubuntu-latest
     timeout-minutes: 24
     steps:
@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: RC1 preserves approved arena and version metadata
+        if: github.ref == 'refs/heads/dev/v020-rc1'
+        run: |
+          node -e "const fs=require('fs'),assert=require('node:assert/strict'),cp=require('node:child_process');const path='summoners-v010c-demo.html',old=cp.execFileSync('git',['show','351da9ff81380b31945560231218f66470b58cd8:'+path],{encoding:'utf8',maxBuffer:8*1024*1024});assert.equal(fs.readFileSync(path,'utf8'),old.replaceAll('V0.20 WORLD.4 DEV-1','V0.20 RC1').replace('V0.20 RC1 · Плавный бой','V0.20 RC1 · Живой мир'));for(const p of ['index.html','manifest.webmanifest','pwa.js','sw.js'])assert(fs.readFileSync(p,'utf8').includes('V0.20 RC1'));console.log('PASS approved arena unchanged; RC1 labels aligned');"
       - name: World persistence and offline cache
         run: |
           git diff --check 1f46017ddd06ce672e799dc27526b3173a0e6b44 HEAD
@@ -43,7 +47,7 @@ jobs:
             qa-output/world-load.json
           if-no-files-found: warn
   browser:
-    if: github.ref == 'refs/heads/dev/v020-living-world' || github.ref == 'refs/heads/dev/v020-world4-dev2-staging'
+    if: github.ref == 'refs/heads/dev/v020-living-world' || github.ref == 'refs/heads/dev/v020-world4-dev2-staging' || github.ref == 'refs/heads/dev/v020-rc1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
