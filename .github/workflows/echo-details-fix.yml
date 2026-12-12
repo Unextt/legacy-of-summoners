@@ -1,0 +1,36 @@
+name: Echo details hotfix
+on:
+  push:
+    branches: [dev/echo-details-fix]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git diff --check aa1f8c918103f88fcc2d80d4fb5e0000ad16b475 HEAD
+          node qa/r14-cache.cjs
+          node -e "const f=require('fs'),c=require('child_process'),a=require('assert/strict'),p='summoners-v010c-demo.html',old=c.execFileSync('git',['show','aa1f8c918103f88fcc2d80d4fb5e0000ad16b475:'+p],{encoding:'utf8'}),next=f.readFileSync(p,'utf8'),scripts=s=>[...s.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]);a.equal(scripts(old)[0],scripts(next)[0]);for(const x of scripts(next))new Function(x);"
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node qa/echo-details-fix.cjs ${{ matrix.browser }}
