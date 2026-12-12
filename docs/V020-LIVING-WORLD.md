@@ -38,3 +38,9 @@ CI 48903272467: all three jobs PASS.
 
 ## WORLD.2 DEV-2
 54 distinct six-line conversations (324 unique authored lines) in nine topics, including 14 conflict scenarios (builds, prices, pets, bosses, competition). Two stable participants per conversation, persistent dialogue cursor, 18 recent scenario IDs, rolling 48-message exact/base repetition guard, individualized phrasing, schema 1 migration. Offline-only; no actual player interaction or PvP changes. Main unchanged.
+
+## WORLD.2 DEV-2 acceptance
+CI 48904807609: all three jobs PASS.
+
+## WORLD.3 DEV-1
+Virtual exchange for 500 actors: conserved wallets and inventories for 10 existing goods; deterministic 15-minute clearing, demand/supply pressure bounded to 90–120% base, 24 recent trades, 96-step offline cap. Rankings of 501 actors by level, gold, and explicitly approximate development score (not combat power). Virtual market is separate from the hero's existing auction: no player purchases/sales through the new exchange yet; prices, fees and rewards unchanged. Main unchanged. Browser acceptance pending.
