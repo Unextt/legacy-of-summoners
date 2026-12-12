@@ -63,7 +63,20 @@ await p.locator('#ui21Active button[data-act="infoOpen:autoskills"]').click();as
 await p.evaluate(()=>{s.pets={};s.activePet=null;petSelected=null;render();});
 for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);if(id!=='shop')assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check(id);}
 assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
-await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),'combat');await check('combat');assert.deepEqual(errors,[]);
+await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),'combat');await check('combat');
+const combatSkin=await p.evaluate(()=>{
+ const sheet=document.getElementById('ui21-battle-skin').sheet,root=document.querySelector('.echo-combat.scene-pilot'),selector='.battle-title,.battle-progress,.combat,.battle-name,.battle-vital,.battle-timing,.combat-traits,.echo-casting,.battle-status-list,.battle-skill-bar,.battle-skill,.battle-actions,.battle-actions button';
+ const snapshot=()=>[root,...root.querySelectorAll(selector)].map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e),pseudo=getComputedStyle(e,'::after');return [r.x,r.y,r.width,r.height,c.animationName,c.animationDuration,c.transitionProperty,c.transitionDuration,pseudo.animationName,pseudo.animationDuration,pseudo.transitionDuration]});
+ const before=(()=>{sheet.disabled=true;return snapshot()})();sheet.disabled=false;const after=snapshot();
+ const art=getComputedStyle(root.querySelector('.battle-actions button')).backgroundImage.includes('assets/ui-a01/buttons.webp');
+ const barArt=getComputedStyle(root.querySelector('.battle-vital .bar')).backgroundImage.includes('assets/ui-a01/trough.webp');
+ const color=getComputedStyle(root).getPropertyValue('--ui21-combat-title').trim();
+ return {before,after,art,barArt,color};
+});assert.deepEqual(combatSkin.after,combatSkin.before,'battle geometry and animation/transition unchanged by skin');assert(combatSkin.art&&combatSkin.barArt&&combatSkin.color);
+const cooldown=await p.evaluate(()=>{const btn=document.querySelector('.echo-combat button[data-act="cast:bolt"]');if(!btn)return {present:false};const r=btn.getBoundingClientRect();const before=[r.x,r.y,r.width,r.height];s.fight.cd.bolt=2;render();const live=document.querySelector('.echo-combat button[data-act="cast:bolt"]'),n=live.getBoundingClientRect();return {present:true,same:live===btn,before,after:[n.x,n.y,n.width,n.height],cd:live.hasAttribute('data-cd'),disabled:live.disabled,overlay:getComputedStyle(live,'::after').backgroundImage};});
+assert(cooldown.present&&cooldown.same&&cooldown.cd&&cooldown.disabled);assert.deepEqual(cooldown.after,cooldown.before);assert(cooldown.overlay.includes('conic-gradient'));
+await check('combat-cooldown');
+assert.deepEqual(errors,[]);
 metrics.push({width,before,after,topSaved:before.top-after.top,bottomSaved:before.top+before.height-after.top-after.height});
 }finally{await ctx.close();}
 }fs.writeFileSync(out+'/'+engine+'-metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics));}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

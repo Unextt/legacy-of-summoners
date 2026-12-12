@@ -1188,6 +1188,41 @@ body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section
 body[data-ui21-section="skills"] .pm-panel summary{color:#d5c7e9}
 body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 @media(max-width:350px){.growth-pet-detail .ui21-pet-profile>.art{height:76px}.ui21-growth-nav button,.ui21-pet-subnav button{font-size:10px}.ui21-skill-summary small{font-size:10px}}
+</style><style id="ui21-battle-skin">
+/* UI.6 — painted combat chrome only. No dimensions, layout, transforms, animation or timing declarations. */
+body:not(.art-entry) .echo-combat.scene-pilot{--ui21-combat-edge:#80705a;--ui21-combat-title:#e6c992;--ui21-combat-name:#d9d3c7;border-color:var(--ui21-combat-edge);background-image:linear-gradient(145deg,#222932f2,#161d25ef),var(--ui21-panel-grain);background-repeat:no-repeat,repeat;background-size:100% 100%,96px 64px}
+body:not(.art-entry) .echo-combat.scene-pilot.combat-rare{--ui21-combat-edge:#7399c6;--ui21-combat-title:#afd3f6;--ui21-combat-name:#bedafa;background-image:linear-gradient(145deg,#26394cec,#19232cf2),var(--ui21-panel-grain)}
+body:not(.art-entry) .echo-combat.scene-pilot.combat-boss{--ui21-combat-edge:#b99860;--ui21-combat-title:#f2ce8b;--ui21-combat-name:#f3d9aa;background-image:linear-gradient(145deg,#3b3024ed,#1c2229f2),var(--ui21-panel-grain)}
+body:not(.art-entry) .echo-combat.scene-pilot:has(.rift-strip){--ui21-combat-edge:#9477b0;--ui21-combat-title:#d7b8fa;--ui21-combat-name:#ddc8f1;background-image:linear-gradient(145deg,#32263eeb,#191e29f2),var(--ui21-panel-grain)}
+body:not(.art-entry) .echo-combat.scene-pilot.arena-battle{--ui21-combat-edge:#9b625c;--ui21-combat-title:#edb5aa;--ui21-combat-name:#edd0c6;background-image:linear-gradient(145deg,#3a292ceb,#1a2028f2),var(--ui21-panel-grain)}
+.echo-combat.scene-pilot .battle-title h2{color:var(--ui21-combat-title,#e6c992);text-shadow:0 1px 2px #0b1017}
+.echo-combat.scene-pilot .battle-title>small,.echo-combat.scene-pilot .battle-progress{color:#d0d5df}
+.echo-combat.scene-pilot .battle-name{background-image:linear-gradient(0deg,#121922e8,#232b35eb),var(--ui21-panel-grain);background-size:100% 100%,96px 64px;background-repeat:no-repeat,repeat;border-color:#66563f}
+.echo-combat.scene-pilot .battle-hero .battle-name b{color:#e5e3d8}
+.echo-combat.scene-pilot .battle-enemy .battle-name b{color:var(--ui21-combat-name,#d9d3c7)}
+.echo-combat.scene-pilot :is(.battle-vital,.battle-timing,.battle-progress) .bar{background-color:#0f151c;background-image:var(--ui21-track-art);background-size:100% 100%;background-repeat:no-repeat}
+.echo-combat.scene-pilot .battle-vital .fill.hp{background-image:linear-gradient(180deg,#ef9691,#bd5354 45%,#883941)}
+.echo-combat.scene-pilot .battle-vital .fill.mp{background-image:linear-gradient(180deg,#a4c9f3,#598bbd 45%,#365a89)}
+.echo-combat.scene-pilot .battle-progress .fill.xp{background-image:linear-gradient(180deg,#ecd4a0,#b48e4c 45%,#816333)}
+.echo-combat.scene-pilot .battle-vital-label b{color:#f2eee6;text-shadow:0 1px 2px #000}
+.echo-combat.scene-pilot .battle-timing small{color:#d0d5df}
+.echo-combat.scene-pilot :is(.battle-skill,.battle-actions button){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat;border-color:#7b6a51}
+.echo-combat.scene-pilot .battle-skill.battle-auto-selected:not(:disabled){border-color:#8fbd94}
+.echo-combat.scene-pilot .echo-pet-skill:not(:disabled){border-color:#77a68a}
+.echo-combat.scene-pilot .battle-skill:disabled,.echo-combat.scene-pilot .battle-actions button:disabled{background-position:center 100%;border-color:#63666a}
+.echo-combat.scene-pilot .battle-actions button[data-act="potion"]:not(:disabled){background-position:center 25%;border-color:#b89a65}
+.echo-combat.scene-pilot .battle-actions button:is([data-act="retreat"],[data-act="riftQuit"]):not(:disabled){background-position:center 75%;border-color:#9c625c;color:#f5d0ca}
+.echo-combat.scene-pilot .battle-actions button:is(.selected,.primary):not(:disabled){background-position:center 50%;border-color:#b89a65}
+.echo-combat.scene-pilot .battle-mp{background-color:#101820ef;color:#f1e4c8}
+.echo-combat.scene-pilot .battle-status-icon{background-image:linear-gradient(145deg,#303e48,#19232c);border-color:#72694f}
+.echo-combat.scene-pilot .battle-cue-interrupt .battle-status-icon{background-image:linear-gradient(145deg,#314a37,#192d22);border-color:#76aa8a}
+.echo-combat.scene-pilot .battle-status-button[aria-pressed=true] .battle-status-icon{border-color:#d3b479}
+.echo-combat.scene-pilot .combat-traits b{color:#e5c992}
+.echo-combat.scene-pilot .battle-room-strip b{color:#e5c992}
+.echo-combat.scene-pilot .echo-casting.danger-alert{background-color:#45262b;color:#ffcac4}
+.echo-combat.scene-pilot .arena-replay-event{color:#f0d7a6}
+.echo-battle-journal>button,.echo-battle-menu .echo-actions>button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat;border-color:#7b6a51}
+.echo-battle-journal>button.selected,.echo-battle-menu .echo-actions>button.selected{background-position:center 50%}
 </style></head><body><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 const enemies=[
