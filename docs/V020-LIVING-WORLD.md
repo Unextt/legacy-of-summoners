@@ -26,3 +26,9 @@
 
 ## WORLD.1 DEV-2
 500 постоянных персонажей; первые 45 сохраняют ID, имя, профессию, поведение и накопленные счётчики при миграции schema 1 → 2. Новички добавляются без ретроактивной активности. 8 характеров и 8 привычек, разные окна активности и темп прогресса. 15-минутный шаг и предел 96 шагов сохранены. Нагрузочный тест 150/300/500/1000/2000, компактные числовые строки; чат и настоящие рыночные транзакции не входят в этот этап.
+
+## WORLD.1 DEV-2 acceptance
+CI 48902018163: engine, Chromium, WebKit all PASS; baseline b45649b27ce9c66ed23cfeb3dca6bab8766544a0. 500 players approved; main unchanged.
+
+## WORLD.2 DEV-1
+Local simulated chat, 45-second cadence, at most 48 records and 8 offline catch-up intervals; responses to recognized topics, no AI service, no network, no reward effects. Chat accessible outside combat via hunt and settings. Atomic save and rollback; disable switch. Browser acceptance pending.
