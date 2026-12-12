@@ -2025,15 +2025,15 @@ function getBattleCues(s){
  return Object.entries(battleCues.get(fight)||{}).filter(([,cue])=>cue.until>fight.elapsed);
 }
 
-function marketQuote(s,k){if(!Object.hasOwn(tradeGoods,k))return null;const idx=Object.keys(tradeGoods).indexOf(k),cycle=Math.floor(s.marketTime/MARKET_PERIOD),mix=((cycle%997)*37+idx*19)%31;const base=tradeGoods[k].base;return {price:Math.ceil(base*(.90+mix/100)),stock:Math.max(0,2+(cycle+idx)%4-(s.marketStock[k]||0)),seller:traders[(cycle+idx)%traders.length],cycle};}
-function marketBuy(s,k){const q=marketQuote(s,k);if(!safeTrade(s)||!q||!q.stock||s.gold<q.price)return false;s.gold-=q.price;s.marketStock[k]=(s.marketStock[k]||0)+1;changeGoods(s,k,1);return true;}
-function marketPost(s,k,rate=85){if(!safeTrade(s)||!Object.hasOwn(tradeGoods,k)||![70,85,100].includes(rate)||goodsCount(s,k)<1||s.listings.length>=8)return false;const price=Math.floor(tradeGoods[k].base*rate/100),fee=Math.max(1,Math.ceil(price*.05));if(s.gold<fee)return false;s.gold-=fee;changeGoods(s,k,-1);s.listings.push({id:s.listingSeq++,key:k,price,rate,due:s.marketTime+({70:30,85:75,100:180}[rate])});return true;}
-function marketCancel(s,id){if(!safeTrade(s)||!Number.isSafeInteger(id))return false;const i=s.listings.findIndex(a=>a.id===id);if(i<0)return false;const [a]=s.listings.splice(i,1);changeGoods(s,a.key,1);return true;}
+function marketQuote(s,k){if(!Object.hasOwn(tradeGoods,k))return null;const idx=Object.keys(tradeGoods).indexOf(k),cycle=Math.floor(s.marketTime/MARKET_PERIOD),mix=((cycle%997)*37+idx*19)%31;const base=tradeGoods[k].base;const q={price:Math.ceil(base*(.90+mix/100)),stock:Math.max(0,2+(cycle+idx)%4-(s.marketStock[k]||0)),seller:traders[(cycle+idx)%traders.length],cycle};return s.worldEconomy?.rows?WorldEconomy.heroQuote(s,idx,q,90+mix):q;}
+function marketBuy(s,k){const q=marketQuote(s,k);if(!safeTrade(s)||!q||!q.stock||s.gold<q.price)return false;if(s.worldEconomy?.rows){const next=WorldEconomy.heroBuy(s,q,k);if(!next)return false;s.worldEconomy=next;}s.gold-=q.price;s.marketStock[k]=(s.marketStock[k]||0)+1;changeGoods(s,k,1);return true;}
+function marketPost(s,k,rate=85){if(!safeTrade(s)||!Object.hasOwn(tradeGoods,k)||![70,85,100].includes(rate)||goodsCount(s,k)<1||s.listings.length>=8)return false;const price=Math.floor(tradeGoods[k].base*rate/100),fee=Math.max(1,Math.ceil(price*.05));if(s.gold<fee)return false;const l={id:s.listingSeq,key:k,price,rate,due:s.marketTime+({70:30,85:75,100:180}[rate])};if(s.worldEconomy?.rows){const next=WorldEconomy.reserve(s,l);if(!next)return false;s.worldEconomy=next;}s.gold-=fee;changeGoods(s,k,-1);s.listingSeq++;s.listings.push(l);return true;}
+function marketCancel(s,id){if(!safeTrade(s)||!Number.isSafeInteger(id))return false;const i=s.listings.findIndex(a=>a.id===id);if(i<0)return false;const [a]=s.listings.splice(i,1);s.worldEconomy=WorldEconomy.release(s.worldEconomy,a,false);changeGoods(s,a.key,1);return true;}
 function marketCollect(s){if(!safeTrade(s)||!s.marketIncome)return false;s.gold+=s.marketIncome;s.marketIncome=0;return true;}
 function soulExchange(s){if(!safeTrade(s)||s.souls<20)return false;s.souls-=20;s.gold+=40;return true;}
 function villageRest(s){if(!safeTrade(s)||s.village<=0||s.souls<10||(s.hp>=maxHp(s)&&s.mp>=maxMp(s)&&s.stamina>=100))return false;s.souls-=10;s.hp=maxHp(s);s.mp=maxMp(s);s.stamina=Math.min(100,s.stamina+25);return true;}
 const premium={stabilizer:{name:'Стабилизатор выносливости',price:3,duration:180},village:{name:'Пропуск в Скрытую деревню',price:6,duration:1800},lootBoost:{name:'Усилитель добычи',price:4,duration:180}};
-function marketTick(s,dt){const old=Math.floor(s.marketTime/MARKET_PERIOD);s.marketTime+=dt;if(Math.floor(s.marketTime/MARKET_PERIOD)!==old)s.marketStock={};if(s.listings.length){s.listings=s.listings.filter(a=>{if(a.due>s.marketTime)return true;const tax=Math.ceil(a.price*.05);s.marketIncome+=a.price-tax;note(s,'Аукцион: продано '+tradeGoods[a.key].name+' за '+(a.price-tax)+' золота после налога.');return false;});}}
+function marketTick(s,dt){const old=Math.floor(s.marketTime/MARKET_PERIOD);s.marketTime+=dt;if(Math.floor(s.marketTime/MARKET_PERIOD)!==old)s.marketStock={};if(s.listings.length){s.listings=s.listings.filter(a=>{if(a.due>s.marketTime)return true;const tax=Math.ceil(a.price*.05);s.worldEconomy=WorldEconomy.release(s.worldEconomy,a,true);s.marketIncome+=a.price-tax;note(s,'Аукцион: продано '+tradeGoods[a.key].name+' за '+(a.price-tax)+' золота после налога.');return false;});}}
 function economyTick(s,dt){marketTick(s,dt);for(const k of Object.keys(premium))s[k]=Math.max(0,s[k]-dt);if(!s.fight&&!s.run)s.stamina=Math.min(100,s.stamina+dt*(s.village>0?.4:.1));}
 function economyReward(s,e){const rested=s.stamina>=5;if(rested&&!s.stabilizer)s.stamina-=5;const mult=rested?1.2:1;s.souls+=Math.max(1,Math.ceil(e.lv/3))*(e.boss?3:1);return mult;}
 function validEconomy(s){const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),int=(v,m=1e12)=>Number.isSafeInteger(v)&&v>=0&&v<=m,num=(v,m)=>Number.isFinite(v)&&v>=0&&v<=m;if(!num(s.stamina,100)||!num(s.marketTime,1e12)||!int(s.souls)||!int(s.marketIncome)||!int(s.listingSeq)||s.listingSeq<1||!obj(s.marketStock)||!obj(s.warehouse)||!Array.isArray(s.listings)||s.listings.length>8)return false;for(const [k,a] of Object.entries(premium))if(!num(s[k],a.duration))return false;for(const [k,v] of Object.entries(s.marketStock)){if(!Object.hasOwn(tradeGoods,k)||!int(v,5)||v>2+(Math.floor(s.marketTime/MARKET_PERIOD)+Object.keys(tradeGoods).indexOf(k))%4)return false;}for(const [k,v] of Object.entries(s.warehouse))if(!Object.hasOwn(storageGoods,k)||!int(v,WAREHOUSE_LIMIT)||v<1)return false;if(warehouseUsed(s)>WAREHOUSE_LIMIT)return false;const ids=new Set();for(const a of s.listings){if(!obj(a)||!Object.hasOwn(tradeGoods,a.key)||!int(a.id)||a.id<1||a.id>=s.listingSeq||ids.has(a.id)||![70,85,100].includes(a.rate)||a.price!==Math.floor(tradeGoods[a.key].base*a.rate/100)||!num(a.due,1e12)||a.due<=s.marketTime||a.due>s.marketTime+180)return false;ids.add(a.id);}return true;}
@@ -2058,7 +2058,7 @@ function autoActions(s,rng){const f=s.farm, hp=s.hp/maxHp(s)*100;if(f.potionAt&&
 function filterDrop(s,id,e,f){if(!s.farm.enabled||!s.auto||!s.farm.sellLower||s.run||e.boss||f.tame)return false;const a=s.items[id],g=gearFor(id),current=equipped(s).find(k=>gearFor(k).slot===g.slot);if(!current||s.items[current].broken||g.dropOnly||rarityOf(a,g)>=1||g.lv>=gearFor(current).lv||g.rank>=gearFor(current).rank||a.affix!=='plain'||a.plus||a.grade!==1||a.stones.length)return false;if(sellGear(s,id)){note(s,'Фильтр добычи: продано '+g.name);return true;}return false;}
 function offlineHuntReason(s,id){if(!eligible(s,id))return 'Выбери доступного обычного противника';if(s.run)return 'Сначала выйди из подземелья';if(s.fight&&(s.fight.id!==id||s.fight.tame||s.fight.elite))return 'Сначала заверши текущий бой';if(s.hp<=0)return 'Восстанови здоровье';return farmStopReason(s);}
 function startOfflineHunt(s,id){const reason=offlineHuntReason(s,id);if(reason)return {ok:false,reason};if(!s.fight&&!start(s,id))return {ok:false,reason:'Не удалось начать бой'};s.farm={...s.farm,enabled:true,offline:true};s.auto=true;s.farmReason='';return {ok:true};}
-function checkpoint(s,now=Date.now()){if(!Number.isSafeInteger(now)||now<0)return false;s.livingWorld=LivingWorld.advance(s.livingWorld,now);s.worldChat=WorldChat.advance(s.worldChat,s.livingWorld,now);s.worldEconomy=WorldEconomy.advance(s.worldEconomy,s.livingWorld,now);s.offlineStamp=Math.max(s.offlineStamp??0,now);s.offlineTarget=Rifts.active(s)&&s.rifts.offline&&s.rifts.auto?':rift':s.farm.offline&&farmActive(s)?s.fight.id:null;return true;}
+function checkpoint(s,now=Date.now()){if(!Number.isSafeInteger(now)||now<0)return false;s.livingWorld=LivingWorld.advance(s.livingWorld,now);s.worldChat=WorldChat.advance(s.worldChat,s.livingWorld,now);const prevEconomy=s.worldEconomy;s.worldEconomy=WorldEconomy.advance(prevEconomy,s.livingWorld,now);const linked=WorldEconomy.linkChat(s.worldEconomy,prevEconomy,s.worldChat,s.livingWorld,now);s.worldEconomy=linked.economy;s.worldChat=linked.chat;s.offlineStamp=Math.max(s.offlineStamp??0,now);s.offlineTarget=Rifts.active(s)&&s.rifts.offline&&s.rifts.auto?':rift':s.farm.offline&&farmActive(s)?s.fight.id:null;return true;}
 function xpTotal(s){let sum=s.xp;for(let i=1;i<s.lv;i++)sum+=need({lv:i});return sum;}
 function settleOffline(s,now=Date.now(),rng=Math.random){if(!Number.isSafeInteger(now)||s.offlineStamp===null||now<s.offlineStamp)return null;const elapsed=Math.floor((now-s.offlineStamp)/1000);if(elapsed<1)return null;const target=s.offlineTarget,seconds=Math.min(elapsed,OFFLINE_LIMIT),tradeSeconds=Math.min(elapsed,TRADE_OFFLINE_LIMIT),farmId=s.petFarm,oldPet=s.pets[farmId],oldPetLv=oldPet?.lv||0,oldPetXp=oldPet?.xp||0;const readyBefore=new Set(Object.keys(quests).filter(id=>City.ready(s,id)));const echoBefore={...s.echo.received};const before={kills:s.kills,gold:s.gold,jp:s.jp,xp:xpTotal(s),lv:s.lv,crystals:s.crystals,souls:s.souls,potions:s.potions,income:s.marketIncome,listed:s.listings.length,gear:s.owned.length,cards:Object.values(s.cards).reduce((a,b)=>a+b,0)};
 s.offlineStamp=now;s.offlineTarget=null;s.auto=false;
@@ -3124,22 +3124,73 @@ const WorldChat=(()=>{
  return Object.freeze({SCHEMA,STEP,LIMIT,CATCHUP,MAX_TEXT,COOLDOWN,dialogueCount:scriptList.length,dialogueLines:scriptList.reduce((n,s)=>n+s.lines.length,0),conflictCount:scriptList.filter(s=>s.conflict).length,blank,restore,advance,toggle,send,messages});
 })();
 
-/* WORLD.3 DEV-1: isolated clearing market. No changes to hero's existing auction. */
+/* WORLD.3 DEV-2: shared exchange, reserved virtual buyers, bounded prices. */
 const WorldEconomy=(()=>{
- const SCHEMA=1, STEP=LivingWorld.SLOT, CATCHUP=96, HISTORY=24, DEALS=24, CAP=1000000000;
+ const SCHEMA=2, STEP=LivingWorld.SLOT, CATCHUP=96, HISTORY=24, DEALS=24, CAP=1000000000;
  const keys=Object.keys(tradeGoods),base=keys.map(k=>tradeGoods[k].base),N=keys.length;
  const int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
  const mix=n=>{n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0;};
  const roll=(seed,slot,i,salt)=>mix(seed^mix(slot>>>0)^mix(Math.floor(slot/4294967296))^Math.imul(i+1,0x9e3779b1)^salt);
- const blank=()=>({schema:SCHEMA,cursor:null,rows:null,prices:base.map(()=>100),volume:base.map(()=>0),history:[]});
+ const blank=()=>({schema:SCHEMA,cursor:null,rows:null,prices:base.map(()=>100),volume:base.map(()=>0),history:[],reservations:[],pending:null,heroBuys:0,heroSales:0,noticeSlot:null});
  const initial=w=>LivingWorld.players(w).map((p,i)=>[100+p.level*25+roll(w.seed,0,i,37)%500,0,0,...keys.map((_,j)=>1+roll(w.seed,j,i,92)%6)]);
- function restore(raw,w){
+ function restore(raw,w,listings=[]){
   if(raw===undefined)return blank();
-  if(!raw||raw.schema!==SCHEMA||!Array.isArray(raw.prices)||raw.prices.length!==N||raw.prices.some(x=>!int(x,90,120))||!Array.isArray(raw.volume)||raw.volume.length!==N||raw.volume.some(x=>!int(x,0,CAP))||!Array.isArray(raw.history)||raw.history.length>HISTORY)return null;
-  if(raw.cursor===null){if(raw.rows!==null||raw.history.length||raw.volume.some(Boolean)||raw.prices.some(x=>x!==100))return null;return blank();}
+  if(!raw||![1,SCHEMA].includes(raw.schema)||!Array.isArray(raw.prices)||raw.prices.length!==N||raw.prices.some(x=>!int(x,90,120))||!Array.isArray(raw.volume)||raw.volume.length!==N||raw.volume.some(x=>!int(x,0,CAP))||!Array.isArray(raw.history)||raw.history.length>HISTORY)return null;
+  if(raw.cursor===null){if(raw.rows!==null||raw.history.length||raw.volume.some(Boolean)||raw.prices.some(x=>x!==100)||raw.schema===SCHEMA&&(!Array.isArray(raw.reservations)||raw.reservations.length||raw.pending!==null||raw.heroBuys!==0||raw.heroSales!==0||raw.noticeSlot!==null))return null;return blank();}
   if(!int(raw.cursor,0,Math.floor(Number.MAX_SAFE_INTEGER/STEP))||w.cursor===null||raw.cursor>w.cursor||!Array.isArray(raw.rows)||raw.rows.length!==w.count||raw.rows.some(r=>!Array.isArray(r)||r.length!==N+3||r.some(x=>!int(x,0,CAP))))return null;
-  let last=-1;for(const h of raw.history){if(!Array.isArray(h)||h.length!==6||!int(h[0],last<0?0:last,raw.cursor)||!int(h[1],0,N-1)||!int(h[2],0,w.count-1)||!int(h[3],0,w.count-1)||h[2]===h[3]||!int(h[4],Math.ceil(base[h[1]]*.9),Math.ceil(base[h[1]]*1.2))||h[5]!==1)return null;last=h[0];}
-  return {schema:SCHEMA,cursor:raw.cursor,rows:raw.rows.map(r=>r.slice()),prices:raw.prices.slice(),volume:raw.volume.slice(),history:raw.history.map(h=>h.slice())};
+  let last=-1;for(const h of raw.history){if(!Array.isArray(h)||h.length!==6||!int(h[0],last<0?0:last,raw.cursor)||!int(h[1],0,N-1)||!int(h[2],raw.schema===1?0:-1,w.count-1)||!int(h[3],raw.schema===1?0:-1,w.count-1)||h[2]===h[3]||!int(h[4],h[2]===-1?Math.floor(base[h[1]]*.7):Math.ceil(base[h[1]]*.9),Math.ceil(base[h[1]]*1.2))||h[5]!==1)return null;last=h[0];}
+  const reservations=raw.schema===1?[]:raw.reservations,pending=raw.schema===1?null:raw.pending,heroBuys=raw.schema===1?0:raw.heroBuys,heroSales=raw.schema===1?0:raw.heroSales,noticeSlot=raw.schema===1?null:raw.noticeSlot;
+  if(!Array.isArray(reservations)||reservations.length>8||!int(heroBuys,0,CAP)||!int(heroSales,0,CAP)||!(noticeSlot===null||int(noticeSlot,0,Math.floor(Number.MAX_SAFE_INTEGER/WorldChat.STEP))))return null;
+  const ids=new Set(),holds=new Map();
+  for(const a of reservations){if(!Array.isArray(a)||a.length!==4||!int(a[0],1,1e12)||ids.has(a[0])||!int(a[1],0,w.count-1)||!int(a[2],0,N-1)||!int(a[3],1,base[a[2]]))return null;const l=listings.find(x=>x.id===a[0]);if(!l||l.key!==keys[a[2]]||l.price!==a[3])return null;ids.add(a[0]);const hold=holds.get(a[1])||[0,...base.map(()=>0)];hold[0]+=a[3];hold[a[2]+1]++;holds.set(a[1],hold);}
+  for(const [i,h] of holds){if(raw.rows[i][0]+h[0]>CAP||keys.some((_,j)=>raw.rows[i][j+3]+h[j+1]>CAP))return null;}
+  if(pending!==null&&(!Array.isArray(pending)||pending.length!==4||!['buy','sale'].includes(pending[0])||!int(pending[1],0,N-1)||!int(pending[2],0,w.count-1)||!int(pending[3],Math.floor(base[pending[1]]*.7),Math.ceil(base[pending[1]]*1.2))))return null;
+  return {schema:SCHEMA,cursor:raw.cursor,rows:raw.rows.map(r=>r.slice()),prices:raw.prices.slice(),volume:raw.volume.slice(),history:raw.history.map(h=>h.slice()),reservations:reservations.map(a=>a.slice()),pending:pending?.slice()||null,heroBuys,heroSales,noticeSlot};
+ }
+ function reserved(e,i,j=null){return e.reservations.reduce((n,a)=>n+(a[1]===i?(j===null?a[3]:a[2]===j?1:0):0),0);}
+ const rosterCache=new WeakMap();
+ function roster(w){let p=rosterCache.get(w);if(!p){p=LivingWorld.players(w);rosterCache.set(w,p);}return p;}
+ function heroQuote(s,j,q,legacyIndex){
+  const e=s.worldEconomy,w=s.livingWorld,price=Math.ceil(base[j]*(3*legacyIndex+e.prices[j])/400),players=roster(w);
+  const pool=e.rows.map((r,i)=>i).filter(i=>e.rows[i][j+3]>0&&e.rows[i][0]+reserved(e,i)<=CAP-price);
+  if(!pool.length)return {...q,price,stock:0,seller:'Нет предложений',sellerId:null};
+  const i=pool[roll(w.seed,q.cycle,j,103+(s.marketStock[keys[j]]||0))%pool.length],supply=pool.reduce((n,i)=>n+e.rows[i][j+3],0);
+  return {...q,price,stock:Math.min(q.stock,supply),seller:players[i].name,sellerId:players[i].id};
+ }
+ function record(e,rows,j,seller,buyer,price,pending){
+  const volume=e.volume.slice();volume[j]=Math.min(CAP,volume[j]+1);
+  return {...e,rows,volume,history:[...e.history,[e.cursor,j,seller,buyer,price,1]].slice(-HISTORY),pending,heroBuys:Math.min(CAP,e.heroBuys+(buyer===-1?1:0)),heroSales:Math.min(CAP,e.heroSales+(seller===-1?1:0))};
+ }
+ function heroBuy(s,q,k){
+  const e=s.worldEconomy,j=keys.indexOf(k),i=roster(s.livingWorld).findIndex(p=>p.id===q.sellerId);
+  if(i<0||j<0||!e.rows[i][j+3]||e.rows[i][0]+reserved(e,i)>CAP-q.price)return null;
+  const rows=e.rows.slice(),r=rows[i]=rows[i].slice();r[0]+=q.price;r[j+3]--;r[2]=Math.min(CAP,r[2]+1);
+  return record(e,rows,j,i,-1,q.price,['buy',j,i,q.price]);
+ }
+ function reserve(s,l){
+  const e=s.worldEconomy,j=keys.indexOf(l.key),pool=e.rows.map((r,i)=>i).filter(i=>e.rows[i][0]>=l.price&&e.rows[i][j+3]+reserved(e,i,j)<CAP);
+  if(!pool.length)return null;
+  const i=pool[roll(s.livingWorld.seed,e.cursor,l.id,0x71a1)%pool.length],rows=e.rows.slice(),r=rows[i]=rows[i].slice();r[0]-=l.price;
+  return {...e,rows,reservations:[...e.reservations,[l.id,i,j,l.price]]};
+ }
+ function release(e,l,sold){
+  if(!e?.rows)return e;
+  const a=e.reservations.find(x=>x[0]===l.id);if(!a)return e;
+  const [,i,j,price]=a,rows=e.rows.slice(),r=rows[i]=rows[i].slice(),next={...e,reservations:e.reservations.filter(x=>x[0]!==l.id)};
+  if(!sold){r[0]+=price;return {...next,rows};}
+  r[j+3]++;r[1]=Math.min(CAP,r[1]+1);return record(next,rows,j,-1,i,price,['sale',j,i,price]);
+ }
+ function linkChat(e,previous,c,w,now){
+  const slot=Math.floor(now/WorldChat.STEP),event=e.pending,changed=e.cursor!==previous.cursor&&e.history.length>0&&e.volume.some((v,i)=>v!==previous.volume[i]);
+  if(!event&&!changed)return {economy:e,chat:c};
+  let next={...e,pending:null};if(!c.enabled||c.cursor===null||slot<c.cursor||slot===e.noticeSlot||now<(c.rows.at(-1)?.[0]??0))return {economy:next,chat:c};
+  const h=e.history.at(-1),j=event?event[1]:h[1],i=event?event[2]:h[2],price=event?event[3]:h[4];if(i<0)return {economy:next,chat:c};
+  const name=tradeGoods[keys[j]].name;
+  let msg=event?(event[0]==='buy'?'Продажа герою: ':'Покупка у героя: ')+name+' за '+price+' золота.':'На бирже сделка: '+name+' за '+price+' золота.';
+  if(!event&&e.cursor%4===0){const leader=e.rows.reduce((best,r,k)=>r[2]>e.rows[best][2]?k:best,0);msg='Лидер продаж на бирже: '+roster(w)[leader].name+' ('+e.rows[leader][2]+' сделок).';}
+  if(c.rows.some(r=>r[1]>=0&&r[2]===msg))return {economy:next,chat:c};
+  next={...next,noticeSlot:slot};
+  return {economy:next,chat:{...c,rows:[...c.rows,[now,i,msg,'market']].slice(-WorldChat.LIMIT)}};
  }
  function advance(e,w,now){
   if(!int(now,0,Number.MAX_SAFE_INTEGER)||!w||w.cursor===null)return e;
@@ -3153,8 +3204,8 @@ const WorldEconomy=(()=>{
     // Merchant profiles place more orders. Others participate intermittently.
     if(v%100>=(p.habit==='merchant'?50:p.habit==='collector'?34:18))continue;
     const price=Math.ceil(base[j]*prices[j]/100);
-    if((v>>>8)%2===0){if(r[0]>=price&&r[j+3]<CAP)buyers[j].push(i);}
-    else if(r[j+3]>0&&r[0]<=CAP-price)sellers[j].push(i);
+    if((v>>>8)%2===0){if(r[0]>=price&&r[j+3]+reserved(e,i,j)<CAP)buyers[j].push(i);}
+    else if(r[j+3]>0&&r[0]+reserved(e,i)<=CAP-price)sellers[j].push(i);
    }
    for(let j=0;j<N;j++){
     const b=buyers[j],a=sellers[j],pressure=Math.max(-3,Math.min(3,b.length-a.length));
@@ -3162,7 +3213,7 @@ const WorldEconomy=(()=>{
     const price=Math.ceil(base[j]*prices[j]/100),count=Math.min(b.length,a.length,DEALS);
     for(let n=0;n<count;n++){
      const bi=b[(n+roll(w.seed,t,j,63)%b.length)%b.length],si=a[(n+roll(w.seed,t,j,71)%a.length)%a.length],br=rows[bi],sr=rows[si];
-     if(bi===si||br[0]<price||sr[0]>CAP-price||!sr[j+3]||br[j+3]>=CAP)continue;
+     if(bi===si||br[0]<price||sr[0]+reserved(e,si)>CAP-price||!sr[j+3]||br[j+3]+reserved(e,bi,j)>=CAP)continue;
      br[0]-=price;sr[0]+=price;br[j+3]++;sr[j+3]--;br[1]=Math.min(CAP,br[1]+1);sr[2]=Math.min(CAP,sr[2]+1);volume[j]=Math.min(CAP,volume[j]+1);
      history.push([t,j,si,bi,price,1]);if(history.length>HISTORY)history.shift();
     }
@@ -3179,7 +3230,7 @@ const WorldEconomy=(()=>{
    return {key,name:tradeGoods[key].name,price,index:e.prices[j],volume:e.volume[j],offers:ordered.map(({id,name,quantity})=>({id,name,quantity}))};
   });
   const actors=roster.map((p,i)=>({...p,gold:rows[i][0],buys:rows[i][1],sales:rows[i][2],score:p.level*100+p.progress*4+Math.min(1000,p.training+p.dungeons)}));
-  const history=e.history.map(([slot,j,si,bi,price,quantity])=>({time:slot*STEP,key:keys[j],name:tradeGoods[keys[j]].name,seller:roster[si].name,buyer:roster[bi].name,price,quantity}));
+  const history=e.history.map(([slot,j,si,bi,price,quantity])=>({time:slot*STEP,key:keys[j],name:tradeGoods[keys[j]].name,seller:si===-1?'Герой':roster[si].name,buyer:bi===-1?'Герой':roster[bi].name,price,quantity}));
   const data={quotes,actors,history,total: e.volume.reduce((a,b)=>a+b,0),online:roster.filter(p=>p.online).length};
   cache.set(e,{world:w,data});return data;
  }
@@ -3187,11 +3238,11 @@ const WorldEconomy=(()=>{
   const actors=snapshot(e,w).actors.map(p=>({id:p.id,name:p.name,level:p.level,progress:p.progress,gold:p.gold,score:p.score,buys:p.buys,sales:p.sales,virtual:true}));
   // Progress score is a comparison index, not combat power. Hero uses actual level and XP fraction.
   const progress=hero.lv>=MAX_LEVEL?0:Math.min(11,Math.floor(12*hero.xp/Math.max(1,need(hero))));
-  const entry={id:'hero',name:hero.name,level:hero.lv,progress,gold:hero.gold,score:hero.lv*100+progress*4,buys:0,sales:0,virtual:false};
+  const entry={id:'hero',name:hero.name,level:hero.lv,progress,gold:hero.gold,score:hero.lv*100+progress*4,buys:e.heroBuys,sales:e.heroSales,virtual:false};
   const field=mode==='gold'?'gold':mode==='activity'?'score':'level';
   return [...actors,entry].sort((a,b)=>b[field]-a[field]||(field==='level'?b.progress-a.progress:0)||(a.id<b.id?-1:a.id>b.id?1:0)).map((a,i)=>({...a,rank:i+1}));
  }
- return Object.freeze({SCHEMA,STEP,CATCHUP,HISTORY,blank,restore,advance,snapshot,rankings});
+ return Object.freeze({SCHEMA,STEP,CATCHUP,HISTORY,blank,restore,advance,snapshot,rankings,heroQuote,heroBuy,reserve,release,linkChat});
 })();
 
 function fresh(name,r='shadow'){if(!Object.hasOwn(races,r))r='shadow';const s={version:9,rifts:Rifts.blank(),echo:Echo.blank(),cityStory:City.blank(),professionMastery:{},growthMastery:{},combatAuto:combatAutoDefault(),encounterMeta:encounterDefaults(),rewardMeta:rewardMetaDefault(),guildBoard:{},buyerOrders:{},...farmDefaults(),legacyProgress:false,itemSeq:1,...economyDefaults(),questState:{},clears:{},keys:keyDefaults(),bossCards:[],bossCard:null,bossCollection:BossCollection.blank(),run:null,race:r,path:null,spec:null,jlv:1,over:0,name:String(name).trim().slice(0,20)||'Странник',lv:1,xp:0,jp:0,gold:30,crystals:0,hp:100,mp:65,potions:3,cubes:0,weapon:'twig',armor:null,owned:['twig'],items:{twig:{...blankItem(),rarity:0,mastery:{}}},extraGear:{head:null,feet:null,ring:null,belt:null},up:0,armorCubes:0,ancient:0,powder:0,restore:0,skillCubes:0,ruby:0,sapphire:0,amber:0,...extraStoneDefaults(),skillCards:Object.fromEntries(Object.keys(skills).map(k=>[k,[0,0,0,0,0]])),skillEquipped:{},skill:{...Object.fromEntries(Object.keys(skills).map(k=>[k,0])),bolt:1},cards:{...Object.fromEntries(Object.keys(pets).map(k=>[k,0])),wolf:1},pets:{},activePet:null,petMode:'auto',petSeq:1,petBelt:[],petFarm:null,petPowder:0,mirror:0,tamingRank:0,kills:0,bosses:[],zone:0,boost:0,auto:false,fight:null,log:['Ты вступил на путь призывателя.'],last:Date.now()};s.hp=maxHp(s);s.mp=maxMp(s);City.unlock(s);s.livingWorld=LivingWorld.blank(s.name,s.race);s.worldChat=WorldChat.blank();s.worldEconomy=WorldEconomy.blank();return s;}
@@ -3390,7 +3441,7 @@ base.bossCollection=BossCollection.restore(x.version<6?undefined:x.bossCollectio
 for(const [id,a] of Object.entries(base.questState)){if(!Object.hasOwn(quests,id)||!obj(a)||!['active','claimed'].includes(a.status)||!nonneg(a.progress,quests[id].need)||a.status==='claimed'&&a.progress!==quests[id].need)return null;}
 for(const [id,n] of Object.entries(base.clears))if(!Object.hasOwn(dungeons,id)||!nonneg(n)||!n)return null;
 if(x.version<7)Object.assign(base,economyDefaults());if(!validEconomy(base)||!validFarm(base))return null;
-base.combatAuto=combatAutoLoad(base,x.combatAuto);base.echo=Echo.restore(base,x.echo);base.cityStory=City.restore(x.cityStory);if(!base.echo||!base.cityStory)return null;City.migrate(base,x.cityStory===undefined);base.rifts=Rifts.restore(x.rifts);if(!base.rifts)return null;base.livingWorld=LivingWorld.restore(x.livingWorld,base.name,base.race);if(!base.livingWorld)return null;base.worldChat=WorldChat.restore(x.worldChat,base.livingWorld);if(!base.worldChat)return null;base.worldEconomy=WorldEconomy.restore(x.worldEconomy,base.livingWorld);if(!base.worldEconomy)return null;
+base.combatAuto=combatAutoLoad(base,x.combatAuto);base.echo=Echo.restore(base,x.echo);base.cityStory=City.restore(x.cityStory);if(!base.echo||!base.cityStory)return null;City.migrate(base,x.cityStory===undefined);base.rifts=Rifts.restore(x.rifts);if(!base.rifts)return null;base.livingWorld=LivingWorld.restore(x.livingWorld,base.name,base.race);if(!base.livingWorld)return null;base.worldChat=WorldChat.restore(x.worldChat,base.livingWorld);if(!base.worldChat)return null;base.worldEconomy=WorldEconomy.restore(x.worldEconomy,base.livingWorld,base.listings);if(!base.worldEconomy)return null;
 base.run=null;base.up=base.items[base.weapon].plus;base.fight=null;base.auto=false;
 base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
 if(!Rifts.resume(base,x.run,x.fight)||base.offlineTarget===':rift'&&!Rifts.active(base))return null;
@@ -3466,7 +3517,7 @@ function commit(G,storage,raw,now,{replace=false,legacyCopy=false}={}){
  const state=q.state;state.offlineTarget=null;
  // Old elapsed time is never simulated by the new rules; settle legacy hunts before migration.
  // Preserve a future checkpoint rather than rewinding time after clock changes.
- state.offlineStamp=Math.max(now,state.offlineStamp??0);state.livingWorld=G.LivingWorld.advance(state.livingWorld,now);state.worldChat=G.WorldChat.advance(state.worldChat,state.livingWorld,now);state.worldEconomy=G.WorldEconomy.advance(state.worldEconomy,state.livingWorld,now);
+ state.offlineStamp=Math.max(now,state.offlineStamp??0);state.livingWorld=G.LivingWorld.advance(state.livingWorld,now);state.worldChat=G.WorldChat.advance(state.worldChat,state.livingWorld,now);const prevEconomy=state.worldEconomy;state.worldEconomy=G.WorldEconomy.advance(prevEconomy,state.livingWorld,now);const linked=G.WorldEconomy.linkChat(state.worldEconomy,prevEconomy,state.worldChat,state.livingWorld,now);state.worldEconomy=linked.economy;state.worldChat=linked.chat;
  const bytes=JSON.stringify(state);if(!G.load(bytes))return {ok:false,reason:'invalid'};
  if(previous!==null){storage.setItem(BACKUP,previous);if(storage.getItem(BACKUP)!==previous)return {ok:false,reason:'storage'};}
  // localStorage setItem is atomic on quota failure. The original key is never written.
