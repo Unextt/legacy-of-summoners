@@ -45,6 +45,7 @@ async function run(){
     const logo=page.locator('.race-entry .menu-emblem');await logo.waitFor();assert(await logo.evaluate(async im=>{await im.decode();return im.naturalWidth===384&&im.naturalHeight===384;}));
     assert.equal(await page.locator('.race-card .race-art img').count(),3);
     await decode(page,'.race-card .race-art img');
+    const raceSymbols=await page.locator('.race-card .race-art img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src')));assert(raceSymbols.every(src=>src.startsWith('data:image/svg+xml'))&&new Set(raceSymbols).size===3,'race symbols must not revert to portraits');
     for(const k of ['shadow','dawn','wild']){
       await page.locator('.race-card[data-race="'+k+'"] .race-card-body').click();
       assert(await page.locator('input[name="race"][value="'+k+'"]').isChecked());
