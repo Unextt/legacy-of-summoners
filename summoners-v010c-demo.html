@@ -1223,6 +1223,78 @@ body:not(.art-entry) .echo-combat.scene-pilot.arena-battle{--ui21-combat-edge:#9
 .echo-combat.scene-pilot .arena-replay-event{color:#f0d7a6}
 .echo-battle-journal>button,.echo-battle-menu .echo-actions>button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat;border-color:#7b6a51}
 .echo-battle-journal>button.selected,.echo-battle-menu .echo-actions>button.selected{background-position:center 50%}
+</style><style id="ui21-world-skin">
+/* UI.7 — world catalogue, city, boss collection and Rift presentation; noncombat only. */
+body[data-ui21-section="field"] .hunt-banner{min-height:84px;padding:7px;margin-bottom:5px;border-radius:7px;gap:5px}
+body[data-ui21-section="field"] .hunt-banner h2{font-size:17px;margin-bottom:3px}
+body[data-ui21-section="field"] .hunt-banner small{font-size:11px;line-height:1.25}
+body[data-ui21-section="field"] .hunt-guild{min-height:44px;min-width:44px}
+body[data-ui21-section="field"] .world-enemies{gap:4px}
+body[data-ui21-section="field"] .world-enemy{background-image:linear-gradient(180deg,#2c333dc9,#171d25e8),var(--ui21-panel-grain);background-size:100% 100%,96px 64px;border-color:#665a49}
+body[data-ui21-section="field"] .world-enemy.world-chosen{border-color:#d0ad70;box-shadow:inset 0 0 0 1px #d0ad7050}
+body[data-ui21-section="field"] .world-enemy.world-boss{border-color:#a88c57}
+body[data-ui21-section="field"] .world-target[data-target="boss"]{border-color:#b99a65;background-color:#27241f}
+body[data-ui21-section="field"] .world-target[data-target="tame"]{border-color:#527563}
+body[data-ui21-section="field"] .world-target-head>small{color:#d9c8a9}
+body[data-ui21-section="field"] .world-target[data-target="boss"] .world-target-head>small{color:#f2ce8b}
+body[data-ui21-section="field"] .world-target[data-target="tame"] .world-target-head>small{color:#b4d7b9}
+.ui21-world-rewards,.ui21-world-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:5px 0}
+.ui21-world-rewards>span,.ui21-world-summary>span{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:4px 2px;background:#141a22;border:1px solid #554b3c;border-radius:5px;text-align:center;overflow-wrap:anywhere}
+.ui21-world-rewards b,.ui21-world-summary b{font-size:13px;font-variant-numeric:tabular-nums;color:#e3c18a}
+.ui21-world-rewards small,.ui21-world-summary small{font-size:10px;line-height:1.25;color:#bdc5cf}
+body[data-ui21-section="field"] .world-loot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 4px;padding:4px;background:#141a22;border-radius:4px}
+body[data-ui21-section="field"] .world-loot span{overflow-wrap:anywhere;min-width:0}
+body[data-ui21-section="field"] .world-target-actions button:not(.primary):not(:disabled),body[data-ui21-section="field"] .world-controls button:not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="field"] .world-controls button.selected:not(:disabled){background-position:center 50%}
+.world-map-summary{border:1px solid #756248;border-radius:7px;padding:6px;background:#171e26}
+.world-map-summary .world-map-preview{padding:6px;border-radius:5px;background:linear-gradient(90deg,#202831e8,#141b23d9),var(--ui21-panel-grain)}
+.world-map-grid .world-map-node.world-open{border-color:#756248}
+.world-map-grid .world-map-node.world-here,.world-map-grid .world-map-node.world-chosen{border-color:#d0ad70}
+.world-map-grid .world-map-node.world-locked{border-color:#46515b}
+body[data-ui21-section="city"] .city-hub{border-color:#906b48}
+body[data-ui21-section="city"] .city-header{min-height:88px;padding:8px;border-radius:7px}
+body[data-ui21-section="city"] .city-header h2{font-size:18px;overflow-wrap:anywhere}
+body[data-ui21-section="city"] .city-header>div{min-width:0}
+body[data-ui21-section="city"] .city-controls{gap:5px}
+body[data-ui21-section="city"] .city-controls select,body[data-ui21-section="city"] .city-filters select{min-height:44px}
+body[data-ui21-section="city"] .city-standing{padding:4px 5px;border:1px solid #67563e;border-radius:5px;background:#171e26}
+body[data-ui21-section="city"] .city-tabs button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="city"] .city-tabs button.selected{background-position:center 50%;border-color:#b89a65}
+body[data-ui21-section="city"] .city-task{border-color:#64543e;background-image:linear-gradient(145deg,#292b2e,#171d25)}
+body[data-ui21-section="city"] .city-task:has(.world-ready){border-color:#638167}
+body[data-ui21-section="city"] .city-section h3{color:#e5c992}
+body[data-ui21-section="boss"] .boss-catalog{border-color:#82755a}
+.ui21-boss-feature{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;padding:5px;border:1px solid #756248;border-radius:6px;background:linear-gradient(120deg,#302a22,#171d25)}
+.ui21-boss-feature>div{min-width:0;overflow-wrap:anywhere}
+.ui21-boss-feature small,.ui21-boss-feature b{display:block;line-height:1.3}
+.ui21-boss-feature b{color:#e6c992;font-size:13px}
+.ui21-boss-feature .art{width:37px;height:55px;object-fit:contain;margin:0}
+body[data-ui21-section="boss"] .boss-collection-head{padding:5px;border:1px solid #62543e;border-radius:5px;background:#141a22}
+body[data-ui21-section="boss"] .boss-totals>div{border-color:#504737}
+body[data-ui21-section="boss"] .boss-filters{padding:2px;background:#131820;border:1px solid #46443c;border-radius:6px}
+body[data-ui21-section="boss"] .boss-filters button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="boss"] .boss-filters button.selected{background-position:center 50%;border-color:#b89a65}
+body[data-ui21-section="boss"] .boss-grid{gap:5px}
+body[data-ui21-section="boss"] .boss-grid .boss-tile{background-image:linear-gradient(145deg,#302b26e8,#151b23e8),var(--ui21-panel-grain);background-size:100% 100%,96px 64px}
+body[data-ui21-section="boss"] .boss-grid .boss-tile.missing{background-image:linear-gradient(145deg,#252c34,#151b23)}
+body[data-ui21-section="boss"] .boss-tile-art{width:clamp(62px,20vw,86px);height:auto;aspect-ratio:2/3}
+body[data-ui21-section="boss"] .boss-tile-level{right:0}
+body[data-ui21-section="boss"] .boss-tile-rank{min-height:14px}
+body[data-ui21-section="rifts"] .rift-panel{border-color:#78658e}
+.ui21-rift-cover{min-height:86px;padding:8px;border:1px solid #8a72a3;border-radius:7px;display:grid;align-content:end;background:linear-gradient(90deg,#171323ed,#2419308c),url("assets/battle-scene/backgrounds/dungeon/crypt.webp") center/cover}
+.ui21-rift-cover h2{font-size:18px;color:#e2cdf6;margin:0;overflow-wrap:anywhere}
+.ui21-rift-cover small{font-size:11px;color:#d9cbe8}
+body[data-ui21-section="rifts"] .ui21-world-summary>span{border-color:#60506f;background:#1e1a2a}
+body[data-ui21-section="rifts"] .ui21-world-summary b{color:#d9bdf3}
+body[data-ui21-section="rifts"] .rift-filters select{min-height:44px}
+body[data-ui21-section="rifts"] .rift-grid .rift-stone{background-image:linear-gradient(135deg,#30283b,#1a1b27);border-color:#675776}
+body[data-ui21-section="rifts"] .rift-grid .rift-stone.selected{border-color:#bc9fd7;box-shadow:inset 0 0 0 1px #bc9fd740}
+body[data-ui21-section="rifts"] .rift-detail{border-color:#78658e;background-image:linear-gradient(145deg,#2e2539,#1d202a)}
+body[data-ui21-section="rifts"] .rift-detail .ui21-rift-detail-title{padding:5px;border:1px solid #6b587c;border-radius:5px;background:#1c1928}
+body[data-ui21-section="rifts"] .rift-detail .ui21-rift-detail-title h3{color:#e2cdf6}
+body[data-ui21-section="rifts"] .rift-actions button:not(.primary):not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="rifts"] .rift-actions button.selected:not(:disabled){background-position:center 50%}
+@media(max-width:350px){.ui21-world-summary small,.ui21-world-rewards small{font-size:10px}.ui21-rift-cover h2{font-size:16px}}
 </style></head><body><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 const enemies=[
@@ -4222,7 +4294,7 @@ function catalogMove(key,dir){const expected={equipment:'shop',marketSell:'marke
 
 function worldMapView(){const i=Number.isInteger(mapSelected)&&G.zones[mapSelected]?mapSelected:s.zone,z=G.zones[i],open=G.openZone(s,i),es=worldEnemies(i),boss=es.find(e=>e.boss),done=boss&&s.bosses.includes(boss.id),ds=Object.entries(G.dungeons).filter(([,d])=>d.zone===i),count=G.zones.filter((_,k)=>G.openZone(s,k)).length;return '<div class="world-map-summary"><div class="world-map-preview">'+regionArt(i)+'<div><h3>'+esc(z.name)+'</h3><small>'+esc(G.cities[i].name)+' · ур. '+z.lv+'</small><small>'+esc(open?(done?'Босс повержен':'Область открыта'):worldLock(s,i).join(' · '))+'</small><small>Подземелья: '+ds.filter(([id])=>G.dungeonOpen(s,id)).length+'/'+ds.length+' доступно · '+ds.filter(([id])=>s.clears[id]>0).length+' пройдено</small></div></div>'+btn(i===s.zone?'Ты здесь':open?'Перейти в область':'Область закрыта','mapTravel:'+i,!open||i===s.zone||!!s.fight||!!s.run,'primary full')+'<div class="world-filter">'+btn(worldFavorites().includes(i)?'Убрать из избранного':'В избранное','favToggle:'+i,!open)+btn('Избранное · '+worldFavorites().length,'infoOpen:favzones')+'</div></div><div class="world-map-caption"><small>Маршрут развития · '+count+'/'+G.zones.length+' открыто</small><small>Победа = босс повержен</small></div>'+bar(count,G.zones.length,'xp')+'<div class="world-map-grid">'+G.zones.map((a,k)=>{const b=worldEnemies(k).find(e=>e.boss),unlocked=G.openZone(s,k),cleared=b&&s.bosses.includes(b.id),row=Math.floor(k/2)+1,col=row%2===1?k%2+1:2-k%2;return '<button type="button" class="world-map-node '+(unlocked?'world-open':'world-locked')+(i===k?' world-chosen':'')+(s.zone===k?' world-here':'')+'" style="grid-row:'+row+';grid-column:'+col+'" data-act="mapPick:'+k+'" aria-pressed="'+(i===k)+'" aria-label="'+esc(a.name+' · уровень '+a.lv+' · '+(unlocked?'открыта':'закрыта'))+'"><span class="world-map-index">'+(k+1)+'</span>'+regionArt(k)+'<span><b>'+esc(a.name)+'</b><small>Ур. '+a.lv+' · '+(s.zone===k?'Здесь':unlocked?(cleared?'Победа':'Открыта'):'Закрыта')+'</small></span></button>';}).join('')+'</div><small>Выбери область, чтобы узнать условия перехода. Линии показывают порядок открытия, а не реальные расстояния.</small>';}
 function worldRegionPicker(city=false){const i=s.zone,z=G.zones[i],prev=i>0&&G.openZone(s,i-1),next=i+1<G.zones.length&&G.openZone(s,i+1);return '<div class="world-region">'+btn('‹','zone:'+(i-1),!prev,'world-arrow')+'<button type="button" class="world-region-main" data-act="infoOpen:worldmap">'+regionArt(i)+'<span><b>'+esc(city?G.cities[i].name:z.name)+'</b><small>Карта мира · '+(i+1)+'/14</small></span><span class="world-compass" aria-hidden="true">⌖</span></button>'+btn('›','zone:'+(i+1),!next,'world-arrow')+'</div>';}
-function worldEnemyDetail(e){const pet=e.pet?G.pets[e.pet]:null,card=G.bossCards[e.id],limit=Object.keys(s.pets).length>=G.PET_LIMIT,busy=!!s.fight||!!s.run||!!s.pendingLoot||!!s.echo.reserve||s.hp<=0,canTame=pet&&!busy&&!limit&&!!s.cards[e.pet];let detail='<div class="world-target"><div class="world-target-head"><h3>'+esc(e.name)+'</h3><small>'+esc(e.boss?'Босс':pet?'Можно приручить':'Обычный')+'</small></div><div class="world-stat-grid"><span>HP <b>'+e.hp+'</b></span><span>АТК <b>'+e.atk+'</b></span><span>Ур. <b>'+e.lv+'</b></span></div><small>Попадание автоатак: '+infoNum(G.hitChance(s,e))+'%</small><small>Базовые награды: '+e.xp+' EXP · '+e.jp+' JP · '+e.gold+' золота</small><div class="world-loot" aria-label="Базовые шансы добычи"><span>'+resourceArt('cubes','mini')+' '+(e.boss?'100%':'22%')+'</span><span>'+resourceArt('skillCubes','mini')+' 10%</span><span>'+resourceArt('potions','mini')+' '+worldPercent(G.CITY_POTION_DROP)+'</span><span>Экип. '+(e.boss?'100%':'10%')+'</span></div>';if(pet)detail+='<div class="world-tame"><small>'+petCardArt(e.pet,'mini')+' Карта: '+worldPercent(pet.drop??.22)+' · в сумке '+s.cards[e.pet]+'</small><small>Приручение: '+worldPercent(G.tamingChance(s,e.pet))+(limit?' · места нет':'')+'</small></div>';if(card)detail+='<div class="world-tame"><small>Карта босса: '+worldPercent(card.chance)+' · '+(s.bossCards.includes(e.id)?'в коллекции':'не найдена')+'</small></div>';detail+='<div class="world-target-actions">'+btn('Сразиться','fight:'+e.id,busy,'primary')+(pet?btn('Приручить','tame:'+e.id,!canTame):'')+(pet&&s.mirror?btn('Зеркало · '+s.mirror,'tameMirror:'+e.id,!canTame):'')+'</div>'+(!e.boss&&!e.dungeonOnly?offlineHuntControl(e.id):'')+'</div>';return detail;}
+function worldEnemyDetail(e){const pet=e.pet?G.pets[e.pet]:null,card=G.bossCards[e.id],limit=Object.keys(s.pets).length>=G.PET_LIMIT,busy=!!s.fight||!!s.run||!!s.pendingLoot||!!s.echo.reserve||s.hp<=0,canTame=pet&&!busy&&!limit&&!!s.cards[e.pet];let detail='<div class="world-target" data-target="'+(e.boss?'boss':pet?'tame':'normal')+'"><div class="world-target-head"><h3>'+esc(e.name)+'</h3><small>'+esc(e.boss?'Босс':pet?'Можно приручить':'Обычный')+'</small></div><div class="world-stat-grid"><span>HP <b>'+e.hp+'</b></span><span>АТК <b>'+e.atk+'</b></span><span>Ур. <b>'+e.lv+'</b></span></div><small>Попадание автоатак: '+infoNum(G.hitChance(s,e))+'%</small><div class="ui21-world-rewards" aria-label="Базовые награды"><span><b>'+e.xp+'</b><small>EXP</small></span><span><b>'+e.jp+'</b><small>JP</small></span><span><b>'+e.gold+'</b><small>Золото</small></span></div><div class="world-loot" aria-label="Базовые шансы добычи"><span>'+resourceArt('cubes','mini')+' '+(e.boss?'100%':'22%')+'</span><span>'+resourceArt('skillCubes','mini')+' 10%</span><span>'+resourceArt('potions','mini')+' '+worldPercent(G.CITY_POTION_DROP)+'</span><span>Экип. '+(e.boss?'100%':'10%')+'</span></div>';if(pet)detail+='<div class="world-tame"><small>'+petCardArt(e.pet,'mini')+' Карта: '+worldPercent(pet.drop??.22)+' · в сумке '+s.cards[e.pet]+'</small><small>Приручение: '+worldPercent(G.tamingChance(s,e.pet))+(limit?' · места нет':'')+'</small></div>';if(card)detail+='<div class="world-tame"><small>Карта босса: '+worldPercent(card.chance)+' · '+(s.bossCards.includes(e.id)?'в коллекции':'не найдена')+'</small></div>';detail+='<div class="world-target-actions">'+btn('Сразиться','fight:'+e.id,busy,'primary')+(pet?btn('Приручить','tame:'+e.id,!canTame):'')+(pet&&s.mirror?btn('Зеркало · '+s.mirror,'tameMirror:'+e.id,!canTame):'')+'</div>'+(!e.boss&&!e.dungeonOnly?offlineHuntControl(e.id):'')+'</div>';return detail;}
 let guildRegion=0;
 document.addEventListener('change',event=>{
  if(event.target.id!=='guild-region'||infoStack.at(-1)!=='guild')return;
@@ -4634,6 +4706,7 @@ function cityView(){
  return '<section class="panel city-hub"><header class="city-header" style="--city-image:url('+image+');--city-color:'+REGION_COLORS[i]+'">'+cityEmblem(i,'city-heraldry')+'<div><h2>'+esc(c.name)+'</h2><small>'+esc(c.npc)+'</small></div></header>'+
  '<div class="city-controls">'+citySelect('city-viewed','Просматриваемый город',i,G.cities.flatMap((city,j)=>G.openZone(s,j)?[[j,city.name]]:[]))+
  '<div class="city-standing"><b>'+cityEmblem(14+rank,'city-icon-mini')+esc(G.City.ranks[rank])+'</b><small>'+rep+(next?' / '+next:' · максимум')+'</small>'+bar(next?rep-floor:1,next?next-floor:1,'xp')+'</div></div>'+
+ '<div class="ui21-world-summary ui21-city-summary" aria-label="Доступные действия"><span><b>'+tasks.length+'</b><small>Заданий к сдаче</small></span><span><b>'+rewards+'</b><small>Наград ранга</small></span><span><b>'+guildReady+'</b><small>Контрактов города</small></span></div>'+
  '<div class="city-tabs" role="group" aria-label="Разделы города">'+tabs+'</div>'+
  ({quests:()=>cityQuests(i,tasks),reputation:()=>cityReputation(i,rank),guild:()=>guildView(i),titles:cityTitles})[cityPage]()+'</section>';
 }
@@ -4743,7 +4816,7 @@ function bossTile(id){
 function bossCardView(){
  const B=G.BossCollection,S=G.BossSignature,q=bossCatalogList(),active=s.bossCard,completed=S.sets.filter(x=>S.complete(s,x)).length;
  const stats=Object.keys(B.labels).map(k=>'<div><small>'+esc(B.labels[k])+'</small><b>+'+bossFmt(B.total(s,k)+S.total(s,k))+'%</b></div>').join('');
- return '<section class="panel boss-catalog"><h2>Карты боссов'+infoHelpButton("boss")+'</h2><div class="boss-collection-head"><b>Коллекция '+s.bossCards.length+'/'+Object.keys(G.bossCards).length+'</b>'+bar(s.bossCards.length,Object.keys(G.bossCards).length,'xp')+'</div><div class="boss-totals">'+stats+'</div><div class="boss-summary-actions">'+btn(active?'Активная: '+esc(G.bossCards[active].name):'Активная карта не выбрана',active?'infoOpen:bosscard/'+active:'infoOpen:help/boss')+btn('Комплекты '+completed+'/'+S.sets.length,'infoOpen:bosssets')+'</div><div class="boss-filters">'+[['all','Все'],['owned','Получены'],['missing','Не найдены']].map(([k,n])=>btn(n,'bossFilter:'+k,false,q.filter===k?'selected':'')).join('')+'</div><div class="boss-grid">'+(q.ids.length?q.ids.map(bossTile).join(''):'<small class="boss-empty">Нет карт в этой категории.</small>')+'</div><div class="boss-paging">'+btn('‹','bossPage:prev',q.page===0)+'<small>'+(q.page+1)+' / '+q.pages+' · '+q.total+' карт</small>'+btn('›','bossPage:next',q.page===q.pages-1)+'</div></section>';
+ return '<section class="panel boss-catalog"><h2>Карты боссов'+infoHelpButton("boss")+'</h2><div class="boss-collection-head"><b>Коллекция '+s.bossCards.length+'/'+Object.keys(G.bossCards).length+'</b>'+bar(s.bossCards.length,Object.keys(G.bossCards).length,'xp')+'</div><div class="ui21-boss-feature"><div><small>Активный бонус</small><b>'+esc(active?G.bossCards[active].name:'Карта не выбрана')+'</b><small>'+completed+'/'+S.sets.length+' комплектов собрано</small></div>'+(active?bossCollectionArt(active,'portrait'):'')+'</div><div class="boss-totals">'+stats+'</div><div class="boss-summary-actions">'+btn(active?'Активная: '+esc(G.bossCards[active].name):'Активная карта не выбрана',active?'infoOpen:bosscard/'+active:'infoOpen:help/boss')+btn('Комплекты '+completed+'/'+S.sets.length,'infoOpen:bosssets')+'</div><div class="boss-filters">'+[['all','Все'],['owned','Получены'],['missing','Не найдены']].map(([k,n])=>btn(n,'bossFilter:'+k,false,q.filter===k?'selected':'')).join('')+'</div><div class="boss-grid">'+(q.ids.length?q.ids.map(bossTile).join(''):'<small class="boss-empty">Нет карт в этой категории.</small>')+'</div><div class="boss-paging">'+btn('‹','bossPage:prev',q.page===0)+'<small>'+(q.page+1)+' / '+q.pages+' · '+q.total+' карт</small>'+btn('›','bossPage:next',q.page===q.pages-1)+'</div></section>';
 }
 function bossCardDetail(id){
  const B=G.BossCollection,S=G.BossSignature,c=G.bossCards[id],p=B.catalog[id],e=G.enemies.find(x=>x.id===id),r=B.rank(s,id),copies=B.count(s,id),miss=B.misses(s,id),cap=B.limit(id),set=S.sets.find(x=>x.ids.includes(id)),active=s.bossCard===id,names={hp:'HP',atk:'атака',def:'защита и сопротивление'};
@@ -4789,7 +4862,7 @@ function riftDetail(x,trade){
   const moves=x.stored?btn('Забрать','riftMove:'+x.id+':bag',busy||state.stones.filter(y=>!y.stored).length>=rift.capacity):
     btn('На склад','riftMove:'+x.id+':store',busy||state.stones.filter(y=>y.stored).length>=rift.capacity)+btn('Продать за '+rift.salePrice(x),'riftSell:'+x.id,busy);
   const exclusive=x.tier>=6?'Часы Вечности':theme.phase==='barrier'?'Печать расколотого щита':'Сердце разлома';
-  return '<article class="rift-detail"><div class="row">'+riftArt(x)+'<div><h3>'+esc(theme.name)+'</h3><small>Ступень '+(x.tier+1)+' · уровень '+rift.recommended(x)+' · добыча +'+rift.bonus(x)+'%</small></div></div>'+
+  return '<article class="rift-detail"><div class="row ui21-rift-detail-title">'+riftArt(x)+'<div><h3>'+esc(theme.name)+'</h3><small>Ступень '+(x.tier+1)+' · уровень '+rift.recommended(x)+' · добыча +'+rift.bonus(x)+'%</small></div></div>'+
     (x.tier>=4&&x.rarity>=2?'<small>Редкая находка: '+exclusive+(x.tier===7&&x.rarity>=4?' · Пояс последнего дозора':'')+'</small>':'')+
     (x.tier>=5||x.rarity>=3?'<small class="danger">Высокая сложность. Проверь экипировку и запас зелий.</small>':'')+
     '<details><summary>Модификаторы ('+rift.modifiers(x).length+')</summary>'+riftModifiers(x)+'</details>'+
@@ -4807,9 +4880,9 @@ function riftMode(){
 }
 function riftPageView(){
   const state=s.rifts,unlocked=rift.unlockedTier(s);
-  return riftResult()+'<section class="panel rift-panel"><h2>Разломы Вечности</h2>'+
+  return riftResult()+'<section class="panel rift-panel"><header class="ui21-rift-cover"><h2>Разломы Вечности</h2><small>Испытания · хранители · камни разломов</small></header>'+
     (unlocked<0?'<p>Активность откроется на '+rift.unlock+' уровне.</p>':
-      '<small>Доступная ступень '+(unlocked+1)+' из '+rift.levels.length+' · очередь '+state.queue.length+'/3</small>'+riftMode()+
+      '<div class="ui21-world-summary ui21-rift-summary" aria-label="Прогресс разломов"><span><b>'+(unlocked+1)+'/'+rift.levels.length+'</b><small>Доступная ступень</small></span><span><b>'+state.queue.length+'/3</b><small>Очередь</small></span><span><b>'+state.wins+'</b><small>Побед</small></span></div>'+riftMode()+
       '<details><summary>Освоение</summary><p>'+state.wins+' побед · '+state.losses+' незавершённых · рекордная ступень '+(state.highest+1)+'</p>'+
       (Object.entries(state.best).map(([k,n])=>'<small>Ступень '+(+k+1)+' · '+Math.ceil(n)+' с</small>').join(' · ')||'<small>Первое прохождение ступени даёт древний куб и камень следующей ступени.</small>')+
       '</details><details><summary>Как работают разломы</summary><p>Камень расходуется при входе. Основные награды выдаются после победы над хранителем. Опасные свойства повышают бонус добычи. Перековка использует золото и кубы.</p><p>Автобой использует выбранные навыки и зелья. Офлайн — до 2 ч: текущий разлом и очередь до 3 камней.</p></details>')+'</section>'+(unlocked>=0?riftStock():'');

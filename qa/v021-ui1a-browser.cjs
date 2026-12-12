@@ -28,7 +28,12 @@ await click('infoOpen:dungeon/roots');assert(await p.locator('button[data-act="d
 await click('dungeonFilter:all');assert.equal(await p.locator('.dungeon-card').count(),6);await click('dungeonPage:next');assert(await p.locator('.dungeon-card').count()>0);await click('dungeonFilter:local');
 if(width===393)await p.screenshot({path:out+'/'+engine+'-dungeon-open.png',animations:'disabled'});
 for(const kind of ['worldchat','arena']){await click('infoOpen:'+kind);assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();}
-for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check('world-'+id);}
+for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check('world-'+id);
+if(id==='field'){assert.equal(await p.locator('.ui21-world-rewards>span').count(),3);assert(await p.locator('.world-target-actions button[data-act^="fight:"]').isVisible());await click('infoOpen:worldmap');assert.equal(await p.locator('.world-map-node').count(),14);await p.locator('.info-sheet .info-close').click();}
+if(id==='city'){assert.equal(await p.locator('.ui21-city-summary>span').count(),3);assert.equal(await p.locator('.city-tabs button').count(),4);for(const section of ['reputation','guild','titles','quests']){await p.locator('.city-tabs button[data-act="cityPage:'+section+'"]').click();assert(await p.locator('.city-tabs button[data-act="cityPage:'+section+'"]').evaluate(e=>e.classList.contains('selected')));}}
+if(id==='boss'){assert(await p.locator('.ui21-boss-feature').isVisible());assert(await p.locator('.boss-tile').count()>0);await p.locator('.boss-tile').first().click();assert(await p.locator('.boss-detail').isVisible());await p.locator('.info-sheet .info-close').click();await click('bossFilter:owned');assert.equal(await p.locator('.boss-tile').count(),0);await click('bossFilter:all');}
+if(id==='rifts'){assert(await p.locator('.ui21-rift-cover').isVisible());assert.equal(await p.locator('.ui21-rift-summary').count(),0);assert(await p.locator('.rift-panel').innerText().then(x=>x.includes('Активность откроется')));}
+}
 await click('tab:inventory');
 assert.equal(await p.locator('.ui21-paper-doll [data-slot]').count(),6);
 assert.equal(await p.locator('.ui21-hero-figure img').count(),1);

@@ -85,6 +85,7 @@ async function run(){
     if(width===393)await page.screenshot({path:out+'/'+engine+'-393-inventory.png',animations:'disabled'});
     await click(page,'tab:hunt');
     await click(page,'world:rifts');
+    assert.equal(await page.locator('.ui21-rift-summary>span').count(),3);assert(await page.locator('.ui21-rift-cover').isVisible());
     assert(await page.getByText('Активность откроется на 18 уровне.').isVisible());
     const profile=make(G,150,builds[4],2,4);
     profile.rifts.highest=6;profile.cubes=200;profile.armorCubes=200;
