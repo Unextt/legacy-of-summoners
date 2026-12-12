@@ -3292,11 +3292,12 @@ const WorldArena=(()=>{
   options.sort((a,b)=>(b.damage+b.heal*.7)/(b.cd||1)-(a.damage+a.heal*.7)/(a.cd||1));
   return {hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options.slice(0,4),pet:z.activePet?Math.max(0,petAttack(z,z.activePet)*petPower(z)*.36):0};
  }
+ const gearLevels=new Map();
+ function levelGear(level){if(!gearLevels.has(level)){const list=Object.values(gear).filter(g=>g.lv<=level),max=(slot,k)=>Math.max(0,...list.filter(g=>g.slot===slot).map(g=>g[k]||0));gearLevels.set(level,{atk:max('weapon','atk')+max('ring','atk'),def:max('armor','def')+max('head','def')+max('feet','def'),hp:max('belt','hp')});}return gearLevels.get(level);}
  function botProfile(w,p,i){
   const level=p.level,seed=random(w.seed,i),quality=.82+(seed%37)/100,rc=races[p.race]||races.shadow,sp=specs[p.spec]||{},war=p.path==='warrior',mag=p.path==='mage',summ=p.path==='summoner';
-  const equippedGear=Object.values(gear).filter(g=>g.lv<=level),max=(slot,k)=>Math.max(0,...equippedGear.filter(g=>g.slot===slot).map(g=>g[k]||0));
-  const gearAtk=(max('weapon','atk')+max('ring','atk'))*.58*quality,gearDef=(max('armor','def')+max('head','def')+max('feet','def'))*.60*quality;
-  const hp=Math.round((100+(level-1)*23+max('belt','hp')*.55*quality)*rc.hp*(sp.hp||1)*(p.spec==='guardian'?1.15:1)*quality);
+  const g=levelGear(level),gearScale=Math.min(1,(level-1)/9),gearAtk=g.atk*.58*quality*gearScale,gearDef=g.def*.60*quality*gearScale;
+  const hp=Math.round((100+(level-1)*23+g.hp*.55*quality*gearScale)*rc.hp*(sp.hp||1)*(p.spec==='guardian'?1.15:1)*quality);
   const atk=Math.max(1,Math.round((10+(level-1)*4+gearAtk+(level-1)*.12)*rc.atk*(war||mag?1.08:1)*(sp.atk||1)*(p.spec==='chaos'?1.10:1)*quality));
   const def=Math.round(((level-1)+gearDef+(war?2:0)+(p.spec==='guardian'?4:0))*quality),resist=Math.round(((level-1)/3+gearDef+(p.spec==='oracle'?4:0))*quality);
   return {hp,mp:Math.round((65+(level-1)*9)*rc.mp),atk,def,resist,crit:clamp(.05+(level-1)*.006+(p.spec==='ravager'?.08:0),.05,.35),critMult:1.65,accuracy:Math.min(14,level*.06),evasion:Math.min(12,level*.05),speed:p.spec==='ravager'?1.25:p.race==='wild'?1.11:1,magic:!war,skills:[{name:p.spec?'Приём: '+sp.name:war?'Удар клинком':'Теневой импульс',damage:atk*(level>=50?2.45:1.95),magic:!war,heal:0,cost:8,cd:level>=50?5:3}],pet:summ?Math.round(atk*.28*quality):0};
@@ -3321,8 +3322,8 @@ const WorldArena=(()=>{
   function hit(round,i,raw,magic,kind,name){
    const j=1-i,att=q[i],target=q[j],out=stance[i]==='aggressive'?1.18:stance[i]==='guard'?.88:1,inc=stance[j]==='aggressive'?1.13:stance[j]==='guard'?.80:1;
    if(rnd()*100>=clamp(94+att.accuracy-target.evasion,65,99)){emit(round,i,'miss',0,name);return;}
-   const crit=rnd()<att.crit,armor=magic?target.resist:target.def,damage=Math.max(1,Math.round(raw*out*inc*(.88+rnd()*.24)*(crit?att.critMult:1)*100/(100+armor*100/(att.atk*3+100))*.48));
-   const n=Math.min(hp[j],damage);hp[j]-=n;emit(round,i,crit?'crit':kind,n,name);
+   const crit=rnd()<att.crit,armor=magic?target.resist:target.def,damage=Math.max(1,Math.round(raw*out*inc*(.88+rnd()*.24)*(crit?att.critMult:1)*100/(100+armor*100/(att.atk*3+100))*.27));
+   const n=Math.min(hp[j],damage,Math.max(1,Math.floor(target.hp*.23)));hp[j]-=n;emit(round,i,crit?'crit':kind,n,name);
   }
   for(r=1;r<=MAX_ROUNDS;r++){
    const order=rnd()<a.speed/(a.speed+b.speed)?[0,1]:[1,0];
@@ -3784,7 +3785,7 @@ function worldRankView(){
 }
 
 /* WORLD.4 compact offline arena */
-let arenaMode='match',arenaTactic='balanced',arenaRankPage=0;
+let arenaMode='match',arenaTactic='balanced',arenaRankPage=0,arenaNotice='';
 const arenaTactics={balanced:'Баланс',aggressive:'Натиск',guard:'Защита'},arenaResults={win:'Победа',loss:'Поражение',draw:'Ничья'},arenaKinds={hit:'Удар',crit:'Крит',skill:'Навык',pet:'Питомец',heal:'Лечение',miss:'Промах'};
 function arenaButton(){return '<div class="panel world-chat-entry arena-entry"><div><b>Арена</b><small>Дуэли · рейтинг '+s.worldArena.rating+'</small></div>'+btn('Войти','infoOpen:arena',false,'world-chat-open')+'</div>';}
 const arenaCache=new WeakMap();
@@ -3792,7 +3793,7 @@ function arenaModel(){const a=s.worldArena,w=s.livingWorld,z=G.WorldArena.heroPr
 function arenaView(){
  const A=G.WorldArena,a=s.worldArena,c=arenaModel(),last=c.history[0],remaining=A.remaining(a,Date.now()),busy=!!(s.fight||s.run)||s.hp<=0||remaining>0;
  const wins=a.rivals.reduce((n,r)=>n+r[2],0),losses=a.rivals.reduce((n,r)=>n+r[3],0),draws=a.rivals.reduce((n,r)=>n+r[4],0),rank=c.rank.find(r=>!r.virtual);
- const intro='<small>Офлайн-PvP против виртуальных персонажей. Дуэль рассчитывается по раундам отдельно от PvE. Золото, предметы, здоровье и мана героя не расходуются.</small><div class="arena-stats"><div><small>Рейтинг</small><b>'+a.rating+'</b></div><div><small>Место</small><b>#'+rank.rank+'</b></div><div><small>П / Пор / Н</small><b>'+wins+' / '+losses+' / '+draws+'</b></div></div><div class="grid world-rank-tabs">'+[['match','Поединок'],['history','История'],['rank','Рейтинг']].map(([k,n])=>btn(n,'arenaMode:'+k,false,arenaMode===k?'selected':'')).join('')+'</div>';
+ const intro=(arenaNotice?'<small role="status" class="danger">'+esc(arenaNotice)+'</small>':'')+'<small>Офлайн-PvP против виртуальных персонажей. Дуэль рассчитывается по раундам отдельно от PvE. Золото, предметы, здоровье и мана героя не расходуются.</small><div class="arena-stats"><div><small>Рейтинг</small><b>'+a.rating+'</b></div><div><small>Место</small><b>#'+rank.rank+'</b></div><div><small>П / Пор / Н</small><b>'+wins+' / '+losses+' / '+draws+'</b></div></div><div class="grid world-rank-tabs">'+[['match','Поединок'],['history','История'],['rank','Рейтинг']].map(([k,n])=>btn(n,'arenaMode:'+k,false,arenaMode===k?'selected':'')).join('')+'</div>';
  const card=(p,rematch=false)=>'<div class="arena-opponent"><div><b>'+esc(p.name)+'</b><small>Ур. '+p.level+' · '+esc(G.specs[p.spec]?.name||G.paths[p.path]?.name||'Искатель')+' · '+p.rating+' оч.</small><small>'+esc(p.difficulty||'Реванш')+(p.rival?' · Счёт '+p.rival.wins+':'+p.rival.losses:'')+'</small></div>'+btn(rematch?'Реванш':'Дуэль','arenaPlay:'+p.id+':'+a.seq+':'+(rematch?'1':'0'),busy,'primary')+'</div>';
  const result=(r,detail=false)=>'<div class="arena-result arena-'+r.result+'"><div class="row"><b>'+arenaResults[r.result]+' · '+esc(r.name)+'</b><b>'+(r.delta>0?'+':'')+r.delta+'</b></div><small>Ур. '+r.level+' · '+r.seconds+' с расчётного боя · '+arenaTactics[r.tactic]+'</small><div class="arena-hp"><span>Ты '+r.heroHP+'%</span>'+bar(r.heroHP,100,'hp')+'<span>Враг '+r.enemyHP+'%</span>'+bar(r.enemyHP,100,'enemy')+'</div>'+(detail?'<div class="arena-log">'+r.log.map(e=>'<small>'+e[0]+'с · '+(e[1]?'Соперник':'Ты')+' · '+esc(arenaKinds[e[2]])+(e[4]?' ('+esc(e[4])+')':'')+' '+e[3]+'</small>').join('')+'</div>':'')+'</div>';
  if(arenaMode==='history')return intro+(c.history.length?c.history.map((r,i)=>result(r,i===0)).join(''):'<small>Пока нет поединков.</small>');
@@ -3805,8 +3806,8 @@ function arenaAction(k,v,rest){
  else if(k==='arenaTactic'&&Object.hasOwn(arenaTactics,v))arenaTactic=v;
  else if(k==='arenaPage'){if(v==='self')arenaRankPage=Math.floor((G.WorldArena.rankings(s).find(p=>!p.virtual).rank-1)/20);else if(['prev','next'].includes(v))arenaRankPage+=v==='next'?1:-1;}
  else if(k==='arenaPlay'&&rest.length===3&&['0','1'].includes(rest[2])){
-  const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно.');const next=G.WorldArena.play(s,rest[0],arenaTactic,Date.now(),Number(rest[1]),rest[2]==='1');if(!next){message='Поединок недоступен. Проверь соперника.';render();return true;}s.worldArena=next.arena;s.worldChat=next.chat;if(!save())throw Error('Не удалось сохранить поединок.');message='';}
-  catch(e){s=JSON.parse(before);message=e.message;}
+  const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно.');const next=G.WorldArena.play(s,rest[0],arenaTactic,Date.now(),Number(rest[1]),rest[2]==='1');if(!next){arenaNotice='Поединок недоступен. Проверь соперника.';render();return true;}s.worldArena=next.arena;s.worldChat=next.chat;if(!save())throw Error('Не удалось сохранить поединок.');arenaNotice='';message='';}
+  catch(e){s=JSON.parse(before);arenaNotice=e.message;}
  }
  render();return true;
 }
