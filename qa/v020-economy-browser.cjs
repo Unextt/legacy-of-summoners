@@ -13,7 +13,14 @@ const click=a=>p.locator('button[data-act="'+a+'"]').first().click(),close=()=>p
 await click('tab:settings');await click('infoOpen:worldmarket');assert.equal(await p.locator('#info-title').innerText(),'Биржа мира');assert.equal(await p.locator('.world-trade-row').count(),10);assert((await p.locator('.info-body').innerText()).includes('не влияют'));
 const size=()=>p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,sheet:document.querySelector('.info-sheet').scrollWidth,client:document.querySelector('.info-sheet').clientWidth}));let a=await size();assert(a.scroll<=a.w+1&&a.sheet<=a.client+1,JSON.stringify(a));if(width===393)await p.screenshot({path:out+'/'+engine+'-world-market.png',animations:'disabled'});
 await click('worldMarketMode:history');assert(await p.locator('.world-trade-row').count()>0);await close();await click('infoOpen:worldrank');assert.equal(await p.locator('#info-title').innerText(),'Рейтинги мира');assert.equal(await p.locator('.world-market-list .world-rank-row').count(),20);await click('worldRankMode:gold');await click('worldRankPage:self');assert.equal(await p.locator('.world-market-list .world-rank-self').count(),1);await click('worldRankMode:activity');await click('worldRankPage:next');a=await size();assert(a.scroll<=a.w+1&&a.sheet<=a.client+1,JSON.stringify(a));if(width===393)await p.screenshot({path:out+'/'+engine+'-world-rank.png',animations:'disabled'});await close();
-await click('tab:shop');await click('shopPage:market');assert.equal(await p.locator('button[data-act="infoOpen:worldmarket"]').count(),1);assert(await p.locator('button[data-act^="marketBuy:"]').count()>0);
+await click('tab:shop');await click('shopPage:market');assert.equal(await p.locator('button[data-act="infoOpen:worldmarket"]').count(),1);assert.equal(await p.locator('button[data-act^="infoOpen:trade/marketBuy:"]').count(),10);
+const purchase=await p.evaluate(()=>({gold:s.gold,count:s.potions,quote:G.marketQuote(s,'potions'),world:JSON.stringify(s.worldEconomy)}));
+await click('infoOpen:trade/marketBuy:potions');
+assert.equal(await p.locator('#info-title').innerText(),'Описание товара');
+const confirm=p.locator('button[data-act="marketBuy:potions:'+purchase.quote.price+':'+purchase.quote.cycle+'"]');
+assert.equal(await confirm.count(),1);await confirm.click();
+const purchased=await p.evaluate(()=>({gold:s.gold,count:s.potions,stock:G.marketQuote(s,'potions').stock,world:JSON.stringify(s.worldEconomy)}));
+assert.equal(purchased.gold,purchase.gold-purchase.quote.price);assert.equal(purchased.count,purchase.count+1);assert.equal(purchased.stock,purchase.quote.stock-1);assert.equal(purchased.world,purchase.world);await close();
 const before=await p.evaluate(()=>JSON.stringify(s.worldEconomy));await p.reload();assert.equal(await p.evaluate(()=>JSON.stringify(s.worldEconomy)),before);assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',engine,width,market:true,rank:true,persistence:true,heroAuction:true}));
 }finally{await ctx.close();}
 }}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
