@@ -1,7 +1,7 @@
 name: V0.20 WORLD.4 acceptance
 on:
   push:
-    branches: [dev/v020-living-world]
+    branches: [dev/v020-living-world, dev/v020-world4-dev2-staging]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   engine:
-    if: github.ref == 'refs/heads/dev/v020-living-world'
+    if: github.ref == 'refs/heads/dev/v020-living-world' || github.ref == 'refs/heads/dev/v020-world4-dev2-staging'
     runs-on: ubuntu-latest
     timeout-minutes: 24
     steps:
@@ -43,7 +43,7 @@ jobs:
             qa-output/world-load.json
           if-no-files-found: warn
   browser:
-    if: github.ref == 'refs/heads/dev/v020-living-world'
+    if: github.ref == 'refs/heads/dev/v020-living-world' || github.ref == 'refs/heads/dev/v020-world4-dev2-staging'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
