@@ -17,7 +17,17 @@ assert.equal(await p.locator('.world-shortcuts button').count(),2);
 for(const el of await p.locator('.world-shortcuts button').all()){const box=await el.boundingBox();assert(box&&box.height>=44&&box.width>=44);}
 const click=a=>p.locator('button[data-act="'+a+'"]').first().click();
 const check=async label=>{const size=await p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert(size.scroll<=size.w+1,JSON.stringify({width,label,size}));if(width===393)await p.screenshot({path:out+'/'+engine+'-'+label+'.png',animations:'disabled'});};
-await check('dungeon');for(const kind of ['worldchat','arena']){await click('infoOpen:'+kind);assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();}
+await check('dungeon');
+assert.equal(await p.locator('.dungeon-card[data-act="infoOpen:dungeon/roots"]').count(),1);
+assert.equal(await p.locator('.dungeon-panel .world-pager').count(),0);
+assert.equal(await p.locator('#app > .panel > h3').filter({hasText:'Журнал событий'}).count(),0);
+await click('infoOpen:eventlog');assert.equal(await p.locator('#info-title').innerText(),'Журнал событий');await p.locator('.info-sheet .info-close').click();
+await click('infoOpen:dungeon/roots');assert.equal(await p.locator('#info-title').innerText(),'Подземелье');assert(await p.locator('button[data-act="dungeon:roots"]').isDisabled());await p.locator('.info-sheet .info-close').click();
+await p.evaluate(()=>{s.lv=4;render();});assert.equal(await p.locator('.dungeon-card[data-act="infoOpen:dungeon/roots"]').getAttribute('data-open'),'true');
+await click('infoOpen:dungeon/roots');assert(await p.locator('button[data-act="dungeon:roots"]').isEnabled());await p.locator('.info-sheet .info-close').click();
+await click('dungeonFilter:all');assert.equal(await p.locator('.dungeon-card').count(),6);await click('dungeonPage:next');assert(await p.locator('.dungeon-card').count()>0);await click('dungeonFilter:local');
+if(width===393)await p.screenshot({path:out+'/'+engine+'-dungeon-open.png',animations:'disabled'});
+for(const kind of ['worldchat','arena']){await click('infoOpen:'+kind);assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();}
 for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);await check('world-'+id);}
 for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);await check(id);}
 assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
