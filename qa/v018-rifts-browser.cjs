@@ -43,6 +43,16 @@ async function run(){
     page.on('dialog',dialog=>dialog.accept());
     await page.goto(origin+'/'+GAME);
     const logo=page.locator('.race-entry .menu-emblem');await logo.waitFor();assert(await logo.evaluate(async im=>{await im.decode();return im.naturalWidth===384&&im.naturalHeight===384;}));
+    assert.equal(await page.locator('.race-card .race-art img').count(),3);
+    await decode(page,'.race-card .race-art img');
+    for(const k of ['shadow','dawn','wild']){
+      await page.locator('.race-card[data-race="'+k+'"] .race-card-body').click();
+      assert(await page.locator('input[name="race"][value="'+k+'"]').isChecked());
+      assert(await page.locator('.race-detail[data-race="'+k+'"]').isVisible());
+    }
+    await page.locator('.race-card[data-race="shadow"] .race-card-body').click();
+    await layout(page);
+    if(width===393)await page.screenshot({path:out+'/'+engine+'-393-entry.png',animations:'disabled'});
     await page.locator('[name="name"]').fill('Первый призыватель');
     await page.getByRole('button',{name:'Начать путешествие'}).click();
     // Item frame regression: actual gear slots, all six rarities and item details.

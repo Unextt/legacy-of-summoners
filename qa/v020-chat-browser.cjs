@@ -11,14 +11,14 @@ try{await ctx.addInitScript(t=>{Date.now=()=>Number(sessionStorage.getItem('qa-c
 await p.evaluate(()=>{s=G.fresh('Тест чата');save();render();});
 const click=a=>p.locator('button[data-act="'+a+'"]').first().click();
 await click('infoOpen:worldchat');assert(await p.locator('#info-title').innerText()==='Мировой чат');assert(await p.locator('.world-chat-note').innerText().then(x=>x.includes('виртуальные')));
-assert(await p.locator('.world-chat-line').count()>0);const input=p.locator('[name=chatMessage]');await input.fill('Привет <img src=x onerror=alert(1)>');
+assert(await p.locator('.ui21-social-cover[data-tone="chat"]').innerText().then(x=>x.includes('включён')));assert(await p.locator('.world-chat-line').count()>0);const input=p.locator('[name=chatMessage]');await input.fill('Привет <img src=x onerror=alert(1)>');
 await p.locator('#worldChatForm button').click();assert.equal(await p.locator('.world-chat-self img').count(),0);assert((await p.locator('.world-chat-self').innerText()).includes('<img src=x'));
 assert.equal(await input.inputValue(),'');assert(await p.locator('.world-chat-line').count()>1);
 const persisted=await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).worldChat);assert(persisted.rows.some(r=>r[1]===-1));
 await input.fill('Черновик');await p.evaluate(()=>render());assert.equal(await input.inputValue(),'Черновик');
 const dimensions=await p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,sheet:document.querySelector('.info-sheet').scrollWidth,client:document.querySelector('.info-sheet').clientWidth}));assert(dimensions.scroll<=dimensions.w+1&&dimensions.sheet<=dimensions.client+1,JSON.stringify(dimensions));
 if(width===393)await p.screenshot({path:out+'/'+engine+'-world-chat.png',animations:'disabled'});
-await click('worldChatToggle');assert.equal(await p.locator('#worldChatForm').count(),0);const frozen=await p.evaluate(()=>{const c=s.worldChat;sessionStorage.setItem('qa-chat-clock',String(Date.now()+3600000));save();render();return JSON.stringify(c.rows)===JSON.stringify(s.worldChat.rows);});assert(frozen);
+await click('worldChatToggle');assert.equal(await p.locator('#worldChatForm').count(),0);assert(await p.locator('.ui21-social-cover[data-tone="chat"]').innerText().then(x=>x.includes('выключен')));const frozen=await p.evaluate(()=>{const c=s.worldChat;sessionStorage.setItem('qa-chat-clock',String(Date.now()+3600000));save();render();return JSON.stringify(c.rows)===JSON.stringify(s.worldChat.rows);});assert(frozen);
 await click('worldChatToggle');assert.equal(await p.locator('#worldChatForm').count(),1);
 await p.locator('.info-sheet .info-close[data-act="infoClose"]').click();assert.equal(await p.locator('#info-overlay').count(),0);await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-chat-entry').count(),0);
 assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',engine,width,chat:true,escape:true,save:true,toggle:true,battleLayout:true}));
