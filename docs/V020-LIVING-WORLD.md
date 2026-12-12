@@ -32,3 +32,9 @@ CI 48902018163: engine, Chromium, WebKit all PASS; baseline b45649b27ce9c66ed23c
 
 ## WORLD.2 DEV-1
 Local simulated chat, 45-second cadence, at most 48 records and 8 offline catch-up intervals; responses to recognized topics, no AI service, no network, no reward effects. Chat accessible outside combat via hunt and settings. Atomic save and rollback; disable switch. Browser acceptance pending.
+
+## WORLD.2 DEV-1 acceptance
+CI 48903272467: all three jobs PASS.
+
+## WORLD.2 DEV-2
+54 distinct six-line conversations (324 unique authored lines) in nine topics, including 14 conflict scenarios (builds, prices, pets, bosses, competition). Two stable participants per conversation, persistent dialogue cursor, 18 recent scenario IDs, rolling 48-message exact/base repetition guard, individualized phrasing, schema 1 migration. Offline-only; no actual player interaction or PvP changes. Main unchanged.
