@@ -1,4 +1,4 @@
-name: V0.20 WORLD.1 acceptance
+name: V0.20 WORLD.2 acceptance
 on:
   push:
     branches: [dev/v020-living-world]
@@ -26,6 +26,7 @@ jobs:
           node qa/v020-world-v1-fixture.cjs
           node qa/v020-world.cjs
           node qa/v020-world-load.cjs
+          node qa/v020-chat.cjs
           node qa/r14-cache.cjs
           node qa/v017-boss-art.cjs --ready
           node qa/v018-rifts.cjs
@@ -59,6 +60,8 @@ jobs:
           npx playwright install --with-deps ${{ matrix.browser }}
       - name: World migration, transactional storage and offline restart
         run: node qa/v020-world-browser.cjs ${{ matrix.browser }}
+      - name: Local world chat mobile layout and persistence
+        run: node qa/v020-chat-browser.cjs ${{ matrix.browser }}
       - name: Existing mobile Rift interface and transactions
         run: node qa/v018-rifts-browser.cjs ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
