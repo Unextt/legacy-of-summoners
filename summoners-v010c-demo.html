@@ -977,6 +977,7 @@ body.collection-fx-paused .pet-frame-art,body.collection-fx-paused .item-frame-a
 .arena-battle .arena-impact[data-kind="miss"]{color:#d5dde7}
 .arena-battle .arena-battle-journal summary{cursor:pointer;font-size:12px;color:#dfc18d;padding:8px 0;min-height:36px}
 .arena-battle [hidden]{display:none!important}
+.arena-battle .arena-statuses{display:flex;align-items:flex-start;align-content:flex-start;gap:2px;flex-wrap:wrap;height:42px;overflow:auto;scrollbar-width:none}.arena-battle .arena-statuses span{font-size:9px;line-height:13px;border:1px solid #62543b;border-radius:4px;padding:1px 3px;color:#edce9a;background:#20212a}.arena-battle .arena-statuses [data-effect="shield"],.arena-battle .arena-statuses [data-effect="bond"]{color:#a7d2fa;border-color:#587aa1}.arena-battle .arena-statuses [data-effect="bleed"],.arena-battle .arena-statuses [data-effect="burn"],.arena-battle .arena-statuses [data-effect="poison"]{color:#ffb1a1;border-color:#985e58}.arena-battle .arena-statuses [data-effect="hot"]{color:#b5edb9;border-color:#648e6b}
 .arena-battle .arena-pet{width:37px;max-width:37px;overflow:hidden;padding:1px;z-index:4}.arena-battle .arena-pet small{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.arena-battle .battle-enemy .arena-pet{left:auto;right:0}.arena-battle .battle-enemy .arena-pet img{transform:scaleX(-1)}.arena-battle .arena-impact[data-kind="shield"],.arena-battle .arena-impact[data-kind="absorb"]{color:#98caff}.arena-battle .arena-impact[data-kind="status"]{font-size:13px;color:#dac997;white-space:normal;text-align:center;max-width:95px}
 @media(max-width:350px){.arena-battle .battle-name small{font-size:9px}.arena-replay.arena-battle{--scene-height:clamp(120px,48vw,170px)}}
 @media(prefers-reduced-motion:reduce){.arena-battle .battle-vital .fill{transition:none!important}}
@@ -3334,14 +3335,14 @@ const WorldArena=(()=>{
  }
  function petProfile(z,id,secondary=false){
   const p=z.pets[id];if(!p)return null;const species=petSpecies(z,id),rule=petRules[species],strength=petSkillPower(p),scale=secondary?.6:1;
-  return {species,stage:p.stage,level:p.lv,name:pets[species].name,skill:rule.skill,style:Echo.petStyle(species),interval:rule.interval*(secondary?1.35:1),cd:rule.cd+(secondary?2:0),attack:petAttack(z,id)*petPower(z)*scale,skillAttack:petAttack(z,id,3)*petPower(z)*strength*scale,shield:Math.ceil((maxHp(z)*.18*strength+3*(p.gear?.armor||0))*scale),heal:Math.ceil((maxHp(z)*(.18+(z.spec==='spirit'?.08:0))*strength+p.lv)*scale),bleed:Math.max(2,Math.floor(p.lv*1.5))*scale,quality:Echo.petQuality(z,id).rank,secondary};
+  return {species,stage:p.stage,level:p.lv,name:pets[species].name,skill:rule.skill,style:Echo.petStyle(species),interval:rule.interval*(secondary?1.35:1),cd:rule.cd+(secondary?2:0),attack:petAttack(z,id)*petPower(z)*scale,skillAttack:petAttack(z,id,3)*petPower(z)*strength*scale,shield:Math.ceil((maxHp(z)*.18*strength+3*(p.gear?.armor||0))*scale),heal:Math.ceil((maxHp(z)*(.18+(z.spec==='spirit'?.08:0))*strength+p.lv)*scale),bleed:Math.max(2,Math.floor(p.lv*1.5))*scale,quality:Echo.petQuality(z,id).rank,talents:Object.fromEntries(Echo.petQuality(z,id).talents.map(k=>Echo.talents[k]).filter(Boolean).map(t=>[t.group,t.value])),secondary};
  }
  function heroProfile(s){
   const z={...s,fight:null,run:null},q=stats(z),hp=Math.max(1,maxHp(z)),mp=Math.max(0,maxMp(z)),options=[];
   for(const [k,n] of Object.entries(z.skill)){if(!n||!canLearn(z,k))continue;const d=skillProfile(z,k);if(d)options.push(d);}
   options.sort((a,b)=>(b.damage+b.heal*.7)/(b.cd||1)-(a.damage+a.heal*.7)/(a.cd||1));
   const companions=[petProfile(z,z.activePet),petProfile(z,Echo.secondaryPet(z),true)].filter(Boolean),g=growthEffects(z),regen=growthRegenRates(z);
-  return {hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,spec:z.spec,level:z.lv,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
+  return {hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,path:z.path,spec:z.spec,level:z.lv,castSpeed:q.castSpeed,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
  }
  const gearLevels=new Map();
  function levelGear(level){if(!gearLevels.has(level)){const list=Object.values(gear).filter(g=>g.lv<=level),max=(slot,k)=>Math.max(0,...list.filter(g=>g.slot===slot).map(g=>g[k]||0));gearLevels.set(level,{atk:max('weapon','atk')+max('ring','atk'),def:max('armor','def')+max('head','def')+max('feet','def'),hp:max('belt','hp')});}return gearLevels.get(level);}
@@ -3373,33 +3374,36 @@ const WorldArena=(()=>{
   const a=heroProfile(z),ratio=b.atk/a.atk,hRatio=b.hp/a.hp;
   const scale=p.level<4?1:.65;const options=a.skills.map(k=>({...k,damage:k.damage*ratio*scale,heal:k.heal*hRatio*scale,shield:k.shield*hRatio*scale,bleed:k.bleed*ratio*scale,poison:k.poison*ratio*scale,burn:k.burn*ratio*scale}));
   if(p.level<4)options.splice(0,options.length,...b.skills.map(k=>({...k,key:'bolt'})));
-  return {...b,atk:b.atk*scale,skills:options,companions:a.companions.map(c=>({...c,attack:b.pet/.36*scale,skillAttack:b.pet/.36*scale,shield:c.shield*hRatio*scale,heal:c.heal*hRatio*scale})),race:p.race,spec:p.spec,level:p.level,passive:{hpRegen:b.hp*.0015,mpRegen:b.mp*.002,life:0,guard:0,pen:0}};
+  return {...b,atk:b.atk*scale,skills:options,companions:a.companions.map(c=>({...c,attack:b.pet/.36*scale,skillAttack:b.pet/.36*scale,shield:c.shield*hRatio*scale,heal:c.heal*hRatio*scale})),race:p.race,path:p.path,spec:p.spec,level:p.level,castSpeed:0,passive:{hpRegen:b.hp*.0015,mpRegen:b.mp*.002,life:0,guard:0,pen:0}};
  }
  function duel(s,p,index,tactic){
-  const a=heroProfile(s),b=duelBot(s.livingWorld,p,index),seed=random(s.livingWorld.seed^s.worldArena.seq,index),q=[a,b],hp=[a.hp,b.hp],mp=[a.mp,b.mp],cd=q.map(z=>z.skills.map(()=>0)),log=[],frames=[];
-  const states=q.map(z=>({shield:0,ward:0,weak:0,weakPct:0,stun:0,controlUntil:0,slow:0,slowPct:0,bond:0,bleed:0,bleedDmg:0,burn:0,burnDmg:0,poison:0,poisonDmg:0,hot:0,mark:0,markPct:0,haste:0,accuracy:0,cast:0,iron:0,ironBudget:0,passiveCd:0,expose:0,soul:0,pets:z.companions.map(()=>({next:1,cd:1,special:1}))}));
+  const a=heroProfile(s),b=duelBot(s.livingWorld,p,index),seed=random(s.livingWorld.seed^s.worldArena.seq,index),q=[a,b],hp=[a.hp,b.hp],mp=[a.mp,b.mp],cd=q.map(z=>z.skills.map(()=>0)),log=[],frames=[],statusFrames=[];
+  const states=q.map(z=>({shield:0,ward:0,weak:0,weakPct:0,stun:0,controlUntil:0,slow:0,slowPct:0,bond:0,bleed:0,bleedDmg:0,burn:0,burnDmg:0,poison:0,poisonDmg:0,hot:0,mark:0,markPct:0,haste:0,accuracy:0,cast:0,iron:0,ironBudget:0,passiveCd:0,expose:0,soul:0,pets:z.companions.map(()=>({next:1,cd:1,special:1,follow:0,heal:0,slow:0}))}));
   const stance=[tactic,p.personality==='competitive'||p.personality==='bold'?'aggressive':p.personality==='patient'||p.personality==='reserved'?'guard':'balanced'];
   const health=()=>hp.map((v,i)=>v<=0?0:Math.max(1,Math.round(100*v/q[i].hp))),mana=()=>mp.map((v,i)=>q[i].mp?Math.max(0,Math.min(100,Math.round(100*v/q[i].mp))):0);
-  const emit=(r,side,kind,n,name='')=>{const e=[r,side,kind,Math.max(0,Math.round(n)),name];log.push(e);frames.push([...e,...health(),...mana()]);if(log.length>12)log.shift();};
+  const statuses=()=>states.map(t=>[['shield','Щит',t.ward>r&&t.shield>0],['weak','Ослабление',t.weak>r],['stun','Оглушение',t.stun>r],['slow','Замедление',t.slow>r],['bleed','Кровотечение',t.bleed>r],['burn','Горение',t.burn>r],['poison','Яд',t.poison>r],['bond','Связь',t.bond>r],['hot','Лечение',t.hot>r],['haste','Ускорение',t.haste>r],['accuracy','Точность',t.accuracy>r],['cast','Колдовство',t.cast>r],['mark','Метка света',t.mark>r]].filter(x=>x[2]).map(x=>x.slice(0,2)));
+  const emit=(r,side,kind,n,name='')=>{const e=[r,side,kind,Math.max(0,Math.round(n)),name];log.push(e);frames.push([...e,...health(),...mana()]);statusFrames.push(statuses());if(log.length>12)log.shift();};
   let r=0,step=0;const rnd=()=>random(seed,step++)/4294967296;
   function heal(i,n,name){const v=Math.min(q[i].hp-hp[i],Math.max(0,Math.round(n*combatScale.heal)));if(v>0&&hp[i]>0){hp[i]+=v;emit(r,i,'heal',v,name);}return v;}
   function shield(i,n,time,name){const t=states[i],v=Math.min(q[i].hp*.24,Math.round(n*combatScale.shield));if(v>t.shield){t.shield=v;t.ward=r+Math.max(1,time);emit(r,i,'shield',v,name);}}
   function status(i,name){emit(r,i,'status',0,name);}
-  function dot(i,key,n,time){const t=states[1-i];t[key]=Math.max(t[key],r+time);t[key+'Dmg']=Math.max(t[key+'Dmg'],Math.max(1,Math.round(n*combatScale.dot)));}
+  function dot(i,key,n,time){const t=states[1-i];if(t[key]<=r)t[key+'Dmg']=0;t[key]=Math.max(t[key],r+time+1);t[key+'Dmg']=Math.max(t[key+'Dmg'],Math.max(1,Math.round(n*combatScale.dot)));}
   function control(i,n){const t=states[1-i];if(n>0&&r>=t.controlUntil){t.stun=r+Math.min(combatScale.control,Math.max(1,Math.ceil(n*.7)));t.controlUntil=r+5;status(i,'Оглушение');}}
   function damage(i,n,kind,name,crit=false){
-   const j=1-i,t=states[j];n=Math.max(0,Math.round(n));if(t.ward>r&&t.shield>0){const v=Math.min(n,t.shield);t.shield-=v;n-=v;if(v)emit(r,j,'absorb',v,'Щит');}
+   const j=1-i,t=states[j];n=Math.min(Math.max(1,Math.floor(q[j].hp*.23)),Math.max(0,Math.round(n)));if(t.ward>r&&t.shield>0){const v=Math.min(n,t.shield);t.shield-=v;n-=v;if(v)emit(r,j,'absorb',v,'Щит');}
    if(t.iron>r&&t.ironBudget>0&&states[i].weak<=r){const v=Math.min(t.ironBudget,Math.floor(n*.35));t.ironBudget-=v;n-=v;if(v)emit(r,j,'absorb',v,'Железный покров');}
    n=Math.min(hp[j],n,Math.max(1,Math.floor(q[j].hp*.23)));hp[j]-=n;emit(r,i,crit?'crit':kind,n,name);return n;
   }
-  function hit(i,raw,magic,kind,name,ordinary=false){
+  function hit(i,raw,magic,kind,name,ordinary=false,petCtx=null){
    const j=1-i,att=q[i],target=q[j],u=states[i],out=stance[i]==='aggressive'?1.18:stance[i]==='guard'?.88:1,inc=stance[j]==='aggressive'?1.13:stance[j]==='guard'?.80:1;
-   if(rnd()*100>=clamp(94+att.accuracy-target.evasion+(u.accuracy>r?8:0),65,99)){emit(r,i,'miss',0,name);return 0;}
+   if(rnd()*100>=clamp(94+att.accuracy-target.evasion+(u.accuracy>r?u.accuracyPct||8:0),65,99)){emit(r,i,'miss',0,name);return 0;}
    const crit=rnd()<att.crit,armor=(magic?target.resist:target.def)*(magic?1-att.passive.pen/100:1);
    if(u.expose>r){raw*=1.05;u.expose=0;}if(att.race==='shadow'&&u.passiveCd<=r&&hp[j]<target.hp*.35&&!ordinary){raw*=1.06;u.passiveCd=r+12;}
    let n=raw*out*inc*(.88+rnd()*.24)*(crit?att.critMult:1)*100/(100+armor*100/(att.atk*3+100))*combatScale.damage;
-   if(u.weak>r)n*=1-u.weakPct;if(u.poison>r&&u.weak<=r)n*=.82;if(u.mark>r&&ordinary){n*=1-u.markPct;u.mark=0;}if(ordinary)n*=1-target.passive.guard/100;
+   if(u.weak>r)n*=1-u.weakPct;if(u.poison>r&&u.weak<=r)n*=.82;if(u.mark>r&&ordinary){n*=1-u.markPct;u.mark=0;}if(ordinary){n*=1-target.passive.guard/100;const t=states[j];if(target.race==='dawn'&&hp[j]<=target.hp*.40&&t.passiveCd<=r){n*=.92;t.passiveCd=r+12;}n*=1-Math.min(12,target.companions.reduce((v,p)=>v+(p.talents.ward||0),0))/100;}
+   if(petCtx){const {p,c}=petCtx,ta=p.talents;let extra=(ta.bite||0)+(att.companions.length>1?ta.pair||0:0)+(hp[j]<=target.hp*.30?ta.finish||0:0)+(crit?ta.crit||0:0);if(ta.follow&&c.follow<=r){extra+=ta.follow;c.follow=r+5;}n*=1+Math.min(16,extra)/100;}
    const dealt=damage(i,Math.max(1,n),kind,name,crit);
+   if(dealt&&petCtx){const {p,c}=petCtx,ta=p.talents;if(ta.heal&&c.heal<=r){c.heal=r+5;heal(i,Math.min(dealt*ta.heal/100,att.hp*.012),p.name);}if(ta.weaken&&c.slow<=r){c.slow=r+8;states[j].slow=r+2;states[j].slowPct=Math.max(states[j].slowPct,ta.weaken*.25);status(i,'Сбивающий удар');}}
    if(dealt&&att.passive.life&&kind!=='pet')heal(i,Math.min(dealt*att.passive.life/100,att.hp*.003),'Пассивное похищение жизни');
    if(dealt&&ordinary&&att.race==='wild'&&u.passiveCd<=r){u.haste=r+4;u.passiveCd=r+12;}return dealt;
   }
@@ -3425,18 +3429,18 @@ const WorldArena=(()=>{
   function petTurn(i){
    const z=q[i],t=states[i],j=1-i;
    for(const [k,p] of z.companions.entries()){if(hp[j]<=0||hp[i]<=0)break;const c=t.pets[k],power=(t.bond>r?1.4:1)*(z.spec==='beast'&&t.bond>r?1.2:1);
-    if(c.next<=r){c.next=r+Math.max(1,p.interval*1.65);let raw=p.attack*combatScale.pet*power;if(t.soul>r){raw*=1.3;t.soul=0;const n=hit(i,raw,false,'pet',p.name);heal(i,Math.min(n*.12,z.hp*.05),p.name);}else hit(i,raw,false,'pet',p.name);}
+    if(c.next<=r){c.next=r+Math.max(1,p.interval*1.65);let raw=p.attack*combatScale.pet*power;if(t.soul>r){raw*=1.3;t.soul=0;const n=hit(i,raw,false,'pet',p.name,false,{p,c});heal(i,Math.min(n*.12,z.hp*.05),p.name);}else hit(i,raw,false,'pet',p.name,false,{p,c});}
     if(hp[j]<=0)break;
     if(c.cd<=r&&(p.style==='attack'||hp[i]<z.hp*.70)){c.cd=r+p.cd;
-     if(p.style==='attack'){hit(i,p.skillAttack*combatScale.pet*power,false,'pet',p.skill);if(hp[j]>0&&!p.secondary){dot(i,'bleed',p.bleed,4);if(p.species==='mistlynx')t.accuracy=r+4;if(p.species==='starbat'){t.accuracy=r+4;t.cast=r+4;}status(i,p.skill);}}
+     if(p.style==='attack'){hit(i,p.skillAttack*combatScale.pet*power,false,'pet',p.skill,false,{p,c});if(hp[j]>0&&!p.secondary){dot(i,'bleed',p.bleed,4);if(p.species==='mistlynx'){t.accuracy=r+4;t.accuracyPct=8;}if(p.species==='starbat'){if(z.path==='mage')t.cast=r+4;else{t.accuracy=r+4;t.accuracyPct=4;}}status(i,p.skill);}}
      else if(p.style==='guard'){shield(i,p.shield,5,p.skill);if(p.species==='ironboar'){t.iron=r+5;t.ironBudget=Math.round(p.shield*.1*combatScale.shield);}}
      else {heal(i,p.heal,p.skill);if(p.species==='iceowl'){states[j].slow=r+3;states[j].slowPct=.15;status(i,p.skill);}}
     }
-    if(hp[j]>0&&p.quality===3&&c.special<=r&&(p.style==='attack'||hp[i]<z.hp*.65)){c.special=r+18;if(p.style==='attack')hit(i,p.attack*.55*combatScale.pet*power,false,'pet',p.name+' · Особый навык');else if(p.style==='heal')heal(i,z.hp*.035,p.name+' · Особый навык');else shield(i,z.hp*.045,4,p.name+' · Особый навык');}
+    if(hp[j]>0&&p.quality===3&&c.special<=r&&(p.style==='attack'||hp[i]<z.hp*.65)){c.special=r+18;if(p.style==='attack')hit(i,p.attack*.55*combatScale.pet*power,false,'pet',p.name+' · Особый навык',false,{p,c});else if(p.style==='heal')heal(i,z.hp*.035,p.name+' · Особый навык');else shield(i,z.hp*.045,4,p.name+' · Особый навык');}
    }
   }
   for(r=1;r<=MAX_ROUNDS;r++){
-   for(const i of [0,1]){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i];if(t.ward<=r)t.shield=0;
+   for(const i of [0,1]){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i];if(t.ward<=r)t.shield=0;for(const key of ['bleed','burn','poison'])if(t[key]<=r)t[key+'Dmg']=0;
     for(const key of ['bleed','burn','poison'])if(t[key]>r&&hp[i]>0){damage(1-i,t[key+'Dmg'],'bleed',key==='burn'?'Горение':key==='poison'?'Яд':'Кровотечение');if(hp[i]<=0)break;}
     if(hp[i]>0&&t.hot>r)heal(i,z.hp*.012,'Периодическое лечение');if(hp[i]>0&&z.passive.hpRegen>z.hp*.0015)heal(i,z.passive.hpRegen*combatScale.regen,'Регенерация');
    }
@@ -3445,13 +3449,13 @@ const WorldArena=(()=>{
    for(const i of order){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i],j=1-i;mp[i]=Math.min(z.mp,mp[i]+Math.max(1,z.mp*.017,z.passive.mpRegen));
     if(t.stun<=r){const ready=z.skills.map((k,n)=>({k,n})).filter(({k,n})=>cd[i][n]<=r&&mp[i]>=k.cost&&eligible(i,k));
      ready.sort((a,b)=>{const pr=k=>(k.heal&&hp[i]<z.hp*.55?5:k.shield&&hp[i]<z.hp*.75?4:k.stun||k.weak||k.poison||k.bond?3:k.damage?2:1);return pr(b.k)-pr(a.k)||(b.k.damage||0)/(b.k.cd||1)-(a.k.damage||0)/(a.k.cd||1);});
-     if(ready.length){const {k,n}=ready[0];mp[i]-=k.cost;cd[i][n]=r+Math.max(1,Math.ceil(k.cd-(t.cast>r?.5:0)));castSkill(i,k);}else hit(i,z.atk*speeds[i],z.magic,'hit','',true);
+     if(ready.length){const {k,n}=ready[0];mp[i]-=k.cost;cd[i][n]=r+Math.max(1,k.cd+(k.cast||0)/(t.cast>r?1.08:1)-Math.min(.9,(z.castSpeed||0)/100));castSkill(i,k);}else hit(i,z.atk*speeds[i],z.magic,'hit','',true);
     }if(hp[j]>0)petTurn(i);
    }if(!hp[0]||!hp[1])break;
   }
   const seconds=Math.min(r,MAX_ROUNDS),percent=health(),difference=hp[0]/a.hp-hp[1]/b.hp;
   const result=!hp[0]?'loss':!hp[1]?'win':Math.abs(difference)<.06?'draw':difference>0?'win':'loss';
-  return {result,percent,seconds,log,frames,mana:mana(),initialMana:q.map(z=>z.mp?100:0),skillNames:a.skills.map(z=>z.name),companions:q.map(z=>z.companions.map(({species,stage,name})=>({species,stage,name})))};
+  return {result,percent,seconds,log,frames,statusFrames,mana:mana(),initialMana:q.map(z=>z.mp?100:0),skillNames:a.skills.map(z=>z.name),companions:q.map(z=>z.companions.map(({species,stage,name})=>({species,stage,name})))};
  }
  function play(s,id,tactic,now,seq,rematch=false){
   const a=s.worldArena,w=s.livingWorld;if(!a||!w||w.cursor===null||s.fight||s.run||s.hp<=0||!int(now,0,Number.MAX_SAFE_INTEGER)||now<(s.offlineStamp??0)||remaining(a,now)>0||seq!==a.seq||seq>MAX_GAMES||!tactics.includes(tactic))return null;
@@ -3463,7 +3467,7 @@ const WorldArena=(()=>{
   const next={schema:SCHEMA,rating,seq:a.seq+1,last:now,history:[...a.history,record].slice(-LIMIT),rivals:rows};
   const c=WorldChat.advance(s.worldChat,w,now),msg=d.result==='win'?'На арене герой оказался сильнее. В следующий раз возьму реванш!':d.result==='loss'?'Победа на арене! Кто хочет проверить свою сборку?':'На арене ничья. Вот это был напряжённый поединок!';
   const chat=c.enabled&&!c.rows.some(r=>r[1]===op.index&&r[2]===msg)&&now>=(c.rows.at(-1)?.[0]??0)?{...c,rows:[...c.rows,[now,op.index,msg,'rivalry']].slice(-WorldChat.LIMIT)}:c;
-  return {arena:next,chat,record,replay:{frames:d.frames,heroKey:s.spec||s.path||'seeker',enemyKey:op.spec||op.path||'seeker',name:op.name,seq:a.seq,heroLevel:s.lv,enemyLevel:op.level,heroRating:a.rating,enemyRating:op.rating,initialMana:d.initialMana,finalMana:d.mana,skillNames:d.skillNames,companions:d.companions}};
+  return {arena:next,chat,record,replay:{frames:d.frames,statusFrames:d.statusFrames,heroKey:s.spec||s.path||'seeker',enemyKey:op.spec||op.path||'seeker',name:op.name,seq:a.seq,heroLevel:s.lv,enemyLevel:op.level,heroRating:a.rating,enemyRating:op.rating,initialMana:d.initialMana,finalMana:d.mana,skillNames:d.skillNames,companions:d.companions}};
  }
  const tiers=Object.freeze([[100,'Новобранец'],[800,'Бронза'],[1000,'Серебро'],[1200,'Золото'],[1400,'Платина'],[1600,'Алмаз'],[1800,'Мастер'],[2000,'Грандмастер'],[2300,'Чемпион'],[2600,'Легенда']].map(([min,name],i)=>Object.freeze({id:i+1,min,name})));
  function tier(rating){const i=tiers.findLastIndex(t=>rating>=t.min),t=tiers[Math.max(0,i)],next=tiers[i+1]||null;return {...t,next:next?.min??null,remaining:next?Math.max(0,next.min-rating):0};}
@@ -3907,14 +3911,15 @@ let arenaPlayback=null,arenaReplayRAF=0;
 function arenaReplaySnapshot(){
  const p=arenaPlayback;if(!p||p.state!==s?.worldArena)return null;
  const n=p.frames.length,elapsed=Math.max(0,performance.now()-p.start),done=p.skip||elapsed>=p.duration,i=done?n-1:Math.min(n-1,Math.floor(elapsed/p.duration*n)-1),e=p.frames[i];
- return {done,i,hero:e?.[5]??100,enemy:e?.[6]??100,mana:done?p.finalMana:[e?.[7]??p.initialMana[0],e?.[8]??p.initialMana[1]],side:e?.[1]??'',kind:e?.[2]??'',skill:e?.[4]??'',amount:e?.[3]??0,round:e?.[0]??1,status:done?'Итог · '+arenaResults[p.result]+' · '+(p.delta>0?'+':'')+p.delta+' оч.':'Раунд '+(e?.[0]??1)+' / '+p.rounds,event:e?(e[1]?p.name:'Ты')+' · '+arenaKinds[e[2]]+(e[4]?' · '+e[4]:'')+(e[3]?' · '+e[3]:''):'Начало дуэли'};
+ return {done,i,hero:e?.[5]??100,enemy:e?.[6]??100,mana:done?p.finalMana:[e?.[7]??p.initialMana[0],e?.[8]??p.initialMana[1]],statuses:done?[[],[]]:(p.statusFrames?.[i]||[[],[]]),side:e?.[1]??'',kind:e?.[2]??'',skill:e?.[4]??'',amount:e?.[3]??0,round:e?.[0]??1,status:done?'Итог · '+arenaResults[p.result]+' · '+(p.delta>0?'+':'')+p.delta+' оч.':'Раунд '+(e?.[0]??1)+' / '+p.rounds,event:e?(e[1]?p.name:'Ты')+' · '+arenaKinds[e[2]]+(e[4]?' · '+e[4]:'')+(e[3]?' · '+e[3]:''):'Начало дуэли'};
 }
 function arenaReplayView(){
  const q=arenaReplaySnapshot();if(!q)return '';const p=arenaPlayback;
  const full=k=>'assets/battle-scene/heroes/'+(HERO_VISUAL_IDS.has(k)?k:'seeker')+'.webp';
  const vital=(label,n,side,kind)=>'<div class="battle-vital"><div class="battle-vital-label"><span>'+label+'</span><b data-'+(kind==='hp'?'percent':'mp-percent')+'="'+side+'">'+n+'%</b></div><div class="bar"><div class="fill '+kind+'" data-'+kind+'="'+side+'" style="width:'+n+'%"></div></div></div>';
+ const statusFor=side=>'<div class="arena-statuses" data-arena-effects="'+side+'">'+q.statuses[side].map(([key,name])=>'<span data-effect="'+key+'">'+esc(name)+'</span>').join('')+'</div>';
  const petsFor=side=>(p.companions?.[side]||[]).map((pet,i)=>'<div class="echo-battle-pet echo-pet-'+(i+1)+' arena-pet" title="'+esc(pet.name)+'">'+petArt(G.pets[pet.species],'mini',pet.species,pet.stage)+'<small>'+esc(pet.name)+'</small></div>').join('');
- const actor=(key,name,hp,side,lv,rating)=>'<div class="center battle-side arena-combatant '+(side?'battle-enemy':'battle-hero')+'"><div class="echo-portraits">'+petsFor(side)+'<div class="big battle-portrait scene-full"><img class="art art-portrait arena-figure" src="'+full(key)+'" alt="" draggable="false"><span class="arena-impact" data-arena-impact="'+side+'" aria-hidden="true"></span></div></div><div class="battle-name"><b>'+esc(name)+'</b><small>Ур. '+lv+' · '+esc(G.specs[key]?.name||G.paths[key]?.name||'Искатель')+'</small><small class="arena-combat-rank">'+arenaTierIcon(rating)+arenaTierText(rating)+'</small></div>'+vital('Здоровье',hp,side,'hp')+vital('Мана',q.mana[side],side,'mp')+'</div>';
+ const actor=(key,name,hp,side,lv,rating)=>'<div class="center battle-side arena-combatant '+(side?'battle-enemy':'battle-hero')+'"><div class="echo-portraits">'+petsFor(side)+'<div class="big battle-portrait scene-full"><img class="art art-portrait arena-figure" src="'+full(key)+'" alt="" draggable="false"><span class="arena-impact" data-arena-impact="'+side+'" aria-hidden="true"></span></div></div><div class="battle-name"><b>'+esc(name)+'</b><small>Ур. '+lv+' · '+esc(G.specs[key]?.name||G.paths[key]?.name||'Искатель')+'</small><small class="arena-combat-rank">'+arenaTierIcon(rating)+arenaTierText(rating)+'</small></div>'+vital('Здоровье',hp,side,'hp')+vital('Мана',q.mana[side],side,'mp')+statusFor(side)+'</div>';
  const skills=Object.keys(G.skills).filter(k=>s.skill[k]&&G.canLearn(s,k)&&p.skillNames.includes(G.racialSkill(s,k).name)).map(k=>'<div class="battle-skill arena-auto-skill" data-arena-skill="'+esc(G.racialSkill(s,k).name)+'" title="'+esc(G.racialSkill(s,k).name)+'">'+skillArt(k)+'<span class="battle-mp">Авто</span></div>').join('');
  const log=p.frames.slice(Math.max(0,q.i-5),q.i+1).reverse().map(e=>'<small>'+e[0]+' · '+esc(e[1]?p.name:'Ты')+' · '+esc(arenaKinds[e[2]])+(e[4]?' · '+esc(e[4]):'')+(e[3]?' · '+e[3]:'')+'</small>').join('');
  return '<section class="panel combat-panel echo-combat scene-pilot arena-replay arena-battle" data-side="'+q.side+'" data-kind="'+q.kind+'" data-frame="'+q.i+'"><div class="battle-title"><h2>Поединок</h2><small data-arena-status>'+esc(q.status)+'</small></div><div class="combat"><div class="scene-backdrop" data-atmos="dungeon"><img src="assets/battle-scene/backgrounds/dungeon/crypt.webp" alt=""></div>'+actor(p.heroKey,s.name,q.hero,0,p.heroLevel,p.heroRating)+actor(p.enemyKey,p.name,q.enemy,1,p.enemyLevel,p.enemyRating)+'</div><div class="arena-replay-event" data-arena-event>'+esc(q.event)+'</div><small>Автоматические навыки героя</small><div class="battle-skill-bar arena-skills">'+(skills||'<small>Обычные атаки</small>')+'</div><div class="arena-result arena-'+p.result+'" data-arena-result '+(q.done?'':'hidden')+'><div class="row"><b>'+arenaResults[p.result]+'</b><b>'+(p.delta>0?'+':'')+p.delta+' оч.</b></div><small>Рейтинг: '+p.heroRating+' → '+s.worldArena.rating+' · '+arenaTierText(s.worldArena.rating)+'</small></div><div class="battle-actions arena-battle-actions">'+btn('Повтор','arenaReplay:repeat',!q.done)+btn('Пропустить','arenaReplay:skip',q.done)+btn('К арене','arenaReplay:back',false,'primary')+'</div><details class="arena-battle-journal" data-city-detail="arena-replay-log"><summary>Журнал боя</summary><div class="arena-log" data-arena-log>'+log+'</div></details></section>';
@@ -3922,7 +3927,7 @@ function arenaReplayView(){
 function arenaReplayPaint(){
  const el=document.querySelector('.arena-replay'),q=arenaReplaySnapshot();if(!el||!q)return;
  const changed=el.dataset.frame!==String(q.i)||el.querySelector('[data-arena-status]').textContent!==q.status, p=arenaPlayback;
- if(changed){el.dataset.frame=String(q.i);el.dataset.side=String(q.side);el.dataset.kind=q.kind;for(const [i,hp] of [q.hero,q.enemy].entries()){el.querySelector('[data-hp="'+i+'"]').style.width=hp+'%';el.querySelector('[data-percent="'+i+'"]').textContent=hp+'%';el.querySelector('[data-mp="'+i+'"]').style.width=q.mana[i]+'%';el.querySelector('[data-mp-percent="'+i+'"]').textContent=q.mana[i]+'%';}el.querySelector('[data-arena-status]').textContent=q.status;el.querySelector('[data-arena-event]').textContent=q.event;const log=el.querySelector('[data-arena-log]');log.replaceChildren(...p.frames.slice(Math.max(0,q.i-5),q.i+1).reverse().map(e=>{const n=document.createElement('small');n.textContent=e[0]+' · '+(e[1]?p.name:'Ты')+' · '+arenaKinds[e[2]]+(e[4]?' · '+e[4]:'')+(e[3]?' · '+e[3]:'');return n;}));}
+ if(changed){el.dataset.frame=String(q.i);el.dataset.side=String(q.side);el.dataset.kind=q.kind;for(const [i,hp] of [q.hero,q.enemy].entries()){el.querySelector('[data-hp="'+i+'"]').style.width=hp+'%';el.querySelector('[data-percent="'+i+'"]').textContent=hp+'%';el.querySelector('[data-mp="'+i+'"]').style.width=q.mana[i]+'%';el.querySelector('[data-mp-percent="'+i+'"]').textContent=q.mana[i]+'%';el.querySelector('[data-arena-effects="'+i+'"]').replaceChildren(...q.statuses[i].map(([key,name])=>{const node=document.createElement('span');node.dataset.effect=key;node.textContent=name;return node;}));}el.querySelector('[data-arena-status]').textContent=q.status;el.querySelector('[data-arena-event]').textContent=q.event;const log=el.querySelector('[data-arena-log]');log.replaceChildren(...p.frames.slice(Math.max(0,q.i-5),q.i+1).reverse().map(e=>{const n=document.createElement('small');n.textContent=e[0]+' · '+(e[1]?p.name:'Ты')+' · '+arenaKinds[e[2]]+(e[4]?' · '+e[4]:'')+(e[3]?' · '+e[3]:'');return n;}));}
  el.querySelector('[data-arena-result]').hidden=!q.done;el.querySelector('button[data-act="arenaReplay:skip"]').disabled=q.done;el.querySelector('button[data-act="arenaReplay:repeat"]').disabled=!q.done;
  for(const n of el.querySelectorAll('[data-arena-skill]'))n.classList.toggle('arena-skill-active',!q.done&&q.side===0&&q.skill===n.dataset.arenaSkill);
  if(!q.done&&q.i>=0&&p.fxFrame!==q.i){p.fxFrame=q.i;const target=['heal','shield','absorb','status'].includes(q.kind)?q.side:1-q.side,impact=el.querySelector('[data-arena-impact="'+target+'"]');if(impact){impact.textContent=q.kind==='miss'?'Мимо':q.kind==='status'?q.skill:q.kind==='shield'?'Щит +'+q.amount:q.kind==='absorb'?'Щит −'+q.amount:(q.kind==='heal'?'+':'−')+q.amount+(q.kind==='crit'?'!':'');impact.dataset.kind=q.kind;if(impact.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){impact.getAnimations().forEach(a=>a.cancel());impact.animate([{opacity:1,transform:'translate(-50%, 0)'},{opacity:0,transform:'translate(-50%, -28px)'}],{duration:480,easing:'ease-out'});}}}
