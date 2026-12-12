@@ -4,7 +4,7 @@ const src=fs.readFileSync('summoners-v010c-demo.html','utf8');
 const mod={exports:{}};new Function('module',src.match(/<script>([\s\S]*?)<\/script>/)[1])(mod);
 const G=mod.exports,W=G.LivingWorld, t=1700000100000, slot=W.SLOT;
 const copy=x=>JSON.parse(JSON.stringify(x));
-const hero=s=>{const x=copy(s);delete x.livingWorld;delete x.offlineStamp;delete x.offlineTarget;return x;};
+const hero=s=>{const x=copy(s);delete x.livingWorld;delete x.worldChat;delete x.offlineStamp;delete x.offlineTarget;return x;};
 let cases=0;
 function test(name,fn){fn();cases++;console.log('PASS '+name);}
 test('500 permanent IDs, names and all 15 target specializations',()=>{const p=W.players(G.fresh('Тест').livingWorld);assert.equal(p.length,500);assert.equal(new Set(p.map(x=>x.id)).size,500);assert.equal(new Set(p.map(x=>x.name)).size,500);assert.equal(new Set(p.map(x=>x.targetSpec)).size,15);assert(p.every(x=>x.virtual&&x.level>=1&&x.level<=150));});
@@ -15,7 +15,7 @@ test('same slot, invalid time and backwards clock are no-ops',()=>{let w=W.advan
 test('long offline gap bounded and never replayed',()=>{const w=W.advance(W.blank('Тест','shadow'),t),end=t+slot*1000000;const a=W.advance(w,end);assert.equal(a.cursor,Math.floor(end/slot));assert(W.players(a).every(p=>p.hunts+p.dungeons+p.trades+p.training<=96));assert.equal(W.advance(a,end),a);});
 test('simulation never modifies hero or original world',()=>{const s=G.fresh('Тест'),h=hero(s);G.checkpoint(s,t);const snapshot=copy(s.livingWorld);const old=s.livingWorld;G.checkpoint(s,t+slot*96);assert.deepEqual(hero(s),h);assert.deepEqual(old,snapshot);const p=W.players(s.livingWorld);assert(p.some(x=>x.hunts+x.dungeons+x.trades+x.training>0));assert(p.some(x=>x.online));assert(p.some(x=>!x.online));});
 test('corrupt and unknown world schemas rejected without partial load',()=>{const s=G.fresh('Тест');G.checkpoint(s,t);for(const mutate of [x=>x.schema=3,x=>x.seed=-1,x=>x.rows.pop(),x=>x.rows[0][0]=-1,x=>x.rows[0][2]=x.cursor+1,x=>x.rows[0][1]=99]){const a=copy(s);mutate(a.livingWorld);assert.equal(G.load(JSON.stringify(a)),null);}});
-test('save failure rollback and import hook retained',()=>{assert(src.includes('s.livingWorld=beforeWorld;storeOk=false;'));assert(src.includes('state.livingWorld=G.LivingWorld.advance(state.livingWorld,now)'));});
+test('save failure rollback and import hook retained',()=>{assert(src.includes('s.livingWorld=beforeWorld;s.worldChat=beforeChat;storeOk=false;'));assert(src.includes('state.livingWorld=G.LivingWorld.advance(state.livingWorld,now)'));});
 test('schema 1 migration preserves first 45 identities, counters and activity',()=>{
  const oldSrc=fs.readFileSync('qa-output/world-v1-fixture.json','utf8');
  const old=JSON.parse(oldSrc),migrated=W.restore(old.world,'Тест','shadow');
