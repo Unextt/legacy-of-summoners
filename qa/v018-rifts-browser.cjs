@@ -44,9 +44,10 @@ async function run(){
     await page.goto(origin+'/'+GAME);
     const logo=page.locator('.race-entry .menu-emblem');await logo.waitFor();assert(await logo.evaluate(async im=>{await im.decode();return im.naturalWidth===384&&im.naturalHeight===384;}));
     assert.equal(await page.locator('.race-card .race-art img').count(),3);
-    // Race emblems are inline SVG resources; retain strict asset-path checks for all other images.
-    const raceSymbols=await page.locator('.race-card .race-art img').evaluateAll(async imgs=>Promise.all(imgs.map(async im=>{await im.decode();return {src:im.getAttribute('src'),width:im.naturalWidth,height:im.naturalHeight};})));
-    assert(raceSymbols.length===3&&raceSymbols.every(im=>im.src.startsWith('data:image/svg+xml,')&&im.width>0&&im.height>0)&&new Set(raceSymbols.map(im=>im.src)).size===3,'three distinct decoded race symbols must not revert to portraits');
+    await decode(page,'.race-card .race-art img');
+    const raceSymbols=await page.locator('.race-card .race-art img').evaluateAll(imgs=>imgs.map(im=>({src:im.getAttribute('src'),width:im.naturalWidth,height:im.naturalHeight})));
+    assert.deepEqual(raceSymbols.map(im=>im.src),['assets/ui12/race-shadow.webp','assets/ui12/race-dawn.webp','assets/ui12/race-wild.webp']);
+    assert(raceSymbols.every(im=>im.width===128&&im.height===128),'ART.UI12 race emblems must decode without portrait fallback');
     for(const k of ['shadow','dawn','wild']){
       await page.locator('.race-card[data-race="'+k+'"] .race-card-body').click();
       assert(await page.locator('input[name="race"][value="'+k+'"]').isChecked());
@@ -54,7 +55,7 @@ async function run(){
     }
     await page.locator('.race-card[data-race="shadow"] .race-card-body').click();
     await layout(page);
-    if(width===393)await page.screenshot({path:out+'/'+engine+'-393-entry.png',animations:'disabled'});
+    await page.screenshot({path:out+'/'+engine+'-'+width+'-entry.png',animations:'disabled'});
     await page.locator('[name="name"]').fill('Первый призыватель');
     await page.getByRole('button',{name:'Начать путешествие'}).click();
     // Item frame regression: actual gear slots, all six rarities and item details.
