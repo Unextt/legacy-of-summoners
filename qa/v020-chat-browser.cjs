@@ -20,7 +20,7 @@ const dimensions=await p.evaluate(()=>({w:innerWidth,scroll:document.documentEle
 if(width===393)await p.screenshot({path:out+'/'+engine+'-world-chat.png',animations:'disabled'});
 await click('worldChatToggle');assert.equal(await p.locator('#worldChatForm').count(),0);const frozen=await p.evaluate(()=>{const c=s.worldChat;sessionStorage.setItem('qa-chat-clock',String(Date.now()+3600000));save();render();return JSON.stringify(c.rows)===JSON.stringify(s.worldChat.rows);});assert(frozen);
 await click('worldChatToggle');assert.equal(await p.locator('#worldChatForm').count(),1);
-await click('infoClose');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-chat-entry').count(),0);
+await p.locator('.info-sheet .info-close[data-act="infoClose"]').click();assert.equal(await p.locator('#info-overlay').count(),0);await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-chat-entry').count(),0);
 assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',engine,width,chat:true,escape:true,save:true,toggle:true,battleLayout:true}));
 }finally{await ctx.close();}
 }}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
