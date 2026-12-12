@@ -56,3 +56,9 @@ CI 48945324375: all three jobs PASS.
 
 ## WORLD.4 DEV-1 — Arena
 Isolated turn-based deterministic PvP simulation (not real online, and not yet animated combat). Uses current hero stats, offensive/healing skill previews and active pet contribution. Virtual opponent profiles use existing gear catalog by level, class, race and personality; three matchmaking offers and one consecutive rematch. Separate Elo-style rating, 501 ranked participants, per-rival records, last 24 results with 12 final battle events, 30-second cooldown and stale sequence rejection. No PvE resource consumption or rewards. Arena chat notices report completed duels; atomic save rollback and schema migration. Early balance: 288 simulations across 8 levels, all 15 specialization profiles exercised, both wins and losses at every tested level. Main unchanged. Browser acceptance pending.
+
+## WORLD.4 DEV-1 acceptance
+CI 48947230605: all three jobs PASS.
+
+## WORLD.4 DEV-2 — Leagues and rivalries
+Ten exact 128×128 transparent WebP Lossless rank badges from the supplied atlas; 100–3000 rating range, ten named thresholds. All ten populated using deterministic level-aware virtual rating bands. Existing hero rating, history, and rivalry totals retained; virtual initial ratings recalibrated, non-draw duels change rating by at least 1 point except at bounds. Live visual replay uses actual calculated round HP/events, existing full-body hero art and fortress backdrop, local animation and skip. Replay is ephemeral, not a second transaction; result committed once before display. Rivalries classify persistent encounters (1/2/3/5 games), with actual score references in chat. No PvE formula, scheduler, resources, or rewards changed. 772 verified offline resources. Main unchanged; CI pending.
