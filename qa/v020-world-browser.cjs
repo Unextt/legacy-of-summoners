@@ -3,6 +3,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium,webkit,devices}=require('playwright');
 const type={chromium,webkit}[process.argv[2]];assert(type);
 const root=process.cwd(),GAME='summoners-v010c-demo.html',T=1796900000000;
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),manifest=JSON.parse(sw.match(/const ENTRIES = (\[[^\n]+\]);/)[1]),version=sw.match(/const VERSION = "([^"]+)";/)[1],suffix=sw.match(/const CACHE = PREFIX\+VERSION\+'-([0-9a-f]{16})';/)[1];
+assert(manifest.some(e=>e.path==='assets/arena-ranks.webp'),'arena art must be precached');
+const expectedCacheTail='::'+version+'-'+suffix,expectedPaths=manifest.map(e=>e.path).sort();
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),file=path.join(root,u.pathname==='/'?'index.html':u.pathname);if(!file.startsWith(root+path.sep))return res.writeHead(404).end();try{res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.setHeader('cache-control','no-store');res.end(req.method==='HEAD'?undefined:fs.readFileSync(file));}catch{res.writeHead(404).end();}});
 (async()=>{
@@ -10,7 +13,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const options={...process.argv[2]==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true},viewport:{width:393,height:852},serviceWorkers:'allow'};
  const launch=async(override=null)=>{ctx=await type.launchPersistentContext(profile,options);await ctx.addInitScript(({t,override})=>{Date.now=()=>override??Number(sessionStorage.getItem('qa-world-clock')||t);window.setInterval=()=>0;},{t:T,override});};
  const observe=p=>{p.on('pageerror',e=>errors.push(e.message));return p;};
- const ready=async p=>{let got;const end=Date.now()+180000;while(Date.now()<end){got=await p.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys();return {controlled:navigator.serviceWorker.controller?.state,active:reg?.active?.state,waiting:reg?.waiting?.state,caches:await Promise.all(names.map(async n=>[n,(await (await caches.open(n)).keys()).length]))};});if(got.controlled==='activated'&&!got.waiting&&got.caches.some(([n,k])=>n.includes('V0.20 WORLD.4 DEV-1')&&k===762))return;await new Promise(r=>setTimeout(r,200));}throw Error('offline cache not ready '+JSON.stringify(got));};
+ const ready=async p=>{let got;const end=Date.now()+180000;while(Date.now()<end){got=await p.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys();return {controlled:navigator.serviceWorker.controller?.state,active:reg?.active?.state,waiting:reg?.waiting?.state,caches:await Promise.all(names.map(async n=>[n,(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname.slice(1)).sort()]))};});if(got.controlled==='activated'&&!got.waiting&&got.active==='activated'&&got.caches.some(([n,paths])=>n.endsWith(expectedCacheTail)&&paths.length===expectedPaths.length&&paths.every((p,i)=>p===expectedPaths[i])))return;await new Promise(r=>setTimeout(r,200));}throw Error('offline cache not ready '+JSON.stringify({...got,caches:got?.caches?.map(([n,paths])=>({name:n,count:paths.length,missing:expectedPaths.filter(p=>!paths.includes(p)),extra:paths.filter(p=>!expectedPaths.includes(p))}))}));};
  try{
   await launch();let p=observe(await ctx.newPage());
   const origin='http://127.0.0.1:'+server.address().port;
