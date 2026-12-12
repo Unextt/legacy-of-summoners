@@ -44,8 +44,9 @@ async function run(){
     await page.goto(origin+'/'+GAME);
     const logo=page.locator('.race-entry .menu-emblem');await logo.waitFor();assert(await logo.evaluate(async im=>{await im.decode();return im.naturalWidth===384&&im.naturalHeight===384;}));
     assert.equal(await page.locator('.race-card .race-art img').count(),3);
-    await decode(page,'.race-card .race-art img');
-    const raceSymbols=await page.locator('.race-card .race-art img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src')));assert(raceSymbols.every(src=>src.startsWith('data:image/svg+xml'))&&new Set(raceSymbols).size===3,'race symbols must not revert to portraits');
+    // Race emblems are inline SVG resources; retain strict asset-path checks for all other images.
+    const raceSymbols=await page.locator('.race-card .race-art img').evaluateAll(async imgs=>Promise.all(imgs.map(async im=>{await im.decode();return {src:im.getAttribute('src'),width:im.naturalWidth,height:im.naturalHeight};})));
+    assert(raceSymbols.length===3&&raceSymbols.every(im=>im.src.startsWith('data:image/svg+xml,')&&im.width>0&&im.height>0)&&new Set(raceSymbols.map(im=>im.src)).size===3,'three distinct decoded race symbols must not revert to portraits');
     for(const k of ['shadow','dawn','wild']){
       await page.locator('.race-card[data-race="'+k+'"] .race-card-body').click();
       assert(await page.locator('input[name="race"][value="'+k+'"]').isChecked());
