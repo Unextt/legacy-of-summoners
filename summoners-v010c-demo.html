@@ -1081,6 +1081,16 @@ body[data-ui21-section]:not([data-ui21-section="combat"]) .info-overlay[data-ui2
 body[data-ui21-section]:not([data-ui21-section="combat"]) .info-overlay[data-ui21-dialog="worldmarket"] .info-sheet{border-color:#82704c}
 body[data-ui21-section]:not([data-ui21-section="combat"]) .info-overlay[data-ui21-dialog="petbook"] .info-sheet{border-color:#527563}
 body[data-ui21-section]:not([data-ui21-section="combat"]) .info-overlay[data-ui21-dialog="worldchat"] .info-sheet{border-color:#6a788a}
+
+/* V0.21 UI.2c — painted UI-A01. Generated original artwork, optimized WebP, static fallback. */
+:root{--ui21-sprite:url("assets/ui-a01/buttons.webp");--ui21-panel-grain:url("assets/ui-a01/panel.webp");--ui21-title-art:url("assets/ui-a01/title.webp");--ui21-divider-art:url("assets/ui-a01/divider.webp");--ui21-track-art:url("assets/ui-a01/trough.webp")}
+body[data-ui21-section] nav::before{background-image:var(--ui21-divider-art);background-size:contain}
+body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section="entry"]) #app>.panel:is(.world-hunt,.growth-taming,.growth-collection,.growth-profession,.ui3-save-panel,.ui3-display-panel){
+ background-image:linear-gradient(145deg,#20252ddb,#171c23ed),var(--ui21-panel-grain);background-repeat:no-repeat,repeat;background-size:100% 100%,96px 64px}
+body[data-ui21-section]:not([data-ui21-section="combat"]) .inv-overlay .inv-sheet{background-image:linear-gradient(145deg,#20252deb,#171c23f0),var(--ui21-panel-grain);background-repeat:no-repeat,repeat;background-size:100% 100%,96px 64px}
+body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section="entry"]) .dungeon-heading>h2{display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;background-image:var(--ui21-title-art);background-size:100% 100%;background-repeat:no-repeat;color:#f2deb2;text-shadow:0 1px 2px #0e1014}
+body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section="entry"]) #app .dungeon-heading>h2::before{display:none}
+body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section="entry"]) .status-panel .bar{background-image:var(--ui21-track-art);background-size:100% 100%;background-repeat:no-repeat}
 </style></head><body><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 const enemies=[

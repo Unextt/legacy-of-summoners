@@ -1,0 +1,6 @@
+# V0.21 UI.2c — painted atlas UI-A01
+
+UI.2b regression CI 48979414792 passed engine, Chromium and WebKit. Access and main head checked.
+Atlas source: generated original RGBA image 2172 × 724, 3 × 3, 2026-12-12, generation 2382fe63-eaa6-43dc-bd31-3da7eeedfeff. Cropped from nine source cells, transparency bounds threshold >35. Five button states arranged vertically in a 192 × 240 WebP; other four components separate. Panel center cropped to texture. Total binary size 7634 bytes. SHA-256 verified before GitHub blob creation. Full original remains in conversation, not added to repo.
+Integrated as static art for previously scoped shared buttons, tabs, bottom navigation, selected ordinary panels/dialogs, dungeon title and non-combat resource tracks. Older CSS defaults remain underneath. No added animation, game rule, timer, save or rarity-frame changes. Manifest now includes all new resources, updated HTML and asset credits, canonical cache suffix recalculated. Version remains V0.20 RC1 until V0.21 release consolidation.
+Acceptance: updated browser gate checks image decoding and dimensions, applied button sprite and existing screen coverage. Existing UI.1a/b and V0.20 regression suite retained. Pending CI and visual acceptance; individual screen layout redesign is not completed. main untouched.

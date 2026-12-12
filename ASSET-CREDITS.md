@@ -16,3 +16,6 @@
 
 ## R11.ART — новые оригинальные ресурсы
 41 изображение: 22 портрета, 18 эмблем, фон BG-01. Созданы для проекта с помощью генерации изображений ChatGPT; источники HR-01 V1, HR-02 V1, CL-01 V1, BG-01 V1. Не являются заимствованными изображениями Rappelz. Оригиналы и соответствие ID сохранены в QA-пакете. При публичном размещении сохраняются все прежние атрибуции; исключительные права на AI-графику не заявляются.
+
+## V0.21 UI-A01
+Original AI-generated artwork for Legacy of Summoners (ChatGPT image generation, 2026-12-12). Nine visual elements from one atlas, cropped and optimized as five WebP files (button state sprite, panel grain, title plaque, divider, resource track). No external game artwork used. Source image in project conversation; processed files in assets/ui-a01/.
