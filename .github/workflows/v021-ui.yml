@@ -1,0 +1,82 @@
+name: V0.21 UI acceptance
+on:
+  push:
+    branches: [dev/v021-new-look]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v021-ui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  engine:
+    if: github.ref == 'refs/heads/dev/v021-new-look'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: World persistence and offline cache
+        run: |
+          git diff --check 1f46017ddd06ce672e799dc27526b3173a0e6b44 HEAD
+          node qa/v020-world-v1-fixture.cjs
+          node qa/v020-world.cjs
+          node qa/v020-world-load.cjs
+          node qa/v020-chat.cjs
+          node qa/v020-economy.cjs
+          node qa/v020-arena.cjs
+          node qa/r14-cache.cjs
+          node qa/v017-boss-art.cjs --ready
+          node qa/v018-rifts.cjs
+      - name: Existing specialization and Rift balance
+        run: node qa/v018-rifts-balance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v021-world-balance
+          path: |
+            qa-output/v018/balance.json
+            qa-output/world-load.json
+          if-no-files-found: warn
+  browser:
+    if: github.ref == 'refs/heads/dev/v021-new-look'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Compact header and every primary tab at mobile widths
+        run: node qa/v021-ui1a-browser.cjs ${{ matrix.browser }}
+      - name: World migration, transactional storage and offline restart
+        run: node qa/v020-world-browser.cjs ${{ matrix.browser }}
+      - name: Local world chat mobile layout and persistence
+        run: node qa/v020-chat-browser.cjs ${{ matrix.browser }}
+      - name: Virtual exchange and leaderboard mobile layout
+        run: node qa/v020-economy-browser.cjs ${{ matrix.browser }}
+      - name: Arena matchmaking, rematch and transaction rollback
+        run: node qa/v020-arena-browser.cjs ${{ matrix.browser }}
+      - name: Existing mobile Rift interface and transactions
+        run: node qa/v018-rifts-browser.cjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v021-${{ matrix.browser }}
+          path: |
+            qa-output/v018/
+            qa-output/v021/
+          if-no-files-found: warn

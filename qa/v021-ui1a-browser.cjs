@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process');
+const {chromium,webkit,devices}=require('playwright'),engine=process.argv[2],type={chromium,webkit}[engine];assert(type);
+const root=process.cwd(),T=1796900000000,GAME='summoners-v010c-demo.html',baseline=cp.execFileSync('git',['show','6defca326614fc85dbe667d73c85d0f3d71699bd:'+GAME],{maxBuffer:8*1024*1024});
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');if(u.pathname==='/baseline.html'){res.setHeader('content-type',mime['.html']);return res.end(baseline);}const file=path.join(root,u.pathname==='/'?'index.html':u.pathname);if(!file.startsWith(root+path.sep))return res.writeHead(404).end();try{res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await type.launch();const out='qa-output/v021';fs.mkdirSync(out,{recursive:true});const metrics=[];
+try{for(const width of [320,393,430]){
+const ctx=await b.newContext({...engine==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true},viewport:{width,height:852},serviceWorkers:'block'}),errors=[];
+try{await ctx.addInitScript(t=>{Date.now=()=>t;window.setInterval=()=>0;},T);const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));
+const origin='http://127.0.0.1:'+server.address().port;
+const load=async file=>{await p.goto(origin+'/'+file);await p.evaluate(()=>{s=G.fresh('Тест интерфейса');save();tab='hunt';worldPage='dungeon';render();});};
+const measure=()=>p.locator('.world-section-tabs').evaluate(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height}));
+await load('baseline.html');const before=await measure();if(width===393)await p.screenshot({path:out+'/'+engine+'-before.png',animations:'disabled'});
+await load(GAME);const after=await measure();assert(after.top+35<before.top,JSON.stringify({width,before,after}));
+assert.equal(await p.locator('.world-shortcuts button').count(),2);
+for(const el of await p.locator('.world-shortcuts button').all()){const box=await el.boundingBox();assert(box&&box.height>=44&&box.width>=44);}
+const click=a=>p.locator('button[data-act="'+a+'"]').first().click();
+const check=async label=>{const size=await p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert(size.scroll<=size.w+1,JSON.stringify({width,label,size}));if(width===393)await p.screenshot({path:out+'/'+engine+'-'+label+'.png',animations:'disabled'});};
+await check('dungeon');for(const kind of ['worldchat','arena']){await click('infoOpen:'+kind);assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();}
+for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);await check('world-'+id);}
+for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);await check(id);}
+assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
+await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);await check('combat');assert.deepEqual(errors,[]);
+metrics.push({width,before,after,topSaved:before.top-after.top,bottomSaved:before.top+before.height-after.top-after.height});
+}finally{await ctx.close();}
+}fs.writeFileSync(out+'/'+engine+'-metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics));}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
