@@ -12,7 +12,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const load=async file=>{await p.goto(origin+'/'+file);await p.evaluate(()=>{s=G.fresh('Тест интерфейса');save();tab='hunt';worldPage='dungeon';render();});};
 const measure=()=>p.locator('.world-section-tabs').evaluate(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height}));
 await load('baseline.html');const before=await measure();if(width===393)await p.screenshot({path:out+'/'+engine+'-before.png',animations:'disabled'});
-await load(GAME);const after=await measure();assert(after.top+35<before.top,JSON.stringify({width,before,after}));
+await load(GAME);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),'dungeon');assert(await p.locator('button[data-act="world:dungeon"]').evaluate(el=>getComputedStyle(el).backgroundImage.includes('data:image/svg+xml')));const after=await measure();assert(after.top+35<before.top,JSON.stringify({width,before,after}));
 assert.equal(await p.locator('.world-shortcuts button').count(),2);
 for(const el of await p.locator('.world-shortcuts button').all()){const box=await el.boundingBox();assert(box&&box.height>=44&&box.width>=44);}
 const click=a=>p.locator('button[data-act="'+a+'"]').first().click();
@@ -28,10 +28,10 @@ await click('infoOpen:dungeon/roots');assert(await p.locator('button[data-act="d
 await click('dungeonFilter:all');assert.equal(await p.locator('.dungeon-card').count(),6);await click('dungeonPage:next');assert(await p.locator('.dungeon-card').count()>0);await click('dungeonFilter:local');
 if(width===393)await p.screenshot({path:out+'/'+engine+'-dungeon-open.png',animations:'disabled'});
 for(const kind of ['worldchat','arena']){await click('infoOpen:'+kind);assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();}
-for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);await check('world-'+id);}
-for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);await check(id);}
+for(const id of ['field','city','dungeon','boss','rifts']){await click('world:'+id);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check('world-'+id);}
+for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);if(id!=='shop')assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check(id);}
 assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
-await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);await check('combat');assert.deepEqual(errors,[]);
+await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),'combat');await check('combat');assert.deepEqual(errors,[]);
 metrics.push({width,before,after,topSaved:before.top-after.top,bottomSaved:before.top+before.height-after.top-after.height});
 }finally{await ctx.close();}
 }fs.writeFileSync(out+'/'+engine+'-metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics));}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
