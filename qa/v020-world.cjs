@@ -34,4 +34,23 @@ test('all supported populations have unique names and valid round-trip',()=>{
   assert.deepEqual(W.restore(copy(a),'Тест','shadow',n),a);
  }
 });
+test('WORLD.5: actual published engine and V0.19.3 saves migrate without changing legacy data',()=>{
+ const baselines=['1845603568817715595aa3726cf7c377cd268df1','9c302a8b945fcf1c85b2edfeca505c02d448aa78'];
+ let count=0;
+ for(const sha of baselines){
+  const html=require('node:child_process').execFileSync('git',['show',sha+':summoners-v010c-demo.html'],{encoding:'utf8',maxBuffer:8*1024*1024});
+  const m={exports:{}};new Function('module',html.match(/<script>([\s\S]*?)<\/script>/)[1])(m);const B=m.exports;
+  for(const [path,spec] of [[null,null],['mage','chaos'],['warrior','guardian'],['summoner','beast']]){
+   const s=B.fresh('Миграция RC1','wild');s.gold=12345;s.crystals=77;s.jp=777;
+   if(path){s.lv=100;s.path=path;s.spec=spec;s.jlv=B.jobCap(s);s.skill.bolt=5;s.owned.push('staff');s.items.staff=B.blankItem('plain',3);s.weapon='staff';s.pets.wolf=B.newPet('wolf',50,0);s.pets.wolf.plus=3;s.pets.wolf.training.power=3;s.pets.wolf.training.skill=2;s.activePet='wolf';if(spec==='beast'){s.pets.fairy=B.newPet('fairy',50,0);s.echo.second='fairy';}}
+   s.hp=B.maxHp(s);s.mp=B.maxMp(s);B.checkpoint(s,t);
+   const before=B.load(JSON.stringify(s)),after=G.load(JSON.stringify(s));assert(before&&after,sha+' '+path);
+   for(const k of Object.keys(before))assert.deepEqual(after[k],before[k],sha+' '+path+' '+k);
+   assert.equal(after.livingWorld.cursor,null);assert.deepEqual(after.worldArena,G.WorldArena.blank());
+   G.checkpoint(after,t);assert.equal(W.players(after.livingWorld).length,500);assert(W.players(after.livingWorld).every(p=>p.hunts+p.dungeons+p.trades+p.training===0));
+   const snapshot=JSON.stringify(after),loaded=G.load(snapshot);assert(loaded);assert.deepEqual(loaded,after);
+   const oldGold=after.gold,oldPets=copy(after.pets);G.checkpoint(after,t+W.SLOT*96);assert.equal(after.gold,oldGold);assert.deepEqual(after.pets,oldPets);const advanced=JSON.stringify(after);G.checkpoint(after,t+W.SLOT*96);assert.equal(JSON.stringify(after),advanced);count++;
+  }
+ }console.log(JSON.stringify({legacyMigrationFixtures:count,baselines}));
+});
 console.log(JSON.stringify({result:'PASS',cases,players:W.COUNT,maxCatchup:W.MAX_CATCHUP}));
