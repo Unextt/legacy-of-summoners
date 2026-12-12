@@ -3371,9 +3371,9 @@ const WorldArena=(()=>{
   for(const k of Object.keys(skills))if(canLearn(z,k))z.skill[k]=1;
   if(p.path==='summoner'){const species=p.level>=110?'wyrm':p.level>=75?'seraph':p.level>=50?'griffin':p.level>=25?'mistlynx':'wolf';z.pets[species]=newPet(species,p.level,0);z.activePet=species;}
   const a=heroProfile(z),ratio=b.atk/a.atk,hRatio=b.hp/a.hp;
-  const options=a.skills.map(k=>({...k,damage:k.damage*ratio,heal:k.heal*hRatio,shield:k.shield*hRatio,bleed:k.bleed*ratio,poison:k.poison*ratio,burn:k.burn*ratio}));
+  const scale=p.level<4?1:.65;const options=a.skills.map(k=>({...k,damage:k.damage*ratio*scale,heal:k.heal*hRatio*scale,shield:k.shield*hRatio*scale,bleed:k.bleed*ratio*scale,poison:k.poison*ratio*scale,burn:k.burn*ratio*scale}));
   if(p.level<4)options.splice(0,options.length,...b.skills.map(k=>({...k,key:'bolt'})));
-  return {...b,skills:options,companions:a.companions.map(c=>({...c,attack:b.pet/.36,skillAttack:b.pet/.36,shield:c.shield*hRatio,heal:c.heal*hRatio})),race:p.race,spec:p.spec,level:p.level,passive:{hpRegen:b.hp*.0015,mpRegen:b.mp*.002,life:0,guard:0,pen:0}};
+  return {...b,atk:b.atk*scale,skills:options,companions:a.companions.map(c=>({...c,attack:b.pet/.36*scale,skillAttack:b.pet/.36*scale,shield:c.shield*hRatio*scale,heal:c.heal*hRatio*scale})),race:p.race,spec:p.spec,level:p.level,passive:{hpRegen:b.hp*.0015,mpRegen:b.mp*.002,life:0,guard:0,pen:0}};
  }
  function duel(s,p,index,tactic){
   const a=heroProfile(s),b=duelBot(s.livingWorld,p,index),seed=random(s.livingWorld.seed^s.worldArena.seq,index),q=[a,b],hp=[a.hp,b.hp],mp=[a.mp,b.mp],cd=q.map(z=>z.skills.map(()=>0)),log=[],frames=[];
