@@ -85,12 +85,15 @@ async function run(){
     if(width===393)await page.screenshot({path:out+'/'+engine+'-393-inventory.png',animations:'disabled'});
     await click(page,'tab:hunt');
     await click(page,'world:rifts');
-    assert.equal(await page.locator('.ui21-rift-summary>span').count(),3);assert(await page.locator('.ui21-rift-cover').isVisible());
+    assert.equal(await page.locator('.ui21-rift-summary>span').count(),0);assert(await page.locator('.ui21-rift-cover').isVisible());
     assert(await page.getByText('Активность откроется на 18 уровне.').isVisible());
     const profile=make(G,150,builds[4],2,4);
     profile.rifts.highest=6;profile.cubes=200;profile.armorCubes=200;
     for(let i=0;i<6;i++)stone(G,profile,5,i,108662+983*i,i%2?'sky':'ice');
     await page.evaluate(raw=>{s=G.load(raw);if(!s||!save())throw Error('fixture');render();},JSON.stringify(profile));
+    assert.equal(await page.locator('.ui21-rift-summary>span').count(),3);
+    assert(await page.locator('.ui21-rift-cover').isVisible());
+    assert.deepEqual(await page.locator('.ui21-rift-summary>span>b').allTextContents(),await page.evaluate(()=>[(rift.unlockedTier(s)+1)+'/'+rift.levels.length,s.rifts.queue.length+'/3',String(s.rifts.wins)]));
     await layout(page);
     assert.equal(await page.locator('.rift-stone').count(),6);
     const images=await decode(page,'.rift-grid img');
