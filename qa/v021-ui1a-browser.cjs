@@ -42,6 +42,25 @@ assert(await p.locator('.ui21-item-quick-actions button[data-act="forge:twig"]')
 assert(await p.locator('.ui21-item-quick-actions').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.inv-compare')) & Node.DOCUMENT_POSITION_FOLLOWING)));
 await check('inventory-item');await click('forge:twig');assert(await p.locator('#forge').isVisible());await click('invForgeBack');await p.locator('#inv-overlay .inv-sheet-head button[data-act="invClose"]').click();assert.equal(await p.locator('#inv-overlay').count(),0);
 await click('gearFilter:favorite');assert.equal(await p.locator('.inv-bag-grid button.inv-cell').count(),0);await click('gearFilter:all');assert(await p.locator('.inv-bag-grid button.inv-cell').count()>0);await check('inventory-paper-doll');
+await click('tab:pets');
+assert.equal(await p.locator('.growth-pet-card').count(),0);
+assert(await p.locator('#ui21Taming').isVisible());
+await p.evaluate(()=>{s.pets.wolf=G.newPet('wolf',3,0);s.pets.skel=G.newPet('skel',2,0);s.activePet='wolf';petSelected='wolf';render();});
+assert.equal(await p.locator('.growth-pet-card').count(),2);
+assert(await p.locator('.ui21-pet-overview').innerText().then(x=>x.includes('Призванный питомец')));
+await p.locator('.growth-pet-card[data-act="petSelect:skel"]').click();
+assert(await p.locator('.growth-pet-card[data-act="petSelect:skel"]').isDisabled());
+assert(await p.locator('#ui21PetTrain').isVisible());assert(await p.locator('#ui21PetGear').isVisible());assert(await p.locator('#ui21PetEnchant').isVisible());
+await click('infoOpen:pet/skel');assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();
+await click('infoOpen:petbook');assert(await p.locator('.petbook-grid').isVisible());await p.locator('.info-sheet .info-close').click();
+await check('pets-owned');
+await click('tab:skills');assert(await p.locator('#ui21Active').isVisible());assert(await p.locator('#ui21Profession').isVisible());
+const skillCount=await p.evaluate(()=>Object.entries(G.skills).filter(([k,a])=>(!a.path||a.path===s.path)&&(!a.spec||a.spec===s.spec)).length);
+assert.equal(await p.locator('#ui21Active .skill-name-open').count(),skillCount);
+assert.equal(await p.locator('#ui21Active .skill-quick-plus').count(),skillCount);
+await p.locator('#ui21Active .skill-name-open').first().click();assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();
+await p.locator('#ui21Active button[data-act="infoOpen:autoskills"]').click();assert(await p.locator('#info-title').isVisible());await p.locator('.info-sheet .info-close').click();await check('skills-codex');
+await p.evaluate(()=>{s.pets={};s.activePet=null;petSelected=null;render();});
 for(const id of ['inventory','pets','skills','shop','settings']){await click('tab:'+id);if(id!=='shop')assert.equal(await p.locator('body').getAttribute('data-ui21-section'),id);await check(id);}
 assert.equal(await p.locator('.world-shortcuts').count(),0);assert(await p.locator('button[data-act="infoOpen:worldchat"]').isVisible());assert(await p.locator('button[data-act="infoOpen:arena"]').isVisible());
 await click('tab:hunt');await p.evaluate(()=>{if(!G.start(s,'rat'))throw Error('battle');render();});assert.equal(await p.locator('.world-shortcuts').count(),0);assert.equal(await p.locator('body').getAttribute('data-ui21-section'),'combat');await check('combat');assert.deepEqual(errors,[]);
