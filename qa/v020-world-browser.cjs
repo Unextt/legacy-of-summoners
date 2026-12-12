@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const options={...process.argv[2]==='webkit'?devices['iPhone 15']:{isMobile:true,hasTouch:true},viewport:{width:393,height:852},serviceWorkers:'allow'};
  const launch=async(override=null)=>{ctx=await type.launchPersistentContext(profile,options);await ctx.addInitScript(({t,override})=>{Date.now=()=>override??Number(sessionStorage.getItem('qa-world-clock')||t);window.setInterval=()=>0;},{t:T,override});};
  const observe=p=>{p.on('pageerror',e=>errors.push(e.message));return p;};
- const ready=async p=>{let got;const end=Date.now()+180000;while(Date.now()<end){got=await p.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys();return {controlled:navigator.serviceWorker.controller?.state,active:reg?.active?.state,waiting:reg?.waiting?.state,caches:await Promise.all(names.map(async n=>[n,(await (await caches.open(n)).keys()).length]))};});if(got.controlled==='activated'&&!got.waiting&&got.caches.some(([n,k])=>n.includes('V0.20 WORLD.2 DEV-2')&&k===762))return;await new Promise(r=>setTimeout(r,200));}throw Error('offline cache not ready '+JSON.stringify(got));};
+ const ready=async p=>{let got;const end=Date.now()+180000;while(Date.now()<end){got=await p.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys();return {controlled:navigator.serviceWorker.controller?.state,active:reg?.active?.state,waiting:reg?.waiting?.state,caches:await Promise.all(names.map(async n=>[n,(await (await caches.open(n)).keys()).length]))};});if(got.controlled==='activated'&&!got.waiting&&got.caches.some(([n,k])=>n.includes('V0.20 WORLD.3 DEV-1')&&k===762))return;await new Promise(r=>setTimeout(r,200));}throw Error('offline cache not ready '+JSON.stringify(got));};
  try{
   await launch();let p=observe(await ctx.newPage());
   const origin='http://127.0.0.1:'+server.address().port;
@@ -20,25 +20,25 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const base=await p.evaluate(()=>{if(!s||s.livingWorld.cursor===null)throw Error('migration missing');return {world:s.livingWorld,hero:[s.gold,s.xp,s.jp,s.kills],ids:G.LivingWorld.players(s.livingWorld).map(x=>x.id)};});
   assert.equal(base.ids.length,500);
   const result=await p.evaluate(()=>{
-   const old=s.livingWorld,raw=localStorage.getItem(KEY),write=Storage.prototype.setItem;
+   const old=s.livingWorld,oldEconomy=s.worldEconomy,raw=localStorage.getItem(KEY),write=Storage.prototype.setItem;
    sessionStorage.setItem('qa-world-clock',String(Date.now()+G.LivingWorld.SLOT*4));
    Storage.prototype.setItem=function(k,v){if(k===KEY)throw new DOMException('QA quota','QuotaExceededError');return write.call(this,k,v);};
-   let failed;try{failed=!save()&&s.livingWorld===old&&localStorage.getItem(KEY)===raw;}finally{Storage.prototype.setItem=write;}
+   let failed;try{failed=!save()&&s.livingWorld===old&&s.worldEconomy===oldEconomy&&localStorage.getItem(KEY)===raw;}finally{Storage.prototype.setItem=write;}
    const ok=save(),next=s.livingWorld;return {failed,ok,next,expected:G.LivingWorld.advance(old,Date.now()),hero:[s.gold,s.xp,s.jp,s.kills],bytes:localStorage.getItem(KEY).length};
   });
   assert(result.failed&&result.ok);assert.deepEqual(result.next,result.expected);assert.deepEqual(result.hero,base.hero);
   await ready(p);
   const perf=await p.evaluate(()=>{const W=G.LivingWorld,now=Date.now(),out=[];for(const n of [150,300,500,1000,2000]){const w=W.advance(W.blank('Нагрузка','shadow',n),now),a=performance.now(),next=W.advance(w,now+W.SLOT*96),b=performance.now(),raw=JSON.stringify(next),c=performance.now(),restored=W.restore(JSON.parse(raw),'Нагрузка','shadow',n),d=performance.now();if(!restored)throw Error('restore');out.push({n,catchupMs:b-a,serializeMs:c-b,restoreMs:d-c,chars:raw.length});}return out;});
   assert(perf.every(x=>x.catchupMs<5000&&x.restoreMs<500&&x.serializeMs<500));console.log('WORLD_BROWSER_LOAD '+JSON.stringify(perf));
-  const {now:resumeClock,expected,chat:expectedChat}=await p.evaluate(()=>{const now=Date.now()+G.LivingWorld.SLOT*20;const expected=G.LivingWorld.advance(s.livingWorld,now);return {now,expected,chat:G.WorldChat.advance(s.worldChat,expected,now)};});
+  const {now:resumeClock,expected,chat:expectedChat,economy:expectedEconomy}=await p.evaluate(()=>{const now=Date.now()+G.LivingWorld.SLOT*20;const expected=G.LivingWorld.advance(s.livingWorld,now);return {now,expected,chat:G.WorldChat.advance(s.worldChat,expected,now),economy:G.WorldEconomy.advance(s.worldEconomy,expected,now)};});
   assert.notDeepEqual(expected,result.next);
   if(process.argv[2]==='webkit')await new Promise(r=>setTimeout(r,1500));
   await ctx.close();ctx=null;await new Promise(r=>server.close(r));
   await launch(resumeClock);p=observe(await ctx.newPage());await p.goto(origin+'/',{waitUntil:'domcontentloaded'});await ready(p);await p.goto(origin+'/'+GAME,{waitUntil:'domcontentloaded'});
-  const resumed=await p.evaluate(()=>({world:s?.livingWorld,ids:G.LivingWorld.players(s?.livingWorld).map(x=>x.id),stored:JSON.parse(localStorage.getItem(KEY)).livingWorld,chat:s?.worldChat,storedChat:JSON.parse(localStorage.getItem(KEY)).worldChat}));
-  assert.deepEqual(resumed.world,expected);assert.deepEqual(resumed.stored,expected);assert.deepEqual(resumed.ids,base.ids);assert.deepEqual(resumed.chat,expectedChat);assert.deepEqual(resumed.storedChat,expectedChat);
+  const resumed=await p.evaluate(()=>({world:s?.livingWorld,ids:G.LivingWorld.players(s?.livingWorld).map(x=>x.id),stored:JSON.parse(localStorage.getItem(KEY)).livingWorld,chat:s?.worldChat,storedChat:JSON.parse(localStorage.getItem(KEY)).worldChat,economy:s.worldEconomy,storedEconomy:JSON.parse(localStorage.getItem(KEY)).worldEconomy}));
+  assert.deepEqual(resumed.world,expected);assert.deepEqual(resumed.stored,expected);assert.deepEqual(resumed.ids,base.ids);assert.deepEqual(resumed.chat,expectedChat);assert.deepEqual(resumed.storedChat,expectedChat);assert.deepEqual(resumed.economy,expectedEconomy);assert.deepEqual(resumed.storedEconomy,expectedEconomy);
   await p.reload({waitUntil:'domcontentloaded'});
-  assert.deepEqual(await p.evaluate(()=>s.livingWorld),expected);assert.deepEqual(await p.evaluate(()=>s.worldChat),expectedChat);assert.deepEqual(errors,[]);
+  assert.deepEqual(await p.evaluate(()=>s.livingWorld),expected);assert.deepEqual(await p.evaluate(()=>s.worldChat),expectedChat);assert.deepEqual(await p.evaluate(()=>s.worldEconomy),expectedEconomy);assert.deepEqual(errors,[]);
   console.log(JSON.stringify({result:'PASS',browser:process.argv[2],migration:true,quotaRollback:true,offlineReload:true,noReplay:true,players:base.ids.length,saveBytes:result.bytes}));
  }finally{if(ctx)await ctx.close();if(server.listening)server.close();fs.rmSync(profile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
