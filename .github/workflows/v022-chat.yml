@@ -1,4 +1,4 @@
-name: V0.22 CHAT.4 acceptance
+name: V0.22 CHAT.5 acceptance
 on:
   push:
     branches: [dev/v022-voices-world]

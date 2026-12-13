@@ -941,7 +941,7 @@ body.collection-fx-paused .pet-frame-art,body.collection-fx-paused .item-frame-a
 .world-chat-open{min-height:44px;flex-shrink:0}.world-chat-note{display:grid;gap:5px}.world-chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;min-width:0;margin:0}
 .world-chat-form input{min-width:0;width:100%;font-size:16px;box-sizing:border-box}.world-chat-form button{min-height:44px}
 .world-chat-history{display:grid;gap:4px;min-width:0}.world-chat-line{border:1px solid #49433a;border-radius:6px;background:#171b22;padding:5px 7px;min-width:0;overflow-wrap:anywhere}
-.world-chat-line>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.world-chat-line b{color:#d9bd8b;font-size:12px}.world-chat-line small{flex-shrink:0;font-size:10px}.world-chat-line p{font-size:12px;line-height:1.35;margin:3px 0 0}.world-chat-self{border-color:#637b8d}.world-chat-self b{color:#a7d2ef}
+.world-chat-line>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.world-chat-line b{color:#d9bd8b;font-size:12px}.world-chat-line small{flex-shrink:0;font-size:10px}.world-chat-line p{font-size:12px;line-height:1.35;margin:3px 0 0}.world-chat-self{border-color:#637b8d}.world-chat-self b{color:#a7d2ef}.world-chat-line .world-chat-nick{min-height:28px;max-width:100%;padding:2px 3px;border:0;background:transparent;color:#d9bd8b;font-size:12px;font-weight:700;text-align:left;overflow-wrap:anywhere;box-shadow:none}
 
 /* WORLD.3 compact exchange and ranking lists */
 .world-market-list{display:grid;gap:4px;min-width:0}.world-trade-row,.world-rank-row{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #49433a;background:#171b22;padding:6px;border-radius:6px;font-size:12px;min-width:0}.world-trade-row>div:first-child,.world-rank-row span{min-width:0;flex:1;overflow-wrap:anywhere}.world-trade-row>div:last-child{text-align:right;flex-shrink:0}.world-trade-row small{font-size:10px}.world-trade-row b,.world-rank-row b{color:#dfc18d}.world-rank-row>b{flex-shrink:0}.world-rank-row> b:first-child{min-width:34px}.world-rank-self{border-color:#637b8d}.world-rank-self b,.world-rank-self span{color:#a7d2ef}.world-rank-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.world-rank-tabs button{min-height:44px;padding:4px}
@@ -3483,7 +3483,7 @@ const LivingWorld=(()=>{
 })();
 /* WORLD.2: local simulated world chat; no network, no gameplay rewards. */
 const WorldChat=(()=>{
- const SCHEMA=4, STEP=45000, LIMIT=144, CATCHUP=8, MAX_TEXT=160, COOLDOWN=15000, STORY_LIMIT=4, MEMORY_LIMIT=256;
+ const SCHEMA=5, STEP=45000, LIMIT=144, CATCHUP=8, MAX_TEXT=160, COOLDOWN=15000, STORY_LIMIT=4, MEMORY_LIMIT=256, HERO_LIMIT=64, THREAD_MS=600000;
  const topics=['hello','hunt','dungeon','market','training','pets','rest','help','rivalry','achievement'];
  const lines={
  hello:['Всем доброго вечера!','Привет всем, кто сейчас в мире.','Сегодня снова в строю.','Удачной охоты всем!','Наконец-то нашлось время поиграть.','Кто тоже сегодня ненадолго?'],
@@ -3507,10 +3507,10 @@ const WorldChat=(()=>{
  const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
  const maxSlot=Math.floor(Number.MAX_SAFE_INTEGER/STEP);
  const clean=x=>typeof x==='string'?Array.from(x.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim()).slice(0,MAX_TEXT).join(''):'';
- const blank=()=>({schema:SCHEMA,enabled:true,cursor:null,lastSend:null,rows:[],recent:[],dialogue:null,stories:[],memory:[]});
+ const blank=()=>({schema:SCHEMA,enabled:true,cursor:null,lastSend:null,rows:[],recent:[],dialogue:null,stories:[],memory:[],heroMemory:[]});
  function restore(raw,w){
   if(raw===undefined)return blank();
-  if(!raw||![1,2,3,SCHEMA].includes(raw.schema)||typeof raw.enabled!=='boolean'||!(raw.cursor===null||int(raw.cursor,0,maxSlot))||!(raw.lastSend===null||int(raw.lastSend,0,Number.MAX_SAFE_INTEGER))||!Array.isArray(raw.rows)||raw.rows.length>LIMIT)return null;
+  if(!raw||![1,2,3,4,SCHEMA].includes(raw.schema)||typeof raw.enabled!=='boolean'||!(raw.cursor===null||int(raw.cursor,0,maxSlot))||!(raw.lastSend===null||int(raw.lastSend,0,Number.MAX_SAFE_INTEGER))||!Array.isArray(raw.rows)||raw.rows.length>LIMIT)return null;
   if(raw.cursor===null&&(raw.rows.length||raw.lastSend!==null))return null;
   let time=-1;for(const r of raw.rows){if(!Array.isArray(r)||r.length!==4||!int(r[0],0,Number.MAX_SAFE_INTEGER)||r[0]<time||Math.floor(r[0]/STEP)>raw.cursor||!int(r[1],-1,w.count-1)||typeof r[2]!=='string'||!r[2]||clean(r[2])!==r[2]||!topics.includes(r[3]))return null;time=r[0];}
   if(raw.lastSend!==null&&Math.floor(raw.lastSend/STEP)>raw.cursor)return null;
@@ -3527,7 +3527,10 @@ const WorldChat=(()=>{
   const memory=raw.schema<4?[]:raw.memory,keys=new Set();let last=-1;
   if(!Array.isArray(memory)||memory.length>MEMORY_LIMIT||raw.cursor===null&&memory.length)return null;
   for(const q of memory){if(!Array.isArray(q)||q.length!==7||!int(q[0],0,w.count-1)||!int(q[1],q[0]+1,w.count-1)||!int(q[2],-12,12)||!int(q[3],1,9999)||!int(q[4],last+1,raw.cursor)||!Object.hasOwn(memoryTopics,q[5])||!['talk','conflict','story'].includes(q[6])||keys.has(q[0]+':'+q[1]))return null;keys.add(q[0]+':'+q[1]);last=q[4];}
-  return {schema:SCHEMA,enabled:raw.enabled,cursor:raw.cursor,lastSend:raw.lastSend,rows:raw.rows.map(r=>r.slice()),recent:recent.slice(),dialogue:d?{script:d.script,next:d.next,a:d.a,b:d.b,started:d.started}:null,stories:stories.map(q=>({id:q.id,a:q.a,b:q.b,slots:q.slots.slice()})),memory:memory.map(q=>q.slice())};
+  const heroMemory=raw.schema<5?[]:raw.heroMemory,contacts=new Set();let lastContact=-1;
+  if(!Array.isArray(heroMemory)||heroMemory.length>HERO_LIMIT||raw.lastSend===null&&heroMemory.length)return null;
+  for(const q of heroMemory){if(!Array.isArray(q)||q.length!==5||!int(q[0],0,w.count-1)||!int(q[1],-12,12)||!int(q[2],1,9999)||!int(q[3],lastContact+1,raw.lastSend)||!Object.hasOwn(memoryTopics,q[4])||contacts.has(q[0]))return null;contacts.add(q[0]);lastContact=q[3];}
+  return {schema:SCHEMA,enabled:raw.enabled,cursor:raw.cursor,lastSend:raw.lastSend,rows:raw.rows.map(r=>r.slice()),recent:recent.slice(),dialogue:d?{script:d.script,next:d.next,a:d.a,b:d.b,started:d.started}:null,stories:stories.map(q=>({id:q.id,a:q.a,b:q.b,slots:q.slots.slice()})),memory:memory.map(q=>q.slice()),heroMemory:heroMemory.map(q=>q.slice())};
  }
  const cache=new WeakMap();
  function roster(w){let p=cache.get(w);if(!p){p=LivingWorld.players(w).map((x,i)=>({...x,index:i}));cache.set(w,p);}return p;}
@@ -3627,14 +3630,49 @@ const WorldChat=(()=>{
   return {...c,cursor:end,rows,recent,dialogue:d,stories,memory};
  }
  function toggle(c,w,now,enabled){if(typeof enabled!=='boolean'||!int(now,0,Number.MAX_SAFE_INTEGER)||enabled===c.enabled)return c;return {...advance(c,w,now),enabled,dialogue:null};}
+ // CHAT.5: local, topic-based conversation; no external model or network.
+ const followups={
+ hello:['Приятно встретиться снова. Чем сегодня занимаешься?','Расскажи, как идут приключения.','Хорошей игры!'],
+ hunt:['Старайся выбирать врага, которого можешь победить без лишних затрат.','Если бой слишком тяжёлый, попробуй улучшить экипировку.','А как у тебя с выживаемостью на охоте?'],
+ dungeon:['Проверь запас зелий и подходящие навыки перед новым заходом.','На боссе лучше не торопиться с расходом ресурсов.','У тебя уже получилось пройти это подземелье?'],
+ market:['Сравни предложения и оставь запас золота на улучшения.','Не обязательно покупать всё сразу.','Ты сейчас больше покупаешь или продаёшь?'],
+ training:['Проверь, какие навыки полезны именно твоей профессии.','Можно менять подход по одному навыку и сравнивать результат.','Что тебе сейчас важнее: урон или выживаемость?'],
+ pets:['Сравни навыки, роль и характеристики питомца.','Питомец может сильно помочь, если подходит твоей сборке.','Кого ты сейчас развиваешь?'],
+ rest:['Иногда полезно просто отдохнуть.','Играй в своём темпе.','Увидимся в мире!'],
+ help:['Посмотри игровую справку и сравни характеристики.','Расскажи, на каком этапе возникла проблема.','Попробуем разобраться по шагам.'],
+ rivalry:['У каждого своя тактика. Давай сравним результаты.','Можно спорить о сборках без перехода на личности.','На арене всё решает не только экипировка.']
+ };
+ function address(w,text){
+  const first=text.match(/^(@?)([\p{L}\p{N}]+)(?:[,:\s]+|$)/u);
+  if(!first)return {p:null,body:text,unknown:false};
+  const p=roster(w).find(x=>x.name.toLowerCase()===first[2].toLowerCase());
+  return p?{p,body:text.slice(first[0].length).trim(),unknown:false}:{p:null,body:text,unknown:first[1]==='@'};
+ }
+ function intentOf(text){
+  if(/(?:^|[\s,.!?])(?:спасибо|благодарю|спс|thx|thanks)(?:$|[\s,.!?])/iu.test(text))return 'thanks';
+  if(/(?:^|[\s,.!?])(?:идиот|тупой|дурак|слабак)(?:$|[\s,.!?])/iu.test(text))return 'hostile';
+  if(/^(?:пока|до встречи|bye)(?:$|[!.,\s])/iu.test(text))return 'bye';
+  if(/^(?:привет|здравствуй|хай|hello|hi)(?:$|[!.,\s])/iu.test(text))return 'hello';
+  if(/^(?:да|нет|ага|понял[а]?|ок|хорошо|согласен|не согласен|а что|а как|а если|почему|и что|что дальше|ещ[её]|расскажи)(?:$|[\s,.!?])/iu.test(text))return 'follow';
+  return 'topic';
+ }
+ function heroContacts(c,w){const p=roster(w);return c.heroMemory.slice().reverse().map(q=>({id:p[q[0]].id,name:p[q[0]].name,score:q[1],meetings:q[2],time:q[3],topic:memoryTopics[q[4]],label:relationLabel(q[1])}));}
+ function heroReply(w,p,slot,kind,intent,rows,old,continuing){
+  const pool=intent==='thanks'?['Не за что! Удачной игры.','Обращайся, если что.','Рад помочь.']:intent==='hostile'?['Давай без оскорблений.','Не хочу ругаться, поговорим об игре.','Лучше спокойно обсудить тактику.']:intent==='bye'?['До встречи!','Удачной игры, ещё увидимся.','До скорого.']:intent==='hello'?responses.hello:intent==='follow'?followups[kind]:responses[kind]||followups[kind];
+  const options=pool||followups.help,start=hash(w.seed,slot,p.index,kind,intent,old?.[2]||0)%options.length;
+  const fresh=Array.from({length:options.length},(_,i)=>options[(start+i)%options.length]).find(x=>!used(rows,x))||options[start];
+  let prefix=old&&old[1]>=3&&intent==='hello'?'Рад снова тебя видеть! ':old&&!continuing&&old[2]>=2&&intent==='topic'?'Помню наш разговор о '+memoryTopics[old[4]]+'. ':'';
+  return clean(prefix+fresh);
+ }
  function send(c,w,now,value){
   if(!c.enabled||!int(now,0,Number.MAX_SAFE_INTEGER)||c.cursor!==null&&Math.floor(now/STEP)<c.cursor||c.lastSend!==null&&now-c.lastSend<COOLDOWN)return null;
-  const text=clean(value);if(!text)return null;const a=advance(c,w,now),topic=classify(text.toLowerCase()),kind=topic||'hello',rows=[...a.rows,[now,-1,text,kind]];
-  const p=actor(w,Math.floor(now/STEP),rows,1);
-  const fallback=['Не совсем понял, но удачных приключений!','Не уверен, что правильно понял твою мысль.','Расскажи лучше, чем сейчас занимаешься.'];
-  const msg=topic?phrase(w,p,Math.floor(now/STEP),topic,rows,true):fallback.find(x=>!used(rows,x));
-  if(msg)rows.push([now,p.index,msg,kind]);
-  return {...a,lastSend:now,rows:rows.slice(-LIMIT)};
+  const text=clean(value);if(!text)return null;const a=advance(c,w,now),slot=Math.floor(now/STEP),target=address(w,text),body=target.body.toLowerCase(),intent=intentOf(body),previous=a.heroMemory.at(-1),continuing=!!previous&&now-previous[3]<=THREAD_MS&&(intent==='follow'||intent==='thanks'||intent==='bye'),p=target.p||(continuing?roster(w)[previous[0]]:actor(w,slot,a.rows,1)),old=a.heroMemory.find(q=>q[0]===p.index);
+  const detected=classify(body),context=continuing&&(!target.p||target.p.index===previous[0])?previous[4]:old&&intent==='follow'?old[4]:null,kind=(context&&(!detected||detected==='help'||intent==='thanks'||intent==='bye')?context:detected)||context||(intent==='hello'||!body?'hello':'help');
+  const rows=[...a.rows,[now,-1,text,kind]];
+  if(target.unknown)return {...a,lastSend:now,rows:rows.slice(-LIMIT)};
+  const msg=heroReply(w,p,slot,kind,intent,rows,old,continuing),delta=intent==='hostile'?-2:intent==='thanks'?2:1,heroMemory=a.heroMemory.filter(q=>q[0]!==p.index);
+  heroMemory.push([p.index,Math.max(-12,Math.min(12,(old?.[1]||0)+delta)),Math.min(9999,(old?.[2]||0)+1),now,kind]);
+  rows.push([now,p.index,msg,kind]);return {...a,lastSend:now,rows:rows.slice(-LIMIT),heroMemory:heroMemory.slice(-HERO_LIMIT)};
  }
  // CHAT.4: actual outcomes supplied by the game engine. No RNG or resource changes.
  const reactions={
@@ -3656,7 +3694,7 @@ const WorldChat=(()=>{
   return c;
  }
  function messages(c,w){const p=roster(w);return c.rows.map(([time,i,text,topic])=>({time,id:i===-1?'hero':p[i].id,name:i===-1?null:p[i].name,text,topic,virtual:i!==-1}));}
- return Object.freeze({SCHEMA,STEP,LIMIT,CATCHUP,MAX_TEXT,COOLDOWN,regulars:w=>regulars(w).slice(),STORY_LIMIT,MEMORY_LIMIT,relationshipArchive,storyCount:storyScripts.length,storyArchive,dialogueCount:scriptList.length,dialogueLines:scriptList.reduce((n,s)=>n+s.lines.length,0),conflictCount:scriptList.filter(s=>s.conflict).length,blank,restore,advance,toggle,send,announce,messages});
+ return Object.freeze({SCHEMA,STEP,LIMIT,CATCHUP,MAX_TEXT,COOLDOWN,regulars:w=>regulars(w).slice(),STORY_LIMIT,MEMORY_LIMIT,HERO_LIMIT,THREAD_MS,heroContacts,relationshipArchive,storyCount:storyScripts.length,storyArchive,dialogueCount:scriptList.length,dialogueLines:scriptList.reduce((n,s)=>n+s.lines.length,0),conflictCount:scriptList.filter(s=>s.conflict).length,blank,restore,advance,toggle,send,announce,messages});
 })();
 
 /* WORLD.3 DEV-2: shared exchange, reserved virtual buyers, bounded prices. */
@@ -4378,9 +4416,9 @@ const chatMarkupCache=new WeakMap();
 function worldChatView(){
  const c=s.worldChat,w=s.livingWorld;
  let data=chatMarkupCache.get(c);
- if(!data||data.world!==w){data={world:w,rows:G.WorldChat.messages(c,w).slice().reverse().map(m=>'<div class="world-chat-line'+(m.virtual?'':' world-chat-self')+'"><div><b>'+esc(m.name||s.name)+'</b><small>'+esc(new Date(m.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))+'</small></div><p>'+esc(m.text)+'</p></div>').join('')};chatMarkupCache.set(c,data);}
+ if(!data||data.world!==w){data={world:w,rows:G.WorldChat.messages(c,w).slice().reverse().map(m=>'<div class="world-chat-line'+(m.virtual?'':' world-chat-self')+'"><div>'+(m.virtual&&c.enabled?btn(esc(m.name),'worldChatMention:'+m.id,false,'world-chat-nick'):'<b>'+esc(m.name||s.name)+'</b>')+'<small>'+esc(new Date(m.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))+'</small></div><p>'+esc(m.text)+'</p></div>').join('')};chatMarkupCache.set(c,data);}
  return '<div class="ui21-social-cover" data-tone="chat"><b>Мировой канал · '+(c.enabled?'включён':'выключен')+'</b><small>500 виртуальных персонажей · офлайн</small></div><div class="world-chat-note"><small>Локальная симуляция: собеседники виртуальные, сообщения никуда не отправляются. Здесь есть постоянные завсегдатаи, шутки, споры и реакции на твои достижения. Ответы зависят от темы. История — до 144 сообщений.</small>'+btn(c.enabled?'Выключить чат':'Включить чат','worldChatToggle',false,'full')+'</div>'+btn('Истории игроков · '+c.stories.length,'infoOpen:worldstories',false,'full')+btn('Знакомства и соперники · '+c.memory.length,'infoOpen:worldrelations',false,'full')+
- (c.enabled?'<form id="worldChatForm" class="world-chat-form"><input name="chatMessage" maxlength="160" placeholder="Написать в мировой чат" aria-label="Сообщение" autocomplete="off" autocapitalize="sentences"><button type="submit">Отпр.</button></form><small>Не чаще одного сообщения за 15 секунд. Новые сообщения сверху.</small>':'<small>Чат выключен. Новые реплики не создаются.</small>')+
+ (c.enabled?'<form id="worldChatForm" class="world-chat-form"><input name="chatMessage" maxlength="160" placeholder="Написать в мировой чат" aria-label="Сообщение" autocomplete="off" autocapitalize="sentences"><button type="submit">Отпр.</button></form><small>Нажми на ник или напиши @ник. Ответы по темам; продолжение разговора до 10 минут. Интервал отправки 15 секунд.</small>':'<small>Чат выключен. Новые реплики не создаются.</small>')+
  '<div class="world-chat-history" role="log" aria-label="История мирового чата">'+(data.rows||'<small>Пока нет сообщений.</small>')+'</div>';
 }
 function worldStoriesView(){
@@ -4388,8 +4426,8 @@ function worldStoriesView(){
  return '<small>Сюжетные истории виртуальных игроков. Новые эпизоды появляются постепенно; здесь можно перечитать последние четыре истории с начала. События не дают наград герою.</small>'+ (stories.length?stories.map(q=>'<div class="panel"><div class="row"><b>'+esc(q.title)+'</b><small>'+esc(q.complete?'Завершена':'Глава '+q.chapter+' из '+q.total)+'</small></div><small>'+esc(q.participants.join(' · '))+'</small>'+q.messages.map((m,i)=>(i%2===0?'<small>Глава '+(i/2+1)+' · '+esc(new Date(m.time).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</small>':'')+'<div class="world-chat-line"><div><b>'+esc(m.name)+'</b></div><p>'+esc(m.text)+'</p></div>').join('')+'</div>').join(''):'<div class="panel"><small>Пока нет историй. Первые эпизоды появятся в мировом чате.</small></div>');
 }
 function worldRelationsView(){
- const memory=G.WorldChat.relationshipArchive(s.worldChat,s.livingWorld);
- return '<small>Виртуальные игроки помнят общие разговоры, споры и приключения. Здесь показаны 20 последних связей из '+memory.length+'. Отношения влияют на общение, но не на бой и награды.</small>'+(memory.length?memory.slice(0,20).map(q=>'<div class="panel"><div class="row"><b>'+esc(q.label)+'</b><small>'+q.meetings+' встреч · '+(q.score>0?'+':'')+q.score+'</small></div><b>'+esc(q.a+' · '+q.b)+'</b><small>'+esc(({talk:'Разговор о ',conflict:'Спор о ',story:'Общее приключение: '})[q.kind]+q.topic)+' · '+esc(new Date(q.time).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</small></div>').join(''):'<div class="panel"><small>Пока нет знакомств. Они появятся после завершённых разговоров.</small></div>');
+ const memory=G.WorldChat.relationshipArchive(s.worldChat,s.livingWorld),contacts=G.WorldChat.heroContacts(s.worldChat,s.livingWorld);
+ return '<div class="panel"><b>Твои знакомства · '+contacts.length+'</b><small>Последние 12 контактов. Отношения не влияют на награды.</small>'+(contacts.length?contacts.slice(0,12).map(q=>'<div class="row"><b>'+esc(q.name)+'</b><small>'+esc(q.label)+' · '+q.meetings+' встреч</small></div><small>Разговор о '+esc(q.topic)+'</small>').join(''):'<small>Напиши в мировой чат, чтобы познакомиться.</small>')+'</div><small>Виртуальные игроки помнят общие разговоры, споры и приключения. Здесь показаны 20 последних связей из '+memory.length+'. Отношения влияют на общение, но не на бой и награды.</small>'+(memory.length?memory.slice(0,20).map(q=>'<div class="panel"><div class="row"><b>'+esc(q.label)+'</b><small>'+q.meetings+' встреч · '+(q.score>0?'+':'')+q.score+'</small></div><b>'+esc(q.a+' · '+q.b)+'</b><small>'+esc(({talk:'Разговор о ',conflict:'Спор о ',story:'Общее приключение: '})[q.kind]+q.topic)+' · '+esc(new Date(q.time).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</small></div>').join(''):'<div class="panel"><small>Пока нет знакомств. Они появятся после завершённых разговоров.</small></div>');
 }
 function worldChatChange(next){
  if(!next)return false;const prev=s.worldChat;s.worldChat=next;
@@ -5385,7 +5423,7 @@ vfxMotion.addEventListener('change',()=>smoothSync());
 
 function render(){document.body.dataset.ui21Section=!s?'entry':tab==='hunt'?(s.fight||s.run?'combat':worldPage):tab==='shop'?shopPage:tab;document.body.classList.toggle('collection-fx-off',!collectionFxEnabled);if(battleOptions&&battleOptions!==s?.fight)battleOptions=null;document.body.classList.toggle('battle-stable',!!s&&!!s.fight&&tab==='hunt');document.body.classList.toggle('trade-compact',!!s&&tab==='shop'&&['shop','market','warehouse'].includes(shopPage)&&!s.fight&&!s.run&&storeOk);document.body.classList.toggle('inv-tab',!!s&&tab==='inventory');document.body.classList.toggle('inv-dialog-open',!!s&&tab==='inventory'&&inventoryPage==='gear'&&!!invSelected&&!!s.items[invSelected]);const delta=collectBattleVfx();document.body.classList.toggle('art-entry',!s);if(!s){smoothStop();infoStack=[];infoInert();nav.hidden=true;nav.style.display='none';app.innerHTML=`<div class="panel hero race-entry"><img class="menu-emblem" src="assets/r11art/menu-logo.webp" width="384" height="384" alt=""><h1>Наследие призывателей</h1><p class="muted">Там, где древние печати ослабли, пробуждаются существа забытых эпох.</p><p>Выбери происхождение героя. Профессию получишь в игре.</p><form id="create"><input maxlength="20" name="name" placeholder="Имя героя" autocomplete="off">${raceSelectionView()}<button class="primary full" style="margin-top:12px">Начать путешествие</button></form><p><small>V0.21.3 · Новый облик</small></p></div>`+initialMigrationView();return;}nav.hidden=false;nav.style.display='flex';updateMarkup(app,(s.fight&&tab==='hunt'?'':header())+(!(s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+ ((s.fight||s.run)&&tab!=='hunt'?`<div class="panel row battle-resume"><small>${battlePaused()?'Бой на паузе':s.fight?'Бой продолжается':'Забег в процессе'}</small>${btn('К бою','tab:hunt')}</div>`:'')+({hunt,inventory,pets,skills,shop,settings}[tab]())+((s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+(message?`<p class="toast">${esc(message)}</p>`:'')+infoSheet());updateMarkup(nav,tabs.map(([id,i,n])=>btn('<b>'+ui12NavIcon(id,i)+'</b>'+n,'tab:'+id,false,tab===id?'selected':'')).join(''));const combat=app.querySelector('.echo-combat');if(combat){const available=Math.max(0,Math.floor(nav.getBoundingClientRect().top-combat.getBoundingClientRect().top-window.scrollY-53));const value=available+'px';if(app.style.getPropertyValue('--echo-battle-min')!==value)app.style.setProperty('--echo-battle-min',value);}infoInert();paintBattleVfx(delta);smoothSync();arenaReplayPaint();arenaReplaySync();}
 function marketAtomic(change,success){const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно. Обнови страницу.');if(!change()){message='Покупка или продажа недоступна.';return false;}if(!save())throw Error('Не удалось сохранить сделку. Изменения отменены.');message=success;return true;}catch(error){s=JSON.parse(before);message=error.message;return false;}}
-function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(arenaAction(k,v,rest))return;if(k==='worldMarketMode'){if(infoStack.at(-1)==='worldmarket'&&['quotes','history'].includes(v)){worldMarketMode=v;render();}return;}if(k==='worldRankMode'||k==='worldRankPage'){if(infoStack.at(-1)!=='worldrank')return;if(k==='worldRankMode'&&['level','gold','activity'].includes(v)){worldRankMode=v;worldRankPage=0;}else if(k==='worldRankPage'){if(v==='self')worldRankPage=Math.floor((G.WorldEconomy.rankings(s.worldEconomy,s.livingWorld,s,worldRankMode).find(p=>!p.virtual).rank-1)/20);else if(['prev','next'].includes(v))worldRankPage+=v==='next'?1:-1;}render();return;}if(k==='worldChatToggle'){if(infoStack.at(-1)==='worldchat'){worldChatChange(G.WorldChat.toggle(s.worldChat,s.livingWorld,Date.now(),!s.worldChat.enabled));render();}return;}if(k.startsWith('city')){cityAction(k,rest);return;}if(battlePaused()&&['cast','potion','petcast','echoSpecial','echoSupport','retreat'].includes(k))return;if(riftAction(k,v,rest))return;
+function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(arenaAction(k,v,rest))return;if(k==='worldMarketMode'){if(infoStack.at(-1)==='worldmarket'&&['quotes','history'].includes(v)){worldMarketMode=v;render();}return;}if(k==='worldRankMode'||k==='worldRankPage'){if(infoStack.at(-1)!=='worldrank')return;if(k==='worldRankMode'&&['level','gold','activity'].includes(v)){worldRankMode=v;worldRankPage=0;}else if(k==='worldRankPage'){if(v==='self')worldRankPage=Math.floor((G.WorldEconomy.rankings(s.worldEconomy,s.livingWorld,s,worldRankMode).find(p=>!p.virtual).rank-1)/20);else if(['prev','next'].includes(v))worldRankPage+=v==='next'?1:-1;}render();return;}if(k==='worldChatMention'){if(infoStack.at(-1)==='worldchat'&&s.worldChat.enabled){const p=G.LivingWorld.players(s.livingWorld).find(x=>x.id===v),input=document.querySelector('#worldChatForm [name=chatMessage]');if(p&&input){const draft=input.value.replace(/^@[\p{L}\p{N}]+[,\s:]+/u,'');input.value=('@'+p.name+' '+draft).slice(0,160);input.focus();input.setSelectionRange(input.value.length,input.value.length);}}return;}if(k==='worldChatToggle'){if(infoStack.at(-1)==='worldchat'){worldChatChange(G.WorldChat.toggle(s.worldChat,s.livingWorld,Date.now(),!s.worldChat.enabled));render();}return;}if(k.startsWith('city')){cityAction(k,rest);return;}if(battlePaused()&&['cast','potion','petcast','echoSpecial','echoSupport','retreat'].includes(k))return;if(riftAction(k,v,rest))return;
 if(rift.active(s)&&['cast','potion','petcast','petmode','echoSpecial','echoSupport'].includes(k)){
   const actions={cast:()=>G.cast(s,v),potion:()=>G.potion(s),petcast:()=>G.petCast(s),
     petmode:()=>{s.petMode=s.petMode==='auto'?'manual':'auto';return true;},
