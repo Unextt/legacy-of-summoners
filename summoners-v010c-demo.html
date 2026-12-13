@@ -3477,7 +3477,7 @@ const LivingWorld=(()=>{
 })();
 /* WORLD.2: local simulated world chat; no network, no gameplay rewards. */
 const WorldChat=(()=>{
- const SCHEMA=3, STEP=45000, LIMIT=144, CATCHUP=8, MAX_TEXT=160, COOLDOWN=15000, STORY_LIMIT=4;
+ const SCHEMA=4, STEP=45000, LIMIT=144, CATCHUP=8, MAX_TEXT=160, COOLDOWN=15000, STORY_LIMIT=4, MEMORY_LIMIT=256;
  const topics=['hello','hunt','dungeon','market','training','pets','rest','help','rivalry'];
  const lines={
  hello:['Всем доброго вечера!','Привет всем, кто сейчас в мире.','Сегодня снова в строю.','Удачной охоты всем!','Наконец-то нашлось время поиграть.','Кто тоже сегодня ненадолго?'],
@@ -3501,10 +3501,10 @@ const WorldChat=(()=>{
  const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
  const maxSlot=Math.floor(Number.MAX_SAFE_INTEGER/STEP);
  const clean=x=>typeof x==='string'?Array.from(x.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim()).slice(0,MAX_TEXT).join(''):'';
- const blank=()=>({schema:SCHEMA,enabled:true,cursor:null,lastSend:null,rows:[],recent:[],dialogue:null,stories:[]});
+ const blank=()=>({schema:SCHEMA,enabled:true,cursor:null,lastSend:null,rows:[],recent:[],dialogue:null,stories:[],memory:[]});
  function restore(raw,w){
   if(raw===undefined)return blank();
-  if(!raw||![1,2,SCHEMA].includes(raw.schema)||typeof raw.enabled!=='boolean'||!(raw.cursor===null||int(raw.cursor,0,maxSlot))||!(raw.lastSend===null||int(raw.lastSend,0,Number.MAX_SAFE_INTEGER))||!Array.isArray(raw.rows)||raw.rows.length>LIMIT)return null;
+  if(!raw||![1,2,3,SCHEMA].includes(raw.schema)||typeof raw.enabled!=='boolean'||!(raw.cursor===null||int(raw.cursor,0,maxSlot))||!(raw.lastSend===null||int(raw.lastSend,0,Number.MAX_SAFE_INTEGER))||!Array.isArray(raw.rows)||raw.rows.length>LIMIT)return null;
   if(raw.cursor===null&&(raw.rows.length||raw.lastSend!==null))return null;
   let time=-1;for(const r of raw.rows){if(!Array.isArray(r)||r.length!==4||!int(r[0],0,Number.MAX_SAFE_INTEGER)||r[0]<time||Math.floor(r[0]/STEP)>raw.cursor||!int(r[1],-1,w.count-1)||typeof r[2]!=='string'||!r[2]||clean(r[2])!==r[2]||!topics.includes(r[3]))return null;time=r[0];}
   if(raw.lastSend!==null&&Math.floor(raw.lastSend/STEP)>raw.cursor)return null;
@@ -3518,7 +3518,10 @@ const WorldChat=(()=>{
    for(let j=0;j<q.slots.length;j++){const gap=j?storyGaps[j-1]:1;if(!int(q.slots[j],previous+gap,raw.cursor))return null;previous=q.slots[j];}
    ids.add(q.id);
   }
-  return {schema:SCHEMA,enabled:raw.enabled,cursor:raw.cursor,lastSend:raw.lastSend,rows:raw.rows.map(r=>r.slice()),recent:recent.slice(),dialogue:d?{script:d.script,next:d.next,a:d.a,b:d.b,started:d.started}:null,stories:stories.map(q=>({id:q.id,a:q.a,b:q.b,slots:q.slots.slice()}))};
+  const memory=raw.schema<4?[]:raw.memory,keys=new Set();let last=-1;
+  if(!Array.isArray(memory)||memory.length>MEMORY_LIMIT||raw.cursor===null&&memory.length)return null;
+  for(const q of memory){if(!Array.isArray(q)||q.length!==7||!int(q[0],0,w.count-1)||!int(q[1],q[0]+1,w.count-1)||!int(q[2],-12,12)||!int(q[3],1,9999)||!int(q[4],last+1,raw.cursor)||!topics.includes(q[5])||!['talk','conflict','story'].includes(q[6])||keys.has(q[0]+':'+q[1]))return null;keys.add(q[0]+':'+q[1]);last=q[4];}
+  return {schema:SCHEMA,enabled:raw.enabled,cursor:raw.cursor,lastSend:raw.lastSend,rows:raw.rows.map(r=>r.slice()),recent:recent.slice(),dialogue:d?{script:d.script,next:d.next,a:d.a,b:d.b,started:d.started}:null,stories:stories.map(q=>({id:q.id,a:q.a,b:q.b,slots:q.slots.slice()})),memory:memory.map(q=>q.slice())};
  }
  const cache=new WeakMap();
  function roster(w){let p=cache.get(w);if(!p){p=LivingWorld.players(w).map((x,i)=>({...x,index:i}));cache.set(w,p);}return p;}
@@ -3551,9 +3554,25 @@ const WorldChat=(()=>{
   return (manners[p.personality]?.[1]||'')+base;
  }
  function used(rows,base){return rows.some(r=>r[1]>=0&&r[2].includes(base));}
- function startDialogue(w,slot,rows,recent){
+ const memoryTopics={hello:'разговоре в городе',hunt:'охоте',dungeon:'подземельях',market:'торговле',training:'навыках',pets:'питомцах',rest:'отдыхе',help:'советах',rivalry:'соперничестве'};
+ function pairMemory(memory,a,b){const x=Math.min(a,b),y=Math.max(a,b);return memory.find(q=>q[0]===x&&q[1]===y);}
+ function remember(memory,a,b,slot,topic,kind){const x=Math.min(a,b),y=Math.max(a,b),old=pairMemory(memory,x,y),delta=kind==='conflict'?-2:kind==='story'?3:1;
+  if(old){if(slot<=old[4])return;memory.splice(memory.indexOf(old),1);}
+  memory.push([x,y,Math.max(-12,Math.min(12,(old?.[2]||0)+delta)),Math.min(9999,(old?.[3]||0)+1),slot,topic,kind]);if(memory.length>MEMORY_LIMIT)memory.shift();
+ }
+ function relationLabel(score){return score>=3?'Друзья':score<=-3?'Соперники':score<0?'Разногласия':score>0?'Знакомые':'Нейтрально';}
+ function relationshipArchive(c,w){const p=roster(w);return c.memory.slice().reverse().map(q=>({a:p[q[0]].name,b:p[q[1]].name,score:q[2],meetings:q[3],time:q[4]*STEP,topic:memoryTopics[q[5]],kind:q[6],label:relationLabel(q[2])}));}
+ function recalled(base,q,w,slot){if(!q||slot-q[4]<8||hash(w.seed,slot,'recall')%100>=65)return base;
+  const topic=memoryTopics[q[5]],pool=q[6]==='conflict'?['Помню наш спор о '+topic+'. ','Мы уже спорили о '+topic+'. ']:q[6]==='story'?['Помню наше приключение. ','После нашей истории снова встретились. ']:['Помню наш разговор о '+topic+'. ','Снова встретились после разговора о '+topic+'. '];
+  const msg=pool[hash(w.seed,slot,'recall-line')%pool.length]+base;return Array.from(msg).length<=MAX_TEXT?msg:base;
+ }
+ function startDialogue(w,slot,rows,recent,memory){
   const all=roster(w),online=all.filter(p=>p.online),pool=online.length>=2?online:all;
-  const first=actor(w,slot,rows),rival=hash(w.seed,slot,'conflict')%100<24,topic=topicFor(first,slot,w,null);
+  const eligible=new Map(pool.map(p=>[p.index,p])),recentActors=new Set(rows.slice(-4).map(r=>r[1])),regular=new Set(regulars(w));
+  const known=memory.slice(-64).filter(q=>eligible.has(q[0])&&eligible.has(q[1])&&(regular.has(q[0])||regular.has(q[1]))&&!recentActors.has(q[0])&&!recentActors.has(q[1]));
+  const reunion=known.length&&hash(w.seed,slot,'reunion')%100<38?known[hash(w.seed,slot,'reunion-pair')%known.length]:null;
+  const first=reunion?eligible.get(reunion[hash(w.seed,slot,'reunion-order')%2]):actor(w,slot,rows);
+  const rival=hash(w.seed,slot,'conflict')%100<(reunion?(reunion[2]<0?64:reunion[2]>=3?12:24):24),topic=topicFor(first,slot,w,null);
   const candidates=scriptList.map((s,i)=>({...s,i})).filter(s=>!recent.includes(s.i)&&!s.lines.some(l=>used(rows,l)));
   if(!candidates.length)return null;
   const byMood=candidates.filter(s=>s.conflict===rival),byTopic=byMood.filter(s=>s.topic===topic);
@@ -3561,11 +3580,11 @@ const WorldChat=(()=>{
   const script=choices[hash(w.seed,slot,'script')%choices.length].i;
   const others=pool.filter(p=>p.index!==first.index),opponents=others.filter(p=>p.personality!==first.personality);
   const heated=opponents.filter(p=>['competitive','bold','pragmatic'].includes(p.personality));
-  const picks=preferRegulars(w,slot,scriptList[script].conflict&&heated.length?heated:opponents.length?opponents:others,'partner'),second=picks[hash(w.seed,slot,'partner')%picks.length];
+  const picks=preferRegulars(w,slot,scriptList[script].conflict&&heated.length?heated:opponents.length?opponents:others,'partner'),second=reunion?eligible.get(reunion[0]===first.index?reunion[1]:reunion[0]):picks[hash(w.seed,slot,'partner')%picks.length];
   if(!second)return null;
   return {script,next:0,a:first.index,b:second.index,started:slot};
  }
- function storyTurn(stories,w,slot,rows,canStart){
+ function storyTurn(stories,w,slot,rows,canStart,memory){
   let q=stories.at(-1),n=q?.slots.length||0;
   if(!q||n===8){
    if(!canStart||hash(w.seed,slot,'story-start')%100>=18)return false;
@@ -3578,27 +3597,28 @@ const WorldChat=(()=>{
   if(n&&slot-q.slots.at(-1)<storyGaps[n-1])return false;
   const script=storyScripts[q.id],base=script.lines[n];
   rows.push([slot*STEP,n%2?q.b:q.a,base,script.topic]);if(rows.length>LIMIT)rows.shift();
-  stories[stories.length-1]={...q,slots:[...q.slots,slot]};return true;
+  stories[stories.length-1]={...q,slots:[...q.slots,slot]};if(n===7)remember(memory,q.a,q.b,slot,script.topic,'story');return true;
  }
  function storyArchive(c,w){const p=roster(w);return c.stories.slice().reverse().map(q=>({id:q.id,title:storyScripts[q.id].title,complete:q.slots.length===8,chapter:Math.ceil(q.slots.length/2),total:4,participants:[p[q.a].name,p[q.b].name],messages:q.slots.map((slot,i)=>({time:slot*STEP,name:p[i%2?q.b:q.a].name,text:storyScripts[q.id].lines[i]}))}));}
  function advance(c,w,now){
   if(!int(now,0,Number.MAX_SAFE_INTEGER))return c;
   const end=Math.floor(now/STEP);if(c.cursor!==null&&end<=c.cursor)return c;
   if(!c.enabled)return {...c,cursor:end,dialogue:null};
-  const rows=c.rows.slice(),recent=c.recent.slice(),stories=c.stories.slice(),start=c.cursor===null?Math.max(0,end-2):Math.max(c.cursor+1,end-CATCHUP+1);
+  const rows=c.rows.slice(),recent=c.recent.slice(),stories=c.stories.slice(),memory=c.memory.slice(),start=c.cursor===null?Math.max(0,end-2):Math.max(c.cursor+1,end-CATCHUP+1);
   let d=c.dialogue?{...c.dialogue}:null;
   if(d&&start-d.started>12)d=null;
   for(let slot=start;slot<=end;slot++){
-   if(!d&&storyTurn(stories,w,slot,rows,c.cursor!==null))continue;
+   if(!d&&storyTurn(stories,w,slot,rows,c.cursor!==null,memory))continue;
    if(!d&&c.cursor!==null&&hash(w.seed,slot,'chat-roll')%100<25)continue;
-   if(!d){d=startDialogue(w,slot,rows,recent);if(!d)continue;recent.push(d.script);if(recent.length>18)recent.shift();}
+   if(!d){d=startDialogue(w,slot,rows,recent,memory);if(!d)continue;recent.push(d.script);if(recent.length>18)recent.shift();}
    const s=scriptList[d.script],p=roster(w)[d.next%2===0?d.a:d.b],base=s.lines[d.next];
    if(used(rows,base)){d=null;continue;}
-   rows.push([slot*STEP,p.index,styled(base,p,w,slot),s.topic]);
+   const line=styled(base,p,w,slot),msg=d.next===0?recalled(line,pairMemory(memory,d.a,d.b),w,slot):line;
+   rows.push([slot*STEP,p.index,msg,s.topic]);
    if(rows.length>LIMIT)rows.shift();
-   d={...d,next:d.next+1};if(d.next>=s.lines.length)d=null;
+   d={...d,next:d.next+1};if(d.next>=s.lines.length){remember(memory,d.a,d.b,slot,s.topic,s.conflict?'conflict':'talk');d=null;}
   }
-  return {...c,cursor:end,rows,recent,dialogue:d,stories};
+  return {...c,cursor:end,rows,recent,dialogue:d,stories,memory};
  }
  function toggle(c,w,now,enabled){if(typeof enabled!=='boolean'||!int(now,0,Number.MAX_SAFE_INTEGER)||enabled===c.enabled)return c;return {...advance(c,w,now),enabled,dialogue:null};}
  function send(c,w,now,value){
@@ -3611,7 +3631,7 @@ const WorldChat=(()=>{
   return {...a,lastSend:now,rows:rows.slice(-LIMIT)};
  }
  function messages(c,w){const p=roster(w);return c.rows.map(([time,i,text,topic])=>({time,id:i===-1?'hero':p[i].id,name:i===-1?null:p[i].name,text,topic,virtual:i!==-1}));}
- return Object.freeze({SCHEMA,STEP,LIMIT,CATCHUP,MAX_TEXT,COOLDOWN,regulars:w=>regulars(w).slice(),STORY_LIMIT,storyCount:storyScripts.length,storyArchive,dialogueCount:scriptList.length,dialogueLines:scriptList.reduce((n,s)=>n+s.lines.length,0),conflictCount:scriptList.filter(s=>s.conflict).length,blank,restore,advance,toggle,send,messages});
+ return Object.freeze({SCHEMA,STEP,LIMIT,CATCHUP,MAX_TEXT,COOLDOWN,regulars:w=>regulars(w).slice(),STORY_LIMIT,MEMORY_LIMIT,relationshipArchive,storyCount:storyScripts.length,storyArchive,dialogueCount:scriptList.length,dialogueLines:scriptList.reduce((n,s)=>n+s.lines.length,0),conflictCount:scriptList.filter(s=>s.conflict).length,blank,restore,advance,toggle,send,messages});
 })();
 
 /* WORLD.3 DEV-2: shared exchange, reserved virtual buyers, bounded prices. */
@@ -4323,13 +4343,17 @@ function worldChatView(){
  const c=s.worldChat,w=s.livingWorld;
  let data=chatMarkupCache.get(c);
  if(!data||data.world!==w){data={world:w,rows:G.WorldChat.messages(c,w).slice().reverse().map(m=>'<div class="world-chat-line'+(m.virtual?'':' world-chat-self')+'"><div><b>'+esc(m.name||s.name)+'</b><small>'+esc(new Date(m.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))+'</small></div><p>'+esc(m.text)+'</p></div>').join('')};chatMarkupCache.set(c,data);}
- return '<div class="ui21-social-cover" data-tone="chat"><b>Мировой канал · '+(c.enabled?'включён':'выключен')+'</b><small>500 виртуальных персонажей · офлайн</small></div><div class="world-chat-note"><small>Локальная симуляция: собеседники виртуальные, сообщения никуда не отправляются. Здесь есть постоянные завсегдатаи, шутки и споры. Ответы зависят от темы. История — до 144 сообщений.</small>'+btn(c.enabled?'Выключить чат':'Включить чат','worldChatToggle',false,'full')+'</div>'+btn('Истории игроков · '+c.stories.length,'infoOpen:worldstories',false,'full')+
+ return '<div class="ui21-social-cover" data-tone="chat"><b>Мировой канал · '+(c.enabled?'включён':'выключен')+'</b><small>500 виртуальных персонажей · офлайн</small></div><div class="world-chat-note"><small>Локальная симуляция: собеседники виртуальные, сообщения никуда не отправляются. Здесь есть постоянные завсегдатаи, шутки и споры. Ответы зависят от темы. История — до 144 сообщений.</small>'+btn(c.enabled?'Выключить чат':'Включить чат','worldChatToggle',false,'full')+'</div>'+btn('Истории игроков · '+c.stories.length,'infoOpen:worldstories',false,'full')+btn('Знакомства и соперники · '+c.memory.length,'infoOpen:worldrelations',false,'full')+
  (c.enabled?'<form id="worldChatForm" class="world-chat-form"><input name="chatMessage" maxlength="160" placeholder="Написать в мировой чат" aria-label="Сообщение" autocomplete="off" autocapitalize="sentences"><button type="submit">Отпр.</button></form><small>Не чаще одного сообщения за 15 секунд. Новые сообщения сверху.</small>':'<small>Чат выключен. Новые реплики не создаются.</small>')+
  '<div class="world-chat-history" role="log" aria-label="История мирового чата">'+(data.rows||'<small>Пока нет сообщений.</small>')+'</div>';
 }
 function worldStoriesView(){
  const stories=G.WorldChat.storyArchive(s.worldChat,s.livingWorld);
  return '<small>Сюжетные истории виртуальных игроков. Новые эпизоды появляются постепенно; здесь можно перечитать последние четыре истории с начала. События не дают наград герою.</small>'+ (stories.length?stories.map(q=>'<div class="panel"><div class="row"><b>'+esc(q.title)+'</b><small>'+esc(q.complete?'Завершена':'Глава '+q.chapter+' из '+q.total)+'</small></div><small>'+esc(q.participants.join(' · '))+'</small>'+q.messages.map((m,i)=>(i%2===0?'<small>Глава '+(i/2+1)+' · '+esc(new Date(m.time).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</small>':'')+'<div class="world-chat-line"><div><b>'+esc(m.name)+'</b></div><p>'+esc(m.text)+'</p></div>').join('')+'</div>').join(''):'<div class="panel"><small>Пока нет историй. Первые эпизоды появятся в мировом чате.</small></div>');
+}
+function worldRelationsView(){
+ const memory=G.WorldChat.relationshipArchive(s.worldChat,s.livingWorld);
+ return '<small>Виртуальные игроки помнят общие разговоры, споры и приключения. Здесь показаны 20 последних связей из '+memory.length+'. Отношения влияют на общение, но не на бой и награды.</small>'+(memory.length?memory.slice(0,20).map(q=>'<div class="panel"><div class="row"><b>'+esc(q.label)+'</b><small>'+q.meetings+' встреч · '+(q.score>0?'+':'')+q.score+'</small></div><b>'+esc(q.a+' · '+q.b)+'</b><small>'+esc(({talk:'Разговор о ',conflict:'Спор о ',story:'Общее приключение: '})[q.kind]+q.topic)+' · '+esc(new Date(q.time).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</small></div>').join(''):'<div class="panel"><small>Пока нет знакомств. Они появятся после завершённых разговоров.</small></div>');
 }
 function worldChatChange(next){
  if(!next)return false;const prev=s.worldChat;s.worldChat=next;
@@ -4421,8 +4445,8 @@ function arenaAction(k,v,rest){
  render();return true;
 }
 
-function infoSheet(){if(!s||!infoStack.length)return '';const key=infoStack.at(-1),[kind,id]=key.split('/');let title='',body='';if(kind==='eventlog'){title='Журнал событий';body='<div class="log event-journal">'+(s.log.map(t=>'<div>'+esc(t)+'</div>').join('')||'<p class="muted">Пока нет событий.</p>')+'</div>';}else if(kind==='arena'){title='Арена';body=arenaView();}else if(kind==='worldmarket'){title='Биржа мира';body=worldMarketView();}else if(kind==='worldrank'){title='Рейтинги мира';body=worldRankView();}else if(kind==='worldchat'){title='Мировой чат';body=worldChatView();}else if(kind==='worldstories'){title='Истории игроков';body=worldStoriesView();}else if(kind==='hero'){title='Характеристики героя';body=infoHeroView();}else if(kind==='sources'){title='Источники бонусов';body=infoSourceView();}else if(kind==='belt'){title='Пояс питомцев';body=infoBeltView();}else if(kind==='pet'){title='Характеристики питомца';body=infoPetView(id)+echoPetInfo(id)+(s.pets[id]?petBookSelectLabel('owned',id)+btn('Сравнение моих питомцев','infoOpen:petcompare',false,'full'):'');}else if(kind==='guild'){title='Контракты гильдии';body=guildView();}else if(kind==='petbook'){title='Книга призывателя';body=petBookView();}else if(kind==='petkind'&&Object.hasOwn(G.pets,id)){title='Сведения о существе';body=petBookDetail(id);}else if(kind==='petcompare'){title='Сравнение питомцев';body=petBookCompare();}else if(kind==='sets'){title='Комплекты и свойства';body=equipmentEffectView();}else if(kind==='setCatalog'){title='Каталог комплектов';body=equipmentCatalogView();}else if(kind==='skill'&&Object.hasOwn(G.skills,id)){title='Навык и карты';body=skillInfoView(id);}else if(kind==='autoskills'){title='Автонавыки';body=autoSkillView();}else if(kind==='worldmap'){title='Карта мира';body=worldMapView();}else if(kind==='trade'&&tradeOffer(id)){title='Описание товара';body=tradeView(id);}else if(kind==='favzones'){title='Избранные области';body=worldFavoriteView();}else if(kind==='bestiary'){title='Бестиарий';body=worldBestiaryView();}else if(kind==='monster'&&G.enemies.some(e=>e.id===id)){title='Противник';body=worldMonsterView(id);}else if(kind==='quest'&&Object.hasOwn(G.quests,id)){title='Задание';body=worldQuestDetail(id);}else if(kind==='dungeon'&&Object.hasOwn(G.dungeons,id)){title='Подземелье';body=worldDungeonDetail(id);}else if(kind==='bosscard'&&Object.hasOwn(G.bossCards,id)){title='Карта босса';body=bossCardDetail(id);}else if(kind==='bosssets'){title='Коллекционные комплекты';body=bossSetsView();}else if(kind==='help'&&INFO_HELP[id]){title=INFO_HELP[id][0];body='<p class="info-text">'+esc(INFO_HELP[id][1])+'</p>'+btn('Вся игровая справка','infoOpen:guide',false,'full');}else if(kind==='guide'){title='Игровая справка';body=[["Герой и бой",["hero","jobs","autoSkills","hunt","encounters","dungeon","boss","city"]],["Питомцы",["pets","taming","evolution","belt"]],["Экипировка",["gear","sets","forge","forgeExtra","stones","cards","loot"]],["Экономика и сохранения",["economy","market","farm","save"]]].map(([title,keys])=>'<section class="ui3-guide-group"><h3>'+esc(title)+'</h3><div class="ui3-guide-grid">'+keys.map(k=>btn(esc(INFO_HELP[k][0]),'infoOpen:help/'+k,false,'full')).join('')+'</div></section>').join('');}else return '';return '<div class="inv-overlay info-overlay" id="info-overlay" data-ui21-dialog="'+esc(kind)+'"><button class="inv-backdrop" data-act="infoClose" aria-label="Закрыть справку"></button><section class="inv-sheet info-sheet" role="dialog" aria-modal="true" aria-labelledby="info-title"><div class="row inv-sheet-head"><h2 id="info-title">'+esc(title)+'</h2>'+btn('×','infoClose',false,'info-close')+'</div><div class="inv-sheet-body info-body'+(['petbook','petkind','petcompare'].includes(kind)?' petbook-body':'')+'">'+(infoStack.length>1?btn('‹ Назад','infoBack',false,'full'):'')+body+'</div></section></div>';}
-function infoAction(k,v){if(k==='infoOpen'){const [kind,id]=v.split('/');if(!(['hero','sources','belt','guide','sets','setCatalog','autoskills','worldmap','bestiary','favzones','guild','petbook','petcompare','worldchat','worldstories','worldmarket','worldrank','arena','eventlog'].includes(v)||v==='bosssets'||kind==='bosscard'&&Object.hasOwn(G.bossCards,id)||kind==='petkind'&&Object.hasOwn(G.pets,id)||kind==='help'&&Object.hasOwn(INFO_HELP,id)||kind==='pet'&&Object.hasOwn(s.pets,id)||kind==='skill'&&Object.hasOwn(G.skills,id)||kind==='trade'&&tradeOffer(id)||kind==='monster'&&G.enemies.some(e=>e.id===id)||kind==='quest'&&Object.hasOwn(G.quests,id)||kind==='dungeon'&&Object.hasOwn(G.dungeons,id)))return;if(kind==='guild'&&infoStack.at(-1)!==v)guildRegion=s.zone;if(kind==='trade'&&infoStack.at(-1)!==v)message='';if(kind==='worldmap'&&infoStack.at(-1)!==v)mapSelected=s.zone;if(kind==='skill'&&infoStack.at(-1)!==v)previewCardRank=G.cardRank(s,id)||1;if(!infoStack.length)infoReturn=document.activeElement?.dataset?.act||null;if(infoStack.at(-1)!==v){const old=infoStack.indexOf(v);if(old>=0)infoStack=infoStack.slice(0,old+1);else infoStack.push(v);}}else if(k==='infoBack')infoStack.pop();else infoStack=[];render();if(infoStack.length){const body=document.querySelector('.info-body');if(body)body.scrollTop=0;document.querySelector('.info-close')?.focus({preventScroll:true});}else if(infoReturn){[...document.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===infoReturn)?.focus({preventScroll:true});infoReturn=null;}}
+function infoSheet(){if(!s||!infoStack.length)return '';const key=infoStack.at(-1),[kind,id]=key.split('/');let title='',body='';if(kind==='eventlog'){title='Журнал событий';body='<div class="log event-journal">'+(s.log.map(t=>'<div>'+esc(t)+'</div>').join('')||'<p class="muted">Пока нет событий.</p>')+'</div>';}else if(kind==='arena'){title='Арена';body=arenaView();}else if(kind==='worldmarket'){title='Биржа мира';body=worldMarketView();}else if(kind==='worldrank'){title='Рейтинги мира';body=worldRankView();}else if(kind==='worldchat'){title='Мировой чат';body=worldChatView();}else if(kind==='worldstories'){title='Истории игроков';body=worldStoriesView();}else if(kind==='worldrelations'){title='Знакомства и соперники';body=worldRelationsView();}else if(kind==='hero'){title='Характеристики героя';body=infoHeroView();}else if(kind==='sources'){title='Источники бонусов';body=infoSourceView();}else if(kind==='belt'){title='Пояс питомцев';body=infoBeltView();}else if(kind==='pet'){title='Характеристики питомца';body=infoPetView(id)+echoPetInfo(id)+(s.pets[id]?petBookSelectLabel('owned',id)+btn('Сравнение моих питомцев','infoOpen:petcompare',false,'full'):'');}else if(kind==='guild'){title='Контракты гильдии';body=guildView();}else if(kind==='petbook'){title='Книга призывателя';body=petBookView();}else if(kind==='petkind'&&Object.hasOwn(G.pets,id)){title='Сведения о существе';body=petBookDetail(id);}else if(kind==='petcompare'){title='Сравнение питомцев';body=petBookCompare();}else if(kind==='sets'){title='Комплекты и свойства';body=equipmentEffectView();}else if(kind==='setCatalog'){title='Каталог комплектов';body=equipmentCatalogView();}else if(kind==='skill'&&Object.hasOwn(G.skills,id)){title='Навык и карты';body=skillInfoView(id);}else if(kind==='autoskills'){title='Автонавыки';body=autoSkillView();}else if(kind==='worldmap'){title='Карта мира';body=worldMapView();}else if(kind==='trade'&&tradeOffer(id)){title='Описание товара';body=tradeView(id);}else if(kind==='favzones'){title='Избранные области';body=worldFavoriteView();}else if(kind==='bestiary'){title='Бестиарий';body=worldBestiaryView();}else if(kind==='monster'&&G.enemies.some(e=>e.id===id)){title='Противник';body=worldMonsterView(id);}else if(kind==='quest'&&Object.hasOwn(G.quests,id)){title='Задание';body=worldQuestDetail(id);}else if(kind==='dungeon'&&Object.hasOwn(G.dungeons,id)){title='Подземелье';body=worldDungeonDetail(id);}else if(kind==='bosscard'&&Object.hasOwn(G.bossCards,id)){title='Карта босса';body=bossCardDetail(id);}else if(kind==='bosssets'){title='Коллекционные комплекты';body=bossSetsView();}else if(kind==='help'&&INFO_HELP[id]){title=INFO_HELP[id][0];body='<p class="info-text">'+esc(INFO_HELP[id][1])+'</p>'+btn('Вся игровая справка','infoOpen:guide',false,'full');}else if(kind==='guide'){title='Игровая справка';body=[["Герой и бой",["hero","jobs","autoSkills","hunt","encounters","dungeon","boss","city"]],["Питомцы",["pets","taming","evolution","belt"]],["Экипировка",["gear","sets","forge","forgeExtra","stones","cards","loot"]],["Экономика и сохранения",["economy","market","farm","save"]]].map(([title,keys])=>'<section class="ui3-guide-group"><h3>'+esc(title)+'</h3><div class="ui3-guide-grid">'+keys.map(k=>btn(esc(INFO_HELP[k][0]),'infoOpen:help/'+k,false,'full')).join('')+'</div></section>').join('');}else return '';return '<div class="inv-overlay info-overlay" id="info-overlay" data-ui21-dialog="'+esc(kind)+'"><button class="inv-backdrop" data-act="infoClose" aria-label="Закрыть справку"></button><section class="inv-sheet info-sheet" role="dialog" aria-modal="true" aria-labelledby="info-title"><div class="row inv-sheet-head"><h2 id="info-title">'+esc(title)+'</h2>'+btn('×','infoClose',false,'info-close')+'</div><div class="inv-sheet-body info-body'+(['petbook','petkind','petcompare'].includes(kind)?' petbook-body':'')+'">'+(infoStack.length>1?btn('‹ Назад','infoBack',false,'full'):'')+body+'</div></section></div>';}
+function infoAction(k,v){if(k==='infoOpen'){const [kind,id]=v.split('/');if(!(['hero','sources','belt','guide','sets','setCatalog','autoskills','worldmap','bestiary','favzones','guild','petbook','petcompare','worldchat','worldstories','worldrelations','worldmarket','worldrank','arena','eventlog'].includes(v)||v==='bosssets'||kind==='bosscard'&&Object.hasOwn(G.bossCards,id)||kind==='petkind'&&Object.hasOwn(G.pets,id)||kind==='help'&&Object.hasOwn(INFO_HELP,id)||kind==='pet'&&Object.hasOwn(s.pets,id)||kind==='skill'&&Object.hasOwn(G.skills,id)||kind==='trade'&&tradeOffer(id)||kind==='monster'&&G.enemies.some(e=>e.id===id)||kind==='quest'&&Object.hasOwn(G.quests,id)||kind==='dungeon'&&Object.hasOwn(G.dungeons,id)))return;if(kind==='guild'&&infoStack.at(-1)!==v)guildRegion=s.zone;if(kind==='trade'&&infoStack.at(-1)!==v)message='';if(kind==='worldmap'&&infoStack.at(-1)!==v)mapSelected=s.zone;if(kind==='skill'&&infoStack.at(-1)!==v)previewCardRank=G.cardRank(s,id)||1;if(!infoStack.length)infoReturn=document.activeElement?.dataset?.act||null;if(infoStack.at(-1)!==v){const old=infoStack.indexOf(v);if(old>=0)infoStack=infoStack.slice(0,old+1);else infoStack.push(v);}}else if(k==='infoBack')infoStack.pop();else infoStack=[];render();if(infoStack.length){const body=document.querySelector('.info-body');if(body)body.scrollTop=0;document.querySelector('.info-close')?.focus({preventScroll:true});}else if(infoReturn){[...document.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===infoReturn)?.focus({preventScroll:true});infoReturn=null;}}
 function infoInert(){const open=!!s&&infoStack.length>0;document.body.classList.toggle('info-dialog-open',open);for(const node of app.children){const next=open&&node.id!=='info-overlay';if(node.inert!==next)node.inert=next;}if(nav.inert!==open)nav.inert=open;}
 document.addEventListener('keydown',e=>{if(!infoStack.length)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();infoAction('infoClose','');}else if(e.key==='Tab'){const q=[...document.querySelectorAll('.info-sheet button:not(:disabled)')];if(q.length&&(e.shiftKey&&document.activeElement===q[0]||!e.shiftKey&&document.activeElement===q.at(-1))){e.preventDefault();(e.shiftKey?q.at(-1):q[0]).focus();}e.stopImmediatePropagation();}},true);
 
