@@ -45,6 +45,7 @@ async function offline(b,url){
  await p.click('a[href="'+GAME+'"]');await p.waitForSelector('#create');
  await p.fill('#create [name=name]','Александр');await p.click('#create button.primary');
  await p.waitForSelector('.hunt-banner');
+ assert(await p.evaluate(()=>{G.grantPet(s,'barkheart');return G.assignPet(s,'barkheart','active')&&save()}));
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).name);
  assert.equal(saved,'Александр');
  await p.close();blocked=true;server.closeAllConnections();
@@ -54,6 +55,10 @@ async function offline(b,url){
   assert(await fresh.evaluate(async()=>{try{await fetch('/unlisted-probe');return false}catch{return true}}));
   await fresh.click('a[href="'+GAME+'"]');await fresh.waitForSelector('.hunt-banner');await ready(fresh);
   assert.equal(await fresh.evaluate(()=>s.name),saved);
+  assert.equal(await fresh.evaluate(()=>s.activePet),'barkheart');
+  await fresh.click('[data-act="tab:pets"]');
+  await fresh.locator('.p24-portrait img').evaluate(async img=>{await img.decode();if(!img.src.endsWith('/barkheart_v24.webp'))throw Error(img.src)});
+  await fresh.screenshot({path:out+'/offline-pet.png'});
   console.log('cold offline 793/793, launcher, blocked probe, saved hero and FX PASS');
  }finally{blocked=false;await ctx.close()}
 }

@@ -6,6 +6,8 @@ const old=loadEngine(get(base)),G=loadEngine(fs.readFileSync(GAME)),A=require('.
 const all=Object.keys(G.pets),ids=all.filter(id=>!old.pets[id]),json=JSON.stringify;
 const run=process.argv[2]||'full',test=k=>run===k||run==='full';
 assert.equal(ids.length,16);assert.equal(all.length,28);
+// The official portal extracts this exact token sequence in scripts/export-game.mjs.
+assert.match(fs.readFileSync(GAME,'utf8'),/rng\(\)<\.22\|\|e\.boss\)\{s\.cubes/);
 const max=E=>{
  const s=E.fresh('Призыватель','wild');s.lv=150;s.gold=1000000;s.bosses=E.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);s.hp=E.maxHp(s);s.mp=E.maxMp(s);return s;
 };
