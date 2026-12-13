@@ -4576,8 +4576,15 @@ function worldLayer(src,align,painting=false){
 function regionArt(i,kind='tile'){return pngArt(R10eAssets.region(i),art('castle','#c8ad7b',kind),kind);}
 function dungeonArt(id,kind='tile'){return pngArt(R10eAssets.dungeon(id),art('castle','#c8ad7b',kind),kind);}
 function identityCard(k,markup){return markup.replace('class="','data-card-tier="'+petTierRank(k)+'" class="pet-frame-art ');}
-function petCardArt(k,kind='tile'){return identityCard(k,pngArt(R10eAssets.petCard(k),art('scroll','#c8ad7b',kind),kind));}
-function petBookArt(k,kind='portrait'){return identityCard(k,pngArt(R10eAssets.petBookCard(k),symbolArt(G.pets[k].icon,'#b8b0d7',kind),kind)).replace('class="','class="petbook-illustration ');}
+/* PET.24.2: species cards use E1 in the existing rarity frame and habitat, without a stale baked sprite. */
+function petSpeciesCard(k,path,fallback,kind){
+ const markup=identityCard(k,pngArt(path,fallback,kind)),source=G.petMeta[k]?.source;
+ if(!source||!markup.startsWith('<img '))return markup;
+ const e=G.enemies.find(e=>e.id===source),frame='assets/collection-frames/pet-'+petTierRank(k)+'.webp',scene=R10eAssets.region(e.zone);
+ return markup.replace('<img ','<img style="background-image:url('+frame+'),linear-gradient(#11172266,#080b12bb),url('+scene+')!important;background-size:100% 100%,100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;padding:4px;box-sizing:border-box" ');
+}
+function petCardArt(k,kind='tile'){return petSpeciesCard(k,R10eAssets.petCard(k),art('scroll','#c8ad7b',kind),kind);}
+function petBookArt(k,kind='portrait'){return petSpeciesCard(k,R10eAssets.petBookCard(k),symbolArt(G.pets[k].icon,'#b8b0d7',kind),kind).replace('class="','class="petbook-illustration ');}
 const petTierRank=k=>['Обычный','Необычный','Редкий','Исключительный','Легендарный','Мифический'].indexOf(G.petMeta[k]?.tier)+1;
 function gearArt(id,rarity=null){const g=G.gearFor(id);if(!g)return '';const key=g.slot==='weapon'?(/клинок/i.test(g.name)?'blade':'staff'):({armor:'armor',head:'helm',feet:'boots',ring:'ring',belt:'belt'}[g.slot]||'gem');return pngArt(R10eAssets.gear(G,G.gearModel(id)==='rift_watch_belt'?'celestial_belt':id),art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class="','class="item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');}
 const skillSpritePositions={"bolt":[0,0],"drain":[20,0],"curse":[40,0],"ward":[60,0],"stun":[80,0],"arcane":[100,0],"cleave":[0,25],"bond":[20,25],"calamity":[40,25],"renewal":[60,25],"bastion":[80,25],"frenzy":[100,25],"huntcall":[0,50],"spiritward":[20,50],"sig_pyro":[40,50],"sig_frostseer":[60,50],"sig_bloodsage":[80,50],"sig_assassin":[100,50],"sig_templar":[0,75],"sig_ranger":[20,75],"sig_dragonmaster":[40,75],"sig_wardenpet":[60,75],"sig_soulbinder":[80,75],"astral":[100,75],"onslaught":[0,100],"pack":[20,100]};
@@ -5469,7 +5476,7 @@ function riftRunView(){
   const room=rift.current(s),e=G.enemies.find(a=>a.id===room.enemy),event=['altar','trial','cache'].includes(room.kind);
   const desc={cache:'Добавляет часть добычи к награде за закрытие разлома.',altar:'Хранитель алтаря повышает итоговую награду. Можно пройти мимо.',trial:'Дополнительный бой увеличит награду и шанс нового камня.'};
   return '<section class="panel rift-panel" data-rift-run>'+riftStrip()+'<div class="row">'+
-    (room.kind==='cache'?echoArt('lost','chest'):room.kind==='boss'?bossCollectionArt(e.id,'tile'):enemyArt(e,'tile'))+
+    (room.kind==='cache'?echoArt('lost','chest'):room.kind==='boss'&&!Object.values(G.petMeta).some(m=>m.source===e.id)?bossCollectionArt(e.id,'tile'):enemyArt(e,'tile'))+
     '<div><h2>'+esc(event?rift.typeName[room.kind]:e.name)+'</h2><small>'+esc(event?desc[room.kind]:rift.typeName[room.kind])+'</small></div></div>'+
     '<div class="rift-actions">'+(event?btn(room.kind==='cache'?'Открыть':'Принять бой','riftChoice:yes',false,'primary')+btn('Пропустить','riftChoice:no'):
       btn(room.kind==='boss'?'Войти к хранителю':'Продолжить','riftNext',false,'primary'))+'</div>'+riftMode()+
@@ -5679,7 +5686,7 @@ function pets(){
  const stageReady=p.stage<3&&p.lv>=G.petEvolveLevel(p),canQuality=quality<3&&p.lv>=[10,35,65][quality]&&s.echo.essence>=G.Echo.upgradeCosts[quality];
  const ready=!busy&&(stageReady||canQuality),gearReady=!busy&&['weapon','armor'].some(t=>p.gear[t]<5&&s.gold>=G.petGearCost(p,t));
  const card=`<div id="petDetail" class="p24-profile" data-tier="${rank}">
- <button class="p24-portrait" data-act="infoOpen:pet/${id}" aria-label="Все характеристики">${R10eAssets.pet(k,1)!==R10eAssets.pet(k,2)?petArt(d,"portrait",k,stage,true):petBookArt(k)}<span>${infoRoleNames[role]} · Э${stage}</span></button>
+ <button class="p24-portrait" data-act="infoOpen:pet/${id}" aria-label="Все характеристики">${petArt(d,"portrait",k,stage,true)}<span>${infoRoleNames[role]} · Э${stage}</span></button>
  <div><h2>${esc(d.name)} ${p.plus?'+'+p.plus:''}</h2><small class="p24-tier">${m.tier} · ур. ${p.lv}</small>
  <small>${esc(m.role||petBookStyles[m.style||k])} · ${G.Echo.quality[quality]}</small>
  ${bar(p.xp,G.petNeed(p),'pet')}<small>${Math.floor(p.xp)} / ${G.petNeed(p)} EXP ${p.lv>=G.petStageCap(p)?'· лимит стадии':p.lv>=s.lv?'· лимит героя':''}</small>

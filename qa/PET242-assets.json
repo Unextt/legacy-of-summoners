@@ -1,0 +1,562 @@
+[
+  {
+    "path": "assets/pet-r134/barkheart/barkheart_s1.webp",
+    "sha256": "4c0ad76b70cfac9ba962be7f2b591adc8f0730fa5afd1bd07fcb0434b68b6ebe",
+    "bytes": 54234
+  },
+  {
+    "path": "assets/pet-r134/barkheart/barkheart_icon_s1.webp",
+    "sha256": "dc45448b2a60b6f45fb718cb498f6082cf6650cda4259363cb15ea727c53938f",
+    "bytes": 12494
+  },
+  {
+    "path": "assets/enemy/guard.png",
+    "sha256": "d02bf8b6a0c3624faac7ecba7e8229307bddf70e85e006f319bdf1b8d78cee6b",
+    "bytes": 156440
+  },
+  {
+    "path": "assets/pet-r134/barkheart/barkheart_s2.webp",
+    "sha256": "2c7552afa48e11382d33ed1d54846d4d82894ba3f61fbd3fc5c1bb65b6127b09",
+    "bytes": 55082
+  },
+  {
+    "path": "assets/pet-r134/barkheart/barkheart_icon_s2.webp",
+    "sha256": "f8d9f862325f6120b9030035c2a40f39437ff15e0705e6b6fd493b1e33b32a23",
+    "bytes": 12498
+  },
+  {
+    "path": "assets/pet-r134/barkheart/barkheart_s3.webp",
+    "sha256": "03886379f849ec9abc6ca8171459743ea0994077a2b0d195a7af8703e0c67e3e",
+    "bytes": 56926
+  },
+  {
+    "path": "assets/pet-r134/barkheart/barkheart_icon_s3.webp",
+    "sha256": "5fe489de81350922f10a4bc644a761b86b6a0cf36167d848381d5907218dc400",
+    "bytes": 12968
+  },
+  {
+    "path": "assets/pet-r134/geode/geode_s1.webp",
+    "sha256": "7a7f93cc33f4b3a757d8bc1c56c18e57f0a3b0db9eebcfef865ba0b39519ff0b",
+    "bytes": 47024
+  },
+  {
+    "path": "assets/pet-r134/geode/geode_icon_s1.webp",
+    "sha256": "011a053f22a16b9142280d7162f59796f35603619bb7d6fa3eaad419897a94fc",
+    "bytes": 10714
+  },
+  {
+    "path": "assets/enemy/golem.png",
+    "sha256": "cfc570cd7537af949f579ce7325c6a2ea1df9b723b38ff20f360e1fcd4c825cd",
+    "bytes": 153107
+  },
+  {
+    "path": "assets/pet-r134/geode/geode_s2.webp",
+    "sha256": "17213d694578728adeb643d1c7763d5ee23effed0892b04b66d7085f58ea31c5",
+    "bytes": 49302
+  },
+  {
+    "path": "assets/pet-r134/geode/geode_icon_s2.webp",
+    "sha256": "ed03afdfd80b43f6f5824815bfb71079f2dc71be840a0498ee9dd7afbb58d9bb",
+    "bytes": 11068
+  },
+  {
+    "path": "assets/pet-r134/geode/geode_s3.webp",
+    "sha256": "9b980a08659cc3579e63a69f6c2276dd637e0bc9a2bd651854314a03350c6af0",
+    "bytes": 52968
+  },
+  {
+    "path": "assets/pet-r134/geode/geode_icon_s3.webp",
+    "sha256": "68e901b301f9494df3d59a6c89c824b16e15a463ce33b130a843d93a1545f4e8",
+    "bytes": 11492
+  },
+  {
+    "path": "assets/pet-r134/cinderwing/cinderwing_s1.webp",
+    "sha256": "23db155e4cb8caed83ae8b8366f7b566db09afe37eebc9244ce0e03de3029a79",
+    "bytes": 49968
+  },
+  {
+    "path": "assets/pet-r134/cinderwing/cinderwing_icon_s1.webp",
+    "sha256": "0060195dc4673897e7512e9a081953319c68c325fc64f40a0a9491a34a55da43",
+    "bytes": 11394
+  },
+  {
+    "path": "assets/enemy/dragon.png",
+    "sha256": "771514c6d0255a1d7d6368da58e1f0931f2c10dd032ac8d70d192cf6cf50a258",
+    "bytes": 145278
+  },
+  {
+    "path": "assets/pet-r134/cinderwing/cinderwing_s2.webp",
+    "sha256": "6849107757cbe852a79a01882abc18ee98b141250efed6f941daadebcd6c23f8",
+    "bytes": 50620
+  },
+  {
+    "path": "assets/pet-r134/cinderwing/cinderwing_icon_s2.webp",
+    "sha256": "faf0d9d6c0fe876deaccc6e70dc10a3d4cfb3699277116859c528ca8e6c8248b",
+    "bytes": 11644
+  },
+  {
+    "path": "assets/pet-r134/cinderwing/cinderwing_s3.webp",
+    "sha256": "919910314ef289770c52a9dc8e0e2141011674098af060754ea21eaa151e7123",
+    "bytes": 55940
+  },
+  {
+    "path": "assets/pet-r134/cinderwing/cinderwing_icon_s3.webp",
+    "sha256": "2483db2e29778baf6ffff3b4787e7d81f5148fc4a7fbc2cfa41638c91accf560",
+    "bytes": 12544
+  },
+  {
+    "path": "assets/pet-r134/mirehex/mirehex_s1.webp",
+    "sha256": "47248c20602533b348ae77efd3a4cbac3d8f08462c3d75ca60ebcef20be42aaa",
+    "bytes": 45596
+  },
+  {
+    "path": "assets/pet-r134/mirehex/mirehex_icon_s1.webp",
+    "sha256": "4ff3a5ffa3298790d874a05865e008001d8872206313a7c90d5f1d4e15ed4343",
+    "bytes": 10932
+  },
+  {
+    "path": "assets/enemy/mistwitch.png",
+    "sha256": "826a6577a4b66a897f6017270b67fe2ac61cf00771ea125cdeb075a09822f7df",
+    "bytes": 129017
+  },
+  {
+    "path": "assets/pet-r134/mirehex/mirehex_s2.webp",
+    "sha256": "6baccf8e4e44ec70e955d2cb7e82234dd4448e3fa3825bd567090d6db492608b",
+    "bytes": 46980
+  },
+  {
+    "path": "assets/pet-r134/mirehex/mirehex_icon_s2.webp",
+    "sha256": "fd1a767cc5d5daaba7858ac62bb9003f13a104ebc7e85327e2f59860425ff5b4",
+    "bytes": 11056
+  },
+  {
+    "path": "assets/pet-r134/mirehex/mirehex_s3.webp",
+    "sha256": "1fb555df72fe6567b744b19649cb0daeced8a8d93c2ffc2ff284c0dbdb282813",
+    "bytes": 52258
+  },
+  {
+    "path": "assets/pet-r134/mirehex/mirehex_icon_s3.webp",
+    "sha256": "05525a267f6172be0d817eb2c0831777ac346f5ebcee8135e9d96e53bd17c23b",
+    "bytes": 12014
+  },
+  {
+    "path": "assets/pet-r134/glyph/glyph_s1.webp",
+    "sha256": "7aa0e5d7b41a652835025a958763a9ace30bde67a6fe496e05c9daf7728fea17",
+    "bytes": 39378
+  },
+  {
+    "path": "assets/pet-r134/glyph/glyph_icon_s1.webp",
+    "sha256": "ece1d777b8b429baa31b012c1ec2fe1dd8c0147e21549982dfdafb52cc5bcdd0",
+    "bytes": 8924
+  },
+  {
+    "path": "assets/enemy/ironmage.png",
+    "sha256": "cc8c86772c9d27de0f01b79fce06e8f88221ebb3a715e1048ba3e67c34e50b15",
+    "bytes": 112010
+  },
+  {
+    "path": "assets/pet-r134/glyph/glyph_s2.webp",
+    "sha256": "f070862dfa1c9329ce089231a0857aacc840c82e3d329b6d94bf67d6833fd5d2",
+    "bytes": 43834
+  },
+  {
+    "path": "assets/pet-r134/glyph/glyph_icon_s2.webp",
+    "sha256": "16a235a13711db593efdcaf9baeb852e239aba463498c8762e6f4333a284633b",
+    "bytes": 9704
+  },
+  {
+    "path": "assets/pet-r134/glyph/glyph_s3.webp",
+    "sha256": "e052aac2537c866aea4aca8ff0c6a8b7113e896017df7878de7cd2b437328ddc",
+    "bytes": 51466
+  },
+  {
+    "path": "assets/pet-r134/glyph/glyph_icon_s3.webp",
+    "sha256": "81e76c566450769e78e00596d265fb1c6a8d10eb3631a775495b2b6e4b9f5301",
+    "bytes": 11080
+  },
+  {
+    "path": "assets/pet-r134/rimefang/rimefang_s1.webp",
+    "sha256": "817d0fe56c7bb922733b747e4cf50bcb13cb76c7a16e66a0ff0a0abb61891164",
+    "bytes": 37632
+  },
+  {
+    "path": "assets/pet-r134/rimefang/rimefang_icon_s1.webp",
+    "sha256": "2492d0b7f1c5d1a7ef0f48f277d5b77f819db29f204fd6d3a9727bfc7fd81843",
+    "bytes": 8354
+  },
+  {
+    "path": "assets/enemy/frostwolf.png",
+    "sha256": "a56c08cd7297b9a56bbe7f43f86ff90d50c706413197938b8ec683760e3d0d80",
+    "bytes": 110874
+  },
+  {
+    "path": "assets/pet-r134/rimefang/rimefang_s2.webp",
+    "sha256": "6dfc039dbdcf1cbcead853e1a7486be3302d704245b913f184f5eb883118e403",
+    "bytes": 39408
+  },
+  {
+    "path": "assets/pet-r134/rimefang/rimefang_icon_s2.webp",
+    "sha256": "85adfacda38004acee6f7e14261ca137d803c23498246ae358f6333c65ca4423",
+    "bytes": 8594
+  },
+  {
+    "path": "assets/pet-r134/rimefang/rimefang_s3.webp",
+    "sha256": "26961537453abc05a6a70fe05d2ad4831cf61acc438f1a1da12887cfd86e1352",
+    "bytes": 44036
+  },
+  {
+    "path": "assets/pet-r134/rimefang/rimefang_icon_s3.webp",
+    "sha256": "4603030e52bc5d38139fe4a6766cf4e0e9f2e3eb294fcc0826995978ce2e4b02",
+    "bytes": 9496
+  },
+  {
+    "path": "assets/pet-r134/starweaver/starweaver_s1.webp",
+    "sha256": "6e6e26423c5212683bbb07885590898aa90d135a60f52dc9acbd8bb9fc2e0564",
+    "bytes": 40446
+  },
+  {
+    "path": "assets/pet-r134/starweaver/starweaver_icon_s1.webp",
+    "sha256": "9eca633cfa0c9d23b407d06bce2dfb382681b3d9c25f20256a582da0a5e3550a",
+    "bytes": 9314
+  },
+  {
+    "path": "assets/enemy/starmage.png",
+    "sha256": "202f8a825d099b41524e8a4412fc7f192381a56bf263d808f85df655dffe46d8",
+    "bytes": 116204
+  },
+  {
+    "path": "assets/pet-r134/starweaver/starweaver_s2.webp",
+    "sha256": "3c79dafa9b101b2172efae8830d36d30ae4fc0378f4a134e3d4f695ede92c610",
+    "bytes": 47714
+  },
+  {
+    "path": "assets/pet-r134/starweaver/starweaver_icon_s2.webp",
+    "sha256": "583bcd39b60592d13079ed44c58d0ea0f97af6ee87384e3a04728463a8d431bf",
+    "bytes": 10518
+  },
+  {
+    "path": "assets/pet-r134/starweaver/starweaver_s3.webp",
+    "sha256": "04ef2532d00603536f0bfb06cdeb6d32488f9a5410ebe61ceda88b235658423c",
+    "bytes": 53946
+  },
+  {
+    "path": "assets/pet-r134/starweaver/starweaver_icon_s3.webp",
+    "sha256": "2877be13a2098e9759eac9f117327507baa83a17f970cece4438aab62a02a138",
+    "bytes": 11652
+  },
+  {
+    "path": "assets/pet-r134/dawnblade/dawnblade_s1.webp",
+    "sha256": "7ee243f5eca466950b659a9eca90c15b7d22bccd2e0f057f44ef6b6b16f06697",
+    "bytes": 41290
+  },
+  {
+    "path": "assets/pet-r134/dawnblade/dawnblade_icon_s1.webp",
+    "sha256": "ab1c7210ace2e3010f1e57f2f67750e505fbd319cb82864a36035ed6ec441772",
+    "bytes": 9162
+  },
+  {
+    "path": "assets/enemy/sunknight.png",
+    "sha256": "2fdfb576909f61c2e91aa514f54d7a3498132e69a18b4df847a30812b4cd28e5",
+    "bytes": 115897
+  },
+  {
+    "path": "assets/pet-r134/dawnblade/dawnblade_s2.webp",
+    "sha256": "520a9fe3f03fd260b45646bea658f8102da8cca7dfd465022322004e6777f44e",
+    "bytes": 44858
+  },
+  {
+    "path": "assets/pet-r134/dawnblade/dawnblade_icon_s2.webp",
+    "sha256": "bd7af27568873c0a4e1f664420d5fb57246b1feb4bdc3218fb391c18e5626255",
+    "bytes": 9604
+  },
+  {
+    "path": "assets/pet-r134/dawnblade/dawnblade_s3.webp",
+    "sha256": "894e4638dbeeede6ea25bf2909ea9740b28bf642675501edec166f0556704ae7",
+    "bytes": 48680
+  },
+  {
+    "path": "assets/pet-r134/dawnblade/dawnblade_icon_s3.webp",
+    "sha256": "a5005a04cd3cf8df38edc0ad1d0bc15be1efb00bea078f0adf1e22538c38f024",
+    "bytes": 10290
+  },
+  {
+    "path": "assets/pet-r134/mirage/mirage_s1.webp",
+    "sha256": "baecc48c1789840ab85afdbb452303fc785bee4685ac29b3f6520c71963d0047",
+    "bytes": 42324
+  },
+  {
+    "path": "assets/pet-r134/mirage/mirage_icon_s1.webp",
+    "sha256": "424a37ebb4b59a059234b619dfa921e60e19ad522697c2aebc25648081ca6067",
+    "bytes": 9494
+  },
+  {
+    "path": "assets/enemy/glasswitch.png",
+    "sha256": "e3d84334389bda719e5471c6f39637d9ddeacd7cbfd7d59865511806cc47981d",
+    "bytes": 123948
+  },
+  {
+    "path": "assets/pet-r134/mirage/mirage_s2.webp",
+    "sha256": "a0244e41027e57ab58be9491e63471d13046f334f572601b418c9491601a85b6",
+    "bytes": 43532
+  },
+  {
+    "path": "assets/pet-r134/mirage/mirage_icon_s2.webp",
+    "sha256": "962e3fe5e3057c95723c909f08d79876f9e09237955d19912a6f03245a7b2b52",
+    "bytes": 9596
+  },
+  {
+    "path": "assets/pet-r134/mirage/mirage_s3.webp",
+    "sha256": "e8cebbc9356cea758cf8bb38d08b1ad9f0ad7e725cc425c55ae12e7f1413fa7d",
+    "bytes": 55256
+  },
+  {
+    "path": "assets/pet-r134/mirage/mirage_icon_s3.webp",
+    "sha256": "07fd27378ea62626bb7b3cd3077eca5fa3580b01dbf5e26bac67f8431a99475b",
+    "bytes": 12006
+  },
+  {
+    "path": "assets/pet-r134/nightclaw/nightclaw_s1.webp",
+    "sha256": "f70d09df8ea01bcd70407c1663db25055855a2f2c278976e62a490578b69020f",
+    "bytes": 41790
+  },
+  {
+    "path": "assets/pet-r134/nightclaw/nightclaw_icon_s1.webp",
+    "sha256": "780de2d2875f240f5871bcef6488989230f70071ec67a2f130d99f7a3cec97c1",
+    "bytes": 9888
+  },
+  {
+    "path": "assets/enemy/moonbeast.png",
+    "sha256": "e7ac8c7039bf58ae0856baa1c5c432d9a7eaafad8387c5e738ec13c177289167",
+    "bytes": 116893
+  },
+  {
+    "path": "assets/pet-r134/nightclaw/nightclaw_s2.webp",
+    "sha256": "8a4f5450fbfff61ac70111ec1d93a7a5a49ac119066043cb6d5af7ba52d9d9a3",
+    "bytes": 45248
+  },
+  {
+    "path": "assets/pet-r134/nightclaw/nightclaw_icon_s2.webp",
+    "sha256": "3c56dee47ee982daa5df5e27ede74a66052d0d22f71f54a9999e1be4035f41a6",
+    "bytes": 10250
+  },
+  {
+    "path": "assets/pet-r134/nightclaw/nightclaw_s3.webp",
+    "sha256": "9764e47ca79241ee3c83d1e40062c0ab295b3cc317da39fc73aeddf50dbb21c4",
+    "bytes": 48952
+  },
+  {
+    "path": "assets/pet-r134/nightclaw/nightclaw_icon_s3.webp",
+    "sha256": "2cf260c23cff74cd8b575f1175198dcb8ed064d3c8b38766dfa3d31046e4e4e8",
+    "bytes": 10826
+  },
+  {
+    "path": "assets/pet-r134/lunaria/lunaria_s1.webp",
+    "sha256": "94255c0f18e0d76be015c56fd44161c3be57deb4434f5255230c48d337271554",
+    "bytes": 52008
+  },
+  {
+    "path": "assets/pet-r134/lunaria/lunaria_icon_s1.webp",
+    "sha256": "0029dfeb375ad3062e951e3da8a8fcf5d7bc0f1ccc547c4b456fe469c8ce8d02",
+    "bytes": 11358
+  },
+  {
+    "path": "assets/enemy/moonmage.png",
+    "sha256": "bc153554c1653afdffcc51c2a05fd66516d1b6c203fa5c3fbbc23d4969cd637e",
+    "bytes": 144798
+  },
+  {
+    "path": "assets/pet-r134/lunaria/lunaria_s2.webp",
+    "sha256": "cd86ab0fc0a905a00bdb2df474b33a739731f7879a801e5be146b29c1bf5d4c5",
+    "bytes": 55770
+  },
+  {
+    "path": "assets/pet-r134/lunaria/lunaria_icon_s2.webp",
+    "sha256": "9787ce23c7cf26acfa67d26aba26c1bbb5a0e0cf2fdf2c09da9653df62515b93",
+    "bytes": 12206
+  },
+  {
+    "path": "assets/pet-r134/lunaria/lunaria_s3.webp",
+    "sha256": "9d3a3967ed825be96942e971e2a0d015ace5cdef5a26092d8aa9c4403082ca0e",
+    "bytes": 59942
+  },
+  {
+    "path": "assets/pet-r134/lunaria/lunaria_icon_s3.webp",
+    "sha256": "d71152b5cd0c3e50fd69fc262acc3f380744b1d8c5f82211e375b677d004252b",
+    "bytes": 12740
+  },
+  {
+    "path": "assets/pet-r134/skyward/skyward_s1.webp",
+    "sha256": "904ccd1ce075fcf4c50cdcb67ba080f8c0db8aabf1f7f11bee2c863ea0edbed6",
+    "bytes": 44606
+  },
+  {
+    "path": "assets/pet-r134/skyward/skyward_icon_s1.webp",
+    "sha256": "1a6d229642088d7cde3165b9a6b08131cef46f0321ba0647d040b40a7ba8e5cb",
+    "bytes": 9788
+  },
+  {
+    "path": "assets/enemy/celestialguard.png",
+    "sha256": "e2143c7dbbb01b87996fcb2f4ba1a645802c06ae15d8b051856d7ce8e4d20de4",
+    "bytes": 133020
+  },
+  {
+    "path": "assets/pet-r134/skyward/skyward_s2.webp",
+    "sha256": "77d95581e115171fa923e6faeeb5c2e72263cf943b11252af5763debbb27d7b9",
+    "bytes": 46914
+  },
+  {
+    "path": "assets/pet-r134/skyward/skyward_icon_s2.webp",
+    "sha256": "270e68875eda09951576de32f00409c443315fb046846890bea844ff341fa7ff",
+    "bytes": 9978
+  },
+  {
+    "path": "assets/pet-r134/skyward/skyward_s3.webp",
+    "sha256": "981894587e5c0be2bbbfa61b0b05a0f69d3b87c6740ddf115b3d9644f1d446dd",
+    "bytes": 52192
+  },
+  {
+    "path": "assets/pet-r134/skyward/skyward_icon_s3.webp",
+    "sha256": "8bb1bff17fcc291172a5fea9a33ecbbb93e823b76c6f1db18ddcdbe0bfdb1ae1",
+    "bytes": 10868
+  },
+  {
+    "path": "assets/pet-r134/reaver/reaver_s1.webp",
+    "sha256": "47c0fa741cb2fc125440af052d1b148822f03f9a02ec3f03e76f877fdf51426a",
+    "bytes": 46474
+  },
+  {
+    "path": "assets/pet-r134/reaver/reaver_icon_s1.webp",
+    "sha256": "d182c17da4f224a8167b3dc1687565408913c6824907d68d9e0fdf741bf75bf2",
+    "bytes": 11370
+  },
+  {
+    "path": "assets/enemy/abysswitch.png",
+    "sha256": "ae6c7fb399c32c1a726c06b8897f80e64cc01aada413420eb752509291b22432",
+    "bytes": 128128
+  },
+  {
+    "path": "assets/pet-r134/reaver/reaver_s2.webp",
+    "sha256": "767499d42b60618eb5148b0800fb42fe594e4100303d1bb01237195400f38409",
+    "bytes": 49760
+  },
+  {
+    "path": "assets/pet-r134/reaver/reaver_icon_s2.webp",
+    "sha256": "2ec6a0d63c83be4ede0c3b7cff92e936aa3f5928b0faec412229d9ace49bdf13",
+    "bytes": 11944
+  },
+  {
+    "path": "assets/pet-r134/reaver/reaver_s3.webp",
+    "sha256": "586484869c10567ab115aa86b9a192a86fc8f16acfd7addca42f656eff4d975f",
+    "bytes": 56044
+  },
+  {
+    "path": "assets/pet-r134/reaver/reaver_icon_s3.webp",
+    "sha256": "af023c1130db3e2719eb75368417a4172b1cd56013ac6579d85e0acf756d55f7",
+    "bytes": 13066
+  },
+  {
+    "path": "assets/pet-r134/foresight/foresight_s1.webp",
+    "sha256": "921789e75be9bc56a0c9d353afd6870f70adb6492f143674fef36e93d3c9711f",
+    "bytes": 55740
+  },
+  {
+    "path": "assets/pet-r134/foresight/foresight_icon_s1.webp",
+    "sha256": "192e351200464e640fbfd2fe7c4d8fb4a96881ec20f8cea987ab48d856093152",
+    "bytes": 13116
+  },
+  {
+    "path": "assets/enemy/voidseer.png",
+    "sha256": "d3091e9bfa53fb913e142efebf06aa94d4950cfd32f71c5ef76bd25c8665b8b7",
+    "bytes": 152360
+  },
+  {
+    "path": "assets/pet-r134/foresight/foresight_s2.webp",
+    "sha256": "85cd5f50d67fda72680394ddf49005272598f8158152df1cc96880f79af72fe2",
+    "bytes": 58462
+  },
+  {
+    "path": "assets/pet-r134/foresight/foresight_icon_s2.webp",
+    "sha256": "a464a9d54c1cfbd394f36e73e94e63214157f71df5c777258638090f8d34c17d",
+    "bytes": 13710
+  },
+  {
+    "path": "assets/pet-r134/foresight/foresight_s3.webp",
+    "sha256": "2911c33241a3432aeb42866be147e7461f07d4300d7621ef3e761de96b30a4a4",
+    "bytes": 68324
+  },
+  {
+    "path": "assets/pet-r134/foresight/foresight_icon_s3.webp",
+    "sha256": "dbc09877a88ea1711d8ce6cbf8c4874780a4d99503e0cee1dea95f8574f60728",
+    "bytes": 15244
+  },
+  {
+    "path": "assets/pet-r134/oathkeeper/oathkeeper_s1.webp",
+    "sha256": "d00a2e6eb5697ba1130191c132d5a9387578892a22fe9a30acfb8112e2b4c496",
+    "bytes": 40322
+  },
+  {
+    "path": "assets/pet-r134/oathkeeper/oathkeeper_icon_s1.webp",
+    "sha256": "e215e7a3d55e16d10b3337c7f56f303840fb56751bcb0cb567f8a2f35cd49462",
+    "bytes": 9198
+  },
+  {
+    "path": "assets/enemy/eternalknight.png",
+    "sha256": "6c1e6fb34666588a8af8afef3bfc0e51a0683d33278429ae36baba9323a75bd1",
+    "bytes": 118556
+  },
+  {
+    "path": "assets/pet-r134/oathkeeper/oathkeeper_s2.webp",
+    "sha256": "64a523c0cc8e9ee08335113f0a1c704e81692bcf67e2f9c482afe3b57e3fb282",
+    "bytes": 43902
+  },
+  {
+    "path": "assets/pet-r134/oathkeeper/oathkeeper_icon_s2.webp",
+    "sha256": "d3df77c6c2a1c2049980143a89777766a874f272403205b578d9234fc7735191",
+    "bytes": 9842
+  },
+  {
+    "path": "assets/pet-r134/oathkeeper/oathkeeper_s3.webp",
+    "sha256": "0bfec44114a3425c02b9f5fc01e34b4076c64d6af72702180020318427cbee3c",
+    "bytes": 48436
+  },
+  {
+    "path": "assets/pet-r134/oathkeeper/oathkeeper_icon_s3.webp",
+    "sha256": "1413ac03e429d769bed4243ebbacfbb476fd45c8a840a0051fbd99433d6da0e7",
+    "bytes": 10490
+  },
+  {
+    "path": "assets/pet-r134/dusk/dusk_s1.webp",
+    "sha256": "25e042088131ba9a8df6989f4709687e94ee9b318435ecd576d7b01c36239d08",
+    "bytes": 53852
+  },
+  {
+    "path": "assets/pet-r134/dusk/dusk_icon_s1.webp",
+    "sha256": "f6a08ce6b2bd100d130f8f006f554864e7dd43c24c5ae72d38c654bea2827319",
+    "bytes": 12698
+  },
+  {
+    "path": "assets/enemy/eternalshade.png",
+    "sha256": "78d34ecd83eeda5d196fc465e2acf542238d8c967a2dd8c93354df2dd2485a3e",
+    "bytes": 146326
+  },
+  {
+    "path": "assets/pet-r134/dusk/dusk_s2.webp",
+    "sha256": "9628791c3dc1ee985255711aa0c4a4d1930e226e61fb764cfb5fd9e4bcac45a9",
+    "bytes": 59798
+  },
+  {
+    "path": "assets/pet-r134/dusk/dusk_icon_s2.webp",
+    "sha256": "77b783aed61a9ec2baaddd0b84b75c48131b6ed1ae17adfa34edf09ead3cceb9",
+    "bytes": 13496
+  },
+  {
+    "path": "assets/pet-r134/dusk/dusk_s3.webp",
+    "sha256": "6ae58b90a63fbae2d9444d095687efe4afd53b5398e587931ee8a7fd81891387",
+    "bytes": 66560
+  },
+  {
+    "path": "assets/pet-r134/dusk/dusk_icon_s3.webp",
+    "sha256": "f660f9feab5652de64d71ebbcf0f0ec7892a8d4dd55103e0d4a0363dfaa0f5b0",
+    "bytes": 14830
+  }
+]

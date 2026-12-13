@@ -39,7 +39,7 @@ main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close(
 async function offline(b,url){
  const ctx=await b.newContext({...options,serviceWorkers:'allow'});
  const p=await page(ctx,url+'/');
- await p.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('793/793'),null,{timeout:160000});
+ await p.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('873/873'),null,{timeout:160000});
  assert(await p.evaluate(()=>!!navigator.serviceWorker.controller));
  await p.screenshot({path:out+'/launcher-ready.png'});
  await p.click('a[href="'+GAME+'"]');await p.waitForSelector('#create');
@@ -51,15 +51,20 @@ async function offline(b,url){
  await p.close();blocked=true;server.closeAllConnections();
  try{
   const fresh=await page(ctx,url+'/');
-  await fresh.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('793/793'));
+  await fresh.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('873/873'));
   assert(await fresh.evaluate(async()=>{try{await fetch('/unlisted-probe');return false}catch{return true}}));
   await fresh.click('a[href="'+GAME+'"]');await fresh.waitForSelector('.hunt-banner');await ready(fresh);
   assert.equal(await fresh.evaluate(()=>s.name),saved);
   assert.equal(await fresh.evaluate(()=>s.activePet),'barkheart');
   await fresh.click('[data-act="tab:pets"]');
-  await fresh.locator('.p24-portrait img').evaluate(async img=>{await img.decode();if(!img.src.endsWith('/barkheart_v24.webp'))throw Error(img.src)});
+  await fresh.locator('.p24-portrait img').evaluate(async img=>{await img.decode();if(!img.src.endsWith('/barkheart_s1.webp'))throw Error(img.src)});
+  const decoded=await fresh.evaluate(async()=>{
+   const all=Object.keys(G.pets).filter(k=>G.petMeta[k].source),files=all.flatMap(k=>[R10eAssets.enemy(G.petMeta[k].source),...[1,2,3].flatMap(n=>[R10eAssets.pet(k,n),R10eAssets.petIcon(k,n)])]);
+   for(let j=0;j<files.length;j+=8)await Promise.all(files.slice(j,j+8).map(async path=>{const x=new Image();x.src=path;await x.decode();if(!x.naturalWidth)throw Error(path)}));
+   return files.length;
+  });assert.equal(decoded,112);console.log('PET.24.2 all 112 new/replaced assets decoded cold offline PASS');
   await fresh.screenshot({path:out+'/offline-pet.png'});
-  console.log('cold offline 793/793, launcher, blocked probe, saved hero and FX PASS');
+  console.log('cold offline 873/873, launcher, blocked probe, saved hero and FX PASS');
  }finally{blocked=false;await ctx.close()}
 }
 async function seed(p,expanded=false){
@@ -115,6 +120,39 @@ async function test(b,url){
   for(let j=0;j<files.size;j+=12)await Promise.all([...files].slice(j,j+12).map(async path=>{const i=new Image();i.src=path;await i.decode();if(!i.naturalWidth)throw Error(path)}));
   return files.size;
  });console.log('decoded files',art);
+ const visual=await p.evaluate(async()=>{
+  const keys=Object.keys(G.pets).filter(k=>G.petMeta[k].source),imgs=[];
+  const imageFrom=(html,selector='img')=>{const t=document.createElement('template');t.innerHTML=html;return t.content.querySelector(selector)?.getAttribute('src')};
+  const expect=(got,want,label)=>{if(got!==want)throw Error(label+': '+got+' != '+want)};
+  for(const k of keys){
+   const e=G.enemies.find(e=>e.id===G.petMeta[k].source),ep=R10eAssets.enemy(e);
+   expect(imageFrom(enemyArt(e,'portrait')),ep,k+' enemy');
+   expect(imageFrom(worldMonsterView(e.id),'.world-catalog-profile img'),ep,k+' bestiary detail');
+   expect(imageFrom(petBookArt(k)),R10eAssets.pet(k,1),k+' book');
+   expect(imageFrom(petCardArt(k)),R10eAssets.pet(k,1),k+' card');
+   const img=new Image();img.src=ep;await img.decode();
+   if(img.naturalWidth!==320||img.naturalHeight!==320)throw Error(ep+' dimensions');
+   for(const stage of [1,2,3]){
+    for(const [path,size] of [[R10eAssets.pet(k,stage),320],[R10eAssets.petIcon(k,stage),128]]){
+     const x=new Image();x.src=path;await x.decode();if(x.naturalWidth!==size||x.naturalHeight!==size)throw Error(path+' dimensions');
+    }
+   }
+   imgs.push(ep);
+  }
+  const saved=s;
+  try{
+   for(const k of keys){
+    const e=G.enemies.find(e=>e.id===G.petMeta[k].source);
+    s=G.fresh('Art QA','wild');s.lv=150;s.gold=1000000;s.bosses=G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);s.hp=G.maxHp(s);s.mp=G.maxMp(s);
+    const id=G.grantPet(s,k);s.pets[id].lv=100;s.pets[id].stage=3;
+    if(!G.assignPet(s,id,'active')||!G.start(s,e.id))throw Error('battle setup '+k);
+    const html=compactCombat();
+    expect(imageFrom(html,'[data-vfx="enemy"] img'),R10eAssets.enemy(e),k+' combat enemy');
+    expect(imageFrom(html,'[data-vfx="pet"] img'),R10eAssets.petIcon(k,3),k+' combat pet E3');
+   }
+  }finally{s=saved;}
+  return imgs.length;
+ });assert.equal(visual,16);console.log('PET.24.2 decoded 96 new forms/icons and 16 E1 enemies; bestiary, cards and combat paths PASS');
  for(const width of [320,393,430]){
   await p.setViewportSize({width,height:width===320?690:width===393?852:932});
   await seed(p,true);await check(width+' profile');
@@ -168,13 +206,13 @@ async function liveRedraw(b,url){
   await seed(p,true);
   const waitPaint=async()=>{const before=await p.evaluate(()=>lastPaint);await p.waitForFunction(t=>lastPaint>t,before,{timeout:10000});};
   const paths=await p.evaluate(()=>{
-   const ids=Object.keys(G.pets).slice(0,12),rows=[];
+   const ids=Object.keys(G.pets),rows=[];
    for(const k of ids){const pet=s.pets[k];petSelected=k;
     const values=[];for(let stage=1;stage<=3;stage++){pet.stage=stage;render();const img=document.querySelector('.p24-portrait img');const expected=R10eAssets.pet(k,stage);if(!img||img.getAttribute('src')!==expected)throw Error(k+' stage '+stage);values.push(expected);}
     if(new Set(values).size!==3)throw Error(k+' nonunique stages');rows.push(...values);
    }return rows;
   });
-  assert.equal(new Set(paths).size,36);
+  assert.equal(new Set(paths).size,84);
   await p.evaluate(()=>{petSelected='griffin';petBookNormalize().mode='owned';petBookNormalize().picks=['griffin','wyrm'];infoAction('infoOpen','petcompare');});
   const summary=p.locator('details[data-ui-detail="pet-compare-owned"] summary');
   const detail=p.locator('details[data-ui-detail="pet-compare-owned"]');
@@ -213,6 +251,6 @@ async function liveRedraw(b,url){
    updateMarkup(host,html('',2));[...host.querySelectorAll('details')].forEach((d,i)=>{if(d.open!==(i%2===0))throw Error('lost again '+keys[i]);});
    return keys.length;
   });
-  console.log('PET.24.1 LIVE timer, comparison, victory, toast, rifts, skill panes; '+checked+' accordion keys; 36 original portraits PASS');
+  console.log('PET.24.1 LIVE timer, comparison, victory, toast, rifts, skill panes; '+checked+' accordion keys; 84 evolution portraits PASS');
  }finally{await ctx.close();}
 }

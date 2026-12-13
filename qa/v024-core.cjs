@@ -6,6 +6,26 @@ const old=loadEngine(get(base)),G=loadEngine(fs.readFileSync(GAME)),A=require('.
 const all=Object.keys(G.pets),ids=all.filter(id=>!old.pets[id]),json=JSON.stringify;
 const run=process.argv[2]||'full',test=k=>run===k||run==='full';
 assert.equal(ids.length,16);assert.equal(all.length,28);
+if(test('art')){
+ const {createHash}=require('node:crypto'),digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+ const full=new Set(),icons=new Set(),enemies=new Set();
+ for(const id of all){
+  for(const n of [1,2,3]){
+   const p=A.pet(id,n),i=A.petIcon(id,n);assert(p&&i,id);
+   full.add(digest(p));icons.add(digest(i));
+  }
+  if(ids.includes(id)){
+   const source=A.identitySource(id),p=A.enemy(source),d=fs.readFileSync(p);
+   assert.equal(p,'assets/enemy/'+source+'.png');
+   assert.equal(d.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+   assert.equal(d.readUInt32BE(16),320);assert.equal(d.readUInt32BE(20),320);
+   assert.equal(d[25],6);enemies.add(digest(p));
+   assert.equal(A.petCard(id),A.pet(id,1));assert.equal(A.petBookCard(id),A.pet(id,1));
+  }
+ }
+ assert.equal(full.size,84);assert.equal(icons.size,84);assert.equal(enemies.size,16);
+ console.log('PET.24.2 distinct portrait/miniature hashes 84/84, E1 enemy PNG 16/16, species cards E1 PASS');
+}
 // The official portal extracts this exact token sequence in scripts/export-game.mjs.
 assert.match(fs.readFileSync(GAME,'utf8'),/rng\(\)<\.22\|\|e\.boss\)\{s\.cubes/);
 const max=E=>{
