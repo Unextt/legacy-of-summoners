@@ -1,7 +1,7 @@
 /* R10f.4: shell only; never reads or writes gameplay state. */
 (() => {
   'use strict';
-  const BUILD = 'V0.25 RC1';
+  const BUILD = 'V0.24.3';
   const status = document.getElementById('pwa-status');
   const retry = document.getElementById('pwa-retry');
   const show = (text, canRetry=false) => {if(status)status.textContent=text;if(retry)retry.hidden=!canRetry;};
@@ -14,10 +14,10 @@
   });
   async function inspect(reg, repair=false) {
     if(!status)return;
-    if(reg.installing){show('Загружаем файлы для офлайн-режима (около 62 МБ). Не закрывайте страницу.');return;}
+    if(reg.installing){show('Загружаем файлы для офлайн-режима (около 58 МБ). Не закрывайте страницу.');return;}
     if(reg.waiting){show('Обновление готово. Закройте все открытые окна игры и откройте снова.',true);return;}
     if(!reg.active){show('Офлайн-кэш пока не готов. Проверьте подключение.',true);return;}
-    try{if(repair)show('Проверяем и восстанавливаем файлы…');
+    try{if(repair)show('Восстанавливаем недостающие файлы…');
       const r=await check(reg.active,repair);
       if(r?.version===BUILD && r.complete)show(`Офлайн-кэш готов: ${r.count}/${r.total} файлов. Можно играть без интернета.`);
       else if(r?.version!==BUILD)show('Обновление ещё не активировано. Закройте все окна игры и откройте снова.',true);
@@ -35,11 +35,8 @@
       // On an offline launch use an already installed worker; do not require a network update.
       const reg=matches?existing:await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
       registration=reg;
-      if(!status&&document.querySelector('#app')?.childElementCount&&navigator.serviceWorker.controller){
-        navigator.serviceWorker.controller.postMessage({type:'PWA_GAME_READY',version:BUILD});
-      }
       const watch = w=>{if(w)w.addEventListener('statechange',()=>{
-        if(w.state==='redundant')show('Загрузка не завершена. Проверьте интернет и свободное место.',true);
+        if(w.state==='redundant'&&!reg.active)show('Загрузка не завершена. Проверьте интернет и свободное место.',true);
         else inspect(reg);
       });};
       watch(reg.installing);reg.addEventListener('updatefound',()=>{watch(reg.installing);inspect(reg);});

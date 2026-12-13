@@ -1,7 +1,0 @@
-/* Minimal VFX: overlay outside app so render reconciliation cannot erase numbers. */
-.vfx-float{position:fixed;z-index:24;pointer-events:none;white-space:nowrap;transform:translateX(-100%);font:700 11px/1.1 system-ui,sans-serif;letter-spacing:0;text-shadow:0 1px 2px #000,0 0 3px #000}
-.vfx-float.critical{font-size:14px}.vfx-float.bleed,.vfx-float.word,.vfx-float.shield{font-size:10px}
-[data-vfx-shield]{outline:1px solid #82b8ed;outline-offset:-2px}
-[data-vfx-warn]{outline:1px solid #f0a47c;outline-offset:-2px;animation:vfx-warn-pulse 1s ease-in-out infinite}
-@keyframes vfx-warn-pulse{50%{outline-color:#f0a47c33}}
-@media(prefers-reduced-motion:reduce){[data-vfx-warn]{animation:none}}
