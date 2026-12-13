@@ -187,6 +187,7 @@ async function test(b,url){
   await click('infoOpen:petbook');await check(width+' book');
   await p.locator('.info-close').click();
   await cardCompatibility(p,width);
+  if(width===393)await captureUnifiedCards(p);
   await p.evaluate(()=>{tab='pets';infoStack=[];render()});
   await p.selectOption('[data-p24=filter]','all');await click('p24:page:1');
   assert.equal(await p.evaluate(()=>petPanel().page),1);
@@ -306,4 +307,27 @@ async function cardCompatibility(p,width){
   }finally{s=saved;tab='pets';infoStack=[];render();}
  });
  console.log('PET.24.3',width,'px | 28 sorted book/merchant, filters, '+result.market+' market cards, shared storage/bag/compare/tame/detail renderer PASS');
+}
+
+async function captureUnifiedCards(p){
+ await p.evaluate(()=>{window.__p243Previous=s;s=G.fresh('PET.24.3 Visual','wild');tab='pets';infoStack=['petbook'];petBookNormalize().filter='all';render();});
+ try{
+  const pages=await p.evaluate(()=>petBookList().pages);
+  for(let i=0;i<pages;i++){
+   await p.evaluate(i=>{petBookNormalize().page=i;render();document.querySelector('.info-body').scrollTop=0;},i);
+   await p.locator('.petbook-grid img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+   await p.locator('.petbook-grid').screenshot({path:out+'/pet243-book-'+(i+1)+'.png'});
+  }
+  await p.evaluate(()=>{infoStack=[];tab='shop';shopPage='shop';render();});
+  const cards=p.locator('.trade-row[data-act^="infoOpen:trade/buy:card:"]');
+  await cards.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+  for(const i of [0,6,12,18,22]){
+   await cards.nth(i).evaluate(el=>el.scrollIntoView({block:'start'}));
+   await shot(p,'pet243-shop-'+i);
+  }
+  await p.evaluate(()=>{const q=petBookNormalize();q.mode='species';q.picks=['wolf','barkheart'];tab='pets';infoStack=['petcompare'];render();});
+  await p.locator('.petbook-compare-head img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+  await p.locator('.petbook-compare-head').screenshot({path:out+'/pet243-species-compare.png'});
+  console.log('PET.24.3 visual evidence: all five book pages, five merchant scroll positions, old/new species comparison');
+ }finally{await p.evaluate(()=>{s=window.__p243Previous;delete window.__p243Previous;tab='pets';infoStack=[];render();scrollTo(0,0);});}
 }
