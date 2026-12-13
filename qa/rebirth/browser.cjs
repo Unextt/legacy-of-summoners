@@ -65,6 +65,21 @@ async function matrix(b,l){
   });
   assert.deepEqual(aura,[0,0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,5,6]);
   if(w===393){
+   const high=await p.evaluate(async()=>{
+    const result=[];
+    for(const n of [13,16,20]){
+     s.items[s.weapon].plus=n;render();
+     const el=app.querySelector('[data-weapon-aura]'),style=getComputedStyle(el,'::after');
+     const mask=style.getPropertyValue('--aura-mask').trim();
+     const src=mask.match(/data:image\/png;base64,[A-Za-z0-9+/=]+/)?.[0];
+     if(!src)throw Error('Missing high-tier raster mask '+n);
+     const img=new Image();img.src=src;await img.decode();
+     if(img.naturalWidth!==128||img.naturalHeight!==88||style.animationName!=='weapon-aura-ascend')throw Error('High-tier raster dimensions/motion '+n);
+     result.push(src);
+    }
+    return new Set(result).size;
+   });
+   assert.equal(high,3);
    for(const n of [0,5,8,11,15,18,20]){
     await p.evaluate(n=>{s.items[s.weapon].broken=false;s.items[s.weapon].plus=n;render()},n);
     await p.locator('.battle-hero .battle-portrait').screenshot({path:out+'/aura-plus-'+n+'.png',animations:'disabled'});
