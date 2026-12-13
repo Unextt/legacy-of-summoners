@@ -147,7 +147,7 @@ async function upgrade(b,l){
  pass('waiting worker, old session intact');
  await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
  await p.goto(l.url);await ready(p);
- const r=await status(p);assert.equal(r.version,'V0.25 RC1');assert.equal(r.count,878);assert(r.complete);
+ const r=await status(p);assert.equal(r.version,'V0.25.1');assert.equal(r.count,878);assert(r.complete);
  assert(await p.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
  await p.goto(l.url+GAME);await p.waitForFunction(()=>typeof s!=='undefined'&&s?.fight);
  assert(await p.evaluate(()=>s.fight.id==='eternalking'&&s.lv===150&&storeOk&&journal.backupOk));
