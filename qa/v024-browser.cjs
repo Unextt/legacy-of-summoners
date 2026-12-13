@@ -185,6 +185,7 @@ async function test(b,url){
   await p.selectOption('[data-p24=filter]','belt');assert.equal(await p.locator('.p24-mini').count(),4);
   await click('p24:tame');await check(width+' tame');await click('p24:tame');
   await click('infoOpen:petbook');await check(width+' book');
+  if(width===393)await checkBookRarity(p,click);
   await p.locator('.info-close').click();
   await p.selectOption('[data-p24=filter]','all');await click('p24:page:1');
   assert.equal(await p.evaluate(()=>petPanel().page),1);
@@ -253,4 +254,40 @@ async function liveRedraw(b,url){
   });
   console.log('PET.24.1 LIVE timer, comparison, victory, toast, rifts, skill panes; '+checked+' accordion keys; 84 evolution portraits PASS');
  }finally{await ctx.close();}
+}
+
+/* Check the entire book, including page boundaries and all ownership filters. */
+async function checkBookRarity(p,click){
+ const result=await p.evaluate(()=>{
+  const order=['Обычный','Необычный','Редкий','Исключительный','Легендарный','Мифический'];
+  const ids=Object.keys(G.pets),ranks=ids.map(k=>order.indexOf(G.petMeta[k].tier));
+  if(ranks.some(n=>n<0))throw Error('Unknown pet tier');
+  const expected=order.flatMap(t=>ids.filter(k=>G.petMeta[k].tier===t));
+  if(expected.length!==28)throw Error('Incomplete collection');
+  const fixture=G.fresh('Book rarity QA');
+  for(const k of expected.filter((_,i)=>i%3===0))if(!G.grantPet(fixture,k))throw Error('Grant '+k);
+  const q=petBookState(fixture);
+  for(const filter of ['all','owned','missing']){
+   q.filter=filter;q.page=0;
+   const want=expected.filter(k=>filter==='all'||(filter==='owned'?petBookCount(fixture,k)>0:petBookCount(fixture,k)===0));
+   const first=petBookList(fixture),actual=[];
+   for(let i=0;i<first.pages;i++){q.page=i;const page=petBookList(fixture);if(page.total!==want.length)throw Error(filter+' total');actual.push(...page.ids);}
+   if(JSON.stringify(actual)!==JSON.stringify(want))throw Error(filter+' wrong sort '+actual.join(','));
+  }
+  return expected;
+ });
+ await click('petBookFilter:all');
+ const actual=[];
+ for(let i=0;i<Math.ceil(result.length/6);i++){
+  actual.push(...await p.locator('.petbook-open').evaluateAll(nodes=>nodes.map(n=>n.dataset.act.split('/')[1])));
+  if(i+1<Math.ceil(result.length/6))await click('petBookPage:next');
+ }
+ assert.deepEqual(actual,result);
+ await click('petBookFilter:owned');
+ assert.equal(await p.evaluate(()=>petBookState().page),0);
+ await click('petBookFilter:missing');
+ assert.equal(await p.evaluate(()=>petBookState().page),0);
+ await click('petBookFilter:all');
+ assert.equal(await p.evaluate(()=>petBookState().page),0);
+ console.log('PET book rarity order: all 28 species, 5 pages, all/owned/missing filters and stable ties PASS');
 }
