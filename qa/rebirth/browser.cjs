@@ -41,6 +41,38 @@ async function matrix(b,l){
    return {counts,before,after:performance.memory?.usedJSHeapSize??null,noGraphics:!document.querySelector('.world-gl')};
   });
   assert(data.noGraphics);evidence.widths[w]={screens,data};await p.screenshot({path:out+'/battle-'+w+'.png'});
+  // AURA.1: same DOM actor, seven tiers, every +level, no changes to combat layout.
+  const aura=await p.evaluate(()=>{
+   const item=s.items[s.weapon],before={plus:item.plus,broken:item.broken};
+   const actual=[],hero=app.querySelector('.battle-hero .battle-portrait');
+   const skill=app.querySelector('[data-act="cast:bolt"]'),top=skill.getBoundingClientRect().top;
+   try{
+    item.broken=false;
+    for(let n=0;n<=20;n++){
+     item.plus=n;render();
+     const el=app.querySelector('.battle-hero .battle-portrait');
+     if(el!==hero||+el.dataset.auraPlus!==n||Math.abs(skill.getBoundingClientRect().top-top)>1)throw Error('Aura layout +'+n);
+     if(app.querySelector('.battle-enemy [data-weapon-aura]'))throw Error('Enemy aura');
+     actual.push(+el.dataset.weaponAura);
+    }
+    const original=JSON.stringify(s);
+    weaponAuraAttributes(weaponAuraLevel(s));
+    if(JSON.stringify(s)!==original)throw Error('Aura mutated profile');
+    item.broken=true;render();
+    if(hero.hasAttribute('data-weapon-aura'))throw Error('Broken weapon aura');
+   }finally{Object.assign(item,before);render()}
+   return actual;
+  });
+  assert.deepEqual(aura,[0,0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,5,6]);
+  if(w===393){
+   for(const n of [0,5,8,11,15,18,20]){
+    await p.evaluate(n=>{s.items[s.weapon].broken=false;s.items[s.weapon].plus=n;render()},n);
+    await p.locator('.battle-hero .battle-portrait').screenshot({path:out+'/aura-plus-'+n+'.png',animations:'disabled'});
+   }
+   await p.emulateMedia({reducedMotion:'reduce'});
+   assert(await p.evaluate(()=>getComputedStyle(app.querySelector('[data-weapon-aura]'),'::after').animationName==='none'));
+  }
+  pass(w+'px weapon aura levels, broken item, stable combat layout');
   await c.close();pass(w+'px touch, six tabs, modal, 60 switches, graphics off');
  }
 }
