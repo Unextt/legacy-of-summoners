@@ -156,5 +156,63 @@ async function test(b,url){
  }
  await ctx.close();
  console.log('collection, comparison, skills, gear, belt, book, empty state PASS');
- if(process.argv[3]!=='ui'){await capture(b,url,true);await capture(b,url,false);await offline(b,url)}
+ if(process.argv[3]!=='ui'){await liveRedraw(b,url);await capture(b,url,true);await capture(b,url,false);await offline(b,url)}
+}
+
+/* PET.24.1: actual game timer stays enabled. */
+async function liveRedraw(b,url){
+ const ctx=await b.newContext(options);
+ await ctx.addInitScript(()=>localStorage.setItem('summoners-world-fx-v023','off'));
+ const p=await page(ctx,url+'/'+GAME);
+ try{
+  await seed(p,true);
+  const waitPaint=async()=>{const before=await p.evaluate(()=>lastPaint);await p.waitForFunction(t=>lastPaint>t,before,{timeout:10000});};
+  const paths=await p.evaluate(()=>{
+   const ids=Object.keys(G.pets).slice(0,12),rows=[];
+   for(const k of ids){const pet=s.pets[k];petSelected=k;
+    const values=[];for(let stage=1;stage<=3;stage++){pet.stage=stage;render();const img=document.querySelector('.p24-portrait img');const expected=R10eAssets.pet(k,stage);if(!img||img.getAttribute('src')!==expected)throw Error(k+' stage '+stage);values.push(expected);}
+    if(new Set(values).size!==3)throw Error(k+' nonunique stages');rows.push(...values);
+   }return rows;
+  });
+  assert.equal(new Set(paths).size,36);
+  await p.evaluate(()=>{petSelected='griffin';petBookNormalize().mode='owned';petBookNormalize().picks=['griffin','wyrm'];infoAction('infoOpen','petcompare');});
+  const summary=p.locator('details[data-ui-detail="pet-compare-owned"] summary');
+  const detail=p.locator('details[data-ui-detail="pet-compare-owned"]');
+  await summary.click();assert(await detail.evaluate(n=>n.open));
+  await p.evaluate(()=>{window.__p241Modal=document.querySelector('#info-overlay');message='Проверка уведомления';});
+  await waitPaint();await waitPaint();
+  assert(await detail.evaluate(n=>n.open));
+  assert(await p.evaluate(()=>window.__p241Modal===document.querySelector('#info-overlay')));
+  await p.evaluate(()=>{message='';});await waitPaint();
+  assert(await detail.evaluate(n=>n.open));
+  await summary.click();await waitPaint();assert(!(await detail.evaluate(n=>n.open)));
+  await p.evaluate(()=>{s.auto=false;if(!G.start(s,'rat'))throw Error('start rat');s.fight.hp=1;s.fight.heroNext=.25;s.fight.enemyNext=99;});
+  await p.waitForFunction(()=>!s.fight,null,{timeout:10000});await waitPaint();
+  assert(await p.evaluate(()=>infoStack.at(-1)==='petcompare'&&window.__p241Modal===document.querySelector('#info-overlay')));
+  assert(!(await detail.evaluate(n=>n.open)));
+  await p.locator('.info-close').click();await waitPaint();assert.equal(await p.locator('#info-overlay').count(),0);
+  await p.evaluate(()=>{tab='settings';render();});
+  const farm=p.locator('details[data-mastery-item="farm-sale-help"]');
+  if(await farm.count()){await farm.locator('summary').click();await waitPaint();assert(await farm.evaluate(n=>n.open));await farm.locator('summary').click();await waitPaint();assert(!(await farm.evaluate(n=>n.open)));}
+  await p.evaluate(()=>{tab='hunt';worldPage='rifts';s.lv=150;render();});
+  for(const key of ['rift-progress','rift-help']){
+   const d=p.locator('details[data-ui-detail="'+key+'"]');
+   await d.locator('summary').click();await waitPaint();assert(await d.evaluate(n=>n.open));
+   await d.locator('summary').click();await waitPaint();assert(!(await d.evaluate(n=>n.open)));
+  }
+  await p.evaluate(()=>{tab='pets';petSelected='dusk';render();});
+  await p.locator('[data-act="p24:pane:growth"]').click();await waitPaint();assert(await p.locator('.ui3-evolution-track').count());
+  await p.locator('[data-act="p24:pane:skills"]').click();await p.locator('[data-act="p24:skill:instinct"]').click();await waitPaint();assert((await p.locator('.p24-skill').textContent()).includes('Сумерки'));
+  await p.locator('[data-act="p24:skill:instinct"]').click();await waitPaint();assert.equal(await p.locator('.p24-skill').count(),0);
+  const checked=await p.evaluate(()=>{
+   const keys=[['data-city-detail','arena-replay-log'],['data-echo-details','limits-x'],['data-echo-details','compare-x'],['data-echo-details','chest-x'],['data-echo-details','history'],['data-mastery-item','item-x'],['data-ui-detail','awakening-x'],['data-city-detail','quests-done'],['data-city-detail','reward-history'],['data-ui-detail','rift-mods-x'],['data-ui-detail','rift-forge-x'],['data-ui-detail','rift-progress'],['data-ui-detail','rift-help'],['data-ui-detail','rift-run-mods-x'],['data-ui-detail','pet-compare-owned'],['data-mastery-item','profession-passives'],['data-mastery-item','ui3-job-note'],['data-mastery-item','farm-sale-help']];
+   const host=document.createElement('div'),html=(prefix,n)=>prefix+keys.map(([a,k],i)=>'<details '+a+'="'+k+'" '+(i%2?'open':'')+'><summary>Счётчик '+n+'</summary><p>Данные '+n+'</p></details>').join('');
+   updateMarkup(host,html('',0));[...host.querySelectorAll('details')].forEach((d,i)=>d.open=i%2===0);
+   updateMarkup(host,html('<p>Новая награда</p>',1));
+   [...host.querySelectorAll('details')].forEach((d,i)=>{if(d.open!==(i%2===0))throw Error('lost '+keys[i]);});
+   updateMarkup(host,html('',2));[...host.querySelectorAll('details')].forEach((d,i)=>{if(d.open!==(i%2===0))throw Error('lost again '+keys[i]);});
+   return keys.length;
+  });
+  console.log('PET.24.1 LIVE timer, comparison, victory, toast, rifts, skill panes; '+checked+' accordion keys; 36 original portraits PASS');
+ }finally{await ctx.close();}
 }
