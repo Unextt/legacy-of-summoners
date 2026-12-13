@@ -22,7 +22,7 @@ export function createRuntime(game,{random=()=>Math.random(),now=()=>Date.now(),
         if(old[field]!==current[field])emit('changed.'+field,{value:current[field]});
     }
     for(const e of effects)emit('fx.'+e.type,{source:e.source,target:e.target,skill:e.skillId,
-      critical:!!e.critical,amount:e.value??e.amount});
+      critical:!!(e.crit??e.critical),amount:e.value??e.amount});
   }
   return Object.freeze({observe,emit,subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
     step(s){game.tick(s,random,.25)},settle(s){return game.settleOffline(s,now(),random)},

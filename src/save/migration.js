@@ -6,7 +6,7 @@ function decode(G,raw){
  if(!p||typeof p!=='object'||Array.isArray(p))return {ok:false,reason:'invalid'};
  if(p.fight||p.run||p.offlineTarget)return {ok:false,reason:'active'};
  if(!wrapped&&(p.echo||Object.hasOwn(p,'growthMastery')||Object.values(p.items||{}).some(a=>a&&Object.hasOwn(a,'awaken'))))return {ok:false,reason:'unwrapped'};
- const state=G.load(JSON.stringify(p));return state?{ok:true,state,legacy:!wrapped}:{ok:false,reason:'invalid'};
+ const state=createJournal(G,NEW,()=>null).read(JSON.stringify(p));return state?{ok:true,state,legacy:!wrapped}:{ok:false,reason:'invalid'};
  }catch{return {ok:false,reason:'invalid'};}
 }
 function commit(G,storage,raw,now,{replace=false,legacyCopy=false}={}){
@@ -22,7 +22,7 @@ function commit(G,storage,raw,now,{replace=false,legacyCopy=false}={}){
  state.offlineStamp=Math.max(now,state.offlineStamp??0);state.livingWorld=G.LivingWorld.advance(state.livingWorld,now);state.worldChat=G.WorldChat.advance(state.worldChat,state.livingWorld,now);const prevEconomy=state.worldEconomy;state.worldEconomy=G.WorldEconomy.advance(prevEconomy,state.livingWorld,now);const linked=G.WorldEconomy.linkChat(state.worldEconomy,prevEconomy,state.worldChat,state.livingWorld,now);state.worldEconomy=linked.economy;state.worldChat=linked.chat;
  const bytes=JSON.stringify(state);if(!G.load(bytes))return {ok:false,reason:'invalid'};
  let verified=false;
- try{verified=previous!==null&&!!G.load(previous)}catch{}
+ try{verified=previous!==null&&!!createJournal(G,NEW,()=>null).read(previous)}catch{}
  if(verified){storage.setItem(BACKUP,previous);if(storage.getItem(BACKUP)!==previous)return {ok:false,reason:'storage'};}
  // localStorage setItem is atomic on quota failure. The original key is never written.
  if(storage.getItem(NEW)!==previous)return {ok:false,reason:'sourceChanged'};

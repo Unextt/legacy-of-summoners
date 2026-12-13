@@ -27,3 +27,9 @@ for(const id of keys(G.gear))asset(A.gear(G,id==='rift_watch_belt'?'celestial_be
 for(const v of Object.values(G.Echo.catalog))asset(A.echo(({riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'})[v.id]||v.id,v.slot));
 for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(id)));
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
+// The read-only portal recognizes a numeric release and a separate subtitle.
+const launcher=fs.readFileSync('index.html','utf8');
+assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.25','Перерождение']);
+const page=fs.readFileSync(GAME,'utf8');
+assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,WorldChat,WorldEconomy,'));
+assert(launcher.includes('V0.25 RC1')&&page.includes('V0.25 RC1'));

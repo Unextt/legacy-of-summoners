@@ -3,9 +3,14 @@
 export function createJournal(game,key,storage){
   const backup=key+'-verified';
   let lastGood=null,backupOk=false;
+  // These predate every V9 extension. Later catalog and world fields are
+  // intentionally left to Game.load's existing migration logic.
+  const required=['name','lv','xp','gold','jp','crystals','hp','mp','owned','weapon',
+    'items','pets','cards','skill','bosses','questState','clears','keys','warehouse'];
   function read(bytes){
     try{
       const data=JSON.parse(bytes);
+      if(data?.version===9&&!required.every(k=>Object.hasOwn(data,k)))return null;
       const state=game.load(bytes);
       if(!state)return null;
       if(data.version!==9||game.Rifts.active(state))return state;
@@ -36,6 +41,7 @@ export function createJournal(game,key,storage){
     const db=storage();
     if(db.getItem(key)!==previous||!read(next))throw Error('save conflict or invalid state');
     if(previous!==null&&previous!==lastGood&&!read(previous))throw Error('invalid source');
+    if(db.getItem(key)!==previous)throw Error('profile changed during validation');
     db.setItem(key,next);
     if(db.getItem(key)!==next)throw Error('save readback failed');
     lastGood=next;
