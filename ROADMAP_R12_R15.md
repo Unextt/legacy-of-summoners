@@ -880,3 +880,7 @@ DEV-ветка `dev/v018-eternal-rifts`, проверенный игровой �
 
 ## CHAT.2 DEV-1 — истории игроков (13.12.2026)
 CHAT.1 accepted: CI 49090493095 engine/Chromium/WebKit success; base 7da93d88a8d056c3032db2aa9331fce12f868387. Eight original narrative arcs, 64 additional authored lines, 4 chapters with 2 lines each, minimum pauses 30/60/120 minutes between chapters. Stable cast of two regulars, one active arc at a time, four saved arcs (including active), separate read-only archive accessible from world chat. Schema 3 migrates 1/2 without changing prior rows, cursor, script indices, settings or hero fields. Disabled chat freezes story emission; long absence processes at most 8 normal slots and no fabricated backlog; due chapters continue after reconnect. No rewards or mechanical consequences for simulated stories. PWA exact cache updated; branch only, main unchanged. CI must verify migration, fixed cast, timing, bounded archive, offline, mobile UI and PvE/economy/arena regressions; no PASS claim yet.
+
+
+### CHAT.2 DEV-1 — browser QA correction
+CI 49090822706: engine PASS; both browsers reached archive and passed content/layout assertions, then test incorrectly expected the global × close action to pop one level. Existing infoClose deliberately closes the entire stack; infoBack returns to parent. Test now exercises both actions separately and reopens chat before existing battle checks. No runtime, cache, mechanics or save change. Full retest pending. Main unchanged.
