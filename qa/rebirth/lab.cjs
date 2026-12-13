@@ -7,8 +7,8 @@ function profile(level=150,i=2){
  const s=level===1?stable.fresh('Начало','wild'):make(stable,level,builds[i],2,i);
  stable.checkpoint(s,T);assert(stable.load(JSON.stringify(s)));return s;
 }
-async function host(old=false){
- const files=new Map(['sw.js','index.html','manifest.webmanifest','pwa.js','world-fx.js','world-fx.css','r10e-assets.js',GAME].map(f=>[f,get(BASE,f)]));
+async function host(old=false,oldBase=BASE){
+ const files=new Map(['sw.js','index.html','manifest.webmanifest','pwa.js','world-fx.js','world-fx.css','r10e-assets.js',GAME].map(f=>[f,get(oldBase,f)]));
  const mime={'.html':'text/html;charset=utf-8','.mjs':'application/javascript','.js':'application/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
  const lab={old,blocked:false,fail:null,hits:0};
  const srv=http.createServer((req,res)=>{

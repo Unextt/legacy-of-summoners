@@ -1,4 +1,4 @@
-name: V026 MAP.5 RC1 qualification
+name: V026 release qualification
 on:
   push:
     branches: [dev/v026-world-map]
@@ -23,10 +23,11 @@ jobs:
           npm run check
           node qa/v026-loot-candidate.mjs
           node qa/v026-regression.mjs
+          node qa/rebirth/storage.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v026-rc1-isolated-pwa
+          name: v026-release-isolated-pwa
           path: dist/
           include-hidden-files: true
           if-no-files-found: error
@@ -50,6 +51,7 @@ jobs:
           npm run build
           npx playwright install --with-deps ${{ matrix.engine }}
           node qa/v026-map-browser.cjs ${{ matrix.engine }}
+          node qa/v026-upgrade.cjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -87,6 +89,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin refs/heads/dev/v026-world-map
           test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          git commit -m "Build verified V0.26 RC1 HTML and offline cache [skip ci]"
+          git commit -m "Build verified V0.26 release HTML and offline cache [skip ci]"
           git push origin HEAD:refs/heads/dev/v026-world-map
           git rev-parse HEAD

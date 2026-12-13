@@ -12,7 +12,7 @@ for(const f of files){
 }
 for(const f of ['index.html','summoners-v010c-demo.html','pwa.js','manifest.webmanifest','sw.js']){
  const code=fs.readFileSync(f,'utf8');
- assert(code.includes('V0.26 RC1'),f);
+ assert(code.includes('V0.26'),f);
  assert(!/<(?:script|img|link)[^>]+(?:src|href)=["'](?:https?:)?\/\//i.test(code),f);
 }
 const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest'));
