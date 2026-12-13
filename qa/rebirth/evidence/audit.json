@@ -1,0 +1,163 @@
+{
+  "htmlBytes": 1246421,
+  "scriptsBytes": 800750,
+  "cssBytes": 444179,
+  "functions": 697,
+  "repeatedSelectors": 169,
+  "timers": 1,
+  "listeners": 20,
+  "singleMention": [
+    "makeMastery",
+    "phrase",
+    "raceArt",
+    "worldChatButton",
+    "arenaButton"
+  ],
+  "cacheBytes": 61680555,
+  "images": 943,
+  "formats": {
+    ".webp": 650,
+    ".png": 293
+  },
+  "largest": [
+    [
+      "assets/r11art/menu.webp",
+      768,
+      1365,
+      319886
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_0.webp",
+      864,
+      432,
+      102544
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_1.webp",
+      864,
+      432,
+      69532
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_12.webp",
+      864,
+      432,
+      114758
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_2.webp",
+      864,
+      432,
+      65688
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_3.webp",
+      864,
+      432,
+      76824
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_4.webp",
+      864,
+      432,
+      88772
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_5.webp",
+      864,
+      432,
+      107566
+    ],
+    [
+      "assets/battle-scene/backgrounds/world/region_9.webp",
+      864,
+      432,
+      93362
+    ],
+    [
+      "assets/city/emblems.webp",
+      576,
+      576,
+      186694
+    ]
+  ],
+  "uncached": [
+    "assets/collection-frames/cards/barkheart_v24.webp",
+    "assets/collection-frames/cards/cinderwing_v24.webp",
+    "assets/collection-frames/cards/dawnblade_v24.webp",
+    "assets/collection-frames/cards/dusk_v24.webp",
+    "assets/collection-frames/cards/foresight_v24.webp",
+    "assets/collection-frames/cards/geode_v24.webp",
+    "assets/collection-frames/cards/glyph_v24.webp",
+    "assets/collection-frames/cards/lunaria_v24.webp",
+    "assets/collection-frames/cards/mirage_v24.webp",
+    "assets/collection-frames/cards/mirehex_v24.webp",
+    "assets/collection-frames/cards/nightclaw_v24.webp",
+    "assets/collection-frames/cards/oathkeeper_v24.webp",
+    "assets/collection-frames/cards/reaver_v24.webp",
+    "assets/collection-frames/cards/rimefang_v24.webp",
+    "assets/collection-frames/cards/skyward_v24.webp",
+    "assets/collection-frames/cards/starweaver_v24.webp",
+    "assets/pet/cerberus_s1.png",
+    "assets/pet/cerberus_s2.png",
+    "assets/pet/cerberus_s3.png",
+    "assets/pet/fairy_s1.png",
+    "assets/pet/fairy_s2.png",
+    "assets/pet/fairy_s3.png",
+    "assets/pet/griffin_s1.png",
+    "assets/pet/griffin_s2.png",
+    "assets/pet/griffin_s3.png",
+    "assets/pet/iceowl_s1.png",
+    "assets/pet/iceowl_s2.png",
+    "assets/pet/iceowl_s3.png",
+    "assets/pet/ironboar_s1.png",
+    "assets/pet/ironboar_s2.png",
+    "assets/pet/ironboar_s3.png",
+    "assets/pet/mistlynx_s1.png",
+    "assets/pet/mistlynx_s2.png",
+    "assets/pet/mistlynx_s3.png",
+    "assets/pet/seraph_s1.png",
+    "assets/pet/seraph_s2.png",
+    "assets/pet/seraph_s3.png",
+    "assets/pet/skel_s1.png",
+    "assets/pet/skel_s2.png",
+    "assets/pet/skel_s3.png",
+    "assets/pet/starbat_s1.png",
+    "assets/pet/starbat_s2.png",
+    "assets/pet/starbat_s3.png",
+    "assets/pet/titan_s1.png",
+    "assets/pet/titan_s2.png",
+    "assets/pet/titan_s3.png",
+    "assets/pet/wolf_s1.png",
+    "assets/pet/wolf_s2.png",
+    "assets/pet/wolf_s3.png",
+    "assets/pet/wyrm_s1.png",
+    "assets/pet/wyrm_s2.png",
+    "assets/pet/wyrm_s3.png",
+    "assets/petcard/cerberus_book.webp",
+    "assets/petcard/cerberus_item.webp",
+    "assets/petcard/fairy_book.webp",
+    "assets/petcard/fairy_item.webp",
+    "assets/petcard/griffin_book.webp",
+    "assets/petcard/griffin_item.webp",
+    "assets/petcard/iceowl_book.webp",
+    "assets/petcard/iceowl_item.webp",
+    "assets/petcard/ironboar_book.webp",
+    "assets/petcard/ironboar_item.webp",
+    "assets/petcard/mistlynx_book.webp",
+    "assets/petcard/mistlynx_item.webp",
+    "assets/petcard/seraph_book.webp",
+    "assets/petcard/seraph_item.webp",
+    "assets/petcard/skel_book.webp",
+    "assets/petcard/skel_item.webp",
+    "assets/petcard/starbat_book.webp",
+    "assets/petcard/starbat_item.webp",
+    "assets/petcard/titan_book.webp",
+    "assets/petcard/titan_item.webp",
+    "assets/petcard/wolf_book.webp",
+    "assets/petcard/wolf_item.webp",
+    "assets/petcard/wyrm_book.webp",
+    "assets/petcard/wyrm_item.webp"
+  ],
+  "duplicates": []
+}
