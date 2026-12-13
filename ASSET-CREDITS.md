@@ -19,3 +19,6 @@
 
 ## V0.21 UI-A01
 Original AI-generated artwork for Legacy of Summoners (ChatGPT image generation, 2026-12-12). Nine visual elements from one atlas, cropped and optimized as five WebP files (button state sprite, panel grain, title plaque, divider, resource track). No external game artwork used. Source image in project conversation; processed files in assets/ui-a01/.
+
+## V0.24.3 UI.LEVEL.1
+Оригинальные AI-изображения 150 уровней, предоставленные владельцем проекта. Атлас 121–150 заменён утверждённой генерацией с альфа-каналом, гербы выделены по связным областям и уложены в ячейки 96×96. Пять WebP в assets/hero-levels/. Источники сохранены в переписке проекта.
