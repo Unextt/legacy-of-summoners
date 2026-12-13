@@ -1,0 +1,30 @@
+name: V026 MAP.1 LOOT.1 candidate
+on:
+  push:
+    branches: [dev/v026-world-map]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci
+          git diff --check e49a2eb79ffaa22d336f56ce4dceb62a34211500 HEAD
+          npm run build
+          npm run check
+          node qa/v026-loot-candidate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v026-candidate-dist
+          path: dist/
+          if-no-files-found: warn
