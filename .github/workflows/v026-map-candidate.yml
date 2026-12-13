@@ -1,4 +1,4 @@
-name: V026 RC1 qualification
+name: V026 MAP.5 RC1 qualification
 on:
   push:
     branches: [dev/v026-world-map]

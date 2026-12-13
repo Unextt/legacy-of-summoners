@@ -1,50 +1,18 @@
 
 
 
-// MAP.2: illustrated atlas, geographic layout is presentation only; existing region indices remain authoritative.
-const atlasPoints=[[104,584],[260,588],[389,529],[265,451],[100,435],[104,310],[252,310],[391,355],[394,229],[247,190],[103,186],[100,68],[248,69],[393,66]];
+// MAP.5: approved painted continent, coordinates in original 1060 × 1484 pixels.
+// Geography is presentation only: retain every region index and destination ID.
+const atlasWidth=1060,atlasHeight=1484,atlasImage='assets/world-map/world-continent.webp';
+const atlasPoints=[[480,1270],[820,1090],[285,860],[245,1080],[810,875],[560,460],[875,455],[550,690],[205,635],[870,705],[275,235],[195,410],[815,235],[540,105]];
+const atlasCityPoints=[[800,1280],[840,1040],[285,785],[170,995],[745,835],[565,365],[910,415],[605,645],[130,690],[845,675],[220,205],[105,350],[755,205],[540,60]];
+const atlasDungeonPoints={roots:[365,1205],crypt:[780,1110],ash:[365,895],hiddenCrypt:[940,1105],hiddenAsh:[145,870],mistDungeon:[310,1020],ironDungeon:[860,930],frostDungeon:[650,505],starDungeon:[785,500],sunlandDungeon:[475,750],glassDungeon:[300,590],moonlandDungeon:[940,780],celestialDungeon:[350,275],abysslandDungeon:[270,485],voidlandDungeon:[935,290],eternalDungeon:[660,125],hiddenVoid:[690,265],eternalTrial:[415,120]};
 const atlasNames=['Лес','Катакомбы','Руины','Туманы','Пустоши','Север','Край звёзд','Рассвет','Пустыня','Лунные топи','Небеса','Каньон','Пустота','Престол'];
-const atlasColors=['#456a47','#58605d','#9b6346','#456b65','#777064','#7397ad','#615a86','#b58c43','#b49d68','#546965','#7590a8','#754b55','#514365','#a58b68'];
 let atlasZoom=1,atlasScroll={left:0,top:0},atlasList=false,atlasPinch=null;
-function atlasTerrain(){
- const coast='M34 22Q95 9 151 25T254 14Q325 4 421 23L455 49 446 112 469 167 441 220 468 273 452 348 476 410 445 478 460 531 417 608 343 638 270 624 207 649 132 622 51 633 26 590 39 520 13 465 30 395 12 327 34 270 20 201 37 136 15 81Z';
- const terrain=[
- 'M37 497 167 500 203 554 187 628 64 626 28 585Z','M169 508 307 514 327 626 211 644 178 597Z','M307 473 450 470 461 532 418 606 328 626Z',
- 'M169 374 322 383 342 480 307 514 171 508 153 441Z','M25 374 169 374 155 442 169 508 36 513 13 466Z','M25 255 170 255 170 374 25 374 13 326Z',
- 'M170 246 320 256 322 383 169 374Z','M320 284 452 285 476 410 445 478 342 480 322 383Z','M320 163 453 160 468 273 452 285 320 284Z',
- 'M170 132 320 134 320 256 170 246Z','M25 132 170 132 170 255 25 255 20 201Z','M34 22 166 24 170 132 25 132 15 81Z','M166 24 319 20 320 134 170 132Z','M319 20 421 23 455 49 446 112 453 160 320 163Z'];
- const symbols=['tree','ruin','peak','tree','peak','snow','star','sun','dune','tree','snow','peak','star','spire'];
- const decoration=atlasPoints.map(([x,y],i)=>{
-  const mark=symbols[i],pos=[[-49,-24],[43,22],[-37,31],[37,-37]];
-  return pos.map(([dx,dy],j)=>'<use href="#atlas-'+mark+'" x="'+(x+dx)+'" y="'+(y+dy)+'" opacity="'+(j%2?.54:.83)+'"/>').join('');
- }).join('');
- const route=atlasPoints.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
- // The existing hand-painted regional panoramas form soft-edged terrain relief; not a new game geography.
- const relief=atlasPoints.map(([x,y],i)=>'<image class="atlas-relief" href="assets/battle-scene/backgrounds/world/region_'+i+'.webp" x="'+(x-91)+'" y="'+(y-63)+'" width="182" height="126" preserveAspectRatio="xMidYMid slice" mask="url(#atlas-relief-mask)" opacity=".84"/>').join('');
- return '<svg class="atlas-terrain" viewBox="0 0 480 670" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+
- '<linearGradient id="atlas-sea" x2="1" y2="1"><stop stop-color="#142d37"/><stop offset="1" stop-color="#081b25"/></linearGradient>'+
- '<linearGradient id="atlas-land" x2="0.8" y2="1"><stop stop-color="#b39a69"/><stop offset="1" stop-color="#655a42"/></linearGradient>'+
- '<pattern id="atlas-water" width="32" height="23" patternUnits="userSpaceOnUse"><path d="M2 12q6-5 12 0t12 0M18 22q4-3 10 0" fill="none" stroke="#90a5a4" stroke-opacity=".15" stroke-width=".7"/></pattern>'+
- '<pattern id="atlas-paper" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 1L9 8M-2 6L2 10" stroke="#211c19" stroke-opacity=".1" stroke-width=".6"/><circle cx="7" cy="2" r=".55" fill="#e1c68b" opacity=".27"/></pattern>'+
- '<clipPath id="atlas-coast"><path d="'+coast+'"/></clipPath><radialGradient id="atlas-feather"><stop offset="0" stop-color="white"/><stop offset=".27" stop-color="white"/><stop offset=".68" stop-color="#777"/><stop offset="1" stop-color="black"/></radialGradient><mask id="atlas-relief-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1"><rect width="1" height="1" fill="url(#atlas-feather)"/></mask>'+
- '<g id="atlas-peak"><path d="M-19 15L-3-15 5-3 14-13 30 15Z" fill="#2b3033" stroke="#dbbd88" stroke-width="1"/><path d="M-3-15L-8-4-1-6 5-3M14-13L9-3 15-6 22 0" fill="#dad0b6"/></g>'+
- '<g id="atlas-snow"><path d="M-20 15L-2-18 17 15Z" fill="#3c596b" stroke="#e2decc"/><path d="M-2-18L-12 0-5-4 0 2 7-5 10 3Z" fill="#e6edf0"/></g>'+
- '<g id="atlas-tree"><path d="M-10 14v-7M8 16v-8M-19 9L-10-12-1 9ZM-1 10L8-10 17 10Z" fill="#203f37" stroke="#c4b887" stroke-width=".8"/></g>'+
- '<g id="atlas-ruin"><path d="M-14 14V-8h8V2h13V-14h7v28Z" fill="#363b3e" stroke="#d0bc93"/><path d="M-15 14h31M-13 6h7M8-7h6" stroke="#baaa83"/></g>'+
- '<g id="atlas-spire"><path d="M-19 15V0l5-12 5 12v15M-7 15V-8L0-25 7-8v23M9 15V-1l5-12 5 12v16Z" fill="#4a4045" stroke="#f0d7a2"/></g>'+
- '<g id="atlas-star"><path d="M0-15L3-4 15 0 3 4 0 15-3 4-15 0-3-4Z" fill="#d2c3ff" stroke="#39344f"/><circle cx="0" cy="0" r="20" fill="none" stroke="#c5afe2" stroke-dasharray="2 6" opacity=".6"/></g>'+
- '<g id="atlas-sun"><circle r="9" fill="#e5c775" stroke="#755830"/><path d="M0-18V-12M0 12V18M-18 0H-12M12 0H18M-12-12L-8-8M8 8L12 12M-12 12L-8 8M8-8L12-12" stroke="#ebcc77" stroke-width="2"/></g>'+
- '<g id="atlas-dune"><path d="M-22 8Q-4-20 16 6Q4-1-8 8M-12 15Q4-5 26 12" fill="none" stroke="#ede0a4" stroke-width="2"/></g></defs>'+
- '<rect width="480" height="670" fill="url(#atlas-sea)"/><rect width="480" height="670" fill="url(#atlas-water)"/>'+
- '<path d="'+coast+'" fill="url(#atlas-land)" stroke="#d7bb83" stroke-width="4"/><g clip-path="url(#atlas-coast)">'+
- terrain.map((p,i)=>'<path d="'+p+'" fill="'+atlasColors[i]+'" fill-opacity=".88" stroke="#bfa678" stroke-opacity=".18" stroke-width=".8"/>').join('')+
- relief+'<rect width="480" height="670" fill="url(#atlas-paper)"/>'+
- '<path d="M152 648Q134 578 158 538T214 466Q230 421 195 376T210 277Q190 218 212 151L201 12M467 317Q417 302 370 303T306 268" fill="none" stroke="#172c3a" stroke-width="11" opacity=".62"/><path d="M152 648Q134 578 158 538T214 466Q230 421 195 376T210 277Q190 218 212 151L201 12M467 317Q417 302 370 303T306 268" fill="none" stroke="#8eb0b6" stroke-width="3" opacity=".72"/>'+
- '<path d="'+coast+'" fill="none" stroke="#e1c798" stroke-width="6" opacity=".24"/>'+decoration+'<path d="'+route+'" stroke="#33271d" stroke-width="6" fill="none" stroke-linejoin="round" opacity=".7"/><path d="'+route+'" stroke="#e3c88a" stroke-width="2.2" fill="none" stroke-dasharray="5 6" stroke-linecap="round" opacity=".85"/></g>'+
- '<g transform="translate(446 637)" fill="#dac395" stroke="#dac395"><circle r="19" fill="#1e3439" stroke-width=".8"/><path d="M0-16L4-4 16 0 4 4 0 16-4 4-16 0-4-4Z" fill="none"/><path d="M0-16 4-4 0 0-4-4Z"/><text x="0" y="-23" text-anchor="middle" stroke="none" font-size="9">С</text></g></svg>';
-}
-function atlasFocus(i){const vp=document.querySelector('.atlas-viewport'),pin=vp?.querySelector('[data-act="mapPick:'+i+'"]');if(!vp||!pin)return;vp.scrollLeft=pin.offsetLeft-vp.clientWidth/2;vp.scrollTop=pin.offsetTop-vp.clientHeight/2;atlasScroll={left:vp.scrollLeft,top:vp.scrollTop};}
-function atlasAdjust(next,at){const vp=document.querySelector('.atlas-viewport'),canvas=vp?.querySelector('.atlas-canvas');if(!vp||!canvas)return;const old=atlasZoom,box=vp.getBoundingClientRect(),x=at?at.x-box.left:vp.clientWidth/2,y=at?at.y-box.top:vp.clientHeight/2;const px=(vp.scrollLeft+x)/old,py=(vp.scrollTop+y)/old;atlasZoom=Math.max(1,Math.min(2.2,next));canvas.style.width=(atlasZoom*100)+'%';canvas.style.height=(atlasZoom*100)+'%';vp.scrollLeft=px*atlasZoom-x;vp.scrollTop=py*atlasZoom-y;atlasScroll={left:vp.scrollLeft,top:vp.scrollTop};const label=document.querySelector('.atlas-scale');if(label)label.textContent=Math.round(atlasZoom*100)+'%';}
+const atlasPosition=([x,y])=>'left:'+(100*x/atlasWidth)+'%;top:'+(100*y/atlasHeight)+'%';
+function atlasTerrain(){return '<img class="atlas-terrain atlas-painted" src="'+atlasImage+'" width="'+atlasWidth+'" height="'+atlasHeight+'" alt="" aria-hidden="true" draggable="false" decoding="async">';}
+function atlasFocus(i){const vp=document.querySelector('.atlas-viewport'),canvas=vp?.querySelector('.atlas-canvas'),pin=canvas?.querySelector('[data-act="mapPick:'+i+'"]');if(!vp||!canvas||!pin)return;vp.scrollLeft=canvas.offsetLeft+pin.offsetLeft-vp.clientWidth/2;vp.scrollTop=canvas.offsetTop+pin.offsetTop-vp.clientHeight/2;atlasScroll={left:vp.scrollLeft,top:vp.scrollTop};}
+function atlasAdjust(next,at){const vp=document.querySelector('.atlas-viewport'),canvas=vp?.querySelector('.atlas-canvas');if(!vp||!canvas)return;const box=vp.getBoundingClientRect(),old=canvas.getBoundingClientRect(),x=at?at.x-box.left:vp.clientWidth/2,y=at?at.y-box.top:vp.clientHeight/2;const px=Math.max(0,Math.min(1,(box.left+x-old.left)/old.width)),py=Math.max(0,Math.min(1,(box.top+y-old.top)/old.height));atlasZoom=Math.max(1,Math.min(3.2,next));canvas.style.setProperty('--atlas-zoom',atlasZoom);canvas.classList.toggle('atlas-detail-zoom',atlasZoom>=1.8);vp.scrollLeft=canvas.offsetLeft+px*canvas.offsetWidth-x;vp.scrollTop=canvas.offsetTop+py*canvas.offsetHeight-y;atlasScroll={left:vp.scrollLeft,top:vp.scrollTop};const label=document.querySelector('.atlas-scale');if(label)label.textContent=Math.round(atlasZoom*100)+'%';}
 document.addEventListener('scroll',ev=>{if(ev.target?.classList?.contains('atlas-viewport'))atlasScroll={left:ev.target.scrollLeft,top:ev.target.scrollTop};},true);
 document.addEventListener('touchstart',ev=>{if(ev.touches.length!==2||!ev.target.closest?.('.atlas-viewport'))return;const [a,b]=ev.touches;atlasPinch={distance:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),zoom:atlasZoom};},{passive:true});
 document.addEventListener('touchmove',ev=>{if(!atlasPinch||ev.touches.length!==2)return;const [a,b]=ev.touches;if(ev.cancelable)ev.preventDefault();atlasAdjust(atlasPinch.zoom*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/Math.max(1,atlasPinch.distance),{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2});},{passive:false});
@@ -58,9 +26,14 @@ function atlasIcon(type){
  hunt:'<path d="M8 5l5 2 17 20-3 3L8 10ZM32 5l-5 2L10 27l3 3 19-20Z" fill="#dac28f" stroke="#392c23"/><path d="M6 23l10 10M24 33l10-10" stroke="#f1ce7b" stroke-width="2.7"/>'};
  return '<svg class="atlas-icon atlas-icon-'+type+'" viewBox="0 0 40 36" aria-hidden="true">'+shapes[type]+'</svg>';
 }
+function atlasSitePoints(i){
+ const busy=!!(s.fight||s.run),open=G.openZone(s,i);
+ const marker=(type,point,label,act,disabled=false)=>'<button type="button" class="atlas-site atlas-site-'+type+'" style="'+atlasPosition(point)+'" data-act="'+act+'" aria-label="'+esc(label)+'" title="'+esc(label)+'"'+(disabled?' disabled':'')+'>'+atlasIcon(type)+'</button>';
+ return '<div class="atlas-local-sites" aria-label="Места выбранного региона">'+marker('city',atlasCityPoints[i],G.cities[i].name,'mapCity:'+i,!open||busy)+Object.entries(G.dungeons).filter(([,d])=>d.zone===i).map(([id,d])=>marker(d.requires?'hidden':'dungeon',atlasDungeonPoints[id],d.name+' · ур. '+d.lv,'infoOpen:dungeon/'+id)).join('')+'</div>';
+}
 function atlasView(i,count){
- const nodes=G.zones.map((z,k)=>{const [x,y]=atlasPoints[k],open=G.openZone(s,k),done=worldEnemies(k).some(e=>e.boss&&s.bosses.includes(e.id));return '<button type="button" class="atlas-pin'+(i===k?' chosen':'')+(s.zone===k?' here':'')+(!open?' locked':'')+'" data-act="mapPick:'+k+'" style="left:'+(100*x/480)+'%;top:'+(100*y/670)+'%" aria-pressed="'+(i===k)+'" aria-label="'+esc(z.name+' · ур. '+z.lv+' · '+(open?'открыта':'закрыта'))+'"><span class="atlas-pin-art">'+regionArt(k,'mini')+'<i>'+ (s.zone===k?'●':!open?'🔒':done?'✓':'')+'</i></span><b>'+esc(atlasNames[k]||z.name)+'</b><small>'+z.lv+' ур.</small><span class="atlas-pin-sites" aria-hidden="true">'+atlasIcon('city')+atlasIcon('dungeon')+(Object.values(G.dungeons).some(d=>d.zone===k&&d.requires)?atlasIcon('hidden'):'')+'</span></button>';}).join('');
- return '<div class="atlas-toolbar"><small><b>'+count+'/'+G.zones.length+'</b> открыто</small>'+btn('−','mapZoom:out',false,'atlas-tool')+'<button type="button" class="atlas-scale atlas-tool" data-act="mapFit" aria-label="Весь континент">'+Math.round(atlasZoom*100)+'%</button>'+btn('+','mapZoom:in',false,'atlas-tool')+btn('К герою','mapCenter',false,'atlas-tool')+btn(atlasList?'Карта':'Список','mapList',false,'atlas-tool')+'</div><div class="atlas-viewport" aria-label="Карта континента" tabindex="0"><div class="atlas-canvas" style="width:'+(atlasZoom*100)+'%;height:'+(atlasZoom*100)+'%">'+atlasTerrain()+nodes+'</div></div><div class="atlas-legend"><small>● Герой · ✓ Босс побеждён · 🔒 Закрыто</small></div>'+
+ const nodes=G.zones.map((z,k)=>{const [x,y]=atlasPoints[k],open=G.openZone(s,k),done=worldEnemies(k).some(e=>e.boss&&s.bosses.includes(e.id));return '<button type="button" class="atlas-pin'+(i===k?' chosen':'')+(s.zone===k?' here':'')+(!open?' locked':'')+'" data-act="mapPick:'+k+'" style="'+atlasPosition([x,y])+'" aria-pressed="'+(i===k)+'" aria-label="'+esc(z.name+' · ур. '+z.lv+' · '+(open?'открыта':'закрыта'))+'"><span class="atlas-pin-art">'+regionArt(k,'mini')+'<i>'+ (s.zone===k?'●':!open?'🔒':done?'✓':'')+'</i></span><b>'+esc(atlasNames[k]||z.name)+'</b><small>'+z.lv+' ур.</small><span class="atlas-pin-sites" aria-hidden="true">'+atlasIcon('city')+atlasIcon('dungeon')+(Object.values(G.dungeons).some(d=>d.zone===k&&d.requires)?atlasIcon('hidden'):'')+'</span></button>';}).join('');
+ return '<div class="atlas-toolbar"><small><b>'+count+'/'+G.zones.length+'</b> открыто</small>'+btn('−','mapZoom:out',false,'atlas-tool')+'<button type="button" class="atlas-scale atlas-tool" data-act="mapFit" aria-label="Весь континент">'+Math.round(atlasZoom*100)+'%</button>'+btn('+','mapZoom:in',false,'atlas-tool')+btn('К герою','mapCenter',false,'atlas-tool')+btn(atlasList?'Карта':'Список','mapList',false,'atlas-tool')+'</div><div class="atlas-viewport" aria-label="Карта континента" tabindex="0"><div class="atlas-canvas'+(atlasZoom>=1.8?' atlas-detail-zoom':'')+'" style="--atlas-zoom:'+atlasZoom+'">'+atlasTerrain()+nodes+atlasSitePoints(i)+'</div></div><div class="atlas-legend"><small>● Герой · ✓ Босс · 🔒 Закрыто · от 180% — входы</small></div>'+
  (atlasList?'<div class="atlas-list">'+G.zones.map((z,k)=>btn(regionArt(k,'mini')+'<span>'+esc(z.name)+'<small> · '+z.lv+' ур.</small></span>','mapPick:'+k,false,i===k?'selected':'')).join('')+'</div>':'');
 }
 function worldMapView(){

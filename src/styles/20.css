@@ -82,3 +82,17 @@ button.atlas-pin{width:26%;min-height:50px;gap:0;line-height:1.04}
 .atlas-toolbar{gap:2px}.atlas-toolbar>small{font-size:10px}
 .atlas-region-detail .world-map-preview{min-height:58px}.atlas-region-detail .world-filter button{min-height:44px}
 @media(max-width:350px){.atlas-pin .atlas-pin-art{width:25px;height:25px}.atlas-pin b{font-size:9px}.atlas-pin small{font-size:8px}.atlas-pin-sites .atlas-icon{width:10px;height:9px}.atlas-toolbar button.atlas-tool{padding:3px 4px;min-width:28px}.atlas-toolbar button.atlas-scale{min-width:36px}}
+
+/* MAP.5: actual 5:7 painted art; map and marker coordinates scale together, no stretching. */
+.atlas-viewport{height:min(470px,52vh,calc((100vw - 42px) * 1.4));container-type:size;background:#10232d}
+.atlas-canvas{--atlas-zoom:1;position:relative;min-width:0;min-height:0;width:calc(min(100cqw,71.428571cqh) * var(--atlas-zoom));height:calc(min(140cqw,100cqh) * var(--atlas-zoom));margin-inline:auto;aspect-ratio:5/7;isolation:isolate}
+.atlas-terrain.atlas-painted{width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+button.atlas-pin{width:44px;min-width:44px;min-height:44px;gap:0;max-height:58px;padding:0;overflow:visible}
+.atlas-pin .atlas-pin-art{width:24px;height:24px;flex-shrink:0}.atlas-pin b{max-width:none;white-space:nowrap;font-size:10px;padding:1px 3px}.atlas-pin small{font-size:9px}
+.atlas-pin-sites{display:none}.atlas-pin.chosen .atlas-pin-sites{display:flex}.atlas-pin.locked .atlas-pin-art{filter:saturate(.5) brightness(.66)}
+.atlas-pin.here .atlas-pin-art{box-shadow:0 0 0 2px #e7ae4c,0 0 10px #e7ae4c}
+.atlas-local-sites{display:none}.atlas-detail-zoom .atlas-local-sites{display:block}.atlas-detail-zoom .atlas-pin:not(.chosen) .atlas-pin-sites{display:none}
+button.atlas-site{position:absolute;z-index:3;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:7px;display:grid;place-items:center;background:transparent;border:none;box-shadow:none}
+.atlas-site .atlas-icon{width:27px;height:27px;border:1px solid #d5b87a;border-radius:8px;background:#101b22d9;padding:2px}.atlas-site-hidden .atlas-icon{border-color:#c49ce9}.atlas-site:disabled .atlas-icon{opacity:.5}
+.atlas-site:focus-visible{outline:2px solid #ffdc7f}.atlas-detail-zoom .atlas-pin.chosen{z-index:2}
+@media(max-width:350px){.atlas-pin .atlas-pin-art{width:22px;height:22px}.atlas-pin b{font-size:9px}.atlas-pin small{font-size:8px}}
