@@ -3746,14 +3746,21 @@ save:['Сохранения и обновления','Прогресс хран�
   [/аукцион|рынок|торг/u,'market'],
   [/редкость|редкост|ранг.*вещ/u,'gear']
  ];
- function gmDomain(q){return gmAliases.find(([re])=>re.test(q))?.[1]||'';}
+ function gmDomain(q){
+  // Explicit subject labels precede keywords occurring inside catalog names.
+  if(/контракт|гильди.*задани|доска заказ/u.test(q))return 'contract';
+  if(/квест|задани|поручени|\bquests?\b/u.test(q))return 'quest';
+  if(/(?:^|\s)(?:подземель|данж)/u.test(q))return 'dungeon';
+  if(/реликви|крыль/u.test(q)&&!/сунду[кч]|сундк|ларец/u.test(q))return 'echo';
+  return gmAliases.find(([re])=>re.test(q))?.[1]||'';
+ }
  const gmFollow=q=>/^(?:а(?:\s|$)|и(?:\s|$)|сколько|какой|какая|какие|где|почему|как получить|как открыть|что выпад|что дает)/u.test(q);
  function gmGuide(k){const a=gmHelp[k];return a?[a[0]+': '+a[1]]:null;}
  function gmExtended(s,q,prev){
   const direct=gmDomain(q),prior=gmDomain(prev);
   const known=gmMatch(q,Object.entries(pets).map(([k,p])=>[k,p.name]))||gmMatch(q,Object.entries(dungeons).map(([k,p])=>[k,p.name]))||gmMatch(q,Object.entries(gear).map(([k,p])=>[k,p.name]));
   const d=direct||(!known&&gmFollow(q)?prior:'');
-  if(!d)return null;
+  if(!d||d==='dungeon')return null;
   const context=gmFollow(q)&&(!direct||direct===prior)?prev:'';
   if(d==='chest'){
    const entries=Object.entries(Echo.chest).map(([k,v])=>[k,v.name]);
@@ -3779,12 +3786,20 @@ save:['Сохранения и обновления','Прогресс хран�
    return ['Городские задания принимаются автоматически. Готово к сдаче: '+ready.length+'. '+(active.length?'Текущие: '+active.slice(0,4).map(([id,a])=>a.name+' '+s.questState[id].progress+'/'+a.need).join('; '):'Пока нет активных заданий.')+'.','Назови задание — проверю цель, город, прогресс и награду. Забирай награду после остановки охоты.'];
   }
   if(d==='contract'){
-   const entries=Object.entries(guildContracts).map(([k,v])=>[k,v.name]),m=gmMatch(q,entries)||gmMatch(context,entries);
+   const cityEntries=cities.map((v,i)=>['city'+i,v.name]),zoneEntries=zones.map((v,i)=>['city'+i,v.name]);
+   const city=gmMatch(q,cityEntries)||gmMatch(q,zoneEntries)||gmMatch(context,cityEntries)||gmMatch(context,zoneEntries);
+   const candidates=Object.entries(guildContracts).filter(([,v])=>!city||v.zone===Number(city.id.slice(4))),entries=candidates.map(([k,v])=>[k,v.name]);
+   const m=gmMatch(q,entries)||gmMatch(context,entries);
+   if(!m){
+    const unique=[...new Set(entries.map(([,name])=>name))].map((name,i)=>['name'+i,name]),name=gmMatch(q,unique)||gmMatch(context,unique);
+    if(name){const matches=candidates.filter(([,a])=>a.name===name.name);if(matches.length>1)return ['«'+name.name+'» есть в '+matches.length+' городах. Уточни город, например '+matches.slice(0,4).map(([,a])=>cities[a.zone].name).join(', ')+'.'];}
+    if(city)return [cities[Number(city.id.slice(4))].name+': контракты — '+candidates.slice(0,5).map(([,a])=>a.name).join('; ')+'. Назови нужный.'];
+   }
    if(m){const a=guildContracts[m.id],v=guildStatus(s,m.id);return [a.name+' · '+cities[a.zone].name+'. '+a.target+' Прогресс '+v.progress+'/'+a.goal+'. Награда '+v.gold+' золота. '+(v.claimed?'Получено.':v.ready?'Готово к сдаче.':v.available?'Доступно.':'Закрыто.')];}
    const available=Object.keys(guildContracts).filter(id=>guildStatus(s,id).available);
    return ['Контракты гильдии принимаются на доске города. Доступно '+available.length+'; готовы '+available.filter(id=>guildStatus(s,id).ready).length+'. Назови конкретный контракт или город, чтобы уточнить.'];
   }
-  if(d==='news')return ['Версия игры на этой сборке: V0.21.3. В DEV-ветке готовится V0.22 «Голоса мира»: постоянные собеседники, истории, отношения, реакции на достижения, обращение по никам и ГМ.','CHAT.GM.1 прошёл техническую приёмку. CHAT.GM.2 расширяет справку. Это изменения тестовой ветки, а не объявление о публикации V0.22.'];
+  if(d==='news')return ['Версия игры на этой сборке: V0.21.3. В DEV-ветке готовится V0.22 «Голоса мира»: постоянные собеседники, истории, отношения, реакции на достижения, обращение по никам и ГМ.','CHAT.GM.1 и CHAT.GM.2 прошли техническую приёмку. Готовится RC1. Это изменения тестовой ветки, а не объявление о публикации V0.22.'];
   if(d==='arena')return ['Твой рейтинг арены: '+s.worldArena.rating+'. PvP проходит против виртуальных соперников; результаты не меняют здоровье, ману и вещи PvE.','В разделе арены доступны подбор противников, история поединков, рейтинговые ступени и реванши.'];
   if(d==='warehouse')return ['Склад: '+warehouseUsed(s)+'/'+WAREHOUSE_LIMIT+' единиц. '+(safeTrade(s)?'Перемещение доступно.':'Останови бой или забег перед перемещением.'),gmHelp.market[1]];
   if(d==='economy')return ['Выносливость '+s.stamina+'/'+STAMINA_MAX+', энергия душ '+s.souls+', золото '+s.gold+'.',gmHelp.economy[1]];

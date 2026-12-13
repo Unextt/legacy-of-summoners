@@ -1,4 +1,4 @@
-name: V0.22 CHAT.GM.2 acceptance
+name: V0.22 RC1 readiness
 on:
   push:
     branches: [dev/v022-voices-world]
