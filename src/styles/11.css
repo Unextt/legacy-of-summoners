@@ -1,0 +1,31 @@
+
+/* MOBILE.UI.3b DEV-1 — dense, touch-safe noncombat presentation */
+.growth-taming .ui3-taming-note{display:block;font-size:11px;line-height:1.35;margin:3px 0}
+.growth-taming .growth-taming-row{gap:4px;margin:2px 0}
+.growth-collection .info-pet-tools,.growth-pet-detail .info-pet-tools{margin:3px 0;gap:4px}
+.growth-pet-card{padding:3px 2px;gap:1px}
+.growth-pet-card .growth-pet-tier,.growth-pet-card .growth-pet-role{line-height:1.15}
+.growth-pet-detail .growth-pet-roles{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:4px 0}
+.growth-pet-detail .growth-pet-roles button{min-width:44px;min-height:44px;padding:3px 2px;font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.growth-pet-detail .ui3-role-note{display:block;line-height:1.3;font-size:11px}
+.growth-pet-detail .growth-section-title{margin:5px 0 2px;padding-top:4px}
+.growth-pet-detail .item{padding:2px 0;gap:4px}
+.growth-pet-detail .item>div{min-width:0}
+.growth-pet-detail .item small{line-height:1.3}
+.ui3-prof-actions.specialized{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:4px;margin:4px 0}
+.ui3-prof-actions.specialized>.ui3-job-note,.ui3-prof-actions.specialized>p{margin:0!important;min-width:0}
+.ui3-prof-actions.specialized>.ui3-job-note[open]{grid-column:1/-1}
+.ui3-prof-actions.specialized>.ui3-job-note[open]+p{grid-column:1/-1}
+.ui3-prof-actions.specialized .ui3-job-note summary{padding:0 2px;font-size:11px;line-height:1.25}
+.ui3-prof-actions.specialized>p>button{min-height:44px;padding:4px;font-size:11px;white-space:normal}
+.growth-active .skill-list-row,.pm-panel .skill-list-row{gap:4px;padding:1px 0}
+.growth-active .skill-list-row>.art,.pm-panel .skill-list-row>.art{width:38px;height:38px;flex-shrink:0}
+.growth-active .skill-name-open,.growth-active .skill-quick-plus,.pm-panel .skill-quick-plus{min-height:44px}
+.warehouse-card .warehouse-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:3px}
+.warehouse-card .warehouse-actions button{min-width:44px;min-height:44px;font-size:11px;line-height:1.2;white-space:normal;padding:3px 1px}
+.warehouse-card .warehouse-head small{font-variant-numeric:tabular-nums}
+.ui3-guide-group{padding:4px 0 5px;border-bottom:1px solid #ffffff15;min-width:0}
+.ui3-guide-group h3{margin:0 0 4px;font-size:12px}
+.ui3-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.ui3-guide-grid>button.full{min-height:44px;min-width:44px;height:auto;width:100%;padding:5px 4px;text-align:left;white-space:normal;line-height:1.25;font-size:12px;overflow-wrap:anywhere;margin:0}
+@media(max-width:350px){.warehouse-card .warehouse-actions button,.growth-pet-detail .growth-pet-roles button{font-size:10px}.ui3-guide-grid>button.full{font-size:11px}}

@@ -1,0 +1,29 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),A=require('../../r10e-assets.js');
+const {loadEngine,GAME}=require('../merge-pwa-fixture.cjs'),{stable}=require('./lab.cjs');
+const G=loadEngine(fs.readFileSync(GAME)),keys=Object.keys;
+const files=new Set(JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTRIES = (.*);/)[1]).map(e=>e.path));
+const asset=p=>assert(files.has(p)&&fs.existsSync(p),String(p));
+const seen=new Set(),counts={};
+for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests','specs','paths','tradeGoods','bossCards','guildContracts','Echo','Rifts']){
+ assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
+ counts[name]=keys(G[name]).length;
+}
+for(const e of G.enemies){assert(!seen.has(e.id)&&G.zones[e.zone]&&e.hp>0&&e.lv<=150&&e.lv>0&&G.enemyRules[e.id]);seen.add(e.id);if(e.pet)assert(G.pets[e.pet]);asset(A.enemy(e))}
+for(const [id,d] of Object.entries(G.dungeons)){assert(d.rooms.every(e=>seen.has(e))&&G.zones[d.zone]&&(!d.requires||G.dungeons[d.requires]));asset(A.dungeon(id))}
+for(const q of Object.values(G.quests)){
+ assert(q.need>0&&G.cities[q.city]&&(!q.prev||G.quests[q.prev]),q.name);
+ if(['kill','boss'].includes(q.type))assert(seen.has(q.target),q.name);
+ if(q.type==='clear')assert(G.dungeons[q.target],q.name);
+}
+for(const [i,z] of G.zones.entries()){assert(!z.requires||seen.has(z.requires));asset(A.region(i))}
+const specs=Object.values(G.paths).flatMap(p=>p.specs);assert.equal(new Set(specs).size,specs.length);assert.deepEqual(specs.sort(),keys(G.specs).sort());
+for(const id of keys(G.pets)){
+ assert(G.pets[id].chance>0&&G.pets[id].chance<=1&&G.petMeta[id]);
+ for(const n of [1,2,3]){asset(A.pet(id,n));asset(A.petIcon(id,n))}
+ asset(A.petCard(id));asset(A.petBookCard(id));
+}
+for(const id of keys(G.skills))asset(A.skill(id));
+for(const id of keys(G.gear))asset(A.gear(G,id==='rift_watch_belt'?'celestial_belt':id));
+for(const v of Object.values(G.Echo.catalog))asset(A.echo(({riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'})[v.id]||v.id,v.slot));
+for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(id)));
+console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});

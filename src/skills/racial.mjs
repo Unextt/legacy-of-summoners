@@ -1,0 +1,153 @@
+import { enemies, gearFor } from '../data/catalog.mjs';
+import { stoneBonus } from '../items/stones.mjs';
+import { equipped } from '../data/equipment.mjs';
+import { cardRank, rarityOf, cleanProperties, skillMp } from '../items/gear.mjs';
+import { skills } from '../data/skills.mjs';
+import { aw, offensivePet } from '../characters/jobs.mjs';
+import { enemyRules } from '../data/regions.mjs';
+import { normalInterval, combatTraits } from '../combat/traits.mjs';
+import { maxHp, attack, maxMp } from '../characters/stats.mjs';
+import { markBattleCue } from '../economy/contracts.mjs';
+import { Rifts } from '../rifts/rifts.mjs';
+import { note } from '../core/profile.mjs';
+import { damageEnemy, win, vfxEvent, rollEnemyDamage } from '../combat/battle.mjs';
+// rules
+
+const RACE_CANDIDATE='B';
+const raceSlots=['bolt','drain','curse','ward','stun'];
+const racialNames={
+ shadow:['Теневой импульс','Похищение жизни','Проклятие уязвимости','Плащ теней','Разрыв воли'],
+ dawn:['Кара света','Исцеляющее сияние','Печать правосудия','Божественный барьер','Ослепляющая вспышка'],
+ wild:['Удар дикого зверя','Дыхание природы','Ядовитые шипы','Звериные инстинкты','Оплетающие корни']
+};
+const racialDescriptions={
+ shadow:['Магический урон','Урон и лечение','Снижает урон врага и усиливает следующий прямой удар','Поглощает урон','Оглушает и прерывает тяжёлую атаку'],
+ dawn:['Урон и ослабление следующей обычной атаки','Магический удар и лечение героя','Снижает урон врага','Усиленный щит','Оглушает и ослабляет следующую обычную атаку'],
+ wild:['Физический урон','Физический удар, мгновенное и постепенное лечение','Яд и снижение урона врага, пока действует яд','Щит и ускорение атак','Прерывание и замедление обычного врага']
+};
+function racialSkill(s,k){const a=skills[k],i=raceSlots.indexOf(k);return i<0||!a?a:{...a,name:racialNames[s.race][i],desc:racialDescriptions[s.race][i]};}
+const secondary=()=>RACE_CANDIDATE==='A'?.5:RACE_CANDIDATE==='C'?1.25:1;
+const passiveEnabled=()=>RACE_CANDIDATE!=='A';
+function raceState(f){return f.racial||(f.racial={passiveCd:0,mark:0,markPct:0,expose:0,weakPct:0,haste:0,passiveHaste:0,slow:0,hot:0,hotNext:0,poison:0,poisonNext:0,poisonDmg:0});}
+function racialDirect(s,raw,magic,rng){const f=s.fight,z=raceState(f),e=enemies.find(e=>e.id===f.id);
+// @legacy-space
+ if(passiveEnabled()&&s.race==='shadow'&&z.passiveCd<=0&&f.hp/(f.maxHp||e.hp)<.35){raw*=1+(RACE_CANDIDATE==='C'?.08:.06);z.passiveCd=12;}
+ return damageEnemy(s,raw,magic,rng);}
+function racialHeal(s,n){if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Math.ceil(Rifts.heal(s,growthOwnHeal(s,n))));}
+function racialShield(s,n){const f=s.fight,n2=Math.ceil(n);if(n2>f.shield){f.shield=n2;f.effects.ward=6;}}
+function racialMark(z,p){z.mark=3;z.markPct=Math.max(z.markPct,p*secondary());}
+function racialResolve(s,k,rng){const f=s.fight,z=raceState(f),r=s.skill[k]+cardRank(s,k)*.25,A=attack(s),H=maxHp(s),boss=enemies.find(e=>e.id===f.id).boss,kind=s.race;let dmg=0;
+ switch(k){
+ case 'bolt':dmg=racialDirect(s,A*(kind==='shadow'?1.5+.5*r:1.45+.45*r),kind!=='wild',rng);if(kind==='dawn')racialMark(z,.08);break;
+ case 'drain':
+ if(kind==='shadow'){const before=f.hp;dmg=racialDirect(s,A*(1+.3*r),true,rng);racialHeal(s,Math.min((before-f.hp)*.65,s.lv>=50?Math.ceil(H*.28):Infinity));}
+ else if(kind==='dawn'){dmg=racialDirect(s,A*(.55+.18*r),true,rng);racialHeal(s,H*Math.min(.22,(.09+.018*r)*(RACE_CANDIDATE==='C'?1.1:1)));}
+ else {dmg=racialDirect(s,A*(1.15+.30*r),false,rng);racialHeal(s,H*(.10+.012*r));z.hot=3;z.hotNext=1;}
+ break;
+ case 'curse':
+ if(kind==='wild'){z.poison=8;z.poisonNext=1;z.poisonDmg=Math.max(1,Math.ceil(A*(.16+.045*r)*(RACE_CANDIDATE==='C'?1.1:1)*4/8));}
+ else {f.effects.weak=6+r*.5;z.weakPct=kind==='shadow'?.28:.26;if(kind==='shadow')z.expose=.05*secondary();}break;
+ case 'ward':
+ racialShield(s,H*(kind==='shadow'?.16+.04*r:kind==='dawn'?(.20+.04*r)*(RACE_CANDIDATE==='C'?1.1:1):.16+.04*r));if(kind==='wild')z.haste=5;break;
+ case 'stun':
+ f.effects.stun=Math.max(f.effects.stun,boss?1:(kind==='shadow'?1.5:kind==='dawn'?1.25:1)+r*.25);
+ if(f.telegraph>0){f.telegraph=0;f.bossNext=7;markBattleCue(s,'interrupt','Тяжёлая атака прервана');note(s,'Тяжёлая атака прервана!');}
+ if(kind==='dawn')racialMark(z,.10);if(kind==='wild'&&!boss)z.slow=f.effects.stun+3;break;
+ }
+ note(s,racialSkill(s,k).name+(dmg?' : '+dmg+' урона':''));
+ if(f.hp<=0)win(s,rng);
+}
+function racialTick(s,dt,rng){const f=s.fight,z=f.racial;if(!z)return;
+ for(const k of ['passiveCd','mark','haste','passiveHaste','slow'])z[k]=Math.max(0,z[k]-dt);
+ if(!z.mark)z.markPct=0;
+ if(z.hot){z.hotNext-=dt;while(z.hot&&z.hotNext<=1e-8){z.hotNext+=1;z.hot--;const before=s.hp;racialHeal(s,maxHp(s)*.012);if(s.hp>before)vfxEvent(s,f,'heal',{source:'hero',skillId:'drain',target:'hero',amount:s.hp-before});}}
+ if(z.poison){z.poisonNext-=dt;while(z.poison&&z.poisonNext<=1e-8){z.poisonNext+=1;z.poison--;const before=f.hp;f.hp=Math.max(0,f.hp-z.poisonDmg);vfxEvent(s,f,'bleed',{source:'status',skillId:'curse',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}
+}
+
+
+const GROWTH_CANDIDATE='B',GROWTH_STAGE='all';
+const growthSpeed=()=>GROWTH_STAGE==='speed'||GROWTH_STAGE==='all';
+const growthRegen=()=>GROWTH_STAGE==='regen'||GROWTH_STAGE==='all';
+const growthCatalog={};
+const raceGrowth={
+ shadow:[['Темная концентрация','castSpeed'],['Поток бездны','mpRegen'],['Кровавый обмен','lifesteal'],['Сумеречный рефлекс','attackSpeed']],
+ dawn:[['Светлая кровь','hpRegen'],['Источник света','mpRegen'],['Священная стойкость','ordinaryGuard'],['Внутреннее сияние','healPower']],
+ wild:[['Проворство','attackSpeed'],['Живительная роса','hpRegen'],['Дыхание леса','mpRegen'],['Единение','petPower']]
+};
+const pathGrowth={
+ mage:[['Восстановление маны','mpRegen'],['Быстрое колдовство','castSpeed'],['Магическое проникновение','magicPen']],
+ warrior:[['Боевой темп','attackSpeed'],['Выносливость','hpRegen'],['Мастерство оружия','directPower']],
+ summoner:[['Общий ритм','attackSpeed'],['Связь жизни','linkedRegen'],['Поток единства','mpRegen']]
+};
+const specGrowth={chaos:['Разрушение защиты','magicPen'],oracle:['Вечный источник','mpRegen'],pyro:['Огненный ритм','castSpeed'],frostseer:['Ледяная концентрация','mpRegen'],bloodsage:['Кровавый круг','lifesteal'],guardian:['Каменная кровь','hpRegen'],ravager:['Бешеный темп','attackSpeed'],assassin:['Танец клинков','attackSpeed'],templar:['Светлая стойкость','hpRegen'],ranger:['Быстрая тетива','attackSpeed'],beast:['Ритм охоты','attackSpeed'],spirit:['Исцеляющая связь','hpRegen'],dragonmaster:['Дыхание дракона','petPower'],wardenpet:['Жизнь стаи','hpRegen'],soulbinder:['Поток душ','mpRegen']};
+const growthStatLive=k=>true;
+function growthAdd(group,id,rows,levels,cost){rows.forEach(([name,stat],i)=>{const rates=group==='race'?[2,.02,.04]:group==='path'?[3,.03,.06]:[5,.04,.08];growthCatalog[group+'_'+id+'_'+i]={group,id,name,stat,lv:levels[i],cost,per:stat==='hpRegen'||stat==='linkedRegen'?rates[1]:stat==='mpRegen'?rates[2]:['attackSpeed','castSpeed'].includes(stat)?rates[0]:group==='race'?.6:group==='path'?.8:1,ready:growthStatLive(stat)};});}
+for(const [id,rows] of Object.entries(raceGrowth))growthAdd('race',id,rows,[10,25,50,80],[40,80,160,320,640]);
+for(const [id,rows] of Object.entries(pathGrowth))growthAdd('path',id,rows,[25,50,80],[120,240,480]);
+for(const [id,row] of Object.entries(specGrowth))growthAdd('spec',id,[row],[90],[200,400,800]);
+function growthEligible(s,d){return !!d&&s[d.group]===d.id&&s.lv>=d.lv;}
+function growthValid(s,raw){return !!raw&&typeof raw==='object'&&!Array.isArray(raw)&&Object.entries(raw).every(([k,n])=>Object.hasOwn(growthCatalog,k)&&growthEligible(s,growthCatalog[k])&&Number.isInteger(n)&&n>=1&&n<=growthCatalog[k].cost.length);}
+function growthQuote(s,k){const d=growthCatalog[k];if(!d)return null;const rank=s.growthMastery?.[k]||0,cost=d.cost[rank]??null;return {rank,cost,eligible:growthEligible(s,d),ready:d.ready,can:d.ready&&growthEligible(s,d)&&!s.fight&&!s.run&&cost!==null&&Number.isSafeInteger(s.jp)&&s.jp>=cost};}
+function growthTrain(s,k){const q=growthQuote(s,k);if(!q?.can)return false;s.growthMastery={...s.growthMastery,[k]:q.rank+1};s.jp-=q.cost;return true;}
+function growthEffects(s){const out={attackSpeed:0,castSpeed:0,hpRegen:0,mpRegen:0,linkedRegen:0,lifesteal:0,ordinaryGuard:0,healPower:0,petPower:0,magicPen:0,directPower:0};for(const [k,n] of Object.entries(s.growthMastery||{})){const d=growthCatalog[k];if(d?.ready&&growthEligible(s,d))out[d.stat]+=d.per*n;}return out;}
+const growthCaps={A:{attack:[75,125],cast:[40,60],hp:.5,mp:.6,baseHp:.08,baseMp:.12},B:{attack:[175,300],cast:[75,100],hp:1,mp:1,baseHp:.15,baseMp:.20},C:{attack:[175,300],cast:[100,150],hp:1.5,mp:1.5,baseHp:.25,baseMp:.30}};
+function growthSpeedValue(raw,temp,type){const cap=growthCaps[GROWTH_CANDIDATE][type];const permanent=Math.min(cap[0],Math.min(75,Math.max(0,raw))+.5*Math.max(0,raw-75));return Math.min(cap[1],permanent+Math.max(0,temp));}
+function growthInterval(s){return Math.max(.25,normalInterval(s)/(1+combatTraits(s).attackSpeed/100));}
+function growthRegenRates(s){const c=growthCaps[GROWTH_CANDIDATE],e=growthEffects(s),H=maxHp(s),M=maxMp(s),stone=1+stoneBonus(s,'regen')/100;
+ return {hp:H*Math.min(c.hp,c.baseHp+e.hpRegen+aw(s).hpRegen/100+(s.pets[s.activePet]?e.linkedRegen:0))/100,mp:Math.max(1*stone,Math.min(M*c.mp/100,Math.max(1,M*(c.baseMp+e.mpRegen+aw(s).mpRegen/100)/100)*stone))};}
+
+
+const growthPetAction=new WeakSet();
+function growthAsPet(s,fn){const had=growthPetAction.has(s);growthPetAction.add(s);try{return fn();}finally{if(!had)growthPetAction.delete(s);}}
+function growthHeroDamage(s,raw,magic,rng){const e=growthEffects(s),f=s.fight,armor=Rifts.rules(s)?.resist??enemyRules[f.id][2];
+ if(f.racial?.expose>0){raw*=1+f.racial.expose;f.racial.expose=0;}
+ return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+Math.min(8,e.directPower)/100)+(magic?armor*Math.min(10,e.magicPen)/100:0),magic,rng);}
+function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100))return;
+ const t=Math.floor(f.elapsed+1e-8);if(f.growthLifeSecond!==t){f.growthLifeSecond=t;f.growthLifeUsed=0;}
+ const heal=Math.max(0,Math.min(actual*Math.min(6,e.lifesteal+aw(s).lifesteal/100)/100,H*.003-(f.growthLifeUsed||0),H-s.hp));
+ s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;
+}
+function growthOwnHeal(s,n){return n*(1+Math.min(10,growthEffects(s).healPower)/100);}
+function growthGuard(s,dmg,minimum){return Math.max(minimum,Math.floor(dmg*(1-Math.min(8,growthEffects(s).ordinaryGuard+aw(s).guard)/100)));}
+
+function burstEligible(s){if(s.lv<120||!['ravager','assassin','ranger'].includes(s.spec)||!s.fight)return false;
+ const trained=Object.entries(s.growthMastery||{}).some(([k,n])=>n>=3&&growthCatalog[k]?.group==='spec'&&growthCatalog[k].id===s.spec&&growthCatalog[k].stat==='attackSpeed');
+ const gearCount=equipped(s).filter(k=>{const a=s.items[k],g=gearFor(k);return a&&g&&!a.broken&&rarityOf(a,g)>=4&&(cleanProperties(a.mastery,rarityOf(a,g),g.slot).attackSpeed||0)>=4;}).length;
+ return trained&&gearCount>=3;
+}
+function burstOnHit(s){const f=s.fight;if(!burstEligible(s)||f.burstCd>0||f.burstLeft>0)return;
+ f.burstHits=(f.burstHits||0)+1;
+ const cost=Math.ceil(maxMp(s)*.08);
+ if(f.burstHits>=16&&s.mp>=cost){s.mp-=cost;f.burstHits=0;f.burstLeft=4;f.burstCd=28;note(s,'Боевой разгон');}}
+function burstTick(f,dt){f.burstLeft=Math.max(0,(f.burstLeft||0)-dt);f.burstCd=Math.max(0,(f.burstCd||0)-dt);}
+
+
+
+const identitySpecs={chaos:'calamity',oracle:'renewal',guardian:'bastion',ravager:'frenzy',beast:'huntcall',spirit:'spiritward',pyro:'sig_pyro',frostseer:'sig_frostseer',bloodsage:'sig_bloodsage',assassin:'sig_assassin',templar:'sig_templar',ranger:'sig_ranger',dragonmaster:'sig_dragonmaster',wardenpet:'sig_wardenpet',soulbinder:'sig_soulbinder'};
+function identityBefore(s,k){const f=s.fight;if(k!==identitySpecs[s.spec])return;
+ f.identitySkill=k;f.identityBeforeHP=s.hp;f.identityBeforeEnemy=f.hp;f.identityBeforeShield=f.shield;}
+function identityRaw(s,raw,magic){const f=s.fight;if(!f?.identitySkill)return raw;
+ const k=f.identitySkill;if(k==='calamity'&&magic)return raw+enemyRules[f.id][2]*.08;
+ if(k==='sig_assassin'&&!magic&&f.hp<((f.maxHp||enemies.find(e=>e.id===f.id).hp)*.35))return raw*1.08;
+ if(k==='frenzy'&&!magic)return raw*1.04;
+ if(k==='sig_ranger'&&!magic&&f.effects.bleed>0)return raw*1.05;
+ return raw;}
+function identityAfter(s,f,k){if(f.identitySkill!==k)return;delete f.identitySkill;
+ if(s.fight!==f||s.hp<=0)return;const H=maxHp(s),M=maxMp(s);
+ switch(k){
+ case 'renewal':s.mp=Math.min(M,s.mp+Math.min(Math.floor(skillMp(s,k)*.5),Math.ceil(M*.025)));break;
+ case 'bastion':if(f.shield>f.identityBeforeShield)f.shield=Math.ceil(f.shield*1.06);break;
+ case 'huntcall':if(s.activePet&&f.hp<f.identityBeforeEnemy){f.effects.bond=Math.max(f.effects.bond,10);if(offensivePet(s)){f.huntWard=Math.ceil(H*0.08);f.huntWardLeft=6;}}break;
+ case 'spiritward':if(s.activePet&&s.hp>f.identityBeforeHP)s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,(s.hp-f.identityBeforeHP)*.06)));break;
+ case 'sig_pyro':if(f.hp<f.identityBeforeEnemy){f.identityBurn=3;f.identityBurnNext=1;f.identityBurnDmg=Math.ceil(attack(s)*.07);}break;
+ case 'sig_frostseer':if(!enemies.find(e=>e.id===f.id).boss)f.identitySlow=3;break;
+ case 'sig_bloodsage':s.hp=Math.min(H,s.hp+Rifts.heal(s,Math.min(H*.02,Math.max(0,f.identityBeforeEnemy-f.hp)*.05)));break;
+ case 'sig_templar':if(f.shield>f.identityBeforeShield)f.shield=Math.ceil(f.shield*1.05);break;
+ case 'sig_dragonmaster':if(s.activePet&&f.hp<f.identityBeforeEnemy){f.effects.bond=Math.max(f.effects.bond,4);if(offensivePet(s)){const shield=Math.ceil(H*0.1);if(shield>f.shield){f.shield=shield;f.effects.ward=4;}}}break;
+ case 'sig_wardenpet':if(s.activePet&&s.hp>f.identityBeforeHP){f.packWard=Math.ceil(H*.025);f.packWardLeft=4;}break;
+ case 'sig_soulbinder':if(s.activePet){s.mp=Math.min(M,s.mp+Math.min(Math.floor(skillMp(s,k)*.5),Math.ceil(M*.025)));if(offensivePet(s))f.soulEcho=4;}break;
+ }
+}
+function identityTick(s,f,dt,rng){f.identitySlow=Math.max(0,(f.identitySlow||0)-dt);f.soulEcho=Math.max(0,(f.soulEcho||0)-dt);f.packWardLeft=Math.max(0,(f.packWardLeft||0)-dt);f.huntWardLeft=Math.max(0,(f.huntWardLeft||0)-dt);
+ if(f.identityBurn>0){f.identityBurnNext-=dt;while(f.identityBurn>0&&f.identityBurnNext<=1e-8){f.identityBurn--;f.identityBurnNext+=1;const before=f.hp;f.hp=Math.max(0,f.hp-f.identityBurnDmg);vfxEvent(s,f,'bleed',{source:'status',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}}
+export { racialSkill, growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, burstOnHit, passiveEnabled, raceState, growthRegenRates, growthOwnHeal, raceSlots, growthPetAction, growthHeroDamage, growthLife, growthGuard, identityBefore, growthAsPet, identityAfter, racialResolve, growthRegen, growthInterval, burstTick, racialTick, identityTick, growthValid, burstEligible, growthCatalog, growthQuote, growthTrain };

@@ -1,0 +1,61 @@
+
+/* MOBILE.UI.3b DEV-2: settings, farming, evolution and dense catalogs */
+.ui3-settings-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.ui3-settings-nav button{min-width:44px;min-height:44px;padding:4px 2px;font-size:11px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+#farmSettings.ui3-farm{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ui3-farm h3{margin:4px 0 0;font-size:13px}
+.ui3-farm>small{font-size:11px;line-height:1.35}
+.ui3-farm-choices{grid-template-columns:repeat(var(--farm-cols),minmax(0,1fr));gap:3px}
+.ui3-farm-toggles,.ui3-farm-skills,.ui3-display-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.ui3-farm button,.ui3-display-toggles button{min-height:44px;min-width:44px;padding:4px 3px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.ui3-farm-choices button{font-size:11px;padding:3px 1px}
+.ui3-farm-note{border:1px solid #4d4b44;border-radius:6px;padding:0 6px}
+.ui3-farm-note summary{min-height:44px;display:flex;align-items:center;font-size:12px;color:#dfc899;cursor:pointer}
+.ui3-farm-note summary::before{content:"▸";margin-right:5px}
+.ui3-farm-note[open] summary::before{content:"▾"}
+.ui3-farm-note small{display:block;padding-bottom:5px;line-height:1.35}
+.ui3-save-panel p,.ui3-display-panel p{margin:4px 0!important}
+.ui3-save-panel .grid{margin-top:4px!important;gap:4px}
+.ui3-evolution-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:2px 0 4px}
+.ui3-evolution-step{display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid #4d4b44;border-radius:6px;background:#171e26;min-width:0;padding:3px 1px;font-size:10px;line-height:1.15}
+.ui3-evolution-step>.art{width:24px;height:24px;flex-shrink:0;margin:0;object-fit:contain}
+.ui3-evolution-step.current{border-color:#d5b16b;color:#ffe1a3;background:#342e26}
+.ui3-evolution-step.done{color:#a6d9af}.ui3-evolution-step.future{color:#a9b5b9}
+.ui3-evolution-action{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1fr);align-items:center;gap:4px}
+.ui3-evolution-action>small{font-size:11px;line-height:1.35}
+.ui3-evolution-action>button{min-height:44px;min-width:44px;padding:4px 2px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.ui3-evolution-max{display:block;padding:3px 0;color:#d9c494}
+.economy-goods{gap:3px}
+.economy-goods .trade-row{min-height:62px;padding:3px!important;row-gap:2px}
+.economy-goods .trade-row-price{padding:1px 4px}
+.economy-listing .economy-price-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.item.economy-listing .grid.economy-price-options>button:last-child:nth-child(3){grid-column:auto}
+.ui3-farm-skills button{display:flex;align-items:center;justify-content:flex-start;gap:4px;text-align:left}
+.ui3-farm-skills button .art,.ui3-farm-skills button .skill-sprite{width:26px;height:26px;flex-shrink:0;margin:0}
+.catalog-pager{padding:1px;gap:3px}
+@media(max-width:350px){.ui3-settings-nav button,.ui3-farm-toggles button,.ui3-farm-skills button{font-size:11px}}
+
+/* RELEASE.MERGE.1: main guild and buyer/status presentation; preserve stable battle slot. */
+.hunt-banner{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:110px;margin-bottom:8px;padding:12px;border:1px solid var(--hunt-accent);border-radius:11px;background:linear-gradient(90deg,#121821f0 0%,#12182195 54%,#12182120),var(--hunt-region) center 42% / cover,#20262c}
+.hunt-banner>div{min-width:0}.hunt-banner h2{color:#f3e7d2;line-height:1.15;margin:0 0 4px}.hunt-banner small{color:#e0e5e3}.hunt-guild{align-self:flex-end;background:#182028;min-height:44px;padding:5px 8px;flex-shrink:0}
+.guild-board{display:grid;gap:8px}.guild-card{min-width:0;background:#1a222b;border:1px solid #474746;border-radius:8px;padding:9px}.guild-card+.guild-card{margin-top:5px}.guild-board .guild-card+.guild-card{margin-top:0}
+.guild-card h3,.guild-card p{margin:0 0 5px}.guild-card .row{gap:7px;flex-wrap:wrap}.guild-card button{min-height:44px}.guild-status{color:#d8c099;font-size:.8rem}
+.guild-board select{width:100%;min-height:44px;margin:0;padding:6px 8px;color:inherit;background:#182028;border:1px solid #494b4e;border-radius:7px;font-size:16px}
+.guild-progress{display:flex;align-items:center;gap:8px;margin:5px 0}.guild-progress progress{flex:1;min-width:0;height:6px;accent-color:#c5a36d}.guild-progress small{font-variant-numeric:tabular-nums;white-space:nowrap}
+.buyer-orders{padding:8px 10px}.buyer-orders h2{margin:0 0 2px}.buyer-orders>small{display:block;line-height:1.25}
+.buyer-list{margin-top:4px}.buyer-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:6px;border-top:1px solid #444649;padding:2px 0}
+.buyer-row>.art{margin:0}.buyer-label{min-width:0;line-height:1.25}.buyer-label b,.buyer-label small{display:block}.buyer-label small{font-size:.73rem}
+.buyer-price{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:55px;min-height:44px;margin:0;padding:3px 6px;font-variant-numeric:tabular-nums}
+.buyer-price .art{width:16px;height:16px;margin:0}.buyer-sold{color:#a7cbb4;font-size:.74rem}
+.combat-panel .battle-status-list{gap:0;margin:0}.battle-status-button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent}
+.battle-status-icon{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:29px;height:29px;padding:2px 3px;border:1px solid #54606b;border-radius:6px;background:#1f2932;color:#e5e9e9}
+.battle-status-icon .art{width:15px;height:15px;margin:0}.battle-status-icon b{font-size:.69rem;font-variant-numeric:tabular-nums}
+.battle-status-button[aria-pressed=true] .battle-status-icon{outline:2px solid #e1bc7d}
+.battle-status-detail{display:block;margin:0 0 3px;color:#eed9af}
+.battle-status-events{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.battle-cue{animation:battle-cue-enter .2s ease-out}.battle-cue-interrupt .battle-status-icon{border-color:#76aa8a;background:#233429}
+.battle-telegraph{box-shadow:inset 0 0 0 1px #e6a970}
+@keyframes battle-cue-enter{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.battle-cue{animation:none}}
+
+.battle-stable .combat-panel .effect-line.battle-status-list{height:44px;min-height:44px;gap:2px;align-items:center}.battle-status-list .battle-status-detail{flex:none;margin:0;white-space:nowrap}.battle-status-list .battle-status-button{flex:none}.hunt-banner h2{overflow-wrap:anywhere}.hunt-banner small{overflow-wrap:anywhere}

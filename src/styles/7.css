@@ -1,0 +1,10 @@
+/* MOBILE.UI.2 / Issue #2, canonical visual identity and clear offline launch. */
+.identity-card{object-fit:contain!important;background:radial-gradient(ellipse at 50% 35%,#303642,#10151c 80%);border:1px solid var(--identity-rarity,#8b949e);border-radius:5px;padding:3px;box-shadow:inset 0 0 8px #0007}
+.identity-card[data-identity-rarity="2"]{--identity-rarity:#82b88a}.identity-card[data-identity-rarity="3"]{--identity-rarity:#70aaff}.identity-card[data-identity-rarity="4"]{--identity-rarity:#c095e9}.identity-card[data-identity-rarity="5"]{--identity-rarity:#e8c278}.identity-card[data-identity-rarity="6"]{--identity-rarity:#efd3ef}
+.identity-stage-2{filter:drop-shadow(0 0 2px #a6c4df70)}.identity-stage-3{filter:drop-shadow(0 0 3px #d5b67b99)}
+.offline-launch{margin-top:5px;display:grid;gap:3px;min-width:0}
+.offline-launch button{min-height:44px;font-size:12px}
+.offline-launch small,.offline-state{font-size:11px;line-height:1.3}
+.offline-state{color:#a5d6b1}
+.combat-panel .offline-launch{min-height:64px}
+.combat-panel .offline-launch small,.combat-panel .offline-state{min-height:15px}

@@ -1,0 +1,58 @@
+
+/* UI.9 — world social panels, settings and entry. No combat replay, game rules or motion changes. */
+.ui21-social-cover{padding:7px;border:1px solid var(--ui21-social-edge,#756248);border-radius:7px;background-image:linear-gradient(120deg,var(--ui21-social-bg,#2d2924),#171e26),var(--ui21-panel-grain);background-size:100% 100%,96px 64px;margin:0 0 5px}
+.ui21-social-cover b{display:block;color:var(--ui21-social-title,#e5c992);font-size:15px;line-height:1.3}
+.ui21-social-cover small{display:block;font-size:11px;line-height:1.3;color:#c5cbd2}
+.ui21-social-cover[data-tone="arena"]{--ui21-social-edge:#9b625c;--ui21-social-bg:#3a292c;--ui21-social-title:#edb5aa}
+.ui21-social-cover[data-tone="chat"]{--ui21-social-edge:#6a788a;--ui21-social-bg:#283747;--ui21-social-title:#b9d5eb}
+.ui21-social-cover[data-tone="rank"]{--ui21-social-edge:#9a8658;--ui21-social-bg:#342e22}
+.info-overlay[data-ui21-dialog="arena"] .arena-tier{border-color:#9b625c;background-image:linear-gradient(120deg,#38292c,#1b2029)}
+.info-overlay[data-ui21-dialog="arena"] .arena-tier b{color:#edb5aa}
+.info-overlay[data-ui21-dialog="arena"] .arena-stats>div{border-color:#77534f;background:#211e25}
+.info-overlay[data-ui21-dialog="arena"] .arena-stats b{color:#edc4b8;font-variant-numeric:tabular-nums}
+.info-overlay[data-ui21-dialog="arena"] .arena-opponent{border-color:#6e5550;background-image:linear-gradient(145deg,#2c292d,#171e26)}
+.info-overlay[data-ui21-dialog="arena"] .arena-opponent small{line-height:1.3}
+.info-overlay[data-ui21-dialog="arena"] .arena-opponent button:not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 25%;background-repeat:no-repeat}
+.info-overlay[data-ui21-dialog="arena"] .arena-result:not(.arena-battle .arena-result){border-color:#74604b}
+.info-overlay[data-ui21-dialog="arena"] .arena-result.arena-win:not(.arena-battle .arena-result){border-color:#527563}
+.info-overlay[data-ui21-dialog="arena"] .arena-result.arena-loss:not(.arena-battle .arena-result){border-color:#9b625c}
+.info-overlay[data-ui21-dialog="arena"] .arena-tabs button,.info-overlay[data-ui21-dialog="arena"] .world-rank-tabs button,.info-overlay[data-ui21-dialog="worldrank"] .world-rank-tabs button{min-width:0;min-height:44px;background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+.info-overlay[data-ui21-dialog="arena"] .world-rank-tabs button.selected,.info-overlay[data-ui21-dialog="worldrank"] .world-rank-tabs button.selected{background-position:center 50%;border-color:#b89a65}
+.info-overlay[data-ui21-dialog="worldrank"] .info-sheet{border-color:#9a8658}
+.info-overlay[data-ui21-dialog="worldrank"] .world-rank-row,.info-overlay[data-ui21-dialog="arena"] .world-rank-row{background-image:linear-gradient(145deg,#252c34,#171e26);border-color:#554d40}
+.info-overlay[data-ui21-dialog="worldrank"] .world-rank-row.world-rank-self,.info-overlay[data-ui21-dialog="arena"] .world-rank-row.world-rank-self{background-image:linear-gradient(145deg,#293b49,#19232c);border-color:#7c9ab4}
+.info-overlay[data-ui21-dialog="worldrank"] .world-rank-row[data-podium="1"],.info-overlay[data-ui21-dialog="arena"] .world-rank-row[data-podium="1"]{border-color:#b89a65}
+.info-overlay[data-ui21-dialog="worldrank"] .world-rank-row[data-podium="2"],.info-overlay[data-ui21-dialog="arena"] .world-rank-row[data-podium="2"]{border-color:#8496aa}
+.info-overlay[data-ui21-dialog="worldrank"] .world-rank-row[data-podium="3"],.info-overlay[data-ui21-dialog="arena"] .world-rank-row[data-podium="3"]{border-color:#a47b58}
+.info-overlay[data-ui21-dialog="worldrank"] .world-rank-row[data-podium="1"]>b:first-child,.info-overlay[data-ui21-dialog="arena"] .world-rank-row[data-podium="1"]>b:first-child{color:#e5c27c}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-note{padding:5px;border:1px solid #53677c;border-radius:6px;background:#1a2530}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-note button,.info-overlay[data-ui21-dialog="worldchat"] .world-chat-form button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 25%;background-repeat:no-repeat;min-height:44px}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-line{border-color:#495a69;background:#1a232d;padding:5px 7px}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-line.world-chat-self{margin-left:10px;border-color:#7899b3;background:#213747}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-line:not(.world-chat-self){margin-right:10px}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-line b{color:#c4d6e5}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-line.world-chat-self b{color:#b4dcf7}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-line p{white-space:pre-wrap;overflow-wrap:anywhere}
+.info-overlay[data-ui21-dialog="worldchat"] .world-chat-form input{border-color:#60758a;min-height:44px}
+.ui21-settings-world{padding:6px;border-color:#776246}
+.ui21-settings-world h2{color:#e5c992;font-size:16px;margin:0 0 3px}
+.ui21-settings-world>small{font-size:11px}
+.ui21-settings-world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px}
+.ui21-settings-world-grid button{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;overflow-wrap:anywhere;white-space:normal;font-size:12px;padding:4px;background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+.ui21-settings-world-grid .arena-rank-icon{flex:none}
+body[data-ui21-section="settings"] .ui3-settings-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body[data-ui21-section="settings"] .ui3-settings-nav button{min-width:0}
+body[data-ui21-section="settings"] .ui3-save-panel button[data-act="reset"]{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 75%;background-repeat:no-repeat;border-color:#9c625c;color:#f5d0ca}
+body[data-ui21-section="settings"] .ui3-display-toggles button[aria-pressed=true]{border-color:#8eaf91;background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 50%;background-repeat:no-repeat}
+body.art-entry .hero.race-entry{margin-top:clamp(6px,2vh,18px);padding:10px 9px;border-color:#9b8055}
+body.art-entry .race-entry>.menu-emblem{width:clamp(68px,21vw,84px)}
+body.art-entry .race-entry h1{font-size:clamp(21px,5.9vw,28px)}
+body.art-entry .race-entry>p{margin:5px 0;font-size:12px}
+.race-entry #create input[name=name]{min-height:44px}
+.race-entry .race-card-body{min-height:128px;padding:4px 3px;gap:3px;background-image:linear-gradient(180deg,#2b3038e8,#151c24),var(--ui21-panel-grain);background-size:100% 100%,96px 64px}
+.race-entry .race-card-body .race-art{max-width:68px;aspect-ratio:1;border-color:#766246;background:#171e26}
+.race-entry .race-card-body .race-art img{object-fit:contain}
+.race-entry .race-card>input:checked+.race-card-body .race-art{border-color:var(--race-accent)}
+.race-entry .race-card>input:checked+.race-card-body{background-image:linear-gradient(165deg,color-mix(in srgb,var(--race-accent) 20%,#242c35),#171e26)}
+.race-entry #create>button{min-height:44px;background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 25%;background-repeat:no-repeat}
+@media(max-width:350px){.race-entry .race-card-body .race-art{max-width:64px}.race-entry .race-card-body{min-height:124px}.ui21-settings-world-grid button{font-size:11px}}

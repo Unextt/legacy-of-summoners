@@ -1,0 +1,135 @@
+
+const riftForgeLabels={reroll:'Сменить свойства',rarity:'Повысить редкость',up:'Усложнить',down:'Облегчить'};
+const riftExclusiveArt={riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'};
+let riftSelection=null,riftFilter='all',riftSort='tier',riftPage=0,riftForge=null;
+function riftArt(x){
+  return '<span class="rift-icon" aria-hidden="true">'+echoArt(['r0-5','r1-5','r2-5','r3-5','r4-5','r5-5'][x.rarity],'relic',x.rarity)+
+    '<img class="rift-frame" src="assets/collection-frames/item-'+(x.rarity+1)+'.webp" alt=""></span>';
+}
+function riftModifiers(x){
+  const mods=rift.modifiers(x);
+  return mods.length?'<ul class="rift-mods">'+mods.map(m=>'<li><b>'+esc(m.name)+'</b><small>'+esc(m.text)+'</small></li>').join('')+'</ul>':'<small>Без модификаторов.</small>';
+}
+function riftStock(stored=false,trade=false){
+  const order=riftSort==='rarity'?(a,b)=>b.rarity-a.rarity||b.tier-a.tier:(a,b)=>b.tier-a.tier||b.rarity-a.rarity;
+  const rows=s.rifts.stones.filter(x=>x.stored===stored&&(riftFilter==='all'||x.rarity===Number(riftFilter))).sort((a,b)=>order(a,b)||a.id-b.id);
+  const pages=Math.max(1,Math.ceil(rows.length/6));
+  riftPage=Math.max(0,Math.min(pages-1,riftPage));
+  const visible=rows.slice(riftPage*6,riftPage*6+6);
+  const x=visible.find(y=>y.id===riftSelection)||visible[0];
+  const title=stored?'Камни разломов на складе':'Камни разломов';
+  return '<section class="panel rift-panel"><div class="row"><h2>'+title+'</h2><small>'+s.rifts.stones.filter(x=>x.stored===stored).length+'/'+rift.capacity+'</small></div>'+
+    '<div class="rift-filters"><label>Редкость<select data-rift="filter"><option value="all">Все</option>'+G.rarityNames.map((n,i)=>'<option value="'+i+'"'+(String(i)===riftFilter?' selected':'')+'>'+n+'</option>').join('')+
+    '</select></label><label>Сортировка<select data-rift="sort"><option value="tier"'+(riftSort==='tier'?' selected':'')+'>По ступени</option><option value="rarity"'+(riftSort==='rarity'?' selected':'')+'>По редкости</option></select></label></div>'+
+    (visible.length?'<div class="rift-grid">'+visible.map(y=>btn(riftArt(y)+'<span><b>'+esc(rift.themes[y.theme].name)+'</b><small style="color:'+G.rarityColors[y.rarity]+'">'+G.rarityNames[y.rarity]+' · '+(y.tier+1)+'</small></span>',
+      'riftPick:'+y.id,false,'rift-stone'+(y===x?' selected':''))).join('')+'</div>':'<p class="muted">'+(stored?'Здесь пока пусто.':'Камни выпадают в охоте, подземельях, событиях и разломах.')+'</p>')+
+    (pages>1?'<div class="rift-pager">'+btn('Назад','riftPage:prev',!riftPage)+'<small>'+(riftPage+1)+' / '+pages+'</small>'+btn('Далее','riftPage:next',riftPage===pages-1)+'</div>':'')+
+    (x?riftDetail(x,trade):'')+'</section>';
+}
+function riftDetail(x,trade){
+  const state=s.rifts,theme=rift.themes[x.theme],reason=rift.entryReason(s,x),pending=state.queue.includes(x.id),busy=!!(s.run||s.fight);
+  const eligible=Object.keys(riftForgeLabels).filter(k=>rift.quote(s,x.id,k));
+  const q=eligible.includes(riftForge)?rift.quote(s,x.id,riftForge):null;
+  const moves=x.stored?btn('Забрать','riftMove:'+x.id+':bag',busy||state.stones.filter(y=>!y.stored).length>=rift.capacity):
+    btn('На склад','riftMove:'+x.id+':store',busy||state.stones.filter(y=>y.stored).length>=rift.capacity)+btn('Продать за '+rift.salePrice(x),'riftSell:'+x.id,busy);
+  const exclusive=x.tier>=6?'Часы Вечности':theme.phase==='barrier'?'Печать расколотого щита':'Сердце разлома';
+  return '<article class="rift-detail"><div class="row ui21-rift-detail-title">'+riftArt(x)+'<div><h3>'+esc(theme.name)+'</h3><small>Ступень '+(x.tier+1)+' · уровень '+rift.recommended(x)+' · добыча +'+rift.bonus(x)+'%</small></div></div>'+
+    (x.tier>=4&&x.rarity>=2?'<small>Редкая находка: '+exclusive+(x.tier===7&&x.rarity>=4?' · Пояс последнего дозора':'')+'</small>':'')+
+    (x.tier>=5||x.rarity>=3?'<small class="danger">Высокая сложность. Проверь экипировку и запас зелий.</small>':'')+
+    '<details data-ui-detail="rift-mods-'+x.id+'"><summary>Модификаторы ('+rift.modifiers(x).length+')</summary>'+riftModifiers(x)+'</details>'+
+    (x.stored?'':'<div class="rift-actions">'+ (trade?btn('К разломам','riftOpen'):btn('Открыть разлом','riftEnter:'+x.id,!!reason,'primary')+
+      btn(pending?'Убрать из очереди':'В очередь','riftQueue:'+x.id,!!reason||(!pending&&state.queue.length>=3)))+'</div>'+
+      (!trade&&reason?'<small>'+esc(reason)+'</small>':'')+
+      (eligible.length?'<details data-ui-detail="rift-forge-'+x.id+'"'+(q?' open':'')+'><summary>Перековка</summary><div class="rift-actions">'+eligible.map(k=>btn(riftForgeLabels[k],'riftQuote:'+x.id+':'+k,false,k===riftForge?'selected':'')).join('')+'</div>'+
+        (q?'<div class="rift-preview"><b>Ступень '+(q.out.tier+1)+' · '+G.rarityNames[q.out.rarity]+' · добыча +'+rift.bonus(q.out)+'%</b><p>'+q.gold+' золота · '+esc(G.materials[q.material])+' ×'+q.count+'</p>'+riftModifiers(q.out)+btn('Подтвердить перековку','riftForge:'+x.id+':'+riftForge,!q.can,'primary')+'</div>':'')+'</details>':''))+
+    '<div class="rift-actions">'+moves+'</div></article>';
+}
+function riftMode(){
+  const state=s.rifts;
+  return '<div class="rift-actions">'+btn('Автобой: '+(state.auto?'вкл.':'выкл.'),'riftMode:auto',false,state.auto?'selected':'')+
+    btn('Офлайн: '+(state.offline?'вкл.':'выкл.'),'riftMode:offline',!state.auto,state.offline?'selected':'')+'</div>';
+}
+function riftPageView(){
+  const state=s.rifts,unlocked=rift.unlockedTier(s);
+  return riftResult()+'<section class="panel rift-panel"><header class="ui21-rift-cover"><span aria-hidden="true" class="world-layer" data-src="assets/battle-scene/backgrounds/dungeon/crypt.webp" data-align="0.5"></span><h2>Разломы Вечности</h2><small>Испытания · хранители · камни разломов</small></header>'+
+    (unlocked<0?'<p>Активность откроется на '+rift.unlock+' уровне.</p>':
+      '<div class="ui21-world-summary ui21-rift-summary" aria-label="Прогресс разломов"><span><b>'+(unlocked+1)+'/'+rift.levels.length+'</b><small>Доступная ступень</small></span><span><b>'+state.queue.length+'/3</b><small>Очередь</small></span><span><b>'+state.wins+'</b><small>Побед</small></span></div>'+riftMode()+
+      '<details data-ui-detail="rift-progress"><summary>Освоение</summary><p>'+state.wins+' побед · '+state.losses+' незавершённых · рекордная ступень '+(state.highest+1)+'</p>'+
+      (Object.entries(state.best).map(([k,n])=>'<small>Ступень '+(+k+1)+' · '+Math.ceil(n)+' с</small>').join(' · ')||'<small>Первое прохождение ступени даёт древний куб и камень следующей ступени.</small>')+
+      '</details><details data-ui-detail="rift-help"><summary>Как работают разломы</summary><p>Камень расходуется при входе. Основные награды выдаются после победы над хранителем. Опасные свойства повышают бонус добычи. Перековка использует золото и кубы.</p><p>Автобой использует выбранные навыки и зелья. Офлайн — до 2 ч: текущий разлом и очередь до 3 камней.</p></details>')+'</section>'+(unlocked>=0?riftStock():'');
+}
+function riftStrip(){
+  const run=s.run,x=run.stone,room=rift.current(s),rows=rift.rooms(run),f=s.fight;
+  return '<section class="rift-strip"><div class="row"><strong>'+esc(rift.themes[x.theme].name)+'</strong><small>'+(run.room+1)+'/'+rows.length+'</small></div>'+
+    '<progress aria-label="Пройдено этапов" value="'+run.room+'" max="'+rows.length+'"></progress><small>'+rift.typeName[room.kind]+
+    (f?.riftPhase?' · '+rift.phaseNames[rift.themes[x.theme].phase]+' '+(f.riftPhase+1)+(f.riftShield?' · щит '+Math.ceil(f.riftShield):''):'')+
+    '</small><details data-ui-detail="rift-run-mods-'+x.id+'"><summary>Свойства камня ('+rift.modifiers(x).length+')</summary>'+riftModifiers(x)+'</details></section>';
+}
+function riftRunView(){
+  const room=rift.current(s),e=G.enemies.find(a=>a.id===room.enemy),event=['altar','trial','cache'].includes(room.kind);
+  const desc={cache:'Добавляет часть добычи к награде за закрытие разлома.',altar:'Хранитель алтаря повышает итоговую награду. Можно пройти мимо.',trial:'Дополнительный бой увеличит награду и шанс нового камня.'};
+  return '<section class="panel rift-panel" data-rift-run>'+riftStrip()+'<div class="row">'+
+    (room.kind==='cache'?echoArt('lost','chest'):room.kind==='boss'&&!Object.values(G.petMeta).some(m=>m.source===e.id)?bossCollectionArt(e.id,'tile'):enemyArt(e,'tile'))+
+    '<div><h2>'+esc(event?rift.typeName[room.kind]:e.name)+'</h2><small>'+esc(event?desc[room.kind]:rift.typeName[room.kind])+'</small></div></div>'+
+    '<div class="rift-actions">'+(event?btn(room.kind==='cache'?'Открыть':'Принять бой','riftChoice:yes',false,'primary')+btn('Пропустить','riftChoice:no'):
+      btn(room.kind==='boss'?'Войти к хранителю':'Продолжить','riftNext',false,'primary'))+'</div>'+riftMode()+
+    btn('Покинуть разлом','riftQuit',false,'full')+'</section>';
+}
+function riftResult(){
+  const a=s.rifts.last;
+  if(!a)return '';
+  const loot=a.loot,values={gold:'Золото',xp:'Опыт',jp:'JP',...G.materials};
+  const lootLines=Object.entries(loot).filter(([k,n])=>typeof n==='number'&&n&&Object.hasOwn(values,k)).map(([k,n])=>'<li>'+resourceArt(k,'mini')+' '+esc(values[k])+' ×'+n+'</li>');
+  const names=[G.Echo.catalog[loot.echo]?.name,G.gear[loot.gear]?.name,G.pets[loot.pet]?.name,G.bossCards[loot.boss]?.name,loot.stone?'Новый камень разлома':null,loot.stage?'Камень следующей ступени':null];
+  return '<section class="panel rift-panel rift-result" role="status"><div class="row"><h2>'+esc(a.status)+'</h2>'+btn('Закрыть','riftDismiss')+'</div><small>'+esc(rift.themes[a.theme].name)+' · '+a.kills+' побед в бою · '+Math.ceil(a.elapsed)+' с</small>'+
+    (lootLines.length?'<ul class="rift-rewards">'+lootLines.join('')+names.filter(Boolean).map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'</section>';
+}
+function riftAtomic(change){
+  if(!storeOk)return false;
+  const before=JSON.stringify(s);
+  if(!change())return false;
+  if(save())return true;
+  s=G.load(before);
+  message='Сохранение разлома недоступно. Обнови страницу.';
+  return false;
+}
+function riftAction(k,v,rest){
+  if(!k.startsWith('rift'))return false;
+  const state=s.rifts,id=Number(rest[0]),riftTab=tab==='hunt'&&worldPage==='rifts';
+  const action={
+    riftEnter:()=>riftTab&&rift.enter(s,id),
+    riftQueue:()=>riftTab&&rift.toggleQueue(s,id),
+    riftMove:()=>['bag','store'].includes(rest[1])&&rift.move(s,id,rest[1]==='store'),
+    riftSell:()=>{const x=rift.stone(s,id);return x&&confirm('Продать камень за '+rift.salePrice(x)+' золота?')&&rift.sell(s,id);},
+    riftForge:()=>rift.forge(s,id,rest[1]),
+    riftMode:()=>{
+      if(v==='auto'){state.auto=!state.auto;if(!state.auto)state.offline=false;return true;}
+      if(v==='offline'&&state.auto){state.offline=!state.offline;return true;}
+      return false;
+    },
+    riftNext:()=>rift.begin(s),
+    riftChoice:()=>rift.choose(s,v==='yes'),
+    riftQuit:()=>rift.active(s)&&confirm('Покинуть разлом? Потраченный камень и награда за прохождение будут потеряны.')&&G.retreat(s),
+    riftDismiss:()=>{state.last=null;return true;}
+  };
+  if(k==='riftOpen'){tab='hunt';worldPage='rifts';riftPage=0;}
+  else if(k==='riftPick'){riftSelection=id;riftForge=null;}
+  else if(k==='riftPage'){riftPage+=v==='next'?1:-1;riftSelection=null;riftForge=null;}
+  else if(k==='riftFilter'){riftFilter=v;riftSelection=null;riftPage=0;riftForge=null;}
+  else if(k==='riftSort'){riftSort=v;riftSelection=null;riftPage=0;riftForge=null;}
+  else if(k==='riftQuote'){riftSelection=id;riftForge=rest[1];}
+  else if(Object.hasOwn(action,k)&&riftAtomic(action[k])){
+    if(k==='riftEnter'||k==='riftQuit')window.scrollTo(0,0);
+    if(k==='riftForge')riftForge=null;
+  }
+  render();
+  return true;
+}
+
+function runView(){if(rift.active(s))return riftRunView();const d=G.dungeons[s.run.id],room=s.run.room,e=G.enemies.find(a=>a.id===d.rooms[room]);return '<div class="panel mastery-dungeon"><div class="dungeon-run-title world-illustration">'+worldLayer(R10eAssets.dungeon(s.run.id),.45,true)+dungeonArt(s.run.id,'portrait')+'<div><h2>'+esc(d.name)+'</h2><small>Пройдено '+room+' / '+d.rooms.length+' комнат</small></div><b class="dungeon-progress-number">'+Math.round(room/d.rooms.length*100)+'%</b></div>'+bar(room,d.rooms.length,'xp')+'<div class="dungeon-run-track">'+d.rooms.map((id,i)=>{const a=G.enemies.find(x=>x.id===id),state=i<room?'Пройдено':i===room?'Текущая':'Впереди';return '<button type="button" data-act="infoOpen:monster/'+id+'" aria-label="Комната '+(i+1)+': '+esc(a.name)+', '+state+'" class="dungeon-run-node '+(i<room?'done':i===room?'current':'waiting')+(a.boss?' run-boss':'')+'"><span class="room-index">'+(i+1)+'</span>'+enemyArt(a,'portrait')+'<small>'+esc(a.name)+'</small><span class="room-state">'+(a.boss?'Босс · ':'')+state+'</span></button>';}).join('')+'</div><div class="dungeon-next-line"><div><small>'+(e.boss?'Финальная битва':'Следующий противник')+'</small><b class="'+(e.boss?'world-gold':'')+'">'+esc(e.name)+'</b><small>Ур. '+e.lv+' · HP '+infoNum(e.hp)+' · АТК '+infoNum(e.atk)+'</small></div>'+btn('В бой ›','nextRoom',s.hp<=0||!!s.pendingLoot,'primary dungeon-fight')+'</div><div class="dungeon-run-actions">'+btn(resourceArt('potions','mini')+' Зелье · '+s.potions,'potion',!s.potions||s.hp>=G.maxHp(s))+btn('Покинуть','leaveDungeon',false,'dungeon-exit')+'</div><small class="dungeon-run-note">Между комнатами нет пассивного лечения. Можно использовать зелье и подготовить экипировку.</small></div>';}
+let rewardExpanded=false,historyExpanded=false,historyPage=0;
+function lootItem(x){let label='',pic='';switch(x.type){case 'resource':label=G.materials[x.id]||({potions:'Зелье лечения',mirror:'Зеркальная карта',petPowder:'Порошок существ'})[x.id]||x.id;pic=resourceArt(x.id);break;case 'card':label='Карта: '+G.pets[x.id].name;pic=petCardArt(x.id);break;case 'skill':label='Карта навыка: '+G.racialSkill(s,x.id).name;pic=skillArt(x.id);break;case 'boss':label=G.bossCards[x.id].name;pic=enemyArt(G.enemies.find(e=>e.id===x.id));break;case 'pet':label=G.pets[x.id].name+' · приручён';pic=petArt(G.pets[x.id],'tile',x.id,1);break;case 'gear':label=G.gearFor(x.id).name+(Number.isInteger(x.rarity)?' · '+G.rarityNames[x.rarity]:'');pic=gearArt(x.id,x.rarity);break;case 'key':label='Ключ скрытого подземелья';pic=resourceArt('hiddenKey');break;}const status=({sold:'Продано фильтром',full:'Продано: сумка заполнена',returned:'Карта возвращена',pending:'Сохранено в резерве'})[x.status];return `<div class="loot-item${G.isValuableReward(x)?' valuable-loot':''}${x.type==='gear'&&Number.isInteger(x.rarity)?' loot-rarity':''}" ${x.type==='gear'&&Number.isInteger(x.rarity)?'style="border-color:'+G.rarityColors[x.rarity]+';color:'+G.rarityColors[x.rarity]+'"':''}>${pic}<span>${esc(label)}${x.count>1?' ×'+x.count:''}${status?'<small>'+status+'</small>':''}</span></div>`;}
+function lootTotals(v){return `<div class="loot-totals">${[['xp','EXP',art('star','#80bd8d','mini')],['jp','JP',art('scroll','#83b9e8','mini')],['gold','Золото',resourceArt('gold','mini')],['crystals','Кристаллы',resourceArt('crystal','mini')],['souls','Энергия душ',resourceArt('souls','mini')],['levels','Уровни',art('star','#e2c17c','mini')]].filter(([k])=>v[k]>0||['xp','jp','gold'].includes(k)).map(([k,n,pic])=>`<div>${pic}<b>+${v[k].toLocaleString('ru-RU')}</b><small>${n}</small></div>`).join('')}</div>`;}
+function echoVictoryNotice(l){const rows=Object.entries(l.echo||{}).filter(([k,n])=>n>0&&Object.hasOwn(echoRewards,k));if(!rows.length)return '';return '<div class="echo-detail echo-victory-notice"><b>Добыча эпохи · последний бой</b>'+rows.map(([k,n])=>infoRow(echoRewards[k],n)).join('')+'<small>Реликвии и сундуки автоматически поступают во вкладку «Вещи → Эхо древних».</small></div>';}
+function rewardView(){const r=G.rewardReport(s);if(!r?.last)return '';const l=r.last,a=r.session;if(s.rewardMeta.notify==='off'||s.rewardMeta.notify==='rare'&&l.mode!=='auto'&&!l.items.some(G.isValuableReward)&&!Object.values(l.echo||{}).some(Boolean))return '';const enemy=G.enemies.find(e=>e.id===l.enemy);if(l.mode==='auto'&&a){return `<section class="panel loot-panel" id="loot-panel" aria-label="Добыча автоохоты"><div class="row"><h2>${s.auto&&s.fight?'Автоохота':'Итоги автоохоты'} · ${a.wins} побед</h2>${btn('Сбросить','rewardDismiss')}</div><small>${esc(enemy.name)} · получено за сеанс (до перезапуска)</small>${lootTotals(a.values)}<div class="loot-items">${l.items.slice(0,3).map(lootItem).join('')||'<small>В последнем бою нет обычной предметной добычи.</small>'}</div>${echoVictoryNotice(l)}${btn(rewardExpanded?'Свернуть добычу':'Вся добыча сеанса','rewardExpand',false,'full')}${rewardExpanded?`<div class="loot-items">${a.items.map(lootItem).join('')||'<small>Нет предметов</small>'}</div>`:''}</section>`;}return `<section class="panel loot-panel victory-panel" id="loot-panel" aria-label="Награды за победу"><h2>Победа!</h2><p class="loot-enemy">${enemyArt(enemy,'mini')} ${esc(enemy.name)}${l.elite?' · Редкий противник':''}${l.cleared?' · Подземелье пройдено':''}</p>${lootTotals(l.values)}<h3>Полученные награды</h3><div class="loot-items">${l.items.map(lootItem).join('')||'<small>В этом бою нет обычной предметной добычи.</small>'}</div>${echoVictoryNotice(l)}<small>Награды уже начислены. EXP — фактически зачисленный опыт.</small>${btn('Продолжить','rewardDismiss',false,'full primary')}</section>`;}
+function worldShortcuts(){return '<div class="world-shortcuts" role="group" aria-label="Быстрые разделы мира"><div class="world-chat-entry">'+btn('Мировой чат','infoOpen:worldchat',false,'world-chat-open')+'</div><div class="world-chat-entry arena-entry">'+btn(arenaTierIcon(s.worldArena.rating)+'Арена <span class="arena-rating">'+s.worldArena.rating+'</span>','infoOpen:arena',false,'world-chat-open')+'</div></div>';}

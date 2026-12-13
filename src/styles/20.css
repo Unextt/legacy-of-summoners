@@ -1,0 +1,7 @@
+
+.hero-head .hero-line h1{display:flex;align-items:center;gap:4px;min-width:0}
+.hero-head .hero-line h1 .hero-name{min-width:0;overflow-wrap:anywhere}
+.hero-level-badge{position:relative;display:inline-grid;place-items:center;flex:0 0 32px;width:32px;height:32px;overflow:hidden;isolation:isolate;vertical-align:middle;line-height:1}
+.hero-level-fallback{font:700 11px/1 system-ui,sans-serif;color:#f1dbab}
+.hero-level-badge img.hero-level-sheet{position:absolute;display:block;width:600%;height:500%;max-width:none;max-height:none;object-fit:fill;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;margin:0;pointer-events:none}
+@media(max-width:350px){.hero-level-badge{flex-basis:28px;width:28px;height:28px}}

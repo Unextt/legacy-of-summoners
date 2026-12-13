@@ -1,0 +1,17 @@
+
+/* The frame's transparent centre reveals a shared dark surface, not habitat art. */
+.pet-frame-art[data-pet-species]{box-sizing:border-box!important;display:inline-block;background-image:var(--pet-card-frame),radial-gradient(ellipse at 50% 40%,#293846,#151b24 75%)!important;background-size:100% 100%,100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;padding:4px!important;object-fit:contain!important;object-position:center!important;aspect-ratio:3/4!important;width:30px;height:40px;flex-shrink:0;margin:0}
+.pet-frame-art[data-pet-species].art-mini{width:18px!important;height:24px!important;padding:2px!important}
+.pet-frame-art[data-pet-species].art-portrait{width:75px!important;height:100px!important;padding:8px!important;max-width:100%}
+.petbook-card .petbook-open .pet-frame-art[data-pet-species]{width:75px!important;height:100px!important;padding:8px!important;max-width:100%}
+.petbook-detail .info-art .pet-frame-art[data-pet-species]{width:78px!important;height:104px!important;padding:8px!important}
+.petbook-compare-head .pet-frame-art[data-pet-species]{width:48px!important;height:64px!important;padding:5px!important}
+.petcard-bag-cell .pet-frame-art[data-pet-species]{width:57px!important;height:76px!important;padding:6px!important}
+.economy-goods .trade-row>.pet-frame-art[data-pet-species],.trade-row>.pet-frame-art[data-pet-species],.warehouse-head>.pet-frame-art[data-pet-species],.economy-listing h3>.pet-frame-art[data-pet-species],.item h3>.pet-frame-art[data-pet-species]{width:30px!important;height:40px!important;padding:3px!important;margin:0!important}
+.trade-profile:has(.pet-frame-art[data-pet-species]) .info-art{width:48px;height:64px}
+.trade-profile .info-art .pet-frame-art[data-pet-species]{width:48px!important;height:64px!important;padding:5px!important}
+@media(max-width:350px){
+.petbook-card .petbook-open .pet-frame-art[data-pet-species]{width:66px!important;height:88px!important;padding:7px!important}
+.petcard-bag-cell .pet-frame-art[data-pet-species]{width:51px!important;height:68px!important;padding:5px!important}
+.economy-goods .trade-row>.pet-frame-art[data-pet-species],.trade-row>.pet-frame-art[data-pet-species],.warehouse-head>.pet-frame-art[data-pet-species],.economy-listing h3>.pet-frame-art[data-pet-species],.item h3>.pet-frame-art[data-pet-species]{width:25px!important;height:34px!important;padding:3px!important}
+}

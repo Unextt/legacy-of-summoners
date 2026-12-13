@@ -1,0 +1,72 @@
+
+/* UI.7 — world catalogue, city, boss collection and Rift presentation; noncombat only. */
+body[data-ui21-section="field"] .hunt-banner{min-height:84px;padding:7px;margin-bottom:5px;border-radius:7px;gap:5px}
+body[data-ui21-section="field"] .hunt-banner h2{font-size:17px;margin-bottom:3px}
+body[data-ui21-section="field"] .hunt-banner small{font-size:11px;line-height:1.25}
+body[data-ui21-section="field"] .hunt-guild{min-height:44px;min-width:44px}
+body[data-ui21-section="field"] .world-enemies{gap:4px}
+body[data-ui21-section="field"] .world-enemy{background-image:linear-gradient(180deg,#2c333dc9,#171d25e8),var(--ui21-panel-grain);background-size:100% 100%,96px 64px;border-color:#665a49}
+body[data-ui21-section="field"] .world-enemy.world-chosen{border-color:#d0ad70;box-shadow:inset 0 0 0 1px #d0ad7050}
+body[data-ui21-section="field"] .world-enemy.world-boss{border-color:#a88c57}
+body[data-ui21-section="field"] .world-target[data-target="boss"]{border-color:#b99a65;background-color:#27241f}
+body[data-ui21-section="field"] .world-target[data-target="tame"]{border-color:#527563}
+body[data-ui21-section="field"] .world-target-head>small{color:#d9c8a9}
+body[data-ui21-section="field"] .world-target[data-target="boss"] .world-target-head>small{color:#f2ce8b}
+body[data-ui21-section="field"] .world-target[data-target="tame"] .world-target-head>small{color:#b4d7b9}
+.ui21-world-rewards,.ui21-world-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:5px 0}
+.ui21-world-rewards>span,.ui21-world-summary>span{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:4px 2px;background:#141a22;border:1px solid #554b3c;border-radius:5px;text-align:center;overflow-wrap:anywhere}
+.ui21-world-rewards b,.ui21-world-summary b{font-size:13px;font-variant-numeric:tabular-nums;color:#e3c18a}
+.ui21-world-rewards small,.ui21-world-summary small{font-size:10px;line-height:1.25;color:#bdc5cf}
+body[data-ui21-section="field"] .world-loot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 4px;padding:4px;background:#141a22;border-radius:4px}
+body[data-ui21-section="field"] .world-loot span{overflow-wrap:anywhere;min-width:0}
+body[data-ui21-section="field"] .world-target-actions button:not(.primary):not(:disabled),body[data-ui21-section="field"] .world-controls button:not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="field"] .world-controls button.selected:not(:disabled){background-position:center 50%}
+.world-map-summary{border:1px solid #756248;border-radius:7px;padding:6px;background:#171e26}
+.world-map-summary .world-map-preview{padding:6px;border-radius:5px;background:linear-gradient(90deg,#202831e8,#141b23d9),var(--ui21-panel-grain)}
+.world-map-grid .world-map-node.world-open{border-color:#756248}
+.world-map-grid .world-map-node.world-here,.world-map-grid .world-map-node.world-chosen{border-color:#d0ad70}
+.world-map-grid .world-map-node.world-locked{border-color:#46515b}
+body[data-ui21-section="city"] .city-hub{border-color:#906b48}
+body[data-ui21-section="city"] .city-header{min-height:88px;padding:8px;border-radius:7px}
+body[data-ui21-section="city"] .city-header h2{font-size:18px;overflow-wrap:anywhere}
+body[data-ui21-section="city"] .city-header>div{min-width:0}
+body[data-ui21-section="city"] .city-controls{gap:5px}
+body[data-ui21-section="city"] .city-controls select,body[data-ui21-section="city"] .city-filters select{min-height:44px}
+body[data-ui21-section="city"] .city-standing{padding:4px 5px;border:1px solid #67563e;border-radius:5px;background:#171e26}
+body[data-ui21-section="city"] .city-tabs button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="city"] .city-tabs button.selected{background-position:center 50%;border-color:#b89a65}
+body[data-ui21-section="city"] .city-task{border-color:#64543e;background-image:linear-gradient(145deg,#292b2e,#171d25)}
+body[data-ui21-section="city"] .city-task:has(.world-ready){border-color:#638167}
+body[data-ui21-section="city"] .city-section h3{color:#e5c992}
+body[data-ui21-section="boss"] .boss-catalog{border-color:#82755a}
+.ui21-boss-feature{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;padding:5px;border:1px solid #756248;border-radius:6px;background:linear-gradient(120deg,#302a22,#171d25)}
+.ui21-boss-feature>div{min-width:0;overflow-wrap:anywhere}
+.ui21-boss-feature small,.ui21-boss-feature b{display:block;line-height:1.3}
+.ui21-boss-feature b{color:#e6c992;font-size:13px}
+.ui21-boss-feature .art{width:37px;height:55px;object-fit:contain;margin:0}
+body[data-ui21-section="boss"] .boss-collection-head{padding:5px;border:1px solid #62543e;border-radius:5px;background:#141a22}
+body[data-ui21-section="boss"] .boss-totals>div{border-color:#504737}
+body[data-ui21-section="boss"] .boss-filters{padding:2px;background:#131820;border:1px solid #46443c;border-radius:6px}
+body[data-ui21-section="boss"] .boss-filters button{background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="boss"] .boss-filters button.selected{background-position:center 50%;border-color:#b89a65}
+body[data-ui21-section="boss"] .boss-grid{gap:5px}
+body[data-ui21-section="boss"] .boss-grid .boss-tile{background-image:linear-gradient(145deg,#302b26e8,#151b23e8),var(--ui21-panel-grain);background-size:100% 100%,96px 64px}
+body[data-ui21-section="boss"] .boss-grid .boss-tile.missing{background-image:linear-gradient(145deg,#252c34,#151b23)}
+body[data-ui21-section="boss"] .boss-tile-art{width:clamp(62px,20vw,86px);height:auto;aspect-ratio:2/3}
+body[data-ui21-section="boss"] .boss-tile-level{right:0}
+body[data-ui21-section="boss"] .boss-tile-rank{min-height:14px}
+body[data-ui21-section="rifts"] .rift-panel{border-color:#78658e}
+.ui21-rift-cover{min-height:86px;padding:8px;border:1px solid #8a72a3;border-radius:7px;display:grid;align-content:end;background:linear-gradient(90deg,#171323ed,#2419308c),url("assets/battle-scene/backgrounds/dungeon/crypt.webp") center/cover}
+.ui21-rift-cover h2{font-size:18px;color:#e2cdf6;margin:0;overflow-wrap:anywhere}
+.ui21-rift-cover small{font-size:11px;color:#d9cbe8}
+body[data-ui21-section="rifts"] .ui21-world-summary>span{border-color:#60506f;background:#1e1a2a}
+body[data-ui21-section="rifts"] .ui21-world-summary b{color:#d9bdf3}
+body[data-ui21-section="rifts"] .rift-filters select{min-height:44px}
+body[data-ui21-section="rifts"] .rift-grid .rift-stone{background-image:linear-gradient(135deg,#30283b,#1a1b27);border-color:#675776}
+body[data-ui21-section="rifts"] .rift-grid .rift-stone.selected{border-color:#bc9fd7;box-shadow:inset 0 0 0 1px #bc9fd740}
+body[data-ui21-section="rifts"] .rift-detail{border-color:#78658e;background-image:linear-gradient(145deg,#2e2539,#1d202a)}
+body[data-ui21-section="rifts"] .rift-detail .ui21-rift-detail-title{padding:5px;border:1px solid #6b587c;border-radius:5px;background:#1c1928}
+body[data-ui21-section="rifts"] .rift-detail .ui21-rift-detail-title h3{color:#e2cdf6}
+body[data-ui21-section="rifts"] .rift-actions button:not(.primary):not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
+body[data-ui21-section="rifts"] .rift-actions button.selected:not(:disabled){background-position:center 50%}
+@media(max-width:350px){.ui21-world-summary small,.ui21-world-rewards small{font-size:10px}.ui21-rift-cover h2{font-size:16px}}
