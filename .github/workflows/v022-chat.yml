@@ -1,0 +1,48 @@
+name: V0.22 CHAT.1 acceptance
+on:
+  push:
+    branches: [dev/v022-voices-world]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git diff --check fbb0346c7affc1c99b315ef47e978497fcf73d05 HEAD
+          node qa/v020-chat.cjs
+          node qa/v020-world.cjs
+          node qa/v020-economy.cjs
+          node qa/v020-arena.cjs
+          node qa/r14-cache.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+          node qa/v020-chat-browser.cjs ${{ matrix.browser }}
+          node qa/v020-world-browser.cjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v022-${{ matrix.browser }}
+          path: qa-output/v018/
+          if-no-files-found: warn
