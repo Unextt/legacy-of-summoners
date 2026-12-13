@@ -54,6 +54,7 @@
     "ui/hunt",
     "ui/pets",
     "ui/trade",
+    "ui/reconcile",
     "render/vfx",
     "ui/render",
     "ui/actions",

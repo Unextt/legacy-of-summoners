@@ -9,11 +9,14 @@ function profile(level=150,i=2){
 }
 async function host(old=false){
  const files=new Map(['sw.js','index.html','manifest.webmanifest','pwa.js','world-fx.js','world-fx.css','r10e-assets.js',GAME].map(f=>[f,get(BASE,f)]));
- const mime={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
+ const mime={'.html':'text/html;charset=utf-8','.mjs':'application/javascript','.js':'application/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
  const lab={old,blocked:false,fail:null,hits:0};
  const srv=http.createServer((req,res)=>{
   const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
   if(lab.blocked||lab.fail===name){lab.hits++;return req.socket.destroy()}
+  if(lab.extra&&['pixi.min.js','pilot.js','pixi-LICENSE.txt'].includes(name)){
+   res.setHeader('content-type',name.endsWith('.js')?'application/javascript':'text/plain');return res.end(fs.readFileSync(path.join(lab.extra,name)));
+  }
   if(!/^[a-zA-Z0-9._/-]+$/.test(name)||name.includes('..')||!fs.statSync(name,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();
   let data=lab.old&&files.has(name)?files.get(name):fs.readFileSync(name);
   if(lab.transform)data=lab.transform(name,data);

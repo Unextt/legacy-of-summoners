@@ -17,6 +17,8 @@
     "catalog": "node qa/rebirth/catalog.cjs",
     "browser": "node qa/rebirth/browser.cjs",
     "bench": "node qa/rebirth/bench.cjs",
-    "pilot": "node qa/rebirth/pilot.cjs"
+    "pilot": "node qa/rebirth/pilot.cjs",
+    "stress": "node qa/rebirth/stress.cjs",
+    "build:pilot": "npm run build && node experiments/pixi/build.cjs"
   }
 }

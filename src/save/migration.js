@@ -21,7 +21,9 @@ function commit(G,storage,raw,now,{replace=false,legacyCopy=false}={}){
  // Preserve a future checkpoint rather than rewinding time after clock changes.
  state.offlineStamp=Math.max(now,state.offlineStamp??0);state.livingWorld=G.LivingWorld.advance(state.livingWorld,now);state.worldChat=G.WorldChat.advance(state.worldChat,state.livingWorld,now);const prevEconomy=state.worldEconomy;state.worldEconomy=G.WorldEconomy.advance(prevEconomy,state.livingWorld,now);const linked=G.WorldEconomy.linkChat(state.worldEconomy,prevEconomy,state.worldChat,state.livingWorld,now);state.worldEconomy=linked.economy;state.worldChat=linked.chat;
  const bytes=JSON.stringify(state);if(!G.load(bytes))return {ok:false,reason:'invalid'};
- if(previous!==null&&G.load(previous)){storage.setItem(BACKUP,previous);if(storage.getItem(BACKUP)!==previous)return {ok:false,reason:'storage'};}
+ let verified=false;
+ try{verified=previous!==null&&!!G.load(previous)}catch{}
+ if(verified){storage.setItem(BACKUP,previous);if(storage.getItem(BACKUP)!==previous)return {ok:false,reason:'storage'};}
  // localStorage setItem is atomic on quota failure. The original key is never written.
  if(storage.getItem(NEW)!==previous)return {ok:false,reason:'sourceChanged'};
  storage.setItem(NEW,bytes);

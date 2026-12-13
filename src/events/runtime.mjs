@@ -7,7 +7,7 @@ export function createRuntime(game,{random=()=>Math.random(),now=()=>Date.now(),
     for(const fn of listeners)try{fn(event)}catch(error){onError(error)}
   }
   function observe(s,effects=[]){
-    if(!s){prior=null;return}
+    if(!s||!listeners.size){prior=null;return}
     const current={fight:s.fight,lv:s.lv,xp:s.xp,items:s.owned.length,
       gear:game.equipped(s).join(','),world:s.livingWorld.cursor,phase:s.fight?.riftPhase,
       pets:Object.keys(s.pets).length,stages:Object.values(s.pets).reduce((a,p)=>a+p.stage,0),

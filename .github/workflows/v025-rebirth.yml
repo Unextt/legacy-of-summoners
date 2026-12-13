@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -53,6 +53,7 @@ jobs:
           node qa/hero-level-badges.cjs ${{ matrix.engine }}
           node qa/v024-browser.cjs ${{ matrix.engine }}
           npm run browser -- ${{ matrix.engine }}
+          node qa/rebirth/stress.cjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
