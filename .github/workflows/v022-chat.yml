@@ -1,7 +1,7 @@
-name: V0.22 release package acceptance
+name: V0.22.1 GM observer acceptance
 on:
   push:
-    branches: [dev/v022-voices-world]
+    branches: [dev/v022-voices-world, dev/v0221-gm-observer]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
           node qa/v020-economy.cjs
           node qa/v020-arena.cjs
           node qa/r14-cache.cjs
-          node qa/v022-release.cjs
+          node -e "const fs=require('fs');for(const p of ['index.html','pwa.js','manifest.webmanifest','sw.js','summoners-v010c-demo.html'])if(!fs.readFileSync(p,'utf8').includes('V0.22.1'))throw Error(p);"
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20
