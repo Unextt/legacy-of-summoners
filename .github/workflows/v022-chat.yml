@@ -1,4 +1,4 @@
-name: V0.22 CHAT.3 acceptance
+name: V0.22 CHAT.NICK.1 acceptance
 on:
   push:
     branches: [dev/v022-voices-world]

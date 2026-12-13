@@ -20,7 +20,7 @@ test('schema 1 migration preserves first 45 identities, counters and activity',(
  const oldSrc=fs.readFileSync('qa-output/world-v1-fixture.json','utf8');
  const old=JSON.parse(oldSrc),migrated=W.restore(old.world,'Тест','shadow');
  assert(migrated);assert.equal(migrated.count,500);assert.deepEqual(migrated.rows.slice(0,45),old.world.rows);
- const fields=p=>[p.id,p.name,p.race,p.targetSpec,p.habit,p.level,p.progress,p.activity,p.lastActive,p.hunts,p.dungeons,p.trades,p.training];
+ const fields=p=>[p.id,p.race,p.targetSpec,p.habit,p.level,p.progress,p.activity,p.lastActive,p.hunts,p.dungeons,p.trades,p.training];
  assert.deepEqual(W.players(migrated).slice(0,45).map(fields),old.players.map(fields));
  assert(W.players(migrated).slice(45).every(p=>!p.online&&p.hunts+p.dungeons+p.trades+p.training===0));
  const advanced=W.advance(migrated,(migrated.cursor+1)*slot);
@@ -53,4 +53,5 @@ test('WORLD.5: actual published engine and V0.19.3 saves migrate without changin
   }
  }console.log(JSON.stringify({legacyMigrationFixtures:count,baselines}));
 });
+test('CHAT.NICK.1 bilingual unique nicks, exact saved state and unchanged original simulation identities',()=>{const old=execFileSync('git',['show','fd42e3151ea7c0900a4e07ebe2a6a276650311f6:summoners-v010c-demo.html'],{encoding:'utf8',maxBuffer:8*1024*1024}),m={exports:{}};new Function('module',old.match(/<script>([\s\S]*?)<\/script>/)[1])(m);const B=m.exports,b=B.fresh('Тест ников');B.checkpoint(b,t);B.checkpoint(b,t+96*slot);const a=G.load(JSON.stringify(b));assert.deepEqual(a,b);const omit=ps=>ps.map(({name,...p})=>p);assert.deepEqual(omit(W.players(a.livingWorld)),omit(B.LivingWorld.players(b.livingWorld)));assert.deepEqual(W.advance(a.livingWorld,t+97*slot),B.LivingWorld.advance(b.livingWorld,t+97*slot));for(const n of [45,150,300,500,1000,2000]){const w=W.advance(W.blank('Тест ников','shadow',n),t),p=W.players(w),names=p.map(x=>x.name);assert.equal(new Set(names.map(x=>x.toLowerCase())).size,n);assert(names.every(x=>x.length<=24));assert.equal(names.filter(x=>/[А-Яа-яЁё]/.test(x)).length,Math.floor(n/2));assert.equal(names.filter(x=>/^[A-Za-z0-9]+$/.test(x)).length,Math.ceil(n/2));assert.deepEqual(p,W.players(JSON.parse(JSON.stringify(w))));}console.log(JSON.stringify({nicks:500,ru:250,en:250,unchangedSave:true}));});
 console.log(JSON.stringify({result:'PASS',cases,players:W.COUNT,maxCatchup:W.MAX_CATCHUP}));
