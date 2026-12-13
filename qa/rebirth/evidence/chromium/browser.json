@@ -1,0 +1,140 @@
+{
+  "BASE": "8683bfff184f7105c22e16154717fbbc9d203ea8",
+  "engine": "chromium",
+  "widths": {
+    "320": {
+      "screens": [
+        [
+          "inventory",
+          23
+        ],
+        [
+          "pets",
+          19
+        ],
+        [
+          "skills",
+          32
+        ],
+        [
+          "shop",
+          95
+        ],
+        [
+          "settings",
+          15
+        ],
+        [
+          "hunt",
+          18
+        ]
+      ],
+      "data": {
+        "counts": [
+          216,
+          216,
+          216,
+          216
+        ],
+        "before": 10000000,
+        "after": 10000000,
+        "noGraphics": true
+      }
+    },
+    "393": {
+      "screens": [
+        [
+          "inventory",
+          23
+        ],
+        [
+          "pets",
+          19
+        ],
+        [
+          "skills",
+          32
+        ],
+        [
+          "shop",
+          95
+        ],
+        [
+          "settings",
+          15
+        ],
+        [
+          "hunt",
+          18
+        ]
+      ],
+      "data": {
+        "counts": [
+          216,
+          216,
+          216,
+          216
+        ],
+        "before": 10000000,
+        "after": 10000000,
+        "noGraphics": true
+      }
+    },
+    "430": {
+      "screens": [
+        [
+          "inventory",
+          23
+        ],
+        [
+          "pets",
+          19
+        ],
+        [
+          "skills",
+          32
+        ],
+        [
+          "shop",
+          95
+        ],
+        [
+          "settings",
+          15
+        ],
+        [
+          "hunt",
+          18
+        ]
+      ],
+      "data": {
+        "counts": [
+          216,
+          216,
+          216,
+          216
+        ],
+        "before": 10600000,
+        "after": 10600000,
+        "noGraphics": true
+      }
+    }
+  },
+  "checks": [
+    "320px touch, six tabs, modal, 60 switches, graphics off",
+    "393px touch, six tabs, modal, 60 switches, graphics off",
+    "430px touch, six tabs, modal, 60 switches, graphics off",
+    "V0.24.3 installation + active battle",
+    "rejected cut, old cache retained",
+    "rejected quota, old cache retained",
+    "rejected bad, old cache retained",
+    "waiting worker, old session intact",
+    "cold offline update, probe rejected, live battle restored",
+    "offline features, dungeon recovery and verified retirement",
+    "SHA-256 corruption detection and repair",
+    "invalid save untouched, explicit recovery"
+  ],
+  "version": "143.0.7499.0",
+  "pass": true,
+  "errors": []
+}

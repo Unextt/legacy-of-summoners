@@ -1,0 +1,144 @@
+{
+  "BASE": "8683bfff184f7105c22e16154717fbbc9d203ea8",
+  "engine": "chromium",
+  "browser": "143.0.7499.0",
+  "dpr": 3,
+  "items": 120,
+  "loss": true,
+  "recreated": true,
+  "resume": true,
+  "samples": [
+    {
+      "nodes": 204,
+      "gl": 0,
+      "heap": 10000000,
+      "listeners": 39,
+      "intervals": 1,
+      "fx": {
+        "renderer": "WebGL",
+        "quality": 1,
+        "objects": 0,
+        "active": false
+      }
+    },
+    {
+      "nodes": 204,
+      "gl": 0,
+      "heap": 10000000,
+      "listeners": 39,
+      "intervals": 1,
+      "fx": {
+        "renderer": "WebGL",
+        "quality": 1,
+        "objects": 0,
+        "active": false
+      }
+    },
+    {
+      "nodes": 204,
+      "gl": 0,
+      "heap": 10000000,
+      "listeners": 39,
+      "intervals": 1,
+      "fx": {
+        "renderer": "WebGL",
+        "quality": 1,
+        "objects": 0,
+        "active": false
+      }
+    },
+    {
+      "nodes": 204,
+      "gl": 0,
+      "heap": 10000000,
+      "listeners": 39,
+      "intervals": 1,
+      "fx": {
+        "renderer": "WebGL",
+        "quality": 1,
+        "objects": 0,
+        "active": false
+      }
+    },
+    {
+      "nodes": 204,
+      "gl": 0,
+      "heap": 10000000,
+      "listeners": 39,
+      "intervals": 1,
+      "fx": {
+        "renderer": "WebGL",
+        "quality": 1,
+        "objects": 0,
+        "active": false
+      }
+    },
+    {
+      "nodes": 204,
+      "gl": 0,
+      "heap": 10000000,
+      "listeners": 39,
+      "intervals": 1,
+      "fx": {
+        "renderer": "WebGL",
+        "quality": 1,
+        "objects": 0,
+        "active": false
+      }
+    }
+  ],
+  "worker": [
+    {
+      "seconds": 60,
+      "roundTrip": 152.20000000018626,
+      "local": 82.29999999981374,
+      "simulated": 60,
+      "kills": 60,
+      "bytes": 40369
+    },
+    {
+      "seconds": 60,
+      "roundTrip": 62.10000000009313,
+      "local": 74.60000000009313,
+      "simulated": 60,
+      "kills": 60,
+      "bytes": 40369
+    },
+    {
+      "seconds": 60,
+      "roundTrip": 67.39999999990687,
+      "local": 69.80000000004657,
+      "simulated": 60,
+      "kills": 60,
+      "bytes": 40369
+    },
+    {
+      "seconds": 60,
+      "roundTrip": 59.5,
+      "local": 65.60000000009313,
+      "simulated": 60,
+      "kills": 60,
+      "bytes": 40369
+    },
+    {
+      "seconds": 7200,
+      "roundTrip": 731.2999999998137,
+      "local": 870.8000000000466,
+      "simulated": 892.5,
+      "kills": 930,
+      "bytes": 55483
+    }
+  ],
+  "medians": {
+    "worker": {
+      "n": 3,
+      "median": 62.1,
+      "p95": 67.4
+    },
+    "main": {
+      "n": 3,
+      "median": 69.8,
+      "p95": 74.6
+    }
+  }
+}

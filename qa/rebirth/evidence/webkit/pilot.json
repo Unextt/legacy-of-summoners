@@ -1,0 +1,434 @@
+{
+  "BASE": "8683bfff184f7105c22e16154717fbbc9d203ea8",
+  "engine": "webkit",
+  "settings": {
+    "dpr": 2,
+    "width": 393,
+    "height": 852,
+    "quality": "low",
+    "step": 250,
+    "seed": 42
+  },
+  "variants": {
+    "A": {
+      "gl": {
+        "n": 24,
+        "median": 198,
+        "p95": 328
+      },
+      "raf": {
+        "n": 24,
+        "median": 198,
+        "p95": 327
+      },
+      "hz": {
+        "n": 3,
+        "median": 4.768,
+        "p95": 5.766
+      },
+      "lifecycle": {
+        "canvases": 0
+      },
+      "rows": [
+        {
+          "type": "ordinary",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 2,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.25
+        },
+        {
+          "type": "pet",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.25
+        },
+        {
+          "type": "elite",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.5
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.25
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 3
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.75
+        }
+      ]
+    },
+    "B": {
+      "gl": {
+        "n": 34,
+        "median": 122,
+        "p95": 308
+      },
+      "raf": {
+        "n": 40,
+        "median": 88,
+        "p95": 288
+      },
+      "hz": {
+        "n": 3,
+        "median": 7.491,
+        "p95": 7.797
+      },
+      "lifecycle": {
+        "canvases": 0
+      },
+      "rows": [
+        {
+          "type": "ordinary",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 2,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.25
+        },
+        {
+          "type": "pet",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.5
+        },
+        {
+          "type": "elite",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.5
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.25
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.75
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "elapsed": 2.5
+        }
+      ]
+    },
+    "C": {
+      "gl": {
+        "n": 35,
+        "median": 136,
+        "p95": 247
+      },
+      "raf": {
+        "n": 39,
+        "median": 118,
+        "p95": 247
+      },
+      "hz": {
+        "n": 3,
+        "median": 6.757,
+        "p95": 8.647
+      },
+      "lifecycle": {
+        "canvases": 0,
+        "pixi": {
+          "frames": 104,
+          "sprites": 0,
+          "releases": 1,
+          "errors": [],
+          "peakTextures": 3
+        }
+      },
+      "rows": [
+        {
+          "type": "ordinary",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 2,
+          "contexts": 1,
+          "heap": null,
+          "pixi": {
+            "frames": 18,
+            "sprites": 2,
+            "releases": 0,
+            "errors": [],
+            "peakTextures": 2
+          },
+          "elapsed": 2.75
+        },
+        {
+          "type": "pet",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "pixi": {
+            "frames": 35,
+            "sprites": 3,
+            "releases": 0,
+            "errors": [],
+            "peakTextures": 3
+          },
+          "elapsed": 2.5
+        },
+        {
+          "type": "elite",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalshade.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "pixi": {
+            "frames": 53,
+            "sprites": 3,
+            "releases": 0,
+            "errors": [],
+            "peakTextures": 3
+          },
+          "elapsed": 2.5
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "pixi": {
+            "frames": 72,
+            "sprites": 3,
+            "releases": 0,
+            "errors": [],
+            "peakTextures": 3
+          },
+          "elapsed": 2.25
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "pixi": {
+            "frames": 89,
+            "sprites": 3,
+            "releases": 0,
+            "errors": [],
+            "peakTextures": 3
+          },
+          "elapsed": 2.25
+        },
+        {
+          "type": "boss",
+          "images": [
+            "assets/battle-scene/backgrounds/world/region_13.webp",
+            "assets/pet-r134/titan/titan_icon_s3.webp",
+            "assets/battle-scene/heroes/pyro.webp",
+            "assets/enemy/eternalking.png"
+          ],
+          "resolution": [
+            311,
+            172
+          ],
+          "objects": 3,
+          "contexts": 1,
+          "heap": null,
+          "pixi": {
+            "frames": 104,
+            "sprites": 3,
+            "releases": 0,
+            "errors": [],
+            "peakTextures": 3
+          },
+          "elapsed": 2.25
+        }
+      ]
+    }
+  },
+  "browser": "26.0",
+  "pixiBytes": 912519
+}

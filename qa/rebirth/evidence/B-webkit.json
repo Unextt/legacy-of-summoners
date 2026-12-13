@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "BASE": "8683bfff184f7105c22e16154717fbbc9d203ea8",
+    "variant": "B",
+    "engine": "webkit",
+    "browser": "26.0",
+    "platform": "linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "node": "v24.24.0",
+    "viewport": [
+      393,
+      852
+    ],
+    "dpr": 2,
+    "T": 1796900000000,
+    "seed": 42
+  },
+  "html": 1255469,
+  "cache": 61690210,
+  "files": 878,
+  "worker": 124124,
+  "results": {
+    "first": {
+      "n": 3,
+      "median": 434,
+      "p95": 703
+    },
+    "repeat": {
+      "n": 3,
+      "median": 144,
+      "p95": 213
+    },
+    "offline": {
+      "n": 3,
+      "median": 541,
+      "p95": 566
+    },
+    "load": {
+      "n": 18,
+      "median": 2,
+      "p95": 4
+    },
+    "inventory": {
+      "n": 18,
+      "median": 8,
+      "p95": 49
+    },
+    "pets": {
+      "n": 18,
+      "median": 4,
+      "p95": 35
+    },
+    "skills": {
+      "n": 18,
+      "median": 7,
+      "p95": 64
+    },
+    "hunt": {
+      "n": 18,
+      "median": 6,
+      "p95": 11
+    },
+    "map": {
+      "n": 18,
+      "median": 6,
+      "p95": 45
+    },
+    "world": {
+      "n": 18,
+      "median": 1,
+      "p95": 3
+    },
+    "ordinary": {
+      "n": 18,
+      "median": 1,
+      "p95": 9
+    },
+    "dungeon": {
+      "n": 18,
+      "median": 23,
+      "p95": 60
+    },
+    "rift": {
+      "n": 18,
+      "median": 1,
+      "p95": 4
+    },
+    "farm": {
+      "n": 18,
+      "median": 63,
+      "p95": 109
+    },
+    "input": {
+      "n": 3,
+      "median": 323,
+      "p95": 324
+    },
+    "battle": {
+      "n": 3,
+      "median": 51,
+      "p95": 52
+    },
+    "rafInterval": {
+      "n": 78,
+      "median": 52,
+      "p95": 256
+    },
+    "rafHz": {
+      "n": 3,
+      "median": 12.06,
+      "p95": 14.399
+    },
+    "glInterval": {
+      "n": 64,
+      "median": 83,
+      "p95": 257
+    },
+    "glSubmitHz": {
+      "n": 3,
+      "median": 10.045,
+      "p95": 11.911
+    },
+    "contexts": {
+      "n": 3,
+      "median": 1,
+      "p95": 1
+    },
+    "dom": {
+      "n": 3,
+      "median": 167,
+      "p95": 167
+    }
+  }
+}
