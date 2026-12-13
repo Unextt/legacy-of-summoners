@@ -1,4 +1,4 @@
-name: V0.23 RC1 living environments
+name: V0.23 living environments
 on:
   push:
     branches: [experiment/astra-63-world]

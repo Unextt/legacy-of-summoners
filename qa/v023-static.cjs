@@ -23,7 +23,7 @@ for(const {path} of art){
 }
 assert.equal(new Set([...profiles.values()].map(p=>JSON.stringify(p.layers))).size,79);
 assert(!script.includes('Math.random')&&!script.includes('Game.'));
-for(const p of ['pwa.js','sw.js',GAME,'manifest.webmanifest','index.html'])assert(read(p).includes('V0.23 RC1'));
+for(const p of ['pwa.js','sw.js',GAME,'manifest.webmanifest','index.html'])assert(read(p).includes('V0.23')&&!read(p).includes('V0.23 RC1'),p);
 for(const o of old)if(![GAME,'pwa.js','manifest.webmanifest','index.html'].includes(o.path))assert.deepEqual(rows.find(r=>r.path===o.path),o);
 assert.equal(rows.length,old.length+2);
 const prev=JSON.parse(get(base,'manifest.webmanifest')),next=JSON.parse(read('manifest.webmanifest'));
