@@ -186,6 +186,8 @@ async function test(b,url){
   await click('p24:tame');await check(width+' tame');await click('p24:tame');
   await click('infoOpen:petbook');await check(width+' book');
   await p.locator('.info-close').click();
+  await cardCompatibility(p,width);
+  await p.evaluate(()=>{tab='pets';infoStack=[];render()});
   await p.selectOption('[data-p24=filter]','all');await click('p24:page:1');
   assert.equal(await p.evaluate(()=>petPanel().page),1);
   await p.evaluate(()=>{petSelected='geode';petPanel().pane='skills';petPanel().skill='skill';render();scrollTo(0,0)});
@@ -253,4 +255,55 @@ async function liveRedraw(b,url){
   });
   console.log('PET.24.1 LIVE timer, comparison, victory, toast, rifts, skill panes; '+checked+' accordion keys; 84 evolution portraits PASS');
  }finally{await ctx.close();}
+}
+
+/* PET.24.3: all 28 kinds share E1 art, rarity frames, neutral backdrop and dimensions. */
+async function cardCompatibility(p,width){
+ const result=await p.evaluate(async()=>{
+  const keys=Object.keys(G.pets),rank=k=>petTierRank(k),expect=(ok,why)=>{if(!ok)throw Error(why)};
+  const ordered=keys.slice().sort((a,b)=>rank(a)-rank(b)||G.pets[a].name.localeCompare(G.pets[b].name,'ru')||a.localeCompare(b));
+  const readAll=(filter)=>{
+   const q=petBookNormalize();q.filter=filter;q.page=0;const out=[];
+   for(let i=0;i<petBookList().pages;i++){q.page=i;out.push(...petBookList().ids);}q.page=0;return out;
+  };
+  const saved=s;
+  try{
+   s=G.fresh('PET.24.3 QA','wild');s.lv=150;s.gold=1000000;s.bosses=G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);
+   for(const k of ordered.filter((_,i)=>i%2===0))G.grantPet(s,k);
+   const owned=ordered.filter(k=>petBookCount(s,k)>0);
+   expect(owned.length>0&&owned.length<28,'mixed owned fixture');
+   for(const [filter,want] of [['all',ordered],['owned',owned],['missing',ordered.filter(k=>!owned.includes(k))]])expect(JSON.stringify(readAll(filter))===JSON.stringify(want),'sort/filter '+filter);
+   const q=petBookNormalize();q.filter='all';q.page=0;tab='pets';infoStack=['petbook'];render();
+   const dimensions=(root,selector)=>[...root.querySelectorAll(selector)].map(i=>[i.getBoundingClientRect().width,i.getBoundingClientRect().height].join('x'));
+   const verify=async(root,selector,expectedCount)=>{
+    const imgs=[...root.querySelectorAll(selector)];expect(imgs.length===expectedCount,'count '+selector+' '+imgs.length);
+    await Promise.all(imgs.map(async img=>{
+     const k=img.dataset.petSpecies;await img.decode();
+     expect(img.getAttribute('src')===R10eAssets.pet(k,1),'E1 '+k);
+     expect(+img.dataset.cardTier===rank(k)&&rank(k)>0,'rarity '+k);
+     const style=getComputedStyle(img);expect(!style.backgroundImage.includes('assets/region')&&!style.backgroundImage.includes('assets/bg')&&style.backgroundImage.includes('pet-'+rank(k)+'.webp')&&style.backgroundImage.includes('radial-gradient'),'background '+k);
+    }));
+    expect(new Set(dimensions(root,selector)).size===1,'mixed sizes '+selector+' '+dimensions(root,selector));
+   };
+   const book=[];for(let i=0;i<petBookList().pages;i++){q.page=i;render();const n=petBookList().ids.length;await verify(document,'.petbook-open .pet-frame-art',n);book.push(...[...document.querySelectorAll('.petbook-open .pet-frame-art')].map(img=>img.dataset.petSpecies));}
+   expect(JSON.stringify(book)===JSON.stringify(ordered),'rendered book order');
+   infoStack=[];tab='shop';shopPage='shop';render();
+   await verify(document,'.trade-row[data-act^="infoOpen:trade/buy:card:"] .pet-frame-art',28);
+   for(const k of keys)s.cards[k]=k===keys[0]?1:3;
+   shopPage='market';render();
+   const market=[...document.querySelectorAll('#ui21MarketBuy .pet-frame-art')];expect(market.length>=12,'market coverage');await verify(document,'#ui21MarketBuy .pet-frame-art',market.length);
+   // All species in each reusable card context, including warehouse, inventory and trade dialog.
+   const host=document.createElement('div');host.style.cssText='position:absolute;left:0;top:0;width:100%;visibility:hidden';document.body.append(host);
+   try{
+    for(const [cls,kind] of [['warehouse-head','tile'],['economy-listing','tile'],['petcard-bag-cell','portrait'],['petbook-compare-head','tile'],['world-tame','mini']]){
+     host.innerHTML=keys.map(k=>'<div class="'+cls+'">'+(cls==='economy-listing'?'<h3>':'')+petCardArt(k,kind)+(cls==='economy-listing'?'</h3>':'')+'</div>').join('');
+     await verify(host,'.pet-frame-art',28);
+    }
+    host.innerHTML=keys.map(k=>'<div class="trade-profile"><div class="info-art">'+itemArt('buy:card:'+k)+'</div></div>').join('');await verify(host,'.pet-frame-art',28);
+   }finally{host.remove();}
+   expect(document.documentElement.scrollWidth<=innerWidth,'shop overflow');
+   return {book:book.length,market:market.length,owned:owned.length};
+  }finally{s=saved;tab='pets';infoStack=[];render();}
+ });
+ console.log('PET.24.3',width,'px | 28 sorted book/merchant, filters, '+result.market+' market cards, shared storage/bag/compare/tame/detail renderer PASS');
 }

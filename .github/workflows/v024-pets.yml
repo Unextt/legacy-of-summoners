@@ -1,7 +1,7 @@
 name: V0.24 summon evolution
 on:
   push:
-    branches: [experiment/astra-63-pets]
+    branches: [experiment/astra-63-pets, dev/pet-24-3-unified-cards]
     paths-ignore:
       - '**.md'
       - 'qa/*evidence.json'
