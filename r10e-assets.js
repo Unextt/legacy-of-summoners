@@ -7,10 +7,11 @@ const gear=(G,instance)=>lookup('equipment',G.gearModel(instance));
 const enemy=e=>lookup('enemy',typeof e==='string'?e:e?.id);
 const skill=id=>lookup('skill',id);
 // Issue #2: canonical enemy silhouettes; original art retained until approved new evolution art.
-const identitySources=Object.freeze({"mistlynx":"mistwolf","ironboar":"ironbeast","iceowl":"frostmage","starbat":"starbeast","cerberus":"abysshound","wyrm":"voidwyrm"});
+const companionArt=Object.freeze({"barkheart": "guard", "geode": "golem", "cinderwing": "dragon", "mirehex": "mistwitch", "glyph": "ironmage", "rimefang": "frostwolf", "starweaver": "starmage", "dawnblade": "sunknight", "mirage": "glasswitch", "nightclaw": "moonbeast", "lunaria": "moonmage", "skyward": "celestialguard", "reaver": "abysswitch", "foresight": "voidseer", "oathkeeper": "eternalknight", "dusk": "eternalshade"});
+const identitySources=Object.freeze({...companionArt,"mistlynx":"mistwolf","ironboar":"ironbeast","iceowl":"frostmage","starbat":"starbeast","cerberus":"abysshound","wyrm":"voidwyrm"});
 const identitySource=species=>Object.hasOwn(identitySources,species)?identitySources[species]:null;
 const approvedPetIds=new Set(["wolf","skel","fairy","mistlynx","ironboar","iceowl","starbat","griffin","titan","seraph","cerberus","wyrm"]);
-const petAsset=(species,suffix)=>approvedPetIds.has(species)?'assets/pet-r134/'+species+'/'+species+'_'+suffix+'.webp':null;
+const petAsset=(species,suffix)=>Object.hasOwn(companionArt,species)?enemy(companionArt[species]):approvedPetIds.has(species)?'assets/pet-r134/'+species+'/'+species+'_'+suffix+'.webp':null;
 const validStage=stage=>Number.isInteger(stage)&&stage>=1&&stage<=3;
 const pet=(species,stage=1)=>validStage(stage)?petAsset(species,'s'+stage):null;
 const petIcon=(species,stage=1)=>validStage(stage)?petAsset(species,'icon_s'+stage):null;
@@ -19,8 +20,8 @@ const region=i=>Number.isInteger(i)?lookup('region','region_'+i):null;
 const dungeon=id=>lookup('dungeon',id);
 const resource=id=>lookup('resource',({potion:'potions',crystals:'crystal'})[id]||id);
 const cardSpecies=new Set(["wolf","skel","fairy","mistlynx","ironboar","iceowl","starbat","griffin","titan","seraph","cerberus","wyrm"]);
-const petCard=species=>approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_item.webp':null;
-const petBookCard=species=>approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_book.webp':null;
+const petCard=species=>Object.hasOwn(companionArt,species)?'assets/collection-frames/cards/'+species+'_v24.webp':approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_item.webp':null;
+const petBookCard=species=>Object.hasOwn(companionArt,species)?'assets/collection-frames/cards/'+species+'_v24.webp':approvedPetIds.has(species)?'assets/collection-frames/cards/'+species+'_book.webp':null;
 // Context decides which key symbol to display; no change to the actual inventory key.
 const dungeonKey=(G,dungeonId,context='regular')=>Object.hasOwn(G.dungeons,dungeonId)?resource(context==='hidden'?'hiddenKey':'dungeonKey'):null;
 // Future atlas exports fill this mapping with paths under assets/echoes.

@@ -1,0 +1,49 @@
+name: V0.24 summon evolution
+on:
+  push:
+    branches: [experiment/astra-63-pets]
+    paths-ignore:
+      - '**.md'
+      - 'qa/*evidence.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git diff --check e0ca28b8b841ef8884a08c55ece7fb869a819df1 HEAD
+          node qa/r14-cache.cjs
+          node qa/v024-core.cjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+          node qa/v024-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v024-${{ matrix.engine }}
+          path: qa-output/v024/
+          if-no-files-found: warn
