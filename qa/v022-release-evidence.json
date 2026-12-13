@@ -1,0 +1,44 @@
+{
+  "stage": "V0.22 RC1 package",
+  "base": "fbb0346c7affc1c99b315ef47e978497fcf73d05",
+  "accepted": "5fa35d8119410165b6f67480244c22aa5d3949af",
+  "ci": 49097524690,
+  "previousResults": {
+    "engine": 73,
+    "gmCatalogQueries": 415,
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "allPass": true
+  },
+  "artifacts": [
+    16669620206,
+    16668754876
+  ],
+  "artifactsExpire": "2027-03-13T10:19:02Z",
+  "releaseVersion": "V0.22",
+  "cache": {
+    "entries": 775,
+    "bytes": 57772702,
+    "suffix": "3d7b11dfa86d4cd8"
+  },
+  "localChecks": [
+    "accepted RC1 save roundtrip identical",
+    "GM release news read-only",
+    "manifest id/start_url/scope unchanged",
+    "old hashes checked; four changed cached entries rehashed"
+  ],
+  "finalPackageCI": "pending",
+  "publication": false,
+  "limitations": [
+    "No physical iPhone test",
+    "Synthetic saves only",
+    "Reverse compatibility with schema 5/new GM rows is not guaranteed; export before upgrade"
+  ]
+}

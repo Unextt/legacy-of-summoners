@@ -1,4 +1,4 @@
-name: V0.22 RC1 readiness
+name: V0.22 release package acceptance
 on:
   push:
     branches: [dev/v022-voices-world]
@@ -24,6 +24,7 @@ jobs:
           node qa/v020-economy.cjs
           node qa/v020-arena.cjs
           node qa/r14-cache.cjs
+          node qa/v022-release.cjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20
