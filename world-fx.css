@@ -1,0 +1,25 @@
+/* Each layer is a sibling of the UI, behind the existing contrast gradient. */
+.world-layer{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.world-layer canvas{position:absolute;inset:0;display:block;width:100%;height:100%;animation:world-arrive .72s ease-out both}
+@keyframes world-arrive{from{opacity:0}to{opacity:1}}
+.world-layer:after{content:"";position:absolute;inset:0;background:var(--world-shade,none)}
+body.world-launch,body.art-entry{position:relative;isolation:isolate}
+body>.world-layer{z-index:-1;--world-shade:linear-gradient(180deg,#10171d10,#10171d32 40%,#10171dd9 94%)}
+body.art-entry>.world-layer{--world-shade:linear-gradient(180deg,#0d131b21,#0c131a4f 43%,#0b1017bc)}
+body.art-entry .hero.race-entry{background:linear-gradient(165deg,#141c2685,#1219219c 33%,#121921df 72%);text-shadow:0 1px 3px #000}
+body.art-entry .hero.race-entry .muted{color:#d7e2e8}
+.hunt-banner,.city-header,.ui21-rift-cover,.world-map-preview,.world-illustration{position:relative;isolation:isolate;text-shadow:0 1px 3px #000}
+:is(.hunt-banner,.city-header,.ui21-rift-cover,.world-map-preview,.world-illustration)>.world-layer{z-index:-1}
+.hunt-banner>.world-layer{--world-shade:linear-gradient(90deg,#0b141fd4,#12182167 54%,#12182109),linear-gradient(0deg,#10161eb8,transparent 55%)}
+.city-header>.world-layer{--world-shade:linear-gradient(90deg,#101923e8,#10192380 45%,#1019230a 85%)}
+.ui21-rift-cover>.world-layer{--world-shade:linear-gradient(90deg,#171323d9,#24193032)}
+.world-map-preview>.world-layer,.world-illustration>.world-layer{background:var(--painting) center 45%/cover;--world-shade:linear-gradient(90deg,#171e26eb,#171e269c 66%,#171e2633)}
+.scene-backdrop>.world-layer{opacity:.94}
+.scene-pilot .scene-backdrop:after{background:linear-gradient(180deg,#1218204a,transparent 35%,#10171a18 65%,#11171abe)}
+.world-layer:has(.world-film){--world-shade:none}
+.world-layer .world-film{mix-blend-mode:screen}
+#ui21Display .world-setting{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0;font-size:12px}
+#world-quality{min-width:0;width:54%;max-width:210px;min-height:44px;background:#1a222b;border:1px solid #806944;border-radius:6px;color:#f6dfa9;padding:5px;font:inherit}
+@media(prefers-reduced-motion:reduce){.world-layer canvas{animation:none}}
+body:not(.art-entry):not(.world-launch)>.world-layer{display:none}
+:is(body,.hunt-banner,.city-header,.ui21-rift-cover)>.world-layer:empty:after{display:none}

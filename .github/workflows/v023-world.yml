@@ -1,0 +1,54 @@
+name: V0.23 RC1 living environments
+on:
+  push:
+    branches: [experiment/astra-63-world]
+    paths-ignore:
+      - '**.md'
+      - 'qa/*evidence.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git diff --check ae919f96c3780a82d70a62cca35df69a431bb9b9 HEAD
+          node qa/r14-cache.cjs
+          node qa/v023-static.cjs
+          node qa/v020-chat.cjs
+          node qa/v020-world-v1-fixture.cjs
+          node qa/v020-world.cjs
+          node qa/v020-economy.cjs
+          node qa/v020-arena.cjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+          node qa/v023-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v023-${{ matrix.engine }}
+          path: qa-output/v023/
+          if-no-files-found: warn
