@@ -64,6 +64,8 @@ async function offline(b,url){
    return files.length;
   });assert.equal(decoded,112);console.log('PET.24.2 all 112 new/replaced assets decoded cold offline PASS');
   await fresh.screenshot({path:out+'/offline-pet.png'});
+  assert(await fresh.evaluate(()=>{s.lv=5;s.bosses=['guard'];s.gold=280;const count=s.cards.barkheart;return G.buy(s,'card:barkheart')&&s.gold===0&&s.cards.barkheart===count+1&&save()}));
+  console.log('V0.24.2 merchant purchase with network blocked PASS');
   console.log('cold offline 873/873, launcher, blocked probe, saved hero and FX PASS');
  }finally{blocked=false;await ctx.close()}
 }
@@ -289,7 +291,23 @@ async function cardCompatibility(p,width){
    const book=[];for(let i=0;i<petBookList().pages;i++){q.page=i;render();const n=petBookList().ids.length;await verify(document,'.petbook-open .pet-frame-art',n);book.push(...[...document.querySelectorAll('.petbook-open .pet-frame-art')].map(img=>img.dataset.petSpecies));}
    expect(JSON.stringify(book)===JSON.stringify(ordered),'rendered book order');
    infoStack=[];tab='shop';shopPage='shop';render();
-   await verify(document,'.trade-row[data-act^="infoOpen:trade/buy:card:"] .pet-frame-art',28);
+   await verify(document,'.trade-row[data-act^="infoOpen:trade/buy:card:"] .pet-frame-art',15);
+   const displayed=[...document.querySelectorAll('#pet-merchant-goods .pet-frame-art')].map(img=>img.dataset.petSpecies);
+   expect(JSON.stringify(displayed)===JSON.stringify(ordered.filter(k=>G.petShopQuote(s,k).unlocked)),'merchant sorted availability');
+   for(const k of keys){
+    const quote=G.petShopQuote(s,k),offer=tradeOffer('buy:card:'+k),source=petBookSource(s,k);
+    expect(source.shop===quote.price,'book price '+k);
+    expect(offer.unavailable===!quote.unlocked,'merchant detail gate '+k);
+   }
+   const progress=s;
+   s=G.fresh('New merchant','wild');render();
+   expect(document.querySelectorAll('#pet-merchant-goods .pet-frame-art').length===7,'starting merchant count');
+   expect(tradeOffer('buy:card:barkheart').unavailable,'locked merchant detail');
+   s.lv=5;s.bosses=['guard'];render();
+   expect(document.querySelectorAll('#pet-merchant-goods [data-pet-species="barkheart"]').length===1,'boss unlock visible');
+   expect(tradeOffer('buy:card:barkheart').price===280,'price');
+   expect(tradeOffer('buy:card:barkheart').unavailable,'insufficient gold not hidden');
+   s=progress;render();
    for(const k of keys)s.cards[k]=k===keys[0]?1:3;
    shopPage='market';render();
    const market=[...document.querySelectorAll('#ui21MarketBuy .pet-frame-art')];expect(market.length>=12,'market coverage');await verify(document,'#ui21MarketBuy .pet-frame-art',market.length);
@@ -306,7 +324,7 @@ async function cardCompatibility(p,width){
    return {book:book.length,market:market.length,owned:owned.length};
   }finally{s=saved;tab='pets';infoStack=[];render();}
  });
- console.log('PET.24.3',width,'px | 28 sorted book/merchant, filters, '+result.market+' market cards, shared storage/bag/compare/tame/detail renderer PASS');
+ console.log('PET.24.3',width,'px | 28 sorted book / 15 unlocked merchant, filters, '+result.market+' market cards, shared storage/bag/compare/tame/detail renderer PASS');
 }
 
 async function captureUnifiedCards(p){
@@ -318,10 +336,10 @@ async function captureUnifiedCards(p){
    await p.locator('.petbook-grid img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
    await p.locator('.petbook-grid').screenshot({path:out+'/pet243-book-'+(i+1)+'.png'});
   }
-  await p.evaluate(()=>{infoStack=[];tab='shop';shopPage='shop';render();});
+  await p.evaluate(()=>{infoStack=[];tab='shop';shopPage='shop';s.lv=150;s.gold=1000000;s.bosses=G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);render();});
   const cards=p.locator('.trade-row[data-act^="infoOpen:trade/buy:card:"]');
   await cards.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
-  for(const i of [0,6,12,18,22]){
+  for(const i of [0,3,6,9,12]){
    await cards.nth(i).evaluate(el=>el.scrollIntoView({block:'start'}));
    await shot(p,'pet243-shop-'+i);
   }

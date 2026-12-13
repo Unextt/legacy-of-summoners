@@ -137,3 +137,52 @@ if(test('passives')){
  }
  console.log('Conditional passives A/B, unlocks, sale and guild ceilings',ids.length);
 }
+
+/* V0.24.2: verify merchant economy against the published V0.24.1 engine. */
+if(test('merchant')){
+ const prev=loadEngine(get('e3be12b194990eeb43dc06e990ddf11a19cf0e0a'));
+ const approved={barkheart:280,geode:380,mirehex:660,cinderwing:760,glyph:1050,rimefang:1520,starweaver:2600,dawnblade:4450};
+ const isNew=id=>Object.hasOwn(approved,id);
+ const available=all.filter(id=>G.petShopQuote(max(G),id).unlocked);
+ assert.equal(available.length,15);
+ assert.equal(all.filter(id=>G.petShopQuote(G.fresh('start'),id).unlocked).length,7);
+ const report=[];
+ for(const id of all){
+  const before=prev.petMeta[id],after=G.petMeta[id],p=G.pets[id],key='card:'+id;
+  assert.equal(after.price,before.price,id);
+  assert.equal(json(p),json(prev.pets[id]),id+' combat/drop data');
+  assert.equal(json(G.petRules[id]),json(prev.petRules[id]),id+' pet rules');
+  assert.equal(json(G.individualPetSkills[id]),json(prev.individualPetSkills[id]),id+' skills');
+  assert.equal(!!after.dropOnly,isNew(id)?false:!!before.dropOnly);
+  for(const [k,v] of Object.entries(G.tradeGoods).filter(([,v])=>v.pet===id)){
+   assert.equal(json(v),json(prev.tradeGoods[k]),id+' auction data');
+   for(const time of [0,30,300,1500]){
+    const a=max(G),b=max(prev);a.marketTime=b.marketTime=time;
+    assert.equal(json(G.marketQuote(a,k)),json(prev.marketQuote(b,k)),id+' auction quote');
+   }
+  }
+  const s=max(G),gold=s.gold,count=s.cards[id];
+  const shouldBuy=available.includes(id);
+  assert.equal(G.buy(s,key),shouldBuy,id);
+  assert.equal(s.gold,gold-(shouldBuy?after.price:0));assert.equal(s.cards[id],count+(shouldBuy?1:0));
+  if(!isNew(id))continue;
+  const e=G.enemies.find(e=>e.id===after.source),z=G.zones[e.zone],q=G.petShopQuote(s,id);
+  assert.equal(q.price,approved[id]);assert(q.requirement);
+  const deny=(state,label)=>{const a=state.gold,b=state.cards[id];assert(!G.buy(state,key),id+' '+label);assert.equal(state.gold,a);assert.equal(state.cards[id],b);};
+  const low=max(G);low.lv=e.lv-1;deny(low,'level');
+  if(z.requires){const locked=max(G);locked.bosses=locked.bosses.filter(b=>b!==z.requires);deny(locked,'zone');}
+  if(e.boss){const unvictorious=max(G);unvictorious.bosses=unvictorious.bosses.filter(b=>b!==e.id);deny(unvictorious,'boss');}
+  const poor=max(G);poor.gold=approved[id]-1;deny(poor,'gold');
+  const fight=max(G);assert(G.start(fight,'rat'));deny(fight,'fight');
+  const exact=max(G);exact.lv=Math.max(e.lv,z.lv);exact.gold=approved[id];assert(G.buy(exact,key));assert.equal(exact.gold,0);assert.equal(exact.cards[id],1);
+  assert(G.load(json(exact))?.cards[id]===1,id+' save reload');
+  const market='summon_'+id,base=G.tradeGoods[market].base;
+  const proceeds=Math.floor(base)-2*Math.max(1,Math.ceil(base*.05));
+  assert(proceeds<=approved[id],id+' resale arbitrage');
+  const guild=Object.values(G.guildContracts).filter(c=>c.pet===id);assert(guild.every(c=>c.gold<=approved[id]*c.goal),id+' contract arbitrage');
+  report.push({id,price:q.price,level:e.lv,zone:z.name,boss:!!e.boss,baseTame:p.chance,expectedGoldPerTame:Math.round(q.price/p.chance),resaleNet:proceeds});
+ }
+ assert(!G.buy(max(G),'card:__proto__'));
+ console.log('V0.24.2 merchant PASS | 7 starting / 15 unlocked / 13 excluded | exact price, level, region, boss, funds, combat, save, auction parity and no resale/contract arbitrage');
+ console.log(JSON.stringify(report));
+}
