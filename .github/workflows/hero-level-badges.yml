@@ -1,0 +1,45 @@
+name: Hero level badges
+on:
+  push:
+    branches: [dev/ui-level-badges]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git diff --check 7e8544d4cdabc2d18ca07645f41a97842d4d9b89 HEAD
+          node qa/r14-cache.cjs
+          node --check qa/hero-level-badges.cjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+          node qa/hero-level-badges.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-levels-${{ matrix.engine }}
+          path: qa-output/hero-levels/
+          if-no-files-found: warn
