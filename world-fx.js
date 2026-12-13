@@ -319,6 +319,7 @@ function film(canvas,profile,rect){
 
 const key='summoners-world-fx-v023',levels=['off','low','medium','high','auto'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let retryOnNextScene=false;
 let mode='auto',limit=3,quality=2,renderer=null,broken=false,raf=0,previous=0,
     then=0,elapsed=0,samples=0,late=0,good=0,suspended=false,release=0;
 const live=new Map();
@@ -337,7 +338,11 @@ function detach(row){
   if(row.engine && row.engine!==renderer)row.engine.dispose();
   row.canvas=row.engine=row.img=null;
 }
-function fallback(){
+function fallback(event){
+  if(event?.type==='webglcontextlost'){
+    event.preventDefault();
+    retryOnNextScene=true;
+  }
   broken=true;
   for(const row of live.values())if(!row.card)detach(row);
   drop();
@@ -352,7 +357,9 @@ function size(row){
   const full=row.engine===renderer && renderer;
   const ratio=full?Math.min(devicePixelRatio||1,[0,.87,1.35,2][quality],
     Math.sqrt([0,105000,270000,530000][quality]/(w*h))):Math.min(.7,270/w);
-  canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
+  const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
   if(!full){
     if(row.engine){row.engine.dispose();canvas.width=Math.max(1,Math.round(w*ratio));}
     row.engine=film(canvas,row.profile,row.rect);
@@ -459,7 +466,10 @@ function sync(){
     live.set(node,row);
     visibility.observe(node);resize.observe(node);
   }
-  if(!live.size)pause();
+  if(!live.size){
+    pause();
+    if(retryOnNextScene){broken=false;retryOnNextScene=false;}
+  }
   if(primary){clearTimeout(release);release=0;}
   else if(!enabled){clearTimeout(release);release=0;drop();}
   else if(renderer&&!release)release=setTimeout(()=>{release=0;drop();},4500);
@@ -478,6 +488,9 @@ document.addEventListener('visibilitychange',resume);
 reduce.addEventListener('change',sync);
 window.addEventListener('pagehide',()=>{suspended=true;sync();});
 window.addEventListener('pageshow',()=>{suspended=false;resume();});
-window.WorldFX=Object.freeze({sync});
+window.WorldFX=Object.freeze({sync,inspect:()=>({
+  renderer:renderer?'WebGL':quality&&live.size?'Canvas2D':'DOM',
+  quality,objects:live.size,active:!!raf
+})});
 sync();
 })();

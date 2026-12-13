@@ -39,7 +39,7 @@ main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close(
 async function offline(b,url){
  const ctx=await b.newContext({...options,serviceWorkers:'allow'});
  const p=await page(ctx,url+'/');
- await p.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('873/873'),null,{timeout:160000});
+ await p.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('878/878'),null,{timeout:160000});
  assert(await p.evaluate(()=>!!navigator.serviceWorker.controller));
  await p.screenshot({path:out+'/launcher-ready.png'});
  await p.click('a[href="'+GAME+'"]');await p.waitForSelector('#create');
@@ -51,7 +51,7 @@ async function offline(b,url){
  await p.close();blocked=true;server.closeAllConnections();
  try{
   const fresh=await page(ctx,url+'/');
-  await fresh.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('873/873'));
+  await fresh.waitForFunction(()=>document.querySelector('#pwa-status').textContent.includes('878/878'));
   assert(await fresh.evaluate(async()=>{try{await fetch('/unlisted-probe');return false}catch{return true}}));
   await fresh.click('a[href="'+GAME+'"]');await fresh.waitForSelector('.hunt-banner');await ready(fresh);
   assert.equal(await fresh.evaluate(()=>s.name),saved);
@@ -66,7 +66,7 @@ async function offline(b,url){
   await fresh.screenshot({path:out+'/offline-pet.png'});
   assert(await fresh.evaluate(()=>{s.lv=5;s.bosses=['guard'];s.gold=280;const count=s.cards.barkheart;return G.buy(s,'card:barkheart')&&s.gold===0&&s.cards.barkheart===count+1&&save()}));
   console.log('V0.24.2 merchant purchase with network blocked PASS');
-  console.log('cold offline 873/873, launcher, blocked probe, saved hero and FX PASS');
+  console.log('cold offline 878/878, launcher, blocked probe, saved hero and FX PASS');
  }finally{blocked=false;await ctx.close()}
 }
 async function seed(p,expanded=false){
