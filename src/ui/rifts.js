@@ -80,9 +80,9 @@ function riftResult(){
   if(!a)return '';
   const loot=a.loot,values={gold:'Золото',xp:'Опыт',jp:'JP',...G.materials};
   const lootLines=Object.entries(loot).filter(([k,n])=>typeof n==='number'&&n&&Object.hasOwn(values,k)).map(([k,n])=>'<li>'+resourceArt(k,'mini')+' '+esc(values[k])+' ×'+n+'</li>');
-  const names=[G.Echo.catalog[loot.echo]?.name,G.gear[loot.gear]?.name,G.pets[loot.pet]?.name,G.bossCards[loot.boss]?.name,loot.stone?'Новый камень разлома':null,loot.stage?'Камень следующей ступени':null];
+  const items=[];if(G.Echo.catalog[loot.echo])items.push({type:'echoItem',id:loot.echo,count:1,status:s.echo.reserve?.model===loot.echo?'pending':'kept'});if(G.gear[loot.gear])items.push({type:'gear',id:loot.gear,count:1,status:['kept','pending','full'].includes(loot.gearStatus)?loot.gearStatus:'kept',rarity:Number.isInteger(loot.gearRarity)&&loot.gearRarity>=0&&loot.gearRarity<6?loot.gearRarity:undefined});if(G.pets[loot.pet])items.push({type:'card',id:loot.pet,count:1,status:'kept'});if(G.bossCards[loot.boss])items.push({type:'boss',id:loot.boss,count:1,status:'kept'});const names=[];for(const [id,fallback] of [[loot.stone,'Новый камень разлома'],[loot.stage,'Камень следующей ступени']])if(id){const x=rift.stone(s,id);if(x)items.push({type:'riftStone',id:x.theme+'~'+x.tier+'~'+x.rarity,count:1,status:'kept'});else names.push(fallback);}
   return '<section class="panel rift-panel rift-result" role="status"><div class="row"><h2>'+esc(a.status)+'</h2>'+btn('Закрыть','riftDismiss')+'</div><small>'+esc(rift.themes[a.theme].name)+' · '+a.kills+' побед в бою · '+Math.ceil(a.elapsed)+' с</small>'+
-    (lootLines.length||names.some(Boolean)?'<ul class="rift-rewards">'+lootLines.join('')+names.filter(Boolean).map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'</section>';
+    (lootLines.length||names.length?'<ul class="rift-rewards">'+lootLines.join('')+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+(items.length?'<div class="loot-items">'+items.map(lootItem).join('')+'</div>':'')+'</section>';
 }
 function riftAtomic(change){
   if(!storeOk)return false;

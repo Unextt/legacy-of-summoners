@@ -1,4 +1,4 @@
-name: V026 MAP.1 LOOT.1 candidate
+name: V026 MAP.4 LOOT.4 qualification
 on:
   push:
     branches: [dev/v026-world-map]

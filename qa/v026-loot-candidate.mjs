@@ -71,3 +71,28 @@ for(const [meeting,type] of [['golden','echoItem'],['awakened','echoCard']]){
  assert.equal(session.items.filter(x=>x.type==='echoEssence').reduce((n,x)=>n+x.count,0),s.echo.essence-essence);
  assert(Game.load(JSON.stringify(s)),'offline save reload');console.log('PASS offline settlement',r.kills,'wins and inventory deltas');
 }
+
+// Verify all 18 dungeon completions against actual credited currency and key changes.
+for(const [id,d] of Object.entries(Game.dungeons)){
+ const s=Game.load(JSON.stringify(profile(150)));assert(s);s.fight=null;s.run=null;s.auto=false;s.hp=Game.maxHp(s);
+ if(d.requires){s.clears[d.requires]=1;s.keys[d.requires]=1;}
+ assert(Game.enterDungeon(s,id),id);if(d.requires)assert.equal(s.keys[d.requires],0,id+' consumed once');
+ for(let i=0;i<d.rooms.length;i++){
+  const before={gold:s.gold,jp:s.jp,crystals:s.crystals,souls:s.souls,keys:{...s.keys}};assert(Game.nextRoom(s),id+' room '+i);
+  win(s,()=>.9);const l=Game.rewardReport(s).last;
+  for(const k of ['gold','jp','crystals','souls'])assert.equal(l.values[k],s[k]-before[k],id+' '+k);
+  for(const k of Object.keys(s.keys))assert.equal(l.items.filter(x=>x.type==='key'&&x.id===k).reduce((a,x)=>a+x.count,0),s.keys[k]-before.keys[k],id+' key '+k);
+  assert.equal(l.cleared,i===d.rooms.length-1,id+' cleared');
+ }
+ assert(!s.run&&s.clears[id]>0,id);assert(Game.load(JSON.stringify(s)),id+' save');
+}
+console.log('PASS all 18 dungeon reward totals, keys, completion and saves');
+{
+ const s=Game.load(JSON.stringify(profile(150)));assert(s);s.fight=null;s.run=null;s.auto=false;s.hp=Game.maxHp(s);
+ const R=Game.Rifts;s.rifts.highest=6;const x={id:s.rifts.seq++,seed:3157,tier:7,rarity:4,theme:'eternity',stored:false};s.rifts.stones.push(x);
+ assert(R.enter(s,x.id));const before={gold:s.gold,jp:s.jp,...Object.fromEntries(Object.keys(Game.materials).map(k=>[k,s[k]]))};
+ while(s.run){assert(R.advance(s));if(s.fight)win(s,()=>.9);}
+ const report=s.rifts.last;assert.equal(report.status,'Победа');for(const [k,n] of Object.entries(report.loot))if(Object.hasOwn(before,k)&&typeof n==='number')assert.equal(s[k]-before[k],n,k);
+ for(const id of [report.loot.stone,report.loot.stage].filter(Boolean))assert(R.stone(s,id));
+ assert(Game.load(JSON.stringify(s)),'rift report reload');console.log('PASS rift final credited reward and save');
+}

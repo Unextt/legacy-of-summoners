@@ -1,5 +1,5 @@
 import { enemies, stoneId, gear } from '../data/catalog.mjs';
-import { grantGear } from '../items/gear.mjs';
+import { grantGear, dropQuality } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
 import { petGain } from '../pets/companions.mjs';
 import { bossCards, enemyRules } from '../data/regions.mjs';
@@ -361,7 +361,7 @@ const Rifts = (() => {
       jp=Math.floor(base('jp')*1.75*factor*relevance);
     const loot={gold,xp:0,jp,
       cubes:1+Math.floor(x.rarity/2),armorCubes:1+Math.floor(run.boon/2)};
-    const before=xpTotal(s);
+    const before=xpTotal(s),goldBefore=s.gold;
     s.gold+=gold;s.jp+=jp;gain(s,xp);
     loot.xp=xpTotal(s)-before;
     s.cubes+=loot.cubes;s.armorCubes+=loot.armorCubes;
@@ -387,7 +387,7 @@ const Rifts = (() => {
       if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
         const model=exclusiveGear?'rift_watch_belt':pick(models,rng);
         const id=grantGear(s,model,rng,true,{...e,lv,boss:false});
-        if(id||s.pendingLoot)loot.gear=model;
+        loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;
       }
       const exclusive=x.tier>=4&&x.rarity>=2&&rng()<.035*lootFactor;
       if(exclusive){
@@ -415,7 +415,7 @@ const Rifts = (() => {
         state.stones.push(stage);loot.stage=stage.id;
       }
     }
-    s.rifts.last=report(run,'Победа',loot);
+    loot.gold=s.gold-goldBefore;s.rifts.last=report(run,'Победа',loot);
     s.run=null;
     note(s,'Разлом закрыт: '+themes[x.theme].name);
   }
