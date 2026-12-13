@@ -1,0 +1,38 @@
+name: Global disclosure state acceptance
+on:
+  push:
+    branches: [dev/ui-details-global-fix]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git diff --check 1c6c8570cd7dd5029404d9d214b8b96ab4f0ea57 HEAD
+          node qa/r14-cache.cjs
+          node qa/ui-details-static.cjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node qa/ui-details-browser.cjs ${{ matrix.browser }}
