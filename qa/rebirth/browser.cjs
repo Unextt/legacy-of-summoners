@@ -15,12 +15,12 @@ async function matrix(b,l){
   await p.locator('#create button.primary').tap();
   await p.waitForSelector('.hunt-banner');assert(await p.evaluate(()=>save()&&s.lv===1));
   await p.evaluate(f=>{s=f;s.name='ДлинноеИмяПризывателя';render()},profile());
-  const screens=[];
+  const screens=[];console.log(w,'created');
   for(const name of ['inventory','pets','skills','shop','settings','hunt']){
    await p.locator('[data-act="tab:'+name+'"]').last().tap();
    await p.waitForFunction(k=>tab===k,name);
-   screens.push(await p.evaluate(async()=>{
-    await Promise.all([...app.querySelectorAll('img')].map(img=>img.decode()));
+   console.log(w,name);screens.push(await p.evaluate(async()=>{
+    await Promise.all([...app.querySelectorAll('img')].map(img=>{img.loading='eager';return img.decode()}));
     if(document.documentElement.scrollWidth>innerWidth||!storeOk)throw Error(tab+' layout/save');
     return [tab,app.querySelectorAll('img').length];
    }));
@@ -31,7 +31,7 @@ async function matrix(b,l){
    for(let i=0;i<60;i++){
     tab=['inventory','pets','hunt'][i%3];render();
     if(i%15===14)counts.push(document.querySelectorAll('*').length);
-    if(i%10===0)await new Promise(r=>requestAnimationFrame(r));
+    if(i%10===0)await new Promise(r=>setTimeout(r,16));
    }
    if(!G.start(s,'eternalking'))throw Error('boss');
    render();const button=app.querySelector('[data-act="cast:bolt"]');
