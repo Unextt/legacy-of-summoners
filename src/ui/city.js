@@ -84,7 +84,7 @@ function cityView(){
  const guildReady=Object.entries(G.guildContracts).filter(([id,q])=>q.zone===i&&G.guildStatus(s,id).ready).length;
  const image=R10eAssets.cityPanorama(i)||R10eAssets.region(i);
  const tabs=Object.entries(cityTabs).map(([k,n])=>btn(n+cityBadge(({quests:tasks.length,reputation:rewards,guild:guildReady})[k]),'cityPage:'+k,false,cityPage===k?'selected':'')).join('');
- return '<section class="panel city-hub"><header class="city-header" style="--city-image:url('+image+');--city-color:'+REGION_COLORS[i]+'">'+worldLayer(image,.46)+cityEmblem(i,'city-heraldry')+'<div><h2>'+esc(c.name)+'</h2><small>'+esc(c.npc)+'</small></div></header>'+
+ return '<section class="panel city-hub"><header class="city-header" style="--city-image:url('+image+');--city-color:'+REGION_COLORS[i]+'">'+worldLayer(image,.46)+cityEmblem(i,'city-heraldry')+'<div><h2>'+esc(c.name)+'</h2><small>'+esc(c.npc)+'</small></div>'+btn('Карта','infoOpen:worldmap',false,'city-atlas-open')+'</header>'+
  '<div class="city-controls">'+citySelect('city-viewed','Просматриваемый город',i,G.cities.flatMap((city,j)=>G.openZone(s,j)?[[j,city.name]]:[]))+
  '<div class="city-standing"><b>'+cityEmblem(14+rank,'city-icon-mini')+esc(G.City.ranks[rank])+'</b><small>'+rep+(next?' / '+next:' · максимум')+'</small>'+bar(next?rep-floor:1,next?next-floor:1,'xp')+'</div></div>'+
  '<div class="ui21-world-summary ui21-city-summary" aria-label="Доступные действия"><span><b>'+tasks.length+'</b><small>Заданий к сдаче</small></span><span><b>'+rewards+'</b><small>Наград ранга</small></span><span><b>'+guildReady+'</b><small>Контрактов города</small></span></div>'+
