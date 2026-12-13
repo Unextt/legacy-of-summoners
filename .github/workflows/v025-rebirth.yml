@@ -1,7 +1,7 @@
 name: Rebirth qualification
 on:
   push:
-    branches: [experiment/v025-rebirth]
+    branches: [experiment/v025-rebirth, dev/v0251-weapon-aura]
     paths-ignore: ['**.md','qa/rebirth/evidence/**']
   workflow_dispatch:
 permissions:
