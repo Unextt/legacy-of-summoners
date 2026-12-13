@@ -36,3 +36,6 @@
 .scene-pilot .battle-hero .battle-portrait[data-weapon-aura="6"]::before{height:24%;background:radial-gradient(ellipse at 50% 70%,rgba(var(--aura-core),1),rgba(var(--aura-color),.72) 30%,rgba(var(--aura-color),.25) 54%,transparent 73%)}
 @keyframes weapon-aura-ascend{0%,100%{transform:translateX(-50%) scale(.98,.91);opacity:calc(var(--aura-power)*.78)}50%{transform:translateX(-50%) scale(1,1);opacity:var(--aura-power)}}
 @media(prefers-reduced-motion:reduce){.scene-pilot .battle-hero .battle-portrait:is([data-weapon-aura="4"],[data-weapon-aura="5"],[data-weapon-aura="6"])::after{animation:none}}
+
+/* MAP.1 pilot: direct navigation, no pagination arrows. */
+.world-region.world-region-direct{grid-template-columns:minmax(0,1fr);display:grid}.world-region-direct .world-region-main{grid-column:1;width:100%;min-width:0}.map-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}.map-dungeons{display:grid;gap:4px;margin:6px 0}.map-dungeon-link{display:flex;align-items:center;text-align:left;gap:8px;min-width:0;width:100%;min-height:44px}.map-dungeon-link>span:nth-last-child(2){flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}.map-dungeon-link small{display:block}.map-dungeon-link>img,.map-dungeon-link>.art{width:32px;height:32px;flex-shrink:0;object-fit:contain}
