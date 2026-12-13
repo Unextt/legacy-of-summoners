@@ -1,4 +1,4 @@
-name: V026 MAP.4 LOOT.4 qualification
+name: V026 RC1 qualification
 on:
   push:
     branches: [dev/v026-world-map]
@@ -22,12 +22,14 @@ jobs:
           npm run build
           npm run check
           node qa/v026-loot-candidate.mjs
+          node qa/v026-regression.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v026-candidate-dist
+          name: v026-rc1-isolated-pwa
           path: dist/
-          if-no-files-found: warn
+          include-hidden-files: true
+          if-no-files-found: error
 
   browser:
     strategy:
@@ -54,3 +56,37 @@ jobs:
           name: v026-map-${{ matrix.engine }}
           path: qa-output/v026/
           if-no-files-found: warn
+
+  stage-generated:
+    if: github.ref == 'refs/heads/dev/v026-world-map'
+    needs: [source-candidate, browser]
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/dev/v026-world-map
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci
+          npm run build
+          npm run check
+          git diff --check
+          git add -- summoners-v010c-demo.html sw.js
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --exit-code
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin refs/heads/dev/v026-world-map
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git commit -m "Build verified V0.26 RC1 HTML and offline cache [skip ci]"
+          git push origin HEAD:refs/heads/dev/v026-world-map
+          git rev-parse HEAD

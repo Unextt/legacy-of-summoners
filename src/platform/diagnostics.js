@@ -21,7 +21,7 @@ const diagnostics=(()=>{
     frames++;
     if(t-stamp>=1000){
       const dt=(t-stamp)/frames,fx=window.WorldFX?.inspect?.();
-      panel.textContent=['V0.25.1 · aura-01',sw,
+      panel.textContent=['V0.26 RC1 · world-map-rc1',sw,
         'rAF '+(1000/dt).toFixed(1)+' Hz · '+dt.toFixed(1)+' ms',
         (fx?.renderer||'DOM')+' · '+(fx?.objects||0)+' сцен · '+events+' событий',
         'DOM '+document.getElementsByTagName('*').length+' · тик 250 мс',
