@@ -40,3 +40,8 @@ const a=Game.rewardReport(s).session;
 assert.equal(a.wins,3);
 for(const id of types)assert.equal(a.items.filter(x=>x.type==='chest'&&x.id===id).reduce((n,x)=>n+x.count,0),s.echo.chests[id]-initial[id],id+' session');
 console.log('PASS three auto wins: typed chest accumulation');
+
+for(const [meeting,type] of [['golden','echoItem'],['awakened','echoCard']]){
+ const s=Game.load(JSON.stringify(profile(150)));assert(s);s.fight=null;s.run=null;s.auto=false;s.hp=Game.maxHp(s);assert(Game.start(s,target));s.fight.echoMeeting=meeting;win(s,()=>.9);
+ const items=Game.rewardReport(s).last.items;assert(items.some(x=>x.type===type),type);const saved=Game.load(JSON.stringify(s));assert(saved.rewardMeta.history.some(h=>h.items.some(x=>x.type===type)),type+' history');console.log('PASS',type,'and reload');
+}
