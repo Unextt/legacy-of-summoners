@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),assert=require('node:assert/strict');
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const src=fs.readFileSync('summoners-v010c-demo.html','utf8');
 const mod={exports:{}};new Function('module',src.match(/<script>([\s\S]*?)<\/script>/)[1])(mod);
 const G=mod.exports,W=G.LivingWorld, t=1700000100000, slot=W.SLOT;
