@@ -330,7 +330,7 @@ function resetBudget(){
 }
 resetBudget();
 function drop(){
-  if(renderer){renderer.canvas.onwebglcontextlost=null;renderer.dispose();renderer=null;}
+  if(renderer){renderer.canvas.removeEventListener('webglcontextlost',fallback);renderer.dispose();renderer=null;}
 }
 function detach(row){
   row.canvas?.remove();
@@ -369,7 +369,7 @@ function mount(row){
       try{
         if(!renderer){
           renderer=gpu(document.createElement('canvas'));
-          if(renderer)renderer.canvas.onwebglcontextlost=()=>fallback();
+          if(renderer)renderer.canvas.addEventListener('webglcontextlost',fallback);
           else broken=true;
         }
         renderer?.load(img,profile);
@@ -377,6 +377,7 @@ function mount(row){
     }
     row.engine=row.card?null:renderer;
     const canvas=row.canvas=row.engine?.canvas||document.createElement('canvas');
+    canvas.removeAttribute('data-painted');
     canvas.className=row.engine?'world-gl':'world-film';
     row.dirty=true;
     node.append(canvas);wake();
@@ -404,9 +405,9 @@ function wake(){
 }
 function adjust(dt){
   if(dt>23)late++;
-  if(++samples<90)return;
+  if(++samples<90 && !(samples>=12 && late>=10))return;
   const old=quality;
-  if(late>14){quality=Math.max(1,quality-1);good=0;}
+  if(late>=10 && late/samples>.16){quality=Math.max(1,quality-1);good=0;}
   else if(late<3&&++good>=4){quality=Math.min(limit,quality+1);good=0;}
   else if(late>=3)good=0;
   if(old!==quality)for(const r of live.values())if(r.engine===renderer)r.dirty=true;
@@ -430,7 +431,10 @@ function step(now){
     then=then?then+Math.max(1,Math.floor((now-then+.6)/interval))*interval:now;
     for(const row of live.values())if(row.canvas){
       if(row.dirty)size(row);
-      if(row.rect)row.engine?.draw(row.rect,elapsed,row.profile.speed,quality);
+      if(row.rect && row.engine){
+        row.engine.draw(row.rect,elapsed,row.profile.speed,quality);
+        if(!row.canvas.hasAttribute('data-painted'))row.canvas.setAttribute('data-painted','');
+      }
     }
   }
   wake();

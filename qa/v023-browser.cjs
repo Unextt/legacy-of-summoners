@@ -37,7 +37,7 @@ async function view(p,id){
  },id);
 }
 async function ready(p,selector='.world-layer canvas'){
- await p.waitForFunction(sel=>Array.from(document.querySelectorAll(sel)).some(c=>c.width>1&&c.height!==150&&c.clientWidth>0),selector,{timeout:4500});
+ await p.waitForFunction(sel=>Array.from(document.querySelectorAll(sel)).some(c=>c.hasAttribute('data-painted')&&c.width>1&&c.clientWidth>0),selector,{timeout:4500});
 }
 async function page(ctx,url){
  const p=await ctx.newPage();p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
@@ -69,6 +69,8 @@ async function main(){
  const b=await type.launch(engine==='webkit'&&process.env.WK?{executablePath:process.env.WK,env:{...process.env,LD_LIBRARY_PATH:process.env.WKLIB}}:{args:engine==='chromium'?['--enable-unsafe-swiftshader']:[]});
  try{
   if(process.argv[3]==='screens')await screens(b,url);
+  else if(process.argv[3]==='perf')await performanceTest(b,url);
+  else if(process.argv[3]==='offline')await offline(b,url);
   else await test(b,url);
   assert.deepEqual(errors,[]);
  }finally{await b.close()}
@@ -122,6 +124,14 @@ async function test(b,url){
  await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>!document.querySelector('.world-layer canvas'));
  await p.emulateMedia({reducedMotion:'no-preference'});await ready(p);
  if(backend==='world-gl'){
+  const hidden=await p.evaluate(()=>{
+   Object.defineProperty(document,'hidden',{value:true,configurable:true});
+   document.dispatchEvent(new Event('visibilitychange'));return draws;
+  });
+  await p.waitForTimeout(250);assert.equal(await p.evaluate(()=>draws),hidden);
+  await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});
+  await p.waitForFunction(count=>draws>count,hidden);
+  console.log('hidden/resume PASS');
   await p.evaluate(()=>{const gl=document.querySelector('.world-gl').getContext('webgl'),ext=gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext();else gl.canvas.dispatchEvent(new Event('webglcontextlost'))});
   await ready(p,'.world-film');
  }
@@ -152,4 +162,33 @@ async function offline(b,url){
   assert.equal(await fresh.evaluate(()=>s.name),saved);
   console.log('cold offline 777/777, launcher, blocked probe, saved hero and FX PASS');
  }finally{blocked=false;await ctx.close()}
+}
+async function performanceTest(b,url){
+ const ctx=await b.newContext(options);
+ await ctx.addInitScript(()=>{
+  window.draws=0;
+  const draw=WebGLRenderingContext.prototype.drawArrays;
+  WebGLRenderingContext.prototype.drawArrays=function(...args){window.draws++;return draw.apply(this,args)};
+ });
+ const p=await page(ctx,url+'/'+GAME);
+ const rows=[];
+ for(const mode of ['off','auto','high','low']){
+  await view(p,'settings');await p.selectOption('#world-quality',mode);
+  await view(p,'world/0');
+  if(mode!=='off')await ready(p);
+  await p.waitForTimeout(1000);
+  const a=await p.evaluate(()=>new Promise(resolve=>{
+    let start,last,count=0,n,dt=[];
+    function frame(t){
+      if(!start){start=last=t;n=draws}
+      else{dt.push(t-last);last=t;count++}
+      if(t-start<5500)return requestAnimationFrame(frame);
+      dt.sort((a,b)=>a-b);
+      resolve({seconds:(t-start)/1000,frames:count,draws:draws-n,fps:+(count*1000/(t-start)).toFixed(1),drawHz:+((draws-n)*1000/(t-start)).toFixed(1),p95:dt[Math.floor(.95*count)],width:document.querySelector('.world-gl')?.width,scene:!!s.fight,elapsed:s.fight?.elapsed});
+    }
+    requestAnimationFrame(frame);
+  }));
+  assert(a.scene&&a.elapsed>0);rows.push({mode,...a});console.log('BENCH',JSON.stringify({mode,...a}));
+ }
+ fs.writeFileSync(out+'/perf.json',JSON.stringify(rows,null,2));await ctx.close();
 }

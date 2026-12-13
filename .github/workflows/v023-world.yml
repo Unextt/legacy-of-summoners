@@ -46,6 +46,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.62.1
           npx playwright install --with-deps ${{ matrix.engine }}
           node qa/v023-browser.cjs ${{ matrix.engine }}
+          node qa/v023-browser.cjs ${{ matrix.engine }} perf
       - uses: actions/upload-artifact@v4
         if: always()
         with:
