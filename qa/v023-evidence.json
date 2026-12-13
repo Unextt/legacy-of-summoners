@@ -1,0 +1,183 @@
+{
+  "version": "V0.23 RC1",
+  "branch": "experiment/astra-63-world",
+  "base": "ae919f96c3780a82d70a62cca35df69a431bb9b9",
+  "tested": "8388c4c31f5855efe1d24634d3547cff5c96500c",
+  "published": false,
+  "ci": {
+    "run": 49102767810,
+    "jobs": [
+      {
+        "name": "integrity",
+        "id": 151044432019,
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (webkit)",
+        "id": 151044432250,
+        "conclusion": "success"
+      },
+      {
+        "name": "browser (chromium)",
+        "id": 151044432290,
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16671142869,
+        "name": "v023-webkit",
+        "expires_at": "2027-03-13T11:15:56Z"
+      },
+      {
+        "id": 16671037760,
+        "name": "v023-chromium",
+        "expires_at": "2027-03-13T11:15:56Z"
+      }
+    ],
+    "failed_first_run": 49102543785,
+    "fix": "Registered webglcontextlost via addEventListener, verified actual fallback draw after loss. Adaptation handles sustained slow frames earlier."
+  },
+  "checks": [
+    "node qa/r14-cache.cjs",
+    "node qa/v023-static.cjs",
+    "node qa/v023-browser.cjs <webkit|chromium> [perf|screens|offline]",
+    "73 regression cases in v020 chat, world, economy and arena suites + v1 fixture",
+    "320/393/430 CSS px, 79 different paths at 393, all five settings, reduced motion, synthetic hide/resume, WebGL unavailable and lost, fresh tab offline after disconnecting origin plus uncached probe, synthetic saved hero"
+  ],
+  "assets": {
+    "profiles": 79,
+    "originals_changed": 0,
+    "cache_before": 57775050,
+    "cache_after": 57801976,
+    "entries": 777,
+    "suffix": "125424b57cabd486",
+    "delta_with_worker": 27154,
+    "core_sha256": "f5fb15d85059cc0650a9ff177e2e1a54a61a64338e8a1d216e3cea667fea4b89"
+  },
+  "benchmark": {
+    "method": "CI Linux browser rAF callbacks and WebGL draw calls, 393x852 DPR 1, active battle with long timers, ~5.5 seconds per mode. No physical display timing.",
+    "bench": {
+      "browser (webkit)": [
+        {
+          "mode": "off",
+          "seconds": 5.506,
+          "frames": 342,
+          "draws": 0,
+          "fps": 62.1,
+          "drawHz": 0,
+          "p95": 17,
+          "scene": true,
+          "elapsed": 6.5
+        },
+        {
+          "mode": "auto",
+          "seconds": 5.507,
+          "frames": 342,
+          "draws": 188,
+          "fps": 62.1,
+          "drawHz": 34.1,
+          "p95": 17,
+          "width": 357,
+          "scene": true,
+          "elapsed": 6.5
+        },
+        {
+          "mode": "high",
+          "seconds": 5.506,
+          "frames": 342,
+          "draws": 329,
+          "fps": 62.1,
+          "drawHz": 59.8,
+          "p95": 17,
+          "width": 357,
+          "scene": true,
+          "elapsed": 6.5
+        },
+        {
+          "mode": "low",
+          "seconds": 5.506,
+          "frames": 342,
+          "draws": 82,
+          "fps": 62.1,
+          "drawHz": 14.9,
+          "p95": 17,
+          "width": 311,
+          "scene": true,
+          "elapsed": 6.75
+        }
+      ],
+      "browser (chromium)": [
+        {
+          "mode": "off",
+          "seconds": 5.5163400000000005,
+          "frames": 331,
+          "draws": 0,
+          "fps": 60,
+          "drawHz": 0,
+          "p95": 16.700000000000728,
+          "scene": true,
+          "elapsed": 6.5
+        },
+        {
+          "mode": "auto",
+          "seconds": 5.5164,
+          "frames": 331,
+          "draws": 182,
+          "fps": 60,
+          "drawHz": 33,
+          "p95": 16.700000000000728,
+          "width": 357,
+          "scene": true,
+          "elapsed": 6.5
+        },
+        {
+          "mode": "high",
+          "seconds": 5.5165,
+          "frames": 331,
+          "draws": 331,
+          "fps": 60,
+          "drawHz": 60,
+          "p95": 16.700000000000728,
+          "width": 357,
+          "scene": true,
+          "elapsed": 6.75
+        },
+        {
+          "mode": "low",
+          "seconds": 5.516400000000002,
+          "frames": 331,
+          "draws": 83,
+          "fps": 60,
+          "drawHz": 15,
+          "p95": 16.700000000000728,
+          "width": 311,
+          "scene": true,
+          "elapsed": 6.5
+        }
+      ]
+    }
+  },
+  "stress": {
+    "method": "Separate local WebKit fixture. Cycle crypt, snow, ruins with water and lava. Count create/delete calls and attached canvases.",
+    "transitions": 120,
+    "contextsCreated": 1,
+    "maxCanvases": 1,
+    "beforeOff": {
+      "textures": 2,
+      "buffers": 1,
+      "programs": 1
+    },
+    "afterOff": {
+      "textures": 0,
+      "buffers": 0,
+      "programs": 0,
+      "canvases": 0
+    }
+  },
+  "limitations": [
+    "Not tested on an iPhone, no thermals, long-session memory, battery, hardware frame pacing or live portal test.",
+    "Initial local concurrent benchmark on revision 4e6197d ranged 1.3–10.3 callbacks/s including 1.3 with FX off. CI numbers are separate.",
+    "Local intermediate worker install timed out while files changed. Final standalone WebKit offline retest passed."
+  ]
+}
