@@ -10,6 +10,7 @@ import { maxHp, attack, maxMp } from '../characters/stats.mjs';
 import { markBattleCue } from '../economy/contracts.mjs';
 import { Rifts } from '../rifts/rifts.mjs';
 import { Echo } from '../items/echo.mjs';
+import { Talent } from '../skills/mastery.mjs';
 import { note } from '../core/profile.mjs';
 import { damageEnemy, win, vfxEvent, rollEnemyDamage } from '../combat/battle.mjs';
 // rules
@@ -108,8 +109,8 @@ function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s);if(!
  const heal=Math.max(0,Math.min(actual*Math.min(6,e.lifesteal+aw(s).lifesteal/100)/100,H*.003-(f.growthLifeUsed||0),H-s.hp));
  s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;
 }
-function growthOwnHeal(s,n){return n*(1+Math.min(10,growthEffects(s).healPower)/100);}
-function growthGuard(s,dmg,minimum){return Math.max(minimum,Math.floor(dmg*(1-Math.min(8,growthEffects(s).ordinaryGuard+aw(s).guard)/100)));}
+function growthOwnHeal(s,n){return n*(1+(Math.min(10,growthEffects(s).healPower)+Talent.effect(s,'heal'))/100);}
+function growthGuard(s,dmg,minimum){return Math.max(minimum,Math.floor(dmg*(1-(Math.min(8,growthEffects(s).ordinaryGuard+aw(s).guard)+Talent.effect(s,'guard'))/100)));}
 
 function burstEligible(s){if(s.lv<120||!['ravager','assassin','ranger'].includes(s.spec)||!s.fight)return false;
  const trained=Object.entries(s.growthMastery||{}).some(([k,n])=>n>=3&&growthCatalog[k]?.group==='spec'&&growthCatalog[k].id===s.spec&&growthCatalog[k].stat==='attackSpeed');
@@ -148,26 +149,26 @@ const Legend=(()=>{
  const info=s=>{const d=def(s),z=s.fight?.legend;return d?{...d,n:z?.spec===s.spec&&Number.isInteger(z.n)?Math.min(d.max,Math.max(0,z.n)):0}:null;};
  const charge=(s,z)=>{if((s.fight.elapsed||0)<z.ready)return false;z.n=Math.min(catalog[s.spec].max,z.n+1);return z.n===catalog[s.spec].max;};
  const full=(s,z)=>z.n===catalog[s.spec].max&&(s.fight.elapsed||0)>=z.ready;
- const spend=(s,z)=>{z.n=0;z.ready=(s.fight.elapsed||0)+6;};
- const heal=(s,p)=>{if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.ceil(maxHp(s)*p)));};
- const mana=(s,p)=>{s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*p));};
- const shield=(s,p)=>{const f=s.fight,n=Math.ceil(maxHp(s)*p);if(n>f.shield){f.shield=n;f.effects.ward=Math.max(f.effects.ward||0,4);}};
+ const spend=(s,z)=>{z.n=0;z.ready=(s.fight.elapsed||0)+6-Talent.effect(s,'recovery');};
+ const heal=(s,p)=>{if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.ceil(maxHp(s)*p*(1+Talent.effect(s,'proc')/100))));};
+ const mana=(s,p)=>{s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*p*(1+Talent.effect(s,'proc')/100)));};
+ const shield=(s,p)=>{const f=s.fight,n=Math.ceil(maxHp(s)*p*(1+Talent.effect(s,'proc')/100));if(n>f.shield){f.shield=n;f.effects.ward=Math.max(f.effects.ward||0,4);}};
  function raw(s,value,own,magic,id){const z=state(s);if(!z||!full(s,z))return value;const f=s.fight;let scale=1;
   if(s.spec==='chaos'&&own&&magic)scale=1.12;
   if(s.spec==='guardian'&&own&&!magic)scale=1.15;
   if(s.spec==='ravager'&&own&&!magic)scale=1.12;
   if(s.spec==='assassin'&&own&&!magic&&f.hp<=.4*(f.maxHp||enemies.find(e=>e.id===f.id).hp))scale=1.18;
   if(s.spec==='dragonmaster'&&id)scale=1.15;
-  if(scale!==1)spend(s,z);return value*scale;
+  if(scale!==1){scale=1+(scale-1)*(1+Talent.effect(s,'proc')/100);spend(s,z);}return value*scale;
  }
  function hit(s,own,magic,crit,actual,id){const z=state(s),f=s.fight;if(!z||actual<=0||f.hp<=0||s.hp<=0)return;switch(s.spec){
  case 'chaos':if(own&&magic)charge(s,z);break;
- case 'pyro':if(own&&magic&&charge(s,z)){if(!f.identityBurn)f.identityBurnNext=1;f.identityBurn=Math.max(f.identityBurn||0,2);f.identityBurnDmg=Math.max(f.identityBurnDmg||0,Math.ceil(attack(s)*.07));spend(s,z);}break;
- case 'frostseer':if(own&&magic&&charge(s,z)){const boss=enemies.find(e=>e.id===f.id)?.boss||Rifts.rules(s)?.boss;f.identitySlow=Math.max(f.identitySlow||0,boss?1:3);spend(s,z);}break;
+ case 'pyro':if(own&&magic&&charge(s,z)){if(!f.identityBurn)f.identityBurnNext=1;f.identityBurn=Math.max(f.identityBurn||0,2);f.identityBurnDmg=Math.max(f.identityBurnDmg||0,Math.ceil(attack(s)*.07*(1+Talent.effect(s,'proc')/100)));spend(s,z);}break;
+ case 'frostseer':if(own&&magic&&charge(s,z)){const boss=enemies.find(e=>e.id===f.id)?.boss||Rifts.rules(s)?.boss;f.identitySlow=Math.max(f.identitySlow||0,(boss?1:3)*(1+Talent.effect(s,'proc')/100));spend(s,z);}break;
  case 'bloodsage':if(own&&s.hp<maxHp(s)*.75&&charge(s,z)){heal(s,.03);spend(s,z);}break;
  case 'assassin':if(own&&!magic&&crit)charge(s,z);break;
- case 'ranger':if(own&&!magic&&charge(s,z)){if(!f.effects.bleed)f.bleedNext=1;f.effects.bleed=Math.max(f.effects.bleed||0,5);f.legendBleedUntil=(f.elapsed||0)+5;spend(s,z);}break;
- case 'beast':if(id&&charge(s,z)){f.petNext=Math.min(f.petNext,.25);spend(s,z);}break;
+ case 'ranger':if(own&&!magic&&charge(s,z)){if(!f.effects.bleed)f.bleedNext=1;f.effects.bleed=Math.max(f.effects.bleed||0,5);f.legendBleedUntil=(f.elapsed||0)+5;f.legendBleedPower=Math.max(f.legendBleedPower||0,Math.ceil(attack(s)*.12*(1+Talent.effect(s,'proc')/100)));spend(s,z);}break;
+ case 'beast':if(id&&charge(s,z)){f.petNext=Math.min(f.petNext,.25);if(Talent.effect(s,'proc')>0)f.effects.bond=Math.max(f.effects.bond||0,Talent.effect(s,'proc')/5);spend(s,z);}break;
  case 'spirit':if(id&&charge(s,z)){heal(s,.02);shield(s,.03);spend(s,z);}break;
  case 'dragonmaster':if(id&&f.effects.bond>0)charge(s,z);break;
  case 'soulbinder':if((own||id)&&s.pets[s.activePet]){const source=own?'hero':'pet';if(z.last&&z.last!==source&&charge(s,z)){mana(s,Echo.secondaryPet(s) ? .04 : .02);spend(s,z);}z.last=source;}break;
@@ -176,7 +177,7 @@ const Legend=(()=>{
  case 'guardian':if(blocked>0)charge(s,z);break;
  case 'ravager':if(damage>0)charge(s,z);break;
  case 'templar':if(blocked>0&&charge(s,z)){shield(s,.05);spend(s,z);}break;
- case 'wardenpet':if(s.pets[s.activePet]&&(damage>0||blocked>0)&&charge(s,z)){f.packWard=Math.max(f.packWard||0,Math.ceil(maxHp(s)*.05));f.packWardLeft=Math.max(f.packWardLeft||0,4);spend(s,z);}break;
+ case 'wardenpet':if(s.pets[s.activePet]&&(damage>0||blocked>0)&&charge(s,z)){f.packWard=Math.max(f.packWard||0,Math.ceil(maxHp(s)*.05*(1+Talent.effect(s,'proc')/100)));f.packWardLeft=Math.max(f.packWardLeft||0,4);spend(s,z);}break;
  }}
  function skill(s,k){const z=state(s);if(z&&s.spec==='oracle'&&skills[k]&&charge(s,z)){mana(s,.03);spend(s,z);}}
  return {catalog,info,raw,hit,guard,skill};

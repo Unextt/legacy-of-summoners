@@ -1,3 +1,4 @@
+import { Talent } from '../skills/mastery.mjs';
 import { gearFor, stoneTypes, gear, ITEM_LIMIT, rankSets, gearModel } from '../data/catalog.mjs';
 import { stoneValue, stoneCanSocket } from '../items/stones.mjs';
 import { affixes, equipped, blankItem } from '../data/equipment.mjs';
@@ -86,7 +87,7 @@ function improve(s,k){const a=s.items[k],cost=gradeCost(s,k);if(s.fight||!a||a.b
 function socket(s,k,stone){if(!stoneCanSocket(s,k,stone))return false;s[stone]--;s.items[k].stones.push(stone);syncUp(s);City.event(s,'socket',s.zone);return true;}
 function unsocket(s,k,i){const a=s.items[k];if(s.fight||s.run||!a||a.broken||!Number.isInteger(i)||i<0||i>=a.stones.length||s.gold<15)return false;s.gold-=15;a.stones.splice(i,1);syncUp(s);return true;}
 const cardRank=(s,k)=>s.skillEquipped?.[k]||0;
-const skillMp=(s,k)=>Math.max(1,skills[k].mp-cardRank(s,k));
+const skillMp=(s,k)=>Math.max(1,Math.ceil((skills[k].mp-cardRank(s,k))*(1-(skills[k].legend?Talent.effect(s,'skillCost'):0)/100)));
 function giveSkillCard(s,k,n=1){if(!Object.hasOwn(skills,k)||!Number.isInteger(n)||n<1||n>10)return false;s.skillCards[k][0]+=n;return true;}
 function equipCard(s,k,r){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<0||r>5||r>0&&(!s.skill[k]||!s.skillCards[k][r-1]))return false;const old=cardRank(s,k);if(old===r)return false;if(old)s.skillCards[k][old-1]++;if(r)s.skillCards[k][r-1]--;s.skillEquipped[k]=r;return true;}
 function combineCard(s,k,r,rng=Math.random){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<1||r>=5||s.skillCards[k][r-1]<2||s.skillCubes<1)return false;s.skillCards[k][r-1]-=2;s.skillCubes--;if(rng()<[.85,.65,.45,.30][r-1]){s.skillCards[k][r]++;note(s,'Карта '+racialSkill(s,k).name+' +'+(r+1));}else note(s,'Объединение карт не удалось.');return true;}

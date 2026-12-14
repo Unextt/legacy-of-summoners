@@ -2,6 +2,7 @@ import { enemies, materials, pets, gear, gearFor, stoneTypes, zones, ITEM_LIMIT 
 import { stoneBonus } from '../items/stones.mjs';
 import { rarityValid, rarityNames, giveSkillCard, grantGear, dropQuality, namedBonus, cardRank, skillMp, syncUp, enchant } from '../items/gear.mjs';
 import { skills, legendSkillScale } from '../data/skills.mjs';
+import { Talent } from '../skills/mastery.mjs';
 import { Legend, racialSkill, growthPetAction, growthHeroDamage, growthLife, passiveEnabled, raceState, RACE_CANDIDATE, growthGuard, identityBefore, growthAsPet, identityAfter, raceSlots, racialResolve, growthOwnHeal, growthRegen, growthRegenRates, growthSpeed, growthInterval, burstTick, racialTick, identityTick, secondary } from '../skills/racial.mjs';
 import { summonRaw } from '../characters/jobs.mjs';
 import { canLearn, skillCanTrain, skillLearnCost } from '../characters/profession.mjs';
@@ -111,11 +112,11 @@ function damageHero(s,raw,magic=false,ordinary=false,skillId=null){const f=s.fig
 function defeat(s){meterFinish(s,'Поражение');vfxEvent(s,s.fight,'result',{clip:'loss'});if(Rifts.active(s)){Rifts.lose(s,'Поражение');return;}const opponent=enemies.find(e=>e.id===s.fight?.id);if(s.farm.enabled&&s.auto)s.farmReason='Поражение';s.run=null;s.auto=false;s.fight=null;s.hp=1;let loss=Math.floor(s.gold*.05);s.gold-=loss;note(s,`Поражение. Возвращение в лагерь. Потеря: ${loss} золота.`);if(opponent)heroReaction(s,'loss',opponent.name);}
 function resolve(s,k,rng){const f=s.fight,a=skills[k];if(Rifts.active(s))f.riftSkill=k;const pet=!a.legend&&(['huntcall'].includes(k)||a.effect==='petstrike');return vfxAction(s,f,{source:pet?'pet':'hero',skillId:k,speciesId:pet?petSpecies(s,s.activePet):null},()=>{identityBefore(s,k);const result=pet?growthAsPet(s,()=>resolveCore(s,k,rng)):resolveCore(s,k,rng);identityAfter(s,f,k);if(s.fight===f)Legend.skill(s,k);if(f.riftSkill)delete f.riftSkill;return result;},()=>true);}
 // LEGEND.3: ordered operations use the existing combat/reward pipeline.
-function resolveLegend(s,k,rng){const f=s.fight,a=skills[k],info=Legend.info(s),scale=legendSkillScale(s.skill[k],cardRank(s,k))*(1+.12*(info?.n||0)/(info?.max||1)),H=maxHp(s),M=maxMp(s),A=attack(s);let total=0,last=0;
- const strike=(raw,magic,source)=>{if(f.hp<=0)return;const before=f.hp;damageEnemy(s,raw*scale,magic,rng,source,k);last=Math.max(0,before-f.hp);total+=last;};
+function resolveLegend(s,k,rng){const f=s.fight,a=skills[k],info=Legend.info(s),scale=legendSkillScale(s.skill[k],cardRank(s,k))*(1+(.12+Talent.effect(s,'chargedPower')/100)*(info?.n||0)/(info?.max||1)),H=maxHp(s),M=maxMp(s),A=attack(s);let total=0,last=0;
+ const strike=(raw,magic,source)=>{if(f.hp<=0)return;const before=f.hp;damageEnemy(s,raw*scale*(1+Talent.effect(s,'skillPower')/100)*(1+(source?Talent.effect(s,'petStrike'):0)/100)*(1+(f.hp<=.4*(f.maxHp||enemies.find(e=>e.id===f.id).hp)?Talent.effect(s,'finisher'):0)/100),magic,rng,source,k);last=Math.max(0,before-f.hp);total+=last;};
  const pet=(id,raw,source)=>{if(id&&s.pets[id])strike(petAttack(s,id)*petPower(s)*raw,false,source);};
- const heal=p=>{const before=s.hp;s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,growthOwnHeal(s,H*p*scale))));if(s.hp>before)vfxEvent(s,f,'heal',{source:'hero',skillId:k,target:'hero',amount:s.hp-before});};
- const shield=p=>{const n=Math.ceil(H*p*scale);if(n>f.shield){f.shield=n;f.effects.ward=Math.max(f.effects.ward||0,6);}};
+ const heal=p=>{const before=s.hp;s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,growthOwnHeal(s,H*p*scale*(1+Talent.effect(s,'support')/100)))));if(s.hp>before)vfxEvent(s,f,'heal',{source:'hero',skillId:k,target:'hero',amount:s.hp-before});};
+ const shield=p=>{const n=Math.ceil(H*p*scale*(1+(Talent.effect(s,'support')+Talent.effect(s,'barrier'))/100));if(n>f.shield){f.shield=n;f.effects.ward=Math.max(f.effects.ward||0,6);}};
  for(const [op,v,t] of a.legend){if(f.hp<=0&&['magic','strike','pet','pair','execute','ignite','shatter','shieldstrike'].includes(op))continue;switch(op){
  case 'magic':strike(A*v,true);break;case 'strike':strike(A*v,false);break;
  case 'pet':pet(s.activePet,v,'pet');break;case 'pair':pet(s.activePet,v,'pet');pet(Echo.secondaryPet(s),v*.60,'pet2');break;
@@ -123,8 +124,8 @@ function resolveLegend(s,k,rng){const f=s.fight,a=skills[k],info=Legend.info(s),
  case 'mana':s.mp=Math.min(M,s.mp+Math.ceil(M*v*scale));break;
  case 'weak':f.effects.weak=Math.max(f.effects.weak||0,v);break;
  case 'slow':f.identitySlow=Math.max(f.identitySlow||0,(enemies.find(e=>e.id===f.id)?.boss||Rifts.rules(s)?.boss)?Math.min(2,v):v);break;
- case 'burn':if(!f.identityBurn)f.identityBurnNext=1;f.identityBurn=Math.max(f.identityBurn||0,t);f.identityBurnDmg=Math.max(f.identityBurnDmg||0,Math.ceil(A*v*scale));break;
- case 'bleed':if(!f.effects.bleed)f.bleedNext=1;f.effects.bleed=Math.max(f.effects.bleed||0,t);f.legendBleedUntil=Math.max(f.legendBleedUntil||0,f.elapsed+t);f.legendBleedPower=Math.max(f.legendBleedPower||0,Math.ceil(A*v*scale));break;
+ case 'burn':if(!f.identityBurn)f.identityBurnNext=1;f.identityBurn=Math.max(f.identityBurn||0,t);f.identityBurnDmg=Math.max(f.identityBurnDmg||0,Math.ceil(A*v*scale*(1+Talent.effect(s,'dot')/100)));break;
+ case 'bleed':if(!f.effects.bleed)f.bleedNext=1;f.effects.bleed=Math.max(f.effects.bleed||0,t);f.legendBleedUntil=Math.max(f.legendBleedUntil||0,f.elapsed+t);f.legendBleedPower=Math.max(f.legendBleedPower||0,Math.ceil(A*v*scale*(1+Talent.effect(s,'dot')/100)));break;
  case 'bond':f.effects.bond=Math.max(f.effects.bond||0,v);break;
  case 'petfast':if(s.activePet)f.petNext=Math.min(f.petNext,.25);break;case 'fast':f.heroNext=Math.min(f.heroNext,.25);break;
  case 'execute':if(f.hp<=.4*(f.maxHp||enemies.find(e=>e.id===f.id).hp))strike(A*v,false);break;
@@ -133,7 +134,7 @@ function resolveLegend(s,k,rng){const f=s.fight,a=skills[k],info=Legend.info(s),
  case 'sacrifice':s.hp=Math.max(1,s.hp-Math.ceil(H*v));break;
  case 'leech':{const before=s.hp;s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,Math.min(last*v*scale,H*.15))));if(s.hp>before)vfxEvent(s,f,'heal',{source:'hero',skillId:k,target:'hero',amount:s.hp-before});break;}
  case 'interrupt':f.effects.stun=Math.max(f.effects.stun||0,enemies.find(e=>e.id===f.id)?.boss?1:v);if(f.telegraph>0){f.telegraph=0;f.bossNext=7;markBattleCue(s,'interrupt','Тяжёлая атака прервана');}break;
- case 'packward':f.packWard=Math.max(f.packWard||0,Math.ceil(H*v*scale));f.packWardLeft=Math.max(f.packWardLeft||0,6);break;
+ case 'packward':f.packWard=Math.max(f.packWard||0,Math.ceil(H*v*scale*(1+Talent.effect(s,'barrier')/100)));f.packWardLeft=Math.max(f.packWardLeft||0,6);break;
  }}
  note(s,a.name+(total?': '+total+' урона':''));if(f.hp<=0)win(s,rng);
 }
