@@ -23,7 +23,7 @@ function battleStatusView(){
   const cls=entry.id.startsWith('cue-')?' battle-cue battle-'+entry.id:'';
   return '<button type="button" class="battle-status-button'+cls+'" data-act="battleStatus:'+entry.id+
    '" aria-label="'+esc(detail(entry))+'" aria-pressed="'+(entry.id===selected)+'"><span class="battle-status-icon">'+
-   art(entry.icon,entry.color,'mini')+(entry.value?'<b>'+entry.value+'</b>':'')+'</span></button>';
+   (entry.id==='legend-resource'?legendClassArt(s.spec):art(entry.icon,entry.color,'mini'))+(entry.value?'<b>'+entry.value+'</b>':'')+'</span></button>';
  }).join('');
  const active=entries.find(entry=>entry.id===selected);
  if(!active&&selected)battleStatusSelection.delete(s.fight);

@@ -116,3 +116,15 @@ const cardFns=legendCardHtml.match(/function skillCardOwner\([\s\S]*?(?=function
 const groupCards=new Function(cardFns+'return skillCardGroups')();
 for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){const h=G.fresh('Card group QA');h.path=path;h.spec=spec;h.lv=50;h.jlv=1;for(const k of Object.keys(G.skills))h.skillCards[k][0]=1;const g=groupCards(h,G);assert.equal(g.spec.length,4);assert(g.path.every(([,a])=>a.path===path&&!a.spec));assert(g.common.every(([,a])=>!a.path&&!a.spec));assert(Object.values(g.foreign).flat().every(([,a])=>a.spec?a.spec!==spec:a.path!==path));assert.equal(g.spec.length+g.path.length+g.common.length+Object.values(g.foreign).flat().length,Object.keys(G.skills).length);}
 console.log('PASS LEGEND.6: class card groups for all 15 specializations');
+
+// LEGEND.5–6: validate semantic art assignments and shared UI.
+const legendArtHtml=require('node:fs').readFileSync('summoners-v010c-demo.html','utf8');
+const legendArtSource=legendArtHtml.match(/const legendActiveArt=[\s\S]*?function legendSprite/)[0].replace(/function legendSprite$/,'');
+const artTables=new Function(legendArtSource+'return {legendActiveArt,legendOldArt,legendTalentArt,legendIdentityArt,legendStatArt}')();
+const validRef=ref=>typeof ref==='string'&&/^[1-3]:([1-9]|[1-4][0-9]|50)$/.test(ref);
+const activeRefs=Object.values(artTables.legendActiveArt).flat();
+assert.equal(activeRefs.length,45);assert.equal(new Set(activeRefs).size,45);assert(activeRefs.every(validRef));
+assert.equal(Object.values(artTables.legendTalentArt).flat().length,180);assert(Object.values(artTables.legendTalentArt).flat().every(validRef));
+assert.equal(Object.keys(artTables.legendIdentityArt).length,15);assert(Object.values(artTables.legendIdentityArt).every(validRef));
+assert(legendArtHtml.includes('legend-hero-skills')&&legendArtHtml.includes('legend-pet-skills'));
+console.log('PASS LEGEND.5–6: 45 distinct active art refs, 180 talent refs, 15 identities, battle groups');
