@@ -53,7 +53,9 @@ jobs:
         if: always()
         with:
           name: v028-fast
-          path: qa-output/v028/run-fast.json
+          path: |
+            qa-output/v028/run-fast.json
+            qa-output/v029/acceptance.json
           retention-days: 14
   simulation:
     needs: fast
