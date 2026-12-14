@@ -21,6 +21,9 @@ for (const assets of assetDirs) if (fs.existsSync(assets)) {
 const approvedMap='assets/world-map/world-continent.webp';
 assert(files.includes(approvedMap),'MAP.5: upload approved world-continent.webp to assets/world-map/');
 assert.equal(digest(fs.readFileSync(approvedMap)),'d4549cb474f9af842dbc637798199c75975ab5754a3587a9add3bffad8d73895','MAP.5: approved map bytes must match');
+// LEGEND.5: approved user artwork must be present in every release package.
+const legendApproved = [{"path":"assets/legend/atlas-1.webp","sha256":"27ee55db0fb1ca6d8812142b2c0fc80fe5988dc4d542dcfe428cad4e4ffff035","bytes":232918},{"path":"assets/legend/atlas-2.webp","sha256":"1b13a703567659bf0824cbf4e7a9b0945c24ab0bf4a3b4a885acf982ae5f9ea5","bytes":228092},{"path":"assets/legend/atlas-3.webp","sha256":"4958f848c11919c45b4a3383485ccaa53cb39dc091316dd4e4dfed0889fc7f03","bytes":254614}];
+for(const entry of legendApproved){assert(files.includes(entry.path),'Missing approved atlas '+entry.path);const data=fs.readFileSync(entry.path);assert.equal(data.length,entry.bytes,entry.path);assert.equal(digest(data),entry.sha256,entry.path);}
 assert.equal(new Set(files).size, files.length);
 const rows = files.sort().map(p => {
   const data = fs.readFileSync(p);
