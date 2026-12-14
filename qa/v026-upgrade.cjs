@@ -1,8 +1,8 @@
 const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const era=process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=pulse?895:879;
-const BASE=era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+const obsidian=process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=pulse?895:879;
+const BASE=obsidian?'d1908d02cba91c02f318b8c4a399852cc8444166':era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
 const engine=process.argv[2]||'chromium',out='qa-output/'+(pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
 function pass(text){console.log('PASS',text);checks.push(text)}
@@ -21,12 +21,14 @@ async function update(p){
  return p.evaluate(async()=>{
   const reg=await navigator.serviceWorker.ready;
   return new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>reject(Error('SW update timeout')),150000);
-   const finish=v=>{clearTimeout(timer);resolve(v)};
-   reg.addEventListener('updatefound',()=>{const w=reg.installing;
-    w.addEventListener('statechange',()=>{if(['redundant','installed'].includes(w.state))finish(w.state)});
-   },{once:true});
-   reg.update().catch(e=>finish('rejected:'+e.message));
+   let worker=null,done=false;
+   const finish=v=>{if(done)return;done=true;clearTimeout(timer);clearInterval(poll);reg.removeEventListener('updatefound',observe);worker?.removeEventListener('statechange',inspect);resolve(v)};
+   const inspect=()=>{if(worker&&['redundant','installed','activating','activated'].includes(worker.state))finish(worker.state==='redundant'?'redundant':'installed')};
+   const observe=()=>{if(!worker){worker=reg.installing||reg.waiting;if(worker)worker.addEventListener('statechange',inspect)}inspect()};
+   const poll=setInterval(observe,50);
+   const timer=setTimeout(()=>{if(done)return;done=true;clearInterval(poll);reg.removeEventListener('updatefound',observe);worker?.removeEventListener('statechange',inspect);reject(Error('SW update timeout: '+(worker?.state||'no worker observed')))},150000);
+   reg.addEventListener('updatefound',observe);
+   reg.update().then(observe).catch(e=>finish('rejected:'+e.message));
   });
  });
 }
@@ -35,13 +37,14 @@ async function upgrade(b,l){
  if(pulse&&!hotfix)l.transform=(name,data)=>name==='ASSET-CREDITS.md'?get(BASE,name):data;const c=await context(b,393,2);
  await c.addInitScript(()=>{Date.now=()=>1796900000000;localStorage.setItem('summoners-world-fx-v023','off')});
  let p=await c.newPage();watch(p);await p.goto(l.url);await ready(p);
- assert.equal((await status(p)).version,previous);
+ const installed=await status(p);assert.equal(installed.version,previous);const oldCache=installed.cache;
  await p.goto(l.url+GAME);
  const hero=stable.load(JSON.stringify(profile()));assert(hero);assert(stable.start(hero,'eternalking'));stable.tick(hero,seed(22),.5);
  await p.evaluate(({key,hero})=>{localStorage.setItem(key,JSON.stringify(hero))},{key,hero});
  pass(previous+' installation + active battle');
  l.old=false;
  for(const fault of ['cut','quota','bad']){
+  console.log('FAULT',fault,'starting');
   const initialHits=l.hits;
   l.fail=fault==='cut'?GAME:null;
   l.transform=(name,data)=>{
@@ -51,8 +54,12 @@ async function upgrade(b,l){
   };
   const state=await update(p);assert.equal(state,'redundant',state);
   if(fault==='cut')assert(l.hits>initialHits);
-  assert.equal((await status(p)).version,previous);
-  assert.equal((await p.evaluate(()=>caches.keys())).length,1);
+  const retained=await status(p);assert.equal(retained.version,previous);assert.equal(retained.cache,oldCache);assert(retained.complete);
+  // WebKit can deliver the redundant state before CacheStorage changes become visible.
+  // Wait for the same strict postcondition, never delete a cache from the test.
+  try{await p.waitForFunction(async name=>{const keys=await caches.keys();return keys.length===1&&keys[0]===name},oldCache,{timeout:15000});}
+  catch(e){console.error('FAULT',fault,'cache keys',await p.evaluate(()=>caches.keys()));throw e;}
+  assert.deepEqual(await p.evaluate(()=>caches.keys()),[oldCache]);
   pass('rejected '+fault+', old cache retained');
  }
  l.fail=null;l.transform=null;
@@ -64,7 +71,7 @@ async function upgrade(b,l){
  pass('waiting worker, old session intact');
  await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
  await p.goto(l.url);await ready(p);
- const r=await status(p);assert.equal(r.version,candidate);assert.equal(r.count,count);assert(r.complete);
+ const r=await status(p);assert.equal(r.version,candidate);assert.notEqual(r.cache,oldCache,'must activate a different cache even for same version label');assert.equal(r.count,count);assert(r.complete);
  assert(await p.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
  await p.goto(l.url+GAME);await p.waitForFunction(()=>typeof s!=='undefined'&&s?.fight);
  assert(await p.evaluate(()=>s.fight.id==='eternalking'&&s.lv===150&&storeOk&&journal.backupOk));

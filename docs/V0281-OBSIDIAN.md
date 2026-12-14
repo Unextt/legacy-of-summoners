@@ -9,3 +9,7 @@
 ## Доработка по приёмке владельца
 
 По скриншотам iPhone возвращён оригинальный атлас кнопок UI-A01 и единая нижняя навигация вне боя и в бою. Тёплая палитра остаётся. Реликвия, крылья и сундук заменены тремя слотами 54×54 CSS px с существующими иконками, доступными названиями и счётчиком сундуков. Действия неизменны. Добавлены проверки общей навигации и трёх слотов на всех трёх ширинах. Первый CI 49289824427: FAST, Chromium и simulation PASS, WebKit дошёл до PWA upgrade, затем SW update timeout; критерий не ослаблен. Повторный FULL необходим. Main не изменён.
+
+## RC2 PWA follow-up
+
+CI 49292315068: FAST, simulation, Chromium PASS; WebKit passed UI, touch and combat before failure in rejected upgrade: two CacheStorage entries instead of one. No runtime change made in this follow-up. Harden asynchronous worker observation and require the identical strict cache postcondition after a bounded 15 s visibility window, with exact old cache identity, completeness and diagnostics. Added focused two-browser recovery CI with both V0.27.2 and actual published V0.28 as upgrade origins; candidate cache identity must differ even when version label matches. A persistent orphan cache is still a failure. No publication before verified results.

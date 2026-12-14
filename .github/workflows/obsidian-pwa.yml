@@ -1,0 +1,40 @@
+name: Obsidian PWA recovery
+on:
+  push:
+    branches: [dev/v0281-obsidian]
+    paths: ['qa/v026-upgrade.cjs', '.github/workflows/obsidian-pwa.yml', 'sw.js', 'pwa.js', 'summoners-v010c-demo.html']
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+      - name: Prepare browser
+        run: |
+          engine=${{ matrix.engine }}
+          if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then npx playwright install-deps "$engine"; fi
+          fi
+      - name: Verify upgrade from V0.27.2
+        run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --era
+      - name: Verify upgrade from published V0.28
+        run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --obsidian
