@@ -1,6 +1,6 @@
-/* New Era. Keep the combat surface and its dimensions independent. */
+/* Obsidian palette trial. New Era geometry and the combat surface remain unchanged. */
 body:not(.battle-stable){
- --night:#0c141e;--ink:#131f2a;--rim:#475463;--light:#f7ecda;--accent:#efce8c;--pale:#c0ccda;--mint:#8be3c6;
+ --night:#10100f;--ink:#211f1c;--rim:#66543a;--light:#ede4d3;--accent:#e6c58b;--pale:#cfc2af;--mint:#8be3c6;
  background-color:var(--night);color:var(--light);
 }
 body:not(.battle-stable) #app{
@@ -9,39 +9,39 @@ body:not(.battle-stable) #app{
  padding-bottom:calc(86px + env(safe-area-inset-bottom));
 }
 body:not(.battle-stable) #app :is(.panel,.era-hero,.info-sheet,.inv-sheet){
- border-radius:12px;border:1px solid #495869;
- background:linear-gradient(135deg,#203041f5,#101926fa 66%);box-shadow:0 3px 8px #03070b4d,inset 0 1px #ffffff0a;
+ border-radius:12px;border:1px solid #66543a;
+ background:linear-gradient(135deg,#302b24f5,#1c1a17fa 66%);box-shadow:0 3px 8px #0806044d,inset 0 1px #ffffff0a;
 }
 body:not(.battle-stable) #app :is(h1,h2,h3){color:var(--accent);line-height:1.16}
 body:not(.battle-stable) #app :is(button,input,select){touch-action:manipulation}
-body:not(.battle-stable) #app :is(input,select){border-color:var(--rim);border-radius:8px;color:var(--light);background-color:#0a131e}
+body:not(.battle-stable) #app :is(input,select){border-color:var(--rim);border-radius:8px;color:var(--light);background-color:#151310}
 body:not(.battle-stable) #app :is(input[type=text],input[name=name],input[name=chatMessage]){font-size:16px}
 body:not(.battle-stable) #app :is(.era-tabs,.era-tools,.era-id,.era-audio,.era-team,.era-menu-grid,.world-section-tabs,.inv-tabgrid,.ui21-settings-world-grid,.p24-roles,.inv-filters,.world-shortcuts,.p24-nav,.forge-tabs) button,
 body:not(.battle-stable) #nav button{
- position:relative;min-width:0;min-height:44px;padding:4px 3px;color:#dde7f3;font-weight:600;
+ position:relative;min-width:0;min-height:44px;padding:4px 3px;color:#e7dfd0;font-weight:600;
  font-size:12px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;
- border-radius:7px;border:1px solid #516074;
- background:linear-gradient(#2b3c50,#182333);box-shadow:inset 0 1px #ffffff0c;
+ border-radius:7px;border:1px solid #65543d;
+ background:linear-gradient(#39332b,#28241e);box-shadow:inset 0 1px #ffffff0c;
 }
 body:not(.battle-stable) #app :is(.era-tabs,.era-team,.world-section-tabs,.inv-tabgrid,.p24-roles,.inv-filters,.p24-nav,.forge-tabs) button.selected,
 body:not(.battle-stable) #nav button.selected{
  background:linear-gradient(#634730,#38291f);color:#fff3ca;border-color:#dfa958;box-shadow:inset 0 -3px #d2a35a;
 }
 body:not(.battle-stable) #nav{
- gap:2px;background:#0a111cf7;border-top:1px solid #967343;
- padding:5px 5px max(5px,env(safe-area-inset-bottom));box-shadow:0 -4px 13px #0509106b
+ gap:2px;background:#13110ff7;border-top:1px solid #967343;
+ padding:5px 5px max(5px,env(safe-area-inset-bottom));box-shadow:0 -4px 13px #0806046b
 }
-body:not(.battle-stable) #nav button{font-size:11px;flex:1;padding:3px 0;min-height:49px;border-color:transparent;background:#15202e}
-#nav .era-ready:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;background:#8ce4c2;border:1px solid #152432;border-radius:50%}
+body:not(.battle-stable) #nav button{font-size:11px;flex:1;padding:3px 0;min-height:49px;border-color:transparent;background:#25211c}
+#nav .era-ready:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;background:#8ce4c2;border:1px solid #30271e;border-radius:50%}
 body:not(.battle-stable) #app button:focus-visible, #nav button:focus-visible{outline:2px solid #a1e8e4;outline-offset:-3px}
 #app .era-hero{margin:0 0 7px;padding:7px 9px;border-top-color:#a6895a}
 .era-id{display:grid;grid-template-columns:46px minmax(0,1fr) auto 66px;align-items:center;gap:7px}
 #app .era-id h1{font-size:18px;text-align:left;overflow-wrap:anywhere;margin:0}
 .era-id small,.era-exp small{color:var(--pale);font-size:12px}
-.era-face{border:1px solid #b3925e;border-radius:50%;overflow:hidden;width:46px;height:46px;background:#0d1521}
+.era-face{border:1px solid #b3925e;border-radius:50%;overflow:hidden;width:46px;height:46px;background:#181613}
 .era-face :is(img,svg,.art){display:block;width:100%;height:100%;object-fit:cover}
-.era-metrics,.era-exp{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;color:#b5c5d5;flex-wrap:wrap}
-.era-metrics{border-top:1px solid #53647688;margin-top:5px;padding-top:5px}
+.era-metrics,.era-exp{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;color:#c8bba6;flex-wrap:wrap}
+.era-metrics{border-top:1px solid #7b684b88;margin-top:5px;padding-top:5px}
 .era-metrics b{color:#ffedc5;font-variant-numeric:tabular-nums}
 .era-exp{margin-top:4px}.era-exp .bar{flex:1;margin:0;min-width:40px;height:5px}
 .era-tabs,.era-tools,.era-menu-grid,.era-team,.era-audio{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:5px;margin:6px 0}
@@ -49,7 +49,7 @@ body:not(.battle-stable) #app button:focus-visible, #nav button:focus-visible{ou
 .era-team{grid-template-columns:repeat(auto-fit,minmax(28%,1fr))}
 .era-audio{grid-template-columns:94px minmax(0,1fr);align-items:center}
 .era-audio label{min-width:0}.era-audio input{width:100%;min-width:0}
-.era-fold{font-size:13px;color:var(--pale);border-top:1px solid #53637585;margin-top:5px}
+.era-fold{font-size:13px;color:var(--pale);border-top:1px solid #7b684b85;margin-top:5px}
 #app .era-fold summary{display:list-item;cursor:pointer;color:var(--accent);padding:12px 4px;line-height:20px;min-height:44px;font-weight:600;font-size:13px}
 #app .era-fold[open] summary{color:var(--mint)}
 body:not(.battle-stable) #app :is(.inv-tabs,.world-section-tabs){
@@ -59,42 +59,42 @@ body:not(.battle-stable) #app :is(.inv-tabs,.world-section-tabs){
 body:not(.battle-stable) #app .world-section-tabs:has([data-act="world:rifts"]){grid-template-columns:.94fr 1fr 1.42fr 1fr 1.08fr!important}
 #app .world-shortcuts{margin:4px 0;gap:5px}
 body:not(.battle-stable) #app .hunt-banner .era-map{
- background:linear-gradient(90deg,#090f19c9,transparent);display:flex;flex-direction:column;align-items:flex-start;
+ background:linear-gradient(90deg,#100d09c9,transparent);display:flex;flex-direction:column;align-items:flex-start;
  color:#f8da9c;position:relative;text-align:left;flex:1;min-width:0;border:0;box-shadow:none;padding:5px;gap:3px
 }
 #app .era-map b{font:700 18px Georgia,serif}#app .era-map .world-map-label{display:block;color:#ffdc94;padding:3px 6px;font-size:12px}
-#app .era-map small{color:#e4e6ed}
+#app .era-map small{color:#e8dfd1}
 #app .world-enemies{gap:4px}
 #app .world-target-actions button,#app .offline-launch button,#app .ui21-item-quick-actions button,#app .skill-quick-plus,#app .p24-tools :is(button,select),#app .inv-selects select,#app .inv-forge button{min-height:44px}
 #app .world-target .ui21-world-rewards>span{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 0}
-#app .ui21-paper-doll{background:radial-gradient(ellipse at 50% 70%,#4563768f,transparent 65%),#0c1421;border-radius:10px}
-#app .inv-statline>span,#app .ui21-skill-summary>div,#app .ui21-world-summary>span{background:#0b1522;border:0;border-radius:6px}
+#app .ui21-paper-doll{background:radial-gradient(ellipse at 50% 70%,#7060478f,transparent 65%),#161411;border-radius:10px}
+#app .inv-statline>span,#app .ui21-skill-summary>div,#app .ui21-world-summary>span{background:#1b1814;border:0;border-radius:6px}
 #app .inv-sheet .inv-compare-row :is(.inv-up,.inv-down){font-size:14px;font-weight:800}
 #app .inv-sheet .inv-up{color:#8cebbe}#app .inv-sheet .inv-down{color:#ff9a94}
 #app .forge-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #app [data-act^="sellGear:"],#app [data-act="reset"],#app [data-act^="salvage:"]{color:#ffb4a2;border-color:#965953}
 #app .era-summary{display:grid;grid-template-columns:1fr 1fr}
-#app .ui21-skill-group .skill-list-row,#app .pm-row{background:linear-gradient(90deg,#172e3c,#101b28);border:0;border-bottom:1px solid #435368;padding:5px;gap:6px}
+#app .ui21-skill-group .skill-list-row,#app .pm-row{background:linear-gradient(90deg,#302a23,#201c17);border:0;border-bottom:1px solid #67563f;padding:5px;gap:6px}
 #app .skill-name-open b{font-size:14px}
 #app .skill-quick-plus:not(:disabled){background:linear-gradient(#215247,#123430);border-color:#5bb69c;color:#bcffe0}
-#app .p24-profile{background:radial-gradient(circle at 18% 55%,#5f4a748c,transparent 47%),#101927;border:1px solid #715e44;border-radius:10px;padding:7px;margin:5px 0}
+#app .p24-profile{background:radial-gradient(circle at 18% 55%,#5f4a748c,transparent 47%),#211d18;border:1px solid #715e44;border-radius:10px;padding:7px;margin:5px 0}
 #app .p24-profile .p24-tier{font-size:13px}#app .p24-profile h2{overflow-wrap:anywhere}
 #app .p24-profile>div{min-width:0}
 #app .p24-tools{margin:6px 0}#app .p24-portrait{background:transparent}
 #app .p24-skill .era-fold summary{padding:9px 0}
 #app .petcard-bag-cell .card-quality-label{font-size:12px}
 #app .economy-goods{gap:6px}#app .economy-goods button{min-height:64px}
-#app .ui21-wallet{background:#0e1926;border:1px solid var(--rim);padding:7px}
+#app .ui21-wallet{background:#211d18;border:1px solid var(--rim);padding:7px}
 #app .ui21-settings-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#app .ui21-settings-world-grid button{color:#fbdb99;background:linear-gradient(110deg,#3b3131,#192737);border-color:#766447}
-#app .info-overlay[data-ui21-dialog="worldchat"] .world-chat-line{border:0;border-radius:0;border-bottom:1px solid #354759;padding:6px;background:#101b28}
-#app .info-overlay[data-ui21-dialog="worldchat"] .world-chat-self{background:#173340;border-left:3px solid #7ecabb}
+#app .ui21-settings-world-grid button{color:#fbdb99;background:linear-gradient(110deg,#3b3131,#27221c);border-color:#766447}
+#app .info-overlay[data-ui21-dialog="worldchat"] .world-chat-line{border:0;border-radius:0;border-bottom:1px solid #5b4b37;padding:6px;background:#201c17}
+#app .info-overlay[data-ui21-dialog="worldchat"] .world-chat-self{background:#303529;border-left:3px solid #7ecabb}
 #app .world-chat-form{grid-template-columns:minmax(0,1fr) 78px}#app .world-chat-line p{font-size:14px;line-height:1.42}
 #app .world-chat-form button{min-height:44px}
 #app .world-chat-line .world-chat-nick{min-height:36px;color:#f9d793}
-body.art-entry #app .race-entry{background:linear-gradient(160deg,#102131bd,#0a1422f5 65%);border-color:#ad8f62;margin-top:6px}
+body.art-entry #app .race-entry{background:linear-gradient(160deg,#241f19bd,#15120ff5 65%);border-color:#ad8f62;margin-top:6px}
 #app .race-entry .menu-emblem{width:82px;height:82px;margin:2px auto}
-#app .race-entry h1{font-size:24px}#app .race-card-body{border-radius:10px;background:#132130}
+#app .race-entry h1{font-size:24px}#app .race-card-body{border-radius:10px;background:#29241e}
 #app .race-card:has(:checked) .race-card-body{background:linear-gradient(#413249,#211e31);border-color:#ecc68d}
 @media(max-width:365px){
  .era-id{grid-template-columns:38px minmax(0,1fr) 28px 58px;gap:4px}

@@ -1,7 +1,7 @@
 name: New Era QA
 on:
   push:
-    branches: [dev/v028-new-era-ui]
+    branches: [dev/v028-new-era-ui, dev/v0281-obsidian]
     paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md', 'qa/v028-results.json']
 permissions:
   contents: read
