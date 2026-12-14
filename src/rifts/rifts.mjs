@@ -299,7 +299,7 @@ const Rifts = (() => {
     f.riftPulse+=8;
     if(q.aff.poison||q.boss&&f.riftPhase&&['curse','venom'].includes(q.phase)){
       const power=(q.aff.poison||0)+(q.boss&&f.riftPhase?22+8*f.riftPhase+(q.aff.boss||0)/3:0);
-      const dmg=damageHero(s,hit(s,q.atk*power/100,true,rng,false),true);
+      const dmg=damageHero(s,hit(s,q.atk*power/100,true,rng,false),true,false,'corruption');
       note(s,'Порча разлома: '+dmg+' урона');
       if(q.boss&&q.phase==='curse')s.mp=Math.max(0,s.mp-maxMp(s)*.05);
       if(s.hp<=0){lose(s,'Поражение');return true;}

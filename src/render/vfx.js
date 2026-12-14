@@ -1,19 +1,136 @@
-
-let vfxState=null,vfxFight=null,vfxNumbers=[],vfxFlashes=new Map();
+let vfxState=null,vfxFight=null;
 const vfxMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const vfxColors={auto:'#fff1d2',skill:'#c3a0ff',pet:'#ffad58',enemy:'#ff8585',heal:'#80edaa',shield:'#91d1ff',bleed:'#e8a2c6',word:'#c7cbd4',warn:'#ff9c6d',status:'#c4b0e8'};
-function vfxRemove(n){clearTimeout(n.timer);n.animation?.cancel();n.el.remove();vfxNumbers=vfxNumbers.filter(x=>x!==n);}
-function vfxClear(){document.body.classList.remove('v019-active');for(const n of [...vfxNumbers])vfxRemove(n);for(const a of vfxFlashes.values())a.cancel();vfxFlashes.clear();app.querySelectorAll('[data-vfx-shield],[data-vfx-warn]').forEach(x=>{x.removeAttribute('data-vfx-shield');x.removeAttribute('data-vfx-warn')});}
-function vfxVisible(){return !!(vfxEnabled&&s&&s.fight&&tab==='hunt'&&!document.hidden&&!infoStack.length&&!battlePaused());}
-function collectBattleVfx(){if(!vfxVisible()){const cleanup=vfxState||vfxFight||vfxNumbers.length||vfxFlashes.size;if(vfxState)G.vfxObserve(vfxState,false);vfxState=null;vfxFight=null;if(cleanup)vfxClear();return [];}if(vfxState!==s){if(vfxState)G.vfxObserve(vfxState,false);vfxState=s;G.vfxObserve(s,true);}if(vfxFight!==s.fight){vfxClear();vfxFight=s.fight;}return G.vfxDrain(s).filter(e=>e.fight===s.fight);}
-function vfxAnchor(target){return app.querySelector('[data-vfx="'+target+'"]');}
-function vfxPosition(){const rects=new Map();for(const n of vfxNumbers){const a=vfxAnchor(n.target);if(!a||!vfxVisible()){n.el.hidden=true;continue;}if(!rects.has(a))rects.set(a,a.getBoundingClientRect());const r=rects.get(a);n.el.hidden=r.bottom<0||r.top>innerHeight;const center=r.left+r.width*(n.target==='hero'?.66:.65);n.el.style.left=Math.round(Math.max(38,Math.min(innerWidth-38,center)))+'px';n.el.style.top=Math.round(r.top+10+n.slot*28)+'px';}}
-function vfxFlash(el,color,critical=false){if(!el?.animate)return;const frame=el.matches('.battle-portrait')?el.closest('.battle-side')?.querySelector('.battle-name'):el;if(!frame?.animate)return;vfxFlashes.get(frame)?.cancel();const reduced=vfxMotion.matches,alpha=critical?'dd':'99';const a=frame.animate([{outline:'2px solid '+color,outlineOffset:'-2px',boxShadow:'0 0 7px '+color+alpha},{outline:'2px solid transparent',outlineOffset:'-2px',boxShadow:'0 0 0 transparent'}],{duration:reduced?150:critical?340:240,easing:'ease-out'});vfxFlashes.set(frame,a);a.onfinish=()=>{if(vfxFlashes.get(frame)===a)vfxFlashes.delete(frame);};}
-const vfxPriority=n=>n.critical?4:n.kind==='word'||n.kind==='bleed'?1:2;
-function vfxNumber(target,value,kind,critical=false){const a=vfxAnchor(target);if(!a)return;const same=vfxNumbers.filter(x=>x.target===target);const candidate={kind,critical};const victimOf=xs=>xs.reduce((a,b)=>vfxPriority(b)<vfxPriority(a)?b:a);if(same.length>=3){const victim=victimOf(same);if(vfxPriority(candidate)<vfxPriority(victim))return;vfxRemove(victim);}if(vfxNumbers.length>=6){const victim=victimOf(vfxNumbers);if(vfxPriority(candidate)<vfxPriority(victim))return;vfxRemove(victim);}const slot=[0,1,2].find(i=>!vfxNumbers.some(x=>x.target===target&&x.slot===i));const el=document.createElement('span');el.className='vfx-float '+kind+(critical?' critical':'');el.textContent=value;el.setAttribute('aria-hidden','true');el.style.color=vfxColors[kind]||vfxColors.auto;document.body.append(el);const n={el,target,slot,kind,critical,animation:null,timer:null};vfxNumbers.push(n);vfxPosition();const reduced=vfxMotion.matches;if(el.animate){n.animation=el.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:'translate(-50%, 4px)'},{opacity:1,transform:'translate(-50%, -5px)',offset:.52},{opacity:0,transform:'translate(-50%, -19px)'}],{duration:reduced?280:critical?850:680,easing:'ease-out'});n.animation.onfinish=()=>vfxRemove(n);}n.timer=setTimeout(()=>vfxRemove(n),reduced?380:critical?950:780);}
-function vfxSkill(e,color){const key=e.source==='pet2'&&e.skillId==='petcast'?'echoSupport':e.skillId==='petcast'?'petcast':e.skillId==='potion'?'potion':e.skillId?'cast:'+e.skillId:null;if(key)vfxFlash(app.querySelector('[data-act="'+key+'"]'),color);}
-function vfxDamageKind(e){return ['pet','pet2'].includes(e.source)?'pet':e.source==='enemy'||e.target==='hero'?'enemy':e.skillId?'skill':'auto';}
-function paintBattleVfx(events){document.body.classList.toggle('v019-active',vfxVisible());if(!vfxVisible())return;const hero=vfxAnchor('hero'),enemy=vfxAnchor('enemy');hero?.toggleAttribute('data-vfx-shield',s.fight.shield>0);enemy?.toggleAttribute('data-vfx-warn',s.fight.telegraph>0);vfxPosition();for(const e of events){const target=e.target==='hero'?'hero':'enemy',el=vfxAnchor(target);let kind=null,value=null,flash=false,critical=false;switch(e.type){case 'hit':case 'bossImpact':kind=vfxDamageKind(e);critical=!!e.crit;if(e.amount>0){value='−'+Math.ceil(e.amount)+(critical?'!':'');flash=kind!=='pet';}break;case 'heal':kind='heal';if(e.amount>0){value='+'+Math.ceil(e.amount);flash=true;}break;case 'shield':kind='shield';if(e.amount>0)value='+'+Math.ceil(e.amount);flash=true;break;case 'absorb':kind='shield';value='Щит −'+Math.ceil(e.amount);flash=true;break;case 'bleed':kind='bleed';if(e.amount>0)value='−'+Math.ceil(e.amount);break;case 'miss':kind='word';value='Мимо';break;case 'dodge':kind='word';value='Уклон.';break;case 'bossWarn':kind='warn';flash=true;break;case 'bossInterrupt':kind='word';value='Сбито';break;case 'castStart':vfxSkill(e,vfxColors.skill);continue;case 'status':kind='status';flash=e.status!=='bleed';break;case 'skill':{const k=e.skillId,color=['pet','pet2'].includes(e.source)?vfxColors.pet:['ward','bastion','spiritward','sig_templar'].includes(k)?vfxColors.shield:['renewal','sig_wardenpet'].includes(k)?vfxColors.heal:vfxColors.skill;vfxSkill(e,color);continue;}default:continue;}if(flash)vfxFlash(el,critical?'#ffd27c':vfxColors[kind],critical);if(value)vfxNumber(target,value,kind,critical);if(e.skillId==='potion')vfxSkill(e,vfxColors.heal);}}
+const vfxNodes=new Map(),vfxReactions=new Map();
+const vfxAnchor=target=>app.querySelector('[data-vfx="'+target+'"]');
+const battleVisible=()=>!!(s?.fight&&tab==='hunt'&&!document.hidden&&!infoStack.length&&!battlePaused());
+const vfxVisible=()=>vfxEnabled&&battleVisible();
+function vfxClear(){
+ document.body.classList.remove('v019-active');
+ for(const n of vfxNodes.values())n.remove();
+ for(const a of vfxReactions.values())a.cancel();
+ vfxReactions.clear();
+}
+function collectBattleVfx(){
+ const prior=vfxFight;
+ const events=vfxState===s&&s?G.vfxDrain(s):[];
+ if(vfxState!==s&&vfxState)G.vfxObserve(vfxState,false);
+ if(prior!==s?.fight||!vfxVisible())vfxClear();
+ if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
+  const final=events.filter(e=>e.fight===prior);
+  vfxFarewell(final);
+ }
+ vfxState=battleVisible()&&(vfxEnabled||soundOn)?s:null;
+ if(vfxState)G.vfxObserve(s,true);
+ else if(s)G.vfxObserve(s,false);
+ vfxFight=vfxState?.fight||null;
+ return events.filter(e=>e.fight===vfxFight);
+}
+function vfxPosition(){
+ const bounds=new Map();
+ for(const n of vfxNodes.values()){
+  const {side,el,slot}=n;
+  if(side==='end')continue;
+  if(!bounds.has(side))bounds.set(side,vfxAnchor(side)?.closest('.echo-portraits')?.getBoundingClientRect());
+  const r=bounds.get(side);
+  if(!r){n.remove();continue;}
+  const pad=side==='hero'&&vfxAnchor('pet')?37:0;
+  const h=r.height<156?26:32;
+  const y=slot<0?r.top+4:r.bottom-h*(slot+1)-3;
+  el.hidden=y<0||y+h>innerHeight||slot>=0&&y<r.top+34;
+  el.style.width=Math.floor(r.width-pad-3)+'px';
+  el.style.left=Math.round(r.left+pad+1)+'px';
+  el.style.top=Math.round(y)+'px';
+ }
+}
+function vfxLabel(side,content,kind,priority,tag=false){
+ const key=side+(tag?'cast':'number');
+ const limit=tag?1:3;
+ const used=[...vfxNodes.values()].filter(n=>n.key===key);
+ if(used.length>=limit){
+  const victim=used.reduce((a,b)=>a.priority<=b.priority?a:b);
+  if(priority<victim.priority)return;
+  victim.remove();
+ }
+ const slot=tag?-1:[0,1,2].find(i=>!vfxNodes.has(key+i));
+ const el=document.createElement('span'),id=key+slot;
+ el.className='pulse-float '+kind;
+ el.setAttribute('aria-hidden','true');
+ if(tag)el.innerHTML=content;else el.textContent=content;
+ const duration=vfxMotion.matches?530:tag?1120:priority>=4?920:710;
+ const n={el,key,side,slot,priority,remove(){
+  clearTimeout(n.timer);el.remove();if(vfxNodes.get(id)===n)vfxNodes.delete(id);
+ }};
+ vfxNodes.set(id,n);document.body.append(el);
+ n.timer=setTimeout(n.remove,duration);
+ el.style.animationDuration=duration+'ms';
+}
+function pulseAbility(e){
+ const k=e.skillId,id=e.source==='pet2'?G.Echo.secondaryPet(s):e.source==='pet'?s.activePet:null;
+ if(e.source==='enemy')return [skillArt(k==='corruption'?'curse':'cleave'),k==='corruption'?'Порча разлома':'Тяжёлая атака'];
+ if(k&&Object.hasOwn(G.skills,k))return [skillArt(k),G.racialSkill(s,k).name];
+ if(!id)return null;
+ const species=G.petSpecies(s,id);
+ const special=k==='special',label=special?echoSpecialText(id):e.source==='pet2'?echoSupportedSkill(id):G.petRules[species].skill;
+ return [special?echoArt(G.Echo.petStyle(species),'special'):petArt(G.pets[species],'mini',species,s.pets[id].stage),'П'+(e.source==='pet2'?2:1)+' · '+label];
+}
+function pulseTag(e){
+ const pair=pulseAbility(e);if(!pair)return;
+ const [icon,label]=pair;
+ vfxLabel(e.source==='enemy'?'enemy':'hero',icon+'<b>'+esc(label)+'</b>','pulse-cast '+e.source,e.source==='enemy'?5:e.source==='hero'?4:e.skillId==='special'?3:2,true);
+}
+function pulseText(e){
+ const amount=Math.ceil(e.amount||0);
+ if(e.type==='miss')return ['Мимо','miss',1];
+ if(e.type==='dodge')return ['Уклонение','dodge',2];
+ if(e.type==='bossInterrupt')return ['Прервано','interrupt',6];
+ if(!amount)return;
+ if(e.type==='heal')return ['+'+amount,'heal',3];
+ if(e.type==='shield')return ['Щит +'+amount,'shield',3];
+ if(e.type==='absorb')return ['Щит '+amount,'absorb',3];
+ if(e.type==='bleed')return [amount,'periodic',1];
+ if(e.type==='hit'||e.type==='bossImpact'){
+  const type=e.source==='enemy'?'enemy':e.source.startsWith('pet')?'pet':e.skillId?'skill':'basic';
+  return [amount+(e.crit?'!':''),type+(e.crit?' critical':''),e.crit?5:e.skillId?3:2];
+ }
+}
+function pulseReact(el,kind,crit=false){
+ if(!el?.animate||vfxMotion.matches||!vfxEnabled)return;
+ const prior=vfxReactions.get(el);
+ if(prior?.priority> (crit?3:kind==='attack'?1:2))return;
+ prior?.cancel();
+ const dir=el.closest('.battle-enemy')?-1:1;
+ const x=kind==='heal'?0:dir*(kind==='attack'?3:crit?-6:-3);
+ const a=el.animate([{translate:'0px',filter:'brightness(1)'},{translate:x+'px',filter:kind==='heal'?'brightness(1.13) saturate(1.3)':crit?'brightness(1.27)':'brightness(1.1)',offset:.28},{translate:'0px',filter:'brightness(1)'}],{duration:crit?265:kind==='heal'?300:185,easing:'ease-out'});
+ a.priority=crit?3:kind==='attack'?1:2;
+ vfxReactions.set(el,a);
+ a.onfinish=()=>{if(vfxReactions.get(el)===a)vfxReactions.delete(el)};
+}
+function vfxFarewell(events){
+ const old=vfxAnchor('enemy'),r=old?.getBoundingClientRect();
+ if(!r||vfxMotion.matches||r.bottom<0||r.top>innerHeight)return;
+ const node=old.cloneNode(true);
+ node.removeAttribute('data-vfx');node.setAttribute('aria-hidden','true');node.className='pulse-farewell';
+ Object.assign(node.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ const final=events.findLast(e=>e.target==='enemy'&&e.amount);
+ const label=final&&pulseText(final);
+ if(label){const b=document.createElement('b');b.className='pulse-float '+label[1];b.textContent=label[0];node.append(b)}
+ document.body.append(node);
+ const remove=()=>{node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
+ vfxNodes.set('end',{el:node,remove,side:'end'});
+ setTimeout(remove,340);
+}
+function paintBattleVfx(events){
+ document.body.classList.toggle('v019-active',vfxVisible());
+ if(!vfxVisible())return;
+ for(const e of events){
+  const label=pulseText(e);
+  if(label)vfxLabel(e.target,...label);
+  if(['skill','bossWarn'].includes(e.type)||e.skillId==='corruption')pulseTag(e);
+  if(['hit','bossImpact','skill','miss','dodge'].includes(e.type))pulseReact(vfxAnchor(e.source),'attack');
+  if(['hit','bossImpact','bossInterrupt','heal','absorb'].includes(e.type))pulseReact(vfxAnchor(e.target),e.type,e.crit||e.type==='bossInterrupt');
+ }
+ vfxPosition();
+}
 function toggleVfx(){vfxEnabled=!vfxEnabled;try{localStorage.setItem('summoners-vfx-enabled-v0131',vfxEnabled?'1':'0')}catch{}vfxClear();render();}
 window.addEventListener('scroll',vfxPosition,{passive:true});window.addEventListener('resize',vfxPosition);vfxMotion.addEventListener('change',vfxClear);
 function pendingLootView(){const p=s.pendingLoot;if(!p)return s.echo.reserve?'<section class="panel loot-panel" role="status"><b>Добыча эпохи ждёт в резерве</b>'+btn('Открыть сумку','echoMode:relic')+'</section>':'';const g=G.gearFor(p.model),q=G.rarityOf(p.item,g);return `<section class="panel loot-panel" role="status"><h3>Ценная добыча в резерве</h3><div class="row">${gearArt(p.model,q)}<b style="color:${G.rarityColors[q]}">${esc(g.name)} · ${G.rarityNames[q]}</b></div><small>Предмет сохранён. Освободи ячейку, чтобы забрать его. Новые бои приостановлены.</small><div class="grid">${btn('Инвентарь','tab:inventory')}${btn('Забрать','claimPending',!!s.fight||s.owned.length>=G.ITEM_LIMIT)}</div></section>`;}

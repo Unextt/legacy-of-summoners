@@ -1581,6 +1581,23 @@ button.atlas-site{position:absolute;z-index:3;transform:translate(-50%,-50%);wid
 .world-region-direct .world-map-label svg{width:15px;height:15px;flex-shrink:0}
 .world-region-direct .world-region-main{min-height:44px}
 @media(max-width:350px){.world-region-direct .world-region-main>.world-map-label{padding:4px 5px;font-size:11px;gap:3px}.world-region-direct .world-map-label svg{width:13px;height:13px}}
+</style><style>.pulse-float,.pulse-farewell{position:fixed;z-index:24;pointer-events:none;user-select:none;text-align:center;overflow:hidden}
+.pulse-float{font:800 19px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff4d7;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:2.6px #160f14;text-shadow:0 2px 3px #10090d;animation:pulse-rise .72s ease-out both}
+.pulse-float.enemy{color:#ffa092}.pulse-float.skill{color:#c1ceff}.pulse-float.pet,.pulse-float.pet2{color:#ffd096}
+.pulse-float.heal{color:#9df2b3}.pulse-float.absorb,.pulse-float.shield{color:#91dfff;font-size:15px}
+.pulse-float.periodic{color:#f3aad2;font-size:16px}.pulse-float.miss{color:#ded9d1;font-size:15px}.pulse-float.dodge{color:#9de6ed;font-size:15px}
+.pulse-float.interrupt{color:#f7d693;font-size:17px}
+.pulse-float.critical{font-size:clamp(21px,6.6vw,26px);font-weight:950;color:#ffdc72;-webkit-text-stroke:3px #39150b;letter-spacing:-.6px;animation-name:pulse-crit}
+.pulse-cast{display:flex;align-items:center;gap:4px;padding:2px 3px;border-radius:5px;background:linear-gradient(90deg,#130e0de8,#171116bd);color:#fff1cf;font:600 11px/1.12 system-ui;white-space:normal;-webkit-text-stroke:0;animation-name:pulse-name}
+.pulse-cast b{flex:1;min-width:0;max-height:25px;overflow:hidden}
+.pulse-cast>*:first-child{width:24px!important;height:24px!important;flex:0 0 24px;object-fit:contain;border-radius:4px}
+.pulse-farewell{animation:pulse-out .33s ease-in both}.pulse-farewell img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.pulse-farewell .pulse-float{position:absolute;inset:auto 0 12%}
+@keyframes pulse-out{to{opacity:0;filter:saturate(.35)}}
+@keyframes pulse-name{0%,100%{opacity:0}12%,72%{opacity:1}}
+@keyframes pulse-rise{0%{opacity:0;translate:0 3px}14%,64%{opacity:1}100%{opacity:0;translate:0 -4px}}
+@keyframes pulse-crit{0%{opacity:.5;scale:.84}18%{scale:1.04}28%,65%{opacity:1;scale:1}100%{opacity:0;translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.pulse-float{animation:none}}
 </style></head><body><span aria-hidden="true" class="world-layer" data-src="assets/r11art/menu.webp" data-align="0"></span><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 const enemies=[
@@ -3088,9 +3105,9 @@ const Echo = (() => {
     if(!f||petQuality(s,id).rank!==3||![s.activePet,secondaryPet(s)].includes(id)||!proc(f,id+'special',18))return false;
     const style=petStyle(petSpecies(s,id)),scale=id===s.activePet?1:.6;
     const target=id===s.activePet?'pet':'pet2';
-    vfxEvent(s,f,'skill',{source:target,target});
+    vfxEvent(s,f,'skill',{source:target,target,skillId:'special'});
     if(style==='attack'){
-      damageEnemy(s,petAttack(s,id)*petPower(s)*.55*scale,false,rng,target);
+      damageEnemy(s,petAttack(s,id)*petPower(s)*.55*scale,false,rng,target,'special');
       if(!f.hp)win(s,rng);
     }else if(style==='heal'){
       const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.035*scale)));s.hp+=heal;
@@ -3104,9 +3121,9 @@ const Echo = (() => {
     rng=Rifts.random(s,rng);const f=s.fight;
     if(!id||!f||id!==secondaryPet(s)||!proc(f,'secondSkill',petRules[petSpecies(s,id)].cd+2))return false;
     const style=petStyle(petSpecies(s,id));
-    vfxEvent(s,f,'skill',{source:'pet2',target:'pet2'});
+    vfxEvent(s,f,'skill',{source:'pet2',target:'pet2',skillId:'support'});
     if(style==='attack'){
-      damageEnemy(s,petAttack(s,id)*petPower(s)*.75,false,rng,'pet2');if(!f.hp)win(s,rng);
+      damageEnemy(s,petAttack(s,id)*petPower(s)*.75,false,rng,'pet2','support');if(!f.hp)win(s,rng);
     }else if(style==='heal'){
       const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.06)));s.hp+=heal;
       if(heal)vfxEvent(s,f,'heal',{source:'pet2',target:'hero',amount:heal});
@@ -3422,7 +3439,7 @@ const Rifts = (() => {
     f.riftPulse+=8;
     if(q.aff.poison||q.boss&&f.riftPhase&&['curse','venom'].includes(q.phase)){
       const power=(q.aff.poison||0)+(q.boss&&f.riftPhase?22+8*f.riftPhase+(q.aff.boss||0)/3:0);
-      const dmg=damageHero(s,hit(s,q.atk*power/100,true,rng,false),true);
+      const dmg=damageHero(s,hit(s,q.atk*power/100,true,rng,false),true,false,'corruption');
       note(s,'Порча разлома: '+dmg+' урона');
       if(q.boss&&q.phase==='curse')s.mp=Math.max(0,s.mp-maxMp(s)*.05);
       if(s.hp<=0){lose(s,'Поражение');return true;}
@@ -4576,14 +4593,14 @@ const armor=magic?(q?.resist??r[2]):(q?.armor??r[1]);
 const total=Rifts.elementalRaw(s,raw+(magic?namedBonus(s,'magic')+stoneBonus(s,'magic'):0),magic);
 const n=Math.max(1,q?Math.floor(total*.12):1,Math.floor((total-armor)*(crit?stats(s).critMult:1)));
 return {n:Rifts.shieldDamage(s,n,magic),crit};}
-function damageEnemy(s,raw,magic,rng,source){const f=s.fight;if(!f)return 0;const own=!source&&!growthPetAction.has(s),id=source==='pet2'?Echo.secondaryPet(s):own?null:s.activePet;const enemy=enemies.find(e=>e.id===f.id);
+function damageEnemy(s,raw,magic,rng,source,skillId){const f=s.fight;if(!f)return 0;const own=!source&&!growthPetAction.has(s),id=source==='pet2'?Echo.secondaryPet(s):own?null:s.activePet;const enemy=enemies.find(e=>e.id===f.id);
 if(id&&id===s.activePet){
  const m=petMeta[petSpecies(s,id)];
  if(m?.when?.(s,f,enemy))raw*=1+m.bonus/100;
 }
 raw*=own?City.factor(s,magic?'magic':'physical')*(enemy.boss?City.factor(s,'boss'):1)*(s.run?City.factor(s,'dungeon'):1):City.factor(s,'pet');
-raw=Echo.raw(s,raw,magic,id,enemy);const {n,crit}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const before=f.hp;f.hp=Math.max(0,f.hp-n);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;return n+extra+signature;}
-function damageHero(s,raw,magic=false,ordinary=false){const f=s.fight;const z=f.racial;let factor=f.effects.weak>0?1-(z?.weakPct||.28):1;if(ordinary&&z?.mark>0){factor*=1-z.markPct;z.mark=0;z.markPct=0;}if(s.race==='wild'&&z?.poison>0&&f.effects.weak<=0)factor*=0.72;const effective=raw*factor;const late=(Rifts.rules(s)?.lv??enemies.find(e=>e.id===f.id).lv)>=16;let dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(effective)-(magic?stats(s).resist:def(s)));if(ordinary&&passiveEnabled()&&s.race==='dawn'&&s.hp/maxHp(s)<=.40&&raceState(f).passiveCd<=0){dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(dmg*(1-(RACE_CANDIDATE==='C'?.10:.08))));raceState(f).passiveCd=12;}if(ordinary)dmg=growthGuard(s,dmg,late?Math.ceil(effective*.12):1);if(ordinary&&f.huntWardLeft>0){const absorbed=Math.min(f.huntWard||0,Math.floor(dmg*.25));f.huntWard-=absorbed;dmg-=absorbed;}if(ordinary&&f.packWardLeft>0){const absorbed=Math.min(f.packWard||0,Math.floor(dmg*.12));f.packWard-=absorbed;dmg-=absorbed;}const beforeHp=s.hp,originalDamage=dmg;if(f.shield>0){const absorbed=Math.min(dmg,f.shield);f.shield-=absorbed;dmg-=absorbed;}if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);if(originalDamage>dmg)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:originalDamage-dmg});if(beforeHp>s.hp)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:beforeHp-s.hp,magic,crit:false});return dmg;}
+raw=Echo.raw(s,raw,magic,id,enemy);const {n,crit}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const before=f.hp;f.hp=Math.max(0,f.hp-n);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;return n+extra+signature;}
+function damageHero(s,raw,magic=false,ordinary=false,skillId=null){const f=s.fight;const z=f.racial;let factor=f.effects.weak>0?1-(z?.weakPct||.28):1;if(ordinary&&z?.mark>0){factor*=1-z.markPct;z.mark=0;z.markPct=0;}if(s.race==='wild'&&z?.poison>0&&f.effects.weak<=0)factor*=0.72;const effective=raw*factor;const late=(Rifts.rules(s)?.lv??enemies.find(e=>e.id===f.id).lv)>=16;let dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(effective)-(magic?stats(s).resist:def(s)));if(ordinary&&passiveEnabled()&&s.race==='dawn'&&s.hp/maxHp(s)<=.40&&raceState(f).passiveCd<=0){dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(dmg*(1-(RACE_CANDIDATE==='C'?.10:.08))));raceState(f).passiveCd=12;}if(ordinary)dmg=growthGuard(s,dmg,late?Math.ceil(effective*.12):1);if(ordinary&&f.huntWardLeft>0){const absorbed=Math.min(f.huntWard||0,Math.floor(dmg*.25));f.huntWard-=absorbed;dmg-=absorbed;}if(ordinary&&f.packWardLeft>0){const absorbed=Math.min(f.packWard||0,Math.floor(dmg*.12));f.packWard-=absorbed;dmg-=absorbed;}const beforeHp=s.hp,originalDamage=dmg;if(f.shield>0){const absorbed=Math.min(dmg,f.shield);f.shield-=absorbed;dmg-=absorbed;}if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);if(originalDamage>dmg)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:originalDamage-dmg});if(beforeHp>s.hp)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:beforeHp-s.hp,skillId,magic,crit:false});return dmg;}
 function defeat(s){if(Rifts.active(s)){Rifts.lose(s,'Поражение');return;}const opponent=enemies.find(e=>e.id===s.fight?.id);if(s.farm.enabled&&s.auto)s.farmReason='Поражение';s.run=null;s.auto=false;s.fight=null;s.hp=1;let loss=Math.floor(s.gold*.05);s.gold-=loss;note(s,`Поражение. Возвращение в лагерь. Потеря: ${loss} золота.`);if(opponent)heroReaction(s,'loss',opponent.name);}
 function resolve(s,k,rng){const f=s.fight,a=skills[k];if(Rifts.active(s))f.riftSkill=k;const pet=['huntcall'].includes(k)||a.effect==='petstrike';return vfxAction(s,f,{source:pet?'pet':'hero',skillId:k,speciesId:pet?petSpecies(s,s.activePet):null},()=>{identityBefore(s,k);const result=pet?growthAsPet(s,()=>resolveCore(s,k,rng)):resolveCore(s,k,rng);identityAfter(s,f,k);if(f.riftSkill)delete f.riftSkill;return result;},()=>true);}
 function resolveCore(s,k,rng){if(raceSlots.includes(k))return racialResolve(s,k,rng);const f=s.fight,lv=s.skill[k]+cardRank(s,k)*.25;let dmg=0;const a=skills[k];if(a.effect){const pow=a.power;switch(a.effect){case 'magic':case 'physical':case 'bleed':case 'control':case 'drain':dmg=damageEnemy(s,attack(s)*(pow+lv*.35),a.effect!=='physical'&&a.effect!=='bleed',rng);if(a.effect==='bleed'){if(petSpecies(s,s.activePet)==='mistlynx'){if(!f.effects.bleed)f.bleedNext=1;f.effects.bleed=Math.max(f.effects.bleed,5);}else{f.effects.bleed=5;f.bleedNext=1;}}if(a.effect==='control'){f.effects.stun=1.5;if(f.telegraph){f.telegraph=0;f.bossNext=7;markBattleCue(s,'interrupt','Тяжёлая атака прервана');note(s,'Тяжёлая атака прервана!');}}if(a.effect==='drain')s.hp=Math.min(maxHp(s),s.hp+Math.ceil(Rifts.heal(s,dmg*.5)));break;case 'shield':f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*(pow+.03*lv)));f.effects.ward=8;break;case 'heal':s.hp=Math.min(maxHp(s),s.hp+Math.ceil(growthOwnHeal(s,maxHp(s)*(pow+.025*lv))));break;case 'petstrike':dmg=damageEnemy(s,petAttack(s,s.activePet)*(pow+.35*lv)*petPower(s),false,rng);break;case 'bond':f.effects.bond=pow+lv;break;}}else switch(k){case 'bolt' :dmg=damageEnemy(s,attack(s)*(1.5+lv*.5),true,rng);break;case 'drain':dmg=damageEnemy(s,attack(s)*(1+lv*.3),true,rng);s.hp=Math.min(maxHp(s),s.hp+Math.min(Math.ceil(dmg*.65),s.lv>=50?Math.ceil(maxHp(s)*.28):Infinity));break;case 'curse':f.effects.weak=6+lv*.5;break;case 'ward':f.effects.ward=6;f.shield=Math.ceil(maxHp(s)*(.16+.04*lv));break;case 'arcane':dmg=damageEnemy(s,attack(s)*(2+lv*.55),true,rng);break;
@@ -6115,22 +6132,139 @@ function screenTemplate(el,html){
   return template;
 }
 function updateMarkup(el,html){const detailStates=detailSnapshot(el),windows=new Map([...el.querySelectorAll('[data-ui-window]')].map(w=>[w.getAttribute('data-ui-window'),{node:w,scroll:w.querySelector('.inv-sheet-body')?.scrollTop||0}])),focused=document.activeElement,focusWindow=focused?.closest('[data-ui-window]');const t=screenTemplate(el,html);for(let i=0;i<t.content.childNodes.length;i++){const n=t.content.childNodes[i],old=el.childNodes[i],key=n.nodeType===1?n.getAttribute('data-ui-window'):null;if(key){const prior=windows.get(key)?.node;if(prior?.parentNode===el&&prior!==old)el.insertBefore(prior,old||null);else if(!prior&&old?.nodeType===1&&old.hasAttribute('data-ui-window'))el.insertBefore(n.cloneNode(true),old);}else if(old?.nodeType===1&&old.hasAttribute('data-ui-window'))el.insertBefore(n.cloneNode(true),old);if(el.childNodes[i])syncNode(el.childNodes[i],n);else el.append(n.cloneNode(true));}while(el.childNodes.length>t.content.childNodes.length)el.lastChild.remove();for(const w of el.querySelectorAll('[data-ui-window]')){const prior=windows.get(w.getAttribute('data-ui-window')),body=w.querySelector('.inv-sheet-body');if(prior&&body&&body.scrollTop!==prior.scroll)body.scrollTop=prior.scroll;}if(focusWindow&&focused.isConnected&&document.activeElement!==focused)focused.focus({preventScroll:true});const nextStates=detailSnapshot(el);for(const d of el.querySelectorAll('details')){const k=detailIdentity(d),v=detailStates.get(k);if(typeof v==='boolean'&&nextStates.get(k)!==null&&d.open!==v)d.open=v;}}
-
-let vfxState=null,vfxFight=null,vfxNumbers=[],vfxFlashes=new Map();
+let vfxState=null,vfxFight=null;
 const vfxMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const vfxColors={auto:'#fff1d2',skill:'#c3a0ff',pet:'#ffad58',enemy:'#ff8585',heal:'#80edaa',shield:'#91d1ff',bleed:'#e8a2c6',word:'#c7cbd4',warn:'#ff9c6d',status:'#c4b0e8'};
-function vfxRemove(n){clearTimeout(n.timer);n.animation?.cancel();n.el.remove();vfxNumbers=vfxNumbers.filter(x=>x!==n);}
-function vfxClear(){document.body.classList.remove('v019-active');for(const n of [...vfxNumbers])vfxRemove(n);for(const a of vfxFlashes.values())a.cancel();vfxFlashes.clear();app.querySelectorAll('[data-vfx-shield],[data-vfx-warn]').forEach(x=>{x.removeAttribute('data-vfx-shield');x.removeAttribute('data-vfx-warn')});}
-function vfxVisible(){return !!(vfxEnabled&&s&&s.fight&&tab==='hunt'&&!document.hidden&&!infoStack.length&&!battlePaused());}
-function collectBattleVfx(){if(!vfxVisible()){const cleanup=vfxState||vfxFight||vfxNumbers.length||vfxFlashes.size;if(vfxState)G.vfxObserve(vfxState,false);vfxState=null;vfxFight=null;if(cleanup)vfxClear();return [];}if(vfxState!==s){if(vfxState)G.vfxObserve(vfxState,false);vfxState=s;G.vfxObserve(s,true);}if(vfxFight!==s.fight){vfxClear();vfxFight=s.fight;}return G.vfxDrain(s).filter(e=>e.fight===s.fight);}
-function vfxAnchor(target){return app.querySelector('[data-vfx="'+target+'"]');}
-function vfxPosition(){const rects=new Map();for(const n of vfxNumbers){const a=vfxAnchor(n.target);if(!a||!vfxVisible()){n.el.hidden=true;continue;}if(!rects.has(a))rects.set(a,a.getBoundingClientRect());const r=rects.get(a);n.el.hidden=r.bottom<0||r.top>innerHeight;const center=r.left+r.width*(n.target==='hero'?.66:.65);n.el.style.left=Math.round(Math.max(38,Math.min(innerWidth-38,center)))+'px';n.el.style.top=Math.round(r.top+10+n.slot*28)+'px';}}
-function vfxFlash(el,color,critical=false){if(!el?.animate)return;const frame=el.matches('.battle-portrait')?el.closest('.battle-side')?.querySelector('.battle-name'):el;if(!frame?.animate)return;vfxFlashes.get(frame)?.cancel();const reduced=vfxMotion.matches,alpha=critical?'dd':'99';const a=frame.animate([{outline:'2px solid '+color,outlineOffset:'-2px',boxShadow:'0 0 7px '+color+alpha},{outline:'2px solid transparent',outlineOffset:'-2px',boxShadow:'0 0 0 transparent'}],{duration:reduced?150:critical?340:240,easing:'ease-out'});vfxFlashes.set(frame,a);a.onfinish=()=>{if(vfxFlashes.get(frame)===a)vfxFlashes.delete(frame);};}
-const vfxPriority=n=>n.critical?4:n.kind==='word'||n.kind==='bleed'?1:2;
-function vfxNumber(target,value,kind,critical=false){const a=vfxAnchor(target);if(!a)return;const same=vfxNumbers.filter(x=>x.target===target);const candidate={kind,critical};const victimOf=xs=>xs.reduce((a,b)=>vfxPriority(b)<vfxPriority(a)?b:a);if(same.length>=3){const victim=victimOf(same);if(vfxPriority(candidate)<vfxPriority(victim))return;vfxRemove(victim);}if(vfxNumbers.length>=6){const victim=victimOf(vfxNumbers);if(vfxPriority(candidate)<vfxPriority(victim))return;vfxRemove(victim);}const slot=[0,1,2].find(i=>!vfxNumbers.some(x=>x.target===target&&x.slot===i));const el=document.createElement('span');el.className='vfx-float '+kind+(critical?' critical':'');el.textContent=value;el.setAttribute('aria-hidden','true');el.style.color=vfxColors[kind]||vfxColors.auto;document.body.append(el);const n={el,target,slot,kind,critical,animation:null,timer:null};vfxNumbers.push(n);vfxPosition();const reduced=vfxMotion.matches;if(el.animate){n.animation=el.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:'translate(-50%, 4px)'},{opacity:1,transform:'translate(-50%, -5px)',offset:.52},{opacity:0,transform:'translate(-50%, -19px)'}],{duration:reduced?280:critical?850:680,easing:'ease-out'});n.animation.onfinish=()=>vfxRemove(n);}n.timer=setTimeout(()=>vfxRemove(n),reduced?380:critical?950:780);}
-function vfxSkill(e,color){const key=e.source==='pet2'&&e.skillId==='petcast'?'echoSupport':e.skillId==='petcast'?'petcast':e.skillId==='potion'?'potion':e.skillId?'cast:'+e.skillId:null;if(key)vfxFlash(app.querySelector('[data-act="'+key+'"]'),color);}
-function vfxDamageKind(e){return ['pet','pet2'].includes(e.source)?'pet':e.source==='enemy'||e.target==='hero'?'enemy':e.skillId?'skill':'auto';}
-function paintBattleVfx(events){document.body.classList.toggle('v019-active',vfxVisible());if(!vfxVisible())return;const hero=vfxAnchor('hero'),enemy=vfxAnchor('enemy');hero?.toggleAttribute('data-vfx-shield',s.fight.shield>0);enemy?.toggleAttribute('data-vfx-warn',s.fight.telegraph>0);vfxPosition();for(const e of events){const target=e.target==='hero'?'hero':'enemy',el=vfxAnchor(target);let kind=null,value=null,flash=false,critical=false;switch(e.type){case 'hit':case 'bossImpact':kind=vfxDamageKind(e);critical=!!e.crit;if(e.amount>0){value='−'+Math.ceil(e.amount)+(critical?'!':'');flash=kind!=='pet';}break;case 'heal':kind='heal';if(e.amount>0){value='+'+Math.ceil(e.amount);flash=true;}break;case 'shield':kind='shield';if(e.amount>0)value='+'+Math.ceil(e.amount);flash=true;break;case 'absorb':kind='shield';value='Щит −'+Math.ceil(e.amount);flash=true;break;case 'bleed':kind='bleed';if(e.amount>0)value='−'+Math.ceil(e.amount);break;case 'miss':kind='word';value='Мимо';break;case 'dodge':kind='word';value='Уклон.';break;case 'bossWarn':kind='warn';flash=true;break;case 'bossInterrupt':kind='word';value='Сбито';break;case 'castStart':vfxSkill(e,vfxColors.skill);continue;case 'status':kind='status';flash=e.status!=='bleed';break;case 'skill':{const k=e.skillId,color=['pet','pet2'].includes(e.source)?vfxColors.pet:['ward','bastion','spiritward','sig_templar'].includes(k)?vfxColors.shield:['renewal','sig_wardenpet'].includes(k)?vfxColors.heal:vfxColors.skill;vfxSkill(e,color);continue;}default:continue;}if(flash)vfxFlash(el,critical?'#ffd27c':vfxColors[kind],critical);if(value)vfxNumber(target,value,kind,critical);if(e.skillId==='potion')vfxSkill(e,vfxColors.heal);}}
+const vfxNodes=new Map(),vfxReactions=new Map();
+const vfxAnchor=target=>app.querySelector('[data-vfx="'+target+'"]');
+const battleVisible=()=>!!(s?.fight&&tab==='hunt'&&!document.hidden&&!infoStack.length&&!battlePaused());
+const vfxVisible=()=>vfxEnabled&&battleVisible();
+function vfxClear(){
+ document.body.classList.remove('v019-active');
+ for(const n of vfxNodes.values())n.remove();
+ for(const a of vfxReactions.values())a.cancel();
+ vfxReactions.clear();
+}
+function collectBattleVfx(){
+ const prior=vfxFight;
+ const events=vfxState===s&&s?G.vfxDrain(s):[];
+ if(vfxState!==s&&vfxState)G.vfxObserve(vfxState,false);
+ if(prior!==s?.fight||!vfxVisible())vfxClear();
+ if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
+  const final=events.filter(e=>e.fight===prior);
+  vfxFarewell(final);
+ }
+ vfxState=battleVisible()&&(vfxEnabled||soundOn)?s:null;
+ if(vfxState)G.vfxObserve(s,true);
+ else if(s)G.vfxObserve(s,false);
+ vfxFight=vfxState?.fight||null;
+ return events.filter(e=>e.fight===vfxFight);
+}
+function vfxPosition(){
+ const bounds=new Map();
+ for(const n of vfxNodes.values()){
+  const {side,el,slot}=n;
+  if(side==='end')continue;
+  if(!bounds.has(side))bounds.set(side,vfxAnchor(side)?.closest('.echo-portraits')?.getBoundingClientRect());
+  const r=bounds.get(side);
+  if(!r){n.remove();continue;}
+  const pad=side==='hero'&&vfxAnchor('pet')?37:0;
+  const h=r.height<156?26:32;
+  const y=slot<0?r.top+4:r.bottom-h*(slot+1)-3;
+  el.hidden=y<0||y+h>innerHeight||slot>=0&&y<r.top+34;
+  el.style.width=Math.floor(r.width-pad-3)+'px';
+  el.style.left=Math.round(r.left+pad+1)+'px';
+  el.style.top=Math.round(y)+'px';
+ }
+}
+function vfxLabel(side,content,kind,priority,tag=false){
+ const key=side+(tag?'cast':'number');
+ const limit=tag?1:3;
+ const used=[...vfxNodes.values()].filter(n=>n.key===key);
+ if(used.length>=limit){
+  const victim=used.reduce((a,b)=>a.priority<=b.priority?a:b);
+  if(priority<victim.priority)return;
+  victim.remove();
+ }
+ const slot=tag?-1:[0,1,2].find(i=>!vfxNodes.has(key+i));
+ const el=document.createElement('span'),id=key+slot;
+ el.className='pulse-float '+kind;
+ el.setAttribute('aria-hidden','true');
+ if(tag)el.innerHTML=content;else el.textContent=content;
+ const duration=vfxMotion.matches?530:tag?1120:priority>=4?920:710;
+ const n={el,key,side,slot,priority,remove(){
+  clearTimeout(n.timer);el.remove();if(vfxNodes.get(id)===n)vfxNodes.delete(id);
+ }};
+ vfxNodes.set(id,n);document.body.append(el);
+ n.timer=setTimeout(n.remove,duration);
+ el.style.animationDuration=duration+'ms';
+}
+function pulseAbility(e){
+ const k=e.skillId,id=e.source==='pet2'?G.Echo.secondaryPet(s):e.source==='pet'?s.activePet:null;
+ if(e.source==='enemy')return [skillArt(k==='corruption'?'curse':'cleave'),k==='corruption'?'Порча разлома':'Тяжёлая атака'];
+ if(k&&Object.hasOwn(G.skills,k))return [skillArt(k),G.racialSkill(s,k).name];
+ if(!id)return null;
+ const species=G.petSpecies(s,id);
+ const special=k==='special',label=special?echoSpecialText(id):e.source==='pet2'?echoSupportedSkill(id):G.petRules[species].skill;
+ return [special?echoArt(G.Echo.petStyle(species),'special'):petArt(G.pets[species],'mini',species,s.pets[id].stage),'П'+(e.source==='pet2'?2:1)+' · '+label];
+}
+function pulseTag(e){
+ const pair=pulseAbility(e);if(!pair)return;
+ const [icon,label]=pair;
+ vfxLabel(e.source==='enemy'?'enemy':'hero',icon+'<b>'+esc(label)+'</b>','pulse-cast '+e.source,e.source==='enemy'?5:e.source==='hero'?4:e.skillId==='special'?3:2,true);
+}
+function pulseText(e){
+ const amount=Math.ceil(e.amount||0);
+ if(e.type==='miss')return ['Мимо','miss',1];
+ if(e.type==='dodge')return ['Уклонение','dodge',2];
+ if(e.type==='bossInterrupt')return ['Прервано','interrupt',6];
+ if(!amount)return;
+ if(e.type==='heal')return ['+'+amount,'heal',3];
+ if(e.type==='shield')return ['Щит +'+amount,'shield',3];
+ if(e.type==='absorb')return ['Щит '+amount,'absorb',3];
+ if(e.type==='bleed')return [amount,'periodic',1];
+ if(e.type==='hit'||e.type==='bossImpact'){
+  const type=e.source==='enemy'?'enemy':e.source.startsWith('pet')?'pet':e.skillId?'skill':'basic';
+  return [amount+(e.crit?'!':''),type+(e.crit?' critical':''),e.crit?5:e.skillId?3:2];
+ }
+}
+function pulseReact(el,kind,crit=false){
+ if(!el?.animate||vfxMotion.matches||!vfxEnabled)return;
+ const prior=vfxReactions.get(el);
+ if(prior?.priority> (crit?3:kind==='attack'?1:2))return;
+ prior?.cancel();
+ const dir=el.closest('.battle-enemy')?-1:1;
+ const x=kind==='heal'?0:dir*(kind==='attack'?3:crit?-6:-3);
+ const a=el.animate([{translate:'0px',filter:'brightness(1)'},{translate:x+'px',filter:kind==='heal'?'brightness(1.13) saturate(1.3)':crit?'brightness(1.27)':'brightness(1.1)',offset:.28},{translate:'0px',filter:'brightness(1)'}],{duration:crit?265:kind==='heal'?300:185,easing:'ease-out'});
+ a.priority=crit?3:kind==='attack'?1:2;
+ vfxReactions.set(el,a);
+ a.onfinish=()=>{if(vfxReactions.get(el)===a)vfxReactions.delete(el)};
+}
+function vfxFarewell(events){
+ const old=vfxAnchor('enemy'),r=old?.getBoundingClientRect();
+ if(!r||vfxMotion.matches||r.bottom<0||r.top>innerHeight)return;
+ const node=old.cloneNode(true);
+ node.removeAttribute('data-vfx');node.setAttribute('aria-hidden','true');node.className='pulse-farewell';
+ Object.assign(node.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ const final=events.findLast(e=>e.target==='enemy'&&e.amount);
+ const label=final&&pulseText(final);
+ if(label){const b=document.createElement('b');b.className='pulse-float '+label[1];b.textContent=label[0];node.append(b)}
+ document.body.append(node);
+ const remove=()=>{node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
+ vfxNodes.set('end',{el:node,remove,side:'end'});
+ setTimeout(remove,340);
+}
+function paintBattleVfx(events){
+ document.body.classList.toggle('v019-active',vfxVisible());
+ if(!vfxVisible())return;
+ for(const e of events){
+  const label=pulseText(e);
+  if(label)vfxLabel(e.target,...label);
+  if(['skill','bossWarn'].includes(e.type)||e.skillId==='corruption')pulseTag(e);
+  if(['hit','bossImpact','skill','miss','dodge'].includes(e.type))pulseReact(vfxAnchor(e.source),'attack');
+  if(['hit','bossImpact','bossInterrupt','heal','absorb'].includes(e.type))pulseReact(vfxAnchor(e.target),e.type,e.crit||e.type==='bossInterrupt');
+ }
+ vfxPosition();
+}
 function toggleVfx(){vfxEnabled=!vfxEnabled;try{localStorage.setItem('summoners-vfx-enabled-v0131',vfxEnabled?'1':'0')}catch{}vfxClear();render();}
 window.addEventListener('scroll',vfxPosition,{passive:true});window.addEventListener('resize',vfxPosition);vfxMotion.addEventListener('change',vfxClear);
 function pendingLootView(){const p=s.pendingLoot;if(!p)return s.echo.reserve?'<section class="panel loot-panel" role="status"><b>Добыча эпохи ждёт в резерве</b>'+btn('Открыть сумку','echoMode:relic')+'</section>':'';const g=G.gearFor(p.model),q=G.rarityOf(p.item,g);return `<section class="panel loot-panel" role="status"><h3>Ценная добыча в резерве</h3><div class="row">${gearArt(p.model,q)}<b style="color:${G.rarityColors[q]}">${esc(g.name)} · ${G.rarityNames[q]}</b></div><small>Предмет сохранён. Освободи ячейку, чтобы забрать его. Новые бои приостановлены.</small><div class="grid">${btn('Инвентарь','tab:inventory')}${btn('Забрать','claimPending',!!s.fight||s.owned.length>=G.ITEM_LIMIT)}</div></section>`;}

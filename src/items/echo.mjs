@@ -345,9 +345,9 @@ const Echo = (() => {
     if(!f||petQuality(s,id).rank!==3||![s.activePet,secondaryPet(s)].includes(id)||!proc(f,id+'special',18))return false;
     const style=petStyle(petSpecies(s,id)),scale=id===s.activePet?1:.6;
     const target=id===s.activePet?'pet':'pet2';
-    vfxEvent(s,f,'skill',{source:target,target});
+    vfxEvent(s,f,'skill',{source:target,target,skillId:'special'});
     if(style==='attack'){
-      damageEnemy(s,petAttack(s,id)*petPower(s)*.55*scale,false,rng,target);
+      damageEnemy(s,petAttack(s,id)*petPower(s)*.55*scale,false,rng,target,'special');
       if(!f.hp)win(s,rng);
     }else if(style==='heal'){
       const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.035*scale)));s.hp+=heal;
@@ -361,9 +361,9 @@ const Echo = (() => {
     rng=Rifts.random(s,rng);const f=s.fight;
     if(!id||!f||id!==secondaryPet(s)||!proc(f,'secondSkill',petRules[petSpecies(s,id)].cd+2))return false;
     const style=petStyle(petSpecies(s,id));
-    vfxEvent(s,f,'skill',{source:'pet2',target:'pet2'});
+    vfxEvent(s,f,'skill',{source:'pet2',target:'pet2',skillId:'support'});
     if(style==='attack'){
-      damageEnemy(s,petAttack(s,id)*petPower(s)*.75,false,rng,'pet2');if(!f.hp)win(s,rng);
+      damageEnemy(s,petAttack(s,id)*petPower(s)*.75,false,rng,'pet2','support');if(!f.hp)win(s,rng);
     }else if(style==='heal'){
       const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.06)));s.hp+=heal;
       if(heal)vfxEvent(s,f,'heal',{source:'pet2',target:'hero',amount:heal});
