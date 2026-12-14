@@ -1,0 +1,4580 @@
+{
+  "base": "872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+  "tested": "892ead4870f58ae556d8887650cbaa462b17ebe1",
+  "branch": "dev/v028-new-era-ui",
+  "files": [
+    ".github/workflows/v028.yml",
+    "AGENTS.md",
+    "docs/DEV_CHECKPOINT.md",
+    "index.html",
+    "manifest.webmanifest",
+    "package-lock.json",
+    "package.json",
+    "pwa.js",
+    "qa/plan.cjs",
+    "qa/rebirth/catalog.cjs",
+    "qa/run.cjs",
+    "qa/v018-rifts.cjs",
+    "qa/v026-upgrade.cjs",
+    "qa/v028-compare.py",
+    "qa/v028-integrity.cjs",
+    "qa/v028-mobile.cjs",
+    "qa/v028-preview.py",
+    "qa/v028-touch.cjs",
+    "src/order.json",
+    "src/shell.html",
+    "src/styles/era.css",
+    "src/ui/actions.js",
+    "src/ui/boss.js",
+    "src/ui/combat.js",
+    "src/ui/echo.js",
+    "src/ui/era.js",
+    "src/ui/header.js",
+    "src/ui/help.js",
+    "src/ui/hunt.js",
+    "src/ui/inventory.js",
+    "src/ui/map.js",
+    "src/ui/pets.js",
+    "src/ui/render.js",
+    "src/ui/skills.js",
+    "src/ui/social.js",
+    "src/ui/trade.js",
+    "summoners-v010c-demo.html",
+    "sw.js",
+    "tools/package.mjs"
+  ],
+  "kernel": {
+    "sha256": "8afed144bca3937e07f7c3737cc5088fb82695dab037a77966736118327cf82d",
+    "bytes": 446394
+  },
+  "cache": {
+    "count": 895,
+    "before": 62988920,
+    "after": 63006729,
+    "changed": [
+      {
+        "path": "index.html",
+        "sha256": "24e8aa415411bb15554cae3e6dfc4f951635613a2f308dd20d52f9688fb9161c",
+        "bytes": 7578
+      },
+      {
+        "path": "manifest.webmanifest",
+        "sha256": "888ebffff204b4ea9f6df43eb8d7ca740ebfc00074432becf89892b15b740d78",
+        "bytes": 579
+      },
+      {
+        "path": "pwa.js",
+        "sha256": "c94976471dc7581bd2b9fdeedd5d252f38189e6a1884de477729cebcf4eca706",
+        "bytes": 4357
+      },
+      {
+        "path": "summoners-v010c-demo.html",
+        "sha256": "17a7b48e23899f0b1a46a53a9b74d2be22018a2e3cfa0b3eefc9071e7b4faf5c",
+        "bytes": 1448156
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": 49266075945,
+      "sha": "872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+      "status": "completed",
+      "result": "success",
+      "elapsed": 111,
+      "jobs": [
+        {
+          "id": 151572032883,
+          "name": "browser (webkit)",
+          "result": "success",
+          "seconds": 106
+        },
+        {
+          "id": 151572033464,
+          "name": "browser (chromium)",
+          "result": "success",
+          "seconds": 84
+        },
+        {
+          "id": 151572033564,
+          "name": "simulation",
+          "result": "success",
+          "seconds": 87
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16740298599,
+          "name": "v027-isolated-pwa",
+          "expires": "2026-12-21T10:34:21Z"
+        },
+        {
+          "id": 16740099294,
+          "name": "v027-webkit",
+          "expires": "2026-12-21T10:34:41Z"
+        },
+        {
+          "id": 16739772995,
+          "name": "v027-chromium",
+          "expires": "2026-12-21T10:34:17Z"
+        }
+      ],
+      "steps": {
+        "browser (webkit)": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            4
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            1
+          ],
+          [
+            "Run set -eu",
+            "success",
+            95
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            1
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "browser (chromium)": [
+          [
+            "Set up job",
+            "success",
+            2
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            7
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            4
+          ],
+          [
+            "Run set -eu",
+            "success",
+            64
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            3
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "simulation": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            3
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            1
+          ],
+          [
+            "Run set -eu",
+            "success",
+            77
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            3
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49282350595,
+      "sha": "b01967a9fdf43cf07777462b28f0d3695c5ebebb",
+      "status": "completed",
+      "result": "success",
+      "elapsed": 22,
+      "jobs": [
+        {
+          "id": 151628144519,
+          "name": "fast",
+          "result": "success",
+          "seconds": 18,
+          "tests": "2865",
+          "timings": [
+            {
+              "task": "git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+              "ms": 249
+            },
+            {
+              "task": "git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render",
+              "ms": 6
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/plan.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/rebirth/catalog.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/run.cjs",
+              "ms": 25
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v018-rifts.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v026-upgrade.cjs",
+              "ms": 22
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-integrity.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-mobile.cjs",
+              "ms": 22
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-touch.cjs",
+              "ms": 27
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check tools/package.mjs",
+              "ms": 23
+            },
+            {
+              "task": "npm run check",
+              "ms": 619
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-integrity.cjs",
+              "ms": 50
+            },
+            {
+              "task": "npm run catalog",
+              "ms": 665
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/rebirth/storage.mjs",
+              "ms": 1060
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16748094305,
+          "name": "v028-fast",
+          "expires": "2026-12-28T12:06:52Z"
+        }
+      ],
+      "steps": {
+        "fast": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            4
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Locate last qualified ancestor",
+            "success",
+            0
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" fast",
+            "success",
+            3
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49282583438,
+      "sha": "66d296e01e84f8f62687ccb0baa7e7ea73f03dff",
+      "status": "completed",
+      "result": "success",
+      "elapsed": 108,
+      "jobs": [
+        {
+          "id": 151628947304,
+          "name": "fast",
+          "result": "success",
+          "seconds": 17,
+          "tests": "2695",
+          "timings": [
+            {
+              "task": "git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+              "ms": 282
+            },
+            {
+              "task": "git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render",
+              "ms": 6
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/plan.cjs",
+              "ms": 24
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/rebirth/catalog.cjs",
+              "ms": 21
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/run.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v018-rifts.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v026-upgrade.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-integrity.cjs",
+              "ms": 21
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-mobile.cjs",
+              "ms": 25
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-touch.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check tools/package.mjs",
+              "ms": 23
+            },
+            {
+              "task": "npm run check",
+              "ms": 653
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-integrity.cjs",
+              "ms": 53
+            },
+            {
+              "task": "npm run catalog",
+              "ms": 639
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/rebirth/storage.mjs",
+              "ms": 852
+            }
+          ]
+        },
+        {
+          "id": 151629139164,
+          "name": "simulation",
+          "result": "success",
+          "seconds": 84,
+          "tests": "57423",
+          "timings": [
+            {
+              "task": "npm run build",
+              "ms": 506
+            },
+            {
+              "task": "git diff --exit-code -- summoners-v010c-demo.html sw.js",
+              "ms": 209
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v0271-inventory.mjs",
+              "ms": 1165
+            },
+            {
+              "task": "npm run test",
+              "ms": 55542
+            }
+          ]
+        },
+        {
+          "id": 151629139205,
+          "name": "mobile (chromium)",
+          "result": "success",
+          "seconds": 75,
+          "tests": "53557",
+          "timings": [
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-mobile.cjs chromium targeted",
+              "ms": 6833
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-touch.cjs chromium",
+              "ms": 12738
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v027-browser.cjs chromium",
+              "ms": 15771
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v026-upgrade.cjs chromium --era",
+              "ms": 18213
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16750070271,
+          "name": "v028-fast",
+          "expires": "2026-12-28T12:08:13Z"
+        },
+        {
+          "id": 16748897819,
+          "name": "v028-core",
+          "expires": "2026-12-28T12:09:38Z"
+        },
+        {
+          "id": 16748094693,
+          "name": "v028-chromium",
+          "expires": "2026-12-28T12:09:27Z"
+        }
+      ],
+      "steps": {
+        "fast": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            3
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            2
+          ],
+          [
+            "Locate last qualified ancestor",
+            "success",
+            1
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            2
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" fast",
+            "success",
+            3
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "simulation": [
+          [
+            "Set up job",
+            "success",
+            2
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            7
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            8
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            4
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" core",
+            "success",
+            57
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "skipped",
+            0
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "mobile (chromium)": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            4
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            1
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run actions/cache@v4",
+            "success",
+            0
+          ],
+          [
+            "Prepare browser",
+            "success",
+            5
+          ],
+          [
+            "Browser acceptance",
+            "success",
+            53
+          ],
+          [
+            "Prepare visual evidence",
+            "skipped",
+            0
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/cache@v4",
+            "success",
+            3
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49282986855,
+      "sha": "3255c0f02672253e07215c246ee6ac4a5f038049",
+      "status": "completed",
+      "result": "success",
+      "elapsed": 92,
+      "jobs": [
+        {
+          "id": 151630331246,
+          "name": "fast",
+          "result": "success",
+          "seconds": 31,
+          "tests": "2045",
+          "timings": [
+            {
+              "task": "git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+              "ms": 215
+            },
+            {
+              "task": "git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render",
+              "ms": 5
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/plan.cjs",
+              "ms": 21
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/run.cjs",
+              "ms": 17
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-mobile.cjs",
+              "ms": 17
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-touch.cjs",
+              "ms": 19
+            },
+            {
+              "task": "npm run check",
+              "ms": 518
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-integrity.cjs",
+              "ms": 44
+            },
+            {
+              "task": "npm run catalog",
+              "ms": 491
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/rebirth/storage.mjs",
+              "ms": 693
+            }
+          ]
+        },
+        {
+          "id": 151630681924,
+          "name": "mobile (chromium)",
+          "result": "success",
+          "seconds": 52,
+          "tests": "18425",
+          "timings": [
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-mobile.cjs chromium targeted",
+              "ms": 4926
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-touch.cjs chromium",
+              "ms": 13498
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16750500188,
+          "name": "v028-chromium",
+          "expires": "2026-12-28T12:11:37Z"
+        },
+        {
+          "id": 16750030755,
+          "name": "v028-fast",
+          "expires": "2026-12-28T12:10:43Z"
+        }
+      ],
+      "steps": {
+        "fast": [
+          [
+            "Set up job",
+            "success",
+            2
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            8
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            7
+          ],
+          [
+            "Locate last qualified ancestor",
+            "success",
+            4
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            2
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" fast",
+            "success",
+            3
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            1
+          ]
+        ],
+        "mobile (chromium)": [
+          [
+            "Set up job",
+            "success",
+            4
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            6
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            7
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run actions/cache@v4",
+            "success",
+            4
+          ],
+          [
+            "Prepare browser",
+            "success",
+            4
+          ],
+          [
+            "Browser acceptance",
+            "success",
+            18
+          ],
+          [
+            "Prepare visual evidence",
+            "skipped",
+            0
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/cache@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49283310764,
+      "sha": "9b549da46bfd1d6a85ee49d5925e682786b88a13",
+      "status": "completed",
+      "result": "success",
+      "elapsed": 264,
+      "jobs": [
+        {
+          "id": 151631425480,
+          "name": "fast",
+          "result": "success",
+          "seconds": 21,
+          "tests": "2683",
+          "timings": [
+            {
+              "task": "git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+              "ms": 249
+            },
+            {
+              "task": "git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render",
+              "ms": 6
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/plan.cjs",
+              "ms": 22
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/rebirth/catalog.cjs",
+              "ms": 22
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/run.cjs",
+              "ms": 22
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v018-rifts.cjs",
+              "ms": 23
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v026-upgrade.cjs",
+              "ms": 20
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-integrity.cjs",
+              "ms": 21
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-mobile.cjs",
+              "ms": 22
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-touch.cjs",
+              "ms": 21
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check tools/package.mjs",
+              "ms": 21
+            },
+            {
+              "task": "npm run check",
+              "ms": 593
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-integrity.cjs",
+              "ms": 53
+            },
+            {
+              "task": "npm run catalog",
+              "ms": 659
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/rebirth/storage.mjs",
+              "ms": 925
+            }
+          ]
+        },
+        {
+          "id": 151631693880,
+          "name": "simulation",
+          "result": "success",
+          "seconds": 113,
+          "tests": "92558",
+          "timings": [
+            {
+              "task": "npm run build",
+              "ms": 790
+            },
+            {
+              "task": "git diff --exit-code -- summoners-v010c-demo.html sw.js",
+              "ms": 292
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v0271-inventory.mjs",
+              "ms": 1976
+            },
+            {
+              "task": "npm run test",
+              "ms": 89498
+            }
+          ]
+        },
+        {
+          "id": 151631693995,
+          "name": "mobile (chromium)",
+          "result": "success",
+          "seconds": 106,
+          "tests": "62378",
+          "timings": [
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-mobile.cjs chromium",
+              "ms": 24844
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-touch.cjs chromium",
+              "ms": 13355
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v027-browser.cjs chromium",
+              "ms": 12740
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v026-upgrade.cjs chromium --era",
+              "ms": 11439
+            }
+          ]
+        },
+        {
+          "id": 151631694031,
+          "name": "mobile (webkit)",
+          "result": "success",
+          "seconds": 234,
+          "tests": "148985",
+          "timings": [
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-mobile.cjs webkit",
+              "ms": 67882
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-touch.cjs webkit",
+              "ms": 50144
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v027-browser.cjs webkit",
+              "ms": 23362
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v026-upgrade.cjs webkit --era",
+              "ms": 7597
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16750240447,
+          "name": "v028-fast",
+          "expires": "2026-12-28T12:12:22Z"
+        },
+        {
+          "id": 16749896458,
+          "name": "v028-offline",
+          "expires": "2026-12-28T12:14:15Z"
+        },
+        {
+          "id": 16749866767,
+          "name": "v028-webkit",
+          "expires": "2026-12-28T12:16:13Z"
+        },
+        {
+          "id": 16749836668,
+          "name": "v028-core",
+          "expires": "2026-12-28T12:14:14Z"
+        },
+        {
+          "id": 16749826503,
+          "name": "v028-chromium",
+          "expires": "2026-12-28T12:14:11Z"
+        }
+      ],
+      "steps": {
+        "fast": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            3
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            6
+          ],
+          [
+            "Locate last qualified ancestor",
+            "success",
+            0
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" fast",
+            "success",
+            3
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "simulation": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            4
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            2
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" core",
+            "success",
+            93
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            3
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "mobile (chromium)": [
+          [
+            "Set up job",
+            "success",
+            3
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            7
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            6
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run actions/cache@v4",
+            "success",
+            1
+          ],
+          [
+            "Prepare browser",
+            "success",
+            4
+          ],
+          [
+            "Browser acceptance",
+            "success",
+            63
+          ],
+          [
+            "Prepare visual evidence",
+            "success",
+            15
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/cache@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "mobile (webkit)": [
+          [
+            "Set up job",
+            "success",
+            3
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            6
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            6
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run actions/cache@v4",
+            "success",
+            0
+          ],
+          [
+            "Prepare browser",
+            "success",
+            44
+          ],
+          [
+            "Browser acceptance",
+            "success",
+            149
+          ],
+          [
+            "Prepare visual evidence",
+            "success",
+            11
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            4
+          ],
+          [
+            "Post Run actions/cache@v4",
+            "success",
+            4
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49284489595,
+      "sha": "892ead4870f58ae556d8887650cbaa462b17ebe1",
+      "status": "completed",
+      "result": "success",
+      "elapsed": 269,
+      "jobs": [
+        {
+          "id": 151635478162,
+          "name": "fast",
+          "result": "success",
+          "seconds": 24,
+          "tests": "2215",
+          "timings": [
+            {
+              "task": "git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52",
+              "ms": 221
+            },
+            {
+              "task": "git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render",
+              "ms": 5
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/plan.cjs",
+              "ms": 21
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/rebirth/catalog.cjs",
+              "ms": 19
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/run.cjs",
+              "ms": 18
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v018-rifts.cjs",
+              "ms": 19
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v026-upgrade.cjs",
+              "ms": 19
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-integrity.cjs",
+              "ms": 18
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-mobile.cjs",
+              "ms": 20
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check qa/v028-touch.cjs",
+              "ms": 19
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node --check tools/package.mjs",
+              "ms": 18
+            },
+            {
+              "task": "npm run check",
+              "ms": 555
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-integrity.cjs",
+              "ms": 67
+            },
+            {
+              "task": "npm run catalog",
+              "ms": 498
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/rebirth/storage.mjs",
+              "ms": 692
+            }
+          ]
+        },
+        {
+          "id": 151635756561,
+          "name": "mobile (webkit)",
+          "result": "success",
+          "seconds": 238,
+          "tests": "146591",
+          "timings": [
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-mobile.cjs webkit",
+              "ms": 65044
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-touch.cjs webkit",
+              "ms": 50768
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v027-browser.cjs webkit",
+              "ms": 22984
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v026-upgrade.cjs webkit --era",
+              "ms": 7795
+            }
+          ]
+        },
+        {
+          "id": 151635756650,
+          "name": "mobile (chromium)",
+          "result": "success",
+          "seconds": 89,
+          "tests": "57403",
+          "timings": [
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-mobile.cjs chromium",
+              "ms": 21421
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v028-touch.cjs chromium",
+              "ms": 12267
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v027-browser.cjs chromium",
+              "ms": 12085
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v026-upgrade.cjs chromium --era",
+              "ms": 11629
+            }
+          ]
+        },
+        {
+          "id": 151635756717,
+          "name": "simulation",
+          "result": "success",
+          "seconds": 113,
+          "tests": "91220",
+          "timings": [
+            {
+              "task": "npm run build",
+              "ms": 862
+            },
+            {
+              "task": "git diff --exit-code -- summoners-v010c-demo.html sw.js",
+              "ms": 94
+            },
+            {
+              "task": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node qa/v0271-inventory.mjs",
+              "ms": 1988
+            },
+            {
+              "task": "npm run test",
+              "ms": 88275
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16750291471,
+          "name": "v028-fast",
+          "expires": "2026-12-28T12:18:56Z"
+        },
+        {
+          "id": 16750187201,
+          "name": "v028-webkit",
+          "expires": "2026-12-28T12:22:52Z"
+        },
+        {
+          "id": 16749827457,
+          "name": "v028-chromium",
+          "expires": "2026-12-28T12:20:25Z"
+        },
+        {
+          "id": 16749757611,
+          "name": "v028-offline",
+          "expires": "2026-12-28T12:20:47Z"
+        },
+        {
+          "id": 16749642798,
+          "name": "v028-core",
+          "expires": "2026-12-28T12:20:46Z"
+        }
+      ],
+      "steps": {
+        "fast": [
+          [
+            "Set up job",
+            "success",
+            2
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            7
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            5
+          ],
+          [
+            "Locate last qualified ancestor",
+            "success",
+            1
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" fast",
+            "success",
+            2
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            1
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "mobile (webkit)": [
+          [
+            "Set up job",
+            "success",
+            3
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            7
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            7
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run actions/cache@v4",
+            "success",
+            4
+          ],
+          [
+            "Prepare browser",
+            "success",
+            47
+          ],
+          [
+            "Browser acceptance",
+            "success",
+            147
+          ],
+          [
+            "Prepare visual evidence",
+            "success",
+            12
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            3
+          ],
+          [
+            "Post Run actions/cache@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            1
+          ]
+        ],
+        "mobile (chromium)": [
+          [
+            "Set up job",
+            "success",
+            2
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            3
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            6
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run actions/cache@v4",
+            "success",
+            1
+          ],
+          [
+            "Prepare browser",
+            "success",
+            1
+          ],
+          [
+            "Browser acceptance",
+            "success",
+            58
+          ],
+          [
+            "Prepare visual evidence",
+            "success",
+            10
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            2
+          ],
+          [
+            "Post Run actions/cache@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ],
+        "simulation": [
+          [
+            "Set up job",
+            "success",
+            1
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            6
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success",
+            2
+          ],
+          [
+            "Run npm ci --prefer-offline --no-audit",
+            "success",
+            3
+          ],
+          [
+            "Run node qa/run.cjs \"$LEVEL\" core",
+            "success",
+            92
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            1
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            4
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success",
+            0
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            0
+          ],
+          [
+            "Complete job",
+            "success",
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "chromium": {
+    "metrics": {
+      "393-150": {
+        "before": {
+          "entry": {
+            "first": 477,
+            "h": 882,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 497,
+            "images": 0
+          },
+          "hunt": {
+            "first": 488,
+            "h": 1291,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 910,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.2,
+              "p95": 0.3
+            }
+          },
+          "city": {
+            "first": 492,
+            "h": 1073,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 986,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 449,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 506,
+            "images": 0
+          },
+          "boss": {
+            "first": 452,
+            "h": 1769,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1098,
+            "images": 0
+          },
+          "rifts": {
+            "first": 922,
+            "h": 939,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 716,
+            "images": 0
+          },
+          "inventory": {
+            "first": 341,
+            "h": 1163,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 681,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.375,
+              "p95": 0.6
+            }
+          },
+          "cards": {
+            "first": 489,
+            "h": 1050,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 625,
+            "images": 0
+          },
+          "materials": {
+            "first": 401,
+            "h": 910,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 460,
+            "images": 0
+          },
+          "skills": {
+            "first": 546,
+            "h": 1865,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1575,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.325,
+              "p95": 0.525
+            }
+          },
+          "pets": {
+            "first": 589,
+            "h": 871,
+            "overflow": 0,
+            "buttons": 25,
+            "small": 0,
+            "chars": 741,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.1,
+              "p95": 0.2
+            }
+          },
+          "shop": {
+            "first": 628,
+            "h": 2579,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2427,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.275,
+              "p95": 0.325
+            }
+          },
+          "market": {
+            "first": 642,
+            "h": 2224,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2026,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.2,
+              "p95": 0.3
+            }
+          },
+          "warehouse": {
+            "first": 420,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 558,
+            "images": 0
+          },
+          "village": {
+            "first": 372,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 415,
+            "images": 0
+          },
+          "settings": {
+            "first": 569,
+            "h": 2522,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2103,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.1,
+              "p95": 0.175
+            }
+          },
+          "worldchat": {
+            "first": 628,
+            "h": 2522,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 3,
+            "chars": 2755,
+            "images": 0
+          },
+          "arena": {
+            "first": 607,
+            "h": 2522,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 2884,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 469,
+            "h": 2522,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 2808,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 2522,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 3209,
+            "images": 0
+          }
+        },
+        "after": {
+          "entry": {
+            "first": 403,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 421,
+            "images": 0
+          },
+          "hunt": {
+            "first": 543,
+            "h": 999,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 580,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.125,
+              "p95": 0.2
+            }
+          },
+          "city": {
+            "first": 470,
+            "h": 931,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 824,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 409,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 454,
+            "images": 0
+          },
+          "boss": {
+            "first": 515,
+            "h": 1590,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 836,
+            "images": 0
+          },
+          "rifts": {
+            "first": 806,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 12,
+            "small": 0,
+            "chars": 554,
+            "images": 0
+          },
+          "inventory": {
+            "first": 358,
+            "h": 1022,
+            "overflow": 0,
+            "buttons": 29,
+            "small": 0,
+            "chars": 611,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.225,
+              "p95": 0.275
+            }
+          },
+          "cards": {
+            "first": 438,
+            "h": 999,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 548,
+            "images": 0
+          },
+          "materials": {
+            "first": 390,
+            "h": 861,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 450,
+            "images": 0
+          },
+          "skills": {
+            "first": 480,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 525,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.075,
+              "p95": 0.125
+            }
+          },
+          "pets": {
+            "first": 623,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 28,
+            "small": 0,
+            "chars": 590,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.075,
+              "p95": 0.15
+            }
+          },
+          "shop": {
+            "first": 412,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 510,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.075,
+              "p95": 0.125
+            }
+          },
+          "market": {
+            "first": 513,
+            "h": 912,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 599,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.075,
+              "p95": 0.175
+            }
+          },
+          "warehouse": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 520,
+            "images": 0
+          },
+          "village": {
+            "first": 276,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 299,
+            "images": 0
+          },
+          "settings": {
+            "first": 284,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 315,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.025,
+              "p95": 0.075
+            }
+          },
+          "worldchat": {
+            "first": 474,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 624,
+            "images": 0
+          },
+          "arena": {
+            "first": 554,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 1038,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 452,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 982,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 1421,
+            "images": 0
+          }
+        }
+      },
+      "320-150": {
+        "before": {
+          "entry": {
+            "first": 477,
+            "h": 881,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 497,
+            "images": 0
+          },
+          "hunt": {
+            "first": 454,
+            "h": 1364,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 910,
+            "images": 0
+          },
+          "city": {
+            "first": 442,
+            "h": 1146,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 986,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 449,
+            "h": 890,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 506,
+            "images": 0
+          },
+          "boss": {
+            "first": 452,
+            "h": 1790,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1098,
+            "images": 0
+          },
+          "rifts": {
+            "first": 832,
+            "h": 998,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 716,
+            "images": 0
+          },
+          "inventory": {
+            "first": 341,
+            "h": 1129,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 681,
+            "images": 0
+          },
+          "cards": {
+            "first": 477,
+            "h": 1073,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 625,
+            "images": 0
+          },
+          "materials": {
+            "first": 376,
+            "h": 937,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 460,
+            "images": 0
+          },
+          "skills": {
+            "first": 546,
+            "h": 2004,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1575,
+            "images": 0
+          },
+          "pets": {
+            "first": 589,
+            "h": 908,
+            "overflow": 0,
+            "buttons": 25,
+            "small": 0,
+            "chars": 741,
+            "images": 0
+          },
+          "shop": {
+            "first": 596,
+            "h": 2855,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2427,
+            "images": 0
+          },
+          "market": {
+            "first": 642,
+            "h": 2346,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2026,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 420,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 558,
+            "images": 0
+          },
+          "village": {
+            "first": 372,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 415,
+            "images": 0
+          },
+          "settings": {
+            "first": 569,
+            "h": 2591,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2103,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 587,
+            "h": 2591,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 3,
+            "chars": 2755,
+            "images": 0
+          },
+          "arena": {
+            "first": 552,
+            "h": 2591,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 2884,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 450,
+            "h": 2591,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 2808,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 805,
+            "h": 2591,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 3209,
+            "images": 0
+          }
+        },
+        "after": {
+          "entry": {
+            "first": 403,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 421,
+            "images": 0
+          },
+          "hunt": {
+            "first": 466,
+            "h": 1030,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 580,
+            "images": 0
+          },
+          "city": {
+            "first": 432,
+            "h": 990,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 824,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 409,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 454,
+            "images": 0
+          },
+          "boss": {
+            "first": 463,
+            "h": 1576,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 836,
+            "images": 0
+          },
+          "rifts": {
+            "first": 806,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 12,
+            "small": 0,
+            "chars": 554,
+            "images": 0
+          },
+          "inventory": {
+            "first": 324,
+            "h": 1101,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 611,
+            "images": 0
+          },
+          "cards": {
+            "first": 411,
+            "h": 1051,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 548,
+            "images": 0
+          },
+          "materials": {
+            "first": 337,
+            "h": 950,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 450,
+            "images": 0
+          },
+          "skills": {
+            "first": 480,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 525,
+            "images": 0
+          },
+          "pets": {
+            "first": 409,
+            "h": 937,
+            "overflow": 0,
+            "buttons": 27,
+            "small": 0,
+            "chars": 590,
+            "images": 0
+          },
+          "shop": {
+            "first": 412,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 510,
+            "images": 0
+          },
+          "market": {
+            "first": 463,
+            "h": 930,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 599,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 520,
+            "images": 0
+          },
+          "village": {
+            "first": 276,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 299,
+            "images": 0
+          },
+          "settings": {
+            "first": 284,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 315,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 474,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 624,
+            "images": 0
+          },
+          "arena": {
+            "first": 494,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 1038,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 434,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 982,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 805,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 1421,
+            "images": 0
+          }
+        }
+      },
+      "430-150": {
+        "before": {
+          "entry": {
+            "first": 477,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 497,
+            "images": 0
+          },
+          "hunt": {
+            "first": 516,
+            "h": 1267,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 910,
+            "images": 0
+          },
+          "city": {
+            "first": 510,
+            "h": 1063,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 986,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 449,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 506,
+            "images": 0
+          },
+          "boss": {
+            "first": 452,
+            "h": 1790,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1098,
+            "images": 0
+          },
+          "rifts": {
+            "first": 922,
+            "h": 929,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 716,
+            "images": 0
+          },
+          "inventory": {
+            "first": 341,
+            "h": 1153,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 681,
+            "images": 0
+          },
+          "cards": {
+            "first": 489,
+            "h": 1040,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 625,
+            "images": 0
+          },
+          "materials": {
+            "first": 401,
+            "h": 899,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 460,
+            "images": 0
+          },
+          "skills": {
+            "first": 546,
+            "h": 1855,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 1575,
+            "images": 0
+          },
+          "pets": {
+            "first": 589,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 25,
+            "small": 0,
+            "chars": 741,
+            "images": 0
+          },
+          "shop": {
+            "first": 672,
+            "h": 2535,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2427,
+            "images": 0
+          },
+          "market": {
+            "first": 646,
+            "h": 2163,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2026,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 420,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 558,
+            "images": 0
+          },
+          "village": {
+            "first": 372,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 415,
+            "images": 0
+          },
+          "settings": {
+            "first": 569,
+            "h": 2494,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2103,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 628,
+            "h": 2494,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 3,
+            "chars": 2755,
+            "images": 0
+          },
+          "arena": {
+            "first": 607,
+            "h": 2494,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 2884,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 469,
+            "h": 2494,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 2808,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 2494,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 3209,
+            "images": 0
+          }
+        },
+        "after": {
+          "entry": {
+            "first": 403,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 421,
+            "images": 0
+          },
+          "hunt": {
+            "first": 597,
+            "h": 972,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 580,
+            "images": 0
+          },
+          "city": {
+            "first": 470,
+            "h": 917,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 824,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 409,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 454,
+            "images": 0
+          },
+          "boss": {
+            "first": 523,
+            "h": 1607,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 836,
+            "images": 0
+          },
+          "rifts": {
+            "first": 806,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 12,
+            "small": 0,
+            "chars": 554,
+            "images": 0
+          },
+          "inventory": {
+            "first": 358,
+            "h": 1022,
+            "overflow": 0,
+            "buttons": 29,
+            "small": 0,
+            "chars": 611,
+            "images": 0
+          },
+          "cards": {
+            "first": 459,
+            "h": 970,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 548,
+            "images": 0
+          },
+          "materials": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 450,
+            "images": 0
+          },
+          "skills": {
+            "first": 480,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 525,
+            "images": 0
+          },
+          "pets": {
+            "first": 623,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 28,
+            "small": 0,
+            "chars": 590,
+            "images": 0
+          },
+          "shop": {
+            "first": 412,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 510,
+            "images": 0
+          },
+          "market": {
+            "first": 513,
+            "h": 885,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 599,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 520,
+            "images": 0
+          },
+          "village": {
+            "first": 276,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 299,
+            "images": 0
+          },
+          "settings": {
+            "first": 284,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 315,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 474,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 624,
+            "images": 0
+          },
+          "arena": {
+            "first": 554,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 1038,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 452,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 982,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 1421,
+            "images": 0
+          }
+        }
+      },
+      "393-1": {
+        "before": {
+          "hunt": {
+            "first": 468,
+            "h": 1210,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 793,
+            "images": 0
+          },
+          "inventory": {
+            "first": 281,
+            "h": 1110,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 557,
+            "images": 0
+          },
+          "skills": {
+            "first": 679,
+            "h": 1812,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1446,
+            "images": 0
+          },
+          "pets": {
+            "first": 342,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 9,
+            "small": 0,
+            "chars": 369,
+            "images": 0
+          },
+          "shop": {
+            "first": 612,
+            "h": 2191,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2006,
+            "images": 0
+          },
+          "settings": {
+            "first": 550,
+            "h": 2372,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 1958,
+            "images": 0
+          }
+        },
+        "after": {
+          "hunt": {
+            "first": 530,
+            "h": 999,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 566,
+            "images": 0
+          },
+          "inventory": {
+            "first": 264,
+            "h": 1022,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 489,
+            "images": 0
+          },
+          "skills": {
+            "first": 434,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 235,
+            "images": 0
+          },
+          "pets": {
+            "first": 357,
+            "h": 934,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 444,
+            "images": 0
+          },
+          "shop": {
+            "first": 398,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 496,
+            "images": 0
+          },
+          "settings": {
+            "first": 271,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 302,
+            "images": 0
+          }
+        }
+      },
+      "393-75": {
+        "before": {
+          "hunt": {
+            "first": 491,
+            "h": 1265,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 883,
+            "images": 0
+          },
+          "inventory": {
+            "first": 336,
+            "h": 1163,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 676,
+            "images": 0
+          },
+          "skills": {
+            "first": 594,
+            "h": 1903,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1626,
+            "images": 0
+          },
+          "pets": {
+            "first": 675,
+            "h": 902,
+            "overflow": 0,
+            "buttons": 24,
+            "small": 0,
+            "chars": 825,
+            "images": 0
+          },
+          "shop": {
+            "first": 627,
+            "h": 2579,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2426,
+            "images": 0
+          },
+          "settings": {
+            "first": 572,
+            "h": 2522,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2093,
+            "images": 0
+          }
+        },
+        "after": {
+          "hunt": {
+            "first": 546,
+            "h": 999,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 583,
+            "images": 0
+          },
+          "inventory": {
+            "first": 353,
+            "h": 1022,
+            "overflow": 0,
+            "buttons": 29,
+            "small": 0,
+            "chars": 606,
+            "images": 0
+          },
+          "skills": {
+            "first": 485,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 503,
+            "images": 0
+          },
+          "pets": {
+            "first": 692,
+            "h": 856,
+            "overflow": 0,
+            "buttons": 26,
+            "small": 0,
+            "chars": 563,
+            "images": 0
+          },
+          "shop": {
+            "first": 410,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 508,
+            "images": 0
+          },
+          "settings": {
+            "first": 283,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 314,
+            "images": 0
+          }
+        }
+      }
+    },
+    "bench": {
+      "before": {
+        "n": 196,
+        "median": 0.225,
+        "p95": 0.45
+      },
+      "after": {
+        "n": 196,
+        "median": 0.075,
+        "p95": 0.225
+      }
+    }
+  },
+  "webkit": {
+    "metrics": {
+      "393-150": {
+        "before": {
+          "entry": {
+            "first": 477,
+            "h": 878,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 499,
+            "images": 0
+          },
+          "hunt": {
+            "first": 488,
+            "h": 1281,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 922,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 1,
+              "p95": 1.25
+            }
+          },
+          "city": {
+            "first": 493,
+            "h": 1069,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 722,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 449,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 514,
+            "images": 0
+          },
+          "boss": {
+            "first": 463,
+            "h": 1760,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1112,
+            "images": 0
+          },
+          "rifts": {
+            "first": 545,
+            "h": 931,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 634,
+            "images": 0
+          },
+          "inventory": {
+            "first": 341,
+            "h": 1157,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 581,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 1,
+              "p95": 1.25
+            }
+          },
+          "cards": {
+            "first": 489,
+            "h": 1044,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 637,
+            "images": 0
+          },
+          "materials": {
+            "first": 401,
+            "h": 900,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 480,
+            "images": 0
+          },
+          "skills": {
+            "first": 546,
+            "h": 1848,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1610,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.75,
+              "p95": 1
+            }
+          },
+          "pets": {
+            "first": 589,
+            "h": 866,
+            "overflow": 0,
+            "buttons": 25,
+            "small": 0,
+            "chars": 655,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.25,
+              "p95": 1.25
+            }
+          },
+          "shop": {
+            "first": 628,
+            "h": 2563,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2477,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 1.25,
+              "p95": 1.5
+            }
+          },
+          "market": {
+            "first": 642,
+            "h": 2211,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2057,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.5,
+              "p95": 0.75
+            }
+          },
+          "warehouse": {
+            "first": 420,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 479,
+            "images": 0
+          },
+          "village": {
+            "first": 372,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 421,
+            "images": 0
+          },
+          "settings": {
+            "first": 569,
+            "h": 2500,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2060,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.5,
+              "p95": 0.5
+            }
+          },
+          "worldchat": {
+            "first": 628,
+            "h": 2500,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 3,
+            "chars": 2708,
+            "images": 0
+          },
+          "arena": {
+            "first": 612,
+            "h": 2500,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 2842,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 469,
+            "h": 2500,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 2766,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 2500,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 3167,
+            "images": 0
+          }
+        },
+        "after": {
+          "entry": {
+            "first": 403,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 424,
+            "images": 0
+          },
+          "hunt": {
+            "first": 465,
+            "h": 991,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 592,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.5,
+              "p95": 1.5
+            }
+          },
+          "city": {
+            "first": 470,
+            "h": 927,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 560,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 409,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 462,
+            "images": 0
+          },
+          "boss": {
+            "first": 442,
+            "h": 1582,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 850,
+            "images": 0
+          },
+          "rifts": {
+            "first": 429,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 12,
+            "small": 0,
+            "chars": 472,
+            "images": 0
+          },
+          "inventory": {
+            "first": 358,
+            "h": 1015,
+            "overflow": 0,
+            "buttons": 29,
+            "small": 0,
+            "chars": 511,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.5,
+              "p95": 0.5
+            }
+          },
+          "cards": {
+            "first": 438,
+            "h": 992,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 560,
+            "images": 0
+          },
+          "materials": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 470,
+            "images": 0
+          },
+          "skills": {
+            "first": 480,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 553,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0,
+              "p95": 0.5
+            }
+          },
+          "pets": {
+            "first": 442,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 28,
+            "small": 0,
+            "chars": 503,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.25,
+              "p95": 0.5
+            }
+          },
+          "shop": {
+            "first": 412,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 479,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0.25,
+              "p95": 0.5
+            }
+          },
+          "market": {
+            "first": 513,
+            "h": 908,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 592,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0,
+              "p95": 0.25
+            }
+          },
+          "warehouse": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 441,
+            "images": 0
+          },
+          "village": {
+            "first": 276,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 305,
+            "images": 0
+          },
+          "settings": {
+            "first": 284,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 326,
+            "images": 0,
+            "render": {
+              "n": 28,
+              "median": 0,
+              "p95": 0.25
+            }
+          },
+          "worldchat": {
+            "first": 474,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 632,
+            "images": 0
+          },
+          "arena": {
+            "first": 554,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 1050,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 452,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 994,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 1433,
+            "images": 0
+          }
+        }
+      },
+      "320-150": {
+        "before": {
+          "entry": {
+            "first": 477,
+            "h": 902,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 499,
+            "images": 0
+          },
+          "hunt": {
+            "first": 454,
+            "h": 1352,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 922,
+            "images": 0
+          },
+          "city": {
+            "first": 442,
+            "h": 1139,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 722,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 449,
+            "h": 883,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 514,
+            "images": 0
+          },
+          "boss": {
+            "first": 452,
+            "h": 1774,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1112,
+            "images": 0
+          },
+          "rifts": {
+            "first": 484,
+            "h": 988,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 634,
+            "images": 0
+          },
+          "inventory": {
+            "first": 341,
+            "h": 1123,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 581,
+            "images": 0
+          },
+          "cards": {
+            "first": 489,
+            "h": 1064,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 637,
+            "images": 0
+          },
+          "materials": {
+            "first": 376,
+            "h": 924,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 480,
+            "images": 0
+          },
+          "skills": {
+            "first": 546,
+            "h": 1984,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1610,
+            "images": 0
+          },
+          "pets": {
+            "first": 589,
+            "h": 899,
+            "overflow": 0,
+            "buttons": 25,
+            "small": 0,
+            "chars": 655,
+            "images": 0
+          },
+          "shop": {
+            "first": 596,
+            "h": 2833,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2477,
+            "images": 0
+          },
+          "market": {
+            "first": 642,
+            "h": 2327,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2057,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 420,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 479,
+            "images": 0
+          },
+          "village": {
+            "first": 372,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 421,
+            "images": 0
+          },
+          "settings": {
+            "first": 569,
+            "h": 2564,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2060,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 587,
+            "h": 2564,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 3,
+            "chars": 2708,
+            "images": 0
+          },
+          "arena": {
+            "first": 552,
+            "h": 2564,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 2842,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 469,
+            "h": 2564,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 2766,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 816,
+            "h": 2564,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 3167,
+            "images": 0
+          }
+        },
+        "after": {
+          "entry": {
+            "first": 403,
+            "h": 862,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 424,
+            "images": 0
+          },
+          "hunt": {
+            "first": 407,
+            "h": 1042,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 592,
+            "images": 0
+          },
+          "city": {
+            "first": 432,
+            "h": 984,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 560,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 409,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 462,
+            "images": 0
+          },
+          "boss": {
+            "first": 392,
+            "h": 1563,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 850,
+            "images": 0
+          },
+          "rifts": {
+            "first": 429,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 12,
+            "small": 0,
+            "chars": 472,
+            "images": 0
+          },
+          "inventory": {
+            "first": 324,
+            "h": 1094,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 511,
+            "images": 0
+          },
+          "cards": {
+            "first": 411,
+            "h": 1043,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 560,
+            "images": 0
+          },
+          "materials": {
+            "first": 337,
+            "h": 935,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 470,
+            "images": 0
+          },
+          "skills": {
+            "first": 480,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 553,
+            "images": 0
+          },
+          "pets": {
+            "first": 409,
+            "h": 929,
+            "overflow": 0,
+            "buttons": 27,
+            "small": 0,
+            "chars": 503,
+            "images": 0
+          },
+          "shop": {
+            "first": 412,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 479,
+            "images": 0
+          },
+          "market": {
+            "first": 479,
+            "h": 923,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 592,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 441,
+            "images": 0
+          },
+          "village": {
+            "first": 276,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 305,
+            "images": 0
+          },
+          "settings": {
+            "first": 284,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 326,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 474,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 632,
+            "images": 0
+          },
+          "arena": {
+            "first": 494,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 1050,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 434,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 994,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 805,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 1433,
+            "images": 0
+          }
+        }
+      },
+      "430-150": {
+        "before": {
+          "entry": {
+            "first": 477,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 499,
+            "images": 0
+          },
+          "hunt": {
+            "first": 516,
+            "h": 1272,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 922,
+            "images": 0
+          },
+          "city": {
+            "first": 492,
+            "h": 1073,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 722,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 449,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 514,
+            "images": 0
+          },
+          "boss": {
+            "first": 452,
+            "h": 1795,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1112,
+            "images": 0
+          },
+          "rifts": {
+            "first": 545,
+            "h": 935,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 634,
+            "images": 0
+          },
+          "inventory": {
+            "first": 341,
+            "h": 1162,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 581,
+            "images": 0
+          },
+          "cards": {
+            "first": 489,
+            "h": 1048,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 637,
+            "images": 0
+          },
+          "materials": {
+            "first": 401,
+            "h": 904,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 480,
+            "images": 0
+          },
+          "skills": {
+            "first": 546,
+            "h": 1852,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1610,
+            "images": 0
+          },
+          "pets": {
+            "first": 589,
+            "h": 855,
+            "overflow": 0,
+            "buttons": 25,
+            "small": 0,
+            "chars": 655,
+            "images": 0
+          },
+          "shop": {
+            "first": 666,
+            "h": 2534,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2477,
+            "images": 0
+          },
+          "market": {
+            "first": 642,
+            "h": 2166,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 2057,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 420,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 479,
+            "images": 0
+          },
+          "village": {
+            "first": 372,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 421,
+            "images": 0
+          },
+          "settings": {
+            "first": 569,
+            "h": 2488,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2060,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 628,
+            "h": 2488,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 3,
+            "chars": 2708,
+            "images": 0
+          },
+          "arena": {
+            "first": 612,
+            "h": 2488,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 2842,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 469,
+            "h": 2488,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 2766,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 2488,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 3167,
+            "images": 0
+          }
+        },
+        "after": {
+          "entry": {
+            "first": 403,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 2,
+            "small": 0,
+            "chars": 424,
+            "images": 0
+          },
+          "hunt": {
+            "first": 465,
+            "h": 978,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 592,
+            "images": 0
+          },
+          "city": {
+            "first": 470,
+            "h": 927,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 560,
+            "images": 0
+          },
+          "dungeon": {
+            "first": 409,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 462,
+            "images": 0
+          },
+          "boss": {
+            "first": 434,
+            "h": 1613,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 850,
+            "images": 0
+          },
+          "rifts": {
+            "first": 429,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 12,
+            "small": 0,
+            "chars": 472,
+            "images": 0
+          },
+          "inventory": {
+            "first": 354,
+            "h": 1030,
+            "overflow": 0,
+            "buttons": 29,
+            "small": 0,
+            "chars": 511,
+            "images": 0
+          },
+          "cards": {
+            "first": 453,
+            "h": 977,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 560,
+            "images": 0
+          },
+          "materials": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 23,
+            "small": 0,
+            "chars": 470,
+            "images": 0
+          },
+          "skills": {
+            "first": 480,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 553,
+            "images": 0
+          },
+          "pets": {
+            "first": 442,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 28,
+            "small": 0,
+            "chars": 503,
+            "images": 0
+          },
+          "shop": {
+            "first": 412,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 479,
+            "images": 0
+          },
+          "market": {
+            "first": 513,
+            "h": 896,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 592,
+            "images": 0
+          },
+          "warehouse": {
+            "first": 390,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 14,
+            "small": 0,
+            "chars": 441,
+            "images": 0
+          },
+          "village": {
+            "first": 276,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 305,
+            "images": 0
+          },
+          "settings": {
+            "first": 284,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 326,
+            "images": 0
+          },
+          "worldchat": {
+            "first": 474,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 8,
+            "small": 0,
+            "chars": 632,
+            "images": 0
+          },
+          "arena": {
+            "first": 554,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 11,
+            "small": 0,
+            "chars": 1050,
+            "images": 0
+          },
+          "worldrank": {
+            "first": 452,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 4,
+            "small": 0,
+            "chars": 994,
+            "images": 0
+          },
+          "worldmarket": {
+            "first": 884,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 3,
+            "small": 0,
+            "chars": 1433,
+            "images": 0
+          }
+        }
+      },
+      "393-1": {
+        "before": {
+          "hunt": {
+            "first": 468,
+            "h": 1200,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 805,
+            "images": 0
+          },
+          "inventory": {
+            "first": 281,
+            "h": 1103,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 474,
+            "images": 0
+          },
+          "skills": {
+            "first": 679,
+            "h": 1794,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1469,
+            "images": 0
+          },
+          "pets": {
+            "first": 342,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 9,
+            "small": 0,
+            "chars": 370,
+            "images": 0
+          },
+          "shop": {
+            "first": 650,
+            "h": 2175,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2048,
+            "images": 0
+          },
+          "settings": {
+            "first": 550,
+            "h": 2349,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 1912,
+            "images": 0
+          }
+        },
+        "after": {
+          "hunt": {
+            "first": 452,
+            "h": 991,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 578,
+            "images": 0
+          },
+          "inventory": {
+            "first": 264,
+            "h": 1015,
+            "overflow": 0,
+            "buttons": 17,
+            "small": 0,
+            "chars": 406,
+            "images": 0
+          },
+          "skills": {
+            "first": 434,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 241,
+            "images": 0
+          },
+          "pets": {
+            "first": 415,
+            "h": 923,
+            "overflow": 0,
+            "buttons": 10,
+            "small": 0,
+            "chars": 445,
+            "images": 0
+          },
+          "shop": {
+            "first": 398,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 465,
+            "images": 0
+          },
+          "settings": {
+            "first": 271,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 313,
+            "images": 0
+          }
+        }
+      },
+      "393-75": {
+        "before": {
+          "hunt": {
+            "first": 491,
+            "h": 1256,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 895,
+            "images": 0
+          },
+          "inventory": {
+            "first": 336,
+            "h": 1157,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 576,
+            "images": 0
+          },
+          "skills": {
+            "first": 594,
+            "h": 1885,
+            "overflow": 0,
+            "buttons": 21,
+            "small": 0,
+            "chars": 1660,
+            "images": 0
+          },
+          "pets": {
+            "first": 675,
+            "h": 918,
+            "overflow": 0,
+            "buttons": 24,
+            "small": 0,
+            "chars": 739,
+            "images": 0
+          },
+          "shop": {
+            "first": 627,
+            "h": 2563,
+            "overflow": 0,
+            "buttons": 20,
+            "small": 0,
+            "chars": 2476,
+            "images": 0
+          },
+          "settings": {
+            "first": 572,
+            "h": 2500,
+            "overflow": 0,
+            "buttons": 15,
+            "small": 0,
+            "chars": 2049,
+            "images": 0
+          }
+        },
+        "after": {
+          "hunt": {
+            "first": 468,
+            "h": 991,
+            "overflow": 0,
+            "buttons": 18,
+            "small": 0,
+            "chars": 595,
+            "images": 0
+          },
+          "inventory": {
+            "first": 353,
+            "h": 1015,
+            "overflow": 0,
+            "buttons": 29,
+            "small": 0,
+            "chars": 506,
+            "images": 0
+          },
+          "skills": {
+            "first": 525,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 22,
+            "small": 0,
+            "chars": 528,
+            "images": 0
+          },
+          "pets": {
+            "first": 418,
+            "h": 873,
+            "overflow": 0,
+            "buttons": 26,
+            "small": 0,
+            "chars": 477,
+            "images": 0
+          },
+          "shop": {
+            "first": 410,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 19,
+            "small": 0,
+            "chars": 477,
+            "images": 0
+          },
+          "settings": {
+            "first": 283,
+            "h": 852,
+            "overflow": 0,
+            "buttons": 16,
+            "small": 0,
+            "chars": 325,
+            "images": 0
+          }
+        }
+      }
+    },
+    "bench": {
+      "before": {
+        "n": 196,
+        "median": 0.75,
+        "p95": 1.25
+      },
+      "after": {
+        "n": 196,
+        "median": 0.25,
+        "p95": 0.75
+      }
+    }
+  }
+}
