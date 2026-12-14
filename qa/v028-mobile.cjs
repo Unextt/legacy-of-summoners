@@ -16,7 +16,7 @@ async function sample(b,l,width,old,level){
  await p.goto(l.url+GAME);
  const out='qa-output/v028/'+engine+'/'+(old?'before':'after')+'/'+width+'-'+level;
  fs.mkdirSync(out,{recursive:true});
- const data={};
+ const data={},samples=[];
  for(const screen of (level===150?screens:['hunt','inventory','skills','pets','shop','settings'])){
   const result=await p.evaluate(async({x,screen})=>{
    if(!s&&screen!=='entry'){
@@ -44,9 +44,15 @@ async function sample(b,l,width,old,level){
    return {h:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,buttons:actions.length,small:actions.filter(el=>box(el).height<36).length,chars:app.innerText.length,images:[...app.querySelectorAll('img')].filter(im=>!im.naturalWidth).length};
   },{x:profile(level,11),screen});
   data[screen]=result;
+  if(level===150&&width===393&&['inventory','hunt','skills','pets','shop','market','settings'].includes(screen)){
+   const ms=await p.evaluate(()=>{
+    const ms=[];for(let i=0;i<32;i++){const t=performance.now();render();void app.offsetHeight;if(i>=4)ms.push(performance.now()-t)}return ms;
+   });
+   samples.push(...ms);result.render=stats(ms);
+  }
   if(width===393||result.overflow)await p.screenshot({path:out+'/'+screen+'.png'});
  }
- console.log(out,JSON.stringify(data));
+ console.log(out,JSON.stringify(data));if(samples.length)console.log('BENCH',out,JSON.stringify(stats(samples)));
  fs.writeFileSync(out+'/metrics.json',JSON.stringify(data,null,2));
  await c.close();
  assert.deepEqual(errors,[]);
@@ -55,6 +61,9 @@ async function sample(b,l,width,old,level){
 (async()=>{
  const b=await launch(engine),l=await host(true,base);
  try{
- for(const level of [150,1,75])await sample(b,l,393,true,level);
+ for(const old of [true,false]){
+  for(const width of [393,320,430])await sample(b,l,width,old,150);
+  for(const level of [1,75])await sample(b,l,393,old,level);
+ }
  }finally{l.close();await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

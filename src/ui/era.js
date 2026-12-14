@@ -1,0 +1,63 @@
+// Per-character view state. Never serialize navigation or write it into Game.
+const eraViews=new WeakMap();
+function era(){
+ if(!eraViews.has(s))eraViews.set(s,{growth:'active',goods:'gear',market:'buy',more:'home',positions:new Map()});
+ return eraViews.get(s);
+}
+function eraTabs(group,rows){
+ return '<div class="era-tabs" role="group" style="--cols:'+rows.length+'">'+rows.map(([k,label])=>btn(label,'era:'+group+':'+k,false,era()[group]===k?'selected':'')).join('')+'</div>';
+}
+function eraFold(id,title,content){
+ return '<details class="era-fold" data-ui-detail="era-'+esc(id)+'"><summary>'+title+'</summary>'+content+'</details>';
+}
+function eraAction(key,value){
+ if(infoStack.length)return;
+ if(key==='bag'){
+  inventoryPage='cards';act('tab:inventory');return;
+ }
+ if(key==='farm'){
+  era().more='farm';act('tab:settings');window.scrollTo(0,0);return;
+ }
+ if(key==='field'){
+  if(!s.run&&!s.fight)worldPage='field';
+  act('tab:hunt');window.scrollTo(0,0);return;
+ }
+ if(key==='roster'){
+  const q=petPanel();
+  q.filter=value;q.page=0;q.tame=false;
+ }else if(['more','market','goods','growth'].includes(key)){
+  era()[key]=value;
+ }else return;
+ render();window.scrollTo(0,0);
+}
+function eraHero(){
+ const huntTab=tab==='hunt',skillsTab=tab==='skills',petsTab=tab==='pets';
+ const money=(id,value)=>resourceArt(id,'mini')+' '+value;
+ const stat=(label,value)=>'<span>'+label+' <b>'+value+'</b></span>';
+ const vitality=s.stabilizer?'Стабилизатор '+Math.ceil(s.stabilizer)+'с':s.stamina>=5?'+20% EXP и JP':'Обычный опыт';
+ const context=huntTab?
+  stat('HP',Math.ceil(s.hp)+'/'+G.maxHp(s))+stat('MP',Math.floor(s.mp)+'/'+G.maxMp(s))+stat('Выносл.',Math.floor(s.stamina)+'/100'):
+  skillsTab?stat('JP',s.jp)+stat('JLv',s.jlv+'/'+G.jobCap(s))+stat('Кубы навыков',s.skillCubes):
+  petsTab?stat('JP героя',s.jp)+stat('Существа',Object.keys(s.pets).length+'/'+G.PET_LIMIT)+stat('Порошок',s.petPowder):
+  tab==='shop'?'':stat('Золото',money('gold',s.gold))+stat('Кристаллы',money('crystal',s.crystals))+stat('Души',money('souls',s.souls));
+ return '<header class="era-hero"><div class="era-id"><div class="era-face">'+heroArt('portrait')+'</div><div><h1>'+esc(s.name)+'</h1><small>'+esc(G.profession(s))+'</small></div>'+heroLevelBadge(s.lv)+btn('Герой ›','infoOpen:hero')+'</div>'+
+  (context?'<div class="era-metrics">'+context+'</div>':'')+
+  (huntTab?'<div class="era-exp"><small>EXP '+(s.lv===G.MAX_LEVEL?'MAX':s.xp+' / '+G.need(s))+'</small>'+bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')+'<small>'+vitality+'</small></div>':'')+
+  (!storeOk?'<p class="danger">Сохранение недоступно. Экспортируй прогресс.</p>':'')+'</header>';
+}
+function eraActivity(){
+ const q=petPanel(),roster=Object.keys(s.pets);
+ const link=(role,n)=>btn(n+' · '+roster.filter(id=>G.petRole(s,id)===role).length,'era:roster:'+role,false,q.filter===role?'selected':'');
+ const member=(id,n)=>id&&s.pets[id]?btn(n+' · '+esc(G.petDef(s,id).name),'p24:pick:'+id,false,petSelected===id?'selected':''):'';
+ return '<div class="era-team">'+member(s.activePet,'I')+member(s.echo.second,'II')+link('farm','Ферма')+'</div>';
+}
+function eraNavAlerts(){
+ return ['hunt','inventory','shop','skills'].filter(eraAlerts).join(' ');
+}
+function eraAlerts(tab){
+ if(tab==='hunt')return cityReadyQuests().length>0;
+ if(tab==='inventory')return Object.values(s.echo.chests).some(n=>n>0);
+ if(tab==='shop')return s.marketIncome>0;
+ if(tab==='skills')return !s.fight&&Object.keys(G.skills).some(k=>s.skill[k]<5&&s.jp>=20*(s.skill[k]+1)&&G.canLearn(s,k));
+ return false;
+}

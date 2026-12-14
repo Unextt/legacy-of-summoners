@@ -39,6 +39,7 @@
     "ui/session",
     "save/migration",
     "save/storage",
+    "ui/era",
     "ui/header",
     "ui/help",
     "ui/social",

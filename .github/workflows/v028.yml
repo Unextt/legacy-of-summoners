@@ -5,21 +5,65 @@ on:
     paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md', 'qa/v028-results.json']
 permissions:
   contents: read
-  actions: read
 jobs:
-  audit:
+  simulation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: qa
-      - uses: actions/download-artifact@v4
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
         with:
-          name: v028-before
-          path: before
-          run-id: 49280058614
-          github-token: ${{ github.token }}
+          node-version: '24'
       - run: |
+          npm ci
+          git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 HEAD
+          npm run build
+          git diff --exit-code
+          npm run check
+          npm run catalog
+          node qa/v0271-inventory.mjs
+          npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v028-offline
+          path: dist/
+          include-hidden-files: true
+          retention-days: 14
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Screen audit
+        run: node qa/v028-mobile.cjs ${{ matrix.engine }}
+      - name: Inspect new screens
+        if: always() && matrix.engine == 'chromium'
+        run: |
           python3 -m pip install Pillow -q
-          python3 qa/v028-preview.py before
+          python3 qa/v028-preview.py qa-output/v028/chromium/after
+      - name: Battle and inventory
+        if: always()
+        run: node qa/v027-browser.cjs ${{ matrix.engine }}
+      - name: Upgrade and recovery
+        if: always()
+        run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --era
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v028-${{ matrix.engine }}
+          path: qa-output/
+          retention-days: 14
