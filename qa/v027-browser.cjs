@@ -160,6 +160,26 @@ async function sample(b,l,width,old){
  await shot('inventory-centered');
  await p.evaluate(()=>{s.items[s.weapon].plus=0;render()});
  assert.equal(await p.locator('.ui21-hero-aura[data-weapon-aura]').count(),0);
+ // Four card qualities are separate stacks. Choosing one is explicit and never consumes a different grade.
+ const target=await p.evaluate(x=>{
+  s=G.load(JSON.stringify(x));s.fight=null;s.run=null;s.auto=false;infoStack=[];s.cards.wolf=5;s.echo.cards.wolf=[1,1,1];s.mirror=1;
+  tab='inventory';inventoryPage='cards';render();
+  return G.enemies.find(e=>e.pet==='wolf'&&!e.dungeonOnly).id;
+ },profile(150,11));
+ assert.equal(await p.locator('.petcard-bag-cell').filter({hasText:'Волк'}).count(),4);
+ const grades=await p.evaluate(()=>[...document.querySelectorAll('.petcard-bag-cell')].filter(e=>e.querySelector('b')?.textContent===G.pets.wolf.name).map(e=>Number(e.dataset.cardQuality)).sort());
+ assert.deepEqual(grades,[0,1,2,3]);
+ await shot('card-quality-bag');
+ await p.evaluate(id=>{const e=G.enemies.find(e=>e.id===id);s.zone=e.zone;enemySelected=id;worldPage='field';tab='hunt';render()},target);
+ assert.equal(await p.locator('[data-act="tame:'+target+':0"]').count(),1);
+ await tap('tameQuality:'+target+':3');
+ assert.equal(await p.locator('[data-act="tameQuality:'+target+':3"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await p.locator('[data-act="tame:'+target+':3"]').count(),1);
+ assert.equal(await p.locator('[data-act="tameMirror:'+target+':3"]').count(),1);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await shot('card-quality-picker');
+ await tap('tame:'+target+':3');
+ assert(await p.evaluate(()=>s.fight?.echoTameRank===3&&G.Echo.cardCounts(s,'wolf').join()==='2,1,1,0'));
  await c.close();
 }
 (async()=>{

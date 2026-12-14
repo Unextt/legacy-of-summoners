@@ -15,3 +15,23 @@
 .petcard-bag-cell .pet-frame-art[data-pet-species]{width:51px!important;height:68px!important;padding:5px!important}
 .economy-goods .trade-row>.pet-frame-art[data-pet-species],.trade-row>.pet-frame-art[data-pet-species],.warehouse-head>.pet-frame-art[data-pet-species],.economy-listing h3>.pet-frame-art[data-pet-species],.item h3>.pet-frame-art[data-pet-species]{width:25px!important;height:34px!important;padding:3px!important}
 }
+
+/* V0.27.2 card quality is independent of the species' rarity border. */
+[data-card-quality="0"]{--card-quality-color:#b9c3cf;--card-quality-bg:#28303a}
+[data-card-quality="1"]{--card-quality-color:#8fc9ff;--card-quality-bg:#142e4e}
+[data-card-quality="2"]{--card-quality-color:#d6adff;--card-quality-bg:#352149}
+[data-card-quality="3"]{--card-quality-color:#ffda8b;--card-quality-bg:#49341c}
+.quality-card{position:relative;display:inline-grid;place-items:center;flex:none;padding:2px;border-radius:5px;border:1px solid var(--card-quality-color);box-shadow:0 0 3px var(--card-quality-color);background:var(--card-quality-bg);max-width:100%}
+.quality-card img{display:block;margin:0!important;object-fit:contain}
+.card-quality-badge{display:inline-grid;place-items:center;box-sizing:border-box;min-width:16px;height:16px;padding:0 3px;font:800 9px/1 system-ui,sans-serif;border:1px solid var(--card-quality-color);border-radius:4px;color:var(--card-quality-color);background:var(--card-quality-bg);white-space:nowrap;pointer-events:none}
+.quality-card>.card-quality-badge,.p24-mini>.card-quality-badge{position:absolute;top:2px;right:2px;z-index:3}
+.petcard-bag-cell .card-quality-label{color:var(--card-quality-color);font-weight:700;overflow-wrap:anywhere;white-space:normal}
+.petcard-bag-cell .quality-card{margin:0 auto 2px}
+.tame-quality-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:5px 0}
+.tame-quality-picker .tame-quality-option{display:flex;align-items:center;text-align:left;gap:4px;min-width:0;min-height:44px;padding:4px!important;color:var(--card-quality-color);font-size:11px;line-height:1.15;background:var(--card-quality-bg);border-color:var(--card-quality-color)}
+.tame-quality-option>span:last-child{min-width:0;overflow-wrap:anywhere}
+.tame-quality-option small{display:block;font-size:10px;color:inherit;margin-top:3px}
+.tame-quality-picker .tame-quality-option.selected{box-shadow:inset 0 0 0 1px var(--card-quality-color),0 0 4px var(--card-quality-color)}
+.loot-item .quality-card{width:36px;height:36px;flex:0 0 36px}
+.loot-item .quality-card img{width:100%!important;height:100%!important}
+.loot-item .quality-card .card-quality-badge{min-width:13px;height:13px;font-size:8px;top:0;right:0}

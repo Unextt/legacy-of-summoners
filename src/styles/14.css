@@ -549,5 +549,5 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 @media(max-width:350px){.growth-pet-detail .ui21-pet-profile>.art{height:76px}.ui21-growth-nav button,.ui21-pet-subnav button{font-size:10px}.ui21-skill-summary small{font-size:10px}}
 
 /* V0.27.1: leave the rarity frame and slot badges fixed; center only the item artwork. */
-.inv-cell>img.item-frame-art,.inv-detail-art>img.item-frame-art{position:absolute!important;left:50%!important;top:50%!important;width:89%!important;height:89%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain;object-position:center;transform:translate(calc(-50% + var(--item-center-x,0%)),calc(-50% + var(--item-center-y,0%)))!important;pointer-events:none}
+.inv-cell>img.item-frame-art,.inv-detail-art>img.item-frame-art{position:absolute!important;left:50%!important;top:50%!important;width:89%!important;height:auto!important;aspect-ratio:1/1;box-sizing:border-box;padding:0!important;border:0!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain;object-position:center;transform:translate(calc(-50% + var(--item-center-x,0%)),calc(-50% + var(--item-center-y,0%)))!important;pointer-events:none}
 .ui21-hero-aura>img{object-position:center bottom}

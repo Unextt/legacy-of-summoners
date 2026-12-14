@@ -47,3 +47,33 @@ function check(g){
 }
 assert.deepEqual(check(Game),check(compiled));
 console.log('PASS wing duplicates, identical relic effects, distinct relic variants, warehouse, equipped, full bag, chest, rift, save and bundle parity');
+
+// Explicit card quality selection, invalid selection atomicity, and save compatibility.
+function tameProfile(g){
+ const s=g.load(JSON.stringify(profile(150,11)));assert(s);s.fight=null;s.run=null;s.auto=false;s.hp=g.maxHp(s);
+ s.cards.wolf=5;s.echo.cards.wolf=[1,1,1];s.mirror=2;return s;
+}
+function cards(g){
+ for(let q=0;q<4;q++){
+  const s=tameProfile(g),E=g.Echo,enemy=g.enemies.find(e=>e.pet==='wolf'&&!e.dungeonOnly);
+  assert.deepEqual(Array.from(E.cardCounts(s,'wolf')),[2,1,1,1]);
+  const before=JSON.stringify(s);
+  for(const bad of [-1,4,1.5,NaN]){assert.equal(g.start(s,enemy.id,true,false,bad),false);assert.equal(JSON.stringify(s),before);}
+  assert(g.start(s,enemy.id,true,true,q));
+  assert.equal(s.fight.echoTameRank||0,q);assert.equal(s.mirror,1);
+  const expected=[2,1,1,1];expected[q]--;
+  assert.deepEqual(Array.from(E.cardCounts(s,'wolf')),expected);
+  const saved=g.load(JSON.stringify(s));assert(saved);assert.equal(saved.fight.echoTameRank||0,q);
+  const pets=new Set(Object.keys(saved.pets));saved.fight.hp=1;g.tick(saved,()=>0,1);
+  assert(!saved.fight);
+  const id=Object.keys(saved.pets).find(k=>!pets.has(k));assert(id,'successful tame '+q);
+  assert.equal(E.petQuality(saved,id).rank,q);assert(g.load(JSON.stringify(saved)));
+ }
+ const s=tameProfile(g),e=g.enemies.find(x=>x.pet==='wolf'&&!x.dungeonOnly),E=g.Echo;
+ s.cards.wolf=3;s.echo.cards.wolf=[1,1,1];
+ const before=JSON.stringify(s);assert.equal(g.start(s,e.id,true,false,0),false);assert.equal(JSON.stringify(s),before);
+ assert(g.start(s,e.id,true));assert.equal(s.fight.echoTameRank,3); // legacy API
+ assert.equal(E.cardCounts(s,'wolf')[3],0);
+}
+cards(Game);cards(compiled);
+console.log('PASS explicit card grades, counts, unavailable/invalid requests, successful taming, legacy priority and reload');
