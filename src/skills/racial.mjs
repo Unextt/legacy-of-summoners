@@ -1,3 +1,4 @@
+import { FateCombat } from '../combat/fate.mjs';
 import { enemies, gearFor } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
 import { equipped } from '../data/equipment.mjs';
@@ -104,9 +105,9 @@ function growthAsPet(s,fn){const had=growthPetAction.has(s);growthPetAction.add(
 function growthHeroDamage(s,raw,magic,rng){const e=growthEffects(s),f=s.fight,armor=Rifts.rules(s)?.resist??enemyRules[f.id][2];
  if(f.racial?.expose>0){raw*=1+f.racial.expose;f.racial.expose=0;}
  return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+Math.min(8,e.directPower)/100)+(magic?armor*Math.min(10,e.magicPen)/100:0),magic,rng);}
-function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100))return;
+function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s),fateLife=FateCombat.leech(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100+fateLife))return;
  const t=Math.floor(f.elapsed+1e-8);if(f.growthLifeSecond!==t){f.growthLifeSecond=t;f.growthLifeUsed=0;}
- const heal=Math.max(0,Math.min(actual*Math.min(6,e.lifesteal+aw(s).lifesteal/100)/100,H*.003-(f.growthLifeUsed||0),H-s.hp));
+ const heal=Math.max(0,Math.min(actual*Math.min(fateLife?10:6,e.lifesteal+aw(s).lifesteal/100+fateLife)/100,H*(fateLife?.004:.003)-(f.growthLifeUsed||0),H-s.hp));
  s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;
 }
 function growthOwnHeal(s,n){return n*(1+(Math.min(10,growthEffects(s).healPower)+Talent.effect(s,'heal'))/100);}

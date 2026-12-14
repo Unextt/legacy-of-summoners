@@ -1,3 +1,4 @@
+import { FateCombat } from '../combat/fate.mjs';
 import { MAX_LEVEL, pets, gear } from '../data/catalog.mjs';
 import { skills, races, specs, jobCap } from '../data/skills.mjs';
 import { racialSkill, growthEffects, growthRegenRates } from '../skills/racial.mjs';
@@ -67,8 +68,8 @@ const WorldArena=(()=>{
   const z={...s,fight:null,run:null},q=stats(z),hp=Math.max(1,maxHp(z)),mp=Math.max(0,maxMp(z)),options=[];
   for(const [k,n] of Object.entries(z.skill)){if(!n||!canLearn(z,k))continue;const d=skillProfile(z,k);if(d)options.push(d);}
   options.sort((a,b)=>(b.damage+b.heal*.7)/(b.cd||1)-(a.damage+a.heal*.7)/(a.cd||1));
-  const companions=[petProfile(z,z.activePet),petProfile(z,Echo.secondaryPet(z),true)].filter(Boolean),g=growthEffects(z),regen=growthRegenRates(z);
-  return {hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,path:z.path,spec:z.spec,level:z.lv,castSpeed:q.castSpeed,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
+  const companions=[petProfile(z,z.activePet),petProfile(z,Echo.secondaryPet(z),true)].filter(Boolean),g=growthEffects(z),regen=growthRegenRates(z),fate=FateCombat.bonuses(z);
+  return {...(Object.keys(fate).length?{fate}:{}),hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,path:z.path,spec:z.spec,level:z.lv,castSpeed:q.castSpeed,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
  }
  const gearLevels=new Map();
  function levelGear(level){if(!gearLevels.has(level)){const list=Object.values(gear).filter(g=>!g.fate&&g.lv<=level),max=(slot,k)=>Math.max(0,...list.filter(g=>g.slot===slot).map(g=>g[k]||0));gearLevels.set(level,{atk:max('weapon','atk')+max('ring','atk'),def:max('armor','def')+max('head','def')+max('feet','def'),hp:max('belt','hp')});}return gearLevels.get(level);}
@@ -113,15 +114,16 @@ const WorldArena=(()=>{
   const statuses=()=>states.map(t=>[['shield','Щит',t.ward>r&&t.shield>0],['weak','Ослабление',t.weak>r],['stun','Оглушение',t.stun>r],['slow','Замедление',t.slow>r],['bleed','Кровотечение',t.bleed>r],['burn','Горение',t.burn>r],['poison','Яд',t.poison>r],['bond','Связь',t.bond>r],['hot','Лечение',t.hot>r],['haste','Ускорение',t.haste>r],['accuracy','Точность',t.accuracy>r],['cast','Колдовство',t.cast>r],['mark','Метка света',t.mark>r]].filter(x=>x[2]).map(x=>x.slice(0,2)));
   const emit=(r,side,kind,n,name='')=>{const e=[r,side,kind,Math.max(0,Math.round(n)),name];log.push(e);frames.push([...e,...health(),...mana()]);statusFrames.push(statuses());if(log.length>12)log.shift();};
   let r=0,step=0;const rnd=()=>random(seed,step++)/4294967296;
-  function heal(i,n,name){const v=Math.min(q[i].hp-hp[i],Math.max(0,Math.round(n*combatScale.heal)));if(v>0&&hp[i]>0){hp[i]+=v;if(!i)meter.healed+=v;emit(r,i,'heal',v,name);}return v;}
-  function shield(i,n,time,name){const t=states[i],v=Math.min(q[i].hp*.24,Math.round(n*combatScale.shield));if(v>t.shield){t.shield=v;t.ward=r+Math.max(1,time);emit(r,i,'shield',v,name);}}
+  function heal(i,n,name){if(!['Регенерация','Периодическое лечение','Пассивное похищение жизни','Уникальное похищение жизни'].includes(name))n*=1+FateCombat.percent(q[i].fate,'healReceived')/100;const v=Math.min(q[i].hp-hp[i],Math.max(0,Math.round(n*combatScale.heal)));if(v>0&&hp[i]>0){hp[i]+=v;if(!i)meter.healed+=v;emit(r,i,'heal',v,name);}return v;}
+  function shield(i,n,time,name){const t=states[i],base=Math.min(q[i].hp*.24,Math.round(n*combatScale.shield)),v=Math.min(q[i].hp*.24,base+Math.floor(Math.max(0,base-t.shield)*FateCombat.percent(q[i].fate,'shieldReceived')/100));if(v>t.shield){t.shield=v;t.ward=r+Math.max(1,time);emit(r,i,'shield',v,name);}}
   function status(i,name){emit(r,i,'status',0,name);}
   function dot(i,key,n,time,source='hero',skillId=key){const t=states[1-i];if(t[key]<=r||n*combatScale.dot>=t[key+'Dmg'])t[key+'Cause']={source,skillId};if(t[key]<=r)t[key+'Dmg']=0;t[key]=Math.max(t[key],r+time+1);t[key+'Dmg']=Math.max(t[key+'Dmg'],Math.max(1,Math.round(n*combatScale.dot)));}
   function control(i,n){const t=states[1-i];if(n>0&&r>=t.controlUntil){t.stun=r+Math.min(combatScale.control,Math.max(1,Math.ceil(n*.7)));t.controlUntil=r+5;status(i,'Оглушение');}}
   function damage(i,n,kind,name,crit=false,cause=null){
-   const j=1-i,t=states[j];n=Math.min(Math.max(1,Math.floor(q[j].hp*.23)),Math.max(0,Math.round(n)));if(t.ward>r&&t.shield>0){const v=Math.min(n,t.shield);t.shield-=v;n-=v;if(!j)meter.absorbed+=v;if(v)emit(r,j,'absorb',v,'Щит');}
+   const j=1-i,t=states[j],beforeHp=hp[j];n=Math.min(Math.max(1,Math.floor(q[j].hp*.23)),Math.max(0,Math.round(n)));if(t.ward>r&&t.shield>0){const v=Math.min(n,t.shield);t.shield-=v;n-=v;if(!j)meter.absorbed+=v;if(v)emit(r,j,'absorb',v,'Щит');}
    if(t.iron>r&&t.ironBudget>0&&states[i].weak<=r){const v=Math.min(t.ironBudget,Math.floor(n*.35));t.ironBudget-=v;n-=v;if(v)emit(r,j,'absorb',v,'Железный покров');}
    n=Math.min(hp[j],n,Math.max(1,Math.floor(q[j].hp*.23)));hp[j]-=n;
+   const emergency=FateCombat.percent(q[j].fate,'emergencyWard');if(emergency&&hp[j]>0&&beforeHp>=q[j].hp*.25&&hp[j]<q[j].hp*.25&&!t.fate?.ward){FateCombat.state(t).ward=true;const v=Math.ceil(q[j].hp*emergency/100);if(v>t.shield){t.shield=v;t.ward=Math.max(t.ward,r+4);emit(r,j,'shield',v,'Последний бастион');}}
    if(i)meter.received+=n;
    else{
     meter.seconds=r;
@@ -131,15 +133,18 @@ const WorldArena=(()=>{
   }
   function hit(i,raw,magic,kind,name,ordinary=false,petCtx=null){
    const j=1-i,att=q[i],target=q[j],u=states[i],out=stance[i]==='aggressive'?1.18:stance[i]==='guard'?.88:1,inc=stance[j]==='aggressive'?1.13:stance[j]==='guard'?.80:1;
-   if(rnd()*100>=clamp(94+att.accuracy-target.evasion+(u.accuracy>r?u.accuracyPct||8:0),65,99)){if(!i)meter.misses++;emit(r,i,'miss',0,name);return 0;}
+   const hitRoll=rnd()*100,hitBase=94+att.accuracy+(u.accuracy>r?u.accuracyPct||8:0);if(hitRoll>=clamp(hitBase-target.evasion,65,99)){if(hitRoll<clamp(hitBase,65,99)&&FateCombat.percent(target.fate,'evadeDamage'))FateCombat.state(states[j]).evade=true;if(!i)meter.misses++;emit(r,i,'miss',0,name);return 0;}
    const crit=rnd()<att.crit,armor=(magic?target.resist:target.def)*(magic?1-att.passive.pen/100:1);
    if(u.expose>r){raw*=1.05;u.expose=0;}if(att.race==='shadow'&&u.passiveCd<=r&&hp[j]<target.hp*.35&&!ordinary){raw*=1.06;u.passiveCd=r+12;}
+   if(att.fate){const enemy=states[j],pet=!!petCtx,skill=pet?name!==petCtx.p.name:!ordinary;raw*=1+FateCombat.damagePct(att.fate,{own:!pet,pet,pet2:pet&&petCtx.p.secondary,dual:att.companions.length>1,skill,ordinary,hp:hp[i]/att.hp,mp:mp[i]/Math.max(1,att.mp),targetHp:hp[j]/target.hp,burn:enemy.burn>r,slow:enemy.slow>r,bleed:enemy.bleed>r,boss:false,elapsed:r},FateCombat.state(u))/100;}
    let n=raw*out*inc*(.88+rnd()*.24)*(crit?att.critMult:1)*100/(100+armor*100/(att.atk*3+100))*combatScale.damage;
    if(u.weak>r)n*=1-u.weakPct;if(u.poison>r&&u.weak<=r)n*=.82;if(u.mark>r&&ordinary){n*=1-u.markPct;u.mark=0;}if(ordinary){n*=1-target.passive.guard/100;const t=states[j];if(target.race==='dawn'&&hp[j]<=target.hp*.40&&t.passiveCd<=r){n*=.92;t.passiveCd=r+12;}n*=1-Math.min(12,target.companions.reduce((v,p)=>v+(p.talents.ward||0),0))/100;}
    if(petCtx){const {p,c}=petCtx,ta=p.talents;let extra=(ta.bite||0)+(att.companions.length>1?ta.pair||0:0)+(hp[j]<=target.hp*.30?ta.finish||0:0)+(crit?ta.crit||0:0);if(ta.follow&&c.follow<=r){extra+=ta.follow;c.follow=r+5;}n*=1+Math.min(16,extra)/100;}
+   if(target.fate)n*=1-FateCombat.guardPct(target.fate,{hp:hp[j]/target.hp,magic,heavy:false,boss:false,elapsed:r})/100;
+   const fateLife=kind!=='pet'&&hp[i]<att.hp*.35?FateCombat.percent(att.fate,'lowHpLeech'):0;
    const dealt=damage(i,Math.max(1,n),kind,name,crit,petCtx?{source:petCtx.p.secondary?'pet2':'pet',skillId:name===petCtx.p.name?'':name}:null);
    if(dealt&&petCtx){const {p,c}=petCtx,ta=p.talents;if(ta.heal&&c.heal<=r){c.heal=r+5;heal(i,Math.min(dealt*ta.heal/100,att.hp*.012),p.name);}if(ta.weaken&&c.slow<=r){c.slow=r+8;states[j].slow=r+2;states[j].slowPct=Math.max(states[j].slowPct,ta.weaken*.25);status(i,'Сбивающий удар');}}
-   if(dealt&&att.passive.life&&kind!=='pet')heal(i,Math.min(dealt*att.passive.life/100,att.hp*.003),'Пассивное похищение жизни');
+   if(dealt&&(att.passive.life||fateLife)&&kind!=='pet')heal(i,Math.min(dealt*Math.min(fateLife?10:6,att.passive.life+fateLife)/100,att.hp*(fateLife?.004:.003)),fateLife?'Уникальное похищение жизни':'Пассивное похищение жизни');
    if(dealt&&ordinary&&att.race==='wild'&&u.passiveCd<=r){u.haste=r+4;u.passiveCd=r+12;}return dealt;
   }
   function eligible(i,k){
@@ -182,7 +187,7 @@ const WorldArena=(()=>{
    }
    if(!hp[0]||!hp[1])break;
    const speeds=q.map((z,i)=>z.speed*(states[i].slow>r?1-states[i].slowPct:1)*(states[i].haste>r?1.06:1)),order=rnd()<speeds[0]/(speeds[0]+speeds[1])?[0,1]:[1,0];
-   for(const i of order){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i],j=1-i;mp[i]=Math.min(z.mp,mp[i]+Math.max(1,z.mp*.017,z.passive.mpRegen));
+   for(const i of order){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i],j=1-i;mp[i]=Math.min(z.mp,mp[i]+Math.max(1,z.mp*.017,z.passive.mpRegen)*(1+(mp[i]<z.mp*.35?FateCombat.percent(z.fate,'lowMpRegen'):0)/100));
     if(t.stun<=r){const ready=z.skills.map((k,n)=>({k,n})).filter(({k,n})=>cd[i][n]<=r&&mp[i]>=k.cost&&eligible(i,k));
      if(!i&&skillOrder.length){
       for(let j=ready.length-1;j>=0;j--)if(!skillOrder.includes(ready[j].k.key))ready.splice(j,1);

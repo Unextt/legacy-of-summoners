@@ -1,0 +1,67 @@
+{
+  "stage": "FATE.2 candidate",
+  "base": "c50032335e976a5f53d00c46591b4504b264be9a",
+  "priorCI": {
+    "id": 49382011342,
+    "result": "success"
+  },
+  "checks": 331,
+  "heroFamilies": 25,
+  "companionFamiliesDeferred": 18,
+  "hits": [
+    [
+      671,
+      671
+    ],
+    [
+      671,
+      671
+    ],
+    [
+      671,
+      671
+    ],
+    [
+      671,
+      671
+    ],
+    [
+      738,
+      671
+    ]
+  ],
+  "legacy": [
+    {
+      "enemy": "rat",
+      "steps": 24
+    },
+    {
+      "enemy": "wolf",
+      "steps": 39
+    },
+    {
+      "enemy": "mistwolf",
+      "steps": 45
+    },
+    {
+      "enemy": "ironbeast",
+      "steps": 45
+    },
+    {
+      "enemy": "frostwolf",
+      "steps": 45
+    },
+    {
+      "enemy": "eternalknight",
+      "steps": 25
+    }
+  ],
+  "cache": "d6ffae36266d11a5",
+  "limitations": [
+    "not full class balance",
+    "PvP projection not yet exercised by dedicated simulation",
+    "no physical iPhone",
+    "Node QA pending",
+    "pet equipment later"
+  ]
+}

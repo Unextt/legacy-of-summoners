@@ -1,3 +1,4 @@
+import { FateCombat } from '../combat/fate.mjs';
 import { gearFor } from '../data/catalog.mjs';
 import { equipped } from '../data/equipment.mjs';
 import { cleanProperties, rarityOf, traitRates, traitCaps } from '../items/gear.mjs';
@@ -18,9 +19,9 @@ const penalty=Math.min(15,Math.max(0,(q?.lv??e.lv)-s.lv-3)*2+(elite?5:0));
 return Math.min(100,100-penalty+combatTraits(s).accuracy-(q?.aff.evasion||0));}
 function speedPlan(base,pct,credit=0){if(!pct)return {time:base,credit:0};const grid=tickBase(base),save=grid-grid/(1+pct/100),sum=Math.max(0,Math.min(.25,credit))+save,steps=Math.min(Math.round(grid*4)-1,Math.floor((sum+1e-9)*4));return {time:grid-steps*.25,credit:Math.max(0,sum-steps*.25)};}
 function castTime(s,k){const a=racialSkill(s,k);if(!a?.cast)return 0;return growthSpeed()?Math.max(.25,tickBase(a.cast)/(1+combatTraits(s).castSpeed/100)):tickBase(a.cast)/(1+combatTraits(s).castSpeed/100);}
-function autoHit(s,e,rng){const f=s.fight,chance=hitChance(s,e,!!f.elite);if(chance<100&&rng()*100>=chance){note(s,'Промах героя');vfxEvent(s,f,'miss',{target:'enemy'});return 0;}const n=damageEnemy(s,attack(s),s.path!=='warrior',rng);if(n>0&&f.hp>0)burstOnHit(s);if(n>0&&passiveEnabled()&&s.race==='wild'&&raceState(f).passiveCd<=0){raceState(f).passiveHaste=4;raceState(f).passiveCd=12;}return n;}
+function autoHit(s,e,rng){const f=s.fight,chance=hitChance(s,e,!!f.elite);if(chance<100&&rng()*100>=chance){note(s,'Промах героя');vfxEvent(s,f,'miss',{target:'enemy'});return 0;}const n=damageEnemy(s,attack(s),s.path!=='warrior',rng,undefined,undefined,true);if(n>0&&f.hp>0)burstOnHit(s);if(n>0&&passiveEnabled()&&s.race==='wild'&&raceState(f).passiveCd<=0){raceState(f).passiveHaste=4;raceState(f).passiveCd=12;}return n;}
 function ordinaryEnemyHit(s,e,rng){const q=Rifts.rules(s),dodge=combatTraits(s).evasion-(q?.aff.accuracy||0);
-if(dodge>0&&rng()*100<dodge){note(s,'Уклонение от атаки');vfxEvent(s,s.fight,'dodge',{source:'enemy',target:'hero'});return 0;}
+if(dodge>0&&rng()*100<dodge){note(s,'Уклонение от атаки');FateCombat.dodge(s,s.fight);vfxEvent(s,s.fight,'dodge',{source:'enemy',target:'hero'});return 0;}
 if(q)return damageHero(s,Rifts.hit(s,q.atk,q.magic,rng,true),q.magic,true);
 return damageHero(s,e.atk*(Echo.meetings[s.fight.echoMeeting]?.atk??(s.fight.elite?(e.lv<=15?1.65:1.35):1)),e.id==='shade',true);}
 export { normalInterval, combatTraits, tickBase, castTime, speedPlan, autoHit, ordinaryEnemyHit, hitChance };

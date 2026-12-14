@@ -1,3 +1,4 @@
+import { FateCombat } from '../combat/fate.mjs';
 import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
 import { grantGear, dropQuality } from '../items/gear.mjs';
@@ -490,7 +491,7 @@ const Rifts = (() => {
     const row=current(s);
     if(f===null)return true;
     const q=fightRules(run,row);
-    if(!f||f.id!==row.enemy||row.kind==='cache'||f.hp<=0||!bounded(f.hp,q.maxHp)||f.maxHp!==q.maxHp||
+    if(!f||!FateCombat.valid(f)||f.id!==row.enemy||row.kind==='cache'||f.hp<=0||!bounded(f.hp,q.maxHp)||f.maxHp!==q.maxHp||
       f.tame!==false||f.mirror!==false||f.elite!==q.elite||!bounded(f.elapsed,battleLimit)||!f.cd||!f.effects||
       !Object.keys(skills).every(k=>bounded(f.cd[k],600))||!Object.values(f.effects).every(n=>bounded(n,600))||
       !['weak','stun','bleed','ward','bond'].every(k=>Object.hasOwn(f.effects,k))||

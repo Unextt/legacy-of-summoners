@@ -20,6 +20,7 @@
     "combat/meter",
     "combat/traits",
     "characters/stats",
+    "combat/fate",
     "data/trade",
     "economy/trade",
     "data/contracts",

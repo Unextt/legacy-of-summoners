@@ -1,3 +1,4 @@
+import { FateCombat } from '../combat/fate.mjs';
 import { pets, enemies } from '../data/catalog.mjs';
 import { petMeta } from '../data/companions.mjs';
 import { petRole, petSpecies, petAttack } from '../pets/companions.mjs';
@@ -381,10 +382,10 @@ const Echo = (() => {
       damageEnemy(s,petAttack(s,id)*petPower(s)*.55*scale,false,rng,target,'special');
       if(!f.hp)win(s,rng);
     }else if(style==='heal'){
-      const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.035*scale)));s.hp+=heal;
+      const before=s.hp;const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.035*scale)));s.hp+=heal;FateCombat.support(s,f,before,f.shield);
       if(heal)vfxEvent(s,f,'heal',{source:target,target:'hero',amount:heal});
     }else{
-      f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*.045*scale));f.effects.ward=Math.max(f.effects.ward,4);vfxEvent(s,f,'shield',{source:target,target:'hero',amount:f.shield});
+      const before=f.shield;f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*.045*scale));FateCombat.support(s,f,s.hp,before);f.effects.ward=Math.max(f.effects.ward,4);vfxEvent(s,f,'shield',{source:target,target:'hero',amount:f.shield});
     }
     return true;
   }
@@ -396,10 +397,10 @@ const Echo = (() => {
     if(style==='attack'){
       damageEnemy(s,petAttack(s,id)*petPower(s)*.75,false,rng,'pet2','support');if(!f.hp)win(s,rng);
     }else if(style==='heal'){
-      const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.06)));s.hp+=heal;
+      const before=s.hp;const heal=Math.min(maxHp(s)-s.hp,Math.ceil(Rifts.heal(s,maxHp(s)*.06)));s.hp+=heal;FateCombat.support(s,f,before,f.shield);
       if(heal)vfxEvent(s,f,'heal',{source:'pet2',target:'hero',amount:heal});
     }else{
-      f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*.07));f.effects.ward=Math.max(f.effects.ward,4);vfxEvent(s,f,'shield',{source:'pet2',target:'hero',amount:f.shield});
+      const before=f.shield;f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*.07));FateCombat.support(s,f,s.hp,before);f.effects.ward=Math.max(f.effects.ward,4);vfxEvent(s,f,'shield',{source:'pet2',target:'hero',amount:f.shield});
     }
     return true;
   }
