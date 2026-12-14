@@ -1,12 +1,59 @@
-name: New Era mobile QA
+name: New Era QA
 on:
   push:
     branches: [dev/v028-new-era-ui]
     paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md', 'qa/v028-results.json']
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: v028-${{ github.ref }}-${{ startsWith(github.event.head_commit.message, '[FULL]') && github.run_id || 'intermediate' }}
+  cancel-in-progress: ${{ !startsWith(github.event.head_commit.message, '[FULL]') }}
+env:
+  LEVEL: ${{ startsWith(github.event.head_commit.message, '[FULL]') && 'FULL' || startsWith(github.event.head_commit.message, '[FAST]') && 'FAST' || 'TARGETED' }}
 jobs:
+  fast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      matrix: ${{ steps.run.outputs.matrix }}
+      heavy: ${{ steps.run.outputs.heavy }}
+      from: ${{ steps.since.outputs.from }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Locate last qualified ancestor
+        id: since
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from=872a7e23c5dfb5ff17d52434a9c53e6470a16a52
+          if [ "$LEVEL" = TARGETED ]; then
+            candidates=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/v028.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=30" --jq '.workflow_runs[] | select(.name=="New Era QA") | select(.head_commit.message | startswith("[FAST]") | not) | .head_sha') || candidates=""
+            for sha in $candidates; do
+              if git merge-base --is-ancestor "$sha" HEAD; then from=$sha; break; fi
+            done
+          fi
+          echo "from=$from" >> "$GITHUB_OUTPUT"
+      - run: npm ci --prefer-offline --no-audit
+      - id: run
+        env:
+          QA_FROM: ${{ steps.since.outputs.from }}
+        run: node qa/run.cjs "$LEVEL" fast
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v028-fast
+          path: qa-output/v028/run-fast.json
+          retention-days: 14
   simulation:
+    needs: fast
+    if: needs.fast.outputs.heavy == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -16,28 +63,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: |
-          npm ci
-          git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 HEAD -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render
-          git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 HEAD
-          npm run build
-          git diff --exit-code
-          npm run check
-          node qa/v028-integrity.cjs
-          npm run catalog
-          node qa/v0271-inventory.mjs
-          npm test
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - env:
+          QA_FROM: ${{ needs.fast.outputs.from }}
+        run: node qa/run.cjs "$LEVEL" core
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v028-core
+          path: qa-output/v028/run-core.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success() && env.LEVEL == 'FULL'
         with:
           name: v028-offline
           path: dist/
           include-hidden-files: true
           retention-days: 14
   mobile:
+    needs: fast
+    if: needs.fast.outputs.matrix != '[]'
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: ${{ fromJSON(needs.fast.outputs.matrix) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -47,25 +97,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: |
-          npm ci
-          npx playwright install --with-deps ${{ matrix.engine }}
-      - name: Screen audit
-        run: node qa/v028-mobile.cjs ${{ matrix.engine }}
-      - name: Inspect new screens
-        if: always() && matrix.engine == 'chromium'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+      - name: Prepare browser
+        run: |
+          engine=${{ matrix.engine }}
+          if [ "$engine" = chromium ]; then
+            npx playwright install chromium --only-shell
+          else
+            npx playwright install webkit
+          fi
+          if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            npx playwright install-deps "$engine"
+            node -e "require('playwright').$engine.launch().then(b=>b.close())"
+          fi
+      - name: Browser acceptance
+        env:
+          QA_FROM: ${{ needs.fast.outputs.from }}
+        run: node qa/run.cjs "$LEVEL" browser ${{ matrix.engine }}
+      - name: Prepare visual evidence
+        if: always() && env.LEVEL == 'FULL'
         run: |
           python3 -m pip install Pillow -q
-          python3 qa/v028-preview.py qa-output/v028/chromium/after
-      - name: Navigation, transactions and save round trip
-        if: always()
-        run: node qa/v028-touch.cjs ${{ matrix.engine }}
-      - name: Battle and inventory
-        if: always()
-        run: node qa/v027-browser.cjs ${{ matrix.engine }}
-      - name: Upgrade and recovery
-        if: always()
-        run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --era
+          python3 qa/v028-compare.py ${{ matrix.engine }}
+          if [ "${{ matrix.engine }}" = chromium ]; then python3 qa/v028-preview.py qa-output/v028/chromium/after; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

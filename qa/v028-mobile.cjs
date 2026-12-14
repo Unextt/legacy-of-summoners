@@ -1,6 +1,6 @@
 const {profile,host,launch,context,GAME,stats}=require('./rebirth/lab.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const engine=process.argv[2],audit=process.argv[3]==='audit';
+const engine=process.argv[2],targeted=process.argv[3]==='targeted';
 const base='872a7e23c5dfb5ff17d52434a9c53e6470a16a52';
 const screens=['entry','hunt','city','dungeon','boss','rifts','inventory','cards','materials','skills','pets','shop','market','warehouse','village','settings','worldchat','arena','worldrank','worldmarket'];
 async function sample(b,l,width,old,level){
@@ -61,9 +61,9 @@ async function sample(b,l,width,old,level){
 (async()=>{
  const b=await launch(engine),l=await host(true,base);
  try{
- for(const old of [true,false]){
-  for(const width of [393,320,430])await sample(b,l,width,old,150);
-  for(const level of [1,75])await sample(b,l,393,old,level);
+ for(const old of (targeted?[false]:[true,false])){
+  for(const width of (targeted?[393]:[393,320,430]))await sample(b,l,width,old,150);
+  if(!targeted)for(const level of [1,75])await sample(b,l,393,old,level);
  }
  }finally{l.close();await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

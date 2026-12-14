@@ -9,6 +9,9 @@
     "playwright": "1.58.2"
   },
   "scripts": {
+    "qa:fast": "node qa/run.cjs FAST",
+    "qa:targeted": "node qa/run.cjs TARGETED",
+    "qa:full": "node qa/run.cjs FULL",
     "start": "python3 -m http.server 8025 --bind 127.0.0.1 --directory dist",
     "build": "node tools/build.mjs && node qa/r14-cache.cjs --write && node tools/package.mjs",
     "check": "node tools/build.mjs --check && node --check pwa.js && node --check sw.js && node --check world-fx.js && npm run cache",
