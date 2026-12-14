@@ -13,3 +13,7 @@
 ## RC2 PWA follow-up
 
 CI 49292315068: FAST, simulation, Chromium PASS; WebKit passed UI, touch and combat before failure in rejected upgrade: two CacheStorage entries instead of one. No runtime change made in this follow-up. Harden asynchronous worker observation and require the identical strict cache postcondition after a bounded 15 s visibility window, with exact old cache identity, completeness and diagnostics. Added focused two-browser recovery CI with both V0.27.2 and actual published V0.28 as upgrade origins; candidate cache identity must differ even when version label matches. A persistent orphan cache is still a failure. No publication before verified results.
+
+## WebKit follow-up 2
+
+CI 49295632095: Chromium PASS from both previous versions; WebKit passed the cut scenario but registration.update() rejected with Internal error during the quota scenario. Test harness now distinguishes API rejection from a redundant worker, requires explicit fault execution evidence (cut request, quota probe inside failing Cache.put, or corrupted payload request), checks no pending worker, exact previous cache identity and full SHA verification after each fault. Bounded retries only when the fault has not been exercised. Runtime unchanged. No approval or publication until PASS.

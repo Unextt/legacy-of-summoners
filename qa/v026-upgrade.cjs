@@ -46,20 +46,36 @@ async function upgrade(b,l){
  for(const fault of ['cut','quota','bad']){
   console.log('FAULT',fault,'starting');
   const initialHits=l.hits;
+  let badServed=0,attempt=0;
+  const initialProof=l.quotaProof||0;
   l.fail=fault==='cut'?GAME:null;
   l.transform=(name,data)=>{
-   if(name==='sw.js')return data+'\n// '+fault+(fault==='quota'?'\nCache.prototype.put=async()=>{throw new DOMException("QA","QuotaExceededError")};':'');
-   if(fault==='bad'&&name===GAME)return 'corrupted';
+   if(name==='sw.js')return data+'\n// '+fault+' attempt '+attempt+(fault==='quota'?'\nCache.prototype.put=async()=>{await fetch(new URL("__qa_quota_proof",self.registration.scope),{cache:"no-store"});throw new DOMException("QA","QuotaExceededError")};':'');
+   if(fault==='bad'&&name===GAME){badServed++;return 'corrupted';}
    return data;
   };
-  const state=await update(p);assert.equal(state,'redundant',state);
-  if(fault==='cut')assert(l.hits>initialHits);
+  const proof=()=>fault==='cut'?l.hits>initialHits:fault==='quota'?(l.quotaProof||0)>initialProof:badServed>0;
+  let state;
+  // A browser may reject registration.update() rather than expose a redundant worker.
+  // Never count that as a fault-test pass without evidence that the actual fault ran.
+  for(attempt=1;attempt<=3;attempt++){
+   state=await update(p);
+   if(state==='installed')throw Error('Faulty worker installed: '+fault);
+   console.log('FAULT result',fault,state,'injected',proof());
+   if(proof())break;
+   if(!state.startsWith('rejected:')&&state!=='redundant')throw Error(state);
+   await p.waitForFunction(async()=>{const r=await navigator.serviceWorker.ready;return !r.installing&&!r.waiting},null,{timeout:15000});
+  }
+  assert(proof(),'Fault not exercised: '+fault+' ('+state+')');
+  assert(state==='redundant'||state.startsWith('rejected:'),state);
   const retained=await status(p);assert.equal(retained.version,previous);assert.equal(retained.cache,oldCache);assert(retained.complete);
   // WebKit can deliver the redundant state before CacheStorage changes become visible.
   // Wait for the same strict postcondition, never delete a cache from the test.
   try{await p.waitForFunction(async name=>{const keys=await caches.keys();return keys.length===1&&keys[0]===name},oldCache,{timeout:15000});}
   catch(e){console.error('FAULT',fault,'cache keys',await p.evaluate(()=>caches.keys()));throw e;}
   assert.deepEqual(await p.evaluate(()=>caches.keys()),[oldCache]);
+  await p.waitForFunction(async()=>{const r=await navigator.serviceWorker.ready;return !r.installing&&!r.waiting},null,{timeout:15000});
+  const verified=await status(p,'PWA_CACHE_VERIFY');assert.equal(verified.cache,oldCache);assert(verified.complete);
   pass('rejected '+fault+', old cache retained');
  }
  l.fail=null;l.transform=null;

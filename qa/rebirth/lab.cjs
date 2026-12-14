@@ -13,6 +13,7 @@ async function host(old=false,oldBase=BASE){
  const lab={old,blocked:false,fail:null,hits:0};
  const srv=http.createServer((req,res)=>{
   const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
+  if(name==='__qa_quota_proof'&&!lab.blocked){lab.quotaProof=(lab.quotaProof||0)+1;return res.writeHead(204).end()}
   if(lab.blocked||lab.fail===name){lab.hits++;return req.socket.destroy()}
   if(lab.extra&&['pixi.min.js','pilot.js','pixi-LICENSE.txt'].includes(name)){
    res.setHeader('content-type',name.endsWith('.js')?'application/javascript':'text/plain');return res.end(fs.readFileSync(path.join(lab.extra,name)));
