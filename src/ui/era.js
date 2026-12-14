@@ -37,6 +37,7 @@ function eraAction(key,value){
   if(!s.run&&!s.fight)worldPage='field';
   act('tab:hunt');window.scrollTo(0,0);return;
  }
+ if(key==='skillCardFilter'&&['all','own','foreign'].includes(value)){era().skillCardFilter=value;render();return;}
  if(key==='roster'){
   const q=petPanel();
   q.filter=q.filter===value?'all':value;q.page=0;q.tame=false;

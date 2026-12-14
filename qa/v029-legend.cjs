@@ -110,3 +110,9 @@ for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
 }
 assert.equal(treeCount,15);assert.equal(nodeCount,180);assert.equal(talentPurchases,540);
 console.log('PASS LEGEND.4: 15 trees, 180 nodes, 540 rank checks, 20-point cap, respec, save validation');
+
+const legendCardHtml=require('node:fs').readFileSync('summoners-v010c-demo.html','utf8');
+const cardFns=legendCardHtml.match(/function skillCardOwner\([\s\S]*?(?=function skillCards\()/)[0];
+const groupCards=new Function(cardFns+'return skillCardGroups')();
+for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){const h=G.fresh('Card group QA');h.path=path;h.spec=spec;h.lv=50;h.jlv=1;for(const k of Object.keys(G.skills))h.skillCards[k][0]=1;const g=groupCards(h,G);assert.equal(g.spec.length,4);assert(g.path.every(([,a])=>a.path===path&&!a.spec));assert(g.common.every(([,a])=>!a.path&&!a.spec));assert(Object.values(g.foreign).flat().every(([,a])=>a.spec?a.spec!==spec:a.path!==path));assert.equal(g.spec.length+g.path.length+g.common.length+Object.values(g.foreign).flat().length,Object.keys(G.skills).length);}
+console.log('PASS LEGEND.6: class card groups for all 15 specializations');
