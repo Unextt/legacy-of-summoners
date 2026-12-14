@@ -68,8 +68,8 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
   // Never count that as a fault-test pass without evidence that the actual fault ran.
   for(attempt=1;attempt<=3;attempt++){
    state=await update(p);
-   if(state==='installed')throw Error('Faulty worker installed: '+fault);
    console.log('FAULT result',fault,state,'injected',proof());
+   if(state==='installed')throw Error('Faulty worker installed: '+fault+' (injected='+proof()+')');
    if(proof())break;
    if(!state.startsWith('rejected:')&&state!=='redundant')throw Error(state);
    await p.waitForFunction(async()=>{const r=await navigator.serviceWorker.ready;return !r.installing&&!r.waiting},null,{timeout:15000});
