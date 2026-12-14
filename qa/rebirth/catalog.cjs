@@ -6,7 +6,7 @@ const asset=p=>assert(files.has(p)&&fs.existsSync(p),String(p));
 const seen=new Set(),counts={};
 for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests','specs','paths','tradeGoods','bossCards','guildContracts','Echo','Rifts']){
  if(name==='skills'){
-  assert.deepEqual(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend)),stable.skills);
+  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend))),JSON.stringify(stable.skills),'legacy skills');
   assert.equal(Object.keys(G.skills).filter(k=>G.skills[k].legend).length,45);
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
