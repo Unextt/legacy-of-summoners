@@ -5,6 +5,7 @@ on:
     paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md', 'qa/v028-results.json']
 permissions:
   contents: read
+  actions: read
 jobs:
   audit:
     runs-on: ubuntu-24.04
@@ -12,17 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: |
-          npm ci
-          npx playwright install --with-deps chromium
-          node qa/v028-mobile.cjs chromium audit
-      - uses: actions/upload-artifact@v4
-        if: always()
+          sparse-checkout: qa
+      - uses: actions/download-artifact@v4
         with:
           name: v028-before
-          path: qa-output/v028/
-          retention-days: 14
+          path: before
+          run-id: 49280058614
+          github-token: ${{ github.token }}
+      - run: |
+          python3 -m pip install Pillow -q
+          python3 qa/v028-preview.py before
