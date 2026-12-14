@@ -9,6 +9,7 @@ if(!/^[a-f0-9]{40}$/.test(ref))throw Error('QA_FROM must be a full commit');
 const head=git('rev-parse','HEAD');
 const files=[...new Set([...git('diff','--name-only','--no-renames','-z',ref).split('\0'),...git('ls-files','--others','--exclude-standard','-z').split('\0')].filter(Boolean))];
 const t=plan(level,files);
+if(level==='TARGETED'&&process.env.QA_BOTH_BROWSERS==='1'&&t.matrix.length)t.matrix=['chromium','webkit'];
 if(level==='TARGETED'&&files.includes('src/order.json')){
  const prev=JSON.parse(git('show',ref+':src/order.json'));
  const next=JSON.parse(fs.readFileSync('src/order.json','utf8'));
@@ -61,7 +62,7 @@ function browser(id){
  if(t.visual)node('qa/v028-mobile.cjs',id,...(level==='TARGETED'?['targeted']:[]));
  if(t.touch)node('qa/v028-touch.cjs',id);
  if(t.battle)node('qa/v027-browser.cjs',id);
- if(t.upgrade)node('qa/v026-upgrade.cjs',id,'--era');
+ if(t.upgrade)node('qa/v026-upgrade.cjs',id,process.env.QA_UPGRADE_BASE?'--obsidian':'--era');
 }
 try{
  console.log('QA plan',JSON.stringify(t));

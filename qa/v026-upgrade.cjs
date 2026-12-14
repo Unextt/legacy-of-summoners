@@ -2,7 +2,7 @@ const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const obsidian=process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=pulse?895:879;
-const BASE=obsidian?'d1908d02cba91c02f318b8c4a399852cc8444166':era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+const BASE=obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
 const engine=process.argv[2]||'chromium',out='qa-output/'+(pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
 function pass(text){console.log('PASS',text);checks.push(text)}

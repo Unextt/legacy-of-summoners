@@ -87,6 +87,24 @@ async function exercise(b,l,width){
  assert(chrome.same&&chrome.painted,'navigation skin differs in combat');
  assert.equal(chrome.slots.length,3);assert(chrome.slots.every(x=>x.label&&x.act&&x.w>=44&&x.h>=44&&x.art),'compact accessible echo slots');
  await shot('obsidian-equipment');
+ const skin=async selector=>p.evaluate(sel=>[...app.querySelectorAll(sel)].map(b=>({painted:getComputedStyle(b).backgroundImage.includes('buttons.webp'),act:b.dataset.act})),selector);
+ const noPaint=async selector=>{const list=await skin(selector);assert(list.length>0,selector+' missing');assert(list.every(x=>!x.painted),JSON.stringify({selector,list}));};
+ const hasPaint=async selector=>{const list=await skin(selector);assert(list.length>0,selector+' missing');assert(list.every(x=>x.painted),JSON.stringify({selector,list}));};
+ await hasPaint('.inv-tabgrid button');
+ await tap('invpage:echo');
+ await noPaint('.echo-slots button');
+ await noPaint('.echo-tabs button');
+ const echoItems=await skin('.echo-items button');assert(echoItems.every(x=>!x.painted),'echo item has command artwork');
+ await shot('obsidian-echo');
+ await tap('tab:pets');
+ await tap('p24:pane:skills');
+ await noPaint('.p24-roles button');
+ await noPaint('.p24-talents button');
+ await shot('obsidian-pet-controls');
+ await tap('tab:hunt');
+ await hasPaint('.world-section-tabs button');
+ await tap('tab:inventory');await tap('invpage:gear');
+
  await tap('echoMode:chests');assert(await p.locator('.echo-inventory').count()>0);await tap('invpage:gear');
 
  await tap('.inv-equipped [data-act^="forge:"]');await shot('forge');

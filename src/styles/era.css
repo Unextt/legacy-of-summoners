@@ -21,7 +21,6 @@ body:not(.battle-stable) #app :is(.era-tabs,.era-tools,.era-id,.era-audio,.era-t
  font-size:12px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;
  border-radius:7px;border:1px solid #65543d;
 }
-body:not(.battle-stable) #app :is(.era-tabs,.era-team,.world-section-tabs,.inv-tabgrid,.p24-roles,.inv-filters,.p24-nav,.forge-tabs) button.selected{}
 #nav .era-ready:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;background:#8ce4c2;border:1px solid #30271e;border-radius:50%}
 body:not(.battle-stable) #app button:focus-visible, #nav button:focus-visible{outline:2px solid #a1e8e4;outline-offset:-3px}
 #app .era-hero{margin:0 0 7px;padding:7px 9px;border-top-color:#a6895a}
@@ -114,15 +113,10 @@ body.art-entry #app .race-entry{background:linear-gradient(160deg,#241f19bd,#151
 #app .p24 .p24-book,#app .p24 .p24-sub{padding-block:5px}
 #app .p24 .p24-skill{margin-block:2px;padding-block:3px}
 
-/* Obsidian unified chrome: reuse the original painted atlas, preserve artwork controls. */
+/* Obsidian navigation: original painted atlas only on navigation and deliberate main actions. */
 body[data-ui21-section] #nav button{position:relative;background-image:var(--ui21-sprite);background-size:100% 500%;background-repeat:no-repeat;background-position:center 0%;border-color:#49443c}
 body[data-ui21-section] #nav button.selected{background-position:center 50%;border-color:#b89a65;color:#ffe1a3}
 body[data-ui21-section] #nav{background-color:#171512}
-body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat;border-color:#6a6150;box-shadow:none}
-body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)).primary{background-position:center 25%;border-color:#b89a65;color:#fff0d2}
-body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)).selected{background-position:center 50%;border-color:#b89a65;color:#f5d69c}
-body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)):is(.danger,[data-act="reset"],[data-act^="sellGear:"],[data-act^="salvage:"]){background-position:center 75%;border-color:#9c625c;color:#f5d0ca}
-body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)):disabled{background-position:center 100%;color:#a7a29a}
 /* Warm neutral surfaces; leave rarity, illustrations and resource semantics intact. */
 body:not(.battle-stable)[data-ui21-section] #app :is(.panel,.era-hero,.info-sheet,.inv-sheet):not(.world-section-tabs):not(.inv-tabs):not(.echo-entry){background-image:linear-gradient(135deg,#302b24f5,#1c1a17fa 66%);border-color:#66543a}
 body:not(.battle-stable) #app :is(.world-list-row,.city-task,.world-bestiary-card,.trade-row,.info-block,.echo-detail,.inv-cell.inv-empty,.world-target .ui21-world-rewards>span){background-color:#211f1c;border-color:#66543a}
@@ -133,3 +127,22 @@ body:not(.battle-stable) #app :is(.inv-cell.inv-empty,.city-task,.trade-row){bac
 #app .inv-equipped .echo-gear-icon .echo-empty-slot .art{width:42px;height:42px}
 #app .inv-equipped .echo-gear-icon .echo-icon-count{position:absolute;right:2px;bottom:2px;background:#100e0be8;border:1px solid #776047;border-radius:3px;padding:1px 3px;color:#ffe6ad;font-size:11px;line-height:1.1}
 #app .inv-equipped .echo-gear-icon[data-tier="1"]{border-color:#6b9964}#app .inv-equipped .echo-gear-icon[data-tier="2"]{border-color:#6596c6}#app .inv-equipped .echo-gear-icon[data-tier="3"]{border-color:#ac75d0}#app .inv-equipped .echo-gear-icon[data-tier="4"]{border-color:#d6a64f}#app .inv-equipped .echo-gear-icon[data-tier="5"]{border-color:#e5816b}
+
+/* Visual hierarchy: old painted navigation; quiet utility buttons and item surfaces. */
+body:not(.battle-stable) #app :is(.era-id button,.era-tools button,.era-audio button,.era-menu-grid button,.era-tabs button,.era-team button,.p24-roles button,.p24-nav button,.p24-tools button,.inv-filters button,.forge-tabs button,.pulse-last){background:linear-gradient(#302a23,#211e19);border-color:#6a5941;color:#e8dfd1;box-shadow:none}
+body:not(.battle-stable)[data-ui21-section] #app :is(.era-tabs,.era-tools,.era-audio,.era-team,.era-menu-grid,.inv-filters,.world-filter,.boss-filters,.forge-tabs,.p24-roles,.p24-nav,.p24-tools,.p24-talents,.echo-actions,.echo-pager,.ui21-growth-nav,.ui21-market-nav,.ui3-display-toggles,.petbook-filters,.petbook-options,.arena-tabs,.world-rank-tabs,.ui21-settings-world-grid) > button{background:linear-gradient(#302a23,#211e19);border-color:#6a5941;color:#e8dfd1;box-shadow:none}
+body:not(.battle-stable)[data-ui21-section] #app :is(.era-tabs,.era-tools,.era-audio,.era-team,.era-menu-grid,.inv-filters,.world-filter,.boss-filters,.forge-tabs,.p24-roles,.p24-nav,.p24-tools,.p24-talents,.echo-actions,.echo-pager,.ui21-growth-nav,.ui21-market-nav,.ui3-display-toggles,.petbook-filters,.petbook-options,.arena-tabs,.world-rank-tabs,.ui21-settings-world-grid) > button:is(.selected,[aria-pressed="true"]){background:linear-gradient(#433626,#2c241b);border-color:#b39057;color:#f5dcad;box-shadow:inset 0 -2px #b39057}
+body:not(.battle-stable)[data-ui21-section] #app :is(.era-tabs,.era-tools,.era-audio,.era-team,.era-menu-grid,.inv-filters,.world-filter,.boss-filters,.forge-tabs,.p24-roles,.p24-nav,.p24-tools,.p24-talents,.echo-actions,.echo-pager,.ui21-growth-nav,.ui21-market-nav,.ui3-display-toggles,.petbook-filters,.petbook-options,.arena-tabs,.world-rank-tabs,.ui21-settings-world-grid) > button:disabled{background:#24211d;border-color:#494035;color:#9e968a;box-shadow:none}
+body:not(.battle-stable)[data-ui21-section] #app :is(.world-section-tabs,.inv-tabgrid,.world-shortcuts,.city-tabs) > button{background-image:var(--ui21-sprite);background-size:100% 500%;background-repeat:no-repeat;background-position:center 0%;border-color:#6a6150}
+body:not(.battle-stable)[data-ui21-section] #app :is(.world-section-tabs,.inv-tabgrid,.world-shortcuts,.city-tabs) > button.selected{background-position:center 50%;border-color:#b89a65;color:#f5d69c}
+body:not(.battle-stable)[data-ui21-section] #app :is(.world-section-tabs,.inv-tabgrid,.world-shortcuts,.city-tabs) > button:disabled{background-position:center 100%;color:#a7a29a}
+/* Gear/collection entries are objects, not decorative command buttons. */
+body:not(.battle-stable)[data-ui21-section] #app .echo-inventory .echo-items>button{background:#201c17;border:1px solid #5e503c;border-radius:7px;box-shadow:none;color:#ede4d3}
+body:not(.battle-stable)[data-ui21-section] #app .echo-inventory .echo-items>button.selected{background:#2b241a;border-color:#c4a06a;box-shadow:inset 0 0 0 1px #c4a06a55}
+body:not(.battle-stable)[data-ui21-section] #app .echo-inventory .echo-items>button.echo-discovered{border-color:#73977b}
+body:not(.battle-stable)[data-ui21-section] #app .echo-inventory .echo-items>button.echo-undiscovered{background:#181613;border-color:#42382c}
+body:not(.battle-stable)[data-ui21-section] #app .echo-inventory .echo-slots>button{background:#211d18;border:1px solid #66543a;box-shadow:none}
+body:not(.battle-stable)[data-ui21-section] #app .p24-talents>button{background:#201c17;border:1px solid #66543a;box-shadow:none}
+body:not(.battle-stable)[data-ui21-section] #app .p24-talents>button.selected{background:#2b241b;border-color:#c4a06a;box-shadow:inset 0 0 0 1px #c4a06a55}
+body:not(.battle-stable) #app .pulse-last{background:#211d18;border-color:#66543a;color:#cfc2af;box-shadow:none}
+body:not(.battle-stable) #app :is(.p24-stats,.p24-skill,.ui21-world-summary,.ui21-dungeon-summary){background-color:#211d18;border-color:#66543a}
