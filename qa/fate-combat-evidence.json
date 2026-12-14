@@ -59,9 +59,185 @@
   "cache": "d6ffae36266d11a5",
   "limitations": [
     "not full class balance",
-    "PvP projection not yet exercised by dedicated simulation",
     "no physical iPhone",
     "Node QA pending",
-    "pet equipment later"
-  ]
+    "pet equipment later",
+    "all 45 new duels were wins with highly developed synthetic profiles; not evidence of balance",
+    "class smoke tests are not physical iPhone or full boss balance"
+  ],
+  "followup": {
+    "failedCI": 49383967417,
+    "cause": "ESM circular init Echo TDZ",
+    "fix": "leaf FateCombat with late one-time dependency binding; protect life budget; Cerberus special route",
+    "classChecks": 696,
+    "rows": [
+      {
+        "spec": "chaos",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 15,
+        "simulated": 180
+      },
+      {
+        "spec": "oracle",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 13,
+        "simulated": 180
+      },
+      {
+        "spec": "pyro",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 9,
+        "simulated": 180
+      },
+      {
+        "spec": "frostseer",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 9,
+        "simulated": 180
+      },
+      {
+        "spec": "bloodsage",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 12,
+        "simulated": 180
+      },
+      {
+        "spec": "guardian",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 11,
+        "simulated": 180
+      },
+      {
+        "spec": "ravager",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 13,
+        "simulated": 180
+      },
+      {
+        "spec": "assassin",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 13,
+        "simulated": 180
+      },
+      {
+        "spec": "templar",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 11,
+        "simulated": 180
+      },
+      {
+        "spec": "ranger",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 11,
+        "simulated": 180
+      },
+      {
+        "spec": "beast",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 13,
+        "simulated": 180
+      },
+      {
+        "spec": "spirit",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 10,
+        "simulated": 180
+      },
+      {
+        "spec": "dragonmaster",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 11,
+        "simulated": 180
+      },
+      {
+        "spec": "wardenpet",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 10,
+        "simulated": 180
+      },
+      {
+        "spec": "soulbinder",
+        "legacyDuels": 3,
+        "arena": [
+          "win",
+          "win",
+          "win"
+        ],
+        "offlineKills": 14,
+        "simulated": 180
+      }
+    ],
+    "cache": "e7639a4571804a5d",
+    "extraChecks": 709
+  }
 }

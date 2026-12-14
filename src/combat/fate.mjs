@@ -1,10 +1,7 @@
-import { equipped } from '../data/equipment.mjs';
-import { gearFor } from '../data/catalog.mjs';
-import { maxHp,maxMp } from '../characters/stats.mjs';
-import { Rifts } from '../rifts/rifts.mjs';
-import { Echo } from '../items/echo.mjs';
 // rules
 const FateCombat=(()=>{
+ let equipped,gearFor,maxHp,maxMp,Rifts,Echo;
+ function bind(v){if(equipped)throw Error('Fate dependencies already bound');({equipped,gearFor,maxHp,maxMp,Rifts,Echo}=v);}
  const caps=Object.freeze({family:12,damage:18,guard:12});
  const percent=(b,k)=>Math.max(0,Math.min(caps.family,b?.[k]||0));
  function bonuses(s){
@@ -75,6 +72,6 @@ const FateCombat=(()=>{
   const n=percent(bonuses(s),'lowMpRegen');if(n&&before<maxMp(s)*.35&&s.mp>before)s.mp=Math.min(maxMp(s),s.mp+(s.mp-before)*n/100);
  }
  function leech(s){return s.fight&&s.hp>0&&s.hp<maxHp(s)*.35?percent(bonuses(s),'lowHpLeech'):0}
- return Object.freeze({caps,percent,bonuses,blank,valid,state,damagePct,guardPct,raw,guard,dodge,interrupted,ward,support,mana,leech});
+ return Object.freeze({bind,caps,percent,bonuses,blank,valid,state,damagePct,guardPct,raw,guard,dodge,interrupted,ward,support,mana,leech});
 })();
 export { FateCombat };

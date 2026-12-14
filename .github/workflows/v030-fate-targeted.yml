@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -29,5 +31,6 @@ jobs:
       - run: node qa/fate-candidate.mjs
       - run: node qa/fate-integration.mjs
       - run: node qa/fate-combat.mjs
+      - run: node qa/fate-class.mjs
       - run: npm run build
       - run: git diff --exit-code -- summoners-v010c-demo.html sw.js

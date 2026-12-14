@@ -45,14 +45,14 @@ function vfxEvent(s,f,type,detail={}){
 }
 function vfxAction(s,f,context,fn,success){
  if(!f)return fn();
- const m=meterStart(s),previous=m.context,hp=s.hp,shield=f.shield,ward=f.effects.ward,telegraph=f.telegraph,effects={...f.effects};
+ const m=meterStart(s),previous=m.context,hp=s.hp,shield=f.shield,ward=f.effects.ward,telegraph=f.telegraph,effects={...f.effects},fateLifeBefore=f.growthLifeUsed||0,fateLifeSecond=f.growthLifeSecond;
  m.context=context;
  try{
   const result=fn();
   if(success(result)){
    vfxEvent(s,f,'skill',{...context,target:context.source});
    if(s.fight===f){
-    FateCombat.support(s,f,hp,shield,context.skillId!=='drain');
+    const lifeGain=Math.max(0,(f.growthLifeUsed||0)-(f.growthLifeSecond===fateLifeSecond?fateLifeBefore:0));FateCombat.support(s,f,hp+lifeGain,shield,context.skillId!=='drain');
     if(s.hp>hp)vfxEvent(s,f,'heal',{target:'hero',amount:s.hp-hp});
     if(f.shield>shield||f.effects.ward>ward)vfxEvent(s,f,'shield',{target:'hero',amount:Math.max(0,f.shield-shield)});
     for(const [key,value] of Object.entries(f.effects))if(value>(effects[key]||0)&&key!=='ward')vfxEvent(s,f,'status',{target:['weak','stun','bleed','r13Frost'].includes(key)?'enemy':'hero',status:key});
@@ -190,7 +190,7 @@ if(species==='starbat'){damageEnemy(s,petAttack(s,s.activePet,3)*petPower(s)*pet
 if(species==='griffin'&&s.petMode!=='auto'){const z=stats(s),comp=4*Math.max(2,Math.floor(p.lv*1.5))/(1+z.crit*(z.critMult-1));damageEnemy(s,petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p)+comp,false,rng);note(s,'Пикирование');if(f.hp<=0)win(s,rng);return true;}
 if(species==='titan'){const budget=Math.ceil(maxHp(s)*.18*petSkillPower(p)+3*(p.gear?.armor||0));const timed=f.telegraph>0&&s.petMode!=='auto';f.shield=Math.max(f.shield,timed?Math.ceil(budget*1.1):budget);f.effects.ward=Math.max(f.effects.ward,5);note(s,'Рунный барьер');return true;}
 if(species==='seraph'&&s.petMode!=='auto'&&f.telegraph>0){const budget=Math.ceil(maxHp(s)*(.18+(s.spec==='spirit'?.08:0))*petSkillPower(p)+p.lv),heal=Math.min(budget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget=budget-heal;f.r13BlessNext=1;f.effects.r13Bless=3.25;note(s,'Благословение');return true;}
-if(species==='cerberus'&&s.petMode!=='auto'){const z=stats(s),comp=2*Math.max(2,Math.floor(p.lv*1.5))/(1+z.crit*(z.critMult-1)),{n,crit}=rollEnemyDamage(s,petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p)+comp,false,rng);const first=Math.floor(n*.5),second=Math.floor(n*.3);const before=f.hp;f.hp=Math.max(0,f.hp-first);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);meterStart(s).biteCrit=crit;vfxEvent(s,f,'hit',{source:'pet',target:'enemy',amount:before-f.hp,crit,hitIndex:1});f.r13Bite=[second,n-first-second];f.r13BiteNext=.25;if(!f.effects.bleed)f.bleedNext=1;meterStart(s).bleed=meterStart(s).context;f.effects.bleed=Math.max(f.effects.bleed,2);note(s,'Тройной укус 1/3: '+first+(crit?' (критическая серия)':''));if(f.hp<=0)win(s,rng);return true;}
+if(species==='cerberus'&&s.petMode!=='auto'){const z=stats(s),comp=2*Math.max(2,Math.floor(p.lv*1.5))/(1+z.crit*(z.critMult-1)),{n,crit}=rollEnemyDamage(s,FateCombat.raw(s,f,enemies.find(e=>e.id===f.id),petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p)+comp,false,s.activePet,'petcast',false),false,rng);const first=Math.floor(n*.5),second=Math.floor(n*.3);const before=f.hp;f.hp=Math.max(0,f.hp-first);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);meterStart(s).biteCrit=crit;vfxEvent(s,f,'hit',{source:'pet',target:'enemy',amount:before-f.hp,crit,hitIndex:1});f.r13Bite=[second,n-first-second];f.r13BiteNext=.25;if(!f.effects.bleed)f.bleedNext=1;meterStart(s).bleed=meterStart(s).context;f.effects.bleed=Math.max(f.effects.bleed,2);note(s,'Тройной укус 1/3: '+first+(crit?' (критическая серия)':''));if(f.hp<=0)win(s,rng);return true;}
 if(species==='wyrm'&&s.petMode!=='auto'){const z=stats(s),raw=petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p),armor=enemyRules[f.id][1],comp=6*Math.max(2,Math.floor(p.lv*1.5))/(1+z.crit*(z.critMult-1));f.petCd=9;damageEnemy(s,armor+1.5*Math.max(1,raw-armor)+comp,false,rng);note(s,'Дыхание древних');if(f.hp<=0)win(s,rng);return true;}
 switch(petMeta[petSpecies(s,s.activePet)]?.style||petSpecies(s,s.activePet)){case 'wolf':damageEnemy(s,petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p),false,rng);meterStart(s).bleed=meterStart(s).context;f.effects.bleed=4;f.bleedNext=1;break;case 'skel':f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*.18*petSkillPower(p)+3*(p.gear?.armor||0)));f.effects.ward=Math.max(f.effects.ward,5);break;case 'fairy':s.hp=Math.min(maxHp(s),s.hp+Math.ceil(Rifts.heal(s,maxHp(s)*(.18+(s.spec==='spirit'?.08:0))*petSkillPower(p)+p.lv)));break;}note(s,r.skill);if(f.hp<=0)win(s,rng);return true;}
 function step(s,rng,dt){if(s.fight)meterStart(s);Rifts.tick(s,dt);rng=Rifts.random(s,rng);economyTick(s,dt);if(s.boost>0)s.boost=Math.max(0,s.boost-dt);if(!s.fight){if(s.run)return;s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*.06)*dt);s.mp=Math.min(maxMp(s),s.mp+Math.max(4,Math.ceil(maxMp(s)*.04))*dt*(1+stoneBonus(s,'regen')/100));return;}
