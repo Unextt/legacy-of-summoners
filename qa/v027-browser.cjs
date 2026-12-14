@@ -166,7 +166,6 @@ async function sample(b,l,width,old){
   tab='inventory';inventoryPage='cards';render();
   return G.enemies.find(e=>e.pet==='wolf'&&!e.dungeonOnly).id;
  },profile(150,11));
- assert.equal(await p.locator('.petcard-bag-cell').filter({hasText:'Волк'}).count(),4);
  const grades=await p.evaluate(()=>[...document.querySelectorAll('.petcard-bag-cell')].filter(e=>e.querySelector('b')?.textContent===G.pets.wolf.name).map(e=>Number(e.dataset.cardQuality)).sort());
  assert.deepEqual(grades,[0,1,2,3]);
  await shot('card-quality-bag');
