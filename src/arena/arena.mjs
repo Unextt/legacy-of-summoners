@@ -11,6 +11,7 @@ import { Echo } from '../items/echo.mjs';
 import { LivingWorld } from '../world/population.mjs';
 import { WorldChat } from '../chat/world.mjs';
 import { skillPreview, fresh } from '../core/profile.mjs';
+import { meterNew, meterStrike, meterSnapshot, meterDuels } from '../combat/meter.mjs';
 // rules
 
 /* WORLD.4 DEV-1: isolated deterministic PvP duel simulation. */
@@ -101,6 +102,7 @@ const WorldArena=(()=>{
   return {...b,atk:b.atk*scale,skills:options,companions:a.companions.map(c=>({...c,attack:b.pet/.36*scale,skillAttack:b.pet/.36*scale,shield:c.shield*hRatio*scale,heal:c.heal*hRatio*scale})),race:p.race,path:p.path,spec:p.spec,level:p.level,castSpeed:0,passive:{hpRegen:b.hp*.0015,mpRegen:b.mp*.002,life:0,guard:0,pen:0}};
  }
  function duel(s,p,index,tactic){
+  const meter=meterNew('arena');
   const a=heroProfile(s),b=duelBot(s.livingWorld,p,index),seed=random(s.livingWorld.seed^s.worldArena.seq,index),q=[a,b],hp=[a.hp,b.hp],mp=[a.mp,b.mp],cd=q.map(z=>z.skills.map(()=>0)),log=[],frames=[],statusFrames=[];
   const states=q.map(z=>({shield:0,ward:0,weak:0,weakPct:0,stun:0,controlUntil:0,slow:0,slowPct:0,bond:0,bleed:0,bleedDmg:0,burn:0,burnDmg:0,poison:0,poisonDmg:0,hot:0,mark:0,markPct:0,haste:0,accuracy:0,cast:0,iron:0,ironBudget:0,passiveCd:0,expose:0,soul:0,pets:z.companions.map(()=>({next:1,cd:1,special:1,follow:0,heal:0,slow:0}))}));
   const stance=[tactic,p.personality==='competitive'||p.personality==='bold'?'aggressive':p.personality==='patient'||p.personality==='reserved'?'guard':'balanced'];
@@ -108,25 +110,31 @@ const WorldArena=(()=>{
   const statuses=()=>states.map(t=>[['shield','Щит',t.ward>r&&t.shield>0],['weak','Ослабление',t.weak>r],['stun','Оглушение',t.stun>r],['slow','Замедление',t.slow>r],['bleed','Кровотечение',t.bleed>r],['burn','Горение',t.burn>r],['poison','Яд',t.poison>r],['bond','Связь',t.bond>r],['hot','Лечение',t.hot>r],['haste','Ускорение',t.haste>r],['accuracy','Точность',t.accuracy>r],['cast','Колдовство',t.cast>r],['mark','Метка света',t.mark>r]].filter(x=>x[2]).map(x=>x.slice(0,2)));
   const emit=(r,side,kind,n,name='')=>{const e=[r,side,kind,Math.max(0,Math.round(n)),name];log.push(e);frames.push([...e,...health(),...mana()]);statusFrames.push(statuses());if(log.length>12)log.shift();};
   let r=0,step=0;const rnd=()=>random(seed,step++)/4294967296;
-  function heal(i,n,name){const v=Math.min(q[i].hp-hp[i],Math.max(0,Math.round(n*combatScale.heal)));if(v>0&&hp[i]>0){hp[i]+=v;emit(r,i,'heal',v,name);}return v;}
+  function heal(i,n,name){const v=Math.min(q[i].hp-hp[i],Math.max(0,Math.round(n*combatScale.heal)));if(v>0&&hp[i]>0){hp[i]+=v;if(!i)meter.healed+=v;emit(r,i,'heal',v,name);}return v;}
   function shield(i,n,time,name){const t=states[i],v=Math.min(q[i].hp*.24,Math.round(n*combatScale.shield));if(v>t.shield){t.shield=v;t.ward=r+Math.max(1,time);emit(r,i,'shield',v,name);}}
   function status(i,name){emit(r,i,'status',0,name);}
-  function dot(i,key,n,time){const t=states[1-i];if(t[key]<=r)t[key+'Dmg']=0;t[key]=Math.max(t[key],r+time+1);t[key+'Dmg']=Math.max(t[key+'Dmg'],Math.max(1,Math.round(n*combatScale.dot)));}
+  function dot(i,key,n,time,source='hero',skillId=key){const t=states[1-i];if(t[key]<=r||n*combatScale.dot>=t[key+'Dmg'])t[key+'Cause']={source,skillId};if(t[key]<=r)t[key+'Dmg']=0;t[key]=Math.max(t[key],r+time+1);t[key+'Dmg']=Math.max(t[key+'Dmg'],Math.max(1,Math.round(n*combatScale.dot)));}
   function control(i,n){const t=states[1-i];if(n>0&&r>=t.controlUntil){t.stun=r+Math.min(combatScale.control,Math.max(1,Math.ceil(n*.7)));t.controlUntil=r+5;status(i,'Оглушение');}}
-  function damage(i,n,kind,name,crit=false){
-   const j=1-i,t=states[j];n=Math.min(Math.max(1,Math.floor(q[j].hp*.23)),Math.max(0,Math.round(n)));if(t.ward>r&&t.shield>0){const v=Math.min(n,t.shield);t.shield-=v;n-=v;if(v)emit(r,j,'absorb',v,'Щит');}
+  function damage(i,n,kind,name,crit=false,cause=null){
+   const j=1-i,t=states[j];n=Math.min(Math.max(1,Math.floor(q[j].hp*.23)),Math.max(0,Math.round(n)));if(t.ward>r&&t.shield>0){const v=Math.min(n,t.shield);t.shield-=v;n-=v;if(!j)meter.absorbed+=v;if(v)emit(r,j,'absorb',v,'Щит');}
    if(t.iron>r&&t.ironBudget>0&&states[i].weak<=r){const v=Math.min(t.ironBudget,Math.floor(n*.35));t.ironBudget-=v;n-=v;if(v)emit(r,j,'absorb',v,'Железный покров');}
-   n=Math.min(hp[j],n,Math.max(1,Math.floor(q[j].hp*.23)));hp[j]-=n;emit(r,i,crit?'crit':kind,n,name);return n;
+   n=Math.min(hp[j],n,Math.max(1,Math.floor(q[j].hp*.23)));hp[j]-=n;
+   if(i)meter.received+=n;
+   else{
+    meter.seconds=r;
+    meterStrike(meter,cause?.source||'hero',cause?.skillId??(kind==='hit'?null:name),n,crit,kind==='bleed');
+   }
+   emit(r,i,crit?'crit':kind,n,name);return n;
   }
   function hit(i,raw,magic,kind,name,ordinary=false,petCtx=null){
    const j=1-i,att=q[i],target=q[j],u=states[i],out=stance[i]==='aggressive'?1.18:stance[i]==='guard'?.88:1,inc=stance[j]==='aggressive'?1.13:stance[j]==='guard'?.80:1;
-   if(rnd()*100>=clamp(94+att.accuracy-target.evasion+(u.accuracy>r?u.accuracyPct||8:0),65,99)){emit(r,i,'miss',0,name);return 0;}
+   if(rnd()*100>=clamp(94+att.accuracy-target.evasion+(u.accuracy>r?u.accuracyPct||8:0),65,99)){if(!i)meter.misses++;emit(r,i,'miss',0,name);return 0;}
    const crit=rnd()<att.crit,armor=(magic?target.resist:target.def)*(magic?1-att.passive.pen/100:1);
    if(u.expose>r){raw*=1.05;u.expose=0;}if(att.race==='shadow'&&u.passiveCd<=r&&hp[j]<target.hp*.35&&!ordinary){raw*=1.06;u.passiveCd=r+12;}
    let n=raw*out*inc*(.88+rnd()*.24)*(crit?att.critMult:1)*100/(100+armor*100/(att.atk*3+100))*combatScale.damage;
    if(u.weak>r)n*=1-u.weakPct;if(u.poison>r&&u.weak<=r)n*=.82;if(u.mark>r&&ordinary){n*=1-u.markPct;u.mark=0;}if(ordinary){n*=1-target.passive.guard/100;const t=states[j];if(target.race==='dawn'&&hp[j]<=target.hp*.40&&t.passiveCd<=r){n*=.92;t.passiveCd=r+12;}n*=1-Math.min(12,target.companions.reduce((v,p)=>v+(p.talents.ward||0),0))/100;}
    if(petCtx){const {p,c}=petCtx,ta=p.talents;let extra=(ta.bite||0)+(att.companions.length>1?ta.pair||0:0)+(hp[j]<=target.hp*.30?ta.finish||0:0)+(crit?ta.crit||0:0);if(ta.follow&&c.follow<=r){extra+=ta.follow;c.follow=r+5;}n*=1+Math.min(16,extra)/100;}
-   const dealt=damage(i,Math.max(1,n),kind,name,crit);
+   const dealt=damage(i,Math.max(1,n),kind,name,crit,petCtx?{source:petCtx.p.secondary?'pet2':'pet',skillId:name===petCtx.p.name?'':name}:null);
    if(dealt&&petCtx){const {p,c}=petCtx,ta=p.talents;if(ta.heal&&c.heal<=r){c.heal=r+5;heal(i,Math.min(dealt*ta.heal/100,att.hp*.012),p.name);}if(ta.weaken&&c.slow<=r){c.slow=r+8;states[j].slow=r+2;states[j].slowPct=Math.max(states[j].slowPct,ta.weaken*.25);status(i,'Сбивающий удар');}}
    if(dealt&&att.passive.life&&kind!=='pet')heal(i,Math.min(dealt*att.passive.life/100,att.hp*.003),'Пассивное похищение жизни');
    if(dealt&&ordinary&&att.race==='wild'&&u.passiveCd<=r){u.haste=r+4;u.passiveCd=r+12;}return dealt;
@@ -146,7 +154,7 @@ const WorldArena=(()=>{
    if(k.heal)heal(i,k.heal,k.name);if(k.drain&&n)heal(i,Math.min(n*k.drain/100,z.hp*.28),k.name);if(k.key==='sig_bloodsage'&&n)heal(i,Math.min(n*.05,z.hp*.02),k.name);
    if(k.shield)shield(i,k.shield,k.shieldTime,k.name);if(k.refund)mp[i]=Math.min(z.mp,mp[i]+k.refund);if(hp[j]<=0)return;
    if(k.weak){enemy.weak=r+Math.ceil(k.duration*.65);enemy.weakPct=Math.min(.22,k.weak/100);if(z.race==='shadow')t.expose=r+3;status(i,k.name);}
-   if(k.poison){dot(i,'poison',k.poison,8);status(i,k.name);}if(k.bleed){dot(i,'bleed',k.bleed,5);status(i,k.name);}if(k.burn){dot(i,'burn',k.burn,3);status(i,k.name);}if(k.stun)control(i,k.stun);
+   if(k.poison){dot(i,'poison',k.poison,8,'hero',k.name);status(i,k.name);}if(k.bleed){dot(i,'bleed',k.bleed,5,'hero',k.name);status(i,k.name);}if(k.burn){dot(i,'burn',k.burn,3,'hero',k.name);status(i,k.name);}if(k.stun)control(i,k.stun);
    if(k.slow){enemy.slow=r+3;enemy.slowPct=Math.min(.20,k.slow/100);status(i,'Замедление');}if(k.mark){enemy.mark=r+3;enemy.markPct=k.mark/100;status(i,'Метка света');}if(k.bond){t.bond=r+Math.ceil(k.duration*.75);status(i,k.name);}if(k.haste){t.haste=r+5;status(i,'Ускорение');}
    if(k.key==='drain'&&z.race==='wild')t.hot=r+3;if(k.key==='sig_dragonmaster'&&n){t.bond=r+4;shield(i,z.hp*.10,4,k.name);}if(k.key==='sig_wardenpet'&&k.heal)shield(i,z.hp*.025,4,k.name);if(k.key==='sig_soulbinder')t.soul=r+4;
   }
@@ -156,7 +164,7 @@ const WorldArena=(()=>{
     if(c.next<=r){c.next=r+Math.max(1,p.interval*1.65);let raw=p.attack*combatScale.pet*power;if(t.soul>r){raw*=1.3;t.soul=0;const n=hit(i,raw,false,'pet',p.name,false,{p,c});heal(i,Math.min(n*.12,z.hp*.05),p.name);}else hit(i,raw,false,'pet',p.name,false,{p,c});}
     if(hp[j]<=0)break;
     if(c.cd<=r&&(p.style==='attack'||hp[i]<z.hp*.70)){c.cd=r+p.cd;
-     if(p.style==='attack'){hit(i,p.skillAttack*combatScale.pet*power,false,'pet',p.skill,false,{p,c});if(hp[j]>0&&!p.secondary){dot(i,'bleed',p.bleed,4);if(p.species==='mistlynx'){t.accuracy=r+4;t.accuracyPct=8;}if(p.species==='starbat'){if(z.path==='mage')t.cast=r+4;else{t.accuracy=r+4;t.accuracyPct=4;}}status(i,p.skill);}}
+     if(p.style==='attack'){hit(i,p.skillAttack*combatScale.pet*power,false,'pet',p.skill,false,{p,c});if(hp[j]>0&&!p.secondary){dot(i,'bleed',p.bleed,4,'pet',p.skill);if(p.species==='mistlynx'){t.accuracy=r+4;t.accuracyPct=8;}if(p.species==='starbat'){if(z.path==='mage')t.cast=r+4;else{t.accuracy=r+4;t.accuracyPct=4;}}status(i,p.skill);}}
      else if(p.style==='guard'){shield(i,p.shield,5,p.skill);if(p.species==='ironboar'){t.iron=r+5;t.ironBudget=Math.round(p.shield*.1*combatScale.shield);}}
      else {heal(i,p.heal,p.skill);if(p.species==='iceowl'){states[j].slow=r+3;states[j].slowPct=.15;status(i,p.skill);}}
     }
@@ -165,7 +173,7 @@ const WorldArena=(()=>{
   }
   for(r=1;r<=MAX_ROUNDS;r++){
    for(const i of [0,1]){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i];if(t.ward<=r)t.shield=0;for(const key of ['bleed','burn','poison'])if(t[key]<=r)t[key+'Dmg']=0;
-    for(const key of ['bleed','burn','poison'])if(t[key]>r&&hp[i]>0){damage(1-i,t[key+'Dmg'],'bleed',key==='burn'?'Горение':key==='poison'?'Яд':'Кровотечение');if(hp[i]<=0)break;}
+    for(const key of ['bleed','burn','poison'])if(t[key]>r&&hp[i]>0){damage(1-i,t[key+'Dmg'],'bleed',key==='burn'?'Горение':key==='poison'?'Яд':'Кровотечение',false,t[key+'Cause']);if(hp[i]<=0)break;}
     if(hp[i]>0&&t.hot>r)heal(i,z.hp*.012,'Периодическое лечение');if(hp[i]>0&&z.passive.hpRegen>z.hp*.0015)heal(i,z.passive.hpRegen*combatScale.regen,'Регенерация');
    }
    if(!hp[0]||!hp[1])break;
@@ -179,6 +187,8 @@ const WorldArena=(()=>{
   }
   const seconds=Math.min(r,MAX_ROUNDS),percent=health(),difference=hp[0]/a.hp-hp[1]/b.hp;
   const result=!hp[0]?'loss':!hp[1]?'win':Math.abs(difference)<.06?'draw':difference>0?'win':'loss';
+  meter.seconds=seconds;meter.result={win:'Победа',loss:'Поражение',draw:'Ничья'}[result];
+  meterDuels.set(frames,meterSnapshot(meter));
   return {result,percent,seconds,log,frames,statusFrames,mana:mana(),initialMana:q.map(z=>z.mp?100:0),skillNames:a.skills.map(z=>z.name),companions:q.map(z=>z.companions.map(({species,stage,name})=>({species,stage,name})))};
  }
  function play(s,id,tactic,now,seq,rematch=false){

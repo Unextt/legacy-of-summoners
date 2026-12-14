@@ -149,5 +149,5 @@ function identityAfter(s,f,k){if(f.identitySkill!==k)return;delete f.identitySki
  }
 }
 function identityTick(s,f,dt,rng){f.identitySlow=Math.max(0,(f.identitySlow||0)-dt);f.soulEcho=Math.max(0,(f.soulEcho||0)-dt);f.packWardLeft=Math.max(0,(f.packWardLeft||0)-dt);f.huntWardLeft=Math.max(0,(f.huntWardLeft||0)-dt);
- if(f.identityBurn>0){f.identityBurnNext-=dt;while(f.identityBurn>0&&f.identityBurnNext<=1e-8){f.identityBurn--;f.identityBurnNext+=1;const before=f.hp;f.hp=Math.max(0,f.hp-f.identityBurnDmg);vfxEvent(s,f,'bleed',{source:'status',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}}
+ if(f.identityBurn>0){f.identityBurnNext-=dt;while(f.identityBurn>0&&f.identityBurnNext<=1e-8){f.identityBurn--;f.identityBurnNext+=1;const before=f.hp;f.hp=Math.max(0,f.hp-f.identityBurnDmg);vfxEvent(s,f,'bleed',{source:'status',skillId:'sig_pyro',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}}
 export { racialSkill, growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, burstOnHit, passiveEnabled, raceState, growthRegenRates, growthOwnHeal, raceSlots, growthPetAction, growthHeroDamage, growthLife, growthGuard, identityBefore, growthAsPet, identityAfter, racialResolve, growthRegen, growthInterval, burstTick, racialTick, identityTick, growthValid, burstEligible, growthCatalog, growthQuote, growthTrain };

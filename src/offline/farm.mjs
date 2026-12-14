@@ -14,6 +14,7 @@ import { WorldChat } from '../chat/world.mjs';
 import { WorldEconomy } from '../economy/market.mjs';
 import { openZone, note } from '../core/profile.mjs';
 import { offlineRewardStates, cast, potion, start, tick } from '../combat/battle.mjs';
+import { meterFinish } from '../combat/meter.mjs';
 // rules
 function farmDefaults(){return {farm:{enabled:false,offline:false,skills:['bolt'],potionAt:45,stopHp:25,stopMp:0,stopNoPotions:false,stopFull:false,sellLower:false},farmReason:'',offlineStamp:null,offlineTarget:null};}
 function validFarm(s){const f=s.farm;return !!f&&typeof f==='object'&&['enabled','offline','stopNoPotions','stopFull','sellLower'].every(k=>typeof f[k]==='boolean')&&Array.isArray(f.skills)&&f.skills.length<=Object.keys(skills).length&&new Set(f.skills).size===f.skills.length&&f.skills.every(k=>Object.hasOwn(skills,k))&&[0,30,45,60,75].includes(f.potionAt)&&[10,25,40].includes(f.stopHp)&&[0,10,25].includes(f.stopMp)&&typeof s.farmReason==='string'&&s.farmReason.length<=100&&(s.offlineStamp===null||Number.isSafeInteger(s.offlineStamp)&&s.offlineStamp>=0)&&(s.offlineTarget===null||typeof s.offlineTarget==='string'&&(s.offlineTarget===':rift'||enemies.some(e=>e.id===s.offlineTarget&&!e.boss&&!e.dungeonOnly)))&&(s.offlineStamp!==null||s.offlineTarget===null);}
@@ -21,7 +22,7 @@ function configureFarm(s,k,v){if(!Object.hasOwn(s.farm,k))return false;const f={
 function eligible(s,id){const e=enemies.find(e=>e.id===id);return !!e&&!e.boss&&!e.dungeonOnly&&openZone(s,e.zone);}
 function farmActive(s){return s.farm.enabled&&s.auto&&s.fight&&!s.run&&!s.fight.tame&&!s.fight.elite&&eligible(s,s.fight.id);}
 function farmStopReason(s){if(s.pendingLoot||s.echo.reserve)return 'Забери ценную добычу';const f=s.farm;if(s.hp/maxHp(s)*100<=f.stopHp)return 'Низкое здоровье';if(f.stopMp&&s.mp/maxMp(s)*100<=f.stopMp)return 'Мало маны';if(f.stopNoPotions&&!s.potions)return 'Зелья закончились';if(f.stopFull&&s.owned.length>=ITEM_LIMIT)return 'Инвентарь заполнен';return '';}
-function stopFarm(s,reason){s.auto=false;s.fight=null;s.farmReason=reason;note(s,'Автоохота остановлена: '+reason);}
+function stopFarm(s,reason){meterFinish(s,reason);s.auto=false;s.fight=null;s.farmReason=reason;note(s,'Автоохота остановлена: '+reason);}
 /* R12.6 online battle-skill automation. Defaults off; independent from offline farm. */
 const combatAutoDefault=()=>({enabled:false,skills:[]});
 function combatAutoLoad(s,raw){const d=combatAutoDefault();if(!raw||typeof raw!=='object')return d;d.enabled=raw.enabled===true;d.skills=Array.isArray(raw.skills)?[...new Set(raw.skills.filter(k=>typeof k==='string'&&Object.hasOwn(skills,k)&&s.skill[k]>0&&canLearn(s,k)))].slice(0,Object.keys(skills).length):[];return d;}

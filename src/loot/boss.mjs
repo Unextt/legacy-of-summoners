@@ -120,7 +120,7 @@ const BossSignature=(()=>{
    const state=f.bossSignature??={hits:0,used:false};eligible=++state.hits>=a.at;
   }
   if(!eligible||!take(s,a))return 0;
-  const n=Math.min(f.hp,Math.max(1,Math.floor(Math.min(attack(s)*a.pct/100,e.hp*.02))));f.hp-=n;vfxEvent(s,f,'hit',{source:'hero',target:'enemy',amount:n,magic,crit:false});return n;
+  const n=Math.min(f.hp,Math.max(1,Math.floor(Math.min(attack(s)*a.pct/100,e.hp*.02))));f.hp-=n;vfxEvent(s,f,'hit',{source:'hero',skillId:'signature',target:'enemy',amount:n,magic,crit:false});return n;
  }
  function guard(s,dmg,magic,ordinary){const a=current(s),f=s.fight;if(!a||!f||f.tame||f.bossSignature?.used||dmg<=0)return dmg;
   const eligible=a.kind==='ordinaryGuard'&&ordinary||a.kind==='magicGuard'&&magic||a.kind==='heavyGuard'&&!ordinary&&magic;

@@ -9,6 +9,7 @@ import { combatAutoActive, xpTotal } from '../offline/farm.mjs';
 import { Echo } from '../items/echo.mjs';
 import { note, gain } from '../core/profile.mjs';
 import { beginFight, damageHero, potion, cast, offlineRewardStates, step } from '../combat/battle.mjs';
+import { meterFinish } from '../combat/meter.mjs';
 // rules
 
 // Разломы используют штатный бой, но собственные маршруты и таблицу наград.
@@ -344,6 +345,7 @@ const Rifts = (() => {
   }
   function lose(s,status){
     if(!active(s))return false;
+    meterFinish(s,status);
     s.rifts.last=report(s.run,status);
     s.rifts.losses=Math.min(Number.MAX_SAFE_INTEGER,s.rifts.losses+1);
     s.rifts.queue=[];s.run=null;s.fight=null;s.auto=false;

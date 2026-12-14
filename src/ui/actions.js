@@ -1,6 +1,11 @@
 
 function marketAtomic(change,success){const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно. Обнови страницу.');if(!change()){message='Покупка или продажа недоступна.';return false;}if(!save())throw Error('Не удалось сохранить сделку. Изменения отменены.');message=success;return true;}catch(error){s=JSON.parse(before);message=error.message;return false;}}
-function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(k==="p24"){petPanelAction(rest);return;}
+function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(k==='pulsePage'&&infoStack.at(-1)==='meter'){
+ if(v==='reset'){G.resetBattleSeries(s);pulsePage='series'}
+ else if(['current','last','series'].includes(v))pulsePage=v;
+ render();return;
+}
+if(k==="p24"){petPanelAction(rest);return;}
 if(arenaAction(k,v,rest))return;if(k==='worldMarketMode'){if(infoStack.at(-1)==='worldmarket'&&['quotes','history'].includes(v)){worldMarketMode=v;render();}return;}if(k==='worldRankMode'||k==='worldRankPage'){if(infoStack.at(-1)!=='worldrank')return;if(k==='worldRankMode'&&['level','gold','activity'].includes(v)){worldRankMode=v;worldRankPage=0;}else if(k==='worldRankPage'){if(v==='self')worldRankPage=Math.floor((G.WorldEconomy.rankings(s.worldEconomy,s.livingWorld,s,worldRankMode).find(p=>!p.virtual).rank-1)/20);else if(['prev','next'].includes(v))worldRankPage+=v==='next'?1:-1;}render();return;}if(k==='worldChatMention'){if(infoStack.at(-1)==='worldchat'&&s.worldChat.enabled){const p=G.LivingWorld.players(s.livingWorld).find(x=>x.id===v),input=document.querySelector('#worldChatForm [name=chatMessage]');if(p&&input){const draft=input.value.replace(/^@[\p{L}\p{N}]+[,\s:]+/u,'');input.value=('@'+p.name+' '+draft).slice(0,160);input.focus();input.setSelectionRange(input.value.length,input.value.length);}}return;}if(k==='worldChatToggle'){if(infoStack.at(-1)==='worldchat'){worldChatChange(G.WorldChat.toggle(s.worldChat,s.livingWorld,Date.now(),!s.worldChat.enabled));render();}return;}if(k.startsWith('city')){cityAction(k,rest);return;}if(battlePaused()&&['cast','potion','petcast','echoSpecial','echoSupport','retreat'].includes(k))return;if(riftAction(k,v,rest))return;
 if(rift.active(s)&&['cast','potion','petcast','petmode','echoSpecial','echoSupport'].includes(k)){
   const actions={cast:()=>G.cast(s,v),potion:()=>G.potion(s),petcast:()=>G.petCast(s),
