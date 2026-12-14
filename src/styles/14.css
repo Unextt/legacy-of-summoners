@@ -461,7 +461,8 @@ body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section
 .inv-equipped .ui21-paper-doll .inv-cell{width:clamp(44px,13vw,50px);height:clamp(44px,13vw,50px);min-height:44px;max-width:100%;margin:0}
 .inv-equipped .ui21-paper-doll>div>small{font-size:10px;line-height:1.15;margin:0;text-align:center;overflow-wrap:anywhere}
 .ui21-hero-figure{grid-area:figure;margin:0;min-width:0;height:100%;min-height:172px;display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;overflow:hidden;border:1px solid #62543e;border-radius:6px;background:radial-gradient(ellipse at 50% 35%,#3e3a32b0,#171c23eb 75%),var(--ui21-panel-grain) center/96px 64px}
-.ui21-hero-figure>img{width:100%;height:100%;max-height:174px;min-height:0;object-fit:contain;display:block;align-self:center;justify-self:center;pointer-events:none}
+.ui21-hero-aura{position:relative;isolation:isolate;width:100%;height:100%;max-height:174px;min-height:0;display:grid;place-items:center;align-self:center;overflow:hidden}
+.ui21-hero-aura>img{width:100%;height:100%;max-height:174px;min-height:0;object-fit:contain;display:block;align-self:center;justify-self:center;pointer-events:none}
 .ui21-hero-figure figcaption{font-size:11px;text-align:center;color:#e5c892;padding:3px 4px;background:#14191fe0;overflow-wrap:anywhere;line-height:1.2}
 .inv-equipped .inv-statline{border-top:0;padding:0;margin:5px 0}
 .inv-equipped .inv-statline span{background:#151b23;border:1px solid #4f4639;border-radius:5px;padding:4px 2px;color:#c1c8cf}
@@ -546,3 +547,7 @@ body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section
 body[data-ui21-section="skills"] .pm-panel summary{color:#d5c7e9}
 body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 @media(max-width:350px){.growth-pet-detail .ui21-pet-profile>.art{height:76px}.ui21-growth-nav button,.ui21-pet-subnav button{font-size:10px}.ui21-skill-summary small{font-size:10px}}
+
+/* V0.27.1: leave the rarity frame and slot badges fixed; center only the item artwork. */
+.inv-cell>img.item-frame-art,.inv-detail-art>img.item-frame-art{position:absolute!important;left:50%!important;top:50%!important;width:89%!important;height:89%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain;object-position:center;transform:translate(calc(-50% + var(--item-center-x,0%)),calc(-50% + var(--item-center-y,0%)))!important;pointer-events:none}
+.ui21-hero-aura>img{object-position:center bottom}

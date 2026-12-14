@@ -21,7 +21,7 @@ const diagnostics=(()=>{
     frames++;
     if(t-stamp>=1000){
       const dt=(t-stamp)/frames,fx=window.WorldFX?.inspect?.();
-      panel.textContent=['V0.27 RC1 · battle-pulse-rc1',sw,
+      panel.textContent=['V0.27.1 · inventory-hotfix',sw,
         'rAF '+(1000/dt).toFixed(1)+' Hz · '+dt.toFixed(1)+' ms',
         (fx?.renderer||'DOM')+' · '+(fx?.objects||0)+' сцен · '+events+' событий',
         'DOM '+document.getElementsByTagName('*').length+' · тик 250 мс',

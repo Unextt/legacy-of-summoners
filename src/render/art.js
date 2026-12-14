@@ -27,7 +27,34 @@ function petCardArt(k,kind='tile'){return petSpeciesCard(k,art('scroll','#c8ad7b
 function petBookArt(k,kind='portrait'){return petSpeciesCard(k,symbolArt(G.pets[k].icon,'#b8b0d7',kind),kind).replace('class="','class="petbook-illustration ');}
 const petTierRank=k=>({'Обычный':1,'Необычный':2,'Редкий':3,'Исключительный':4,'Эпический':4,'Легендарный':5,'Мифический':6}[G.petMeta[k]?.tier]||0);
 function petSpeciesOrder(){return Object.keys(G.pets).sort((a,b)=>petTierRank(a)-petTierRank(b)||G.pets[a].name.localeCompare(G.pets[b].name,'ru')||a.localeCompare(b));}
-function gearArt(id,rarity=null){const g=G.gearFor(id);if(!g)return '';const key=g.slot==='weapon'?(/клинок/i.test(g.name)?'blade':'staff'):({armor:'armor',head:'helm',feet:'boots',ring:'ring',belt:'belt'}[g.slot]||'gem');return pngArt(R10eAssets.gear(G,G.gearModel(id)==='rift_watch_belt'?'celestial_belt':id),art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class="','class="item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');}
+// Inventory art: geometric centering plus the actual visible alpha bounds, cached per asset.
+const gearIconCenters=new Map();
+const gearIconSelector='.inv-cell > img.item-frame-art,.inv-detail-art > img.item-frame-art';
+function gearIconCenter(im){
+ if(!im?.matches(gearIconSelector)||!im.complete||!im.naturalWidth||!im.naturalHeight||!im.classList.contains('art-png'))return;
+ const path=im.getAttribute('src');let css=gearIconCenters.get(path);
+ if(css===undefined){
+  let x=0,y=0;
+  try{
+   const scale=96/Math.max(im.naturalWidth,im.naturalHeight);
+   const w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
+   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,w,h);
+   const data=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1,count=0;
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(data[(j*w+i)*4+3]>=48){minX=Math.min(minX,i);maxX=Math.max(maxX,i);minY=Math.min(minY,j);maxY=Math.max(maxY,j);count++;}
+   if(count>8){
+    const norm=Math.max(w,h),bound=z=>Math.max(-20,Math.min(20,z));
+    x=bound((w-minX-maxX-1)*50/norm);y=bound((h-minY-maxY-1)*50/norm);
+   }
+  }catch{}
+  css='--item-center-x:'+x.toFixed(2)+'%;--item-center-y:'+y.toFixed(2)+'%';
+  gearIconCenters.set(path,css);
+ }
+ if(im.getAttribute('style')!==css)im.setAttribute('style',css);
+}
+function centerGearIcons(){for(const im of document.querySelectorAll(gearIconSelector))gearIconCenter(im);}
+document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)gearIconCenter(e.target)},true);
+function gearArt(id,rarity=null){const g=G.gearFor(id);if(!g)return '';const key=g.slot==='weapon'?(/клинок/i.test(g.name)?'blade':'staff'):({armor:'armor',head:'helm',feet:'boots',ring:'ring',belt:'belt'}[g.slot]||'gem');const path=R10eAssets.gear(G,G.gearModel(id)==='rift_watch_belt'?'celestial_belt':id),markup=pngArt(path,art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class="','class="item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');const center=gearIconCenters.get(path);return center&&markup.includes('art-png')?markup.replace('class="','style="'+center+'" class="'):markup;}
 const skillSpritePositions={"bolt":[0,0],"drain":[20,0],"curse":[40,0],"ward":[60,0],"stun":[80,0],"arcane":[100,0],"cleave":[0,25],"bond":[20,25],"calamity":[40,25],"renewal":[60,25],"bastion":[80,25],"frenzy":[100,25],"huntcall":[0,50],"spiritward":[20,50],"sig_pyro":[40,50],"sig_frostseer":[60,50],"sig_bloodsage":[80,50],"sig_assassin":[100,50],"sig_templar":[0,75],"sig_ranger":[20,75],"sig_dragonmaster":[40,75],"sig_wardenpet":[60,75],"sig_soulbinder":[80,75],"astral":[100,75],"onslaught":[0,100],"pack":[20,100]};
 function skillArt(k){const id=typeof s!=='undefined'&&s?DEV_ART[s.race+':'+k]:null;if(id&&DEV_ART_ENABLED)return '<img class="dev-skill-art" src="assets/skill1/'+id+'.webp" width="36" height="36" alt="">';const p=skillSpritePositions[k];return p?'<span class="skill-sprite art-tile" aria-hidden="true" style="background-position:'+p[0]+'% '+p[1]+'%"></span>':art("magic","#b4a1db","tile");}
 function enemyArt(e,kind='tile'){return pngArt(R10eAssets.enemy(e),symbolArt(e.icon,REGION_COLORS[e.zone]||'#c8ad7b',kind),kind);}
