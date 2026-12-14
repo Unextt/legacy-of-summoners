@@ -185,11 +185,31 @@ const Echo = (() => {
     if(!d.found.includes(m.id))d.found.push(m.id);
     if(m.tier>=3){d.history.unshift({model:m.id,source});d.history.length=Math.min(30,d.history.length);if(s.rewardMeta.notify!=='off')note(s,kindNames[m.slot]+': '+m.name+' · '+rarity[m.tier]);}
   }
+  // Convert only a genuinely identical new acquisition. Old owned items are untouched.
+  const converted=new WeakMap();
+  const conversionQuote=m=>m.slot==='wing'?{currency:'dust',amount:[1,2,3,5,8,13][m.tier]}:{currency:'gold',amount:3+3*m.tier};
+  const itemKey=x=>x.model+'|'+x.effects.slice().sort().join(',');
+  const duplicateQuote=(s,item)=>{
+    const d=s.echo,m=catalog[item.model],key=itemKey(item);
+    return [...Object.values(d.items),d.reserve].some(x=>x&&itemKey(x)===key)?conversionQuote(m):null;
+  };
+  const lastConverted=s=>converted.get(s)?.at(-1);
+  function takeConverted(s){const rows=converted.get(s)||[];converted.delete(s);return rows;}
   function put(s,item,source){
-    const d=s.echo;
+    const d=s.echo,m=catalog[item.model],q=duplicateQuote(s,item);
+    if(q){
+      if(q.currency==='dust')d.dust=Math.min(Number.MAX_SAFE_INTEGER,d.dust+q.amount);
+      else s.gold=Math.min(Number.MAX_SAFE_INTEGER,s.gold+q.amount);
+      const rows=converted.get(s)||[];
+      rows.push({model:item.model,status:q.currency==='dust'?'dismantled':'sold',amount:q.amount});
+      if(rows.length>32)rows.shift();converted.set(s,rows);
+      record(s,m,source);
+      note(s,m.name+' · дубликат '+(q.currency==='dust'?'разобран: +'+q.amount+' пыли':'продан: +'+q.amount+' золота'));
+      return true;
+    }
     if(count(d,false)>=limit){if(d.reserve)return false;d.reserve=item;}
     else d.items['x'+d.seq++]=item;
-    record(s,catalog[item.model],source);
+    record(s,m,source);
     return true;
   }
   const safe=s=>!s.fight&&!s.run;
@@ -388,6 +408,6 @@ const Echo = (() => {
       if(s.fight!==f)return;
     }
   }
-  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,reward,meeting,applyMeeting,special,support,petTick};
+  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,reward,meeting,applyMeeting,special,support,petTick};
 })();
 export { Echo };

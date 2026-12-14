@@ -391,6 +391,7 @@ const Rifts = (() => {
         const id=grantGear(s,model,rng,true,{...e,lv,boss:false});
         loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;
       }
+      const beforeConversion=Echo.lastConverted(s);
       const exclusive=x.tier>=4&&x.rarity>=2&&rng()<.035*lootFactor;
       if(exclusive){
         const id=x.tier>=6?'riftHourglass':themes[x.theme].phase==='barrier'?'riftSeal':'riftHeart';
@@ -400,6 +401,8 @@ const Rifts = (() => {
         const item=Echo.createItem(s,slot,tier,rng);
         if(Echo.put(s,item,'riftRun'))loot.echo=item.model;
       }
+      const conversion=Echo.lastConverted(s);
+      if(loot.echo&&conversion&&conversion!==beforeConversion)loot.echoStatus=conversion.status;
     }
     const next=offer(s,'clear',lv,relevance>.5&&rng()<.24+Math.min(.16,run.risk*.04));
     if(next)loot.stone=next.id;

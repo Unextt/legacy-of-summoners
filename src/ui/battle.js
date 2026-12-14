@@ -49,7 +49,7 @@ async function echoTransaction(action){
     if(storageBytes!==localStorage.getItem(KEY)){message='Профиль обновлён в другом окне. Открой игру заново.';return;}
     const result=action();if(!result)return;
     if(!save()){s=before;message='Изменение не сохранено. Ресурсы возвращены.';return;}
-    if(Array.isArray(result)){echoOpened=result;message='';requestAnimationFrame(()=>document.querySelector('.echo-reveal')?.scrollIntoView({block:'start'}));}
+    if(Array.isArray(result)){echoOpened=result;echoOpenedDust=s.echo.dust-before.echo.dust;message='';requestAnimationFrame(()=>document.querySelector('.echo-reveal')?.scrollIntoView({block:'start'}));}
   };
   try{if(navigator.locks)await navigator.locks.request(KEY,run);else run();}
   catch{message='Не удалось подтвердить сохранение.';}
