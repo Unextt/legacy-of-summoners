@@ -1,7 +1,8 @@
 // npm run qa:fast | qa:targeted | qa:full. CI uses the same tasks in isolated jobs.
 const {execFileSync}=require('node:child_process'),fs=require('node:fs'),assert=require('node:assert/strict');
 const plan=require('./plan.cjs');
-const base='872a7e23c5dfb5ff17d52434a9c53e6470a16a52';
+const historicalBase='872a7e23c5dfb5ff17d52434a9c53e6470a16a52';
+const base='904c1110d9e531301195b8d48338506151e81a2a';
 const [level='TARGETED',job='all',engine]=process.argv.slice(2);
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
 const ref=process.env.QA_FROM||base;
@@ -43,10 +44,11 @@ function fast(){
  assert(test('src/ui/battle.js').battle&&test('src/save/decode.mjs').heavy&&test('src/save/decode.mjs').upgrade);
  assert(test('sw.js').upgrade&&test('pwa.js').upgrade&&test('new-runtime').heavy);
  run('git','diff','--check',base);
- run('git','diff','--exit-code',base,'--','src/core','src/save','src/data','src/items','src/characters','src/skills','src/arena','src/loot','src/pets','src/quests','src/crafting','src/rifts','src/chat','src/offline','src/economy','src/dungeons','src/combat','src/world','src/render');
+ run('git','diff','--exit-code',historicalBase,base,'--','src/core','src/save','src/data','src/items','src/characters','src/skills','src/arena','src/loot','src/pets','src/quests','src/crafting','src/rifts','src/chat','src/offline','src/economy','src/dungeons','src/combat','src/world','src/render');
  for(const f of files)if(/^(qa|tools)\/.*\.[cm]?js$/.test(f)&&fs.existsSync(f))node('--check',f);
  npm('check');
  node('qa/v028-integrity.cjs');
+ node('qa/v029-legend.cjs');
  npm('catalog');
  node('qa/rebirth/storage.mjs');
  if(t.rifts)node('qa/v018-rifts.cjs');

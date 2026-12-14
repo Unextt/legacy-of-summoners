@@ -113,7 +113,7 @@ function buyerOrdersView(){
 
 function huntBanner(){
  const zone=G.zones[s.zone],path=R10eAssets.region(s.zone);
- return '<div class="hunt-banner" style="--hunt-region:url('+path+');--hunt-accent:'+REGION_COLORS[s.zone]+'">'+worldLayer(path,.42)+'<button class="era-map world-region-main" data-act="infoOpen:worldmap"><b>'+esc(zone.name)+'</b><small>'+esc(zone.desc)+'</small><span class="world-map-label">Карта мира › '+(s.zone+1)+'/'+G.zones.length+'</span></button>'+btn('Гильдия','cityPage:guild',false,'hunt-guild')+'</div>';
+ return '<div class="hunt-banner" style="--hunt-region:url('+path+');--hunt-accent:'+REGION_COLORS[s.zone]+'">'+worldLayer(path,.42)+'<button class="era-map world-region-main" data-act="infoOpen:worldmap"><b>'+esc(zone.name)+'</b><small>'+esc(zone.desc)+'</small><span class="world-map-label">Карта мира › '+(s.zone+1)+'/'+G.zones.length+'</span></button>'+btn('Карта','infoOpen:worldmap',false,'hunt-guild')+'</div>';
 }
 const battleStatusIcons={
  weak:['Слабость','skull','#c0aecc'],stun:['Оглушение','bolt','#e7c477'],

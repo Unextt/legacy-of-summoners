@@ -125,7 +125,7 @@ const Echo = (() => {
   const kindNames={relic:'Реликвия',wing:'Крылья'};
   const listFor=Object.fromEntries(slots.map(slot=>[slot,rarity.map((_,tier)=>Object.values(catalog).filter(m=>m.slot===slot&&m.tier===tier))]));
   const count=(d,stored)=>Object.values(d.items).filter(x=>x.stored===stored).length;
-  const dualAllowed=s=>['beast','spirit'].includes(s.spec)&&s.lv>=50;
+  const dualAllowed=s=>['beast','spirit','soulbinder'].includes(s.spec)&&s.lv>=50;
   const secondaryPet=s=>dualAllowed(s)&&s.activePet&&s.echo?.second&&s.echo.second!==s.activePet&&petRole(s,s.echo.second)==='reserve'&&s.pets[s.echo.second]?s.echo.second:null;
   const petStyle=species=>{const style=petMeta[species]?.style||species;return style==='skel'?'guard':style==='fairy'?'heal':'attack';};
   const petQuality=(s,id)=>s.echo?.quality[id]||{rank:0,talents:[]};
