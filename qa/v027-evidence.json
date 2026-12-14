@@ -1,0 +1,293 @@
+{
+  "base": "7d913423a7f6c9bad84555fe4d8db418070ebf2b",
+  "tested": "d7f80c55188b133a5d91bd592ec2bbaa6cfaf41c",
+  "branch": "dev/v027-battle-pulse",
+  "backup": "backup/v0261-before-pulse",
+  "ci": 49222225206,
+  "conclusion": "success",
+  "jobs": {
+    "simulation": 151426264293,
+    "chromium": 151426264315,
+    "webkit": 151426264015
+  },
+  "artifacts": {
+    "v027-isolated-pwa": 16721307945,
+    "v027-webkit": 16721925452,
+    "v027-chromium": 16721137428
+  },
+  "expires_utc": "2026-12-21",
+  "physical_iphone": false,
+  "published": false,
+  "commands": [
+    "npm run check",
+    "npm run build",
+    "npm run catalog",
+    "npm run test:pulse",
+    "node qa/v027-core.mjs",
+    "node qa/v027-browser.cjs ENGINE",
+    "node qa/v026-upgrade.cjs ENGINE --pulse"
+  ],
+  "regression": {
+    "base": "7d913423a7f6c9bad84555fe4d8db418070ebf2b",
+    "protectedMechanicsIdentical": true,
+    "scenarios": 136,
+    "traceStepsAcrossThreeEngines": 26055,
+    "stepMs": 250
+  },
+  "cache": {
+    "files": 895,
+    "bytes": 62976826,
+    "wav": 459104,
+    "suffix": "53e1c9d85a74c091"
+  },
+  "local": {
+    "chromium": {
+      "pulse": {
+        "engine": "chromium",
+        "checks": [
+          {
+            "width": 393,
+            "old": true,
+            "geom": {
+              "overflow": 0,
+              "bar": 563,
+              "actions": 733,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 2.3,
+              "p95": 3.9
+            }
+          },
+          {
+            "width": 393,
+            "old": false,
+            "geom": {
+              "overflow": 0,
+              "bar": 563,
+              "actions": 733,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 2.6,
+              "p95": 5.7
+            },
+            "soundCheck": {
+              "max": 3,
+              "muted": 0,
+              "hidden": 0,
+              "clips": 16
+            }
+          },
+          {
+            "width": 320,
+            "old": false,
+            "geom": {
+              "overflow": 0,
+              "bar": 592,
+              "actions": 735,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 2.5,
+              "p95": 4.7
+            },
+            "soundCheck": {
+              "max": 3,
+              "muted": 0,
+              "hidden": 0,
+              "clips": 16
+            }
+          },
+          {
+            "width": 430,
+            "old": false,
+            "geom": {
+              "overflow": 0,
+              "bar": 563,
+              "actions": 733,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 2.4,
+              "p95": 5.3
+            },
+            "soundCheck": {
+              "max": 3,
+              "muted": 0,
+              "hidden": 0,
+              "clips": 16
+            }
+          }
+        ],
+        "errors": []
+      },
+      "upgrade": {
+        "BASE": "7d913423a7f6c9bad84555fe4d8db418070ebf2b",
+        "engine": "chromium",
+        "checks": [
+          "V0.26.1 installation + active battle",
+          "rejected cut, old cache retained",
+          "rejected quota, old cache retained",
+          "rejected bad, old cache retained",
+          "waiting worker, old session intact",
+          "16 clips decoded offline",
+          "cold offline update, probe rejected, live battle restored",
+          "offline features, dungeon recovery and verified retirement",
+          "approved painted map available after actual V0.26.1 upgrade",
+          "SHA-256 corruption detection and repair",
+          "invalid save untouched, explicit recovery"
+        ],
+        "errors": []
+      }
+    },
+    "webkit": {
+      "pulse": {
+        "engine": "webkit",
+        "checks": [
+          {
+            "width": 393,
+            "old": true,
+            "geom": {
+              "overflow": 0,
+              "bar": 563,
+              "actions": 733,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 5,
+              "p95": 12
+            }
+          },
+          {
+            "width": 393,
+            "old": false,
+            "geom": {
+              "overflow": 0,
+              "bar": 563,
+              "actions": 733,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 4,
+              "p95": 7
+            },
+            "soundCheck": {
+              "max": 3,
+              "muted": 0,
+              "hidden": 0,
+              "clips": 16
+            }
+          },
+          {
+            "width": 320,
+            "old": false,
+            "geom": {
+              "overflow": 0,
+              "bar": 592,
+              "actions": 735,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 4,
+              "p95": 7
+            },
+            "soundCheck": {
+              "max": 3,
+              "muted": 0,
+              "hidden": 0,
+              "clips": 16
+            }
+          },
+          {
+            "width": 430,
+            "old": false,
+            "geom": {
+              "overflow": 0,
+              "bar": 563,
+              "actions": 733,
+              "nav": 795,
+              "pets": [
+                "assets/pet-r134/cerberus/cerberus_icon_s3.webp",
+                "assets/pet-r134/wolf/wolf_icon_s3.webp"
+              ],
+              "aura": "16"
+            },
+            "tickRenderMs": {
+              "n": 60,
+              "median": 5,
+              "p95": 12
+            },
+            "soundCheck": {
+              "max": 3,
+              "muted": 0,
+              "hidden": 0,
+              "clips": 16
+            }
+          }
+        ],
+        "errors": []
+      },
+      "upgrade": {
+        "BASE": "7d913423a7f6c9bad84555fe4d8db418070ebf2b",
+        "engine": "webkit",
+        "checks": [
+          "V0.26.1 installation + active battle",
+          "rejected cut, old cache retained",
+          "rejected quota, old cache retained",
+          "rejected bad, old cache retained",
+          "waiting worker, old session intact",
+          "16 clips decoded offline",
+          "cold offline update, probe rejected, live battle restored",
+          "offline features, dungeon recovery and verified retirement",
+          "approved painted map available after actual V0.26.1 upgrade",
+          "SHA-256 corruption detection and repair",
+          "invalid save untouched, explicit recovery"
+        ],
+        "errors": []
+      }
+    }
+  }
+}

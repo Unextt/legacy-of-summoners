@@ -500,3 +500,7 @@ RC1 technically accepted: CI 49097524690, 3/3 PASS, tested 5fa35d8119410165b6f67
 
 ## V0.22.1 — GM observer (13.12.2026)
 User feedback: direct GM Q&A is unsatisfactory; GM is now passive observer. Removed GM shortcut, clickable GM nickname and all direct/follow-up GM replies; manual GM mentions remain ordinary hero messages without a fabricated answer. Red identity and old saved GM rows retained; shared help retained for game reference. Ambient notices use recent NPC topic or general greeting, only idle slots, deterministic, minimum 12 slots (9 min) between visits, no external API. Local 3600-slot simulation: 49 visits (41 contextual), 554 completed NPC dialogues, no interruption, read-only, save migration and disabled chat PASS. V0.22.1 version labels and 775 exact cache entries, suffix 241c64f15276719d. DEV branch dev/v0221-gm-observer, base 56abc8c10abad621c2ec0d2fb22b2fc0a7038438; full CI pending, main unchanged, no physical iPhone test.
+
+## 14.12.2026 · V0.27 RC1 «Пульс битвы»
+
+Ветка dev/v027-battle-pulse, игра d7f80c5, резерв backup/v0261-before-pulse на 7d91342. BATTLE.27.1–9, [проверки и приёмка](V027-PULSE.md), [CI 49222225206](https://github.com/Unextt/legacy-of-summoners/actions/runs/49222225206) 3/3. В последующей записи добавлены доказательства и подключены полные регрессии npm test. Следующий шаг — приёмка владельцем. Физический iPhone не проверялся. Публикации нет.

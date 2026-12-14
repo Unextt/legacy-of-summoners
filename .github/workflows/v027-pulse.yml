@@ -23,7 +23,7 @@ jobs:
           git diff --exit-code
           npm run check
           npm run catalog
-          npm run test:pulse
+          npm test
       - uses: actions/upload-artifact@v4
         with:
           name: v027-isolated-pwa
