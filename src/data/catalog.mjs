@@ -1,3 +1,4 @@
+import { FateCatalog } from './fate-candidate.mjs';
 // rules
 const enemies=[
 {id:'rat',name:'Пещерная крыса',icon:'🐀',lv:1,hp:48,atk:5,xp:18,jp:8,gold:12,zone:0},
@@ -25,6 +26,18 @@ const rankSets=[{id:'silver',label:'Серебряный',rank:2,lv:20,price:850
 rankSets.push({id:'obsidian',label:'Обсидиановый',rank:3,lv:65,price:6500,atk:215,def:68,hp:430},{id:'moon',label:'Лунный',rank:4,lv:90,price:11500,atk:350,def:120,hp:690},{id:'sun',label:'Солнечный',rank:5,lv:110,price:19000,atk:490,def:175,hp:1050},{id:'void',label:'Пустотный',rank:6,lv:135,price:32000,atk:680,def:240,hp:1500});rankSets.sort((a,b)=>a.lv-b.lv);
 for(const r of rankSets){for(const [suffix,label,slot,stat,mul,price] of [['staff','жезл','weapon','atk',1,1],['blade','клинок','weapon','atk',1.05,1],['armor','доспех','armor','def',1,.85],['head','шлем','head','def',.4,.65],['feet','сапоги','feet','def',.35,.6],['ring','перстень','ring','atk',.23,.7],['belt','пояс','belt','hp',1,.7]])gear[r.id+'_'+suffix]={name:r.label+' '+label,slot,rank:r.rank,lv:r.lv,price:Math.round(r.price*price),[stat]:Math.round(r[stat]*mul)};}
 gear.rift_watch_belt={name:'Пояс последнего дозора',slot:'belt',rank:7,lv:150,price:19000,hp:1350,dropOnly:true};
+// FATE.1 — hero models reuse comparable existing base art until artistic approval.
+const fateBaseGear=Object.entries(gear).filter(([id,g])=>id!=='twig'&&!g.dropOnly);
+for(const a of FateCatalog.filter(x=>x.owner==='hero')){
+ const candidates=fateBaseGear.filter(([id,g])=>g.slot===a.slot&&g.lv<=a.level&&
+   (a.slot!=='weapon'||id.includes(a.form)));
+ candidates.sort(([,x],[,y])=>y.lv-x.lv||y.price-x.price);
+ const [baseModel,g]=candidates[0];
+ const model={name:a.name,slot:a.slot,rank:g.rank,lv:a.level,price:g.price,dropOnly:true,
+   fate:Object.freeze({effect:a.effect,pct:a.pct,rarity:a.rarity,source:a.source,baseModel})};
+ for(const stat of ['atk','def','hp'])if(g[stat])model[stat]=Math.max(1,Math.floor(g[stat]*.9));
+ gear[a.id]=model;
+}
 const gearModel=k=>typeof k==='string'?k.split('~')[0]:null;
 const gearFor=k=>Object.hasOwn(gear,gearModel(k))?gear[gearModel(k)]:undefined;
 const validItemId=k=>typeof k==='string'&&!!gearFor(k)&&(/^[a-z0-9_]+$/.test(k)||/^[a-z0-9_]+~[1-9][0-9]*$/.test(k));

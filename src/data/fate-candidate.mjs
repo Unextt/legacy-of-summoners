@@ -1,4 +1,5 @@
-// FATE.0 — candidate data and pure selector. Not wired to the live engine yet.
+// FATE.1 — candidate catalog, pure selection and source policy.
+// rules
 // Percentages, sources and tiers are candidates, not approved balance.
 const FateEffects=Object.freeze({
   "lowHpLeech": "Вампиризм при HP героя ниже 35%; ограничение лечения от фактического урона",
@@ -317,7 +318,7 @@ const FateCatalog=Object.freeze([
     "name": "Мантия ночного солнца",
     "level": 150,
     "rarity": 5,
-    "source": "elite",
+    "source": "boss",
     "effect": "healReceived",
     "pct": 11
   },
@@ -845,7 +846,7 @@ const FateCatalog=Object.freeze([
     "name": "Ремень двух судеб",
     "level": 150,
     "rarity": 5,
-    "source": "elite",
+    "source": "boss",
     "effect": "dualPetDamage",
     "pct": 10
   },
@@ -1255,4 +1256,21 @@ function fatePick(catalog,source,sourceLevel,owner,roll){
  const pool=fateCandidates(catalog,source,sourceLevel,owner);
  return pool.length?pool[Math.floor(roll*pool.length)]:null;
 }
-export {FateEffects,FateCatalog,fateCandidates,fatePick};
+const FateChances=Object.freeze({elite:.01,boss:.02,dungeon:.03,rift:.03});
+function fateEntropy(s,source,level,event,sequence,salt){
+ let h=2166136261;
+ for(const c of [s.name,s.race,source,level,event,sequence,salt].join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);
+ h=Math.imul(h^(h>>>16),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);return ((h^(h>>>16))>>>0)/4294967296;
+}
+function fateSelect(s,source,level,event,sequence,heroLevel=s.lv){
+ if(s.pendingLoot||!Object.hasOwn(FateChances,source)||!Number.isSafeInteger(sequence)||sequence<1||!Number.isInteger(heroLevel)||heroLevel-level>14)return null;
+ if(fateEntropy(s,source,level,event,sequence,'chance')>=FateChances[source])return null;
+ return fatePick(FateCatalog,source,level,'hero',fateEntropy(s,source,level,event,sequence,'choice'));
+}
+function fateBattleSource(e,f,run,dungeons){
+ if(!e||!f||f.tame||f.echoMeeting)return null;
+ if(run){const d=dungeons[run.id];return d&&run.room===d.rooms.length-1&&d.rooms[run.room]===e.id?'dungeon':null;}
+ if(e.dungeonOnly)return null;
+ return e.boss?'boss':f.elite?'elite':null;
+}
+export {FateEffects,FateCatalog,FateChances,fateCandidates,fatePick,fateEntropy,fateSelect,fateBattleSource};

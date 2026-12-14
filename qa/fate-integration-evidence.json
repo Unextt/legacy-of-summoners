@@ -1,0 +1,62 @@
+{
+  "stage": "FATE.1 candidate",
+  "base": "0b913d597b7b4475d8f432038921bc2154531d9b",
+  "checks": 2673,
+  "models": 72,
+  "remapped": [
+    {
+      "id": "fate_hero_armor_12",
+      "from": "elite",
+      "to": "boss"
+    },
+    {
+      "id": "fate_hero_belt_12",
+      "from": "elite",
+      "to": "boss"
+    }
+  ],
+  "sample": [
+    {
+      "source": "elite",
+      "level": 96,
+      "n": 206,
+      "total": 20000,
+      "models": 2
+    },
+    {
+      "source": "boss",
+      "level": 100,
+      "n": 399,
+      "total": 20000,
+      "models": 3
+    },
+    {
+      "source": "dungeon",
+      "level": 100,
+      "n": 579,
+      "total": 20000,
+      "models": 2
+    },
+    {
+      "source": "rift",
+      "level": 110,
+      "n": 586,
+      "total": 20000,
+      "models": 4
+    }
+  ],
+  "cache": "436a2583a63427e4",
+  "actual": "executed flattened Game in JS isolate; compared legacy tables, exercised grant/save/pending, selector",
+  "notRun": [
+    "Node ESM and actual npm build",
+    "actual battle and rift completion scenario",
+    "full CI",
+    "mobile WebKit",
+    "combat effects (FATE.2)"
+  ],
+  "notes": [
+    "unique replaces ordinary gear award when one exists, old named/exclusive wins take precedence; if ordinary gear roll fails, unique can still be granted",
+    "separate deterministic entropy; no old RNG draws added for extra unique award",
+    "PWA cache only changed generated HTML and art resolver, verified old hashes"
+  ]
+}

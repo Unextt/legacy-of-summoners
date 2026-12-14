@@ -8,6 +8,9 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
  if(name==='skills'){
   assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend))),JSON.stringify(stable.skills),'legacy skills');
   assert.equal(Object.keys(G.skills).filter(k=>G.skills[k].legend).length,45);
+ }else if(name==='gear'){
+  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.gear).filter(([,g])=>!g.fate))),JSON.stringify(stable.gear),'legacy gear');
+  assert.equal(Object.values(G.gear).filter(g=>g.fate).length,72);
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }

@@ -1,3 +1,4 @@
+import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear } from '../data/catalog.mjs';
 import { grantGear, dropQuality } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
@@ -364,7 +365,7 @@ const Rifts = (() => {
       jp=Math.floor(base('jp')*1.75*factor*relevance);
     const loot={gold,xp:0,jp,
       cubes:1+Math.floor(x.rarity/2),armorCubes:1+Math.floor(run.boon/2)};
-    const before=xpTotal(s),goldBefore=s.gold;
+    const fate=fateSelect(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1),before=xpTotal(s),goldBefore=s.gold;
     s.gold+=gold;s.jp+=jp;gain(s,xp);
     loot.xp=xpTotal(s)-before;
     s.cubes+=loot.cubes;s.armorCubes+=loot.armorCubes;
@@ -388,10 +389,12 @@ const Rifts = (() => {
       const models=Object.keys(gear).filter(k=>!gear[k].dropOnly&&gear[k].lv<=lv&&gear[k].lv>=lv-18);
       const exclusiveGear=x.tier===7&&x.rarity>=4&&rng()<.023*lootFactor;
       if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
-        const model=exclusiveGear?'rift_watch_belt':pick(models,rng);
+        const legacy=exclusiveGear?'rift_watch_belt':pick(models,rng);
+        const model=fate&&!exclusiveGear?fate.id:legacy;
         const id=grantGear(s,model,rng,true,{...e,lv,boss:false});
         loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;
       }
+      if(fate&&!loot.gear){const model=fate.id,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,'affix'),true,{...e,lv,boss:false});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
       const beforeConversion=Echo.lastConverted(s);
       const exclusive=x.tier>=4&&x.rarity>=2&&rng()<.035*lootFactor;
       if(exclusive){

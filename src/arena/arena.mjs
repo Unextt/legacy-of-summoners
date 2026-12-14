@@ -71,7 +71,7 @@ const WorldArena=(()=>{
   return {hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,path:z.path,spec:z.spec,level:z.lv,castSpeed:q.castSpeed,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
  }
  const gearLevels=new Map();
- function levelGear(level){if(!gearLevels.has(level)){const list=Object.values(gear).filter(g=>g.lv<=level),max=(slot,k)=>Math.max(0,...list.filter(g=>g.slot===slot).map(g=>g[k]||0));gearLevels.set(level,{atk:max('weapon','atk')+max('ring','atk'),def:max('armor','def')+max('head','def')+max('feet','def'),hp:max('belt','hp')});}return gearLevels.get(level);}
+ function levelGear(level){if(!gearLevels.has(level)){const list=Object.values(gear).filter(g=>!g.fate&&g.lv<=level),max=(slot,k)=>Math.max(0,...list.filter(g=>g.slot===slot).map(g=>g[k]||0));gearLevels.set(level,{atk:max('weapon','atk')+max('ring','atk'),def:max('armor','def')+max('head','def')+max('feet','def'),hp:max('belt','hp')});}return gearLevels.get(level);}
  function botProfile(w,p,i){
   const level=p.level,seed=random(w.seed,i),quality=.82+(seed%37)/100,rc=races[p.race]||races.shadow,sp=specs[p.spec]||{},war=p.path==='warrior',mag=p.path==='mage',summ=p.path==='summoner';
   const g=levelGear(level),gearScale=Math.min(1,(level-1)/9),gearAtk=g.atk*.58*quality*gearScale,gearDef=g.def*.60*quality*gearScale;

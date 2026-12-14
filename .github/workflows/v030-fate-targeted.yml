@@ -1,0 +1,32 @@
+name: Fate targeted QA
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths:
+      - 'src/**'
+      - 'qa/fate-*.mjs'
+      - 'summoners-v010c-demo.html'
+      - 'r10e-assets.js'
+      - 'sw.js'
+      - '.github/workflows/v030-fate-targeted.yml'
+permissions:
+  contents: read
+concurrency:
+  group: fate-targeted-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  targeted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npm run check
+      - run: node qa/fate-candidate.mjs
+      - run: node qa/fate-integration.mjs
+      - run: npm run build
+      - run: git diff --exit-code -- summoners-v010c-demo.html sw.js
