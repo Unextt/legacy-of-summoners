@@ -16,22 +16,12 @@ body:not(.battle-stable) #app :is(h1,h2,h3){color:var(--accent);line-height:1.16
 body:not(.battle-stable) #app :is(button,input,select){touch-action:manipulation}
 body:not(.battle-stable) #app :is(input,select){border-color:var(--rim);border-radius:8px;color:var(--light);background-color:#151310}
 body:not(.battle-stable) #app :is(input[type=text],input[name=name],input[name=chatMessage]){font-size:16px}
-body:not(.battle-stable) #app :is(.era-tabs,.era-tools,.era-id,.era-audio,.era-team,.era-menu-grid,.world-section-tabs,.inv-tabgrid,.ui21-settings-world-grid,.p24-roles,.inv-filters,.world-shortcuts,.p24-nav,.forge-tabs) button,
-body:not(.battle-stable) #nav button{
+body:not(.battle-stable) #app :is(.era-tabs,.era-tools,.era-id,.era-audio,.era-team,.era-menu-grid,.world-section-tabs,.inv-tabgrid,.ui21-settings-world-grid,.p24-roles,.inv-filters,.world-shortcuts,.p24-nav,.forge-tabs) button{
  position:relative;min-width:0;min-height:44px;padding:4px 3px;color:#e7dfd0;font-weight:600;
  font-size:12px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;
  border-radius:7px;border:1px solid #65543d;
- background:linear-gradient(#39332b,#28241e);box-shadow:inset 0 1px #ffffff0c;
 }
-body:not(.battle-stable) #app :is(.era-tabs,.era-team,.world-section-tabs,.inv-tabgrid,.p24-roles,.inv-filters,.p24-nav,.forge-tabs) button.selected,
-body:not(.battle-stable) #nav button.selected{
- background:linear-gradient(#634730,#38291f);color:#fff3ca;border-color:#dfa958;box-shadow:inset 0 -3px #d2a35a;
-}
-body:not(.battle-stable) #nav{
- gap:2px;background:#13110ff7;border-top:1px solid #967343;
- padding:5px 5px max(5px,env(safe-area-inset-bottom));box-shadow:0 -4px 13px #0806046b
-}
-body:not(.battle-stable) #nav button{font-size:11px;flex:1;padding:3px 0;min-height:49px;border-color:transparent;background:#25211c}
+body:not(.battle-stable) #app :is(.era-tabs,.era-team,.world-section-tabs,.inv-tabgrid,.p24-roles,.inv-filters,.p24-nav,.forge-tabs) button.selected{}
 #nav .era-ready:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;background:#8ce4c2;border:1px solid #30271e;border-radius:50%}
 body:not(.battle-stable) #app button:focus-visible, #nav button:focus-visible{outline:2px solid #a1e8e4;outline-offset:-3px}
 #app .era-hero{margin:0 0 7px;padding:7px 9px;border-top-color:#a6895a}
@@ -112,11 +102,7 @@ body.art-entry #app .race-entry{background:linear-gradient(160deg,#241f19bd,#151
 #app .era-stock small{min-width:0}
 #app .era-menu-grid button{display:flex;align-items:center;text-align:left;gap:7px;padding-left:7px}
 #app .era-menu-grid button :is(img,svg,.art,.skill-sprite){width:27px;height:27px;flex:none;object-fit:contain}
-#app .inv-equipped .echo-entry{display:grid;grid-template-columns:2fr 1fr;align-items:stretch;gap:4px;padding:3px 0 0;background:none;box-shadow:none;border:0}
-#app .inv-equipped .echo-entry button{height:auto;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:2px;margin:0;font-size:12px}
-#app .inv-equipped .echo-slots{margin:0;gap:4px}
-#app .inv-equipped .echo-slots button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-#app .inv-equipped .echo-slots button span{min-width:0;overflow-wrap:anywhere}
+
 #app .inv-bag{scroll-margin-top:calc(6px + env(safe-area-inset-top))}
 #app .ui21-equipment-heading{gap:4px}
 #app .ui21-equipment-heading button{min-height:44px;padding:4px;font-size:12px}
@@ -127,3 +113,23 @@ body.art-entry #app .race-entry{background:linear-gradient(160deg,#241f19bd,#151
 #app .p24 .p24-tools{margin:3px 0}
 #app .p24 .p24-book,#app .p24 .p24-sub{padding-block:5px}
 #app .p24 .p24-skill{margin-block:2px;padding-block:3px}
+
+/* Obsidian unified chrome: reuse the original painted atlas, preserve artwork controls. */
+body[data-ui21-section] #nav button{position:relative;background-image:var(--ui21-sprite);background-size:100% 500%;background-repeat:no-repeat;background-position:center 0%;border-color:#49443c}
+body[data-ui21-section] #nav button.selected{background-position:center 50%;border-color:#b89a65;color:#ffe1a3}
+body[data-ui21-section] #nav{background-color:#171512}
+body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat;border-color:#6a6150;box-shadow:none}
+body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)).primary{background-position:center 25%;border-color:#b89a65;color:#fff0d2}
+body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)).selected{background-position:center 50%;border-color:#b89a65;color:#f5d69c}
+body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)):is(.danger,[data-act="reset"],[data-act^="sellGear:"],[data-act^="salvage:"]){background-position:center 75%;border-color:#9c625c;color:#f5d0ca}
+body:not(.battle-stable)[data-ui21-section] #app button:not(:where(.inv-cell,.stone-tile,.p24-mini,.p24-portrait,.p24-stats,.world-enemy,.world-room,.world-bestiary-card,.world-list-button,.trade-row,.inv-backdrop,.atlas-pin,.atlas-site,.era-map,.world-region-main,.arena-combatant,.battle-skill,.petbook-open,.tame-quality-option,.dungeon-run-node,.echo-gear-icon,.world-chat-nick,.skill-name-open,.race-card,.boss-card,.echo-discovered,.echo-undiscovered)):disabled{background-position:center 100%;color:#a7a29a}
+/* Warm neutral surfaces; leave rarity, illustrations and resource semantics intact. */
+body:not(.battle-stable)[data-ui21-section] #app :is(.panel,.era-hero,.info-sheet,.inv-sheet):not(.world-section-tabs):not(.inv-tabs):not(.echo-entry){background-image:linear-gradient(135deg,#302b24f5,#1c1a17fa 66%);border-color:#66543a}
+body:not(.battle-stable) #app :is(.world-list-row,.city-task,.world-bestiary-card,.trade-row,.info-block,.echo-detail,.inv-cell.inv-empty,.world-target .ui21-world-rewards>span){background-color:#211f1c;border-color:#66543a}
+body:not(.battle-stable) #app :is(.inv-cell.inv-empty,.city-task,.trade-row){background-image:none}
+#app .inv-equipped .echo-entry{display:flex;justify-content:center;align-items:center;gap:7px;padding:3px 0 0;margin:4px 0 0;background:none;border:0;box-shadow:none}
+#app .inv-equipped .echo-entry .echo-gear-icon{position:relative;display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;min-width:44px;min-height:44px;margin:0;padding:3px;border:1px solid #8a7353;border-radius:6px;background:linear-gradient(#302a23,#171411);box-shadow:inset 0 0 0 2px #100e0b;overflow:hidden}
+#app .inv-equipped .echo-gear-icon .art,#app .inv-equipped .echo-gear-icon .echo-empty-slot,#app .inv-equipped .echo-gear-icon .echo-art{width:42px;height:42px;margin:0;display:grid;place-items:center;object-fit:contain;min-width:0}
+#app .inv-equipped .echo-gear-icon .echo-empty-slot .art{width:42px;height:42px}
+#app .inv-equipped .echo-gear-icon .echo-icon-count{position:absolute;right:2px;bottom:2px;background:#100e0be8;border:1px solid #776047;border-radius:3px;padding:1px 3px;color:#ffe6ad;font-size:11px;line-height:1.1}
+#app .inv-equipped .echo-gear-icon[data-tier="1"]{border-color:#6b9964}#app .inv-equipped .echo-gear-icon[data-tier="2"]{border-color:#6596c6}#app .inv-equipped .echo-gear-icon[data-tier="3"]{border-color:#ac75d0}#app .inv-equipped .echo-gear-icon[data-tier="4"]{border-color:#d6a64f}#app .inv-equipped .echo-gear-icon[data-tier="5"]{border-color:#e5816b}

@@ -78,6 +78,17 @@ async function exercise(b,l,width){
  await tap('.info-close');await tap('era:growth:job');await shot('job');await tap('era:growth:passive');await shot('passives');
  await tap('tab:pets');await tap('p24:pane:growth');await shot('growth');await tap('p24:tame');await shot('tame');
  await tap('era:bag');await tap('invpage:gear');
+ const chrome=await p.evaluate(()=>{
+  const navSkin=()=>[...nav.querySelectorAll('button')].map(b=>{const c=getComputedStyle(b);return [c.backgroundImage,c.backgroundPosition,c.backgroundSize,c.minHeight]});
+  const normal=navSkin();document.body.classList.add('battle-stable');const combat=navSkin();document.body.classList.remove('battle-stable');
+  const slots=[...app.querySelectorAll('.inv-equipped .echo-gear-icon')];
+  return {same:JSON.stringify(normal)===JSON.stringify(combat),painted:normal.every(x=>x[0].includes('buttons.webp')),slots:slots.map(b=>({label:b.getAttribute('aria-label'),act:b.dataset.act,w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height,art:!!b.querySelector('.art,.echo-art')}))};
+ });
+ assert(chrome.same&&chrome.painted,'navigation skin differs in combat');
+ assert.equal(chrome.slots.length,3);assert(chrome.slots.every(x=>x.label&&x.act&&x.w>=44&&x.h>=44&&x.art),'compact accessible echo slots');
+ await shot('obsidian-equipment');
+ await tap('echoMode:chests');assert(await p.locator('.echo-inventory').count()>0);await tap('invpage:gear');
+
  await tap('.inv-equipped [data-act^="forge:"]');await shot('forge');
  await tap('invForgeBack');await shot('compare');await tap('.inv-sheet-head [data-act="invClose"]');
  await tap('tab:shop');await p.locator('[data-stock="gearType"]').selectOption('weapon');
