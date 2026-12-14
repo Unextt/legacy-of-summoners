@@ -9,6 +9,7 @@ import { normalInterval, combatTraits } from '../combat/traits.mjs';
 import { maxHp, attack, maxMp } from '../characters/stats.mjs';
 import { markBattleCue } from '../economy/contracts.mjs';
 import { Rifts } from '../rifts/rifts.mjs';
+import { Echo } from '../items/echo.mjs';
 import { note } from '../core/profile.mjs';
 import { damageEnemy, win, vfxEvent, rollEnemyDamage } from '../combat/battle.mjs';
 // rules
@@ -123,6 +124,64 @@ function burstTick(f,dt){f.burstLeft=Math.max(0,(f.burstLeft||0)-dt);f.burstCd=M
 
 
 
+// LEGEND.2 — deterministic encounter resources, with no extra random rolls.
+const Legend=(()=>{
+ const catalog={
+ chaos:{name:'Нестабильность',max:3,icon:'bolt',color:'#b798eb',desc:'Три магических попадания усиливают следующий магический удар на 12%.'},
+ oracle:{name:'Предвидение',max:3,icon:'star',color:'#e4ce8c',desc:'Три применения навыков возвращают 3% максимальной маны.'},
+ pyro:{name:'Жар',max:4,icon:'bolt',color:'#f18b65',desc:'Четыре магических попадания воспламеняют цель на два тика горения.'},
+ frostseer:{name:'Иней',max:3,icon:'snowflake',color:'#a7d8f6',desc:'Три магических попадания замедляют врага на 3 с, босса — на 1 с.'},
+ bloodsage:{name:'Кровавый долг',max:4,icon:'heart',color:'#e08191',desc:'Четыре попадания при HP ниже 75% восстанавливают до 3% максимального HP.'},
+ guardian:{name:'Контратака',max:3,icon:'shield-alt',color:'#a9c5e0',desc:'Три заблокированных обычных удара усиливают следующую физическую атаку на 15%.'},
+ ravager:{name:'Ярость',max:3,icon:'blade',color:'#f5ad75',desc:'Три обычных удара, нанёсших герою урон, усиливают следующую физическую атаку на 12%.'},
+ assassin:{name:'Метка смерти',max:2,icon:'skull',color:'#c0aecc',desc:'Два физических крита создают метку. Следующий физический удар по цели с HP не выше 40% усилен на 18%.'},
+ templar:{name:'Свет воздаяния',max:3,icon:'star',color:'#eddb94',desc:'Три обычных удара, поглощённых щитом, восстанавливают щит до 5% максимального HP на 4 с.'},
+ ranger:{name:'След добычи',max:4,icon:'blade',color:'#a9ce7a',desc:'Четыре физических попадания вызывают кровотечение на 5 с, не сокращая уже действующее.'},
+ beast:{name:'Инстинкт стаи',max:4,icon:'paw',color:'#b6d990',desc:'Четыре попадания питомцев ускоряют ближайшую автоатаку основного питомца.'},
+ spirit:{name:'Свет духа',max:3,icon:'heart',color:'#a6e3bc',desc:'Три попадания питомцев исцеляют героя на 2% максимального HP и дают щит на 3% HP.'},
+ dragonmaster:{name:'Драконье пламя',max:3,icon:'bolt',color:'#e6ab74',desc:'Три попадания питомцев под действием связи усиливают следующий удар питомца на 15%.'},
+ wardenpet:{name:'Сплочённость',max:3,icon:'shield-alt',color:'#b9d1da',desc:'Три обычных удара по хозяину с активным питомцем создают дополнительную защиту стаи на 5% максимального HP.'},
+ soulbinder:{name:'Резонанс душ',max:4,icon:'paw',color:'#d6b7ed',desc:'Чередование попаданий героя и питомцев накапливает резонанс. Четыре заряда возвращают 2% маны с одним или 4% с двумя призванными питомцами.'}
+ };
+ const def=s=>s.lv>=50&&Object.hasOwn(catalog,s.spec)?catalog[s.spec]:null;
+ const state=s=>{const d=def(s),f=s.fight;if(!d||!f)return null;let z=f.legend;if(!z||z.spec!==s.spec||!Number.isInteger(z.n)||z.n<0||z.n>d.max||!Number.isFinite(z.ready)||z.ready<0||z.ready>(f.elapsed||0)+8||![null,'hero','pet'].includes(z.last))z=f.legend={spec:s.spec,n:0,ready:0,last:null};return z;};
+ const info=s=>{const d=def(s),z=s.fight?.legend;return d?{...d,n:z?.spec===s.spec&&Number.isInteger(z.n)?Math.min(d.max,Math.max(0,z.n)):0}:null;};
+ const charge=(s,z)=>{if((s.fight.elapsed||0)<z.ready)return false;z.n=Math.min(catalog[s.spec].max,z.n+1);return z.n===catalog[s.spec].max;};
+ const full=(s,z)=>z.n===catalog[s.spec].max&&(s.fight.elapsed||0)>=z.ready;
+ const spend=(s,z)=>{z.n=0;z.ready=(s.fight.elapsed||0)+6;};
+ const heal=(s,p)=>{if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.ceil(maxHp(s)*p)));};
+ const mana=(s,p)=>{s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*p));};
+ const shield=(s,p)=>{const f=s.fight,n=Math.ceil(maxHp(s)*p);if(n>f.shield){f.shield=n;f.effects.ward=Math.max(f.effects.ward||0,4);}};
+ function raw(s,value,own,magic,id){const z=state(s);if(!z||!full(s,z))return value;const f=s.fight;let scale=1;
+  if(s.spec==='chaos'&&own&&magic)scale=1.12;
+  if(s.spec==='guardian'&&own&&!magic)scale=1.15;
+  if(s.spec==='ravager'&&own&&!magic)scale=1.12;
+  if(s.spec==='assassin'&&own&&!magic&&f.hp<=.4*(f.maxHp||enemies.find(e=>e.id===f.id).hp))scale=1.18;
+  if(s.spec==='dragonmaster'&&id)scale=1.15;
+  if(scale!==1)spend(s,z);return value*scale;
+ }
+ function hit(s,own,magic,crit,actual,id){const z=state(s),f=s.fight;if(!z||actual<=0||f.hp<=0||s.hp<=0)return;switch(s.spec){
+ case 'chaos':if(own&&magic)charge(s,z);break;
+ case 'pyro':if(own&&magic&&charge(s,z)){if(!f.identityBurn)f.identityBurnNext=1;f.identityBurn=Math.max(f.identityBurn||0,2);f.identityBurnDmg=Math.max(f.identityBurnDmg||0,Math.ceil(attack(s)*.07));spend(s,z);}break;
+ case 'frostseer':if(own&&magic&&charge(s,z)){const boss=enemies.find(e=>e.id===f.id)?.boss||Rifts.rules(s)?.boss;f.identitySlow=Math.max(f.identitySlow||0,boss?1:3);spend(s,z);}break;
+ case 'bloodsage':if(own&&s.hp<maxHp(s)*.75&&charge(s,z)){heal(s,.03);spend(s,z);}break;
+ case 'assassin':if(own&&!magic&&crit)charge(s,z);break;
+ case 'ranger':if(own&&!magic&&charge(s,z)){if(!f.effects.bleed)f.bleedNext=1;f.effects.bleed=Math.max(f.effects.bleed||0,5);f.legendBleedUntil=(f.elapsed||0)+5;spend(s,z);}break;
+ case 'beast':if(id&&charge(s,z)){f.petNext=Math.min(f.petNext,.25);spend(s,z);}break;
+ case 'spirit':if(id&&charge(s,z)){heal(s,.02);shield(s,.03);spend(s,z);}break;
+ case 'dragonmaster':if(id&&f.effects.bond>0)charge(s,z);break;
+ case 'soulbinder':if((own||id)&&s.pets[s.activePet]){const source=own?'hero':'pet';if(z.last&&z.last!==source&&charge(s,z)){mana(s,Echo.secondaryPet(s) ? .04 : .02);spend(s,z);}z.last=source;}break;
+ }}
+ function guard(s,damage,ordinary,blocked){const z=state(s),f=s.fight;if(!z||!ordinary||s.hp<=0)return;switch(s.spec){
+ case 'guardian':if(blocked>0)charge(s,z);break;
+ case 'ravager':if(damage>0)charge(s,z);break;
+ case 'templar':if(blocked>0&&charge(s,z)){shield(s,.05);spend(s,z);}break;
+ case 'wardenpet':if(s.pets[s.activePet]&&(damage>0||blocked>0)&&charge(s,z)){f.packWard=Math.max(f.packWard||0,Math.ceil(maxHp(s)*.05));f.packWardLeft=Math.max(f.packWardLeft||0,4);spend(s,z);}break;
+ }}
+ function skill(s,k){const z=state(s);if(z&&s.spec==='oracle'&&skills[k]&&charge(s,z)){mana(s,.03);spend(s,z);}}
+ return {catalog,info,raw,hit,guard,skill};
+})();
+
 const identitySpecs={chaos:'calamity',oracle:'renewal',guardian:'bastion',ravager:'frenzy',beast:'huntcall',spirit:'spiritward',pyro:'sig_pyro',frostseer:'sig_frostseer',bloodsage:'sig_bloodsage',assassin:'sig_assassin',templar:'sig_templar',ranger:'sig_ranger',dragonmaster:'sig_dragonmaster',wardenpet:'sig_wardenpet',soulbinder:'sig_soulbinder'};
 function identityBefore(s,k){const f=s.fight;if(k!==identitySpecs[s.spec])return;
  f.identitySkill=k;f.identityBeforeHP=s.hp;f.identityBeforeEnemy=f.hp;f.identityBeforeShield=f.shield;}
@@ -150,4 +209,4 @@ function identityAfter(s,f,k){if(f.identitySkill!==k)return;delete f.identitySki
 }
 function identityTick(s,f,dt,rng){f.identitySlow=Math.max(0,(f.identitySlow||0)-dt);f.soulEcho=Math.max(0,(f.soulEcho||0)-dt);f.packWardLeft=Math.max(0,(f.packWardLeft||0)-dt);f.huntWardLeft=Math.max(0,(f.huntWardLeft||0)-dt);
  if(f.identityBurn>0){f.identityBurnNext-=dt;while(f.identityBurn>0&&f.identityBurnNext<=1e-8){f.identityBurn--;f.identityBurnNext+=1;const before=f.hp;f.hp=Math.max(0,f.hp-f.identityBurnDmg);vfxEvent(s,f,'bleed',{source:'status',skillId:'sig_pyro',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}}
-export { racialSkill, growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, burstOnHit, passiveEnabled, raceState, growthRegenRates, growthOwnHeal, raceSlots, growthPetAction, growthHeroDamage, growthLife, growthGuard, identityBefore, growthAsPet, identityAfter, racialResolve, growthRegen, growthInterval, burstTick, racialTick, identityTick, growthValid, burstEligible, growthCatalog, growthQuote, growthTrain };
+export { Legend, racialSkill, growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, burstOnHit, passiveEnabled, raceState, growthRegenRates, growthOwnHeal, raceSlots, growthPetAction, growthHeroDamage, growthLife, growthGuard, identityBefore, growthAsPet, identityAfter, racialResolve, growthRegen, growthInterval, burstTick, racialTick, identityTick, growthValid, burstEligible, growthCatalog, growthQuote, growthTrain };

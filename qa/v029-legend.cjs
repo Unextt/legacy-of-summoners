@@ -37,3 +37,40 @@ for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
  hero.jp=1e6;hero.run={};assert(!G.PM.train(hero,key));hero.run=null;hero.fight={};assert(!G.PM.train(hero,key));count++;
 }
 assert.equal(count,15);console.log('PASS LEGEND.1: 15 specializations, 1500 rank purchases, JP/caps/save guards');
+
+// LEGEND.2 — direct deterministic mechanics and smoke checks.
+
+const near=(a,b)=>Math.abs(a-b)<1e-8;
+const identityChecks={
+ chaos:(h,L)=>{for(let i=0;i<3;i++)L.hit(h,true,true,false,5,null);return near(L.raw(h,100,true,true,null),112);},
+ oracle:(h,L)=>{h.mp=0;for(let i=0;i<3;i++)L.skill(h,'bolt');return h.mp>0;},
+ pyro:(h,L)=>{for(let i=0;i<4;i++)L.hit(h,true,true,false,5,null);return h.fight.identityBurn===2;},
+ frostseer:(h,L)=>{for(let i=0;i<3;i++)L.hit(h,true,true,false,5,null);return h.fight.identitySlow===3;},
+ bloodsage:(h,L)=>{h.hp=100;for(let i=0;i<4;i++)L.hit(h,true,true,false,5,null);return h.hp>100;},
+ guardian:(h,L)=>{for(let i=0;i<3;i++)L.guard(h,0,true,10);return near(L.raw(h,100,true,false,null),115);},
+ ravager:(h,L)=>{for(let i=0;i<3;i++)L.guard(h,5,true,0);return near(L.raw(h,100,true,false,null),112);},
+ assassin:(h,L)=>{h.fight.hp=100;h.fight.maxHp=1000;for(let i=0;i<2;i++)L.hit(h,true,false,true,5,null);return near(L.raw(h,100,true,false,null),118);},
+ templar:(h,L)=>{for(let i=0;i<3;i++)L.guard(h,0,true,10);return h.fight.shield>0;},
+ ranger:(h,L)=>{for(let i=0;i<4;i++)L.hit(h,true,false,false,5,null);return h.fight.effects.bleed===5;},
+ beast:(h,L)=>{for(let i=0;i<4;i++)L.hit(h,false,false,false,5,h.activePet);return h.fight.petNext===.25;},
+ spirit:(h,L)=>{h.hp=100;for(let i=0;i<3;i++)L.hit(h,false,false,false,5,h.activePet);return h.hp>100&&h.fight.shield>0;},
+ dragonmaster:(h,L)=>{h.fight.effects.bond=5;for(let i=0;i<3;i++)L.hit(h,false,false,false,5,h.activePet);return near(L.raw(h,100,false,false,h.activePet),115);},
+ wardenpet:(h,L)=>{for(let i=0;i<3;i++)L.guard(h,5,true,0);return h.fight.packWard>0;},
+ soulbinder:(h,L)=>{h.mp=0;for(let i=0;i<5;i++)L.hit(h,i%2===0,false,false,5,i%2?h.activePet:null);return h.mp===Math.ceil(G.maxMp(h)*.04);}
+};
+let identityCount=0,smokeCount=0;
+for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
+ const hero=G.fresh('Identity QA',Object.keys(G.races)[0]);hero.path=path;hero.spec=spec;hero.lv=50;hero.jlv=50;hero.hp=G.maxHp(hero);hero.mp=G.maxMp(hero);
+ const a=G.grantPet(hero,'wolf'),b=G.grantPet(hero,'fairy');G.assignPet(hero,a,'active');if(spec==='soulbinder')G.Echo.setSecond(hero,b);
+ assert(G.start(hero,'rat'));hero.fight.hp=1000;hero.fight.maxHp=1000;hero.fight.petNext=2;
+ assert(identityChecks[spec](hero,G.Legend),spec+' trigger');assert.equal(G.Legend.info(hero).n,0);
+ for(let i=0;i<12;i++){G.Legend.hit(hero,true,true,true,5,null);G.Legend.guard(hero,5,true,5);G.Legend.skill(hero,'bolt');}
+ assert.equal(G.Legend.info(hero).n,0,spec+' cooldown');hero.fight=null;assert.equal(G.Legend.info(hero).n,0);hero.lv=49;assert.equal(G.Legend.info(hero),null);identityCount++;
+ hero.lv=50;hero.hp=G.maxHp(hero);hero.mp=G.maxMp(hero);hero.skill.bolt=5;
+ assert(G.start(hero,'rat'),spec+' smoke start');hero.fight.hp=100000;hero.fight.maxHp=100000;
+ for(let i=0;i<160&&hero.fight;i++){if(i%8===0)G.cast(hero,'bolt',()=>.5);G.tick(hero,()=>.5,.25);}
+ assert(Number.isFinite(hero.hp)&&Number.isFinite(hero.mp),spec+' finite vitals');
+ if(hero.fight)assert(Number.isFinite(hero.fight.hp),spec+' finite enemy HP');smokeCount++;
+}
+assert.equal(identityCount,15);assert.equal(smokeCount,15);
+console.log('PASS LEGEND.2: 15 distinct class triggers, cooldown, reset, level gate and 15 synthetic battle smoke cases');
