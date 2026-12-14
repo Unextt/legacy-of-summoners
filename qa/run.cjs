@@ -37,6 +37,8 @@ function fast(){
  node('qa/v028-integrity.cjs');
  npm('catalog');
  node('qa/rebirth/storage.mjs');
+ if(t.rifts)node('qa/v018-rifts.cjs');
+ if(t.gear)node('qa/v0271-inventory.mjs');
  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'matrix='+JSON.stringify(t.matrix)+'\nheavy='+t.heavy+'\n');
 }
 function core(){

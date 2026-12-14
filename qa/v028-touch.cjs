@@ -18,6 +18,10 @@ async function exercise(b,l,width){
  };
  const shot=async n=>{if(width===393)await p.screenshot({path:out+'/'+n+'.png'})};
  await p.evaluate(x=>{s=G.load(JSON.stringify(x));s.fight=null;s.run=null;s.auto=false;tab='hunt';save();render()},profile(150,11));
+ // Stress the inset geometry even on headless devices with env() = 0.
+ const insets=await p.addStyleTag({content:'body:not(.battle-stable) #app{padding-top:59px!important;padding-bottom:120px!important}body:not(.battle-stable) #nav{padding-bottom:34px!important}'});
+ assert(await p.evaluate(()=>app.firstElementChild.getBoundingClientRect().top>=59&&nav.querySelector('button').getBoundingClientRect().bottom<=innerHeight-34));
+ await insets.evaluate(el=>el.remove());
  const checks=await p.evaluate(()=>{
   const counts={dialogs:0,views:0},problems=[];
   function inspect(id){
@@ -53,12 +57,18 @@ async function exercise(b,l,width){
  });
  console.log('VIEW',width,JSON.stringify(checks));assert.deepEqual(checks.problems,[]);
  await tap('tab:hunt');await tap('infoOpen:worldmap');assert.equal(await p.locator('.atlas-pin').count(),14);await shot('atlas');await tap('.info-close');
- await tap('tab:skills');await tap('era:growth:job');await shot('job');await tap('era:growth:passive');await shot('passives');
+ await tap('tab:skills');await tap('infoOpen:autoskills');
+ for(const id of ['boss','survival','pvp','farm']){
+  await tap('combatAuto:profile:'+id);assert.equal(await p.evaluate(()=>s.combatAuto.active||'farm'),id);
+ }
+ await tap('.info-close');await tap('era:growth:job');await shot('job');await tap('era:growth:passive');await shot('passives');
  await tap('tab:pets');await tap('p24:pane:growth');await shot('growth');await tap('p24:tame');await shot('tame');
  await tap('era:bag');await tap('invpage:gear');
  await tap('.inv-equipped [data-act^="forge:"]');await shot('forge');
  await tap('invForgeBack');await shot('compare');await tap('.inv-sheet-head [data-act="invClose"]');
- await tap('tab:shop');await tap('era:goods:supply');await tap('infoOpen:trade/buy:potion');
+ await tap('tab:shop');await p.locator('[data-stock="gearType"]').selectOption('weapon');
+ assert(await p.evaluate(()=>[...app.querySelectorAll('#merchant .trade-row')].every(b=>G.gear[b.dataset.act.split(':').at(-1)].slot==='weapon')));
+ await tap('era:goods:supply');await tap('infoOpen:trade/buy:potion');
  const g=await p.evaluate(()=>s.gold);
  await tap('buy:potion');assert.equal(await p.evaluate(()=>s.gold),g-15);await tap('.info-close');
  await tap('tab:settings');await tap('era:more:save');await shot('save');
@@ -81,6 +91,10 @@ async function exercise(b,l,width){
  });
  await tap('gearPage:next');await tap('.inv-bag-grid button');await shot('full-bag');
  assert(await p.locator('.inv-compare').count()>0);await tap('.inv-sheet-head [data-act="invClose"]');
+ const selected=await p.evaluate(()=>invFiltered()[INV_PAGE]);
+ await tap('.inv-bag-grid button');await tap('invFavorite:'+selected);assert(await p.evaluate(id=>s.items[id].favorite,selected));
+ await tap('equip:'+selected);assert(await p.evaluate(id=>G.equipped(s).includes(id),selected));
+ if(await p.locator('.inv-sheet-head [data-act="invClose"]').count())await tap('.inv-sheet-head [data-act="invClose"]');
  await tap('invBulk');assert(await p.locator('.inv-bulk-submit').count()>0);
  console.log('PASS',width,'full bag, paging, comparison, bulk mode');
  await c.close();

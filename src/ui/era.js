@@ -28,7 +28,7 @@ function eraAction(key,value){
   document.querySelector('.inv-bag')?.scrollIntoView({block:'start'});return;
  }
  if(key==='bag'){
-  inventoryPage='cards';act('tab:inventory');return;
+  inventoryPage='cards';act('tab:inventory');window.scrollTo(0,0);return;
  }
  if(key==='farm'){
   era().more='farm';act('tab:settings');window.scrollTo(0,0);return;
@@ -39,7 +39,7 @@ function eraAction(key,value){
  }
  if(key==='roster'){
   const q=petPanel();
-  q.filter=value;q.page=0;q.tame=false;
+  q.filter=q.filter===value?'all':value;q.page=0;q.tame=false;
  }else if(['more','market','goods','growth'].includes(key)){
   era()[key]=value;
  }else return;
@@ -77,6 +77,6 @@ function eraAlerts(tab){
  return false;
 }
 function eraMenuArt(key){
- const icons={'era:more:farm':'huntcall','era:more:save':'ward','era:more:history':'power','infoOpen:meter':'frenzy','era:more:display':'arcane','infoOpen:eventlog':'bond','infoOpen:guide':'renewal','era:more:about':'bolt'};
+ const icons={'era:more:farm':'huntcall','era:more:save':'ward','era:more:history':'sig_ranger','infoOpen:meter':'frenzy','era:more:display':'arcane','infoOpen:eventlog':'bond','infoOpen:guide':'renewal','era:more:about':'bolt'};
  return skillArt(icons[key]);
 }

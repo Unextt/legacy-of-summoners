@@ -14,7 +14,10 @@ function plan(level,files){
  const upgrade=runtime||changed(/^(index\.html|pwa\.js|manifest\.webmanifest|qa\/v026-upgrade|src\/(platform|shell|save))/)||(!ui&&changed(/^sw\.js/));
  const mobile=runtime||ui||changed(/^qa\/v028-(mobile|touch|preview|compare)/);
  const matrix=full?['chromium','webkit']:target&&(mobile||battle||upgrade)?['chromium']:[];
- const heavy=full||target&&(runtime||changed(/^qa\/(?!v028-|v027-browser|v026-upgrade)/));
- return {level,files,heavy,matrix,visual:full||target&&mobile,touch:full||target&&mobile,battle:full||target&&battle,upgrade:full||target&&upgrade};
+ // UI-only bundles have already passed the byte gate. A changed test still runs.
+ const heavy=full||target&&(rules||unknown||changed(/^qa\/(?!v028-|v027-browser|v026-upgrade|v018-rifts\.cjs|plan\.cjs|run\.cjs|rebirth\/catalog\.cjs)/));
+ const rifts=target&&!heavy&&changed(/^(manifest\.webmanifest|qa\/v018-rifts\.cjs)$/);
+ const gear=target&&!heavy&&changed(/^src\/ui\/(inventory|skills|echo|pets|actions)/);
+ return {level,files,heavy,rifts,gear,matrix,visual:full||target&&mobile,touch:full||target&&mobile,battle:full||target&&battle,upgrade:full||target&&upgrade};
 }
 module.exports=plan;

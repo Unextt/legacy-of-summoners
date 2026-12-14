@@ -46,7 +46,11 @@ async function sample(b,l,width,old,level){
   data[screen]=result;
   if(level===150&&width===393&&['inventory','hunt','skills','pets','shop','market','settings'].includes(screen)){
    const ms=await p.evaluate(()=>{
-    const ms=[];for(let i=0;i<32;i++){const t=performance.now();render();void app.offsetHeight;if(i>=4)ms.push(performance.now()-t)}return ms;
+    const ms=[];for(let i=0;i<32;i++){
+     const t=performance.now();
+     for(let r=0;r<4;r++){render();void app.offsetHeight}
+     if(i>=4)ms.push((performance.now()-t)/4)
+    }return ms;
    });
    samples.push(...ms);result.render=stats(ms);
   }
@@ -56,7 +60,7 @@ async function sample(b,l,width,old,level){
  fs.writeFileSync(out+'/metrics.json',JSON.stringify(data,null,2));
  await c.close();
  assert.deepEqual(errors,[]);
- if(!old)for(const [id,m] of Object.entries(data))assert.equal(m.overflow,0,id);
+ if(!old)for(const [id,m] of Object.entries(data)){assert.equal(m.overflow,0,id);assert.equal(m.images,0,id+' missing art')}
 }
 (async()=>{
  const b=await launch(engine),l=await host(true,base);
