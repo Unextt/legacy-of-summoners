@@ -1,8 +1,8 @@
 name: Obsidian PWA recovery
 on:
   push:
-    branches: [dev/v0281-obsidian]
-    paths: ['qa/v026-upgrade.cjs', '.github/workflows/obsidian-pwa.yml', 'sw.js', 'pwa.js', 'summoners-v010c-demo.html']
+    branches: [dev/v0281-obsidian, dev/v0282-ui-polish]
+    paths: ['qa/v026-upgrade.cjs', 'qa/rebirth/lab.cjs', '.github/workflows/obsidian-pwa.yml', 'sw.js', 'pwa.js', 'summoners-v010c-demo.html']
 permissions:
   contents: read
 jobs:
@@ -35,6 +35,19 @@ jobs:
             if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then npx playwright install-deps "$engine"; fi
           fi
       - name: Verify upgrade from V0.27.2
+        if: github.ref_name == 'dev/v0281-obsidian'
         run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --era
       - name: Verify upgrade from published V0.28
+        if: github.ref_name == 'dev/v0281-obsidian'
         run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --obsidian
+      - name: Verify published Obsidian upgrade with isolated faults
+        if: github.ref_name == 'dev/v0282-ui-polish'
+        env:
+          QA_UPGRADE_BASE: 07056d6f9877d56b1f00187a13af3fce94afd675
+        run: node qa/v026-upgrade.cjs ${{ matrix.engine }} --obsidian --isolated-faults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pwa-recovery-${{ matrix.engine }}
+          path: qa-output/
+          retention-days: 14

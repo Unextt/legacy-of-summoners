@@ -20,6 +20,7 @@ async function host(old=false,oldBase=BASE){
   }
   if(!/^[a-zA-Z0-9._/-]+$/.test(name)||name.includes('..')||!fs.statSync(name,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();
   let data=lab.old&&files.has(name)?files.get(name):fs.readFileSync(name);
+  if(name==='sw.js')res.setHeader('cache-control','no-store, max-age=0');
   if(lab.transform)data=lab.transform(name,data);
   res.setHeader('content-type',mime[path.extname(name)]||'application/octet-stream');res.end(data);
  });

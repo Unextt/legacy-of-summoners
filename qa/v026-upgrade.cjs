@@ -32,7 +32,7 @@ async function update(p){
   });
  });
 }
-async function upgrade(b,l){
+async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
  l.old=true;
  if(pulse&&!hotfix)l.transform=(name,data)=>name==='ASSET-CREDITS.md'?get(BASE,name):data;const c=await context(b,393,2);
  await c.addInitScript(()=>{Date.now=()=>1796900000000;localStorage.setItem('summoners-world-fx-v023','off')});
@@ -43,14 +43,22 @@ async function upgrade(b,l){
  await p.evaluate(({key,hero})=>{localStorage.setItem(key,JSON.stringify(hero))},{key,hero});
  pass(previous+' installation + active battle');
  l.old=false;
- for(const fault of ['cut','quota','bad']){
+ for(const fault of faults){
   console.log('FAULT',fault,'starting');
   const initialHits=l.hits;
   let badServed=0,attempt=0;
   const initialProof=l.quotaProof||0;
   l.fail=fault==='cut'?GAME:null;
   l.transform=(name,data)=>{
-   if(name==='sw.js')return data+'\n// '+fault+' attempt '+attempt+(fault==='quota'?'\nCache.prototype.put=async()=>{await fetch(new URL("__qa_quota_proof",self.registration.scope),{cache:"no-store"});throw new DOMException("QA","QuotaExceededError")};':'');
+   if(name==='sw.js'){
+    let source=data.toString('utf8')+'\n// '+fault+' attempt '+attempt;
+    if(fault==='quota'){
+     const write='await cache.put(key,await valid(reused,entry)?reused:await verifiedResponse(entry));';
+     assert(source.includes(write),'Quota fault injection point missing');
+     source=source.replace(write,'await fetch(new URL("__qa_quota_proof",self.registration.scope),{cache:"no-store"});throw new DOMException("QA","QuotaExceededError");');
+    }
+    return source;
+   }
    if(fault==='bad'&&name===GAME){badServed++;return 'corrupted';}
    return data;
   };
@@ -79,6 +87,7 @@ async function upgrade(b,l){
   pass('rejected '+fault+', old cache retained');
  }
  l.fail=null;l.transform=null;
+ if(!complete){await c.close();return;}
  await l.cut();await p.reload();assert((await p.title()).includes(previous));
  // Older normal-load behavior discards a manual fight. Prepare the upgrade from an active session.
  assert(await p.evaluate(hero=>{s=hero;return save()},hero));
@@ -126,4 +135,16 @@ async function upgrade(b,l){
 }
 
 const pWait=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{const l=await host(true,BASE),b=await launch(engine);try{await upgrade(b,l);assert.deepEqual(errors,[]);}finally{fs.writeFileSync(out+'/upgrade.json',JSON.stringify({BASE,engine,checks,errors},null,2)+'\n');l.close();await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{const b=await launch(engine);try{
+ if(process.argv.includes('--isolated-faults')){
+  // Independent origins and contexts prevent Chromium from reusing a previous
+  // installing worker or a queued update across fault scenarios.
+  for(const fault of ['cut','quota','bad']){
+   const l=await host(true,BASE);try{await upgrade(b,l,[fault],false)}finally{l.close()}
+  }
+  const l=await host(true,BASE);try{await upgrade(b,l,[],true)}finally{l.close()}
+ }else{
+  const l=await host(true,BASE);try{await upgrade(b,l)}finally{l.close()}
+ }
+ assert.deepEqual(errors,[]);
+}finally{fs.writeFileSync(out+'/upgrade.json',JSON.stringify({BASE,engine,checks,errors},null,2)+'\n');await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
