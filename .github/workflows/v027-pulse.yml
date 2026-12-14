@@ -1,7 +1,7 @@
 name: V027 Pulse qualification
 on:
   push:
-    branches: [dev/v027-battle-pulse]
+    branches: [dev/v027-battle-pulse, dev/v0271-inventory]
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,7 @@ jobs:
           npm run check
           npm run catalog
           npm test
+          node qa/v0271-inventory.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: v027-isolated-pwa
@@ -49,7 +50,7 @@ jobs:
           npm ci
           npx playwright install --with-deps ${{ matrix.engine }}
           node qa/v027-browser.cjs ${{ matrix.engine }}
-          node qa/v026-upgrade.cjs ${{ matrix.engine }} --pulse
+          node qa/v026-upgrade.cjs ${{ matrix.engine }} --hotfix
       - uses: actions/upload-artifact@v4
         if: always()
         with:

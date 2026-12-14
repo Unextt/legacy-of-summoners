@@ -43,7 +43,7 @@ function gearIconCenter(im){
    const data=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1,count=0;
    for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(data[(j*w+i)*4+3]>=48){minX=Math.min(minX,i);maxX=Math.max(maxX,i);minY=Math.min(minY,j);maxY=Math.max(maxY,j);count++;}
    if(count>8){
-    const norm=Math.max(w,h),bound=z=>Math.max(-20,Math.min(20,z));
+    const norm=Math.max(w,h),bound=z=>Math.max(-50,Math.min(50,z));
     x=bound((w-minX-maxX-1)*50/norm);y=bound((h-minY-maxY-1)*50/norm);
    }
   }catch{}

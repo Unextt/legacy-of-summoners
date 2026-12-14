@@ -137,6 +137,29 @@ async function sample(b,l,width,old){
   return {ended:!s.fight,clone:!!document.querySelector('.pulse-farewell'),final:!!end?.matches('.pulse-float')&&!end.querySelector('img')};
  },profile(150,11));
  assert.deepEqual(death,{ended:true,clone:false,final:true});
+ // Verify the visible item bounds, equipment and bag alignment, plus the same aura at +16.
+ await p.evaluate(x=>{s=G.load(JSON.stringify(x));s.fight=null;s.run=null;s.items[s.weapon].plus=16;tab='inventory';inventoryPage='gear';gearFilter='all';render()},profile(150,11));
+ await p.evaluate(async()=>{for(const im of document.querySelectorAll(gearIconSelector)){im.loading='eager';await im.decode().catch(()=>{});}centerGearIcons();});
+ const centered=await p.evaluate(()=>{
+  const aura=document.querySelector('.ui21-hero-aura'),imgs=[...document.querySelectorAll('.inv-cell > img.item-frame-art')];
+  let maxDelta=0;
+  for(const im of imgs){
+   if(!im.naturalWidth||!im.classList.contains('art-png'))continue;
+   const scale=96/Math.max(im.naturalWidth,im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
+   const can=document.createElement('canvas');can.width=w;can.height=h;const c=can.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0,w,h);
+   const d=c.getImageData(0,0,w,h).data;let x0=w,x1=-1,y0=h,y1=-1,number=0;
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>=48){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);number++;}
+   if(number<=8)continue;
+   const r=im.getBoundingClientRect(),parent=im.parentElement.getBoundingClientRect(),fit=Math.min(r.width/w,r.height/h);
+   const cx=r.x+r.width/2+((x0+x1+1)/2-w/2)*fit,cy=r.y+r.height/2+((y0+y1+1)/2-h/2)*fit;
+   maxDelta=Math.max(maxDelta,Math.abs(cx-parent.x-parent.width/2),Math.abs(cy-parent.y-parent.height/2));
+  }
+  return {aura:aura?.dataset.auraPlus,layer:getComputedStyle(aura,'::before').animationName,overflow:document.documentElement.scrollWidth-innerWidth,icons:imgs.length,maxDelta,centered:imgs.every(im=>getComputedStyle(im).position==='absolute'&&(!im.classList.contains('art-png')||im.style.getPropertyValue('--item-center-x')!==''))};
+ });
+ assert.equal(centered.aura,'16');assert.equal(centered.layer,'weapon-aura-breathe');assert.equal(centered.overflow,0);assert(centered.icons>0&&centered.centered&&centered.maxDelta<3,JSON.stringify(centered));
+ await shot('inventory-centered');
+ await p.evaluate(()=>{s.items[s.weapon].plus=0;render()});
+ assert.equal(await p.locator('.ui21-hero-aura[data-weapon-aura]').count(),0);
  await c.close();
 }
 (async()=>{

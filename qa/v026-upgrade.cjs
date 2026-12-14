@@ -1,8 +1,8 @@
 const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const pulse=process.argv.includes('--pulse'),previous=pulse?'V0.26.1':'V0.25.1',candidate=pulse?'V0.27 RC1':'V0.26.1',count=pulse?895:879;
-const BASE=pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+const hotfix=process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=pulse?'V0.27.1':'V0.26.1',count=pulse?895:879;
+const BASE=hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
 const engine=process.argv[2]||'chromium',out='qa-output/'+(pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
 function pass(text){console.log('PASS',text);checks.push(text)}
@@ -32,7 +32,7 @@ async function update(p){
 }
 async function upgrade(b,l){
  l.old=true;
- if(pulse)l.transform=(name,data)=>name==='ASSET-CREDITS.md'?get(BASE,name):data;const c=await context(b,393,2);
+ if(pulse&&!hotfix)l.transform=(name,data)=>name==='ASSET-CREDITS.md'?get(BASE,name):data;const c=await context(b,393,2);
  await c.addInitScript(()=>{Date.now=()=>1796900000000;localStorage.setItem('summoners-world-fx-v023','off')});
  let p=await c.newPage();watch(p);await p.goto(l.url);await ready(p);
  assert.equal((await status(p)).version,previous);
