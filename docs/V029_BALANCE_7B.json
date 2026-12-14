@@ -323,13 +323,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_chaos_1": 3,
         "tal_chaos_9": 3,
-        "tal_chaos_2": 3,
-        "tal_chaos_3": 2,
+        "tal_chaos_1": 3,
         "tal_chaos_10": 3,
         "tal_chaos_11": 3,
-        "tal_chaos_12": 3
+        "tal_chaos_12": 3,
+        "tal_chaos_2": 3,
+        "tal_chaos_3": 2
       },
       "milestones": [
         {
@@ -418,7 +418,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "mage",
           "spec": "chaos",
           "jlv": 50,
@@ -767,13 +767,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_oracle_1": 3,
         "tal_oracle_9": 3,
-        "tal_oracle_2": 3,
-        "tal_oracle_3": 2,
+        "tal_oracle_1": 3,
         "tal_oracle_10": 3,
         "tal_oracle_11": 3,
-        "tal_oracle_12": 3
+        "tal_oracle_12": 3,
+        "tal_oracle_2": 3,
+        "tal_oracle_3": 2
       },
       "milestones": [
         {
@@ -862,7 +862,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "mage",
           "spec": "oracle",
           "jlv": 50,
@@ -1211,13 +1211,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_pyro_1": 3,
         "tal_pyro_9": 3,
-        "tal_pyro_2": 3,
-        "tal_pyro_3": 2,
+        "tal_pyro_1": 3,
         "tal_pyro_10": 3,
         "tal_pyro_11": 3,
-        "tal_pyro_12": 3
+        "tal_pyro_12": 3,
+        "tal_pyro_2": 3,
+        "tal_pyro_3": 2
       },
       "milestones": [
         {
@@ -1306,7 +1306,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "mage",
           "spec": "pyro",
           "jlv": 50,
@@ -1655,13 +1655,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_frostseer_1": 3,
         "tal_frostseer_9": 3,
-        "tal_frostseer_2": 3,
-        "tal_frostseer_3": 2,
+        "tal_frostseer_1": 3,
         "tal_frostseer_10": 3,
         "tal_frostseer_11": 3,
-        "tal_frostseer_12": 3
+        "tal_frostseer_12": 3,
+        "tal_frostseer_2": 3,
+        "tal_frostseer_3": 2
       },
       "milestones": [
         {
@@ -1750,7 +1750,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "mage",
           "spec": "frostseer",
           "jlv": 50,
@@ -2099,13 +2099,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_bloodsage_1": 3,
         "tal_bloodsage_9": 3,
-        "tal_bloodsage_2": 3,
-        "tal_bloodsage_3": 2,
+        "tal_bloodsage_1": 3,
         "tal_bloodsage_10": 3,
         "tal_bloodsage_11": 3,
-        "tal_bloodsage_12": 3
+        "tal_bloodsage_12": 3,
+        "tal_bloodsage_2": 3,
+        "tal_bloodsage_3": 2
       },
       "milestones": [
         {
@@ -2194,7 +2194,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "mage",
           "spec": "bloodsage",
           "jlv": 50,
@@ -2543,13 +2543,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_guardian_1": 3,
         "tal_guardian_9": 3,
-        "tal_guardian_2": 3,
-        "tal_guardian_3": 2,
+        "tal_guardian_1": 3,
         "tal_guardian_10": 3,
         "tal_guardian_11": 3,
-        "tal_guardian_12": 3
+        "tal_guardian_12": 3,
+        "tal_guardian_2": 3,
+        "tal_guardian_3": 2
       },
       "milestones": [
         {
@@ -2638,7 +2638,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "warrior",
           "spec": "guardian",
           "jlv": 50,
@@ -2987,13 +2987,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_ravager_1": 3,
         "tal_ravager_9": 3,
-        "tal_ravager_2": 3,
-        "tal_ravager_3": 2,
+        "tal_ravager_1": 3,
         "tal_ravager_10": 3,
         "tal_ravager_11": 3,
-        "tal_ravager_12": 3
+        "tal_ravager_12": 3,
+        "tal_ravager_2": 3,
+        "tal_ravager_3": 2
       },
       "milestones": [
         {
@@ -3082,7 +3082,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "warrior",
           "spec": "ravager",
           "jlv": 50,
@@ -3431,13 +3431,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_assassin_1": 3,
         "tal_assassin_9": 3,
-        "tal_assassin_2": 3,
-        "tal_assassin_3": 2,
+        "tal_assassin_1": 3,
         "tal_assassin_10": 3,
         "tal_assassin_11": 3,
-        "tal_assassin_12": 3
+        "tal_assassin_12": 3,
+        "tal_assassin_2": 3,
+        "tal_assassin_3": 2
       },
       "milestones": [
         {
@@ -3526,7 +3526,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "warrior",
           "spec": "assassin",
           "jlv": 50,
@@ -3875,13 +3875,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_templar_1": 3,
         "tal_templar_9": 3,
-        "tal_templar_2": 3,
-        "tal_templar_3": 2,
+        "tal_templar_1": 3,
         "tal_templar_10": 3,
         "tal_templar_11": 3,
-        "tal_templar_12": 3
+        "tal_templar_12": 3,
+        "tal_templar_2": 3,
+        "tal_templar_3": 2
       },
       "milestones": [
         {
@@ -3970,7 +3970,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "warrior",
           "spec": "templar",
           "jlv": 50,
@@ -4319,13 +4319,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_ranger_1": 3,
         "tal_ranger_9": 3,
-        "tal_ranger_2": 3,
-        "tal_ranger_3": 2,
+        "tal_ranger_1": 3,
         "tal_ranger_10": 3,
         "tal_ranger_11": 3,
-        "tal_ranger_12": 3
+        "tal_ranger_12": 3,
+        "tal_ranger_2": 3,
+        "tal_ranger_3": 2
       },
       "milestones": [
         {
@@ -4414,7 +4414,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "warrior",
           "spec": "ranger",
           "jlv": 50,
@@ -4763,13 +4763,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_beast_1": 3,
         "tal_beast_9": 3,
-        "tal_beast_2": 3,
-        "tal_beast_3": 2,
+        "tal_beast_1": 3,
         "tal_beast_10": 3,
         "tal_beast_11": 3,
-        "tal_beast_12": 3
+        "tal_beast_12": 3,
+        "tal_beast_2": 3,
+        "tal_beast_3": 2
       },
       "milestones": [
         {
@@ -4858,7 +4858,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "summoner",
           "spec": "beast",
           "jlv": 50,
@@ -5207,13 +5207,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_spirit_1": 3,
         "tal_spirit_9": 3,
-        "tal_spirit_2": 3,
-        "tal_spirit_3": 2,
+        "tal_spirit_1": 3,
         "tal_spirit_10": 3,
         "tal_spirit_11": 3,
-        "tal_spirit_12": 3
+        "tal_spirit_12": 3,
+        "tal_spirit_2": 3,
+        "tal_spirit_3": 2
       },
       "milestones": [
         {
@@ -5302,7 +5302,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "summoner",
           "spec": "spirit",
           "jlv": 50,
@@ -5651,13 +5651,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_dragonmaster_1": 3,
         "tal_dragonmaster_9": 3,
-        "tal_dragonmaster_2": 3,
-        "tal_dragonmaster_3": 2,
+        "tal_dragonmaster_1": 3,
         "tal_dragonmaster_10": 3,
         "tal_dragonmaster_11": 3,
-        "tal_dragonmaster_12": 3
+        "tal_dragonmaster_12": 3,
+        "tal_dragonmaster_2": 3,
+        "tal_dragonmaster_3": 2
       },
       "milestones": [
         {
@@ -5746,7 +5746,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "summoner",
           "spec": "dragonmaster",
           "jlv": 50,
@@ -6095,13 +6095,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_wardenpet_1": 3,
         "tal_wardenpet_9": 3,
-        "tal_wardenpet_2": 3,
-        "tal_wardenpet_3": 2,
+        "tal_wardenpet_1": 3,
         "tal_wardenpet_10": 3,
         "tal_wardenpet_11": 3,
-        "tal_wardenpet_12": 3
+        "tal_wardenpet_12": 3,
+        "tal_wardenpet_2": 3,
+        "tal_wardenpet_3": 2
       },
       "milestones": [
         {
@@ -6190,7 +6190,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "summoner",
           "spec": "wardenpet",
           "jlv": 50,
@@ -6539,13 +6539,13 @@
         "skills": 44550
       },
       "talents": {
-        "tal_soulbinder_1": 3,
         "tal_soulbinder_9": 3,
-        "tal_soulbinder_2": 3,
-        "tal_soulbinder_3": 2,
+        "tal_soulbinder_1": 3,
         "tal_soulbinder_10": 3,
         "tal_soulbinder_11": 3,
-        "tal_soulbinder_12": 3
+        "tal_soulbinder_12": 3,
+        "tal_soulbinder_2": 3,
+        "tal_soulbinder_3": 2
       },
       "milestones": [
         {
@@ -6634,7 +6634,7 @@
         },
         {
           "lv": 125,
-          "jp": 70719,
+          "jp": 66819,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -6951,8 +6951,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3
+        "tal_chaos_9": 3,
+        "tal_chaos_10": 3
       },
       "win": true,
       "t": 5.25,
@@ -6966,8 +6966,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3
+        "tal_chaos_9": 3,
+        "tal_chaos_10": 3
       },
       "win": true,
       "t": 6,
@@ -6981,11 +6981,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3
+        "tal_chaos_9": 3,
+        "tal_chaos_10": 3
       },
       "win": true,
-      "t": 39,
+      "t": 39.75,
       "potions": 5,
       "timeout": false
     },
@@ -6996,11 +6996,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3
+        "tal_chaos_9": 3,
+        "tal_chaos_10": 3
       },
       "win": true,
-      "t": 43.5,
+      "t": 45,
       "potions": 6,
       "timeout": false
     },
@@ -7011,13 +7011,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3,
-        "tal_chaos_3": 2,
         "tal_chaos_9": 3,
         "tal_chaos_10": 3,
         "tal_chaos_11": 3,
-        "tal_chaos_12": 3
+        "tal_chaos_12": 3,
+        "tal_chaos_1": 3,
+        "tal_chaos_2": 3,
+        "tal_chaos_3": 2
       },
       "win": true,
       "t": 6.75,
@@ -7031,13 +7031,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3,
-        "tal_chaos_3": 2,
         "tal_chaos_9": 3,
         "tal_chaos_10": 3,
         "tal_chaos_11": 3,
-        "tal_chaos_12": 3
+        "tal_chaos_12": 3,
+        "tal_chaos_1": 3,
+        "tal_chaos_2": 3,
+        "tal_chaos_3": 2
       },
       "win": true,
       "t": 6.75,
@@ -7051,13 +7051,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3,
-        "tal_chaos_3": 2,
         "tal_chaos_9": 3,
         "tal_chaos_10": 3,
         "tal_chaos_11": 3,
-        "tal_chaos_12": 3
+        "tal_chaos_12": 3,
+        "tal_chaos_1": 3,
+        "tal_chaos_2": 3,
+        "tal_chaos_3": 2
       },
       "win": false,
       "t": 19.5,
@@ -7071,13 +7071,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_chaos_1": 3,
-        "tal_chaos_2": 3,
-        "tal_chaos_3": 2,
         "tal_chaos_9": 3,
         "tal_chaos_10": 3,
         "tal_chaos_11": 3,
-        "tal_chaos_12": 3
+        "tal_chaos_12": 3,
+        "tal_chaos_1": 3,
+        "tal_chaos_2": 3,
+        "tal_chaos_3": 2
       },
       "win": false,
       "t": 19.5,
@@ -7371,11 +7371,11 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3
+        "tal_oracle_9": 3,
+        "tal_oracle_10": 3
       },
       "win": true,
-      "t": 6.75,
+      "t": 8.25,
       "potions": 0,
       "timeout": false
     },
@@ -7386,11 +7386,11 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3
+        "tal_oracle_9": 3,
+        "tal_oracle_10": 3
       },
       "win": true,
-      "t": 6.75,
+      "t": 7.5,
       "potions": 0,
       "timeout": false
     },
@@ -7401,11 +7401,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3
+        "tal_oracle_9": 3,
+        "tal_oracle_10": 3
       },
       "win": true,
-      "t": 51,
+      "t": 52.5,
       "potions": 5,
       "timeout": false
     },
@@ -7416,11 +7416,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3
+        "tal_oracle_9": 3,
+        "tal_oracle_10": 3
       },
       "win": true,
-      "t": 49.5,
+      "t": 51,
       "potions": 5,
       "timeout": false
     },
@@ -7431,13 +7431,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3,
-        "tal_oracle_3": 2,
         "tal_oracle_9": 3,
         "tal_oracle_10": 3,
         "tal_oracle_11": 3,
-        "tal_oracle_12": 3
+        "tal_oracle_12": 3,
+        "tal_oracle_1": 3,
+        "tal_oracle_2": 3,
+        "tal_oracle_3": 2
       },
       "win": true,
       "t": 10.5,
@@ -7451,13 +7451,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3,
-        "tal_oracle_3": 2,
         "tal_oracle_9": 3,
         "tal_oracle_10": 3,
         "tal_oracle_11": 3,
-        "tal_oracle_12": 3
+        "tal_oracle_12": 3,
+        "tal_oracle_1": 3,
+        "tal_oracle_2": 3,
+        "tal_oracle_3": 2
       },
       "win": true,
       "t": 11.25,
@@ -7471,13 +7471,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3,
-        "tal_oracle_3": 2,
         "tal_oracle_9": 3,
         "tal_oracle_10": 3,
         "tal_oracle_11": 3,
-        "tal_oracle_12": 3
+        "tal_oracle_12": 3,
+        "tal_oracle_1": 3,
+        "tal_oracle_2": 3,
+        "tal_oracle_3": 2
       },
       "win": true,
       "t": 63,
@@ -7491,13 +7491,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_oracle_1": 3,
-        "tal_oracle_2": 3,
-        "tal_oracle_3": 2,
         "tal_oracle_9": 3,
         "tal_oracle_10": 3,
         "tal_oracle_11": 3,
-        "tal_oracle_12": 3
+        "tal_oracle_12": 3,
+        "tal_oracle_1": 3,
+        "tal_oracle_2": 3,
+        "tal_oracle_3": 2
       },
       "win": true,
       "t": 63,
@@ -7791,8 +7791,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3
+        "tal_pyro_9": 3,
+        "tal_pyro_10": 3
       },
       "win": true,
       "t": 6,
@@ -7806,8 +7806,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3
+        "tal_pyro_9": 3,
+        "tal_pyro_10": 3
       },
       "win": true,
       "t": 6,
@@ -7821,8 +7821,8 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3
+        "tal_pyro_9": 3,
+        "tal_pyro_10": 3
       },
       "win": false,
       "t": 31.5,
@@ -7836,8 +7836,8 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3
+        "tal_pyro_9": 3,
+        "tal_pyro_10": 3
       },
       "win": false,
       "t": 31.5,
@@ -7851,13 +7851,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3,
-        "tal_pyro_3": 2,
         "tal_pyro_9": 3,
         "tal_pyro_10": 3,
         "tal_pyro_11": 3,
-        "tal_pyro_12": 3
+        "tal_pyro_12": 3,
+        "tal_pyro_1": 3,
+        "tal_pyro_2": 3,
+        "tal_pyro_3": 2
       },
       "win": true,
       "t": 7.5,
@@ -7871,13 +7871,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3,
-        "tal_pyro_3": 2,
         "tal_pyro_9": 3,
         "tal_pyro_10": 3,
         "tal_pyro_11": 3,
-        "tal_pyro_12": 3
+        "tal_pyro_12": 3,
+        "tal_pyro_1": 3,
+        "tal_pyro_2": 3,
+        "tal_pyro_3": 2
       },
       "win": true,
       "t": 6.75,
@@ -7891,13 +7891,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3,
-        "tal_pyro_3": 2,
         "tal_pyro_9": 3,
         "tal_pyro_10": 3,
         "tal_pyro_11": 3,
-        "tal_pyro_12": 3
+        "tal_pyro_12": 3,
+        "tal_pyro_1": 3,
+        "tal_pyro_2": 3,
+        "tal_pyro_3": 2
       },
       "win": false,
       "t": 21,
@@ -7911,13 +7911,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_pyro_1": 3,
-        "tal_pyro_2": 3,
-        "tal_pyro_3": 2,
         "tal_pyro_9": 3,
         "tal_pyro_10": 3,
         "tal_pyro_11": 3,
-        "tal_pyro_12": 3
+        "tal_pyro_12": 3,
+        "tal_pyro_1": 3,
+        "tal_pyro_2": 3,
+        "tal_pyro_3": 2
       },
       "win": false,
       "t": 21,
@@ -8211,8 +8211,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3
+        "tal_frostseer_9": 3,
+        "tal_frostseer_10": 3
       },
       "win": true,
       "t": 6.75,
@@ -8226,11 +8226,11 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3
+        "tal_frostseer_9": 3,
+        "tal_frostseer_10": 3
       },
       "win": true,
-      "t": 6,
+      "t": 6.75,
       "potions": 0,
       "timeout": false
     },
@@ -8241,11 +8241,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3
+        "tal_frostseer_9": 3,
+        "tal_frostseer_10": 3
       },
       "win": true,
-      "t": 46.5,
+      "t": 48,
       "potions": 5,
       "timeout": false
     },
@@ -8256,11 +8256,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3
+        "tal_frostseer_9": 3,
+        "tal_frostseer_10": 3
       },
       "win": true,
-      "t": 47.25,
+      "t": 49.5,
       "potions": 5,
       "timeout": false
     },
@@ -8271,13 +8271,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3,
-        "tal_frostseer_3": 2,
         "tal_frostseer_9": 3,
         "tal_frostseer_10": 3,
         "tal_frostseer_11": 3,
-        "tal_frostseer_12": 3
+        "tal_frostseer_12": 3,
+        "tal_frostseer_1": 3,
+        "tal_frostseer_2": 3,
+        "tal_frostseer_3": 2
       },
       "win": true,
       "t": 9,
@@ -8291,13 +8291,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3,
-        "tal_frostseer_3": 2,
         "tal_frostseer_9": 3,
         "tal_frostseer_10": 3,
         "tal_frostseer_11": 3,
-        "tal_frostseer_12": 3
+        "tal_frostseer_12": 3,
+        "tal_frostseer_1": 3,
+        "tal_frostseer_2": 3,
+        "tal_frostseer_3": 2
       },
       "win": true,
       "t": 7.5,
@@ -8311,13 +8311,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3,
-        "tal_frostseer_3": 2,
         "tal_frostseer_9": 3,
         "tal_frostseer_10": 3,
         "tal_frostseer_11": 3,
-        "tal_frostseer_12": 3
+        "tal_frostseer_12": 3,
+        "tal_frostseer_1": 3,
+        "tal_frostseer_2": 3,
+        "tal_frostseer_3": 2
       },
       "win": true,
       "t": 53.25,
@@ -8331,13 +8331,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_frostseer_1": 3,
-        "tal_frostseer_2": 3,
-        "tal_frostseer_3": 2,
         "tal_frostseer_9": 3,
         "tal_frostseer_10": 3,
         "tal_frostseer_11": 3,
-        "tal_frostseer_12": 3
+        "tal_frostseer_12": 3,
+        "tal_frostseer_1": 3,
+        "tal_frostseer_2": 3,
+        "tal_frostseer_3": 2
       },
       "win": true,
       "t": 54,
@@ -8631,8 +8631,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3
+        "tal_bloodsage_9": 3,
+        "tal_bloodsage_10": 3
       },
       "win": true,
       "t": 6.75,
@@ -8646,8 +8646,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3
+        "tal_bloodsage_9": 3,
+        "tal_bloodsage_10": 3
       },
       "win": true,
       "t": 5.25,
@@ -8661,11 +8661,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3
+        "tal_bloodsage_9": 3,
+        "tal_bloodsage_10": 3
       },
       "win": true,
-      "t": 45.75,
+      "t": 48,
       "potions": 4,
       "timeout": false
     },
@@ -8676,11 +8676,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3
+        "tal_bloodsage_9": 3,
+        "tal_bloodsage_10": 3
       },
       "win": true,
-      "t": 47.25,
+      "t": 48,
       "potions": 4,
       "timeout": false
     },
@@ -8691,13 +8691,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3,
-        "tal_bloodsage_3": 2,
         "tal_bloodsage_9": 3,
         "tal_bloodsage_10": 3,
         "tal_bloodsage_11": 3,
-        "tal_bloodsage_12": 3
+        "tal_bloodsage_12": 3,
+        "tal_bloodsage_1": 3,
+        "tal_bloodsage_2": 3,
+        "tal_bloodsage_3": 2
       },
       "win": true,
       "t": 8.25,
@@ -8711,13 +8711,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3,
-        "tal_bloodsage_3": 2,
         "tal_bloodsage_9": 3,
         "tal_bloodsage_10": 3,
         "tal_bloodsage_11": 3,
-        "tal_bloodsage_12": 3
+        "tal_bloodsage_12": 3,
+        "tal_bloodsage_1": 3,
+        "tal_bloodsage_2": 3,
+        "tal_bloodsage_3": 2
       },
       "win": true,
       "t": 9,
@@ -8731,13 +8731,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3,
-        "tal_bloodsage_3": 2,
         "tal_bloodsage_9": 3,
         "tal_bloodsage_10": 3,
         "tal_bloodsage_11": 3,
-        "tal_bloodsage_12": 3
+        "tal_bloodsage_12": 3,
+        "tal_bloodsage_1": 3,
+        "tal_bloodsage_2": 3,
+        "tal_bloodsage_3": 2
       },
       "win": true,
       "t": 51,
@@ -8751,13 +8751,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_bloodsage_1": 3,
-        "tal_bloodsage_2": 3,
-        "tal_bloodsage_3": 2,
         "tal_bloodsage_9": 3,
         "tal_bloodsage_10": 3,
         "tal_bloodsage_11": 3,
-        "tal_bloodsage_12": 3
+        "tal_bloodsage_12": 3,
+        "tal_bloodsage_1": 3,
+        "tal_bloodsage_2": 3,
+        "tal_bloodsage_3": 2
       },
       "win": true,
       "t": 52.5,
@@ -9051,8 +9051,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3
+        "tal_guardian_9": 3,
+        "tal_guardian_10": 3
       },
       "win": true,
       "t": 7.5,
@@ -9066,8 +9066,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3
+        "tal_guardian_9": 3,
+        "tal_guardian_10": 3
       },
       "win": true,
       "t": 7.5,
@@ -9081,11 +9081,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3
+        "tal_guardian_9": 3,
+        "tal_guardian_10": 3
       },
       "win": true,
-      "t": 49.5,
+      "t": 52.5,
       "potions": 1,
       "timeout": false
     },
@@ -9096,12 +9096,12 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3
+        "tal_guardian_9": 3,
+        "tal_guardian_10": 3
       },
       "win": true,
-      "t": 51,
-      "potions": 1,
+      "t": 53.25,
+      "potions": 2,
       "timeout": false
     },
     {
@@ -9111,13 +9111,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3,
-        "tal_guardian_3": 2,
         "tal_guardian_9": 3,
         "tal_guardian_10": 3,
         "tal_guardian_11": 3,
-        "tal_guardian_12": 3
+        "tal_guardian_12": 3,
+        "tal_guardian_1": 3,
+        "tal_guardian_2": 3,
+        "tal_guardian_3": 2
       },
       "win": true,
       "t": 9.75,
@@ -9131,13 +9131,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3,
-        "tal_guardian_3": 2,
         "tal_guardian_9": 3,
         "tal_guardian_10": 3,
         "tal_guardian_11": 3,
-        "tal_guardian_12": 3
+        "tal_guardian_12": 3,
+        "tal_guardian_1": 3,
+        "tal_guardian_2": 3,
+        "tal_guardian_3": 2
       },
       "win": true,
       "t": 11.25,
@@ -9151,13 +9151,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3,
-        "tal_guardian_3": 2,
         "tal_guardian_9": 3,
         "tal_guardian_10": 3,
         "tal_guardian_11": 3,
-        "tal_guardian_12": 3
+        "tal_guardian_12": 3,
+        "tal_guardian_1": 3,
+        "tal_guardian_2": 3,
+        "tal_guardian_3": 2
       },
       "win": true,
       "t": 61.5,
@@ -9171,13 +9171,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_guardian_1": 3,
-        "tal_guardian_2": 3,
-        "tal_guardian_3": 2,
         "tal_guardian_9": 3,
         "tal_guardian_10": 3,
         "tal_guardian_11": 3,
-        "tal_guardian_12": 3
+        "tal_guardian_12": 3,
+        "tal_guardian_1": 3,
+        "tal_guardian_2": 3,
+        "tal_guardian_3": 2
       },
       "win": true,
       "t": 63,
@@ -9471,8 +9471,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3
+        "tal_ravager_9": 3,
+        "tal_ravager_10": 3
       },
       "win": true,
       "t": 4.5,
@@ -9486,8 +9486,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3
+        "tal_ravager_9": 3,
+        "tal_ravager_10": 3
       },
       "win": true,
       "t": 5.25,
@@ -9501,12 +9501,12 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3
+        "tal_ravager_9": 3,
+        "tal_ravager_10": 3
       },
       "win": true,
-      "t": 41.25,
-      "potions": 4,
+      "t": 42.75,
+      "potions": 5,
       "timeout": false
     },
     {
@@ -9516,11 +9516,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3
+        "tal_ravager_9": 3,
+        "tal_ravager_10": 3
       },
       "win": true,
-      "t": 42,
+      "t": 42.75,
       "potions": 5,
       "timeout": false
     },
@@ -9531,13 +9531,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3,
-        "tal_ravager_3": 2,
         "tal_ravager_9": 3,
         "tal_ravager_10": 3,
         "tal_ravager_11": 3,
-        "tal_ravager_12": 3
+        "tal_ravager_12": 3,
+        "tal_ravager_1": 3,
+        "tal_ravager_2": 3,
+        "tal_ravager_3": 2
       },
       "win": true,
       "t": 6,
@@ -9551,13 +9551,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3,
-        "tal_ravager_3": 2,
         "tal_ravager_9": 3,
         "tal_ravager_10": 3,
         "tal_ravager_11": 3,
-        "tal_ravager_12": 3
+        "tal_ravager_12": 3,
+        "tal_ravager_1": 3,
+        "tal_ravager_2": 3,
+        "tal_ravager_3": 2
       },
       "win": true,
       "t": 6,
@@ -9571,13 +9571,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3,
-        "tal_ravager_3": 2,
         "tal_ravager_9": 3,
         "tal_ravager_10": 3,
         "tal_ravager_11": 3,
-        "tal_ravager_12": 3
+        "tal_ravager_12": 3,
+        "tal_ravager_1": 3,
+        "tal_ravager_2": 3,
+        "tal_ravager_3": 2
       },
       "win": true,
       "t": 44.25,
@@ -9591,13 +9591,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_ravager_1": 3,
-        "tal_ravager_2": 3,
-        "tal_ravager_3": 2,
         "tal_ravager_9": 3,
         "tal_ravager_10": 3,
         "tal_ravager_11": 3,
-        "tal_ravager_12": 3
+        "tal_ravager_12": 3,
+        "tal_ravager_1": 3,
+        "tal_ravager_2": 3,
+        "tal_ravager_3": 2
       },
       "win": true,
       "t": 48,
@@ -9891,8 +9891,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3
+        "tal_assassin_9": 3,
+        "tal_assassin_10": 3
       },
       "win": true,
       "t": 4.5,
@@ -9906,8 +9906,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3
+        "tal_assassin_9": 3,
+        "tal_assassin_10": 3
       },
       "win": true,
       "t": 5.25,
@@ -9921,11 +9921,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3
+        "tal_assassin_9": 3,
+        "tal_assassin_10": 3
       },
       "win": true,
-      "t": 40.5,
+      "t": 42,
       "potions": 5,
       "timeout": false
     },
@@ -9936,11 +9936,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3
+        "tal_assassin_9": 3,
+        "tal_assassin_10": 3
       },
       "win": true,
-      "t": 42,
+      "t": 42.75,
       "potions": 5,
       "timeout": false
     },
@@ -9951,13 +9951,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3,
-        "tal_assassin_3": 2,
         "tal_assassin_9": 3,
         "tal_assassin_10": 3,
         "tal_assassin_11": 3,
-        "tal_assassin_12": 3
+        "tal_assassin_12": 3,
+        "tal_assassin_1": 3,
+        "tal_assassin_2": 3,
+        "tal_assassin_3": 2
       },
       "win": true,
       "t": 6,
@@ -9971,13 +9971,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3,
-        "tal_assassin_3": 2,
         "tal_assassin_9": 3,
         "tal_assassin_10": 3,
         "tal_assassin_11": 3,
-        "tal_assassin_12": 3
+        "tal_assassin_12": 3,
+        "tal_assassin_1": 3,
+        "tal_assassin_2": 3,
+        "tal_assassin_3": 2
       },
       "win": true,
       "t": 6,
@@ -9991,13 +9991,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3,
-        "tal_assassin_3": 2,
         "tal_assassin_9": 3,
         "tal_assassin_10": 3,
         "tal_assassin_11": 3,
-        "tal_assassin_12": 3
+        "tal_assassin_12": 3,
+        "tal_assassin_1": 3,
+        "tal_assassin_2": 3,
+        "tal_assassin_3": 2
       },
       "win": false,
       "t": 9,
@@ -10011,13 +10011,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_assassin_1": 3,
-        "tal_assassin_2": 3,
-        "tal_assassin_3": 2,
         "tal_assassin_9": 3,
         "tal_assassin_10": 3,
         "tal_assassin_11": 3,
-        "tal_assassin_12": 3
+        "tal_assassin_12": 3,
+        "tal_assassin_1": 3,
+        "tal_assassin_2": 3,
+        "tal_assassin_3": 2
       },
       "win": false,
       "t": 9,
@@ -10311,8 +10311,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3
+        "tal_templar_9": 3,
+        "tal_templar_10": 3
       },
       "win": true,
       "t": 7.5,
@@ -10326,8 +10326,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3
+        "tal_templar_9": 3,
+        "tal_templar_10": 3
       },
       "win": true,
       "t": 7.5,
@@ -10341,11 +10341,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3
+        "tal_templar_9": 3,
+        "tal_templar_10": 3
       },
       "win": true,
-      "t": 49.5,
+      "t": 51.75,
       "potions": 2,
       "timeout": false
     },
@@ -10356,11 +10356,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3
+        "tal_templar_9": 3,
+        "tal_templar_10": 3
       },
       "win": true,
-      "t": 51.75,
+      "t": 53.25,
       "potions": 2,
       "timeout": false
     },
@@ -10371,13 +10371,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3,
-        "tal_templar_3": 2,
         "tal_templar_9": 3,
         "tal_templar_10": 3,
         "tal_templar_11": 3,
-        "tal_templar_12": 3
+        "tal_templar_12": 3,
+        "tal_templar_1": 3,
+        "tal_templar_2": 3,
+        "tal_templar_3": 2
       },
       "win": true,
       "t": 9.75,
@@ -10391,13 +10391,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3,
-        "tal_templar_3": 2,
         "tal_templar_9": 3,
         "tal_templar_10": 3,
         "tal_templar_11": 3,
-        "tal_templar_12": 3
+        "tal_templar_12": 3,
+        "tal_templar_1": 3,
+        "tal_templar_2": 3,
+        "tal_templar_3": 2
       },
       "win": true,
       "t": 11.25,
@@ -10411,13 +10411,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3,
-        "tal_templar_3": 2,
         "tal_templar_9": 3,
         "tal_templar_10": 3,
         "tal_templar_11": 3,
-        "tal_templar_12": 3
+        "tal_templar_12": 3,
+        "tal_templar_1": 3,
+        "tal_templar_2": 3,
+        "tal_templar_3": 2
       },
       "win": true,
       "t": 60.75,
@@ -10431,13 +10431,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_templar_1": 3,
-        "tal_templar_2": 3,
-        "tal_templar_3": 2,
         "tal_templar_9": 3,
         "tal_templar_10": 3,
         "tal_templar_11": 3,
-        "tal_templar_12": 3
+        "tal_templar_12": 3,
+        "tal_templar_1": 3,
+        "tal_templar_2": 3,
+        "tal_templar_3": 2
       },
       "win": true,
       "t": 64.5,
@@ -10731,8 +10731,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3
+        "tal_ranger_9": 3,
+        "tal_ranger_10": 3
       },
       "win": true,
       "t": 5.25,
@@ -10746,11 +10746,11 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3
+        "tal_ranger_9": 3,
+        "tal_ranger_10": 3
       },
       "win": true,
-      "t": 5.25,
+      "t": 6,
       "potions": 0,
       "timeout": false
     },
@@ -10761,11 +10761,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3
+        "tal_ranger_9": 3,
+        "tal_ranger_10": 3
       },
       "win": true,
-      "t": 40.5,
+      "t": 42.75,
       "potions": 4,
       "timeout": false
     },
@@ -10776,12 +10776,12 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3
+        "tal_ranger_9": 3,
+        "tal_ranger_10": 3
       },
       "win": true,
-      "t": 42.75,
-      "potions": 4,
+      "t": 44.25,
+      "potions": 5,
       "timeout": false
     },
     {
@@ -10791,13 +10791,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3,
-        "tal_ranger_3": 2,
         "tal_ranger_9": 3,
         "tal_ranger_10": 3,
         "tal_ranger_11": 3,
-        "tal_ranger_12": 3
+        "tal_ranger_12": 3,
+        "tal_ranger_1": 3,
+        "tal_ranger_2": 3,
+        "tal_ranger_3": 2
       },
       "win": true,
       "t": 6,
@@ -10811,13 +10811,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3,
-        "tal_ranger_3": 2,
         "tal_ranger_9": 3,
         "tal_ranger_10": 3,
         "tal_ranger_11": 3,
-        "tal_ranger_12": 3
+        "tal_ranger_12": 3,
+        "tal_ranger_1": 3,
+        "tal_ranger_2": 3,
+        "tal_ranger_3": 2
       },
       "win": true,
       "t": 6.75,
@@ -10831,13 +10831,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3,
-        "tal_ranger_3": 2,
         "tal_ranger_9": 3,
         "tal_ranger_10": 3,
         "tal_ranger_11": 3,
-        "tal_ranger_12": 3
+        "tal_ranger_12": 3,
+        "tal_ranger_1": 3,
+        "tal_ranger_2": 3,
+        "tal_ranger_3": 2
       },
       "win": true,
       "t": 44.25,
@@ -10851,13 +10851,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_ranger_1": 3,
-        "tal_ranger_2": 3,
-        "tal_ranger_3": 2,
         "tal_ranger_9": 3,
         "tal_ranger_10": 3,
         "tal_ranger_11": 3,
-        "tal_ranger_12": 3
+        "tal_ranger_12": 3,
+        "tal_ranger_1": 3,
+        "tal_ranger_2": 3,
+        "tal_ranger_3": 2
       },
       "win": true,
       "t": 47.25,
@@ -11151,8 +11151,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3
+        "tal_beast_9": 3,
+        "tal_beast_10": 3
       },
       "win": true,
       "t": 6.75,
@@ -11166,8 +11166,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3
+        "tal_beast_9": 3,
+        "tal_beast_10": 3
       },
       "win": true,
       "t": 7.5,
@@ -11181,11 +11181,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3
+        "tal_beast_9": 3,
+        "tal_beast_10": 3
       },
       "win": true,
-      "t": 48.75,
+      "t": 49.5,
       "potions": 4,
       "timeout": false
     },
@@ -11196,12 +11196,12 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3
+        "tal_beast_9": 3,
+        "tal_beast_10": 3
       },
       "win": true,
-      "t": 49.5,
-      "potions": 4,
+      "t": 51,
+      "potions": 5,
       "timeout": false
     },
     {
@@ -11211,13 +11211,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3,
-        "tal_beast_3": 2,
         "tal_beast_9": 3,
         "tal_beast_10": 3,
         "tal_beast_11": 3,
-        "tal_beast_12": 3
+        "tal_beast_12": 3,
+        "tal_beast_1": 3,
+        "tal_beast_2": 3,
+        "tal_beast_3": 2
       },
       "win": true,
       "t": 9,
@@ -11231,13 +11231,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3,
-        "tal_beast_3": 2,
         "tal_beast_9": 3,
         "tal_beast_10": 3,
         "tal_beast_11": 3,
-        "tal_beast_12": 3
+        "tal_beast_12": 3,
+        "tal_beast_1": 3,
+        "tal_beast_2": 3,
+        "tal_beast_3": 2
       },
       "win": true,
       "t": 9.75,
@@ -11251,13 +11251,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3,
-        "tal_beast_3": 2,
         "tal_beast_9": 3,
         "tal_beast_10": 3,
         "tal_beast_11": 3,
-        "tal_beast_12": 3
+        "tal_beast_12": 3,
+        "tal_beast_1": 3,
+        "tal_beast_2": 3,
+        "tal_beast_3": 2
       },
       "win": true,
       "t": 61.5,
@@ -11271,13 +11271,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_beast_1": 3,
-        "tal_beast_2": 3,
-        "tal_beast_3": 2,
         "tal_beast_9": 3,
         "tal_beast_10": 3,
         "tal_beast_11": 3,
-        "tal_beast_12": 3
+        "tal_beast_12": 3,
+        "tal_beast_1": 3,
+        "tal_beast_2": 3,
+        "tal_beast_3": 2
       },
       "win": true,
       "t": 59.25,
@@ -11571,8 +11571,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3
+        "tal_spirit_9": 3,
+        "tal_spirit_10": 3
       },
       "win": true,
       "t": 10.5,
@@ -11586,11 +11586,11 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3
+        "tal_spirit_9": 3,
+        "tal_spirit_10": 3
       },
       "win": true,
-      "t": 10.5,
+      "t": 11.25,
       "potions": 0,
       "timeout": false
     },
@@ -11601,23 +11601,8 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3
-      },
-      "win": true,
-      "t": 69.75,
-      "potions": 0,
-      "timeout": false
-    },
-    {
-      "spec": "spirit",
-      "lv": 80,
-      "mode": "resource",
-      "seed": 9876543,
-      "boss": true,
-      "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3
+        "tal_spirit_9": 3,
+        "tal_spirit_10": 3
       },
       "win": true,
       "t": 70.5,
@@ -11626,18 +11611,33 @@
     },
     {
       "spec": "spirit",
+      "lv": 80,
+      "mode": "resource",
+      "seed": 9876543,
+      "boss": true,
+      "build": {
+        "tal_spirit_9": 3,
+        "tal_spirit_10": 3
+      },
+      "win": true,
+      "t": 72.75,
+      "potions": 0,
+      "timeout": false
+    },
+    {
+      "spec": "spirit",
       "lv": 150,
       "mode": "resource",
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3,
-        "tal_spirit_3": 2,
         "tal_spirit_9": 3,
         "tal_spirit_10": 3,
         "tal_spirit_11": 3,
-        "tal_spirit_12": 3
+        "tal_spirit_12": 3,
+        "tal_spirit_1": 3,
+        "tal_spirit_2": 3,
+        "tal_spirit_3": 2
       },
       "win": true,
       "t": 15.75,
@@ -11651,13 +11651,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3,
-        "tal_spirit_3": 2,
         "tal_spirit_9": 3,
         "tal_spirit_10": 3,
         "tal_spirit_11": 3,
-        "tal_spirit_12": 3
+        "tal_spirit_12": 3,
+        "tal_spirit_1": 3,
+        "tal_spirit_2": 3,
+        "tal_spirit_3": 2
       },
       "win": true,
       "t": 15.75,
@@ -11671,13 +11671,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3,
-        "tal_spirit_3": 2,
         "tal_spirit_9": 3,
         "tal_spirit_10": 3,
         "tal_spirit_11": 3,
-        "tal_spirit_12": 3
+        "tal_spirit_12": 3,
+        "tal_spirit_1": 3,
+        "tal_spirit_2": 3,
+        "tal_spirit_3": 2
       },
       "win": true,
       "t": 96.75,
@@ -11691,13 +11691,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_spirit_1": 3,
-        "tal_spirit_2": 3,
-        "tal_spirit_3": 2,
         "tal_spirit_9": 3,
         "tal_spirit_10": 3,
         "tal_spirit_11": 3,
-        "tal_spirit_12": 3
+        "tal_spirit_12": 3,
+        "tal_spirit_1": 3,
+        "tal_spirit_2": 3,
+        "tal_spirit_3": 2
       },
       "win": true,
       "t": 93.75,
@@ -11991,11 +11991,11 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3
+        "tal_dragonmaster_9": 3,
+        "tal_dragonmaster_10": 3
       },
       "win": true,
-      "t": 8.25,
+      "t": 9,
       "potions": 0,
       "timeout": false
     },
@@ -12006,8 +12006,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3
+        "tal_dragonmaster_9": 3,
+        "tal_dragonmaster_10": 3
       },
       "win": true,
       "t": 9,
@@ -12021,11 +12021,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3
+        "tal_dragonmaster_9": 3,
+        "tal_dragonmaster_10": 3
       },
       "win": true,
-      "t": 55.5,
+      "t": 54.75,
       "potions": 5,
       "timeout": false
     },
@@ -12036,11 +12036,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3
+        "tal_dragonmaster_9": 3,
+        "tal_dragonmaster_10": 3
       },
       "win": true,
-      "t": 56.25,
+      "t": 54.75,
       "potions": 5,
       "timeout": false
     },
@@ -12051,13 +12051,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3,
-        "tal_dragonmaster_3": 2,
         "tal_dragonmaster_9": 3,
         "tal_dragonmaster_10": 3,
         "tal_dragonmaster_11": 3,
-        "tal_dragonmaster_12": 3
+        "tal_dragonmaster_12": 3,
+        "tal_dragonmaster_1": 3,
+        "tal_dragonmaster_2": 3,
+        "tal_dragonmaster_3": 2
       },
       "win": true,
       "t": 9.75,
@@ -12071,13 +12071,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3,
-        "tal_dragonmaster_3": 2,
         "tal_dragonmaster_9": 3,
         "tal_dragonmaster_10": 3,
         "tal_dragonmaster_11": 3,
-        "tal_dragonmaster_12": 3
+        "tal_dragonmaster_12": 3,
+        "tal_dragonmaster_1": 3,
+        "tal_dragonmaster_2": 3,
+        "tal_dragonmaster_3": 2
       },
       "win": true,
       "t": 11.25,
@@ -12091,13 +12091,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3,
-        "tal_dragonmaster_3": 2,
         "tal_dragonmaster_9": 3,
         "tal_dragonmaster_10": 3,
         "tal_dragonmaster_11": 3,
-        "tal_dragonmaster_12": 3
+        "tal_dragonmaster_12": 3,
+        "tal_dragonmaster_1": 3,
+        "tal_dragonmaster_2": 3,
+        "tal_dragonmaster_3": 2
       },
       "win": true,
       "t": 66.75,
@@ -12111,13 +12111,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_dragonmaster_1": 3,
-        "tal_dragonmaster_2": 3,
-        "tal_dragonmaster_3": 2,
         "tal_dragonmaster_9": 3,
         "tal_dragonmaster_10": 3,
         "tal_dragonmaster_11": 3,
-        "tal_dragonmaster_12": 3
+        "tal_dragonmaster_12": 3,
+        "tal_dragonmaster_1": 3,
+        "tal_dragonmaster_2": 3,
+        "tal_dragonmaster_3": 2
       },
       "win": true,
       "t": 66,
@@ -12411,8 +12411,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3
+        "tal_wardenpet_9": 3,
+        "tal_wardenpet_10": 3
       },
       "win": true,
       "t": 9.75,
@@ -12426,8 +12426,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3
+        "tal_wardenpet_9": 3,
+        "tal_wardenpet_10": 3
       },
       "win": true,
       "t": 10.5,
@@ -12441,12 +12441,12 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3
+        "tal_wardenpet_9": 3,
+        "tal_wardenpet_10": 3
       },
       "win": true,
-      "t": 64.5,
-      "potions": 3,
+      "t": 65.25,
+      "potions": 2,
       "timeout": false
     },
     {
@@ -12456,12 +12456,12 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3
+        "tal_wardenpet_9": 3,
+        "tal_wardenpet_10": 3
       },
       "win": true,
-      "t": 67.5,
-      "potions": 4,
+      "t": 66.75,
+      "potions": 2,
       "timeout": false
     },
     {
@@ -12471,13 +12471,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3,
-        "tal_wardenpet_3": 2,
         "tal_wardenpet_9": 3,
         "tal_wardenpet_10": 3,
         "tal_wardenpet_11": 3,
-        "tal_wardenpet_12": 3
+        "tal_wardenpet_12": 3,
+        "tal_wardenpet_1": 3,
+        "tal_wardenpet_2": 3,
+        "tal_wardenpet_3": 2
       },
       "win": true,
       "t": 14.25,
@@ -12491,13 +12491,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3,
-        "tal_wardenpet_3": 2,
         "tal_wardenpet_9": 3,
         "tal_wardenpet_10": 3,
         "tal_wardenpet_11": 3,
-        "tal_wardenpet_12": 3
+        "tal_wardenpet_12": 3,
+        "tal_wardenpet_1": 3,
+        "tal_wardenpet_2": 3,
+        "tal_wardenpet_3": 2
       },
       "win": true,
       "t": 15,
@@ -12511,13 +12511,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3,
-        "tal_wardenpet_3": 2,
         "tal_wardenpet_9": 3,
         "tal_wardenpet_10": 3,
         "tal_wardenpet_11": 3,
-        "tal_wardenpet_12": 3
+        "tal_wardenpet_12": 3,
+        "tal_wardenpet_1": 3,
+        "tal_wardenpet_2": 3,
+        "tal_wardenpet_3": 2
       },
       "win": true,
       "t": 86.25,
@@ -12531,13 +12531,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_wardenpet_1": 3,
-        "tal_wardenpet_2": 3,
-        "tal_wardenpet_3": 2,
         "tal_wardenpet_9": 3,
         "tal_wardenpet_10": 3,
         "tal_wardenpet_11": 3,
-        "tal_wardenpet_12": 3
+        "tal_wardenpet_12": 3,
+        "tal_wardenpet_1": 3,
+        "tal_wardenpet_2": 3,
+        "tal_wardenpet_3": 2
       },
       "win": true,
       "t": 82.5,
@@ -12831,8 +12831,8 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3
+        "tal_soulbinder_9": 3,
+        "tal_soulbinder_10": 3
       },
       "win": true,
       "t": 9.75,
@@ -12846,8 +12846,8 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3
+        "tal_soulbinder_9": 3,
+        "tal_soulbinder_10": 3
       },
       "win": true,
       "t": 10.5,
@@ -12861,11 +12861,11 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3
+        "tal_soulbinder_9": 3,
+        "tal_soulbinder_10": 3
       },
       "win": true,
-      "t": 66,
+      "t": 66.75,
       "potions": 4,
       "timeout": false
     },
@@ -12876,11 +12876,11 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3
+        "tal_soulbinder_9": 3,
+        "tal_soulbinder_10": 3
       },
       "win": true,
-      "t": 66,
+      "t": 66.75,
       "potions": 4,
       "timeout": false
     },
@@ -12891,13 +12891,13 @@
       "seed": 1234567,
       "boss": false,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3,
-        "tal_soulbinder_3": 2,
         "tal_soulbinder_9": 3,
         "tal_soulbinder_10": 3,
         "tal_soulbinder_11": 3,
-        "tal_soulbinder_12": 3
+        "tal_soulbinder_12": 3,
+        "tal_soulbinder_1": 3,
+        "tal_soulbinder_2": 3,
+        "tal_soulbinder_3": 2
       },
       "win": true,
       "t": 12.75,
@@ -12911,13 +12911,13 @@
       "seed": 9876543,
       "boss": false,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3,
-        "tal_soulbinder_3": 2,
         "tal_soulbinder_9": 3,
         "tal_soulbinder_10": 3,
         "tal_soulbinder_11": 3,
-        "tal_soulbinder_12": 3
+        "tal_soulbinder_12": 3,
+        "tal_soulbinder_1": 3,
+        "tal_soulbinder_2": 3,
+        "tal_soulbinder_3": 2
       },
       "win": true,
       "t": 12.75,
@@ -12931,13 +12931,13 @@
       "seed": 1234567,
       "boss": true,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3,
-        "tal_soulbinder_3": 2,
         "tal_soulbinder_9": 3,
         "tal_soulbinder_10": 3,
         "tal_soulbinder_11": 3,
-        "tal_soulbinder_12": 3
+        "tal_soulbinder_12": 3,
+        "tal_soulbinder_1": 3,
+        "tal_soulbinder_2": 3,
+        "tal_soulbinder_3": 2
       },
       "win": true,
       "t": 79.5,
@@ -12951,13 +12951,13 @@
       "seed": 9876543,
       "boss": true,
       "build": {
-        "tal_soulbinder_1": 3,
-        "tal_soulbinder_2": 3,
-        "tal_soulbinder_3": 2,
         "tal_soulbinder_9": 3,
         "tal_soulbinder_10": 3,
         "tal_soulbinder_11": 3,
-        "tal_soulbinder_12": 3
+        "tal_soulbinder_12": 3,
+        "tal_soulbinder_1": 3,
+        "tal_soulbinder_2": 3,
+        "tal_soulbinder_3": 2
       },
       "win": true,
       "t": 81.75,
@@ -13646,7 +13646,7 @@
     },
     {
       "lv": 150,
-      "jp": 95685,
+      "jp": 95315,
       "path": "summoner",
       "spec": "soulbinder",
       "jlv": 50,
@@ -13658,9 +13658,9 @@
         10
       ],
       "mode": "resource",
-      "battles": 787,
+      "battles": 785,
       "loss": 4,
-      "seconds": 26810.5,
+      "seconds": 26860.25,
       "history": [
         {
           "lv": 10,
@@ -13715,7 +13715,7 @@
           ],
           "battles": 78,
           "loss": 4,
-          "gold": 4187,
+          "gold": 4246,
           "bosses": 4,
           "pet": 30
         },
@@ -13734,7 +13734,7 @@
           ],
           "battles": 121,
           "loss": 4,
-          "gold": 11915,
+          "gold": 12559,
           "bosses": 5,
           "pet": 40
         },
@@ -13753,13 +13753,13 @@
           ],
           "battles": 167,
           "loss": 4,
-          "gold": 19884,
+          "gold": 20530,
           "bosses": 6,
           "pet": 50
         },
         {
           "lv": 60,
-          "jp": 7348,
+          "jp": 7404,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13772,13 +13772,13 @@
           ],
           "battles": 225,
           "loss": 4,
-          "gold": 33438,
+          "gold": 35550,
           "bosses": 7,
           "pet": 60
         },
         {
           "lv": 70,
-          "jp": 16035,
+          "jp": 16071,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13791,13 +13791,13 @@
           ],
           "battles": 291,
           "loss": 4,
-          "gold": 47928,
+          "gold": 52452,
           "bosses": 8,
           "pet": 70
         },
         {
           "lv": 80,
-          "jp": 27822,
+          "jp": 27830,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13810,13 +13810,13 @@
           ],
           "battles": 353,
           "loss": 4,
-          "gold": 94703,
+          "gold": 91314,
           "bosses": 8,
           "pet": 80
         },
         {
           "lv": 90,
-          "jp": 35187,
+          "jp": 35345,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13829,13 +13829,13 @@
           ],
           "battles": 413,
           "loss": 4,
-          "gold": 110024,
+          "gold": 107066,
           "bosses": 9,
           "pet": 90
         },
         {
           "lv": 100,
-          "jp": 45760,
+          "jp": 45914,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13848,13 +13848,13 @@
           ],
           "battles": 470,
           "loss": 4,
-          "gold": 121726,
+          "gold": 113654,
           "bosses": 10,
           "pet": 100
         },
         {
           "lv": 110,
-          "jp": 56557,
+          "jp": 55496,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13865,15 +13865,15 @@
             4,
             2
           ],
-          "battles": 534,
+          "battles": 533,
           "loss": 4,
-          "gold": 145488,
+          "gold": 126971,
           "bosses": 11,
           "pet": 110
         },
         {
           "lv": 120,
-          "jp": 67316,
+          "jp": 65660,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13886,13 +13886,13 @@
           ],
           "battles": 602,
           "loss": 4,
-          "gold": 150819,
+          "gold": 134463,
           "bosses": 11,
           "pet": 120
         },
         {
           "lv": 130,
-          "jp": 79655,
+          "jp": 75727,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13903,15 +13903,15 @@
             7,
             6
           ],
-          "battles": 668,
+          "battles": 667,
           "loss": 4,
-          "gold": 187209,
+          "gold": 138786,
           "bosses": 12,
           "pet": 130
         },
         {
           "lv": 140,
-          "jp": 91050,
+          "jp": 88801,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13922,15 +13922,15 @@
             8,
             8
           ],
-          "battles": 726,
+          "battles": 725,
           "loss": 4,
-          "gold": 145192,
+          "gold": 118359,
           "bosses": 13,
           "pet": 140
         },
         {
           "lv": 150,
-          "jp": 105452,
+          "jp": 103986,
           "path": "summoner",
           "spec": "soulbinder",
           "jlv": 50,
@@ -13941,9 +13941,9 @@
             9,
             9
           ],
-          "battles": 787,
+          "battles": 785,
           "loss": 4,
-          "gold": 271404,
+          "gold": 217539,
           "bosses": 13,
           "pet": 150
         }
@@ -13957,7 +13957,7 @@
         "talents": 35100,
         "skills": 44550
       },
-      "gold": 90918,
+      "gold": 36843,
       "pet": 150,
       "secondary": true,
       "bosses": [
@@ -13978,7 +13978,7 @@
       ],
       "finalBoss": {
         "win": true,
-        "t": 73.5,
+        "t": 72.75,
         "potions": 1,
         "timeout": false
       }
@@ -14013,9 +14013,9 @@
       "mode": "resource",
       "wins": 30,
       "n": 30,
-      "median": 6.75,
+      "median": 7.5,
       "min": 4.5,
-      "max": 10.5,
+      "max": 11.25,
       "potions": 0
     },
     {
@@ -14046,10 +14046,10 @@
       "mode": "resource",
       "wins": 28,
       "n": 30,
-      "median": 49.5,
-      "min": 39,
-      "max": 70.5,
-      "potions": 105
+      "median": 51,
+      "min": 39.75,
+      "max": 72.75,
+      "potions": 106
     },
     {
       "lv": 150,
@@ -14117,5 +14117,6 @@
       "max": 96.75,
       "potions": 67
     }
-  ]
+  ],
+  "benchmarkCorrection": "Primary branch allocated before secondary. Resource campaign rerun; other two unchanged."
 }

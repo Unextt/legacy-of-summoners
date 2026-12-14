@@ -3,7 +3,7 @@ const fs=require('node:fs');const {loadEngine,GAME}=require('./merge-pwa-fixture
 
 function targetBuild(G,s,mode){
  const order={damage:[0,1],guard:[1,2],resource:[2,0]}[mode],list=G.Talent.bySpec[s.spec];
- return list.filter(d=>d.branch===order[0]||d.branch===order[1]&&d.tier<3).map(d=>({d,max:d.branch===order[0]?3:d.tier===2?2:3}));
+ return order.flatMap((b,i)=>list.filter(d=>d.branch===b&&(i===0||d.tier<3)).sort((a,b)=>a.tier-b.tier).map(d=>({d,max:i===0?3:d.tier===2?2:3})));
 }
 function allocate(G,s,path,spec,mode,spent){
  const buy=(cat,fn)=>{const prev=s.jp;if(!fn())return false;spent[cat]=(spent[cat]||0)+prev-s.jp;return true};
@@ -51,6 +51,7 @@ function alternative(G,path,spec,lv,mode,seed,boss){
  for(const [k,a] of Object.entries(G.skills))if(G.canLearn(s,k))s.skill[k]=G.skillRankCap(s,a);
  while(G.PM.train(s,"legend_"+spec)){}for(const {d,max} of targetBuild(G,s,mode))while(G.Talent.quote(s,d.id).rank<max&&G.Talent.train(s,d.id)){}
  if(G.Talent.spent(s)!==G.Talent.points(s))throw Error("points "+spec);
+ const primary={damage:0,guard:1,resource:2}[mode],primaryPoints=Object.entries(s.legendTalents).reduce((n,[k,v])=>n+(G.Talent.catalog[k].branch===primary?v:0),0);if(primaryPoints!==Math.min(12,G.Talent.points(s)))throw Error('priority '+spec+' '+mode);
  s.hp=G.maxHp(s);s.mp=G.maxMp(s);s.potions=10;const e=G.enemies.filter(e=>!e.dungeonOnly&&!!e.boss===boss&&e.lv<=lv).sort((a,b)=>b.lv-a.lv)[0];
  return {spec,lv,mode,seed,boss,build:s.legendTalents,...fight(G,s,e,seeded(seed),actionKeys(G,s))};
 }
