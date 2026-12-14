@@ -1,7 +1,7 @@
-name: V026 release qualification
+name: V0261 map label qualification
 on:
   push:
-    branches: [dev/v026-world-map]
+    branches: [dev/v0261-map-label]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v026-release-isolated-pwa
+          name: v0261-isolated-pwa
           path: dist/
           include-hidden-files: true
           if-no-files-found: error
@@ -60,7 +60,7 @@ jobs:
           if-no-files-found: warn
 
   stage-generated:
-    if: github.ref == 'refs/heads/dev/v026-world-map'
+    if: github.ref == 'refs/heads/dev/v0261-map-label'
     needs: [source-candidate, browser]
     permissions:
       contents: write
@@ -76,7 +76,7 @@ jobs:
           node-version: '24'
       - run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/dev/v026-world-map
+          test "$GITHUB_REF" = refs/heads/dev/v0261-map-label
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci
           npm run build
@@ -87,8 +87,8 @@ jobs:
           git diff --exit-code
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin refs/heads/dev/v026-world-map
+          git fetch origin refs/heads/dev/v0261-map-label
           test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          git commit -m "Build verified V0.26 release HTML and offline cache [skip ci]"
-          git push origin HEAD:refs/heads/dev/v026-world-map
+          git commit -m "Build verified V0.26.1 HTML and offline cache [skip ci]"
+          git push origin HEAD:refs/heads/dev/v0261-map-label
           git rev-parse HEAD
