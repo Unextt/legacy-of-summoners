@@ -69,7 +69,7 @@ function run(observer){
  f.shield=100000;f.effects.ward=6;
  const before=f.shield;
  damageHero(x,6000,true);
- assert(before>f.shield);near(snapshot(x).current.absorbed,before-f.shield);
+ assert(before>f.shield);near(snapshot(x).current.absorbed-d.absorbed,before-f.shield);
  for(let i=0;i<1440&&x.fight;i++){
   if(i%4===0)G.cast(x,'bolt',r);
   G.tick(x,r,.25);
