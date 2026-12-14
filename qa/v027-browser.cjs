@@ -55,10 +55,13 @@ async function sample(b,l,width,old){
  if(old){await c.close();return}
  const tap=act=>p.locator(act==='infoClose'?'.info-close':'[data-act="'+act+'"]').first().tap({timeout:4000});
  await tap('cast:bolt');
- await p.evaluate(()=>{G.tick(s,()=>.001,1);render()});
+ // Read transient DOM in the same turn. Screenshot encoding can outlast the animation.
+ const floats=await p.evaluate(()=>{
+  G.tick(s,()=>.001,1);render();
+  return [...document.querySelectorAll('.pulse-float')].map(x=>[x.textContent,x.className]);
+ });
  await p.waitForTimeout(140);
  await shot('hit');
- const floats=await p.evaluate(()=>[...document.querySelectorAll('.pulse-float')].map(x=>[x.textContent,x.className]));
  console.log(floats);
  assert(floats.some(x=>x[1].includes('critical')));assert(floats.every(x=>!/^[-−]/.test(x[0])));
  assert.equal(geom.bar,(await shape()).bar);
@@ -79,16 +82,15 @@ async function sample(b,l,width,old){
  assert.deepEqual(soundCheck,{max:3,muted:0,hidden:0,clips:16});
  data.soundCheck=soundCheck;
  await tap('petcast');await tap('echoSupport');
- await p.evaluate(()=>{
+ assert(await p.evaluate(()=>{
   G.tick(s,()=>.35,6.25);render();
- });
+  return !!document.querySelector('.pulse-cast.pulse-enemy');
+ }));
  await p.waitForTimeout(210);
  await shot('boss');
- assert(await p.locator('.pulse-cast.pulse-enemy').count());
- await tap('cast:stun');await p.evaluate(()=>{G.tick(s,()=>.35,.5);render()});
+ await tap('cast:stun');assert(await p.evaluate(()=>{G.tick(s,()=>.35,.5);render();return !!document.querySelector('.pulse-float.pulse-interrupt')}));
  await p.waitForTimeout(130);
  await shot('interrupt');
- assert(await p.locator('.pulse-float.pulse-interrupt').count());
  await p.evaluate(()=>{G.tick(s,()=>.45,3);render()});
  await tap('infoOpen:meter');await shot('meter');
  assert(await p.locator('.pulse-ledger').count()===2);
