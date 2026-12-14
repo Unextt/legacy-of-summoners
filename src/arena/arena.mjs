@@ -103,6 +103,8 @@ const WorldArena=(()=>{
  }
  function duel(s,p,index,tactic){
   const meter=meterNew('arena');
+  const pref=s.combatAuto;
+  const skillOrder=pref?.active==='pvp'&&pref.enabled?pref.skills.filter(k=>s.skill[k]&&canLearn(s,k)):[];
   const a=heroProfile(s),b=duelBot(s.livingWorld,p,index),seed=random(s.livingWorld.seed^s.worldArena.seq,index),q=[a,b],hp=[a.hp,b.hp],mp=[a.mp,b.mp],cd=q.map(z=>z.skills.map(()=>0)),log=[],frames=[],statusFrames=[];
   const states=q.map(z=>({shield:0,ward:0,weak:0,weakPct:0,stun:0,controlUntil:0,slow:0,slowPct:0,bond:0,bleed:0,bleedDmg:0,burn:0,burnDmg:0,poison:0,poisonDmg:0,hot:0,mark:0,markPct:0,haste:0,accuracy:0,cast:0,iron:0,ironBudget:0,passiveCd:0,expose:0,soul:0,pets:z.companions.map(()=>({next:1,cd:1,special:1,follow:0,heal:0,slow:0}))}));
   const stance=[tactic,p.personality==='competitive'||p.personality==='bold'?'aggressive':p.personality==='patient'||p.personality==='reserved'?'guard':'balanced'];
@@ -180,7 +182,10 @@ const WorldArena=(()=>{
    const speeds=q.map((z,i)=>z.speed*(states[i].slow>r?1-states[i].slowPct:1)*(states[i].haste>r?1.06:1)),order=rnd()<speeds[0]/(speeds[0]+speeds[1])?[0,1]:[1,0];
    for(const i of order){if(!hp[0]||!hp[1])break;const z=q[i],t=states[i],j=1-i;mp[i]=Math.min(z.mp,mp[i]+Math.max(1,z.mp*.017,z.passive.mpRegen));
     if(t.stun<=r){const ready=z.skills.map((k,n)=>({k,n})).filter(({k,n})=>cd[i][n]<=r&&mp[i]>=k.cost&&eligible(i,k));
-     ready.sort((a,b)=>{const pr=k=>(k.heal&&hp[i]<z.hp*.55?5:k.shield&&hp[i]<z.hp*.75?4:k.stun||k.weak||k.poison||k.bond?3:k.damage?2:1);return pr(b.k)-pr(a.k)||(b.k.damage||0)/(b.k.cd||1)-(a.k.damage||0)/(a.k.cd||1);});
+     if(!i&&skillOrder.length){
+      for(let j=ready.length-1;j>=0;j--)if(!skillOrder.includes(ready[j].k.key))ready.splice(j,1);
+      ready.sort((a,b)=>skillOrder.indexOf(a.k.key)-skillOrder.indexOf(b.k.key));
+     }else ready.sort((a,b)=>{const pr=k=>(k.heal&&hp[i]<z.hp*.55?5:k.shield&&hp[i]<z.hp*.75?4:k.stun||k.weak||k.poison||k.bond?3:k.damage?2:1);return pr(b.k)-pr(a.k)||(b.k.damage||0)/(b.k.cd||1)-(a.k.damage||0)/(a.k.cd||1);});
      if(ready.length){const {k,n}=ready[0];mp[i]-=k.cost;cd[i][n]=r+Math.max(1,k.cd+(k.cast||0)/(t.cast>r?1.08:1)-Math.min(.9,(z.castSpeed||0)/100));castSkill(i,k);}else hit(i,z.atk*speeds[i],z.magic,'hit','',true);
     }if(hp[j]>0)petTurn(i);
    }if(!hp[0]||!hp[1])break;

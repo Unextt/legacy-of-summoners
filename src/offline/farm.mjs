@@ -25,8 +25,39 @@ function farmStopReason(s){if(s.pendingLoot||s.echo.reserve)return 'Забери
 function stopFarm(s,reason){meterFinish(s,reason);s.auto=false;s.fight=null;s.farmReason=reason;note(s,'Автоохота остановлена: '+reason);}
 /* R12.6 online battle-skill automation. Defaults off; independent from offline farm. */
 const combatAutoDefault=()=>({enabled:false,skills:[]});
-function combatAutoLoad(s,raw){const d=combatAutoDefault();if(!raw||typeof raw!=='object')return d;d.enabled=raw.enabled===true;d.skills=Array.isArray(raw.skills)?[...new Set(raw.skills.filter(k=>typeof k==='string'&&Object.hasOwn(skills,k)&&s.skill[k]>0&&canLearn(s,k)))].slice(0,Object.keys(skills).length):[];return d;}
-function configureCombatAuto(s,k){if(k==='toggle'){s.combatAuto.enabled=!s.combatAuto.enabled;return true;}if(!Object.hasOwn(skills,k)||!s.skill[k]||!canLearn(s,k))return false;const a=s.combatAuto.skills;s.combatAuto.skills=a.includes(k)?a.filter(x=>x!==k):[...a,k];return true;}
+const autoKeys=['farm','boss','survival','pvp'];
+function autoList(s,raw){
+ return Array.isArray(raw)?[...new Set(raw.filter(k=>typeof k==='string'&&Object.hasOwn(skills,k)&&s.skill[k]>0&&canLearn(s,k)))]:[];
+}
+function combatAutoLoad(s,raw){
+ const read=a=>({enabled:a?.enabled===true,skills:autoList(s,a?.skills)});
+ const current=read(raw);
+ // Legacy saves remain byte-compatible until a profile is selected.
+ if(!autoKeys.includes(raw?.active))return current;
+ const profiles={};
+ for(const id of autoKeys)if(id!==raw.active)profiles[id]=read(raw.profiles?.[id]);
+ return {...current,active:raw.active,profiles};
+}
+function configureCombatAuto(s,k){
+ if(typeof k!=='string')return false;
+ const a=s.combatAuto,[op,id]=k.split(':');
+ if(op==='profile'&&autoKeys.includes(id)){
+  if((a.active||'farm')===id)return true;
+  const profiles=a.profiles||{};
+  profiles[a.active||'farm']={enabled:a.enabled,skills:[...a.skills]};
+  const next=profiles[id]||combatAutoDefault();delete profiles[id];
+  s.combatAuto=combatAutoLoad(s,{...next,active:id,profiles});
+  return true;
+ }
+ if(op==='up'||op==='down'){
+  const i=a.skills.indexOf(id),j=i+(op==='up'?-1:1);
+  if(i<0||j<0||j>=a.skills.length)return false;
+  [a.skills[i],a.skills[j]]=[a.skills[j],a.skills[i]];return true;
+ }
+ if(k==='toggle'){a.enabled=!a.enabled;return true;}
+ if(!Object.hasOwn(skills,k)||!s.skill[k]||!canLearn(s,k))return false;
+ a.skills=a.skills.includes(k)?a.skills.filter(x=>x!==k):[...a.skills,k];return true;
+}
 function combatAutoActive(s){return !!(s.fight&&s.combatAuto?.enabled&&s.combatAuto.skills.length&&(!offlineRewardStates.has(s)||Rifts.active(s)));}
 function combatAutoCast(s,rng){if(!combatAutoActive(s))return false;for(const k of s.combatAuto.skills)if(cast(s,k,rng))return true;return false;}
 function autoActions(s,rng){const f=s.farm, hp=s.hp/maxHp(s)*100;if(f.potionAt&&hp<=f.potionAt)potion(s);const reason=farmStopReason(s);if(reason){stopFarm(s,reason);return;}if(combatAutoActive(s))return;for(const k of f.skills){const a=skills[k],now=s.fight;if(!now)return;if((['drain','renewal','spiritward'].includes(k)||['drain','heal'].includes(a.effect))&&s.hp/maxHp(s)>.70)continue;if((['ward','bastion'].includes(k)||a.effect==='shield')&&(now.shield>0||s.hp/maxHp(s)>.80))continue;if(k==='curse'&&(s.race==='wild'?now.racial?.poison>0:now.effects.weak>0))continue;if((k==='bond'||a.effect==='bond')&&now.effects.bond>0)continue;if(cast(s,k,rng))break;}}

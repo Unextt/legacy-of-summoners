@@ -63,7 +63,7 @@ function echoMeetingPreview(id){const m=G.Echo.meetings[id];if(!m)return '';let 
 function echoBattlePet(id,i){
   if(!id)return '';
   const p=s.pets[id],species=G.petSpecies(s,id),value=s.fight.echoDamage?.[id]||0;
-  return `<div class="echo-battle-pet echo-pet-${i}" data-vfx="${i===1?'pet':'pet2'}" aria-label="${esc(G.pets[species].name)} · урон ${Math.floor(value)}">${petArt(G.pets[species],'mini',species,p.stage)}<b aria-hidden="true">${i}</b><small>${Math.floor(value)}</small></div>`;
+  return `<div class="echo-battle-pet echo-pet-${i}" data-vfx="${i===1?'pet':'pet2'}" aria-label="${esc(G.pets[species].name)} · урон ${Math.floor(value)}">${petArt(G.pets[species],'mini',species,p.stage)}<b aria-hidden="true">${i}</b><small>${value>=10000?Math.floor(value/1000)+'к':Math.floor(value)}</small></div>`;
 }
 function echoPetSkillButton(id,i,special=false){
   const f=s.fight,species=G.petSpecies(s,id),action=special?'echoSpecial:'+id:i===1?'petcast':'echoSupport',key=special?id+'special':'secondSkill';

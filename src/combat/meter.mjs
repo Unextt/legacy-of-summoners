@@ -42,11 +42,12 @@ function meterStrike(d,source,key,n,crit,dot=false){
 function meterEvent(s,f,e){
  if(s.fight!==f)return;
  const m=meterSync(s),d=m.data;
+ const key=k=>k==='petcast'&&e.speciesId?'petcast@'+e.speciesId:k==='special'?'special@'+e.source:k;
  if(e.type==='miss')d.misses++;
- if(e.type==='hit'&&e.target==='enemy')meterStrike(d,e.source,e.skillId,e.amount,e.crit);
+ if(e.type==='hit'&&e.target==='enemy')meterStrike(d,e.source,key(e.skillId),e.amount,e.crit);
  if(e.type==='bleed'){
   const cause=e.skillId?{source:'hero',skillId:e.skillId}:m.bleed;
-  meterStrike(d,cause?.source||'hero',cause?.skillId||'bleed',e.amount,false,true);
+  meterStrike(d,cause?.source||'hero',cause?.speciesId&&cause.skillId==='petcast'?'petcast@'+cause.speciesId:cause?.skillId||'bleed',e.amount,false,true);
  }
 }
 function meterSnapshot(d){
@@ -70,6 +71,15 @@ function battleReport(s){
  return {current:meterSnapshot(m?.data),last:last&&{...last,skills:{...last.skills}},
   series:series&&{...series,dps:series.seconds?series.total/series.seconds:null}};
 }
+// Resume only after the journal has verified the same profile bytes.
+function meterResume(previous,loaded){
+ const prior=meterSessions.get(previous);
+ if(prior)meterSessions.set(loaded,{last:prior.last,series:prior.series&&{...prior.series}});
+ const active=meterFights.get(previous?.fight);
+ if(active&&loaded.fight&&loaded.fight.id===previous.fight.id&&loaded.fight.elapsed===previous.fight.elapsed){
+  meterFights.set(loaded.fight,{...active,data:{...active.data,skills:{...active.data.skills},recent:active.data.recent.map(x=>({...x}))}});
+ }
+}
 function resetBattleSeries(s){meterSession(s).series=null}
 function meterAcceptDuel(s,frames){
  const row=meterDuels.get(frames);
@@ -77,4 +87,4 @@ function meterAcceptDuel(s,frames){
  meterSession(s).last=row;
  meterDuels.delete(frames);
 }
-export {meterStart,meterSync,meterEvent,meterFinish,battleReport,resetBattleSeries,meterNew,meterStrike,meterSnapshot,meterAcceptDuel,meterDuels};
+export {meterResume,meterStart,meterSync,meterEvent,meterFinish,battleReport,resetBattleSeries,meterNew,meterStrike,meterSnapshot,meterAcceptDuel,meterDuels};

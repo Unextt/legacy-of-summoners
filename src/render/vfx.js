@@ -58,7 +58,7 @@ function vfxLabel(side,content,kind,priority,tag=false){
  }
  const slot=tag?-1:[0,1,2].find(i=>!vfxNodes.has(key+i));
  const el=document.createElement('span'),id=key+slot;
- el.className='pulse-float '+kind;
+ el.className='pulse-float '+kind.split(' ').map(k=>'pulse-'+k).join(' ');
  el.setAttribute('aria-hidden','true');
  if(tag)el.innerHTML=content;else el.textContent=content;
  const duration=vfxMotion.matches?530:tag?1120:priority>=4?920:710;
@@ -81,7 +81,7 @@ function pulseAbility(e){
 function pulseTag(e){
  const pair=pulseAbility(e);if(!pair)return;
  const [icon,label]=pair;
- vfxLabel(e.source==='enemy'?'enemy':'hero',icon+'<b>'+esc(label)+'</b>','pulse-cast '+e.source,e.source==='enemy'?5:e.source==='hero'?4:e.skillId==='special'?3:2,true);
+ vfxLabel(e.source==='enemy'?'enemy':'hero',icon+'<b>'+esc(label)+'</b>','cast '+e.source,e.source==='enemy'?5:e.source==='hero'?4:e.skillId==='special'?3:2,true);
 }
 function pulseText(e){
  const amount=Math.ceil(e.amount||0);
@@ -118,7 +118,7 @@ function vfxFarewell(events){
  Object.assign(node.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
  const final=events.findLast(e=>e.target==='enemy'&&e.amount);
  const label=final&&pulseText(final);
- if(label){const b=document.createElement('b');b.className='pulse-float '+label[1];b.textContent=label[0];node.append(b)}
+ if(label){const b=document.createElement('b');b.className='pulse-float '+label[1].split(' ').map(k=>'pulse-'+k).join(' ');b.textContent=label[0];node.append(b)}
  document.body.append(node);
  const remove=()=>{node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
  vfxNodes.set('end',{el:node,remove,side:'end'});
@@ -129,6 +129,7 @@ function paintBattleVfx(events){
  if(!vfxVisible())return;
  for(const e of events){
   const label=pulseText(e);
+  if(e.type==='bossInterrupt')vfxNodes.get('enemycast-1')?.remove();
   if(label)vfxLabel(e.target,...label);
   if(['skill','bossWarn'].includes(e.type)||e.skillId==='corruption')pulseTag(e);
   if(['hit','bossImpact','skill','miss','dodge'].includes(e.type))pulseReact(vfxAnchor(e.source),'attack');

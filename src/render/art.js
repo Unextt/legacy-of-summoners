@@ -77,6 +77,11 @@ function soundUnlock(){
  }catch{}
 }
 async function sound(name,priority=1,auto=false){
+ // The legacy timer announces results too. Visible fights use the richer reward cue.
+ if(priority===1&&(name==='win'||name==='loss')){
+  if(vfxState===s)return;
+  priority=5;auto=!!s?.auto;
+ }
  if(!soundOn||document.hidden||!soundVolume||!soundBank.has(name))return;
  const epoch=soundEpoch,buffer=await soundBank.get(name);
  if(!buffer||epoch!==soundEpoch||audioCtx.state!=='running')return;
@@ -111,6 +116,7 @@ function pulseSound(events,auto){
    if(e.crit){name='crit';p=4}
    else if(e.source.startsWith('pet'))name='pet';
    else if(e.source==='enemy')name=e.magic?'arcane':'heavy';
+   else if(s.spec==='ranger'&&!e.skillId)name='bow';
    else if(e.magic)name=s.race==='shadow'||['drain','curse','calamity'].includes(e.skillId)?'dark':'arcane';
    else name=s.spec==='ranger'?'bow':s.spec==='assassin'?'quick':['guardian','ravager'].includes(s.spec)?'heavy':'blade';
   }else if(e.type==='skill')name=e.source.startsWith('pet')?'pet':'arcane';

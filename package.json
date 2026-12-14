@@ -1,7 +1,7 @@
 {
   "name": "legacy-of-summoners",
   "private": true,
-  "version": "0.26.1",
+  "version": "0.27.0-rc.1",
   "devDependencies": {
     "acorn": "8.15.0",
     "eslint-scope": "8.4.0",
@@ -14,6 +14,7 @@
     "check": "node tools/build.mjs --check && node --check pwa.js && node --check sw.js && node --check world-fx.js && npm run cache",
     "cache": "node qa/r14-cache.cjs",
     "test": "node qa/rebirth/storage.mjs && node qa/rebirth/core.mjs && node qa/v024-core.cjs && node qa/v018-rifts.cjs && node qa/v020-world-v1-fixture.cjs && node qa/v020-world.cjs && node qa/v020-economy.cjs && node qa/v020-chat.cjs && node qa/v020-arena.cjs",
+    "test:pulse": "node qa/rebirth/storage.mjs && node qa/v027-core.mjs && node qa/v026-loot-candidate.mjs && node qa/v020-arena.cjs && node qa/v026-regression.mjs --pulse",
     "catalog": "node qa/rebirth/catalog.cjs",
     "browser": "node qa/rebirth/browser.cjs",
     "bench": "node qa/rebirth/bench.cjs",

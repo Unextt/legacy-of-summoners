@@ -36,7 +36,23 @@ function worldField(){const es=worldEnemies(s.zone),e=es.find(a=>a.id===enemySel
 function regionPicker(city=false){return worldRegionPicker(city);}
 /* R12.6 compact battle bar */
 function battleSkillButton(k,a){a=G.racialSkill(s,k);const f=s.fight,auto=s.combatAuto.skills.includes(k),off=battlePaused()||!G.canLearn(s,k)||!G.ready(f,k)||s.mp<G.skillMp(s,k)||((['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!active()),cd=f.cd[k]>0?G.ceilTime(f.cd[k]):0,mp=G.skillMp(s,k);return '<button type="button" class="battle-skill '+(auto&&s.combatAuto.enabled?'battle-auto-selected':'')+'" data-act="cast:'+k+'" '+(cd?'data-cd style="--cooldown:'+Math.max(0,Math.min(1,f.cd[k]/Math.max(a.cd,0.01)))+'turn"':'')+' aria-label="'+esc(a.name+' · '+(cd?'откат '+cd+' с':mp+' MP')+(auto?' · выбрано авто':''))+'" title="'+esc(a.name)+'" '+(off?'disabled':'')+'>'+skillArt(k)+(cd?'<span class="battle-cd">'+cd+'</span>':'')+'<span class="battle-mp">'+mp+' MP</span>'+(auto?'<span class="battle-auto-dot">А</span>':'')+'</button>';}
-function autoSkillView(){const a=s.combatAuto,keys=Object.keys(G.skills).filter(k=>s.skill[k]&&G.canLearn(s,k));return '<small>Навыки, лечение и щиты применяются по готовности и при достаточной мане, в порядке выбора. Действует онлайн и в разломах, даже офлайн. Обычная офлайн-охота использует свой список.</small>'+btn(a.enabled?'Авто: включено':'Авто: выключено','combatAuto:toggle',false,a.enabled?'selected full':'full')+'<div class="auto-skill-list">'+keys.map(k=>{const i=a.skills.indexOf(k);return '<div class="skill-list-row">'+skillArt(k)+'<div><b>'+esc(G.racialSkill(s,k).name)+'</b><small>'+G.skillMp(s,k)+' MP · '+G.racialSkill(s,k).cd+' с</small></div>'+btn(i<0?'Выбрать':'✓ '+(i+1),'combatAuto:'+k,false,i<0?'auto-skill-toggle':'selected auto-skill-toggle')+btn('?','infoOpen:skill/'+k,false,'info-help')+'</div>';}).join('')+'</div>';}
+const pulseProfiles={farm:'Фарм',boss:'Боссы',survival:'Выживание',pvp:'PvP'};
+function autoSkillView(){
+ const a=s.combatAuto,active=a.active||'farm';
+ const keys=Object.keys(G.skills).filter(k=>s.skill[k]&&G.canLearn(s,k));
+ const chosen=a.skills.filter(k=>keys.includes(k));
+ const tabs=Object.entries(pulseProfiles).map(([id,title])=>btn(title,'combatAuto:profile:'+id,false,active===id?'selected':'')).join('');
+ const rows=[...chosen,...keys.filter(k=>!chosen.includes(k))].map(k=>{
+  const i=chosen.indexOf(k),skill=G.racialSkill(s,k);
+  const move=(dir,symbol,disabled)=>'<button data-act="combatAuto:'+dir+':'+k+'" aria-label="'+esc(skill.name)+(dir==='up'?' выше':' ниже')+'" '+(disabled?'disabled':'')+'>'+symbol+'</button>';
+  const pet=['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(skill.effect);
+  return '<div class="pulse-option">'+btn(skillArt(k)+'<span>'+esc(skill.name)+'<small>'+(pet&&!s.activePet?'Нужен питомец':G.skillMp(s,k)+' MP · '+skill.cd+' с')+'</small></span>','infoOpen:skill/'+k,false,'pulse-option-name')+
+   (i>=0?move('up','↑',i===0)+move('down','↓',i===chosen.length-1):'')+
+   btn(i<0?'+':'✓ '+(i+1),'combatAuto:'+k,false,i<0?'':'selected')+'</div>';
+ }).join('');
+ return '<div class="pulse-tabs profiles">'+tabs+'</div>'+btn('Авто · '+pulseProfiles[active]+' · '+(a.enabled?'вкл.':'выкл.'),'combatAuto:toggle',false,a.enabled?'selected full':'full')+
+ '<small>Первым сработает верхний доступный навык. В Разломах действует этот профиль. У офлайн-охоты свой список. Для арены выбери PvP и включи авто.</small>'+rows;
+}
 function battleVitals(label,value,max,color){return '<div class="battle-vital"><div class="battle-vital-label"><span>'+label+'</span><b>'+Math.ceil(value)+' / '+max+'</b></div>'+bar(value,max,color)+'</div>';}
 function battleRoomStrip(){if(!s.run)return '';if(rift.active(s))return riftStrip();const d=G.dungeons[s.run.id],room=s.run.room;return '<div class="battle-room-strip"><div>'+dungeonArt(s.run.id,'mini')+' <b>'+esc(d.name)+'</b><small>Комната '+(room+1)+'/'+d.rooms.length+'</small></div><div class="battle-room-steps" aria-label="Пройдено комнат: '+room+' из '+d.rooms.length+'">'+d.rooms.map((id,i)=>'<span class="'+(i<room?'done':i===room?'current':'waiting')+(G.enemies.find(e=>e.id===id).boss?' boss-step':'')+'">'+(i+1)+'</span>').join('')+'</div></div>';}
 /* Echoes inventory, collection and pet quality share the app's existing navigation. */

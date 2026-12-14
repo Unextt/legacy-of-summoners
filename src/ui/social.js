@@ -60,8 +60,36 @@ function arenaReplayPaint(){
  if(changed){el.dataset.frame=String(q.i);el.dataset.side=String(q.side);el.dataset.kind=q.kind;for(const [i,hp] of [q.hero,q.enemy].entries()){el.querySelector('[data-hp="'+i+'"]').style.width=hp+'%';el.querySelector('[data-percent="'+i+'"]').textContent=hp+'%';el.querySelector('[data-mp="'+i+'"]').style.width=q.mana[i]+'%';el.querySelector('[data-mp-percent="'+i+'"]').textContent=q.mana[i]+'%';el.querySelector('[data-arena-effects="'+i+'"]').replaceChildren(...q.statuses[i].map(([key,name])=>{const node=document.createElement('span');node.dataset.effect=key;node.textContent=name;return node;}));}el.querySelector('[data-arena-status]').textContent=q.status;el.querySelector('[data-arena-event]').textContent=q.event;const log=el.querySelector('[data-arena-log]');log.replaceChildren(...p.frames.slice(Math.max(0,q.i-5),q.i+1).reverse().map(e=>{const n=document.createElement('small');n.textContent=e[0]+' · '+(e[1]?p.name:'Ты')+' · '+arenaKinds[e[2]]+(e[4]?' · '+e[4]:'')+(e[3]?' · '+e[3]:'');return n;}));}
  el.querySelector('[data-arena-result]').hidden=!q.done;el.querySelector('button[data-act="arenaReplay:skip"]').disabled=q.done;el.querySelector('button[data-act="arenaReplay:repeat"]').disabled=!q.done;
  for(const n of el.querySelectorAll('[data-arena-skill]'))n.classList.toggle('arena-skill-active',!q.done&&q.side===0&&q.skill===n.dataset.arenaSkill);
- if(!q.done&&q.i>=0&&p.fxFrame!==q.i){p.fxFrame=q.i;const target=['heal','shield','absorb','status'].includes(q.kind)?q.side:1-q.side,impact=el.querySelector('[data-arena-impact="'+target+'"]');if(impact){impact.textContent=q.kind==='miss'?'Мимо':q.kind==='status'?q.skill:q.kind==='shield'?'Щит +'+q.amount:q.kind==='absorb'?'Щит −'+q.amount:(q.kind==='heal'?'+':'−')+q.amount+(q.kind==='crit'?'!':'');impact.dataset.kind=q.kind;if(impact.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){impact.getAnimations().forEach(a=>a.cancel());impact.animate([{opacity:1,transform:'translate(-50%, 0)'},{opacity:0,transform:'translate(-50%, -28px)'}],{duration:480,easing:'ease-out'});}}}
+ if(!q.done&&q.i>=0&&p.fxFrame!==q.i){p.fxFrame=q.i;if(!document.hidden)pulseDuel(el,p,q)}
+ if(q.done&&!p.endCue){p.endCue=true;if(p.result!=='draw')sound(p.result,5)}
  if(q.done)for(const n of el.querySelectorAll('[data-arena-impact]'))n.textContent='';
+}
+function pulseDuel(el,p,q){
+ const source=q.side?'enemy':'hero';
+ const self=['heal','shield','absorb','status'].includes(q.kind);
+ const actor=el.querySelectorAll('.echo-portraits')[q.side];
+ const target=self?q.side:1-q.side;
+ const impact=el.querySelector('[data-arena-impact="'+target+'"]');
+ const peer=p.companions?.[q.side]?.find(a=>q.skill===a.name||q.skill===G.petRules[a.species]?.skill||q.skill.startsWith(a.name+' ·'));
+ const event={source:peer?'pet':source,type:['hit','crit','skill','pet'].includes(q.kind)?'hit':q.kind,crit:q.kind==='crit'};
+ pulseSound([event],true);
+ if(!vfxEnabled||!impact||vfxMotion.matches)return;
+ if(q.skill&&actor&&!['bleed','absorb','miss'].includes(q.kind)){
+  const key=Object.keys(G.skills).find(k=>Object.keys(G.races).some(race=>G.racialSkill({race},k).name===q.skill));
+  const icon=peer?petArt(G.pets[peer.species],'mini',peer.species,peer.stage):key?skillArt(key):null;
+  if(icon&&q.skill!==peer?.name){
+   actor.querySelector('.pulse-duel')?.remove();
+   const tag=document.createElement('span');
+   tag.className='pulse-cast pulse-duel';tag.innerHTML=icon+'<b>'+esc(q.skill)+'</b>';
+   actor.append(tag);setTimeout(()=>tag.remove(),800);
+  }
+ }
+ if(!self)pulseReact(actor?.querySelector('.battle-portrait'),'attack');
+ if(q.kind!=='miss'&&q.kind!=='status')pulseReact(impact.parentElement,q.kind,q.kind==='crit');
+ impact.textContent=q.kind==='miss'?'Мимо':q.kind==='status'?'':q.kind==='shield'?'Щит +'+q.amount:q.kind==='absorb'?'Щит '+q.amount:(q.kind==='heal'?'+':'')+q.amount+(q.kind==='crit'?'!':'');
+ impact.dataset.kind=q.kind;
+ impact.getAnimations().forEach(a=>a.cancel());
+ impact.animate([{opacity:1,transform:'translate(-50%, 0)'},{opacity:0,transform:'translate(-50%, -14px)'}],{duration:480,easing:'ease-out'});
 }
 function arenaReplaySync(){
  if(arenaReplayRAF||!document.querySelector('.arena-replay')||arenaReplaySnapshot()?.done!==false)return;
@@ -81,7 +109,7 @@ function arenaView(){
  if(arenaMode==='rivals'){const rows=A.rivals(s);return intro+'<small>Постоянные соперники · '+rows.length+' · по числу встреч</small>'+(rows.length?rows.slice(0,30).map(p=>'<div class="arena-opponent">'+arenaTierIcon(p.rating)+'<div><b>'+esc(p.name)+'</b><small>Ур. '+p.level+' · '+arenaTierText(p.rating)+' · '+p.rating+' оч.</small><small>Победы '+p.wins+' · поражения '+p.losses+' · ничьи '+p.draws+'</small></div><b>'+p.games+' боёв</b></div>').join(''):'<small>Проведи первую дуэль.</small>');}
  if(arenaMode==='history')return intro+(c.history.length?c.history.map((r,i)=>result(r,i===0)).join(''):'<small>Пока нет поединков.</small>');
  if(arenaMode==='rank'){const max=Math.ceil(c.rank.length/20)-1;arenaRankPage=Math.min(max,Math.max(0,arenaRankPage));const row=p=>'<div class="world-rank-row arena-rank-row'+(p.virtual?'':' world-rank-self')+'" data-podium="'+(p.rank<=3?p.rank:'')+'"><b>#'+p.rank+'</b>'+arenaTierIcon(p.rating)+'<span>'+esc(p.name)+(p.virtual?'':' · Ты')+'<small> · '+arenaTierText(p.rating)+'</small></span><b>'+p.rating+'</b></div>';return intro+row(rank)+c.rank.slice(arenaRankPage*20,arenaRankPage*20+20).map(row).join('')+'<div class="row">'+btn('‹','arenaPage:prev',arenaRankPage===0)+'<small>'+(arenaRankPage+1)+' / '+(max+1)+'</small>'+btn('›','arenaPage:next',arenaRankPage===max)+'</div>'+btn('К моему месту','arenaPage:self',false,'full');}
- return intro+(last?result(last,false):'')+'<small>Выбери тактику: натиск — больше урона и риска; защита — меньше входящего и исходящего урона.</small><div class="grid world-rank-tabs">'+Object.entries(arenaTactics).map(([k,n])=>btn(n,'arenaTactic:'+k,false,arenaTactic===k?'selected':'')).join('')+'</div><small>'+ (remaining?'Следующий бой через '+remaining+' с.':busy?'Заверши текущий бой или восстановись.':'Подбор по уровню, рейтингу и расчётной силе.')+'</small>'+c.offers.choices.map(p=>card(p)).join('')+(c.offers.rematch?card(c.offers.rematch,true):'')+'<small>Один реванш подряд; затем выбери другого соперника. Награда — только рейтинг.</small>';
+ return intro+btn('Автонавыки · '+pulseProfiles[s.combatAuto.active||'farm'],'infoOpen:autoskills',false,'full')+(last?result(last,false):'')+'<small>Выбери тактику: натиск — больше урона и риска; защита — меньше входящего и исходящего урона.</small><div class="grid world-rank-tabs">'+Object.entries(arenaTactics).map(([k,n])=>btn(n,'arenaTactic:'+k,false,arenaTactic===k?'selected':'')).join('')+'</div><small>'+ (remaining?'Следующий бой через '+remaining+' с.':busy?'Заверши текущий бой или восстановись.':'Подбор по уровню, рейтингу и расчётной силе.')+'</small>'+c.offers.choices.map(p=>card(p)).join('')+(c.offers.rematch?card(c.offers.rematch,true):'')+'<small>Один реванш подряд; затем выбери другого соперника. Награда — только рейтинг.</small>';
 }
 function arenaAction(k,v,rest){
  if(!k.startsWith('arena'))return false;if(infoStack.at(-1)!=='arena')return true;
