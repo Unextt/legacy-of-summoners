@@ -9,6 +9,11 @@ if(!/^[a-f0-9]{40}$/.test(ref))throw Error('QA_FROM must be a full commit');
 const head=git('rev-parse','HEAD');
 const files=[...new Set([...git('diff','--name-only','--no-renames','-z',ref).split('\0'),...git('ls-files','--others','--exclude-standard','-z').split('\0')].filter(Boolean))];
 const t=plan(level,files);
+if(level==='TARGETED'&&files.includes('src/order.json')){
+ const prev=JSON.parse(git('show',ref+':src/order.json'));
+ const next=JSON.parse(fs.readFileSync('src/order.json','utf8'));
+ if(JSON.stringify(prev.rules)!==JSON.stringify(next.rules))t.heavy=true;
+}
 const times=[],start=performance.now();
 const report={head,base,from:ref,job,engine,plan:t,times,success:false};
 const dir='qa-output/v028';
@@ -23,11 +28,17 @@ const node=(...args)=>run(process.execPath,...args);
 const npm=script=>process.env.npm_execpath?node(process.env.npm_execpath,'run',script):run('npm','run',script);
 function fast(){
  const test=(...paths)=>plan('TARGETED',paths);
+ assert.deepEqual(test('src/ui/trade.js','summoners-v010c-demo.html','sw.js').matrix,['chromium']);
+ assert(test('qa/v018-rifts.cjs').rifts&&test('src/ui/inventory.js').gear);
+ assert(!test('src/ui/trade.js').battle&&test('src/ui/era.js').battle);
+ assert(test('src/ui/render.js').visual&&test('src/styles/era.css').touch);
+ assert(!test('src/ui/trade.js','sw.js').upgrade&&test('index.html').upgrade);
  assert.deepEqual(plan('FULL',[]).matrix,['chromium','webkit']);
  assert(plan('FULL',[]).heavy&&plan('FULL',[]).upgrade);
  assert(!plan('FAST',['src/ui/social.js']).matrix.length);
  assert(!test('docs/report.md').heavy&&!test('docs/report.md').matrix.length);
  assert(test('src/ui/trade.js','sw.js','summoners-v010c-demo.html').touch&&!test('src/ui/trade.js','sw.js').heavy);
+ assert(test('src/order.json').battle&&!test('src/order.json').heavy);
  assert(test('src/ui/battle.js').battle&&test('src/save/decode.mjs').heavy&&test('src/save/decode.mjs').upgrade);
  assert(test('sw.js').upgrade&&test('pwa.js').upgrade&&test('new-runtime').heavy);
  run('git','diff','--check',base);

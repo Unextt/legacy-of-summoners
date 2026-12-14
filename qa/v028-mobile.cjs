@@ -40,8 +40,16 @@ async function sample(b,l,width,old,level){
    if(tab==='inventory')centerGearIcons();
    const box=el=>el.getBoundingClientRect();
    const visible=el=>box(el).width&&box(el).bottom>0&&box(el).top<(nav.hidden?innerHeight:box(nav).top);
-   const actions=[...app.querySelectorAll('button')].filter(visible);
-   return {h:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,buttons:actions.length,small:actions.filter(el=>box(el).height<36).length,chars:app.innerText.length,images:[...app.querySelectorAll('img')].filter(im=>!im.naturalWidth).length};
+   const scope=app.querySelector('[role=dialog]')||app;
+   const actions=[...scope.querySelectorAll('button:not(.inv-backdrop)')].filter(visible);
+   const walk=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let first=0;
+   while(walk.nextNode()){
+    const n=walk.currentNode;
+    if(!n.textContent.trim())continue;
+    const range=document.createRange();range.selectNodeContents(n);
+    if(visible(range))first+=n.textContent.trim().length;
+   }
+   return {first,h:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,buttons:actions.length,small:actions.filter(el=>box(el).height<36).length,chars:app.innerText.length,images:[...app.querySelectorAll('img')].filter(im=>!im.naturalWidth).length};
   },{x:profile(level,11),screen});
   data[screen]=result;
   if(level===150&&width===393&&['inventory','hunt','skills','pets','shop','market','settings'].includes(screen)){

@@ -11,7 +11,13 @@ async function exercise(b,l,width){
   window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a);
   Date.now=()=>1796900000000;
  });
- await p.goto(l.url+GAME);
+ await p.goto(l.url);
+ const launch=p.locator('a[href="'+GAME+'"]');
+ assert(await launch.isVisible());
+ assert(await launch.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth));
+ if(width===393)await p.screenshot({path:out+'/launcher.png'});
+ await Promise.all([p.waitForURL(l.url+GAME),launch.tap()]);
+ await p.waitForSelector('#create');
  const tap=async a=>{
   const loc=p.locator(a.startsWith('.')?a:'[data-act="'+a+'"]').first();
   await loc.tap({timeout:4500});

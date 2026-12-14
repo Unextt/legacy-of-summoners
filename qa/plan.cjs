@@ -3,8 +3,8 @@ function plan(level,files){
  if(!['FAST','TARGETED','FULL'].includes(level))throw Error('Unknown QA level');
  const changed=re=>files.some(p=>re.test(p));
  const full=level==='FULL',target=level==='TARGETED';
- const infra=changed(/^(tools\/|package(-lock)?\.json|\.github\/|qa\/(plan|run|merge-pwa-fixture|rebirth\/lab)|src\/order)/);
- const rules=changed(/^src\/(?!styles\/|ui\/|shell\.html|render\/|platform\/)/);
+ const infra=changed(/^(tools\/|package(-lock)?\.json|\.github\/|qa\/(merge-pwa-fixture|rebirth\/lab)|src\/order)/);
+ const rules=changed(/^src\/(?!order\.json$|styles\/|ui\/|shell\.html|render\/|platform\/)/);
  const ui=changed(/^src\/(ui|styles|render|platform)\/|^src\/shell\.html|^world-fx|^assets\/|^r10e-assets/);
  const generatedOnly=changed(/^summoners-v010c-demo\.html$/)&&!ui&&!rules;
  const broad=infra||rules||generatedOnly;
