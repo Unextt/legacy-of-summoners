@@ -1,0 +1,21 @@
+{
+  "stage": "FATE.0",
+  "base": "05a47d4d8a39832704d69c544965c8285ad1b094",
+  "branch": "dev/v030-v031-fate-companions",
+  "counts": {
+    "hero": 72,
+    "pet": 36,
+    "effects": 42,
+    "structuralChecks": 532
+  },
+  "result": "catalog/selector structural assertions PASS in JS isolate",
+  "nodeQa": "prepared, not executed",
+  "runtimeIntegration": false,
+  "build": false,
+  "fullCI": false,
+  "limitations": [
+    "abstract source levels, not verified against actual enemies",
+    "candidate balance only",
+    "no gameplay effect or migration yet"
+  ]
+}
