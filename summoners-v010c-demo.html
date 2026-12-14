@@ -1581,7 +1581,7 @@ button.atlas-site{position:absolute;z-index:3;transform:translate(-50%,-50%);wid
 .world-region-direct .world-map-label svg{width:15px;height:15px;flex-shrink:0}
 .world-region-direct .world-region-main{min-height:44px}
 @media(max-width:350px){.world-region-direct .world-region-main>.world-map-label{padding:4px 5px;font-size:11px;gap:3px}.world-region-direct .world-map-label svg{width:13px;height:13px}}
-</style><style>.pulse-float,.pulse-farewell{position:fixed;z-index:24;pointer-events:none;user-select:none;text-align:center;overflow:hidden}
+</style><style>.pulse-float{position:fixed;z-index:24;pointer-events:none;user-select:none;text-align:center;overflow:hidden}
 .pulse-float{font:800 19px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff4d7;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:2.6px #160f14;text-shadow:0 2px 3px #10090d;animation:pulse-rise .72s ease-out both}
 .pulse-float.pulse-enemy{color:#ffa092}.pulse-float.pulse-skill{color:#c1ceff}.pulse-float.pulse-pet,.pulse-float.pulse-pet2{color:#ffd096}
 .pulse-float.pulse-heal{color:#9df2b3}.pulse-float.pulse-absorb,.pulse-float.pulse-shield{color:#91dfff;font-size:15px}
@@ -1591,9 +1591,6 @@ button.atlas-site{position:absolute;z-index:3;transform:translate(-50%,-50%);wid
 .pulse-cast{display:flex;align-items:center;gap:4px;padding:2px 3px;border-radius:5px;background:linear-gradient(90deg,#130e0de8,#171116bd);color:#fff1cf;font:600 11px/1.12 system-ui;white-space:normal;-webkit-text-stroke:0;animation-name:pulse-name}
 .pulse-cast b{flex:1;min-width:0;max-height:25px;overflow:hidden}
 .pulse-cast>*:first-child{width:24px!important;height:24px!important;flex:0 0 24px;object-fit:contain;border-radius:4px}
-.pulse-farewell{animation:pulse-out .33s ease-in both}.pulse-farewell img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.pulse-farewell .pulse-float{position:absolute;inset:auto 0 12%}
-@keyframes pulse-out{to{opacity:0;filter:saturate(.35)}}
 @keyframes pulse-name{0%,100%{opacity:0}12%,72%{opacity:1}}
 @keyframes pulse-rise{0%{opacity:0;translate:0 3px}14%,64%{opacity:1}100%{opacity:0;translate:0 -4px}}
 @keyframes pulse-crit{0%{opacity:.5;scale:.84}18%{scale:1.04}28%,65%{opacity:1;scale:1}100%{opacity:0;translate:0 -3px}}
@@ -6506,7 +6503,7 @@ function collectBattleVfx(){
  if(prior!==s?.fight||!vfxVisible())vfxClear();
  if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
   const final=events.filter(e=>e.fight===prior);
-  vfxFarewell(final);
+  vfxFinalHit(final);
  }
  vfxState=battleVisible()&&(vfxEnabled||soundOn)?s:null;
  if(vfxState)G.vfxObserve(s,true);
@@ -6594,19 +6591,21 @@ function pulseReact(el,kind,crit=false){
  vfxReactions.set(el,a);
  a.onfinish=()=>{if(vfxReactions.get(el)===a)vfxReactions.delete(el)};
 }
-function vfxFarewell(events){
+function vfxFinalHit(events){
  const old=vfxAnchor('enemy'),r=old?.getBoundingClientRect();
  if(!r||vfxMotion.matches||r.bottom<0||r.top>innerHeight)return;
- const node=old.cloneNode(true);
- node.removeAttribute('data-vfx');node.setAttribute('aria-hidden','true');node.className='pulse-farewell';
- Object.assign(node.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
  const final=events.findLast(e=>e.target==='enemy'&&e.amount);
  const label=final&&pulseText(final);
- if(label){const b=document.createElement('b');b.className='pulse-float '+label[1].split(' ').map(k=>'pulse-'+k).join(' ');b.textContent=label[0];node.append(b)}
+ if(!label)return;
+ // Keep the finishing damage number only. Never clone or fade the defeated enemy.
+ const node=document.createElement('span');
+ node.className='pulse-float '+label[1].split(' ').map(k=>'pulse-'+k).join(' ');
+ node.setAttribute('aria-hidden','true');node.textContent=label[0];
+ Object.assign(node.style,{left:r.left+'px',top:Math.max(r.top,r.bottom-r.height*.12-30)+'px',width:r.width+'px',animationDuration:'340ms'});
  document.body.append(node);
- const remove=()=>{node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
+ const remove=()=>{clearTimeout(timer);node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
+ const timer=setTimeout(remove,340);
  vfxNodes.set('end',{el:node,remove,side:'end'});
- setTimeout(remove,340);
 }
 function paintBattleVfx(events){
  document.body.classList.toggle('v019-active',vfxVisible());

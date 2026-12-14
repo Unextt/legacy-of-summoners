@@ -22,7 +22,7 @@ function collectBattleVfx(){
  if(prior!==s?.fight||!vfxVisible())vfxClear();
  if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
   const final=events.filter(e=>e.fight===prior);
-  vfxFarewell(final);
+  vfxFinalHit(final);
  }
  vfxState=battleVisible()&&(vfxEnabled||soundOn)?s:null;
  if(vfxState)G.vfxObserve(s,true);
@@ -110,19 +110,21 @@ function pulseReact(el,kind,crit=false){
  vfxReactions.set(el,a);
  a.onfinish=()=>{if(vfxReactions.get(el)===a)vfxReactions.delete(el)};
 }
-function vfxFarewell(events){
+function vfxFinalHit(events){
  const old=vfxAnchor('enemy'),r=old?.getBoundingClientRect();
  if(!r||vfxMotion.matches||r.bottom<0||r.top>innerHeight)return;
- const node=old.cloneNode(true);
- node.removeAttribute('data-vfx');node.setAttribute('aria-hidden','true');node.className='pulse-farewell';
- Object.assign(node.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
  const final=events.findLast(e=>e.target==='enemy'&&e.amount);
  const label=final&&pulseText(final);
- if(label){const b=document.createElement('b');b.className='pulse-float '+label[1].split(' ').map(k=>'pulse-'+k).join(' ');b.textContent=label[0];node.append(b)}
+ if(!label)return;
+ // Keep the finishing damage number only. Never clone or fade the defeated enemy.
+ const node=document.createElement('span');
+ node.className='pulse-float '+label[1].split(' ').map(k=>'pulse-'+k).join(' ');
+ node.setAttribute('aria-hidden','true');node.textContent=label[0];
+ Object.assign(node.style,{left:r.left+'px',top:Math.max(r.top,r.bottom-r.height*.12-30)+'px',width:r.width+'px',animationDuration:'340ms'});
  document.body.append(node);
- const remove=()=>{node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
+ const remove=()=>{clearTimeout(timer);node.remove();if(vfxNodes.get('end')?.el===node)vfxNodes.delete('end')};
+ const timer=setTimeout(remove,340);
  vfxNodes.set('end',{el:node,remove,side:'end'});
- setTimeout(remove,340);
 }
 function paintBattleVfx(events){
  document.body.classList.toggle('v019-active',vfxVisible());

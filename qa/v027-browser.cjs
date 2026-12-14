@@ -126,6 +126,17 @@ async function sample(b,l,width,old){
   await tap('arenaReplay:repeat');await tap('arenaReplay:skip');
   assert.deepEqual(await p.evaluate(()=>G.battleReport(s).last),result);
  }
+ // Regression: a lethal hit must immediately remove the defeated portrait.
+ await p.emulateMedia({reducedMotion:'no-preference'});
+ const death=await p.evaluate(x=>{
+  s=G.load(JSON.stringify(x));s.auto=false;s.combatAuto.enabled=false;tab='hunt';infoStack=[];vfxEnabled=true;
+  if(!G.start(s,'rat'))throw Error('death fixture');
+  s.fight.hp=1;render();
+  G.tick(s,()=>0,1);render();
+  const end=vfxNodes.get('end')?.el;
+  return {ended:!s.fight,clone:!!document.querySelector('.pulse-farewell'),final:!!end?.matches('.pulse-float')&&!end.querySelector('img')};
+ },profile(150,11));
+ assert.deepEqual(death,{ended:true,clone:false,final:true});
  await c.close();
 }
 (async()=>{
