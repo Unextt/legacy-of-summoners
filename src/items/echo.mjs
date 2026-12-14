@@ -248,7 +248,18 @@ const Echo = (() => {
   }
   const upgradeCosts=[4,12,28];
   function improvePet(s,id){const p=s.pets[id],rank=petQuality(s,id).rank;if(!safe(s)||!p||rank>=3||p.lv<[10,35,65][rank]||s.echo.essence<upgradeCosts[rank])return false;s.echo.essence-=upgradeCosts[rank];changeQuality(s,id,rank+1);return true;}
-  function nextCard(s,species){const a=s.echo.cards[species];if(!a)return 0;for(let i=2;i>=0;i--)if(a[i]){a[i]--;return i+1;}return 0;}
+  // Total card count includes all quality grades. Explicit selection must never silently consume a different card.
+  function cardCounts(s,species){
+    const a=s.echo.cards[species]||[0,0,0],total=s.cards[species]||0;
+    return [Math.max(0,total-a.reduce((sum,n)=>sum+n,0)),...a];
+  }
+  function nextCard(s,species,rank=undefined){
+    const counts=cardCounts(s,species);
+    if(rank===undefined)rank=counts.findLastIndex(n=>n>0); // legacy callers retain the old priority.
+    if(!Number.isInteger(rank)||rank<0||rank>3||!counts[rank])return -1;
+    if(rank)s.echo.cards[species][rank-1]--;
+    return rank;
+  }
   function cardDrop(s,species,forced=false){
     if(!species)return 0;
     const d=s.echo,quality=weighted(forced?[0,86,13,1]:[97.8,1.95,.23,.02],()=>random(s));
@@ -408,6 +419,6 @@ const Echo = (() => {
       if(s.fight!==f)return;
     }
   }
-  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,reward,meeting,applyMeeting,special,support,petTick};
+  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,reward,meeting,applyMeeting,special,support,petTick};
 })();
 export { Echo };

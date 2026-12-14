@@ -30,7 +30,7 @@ function sceneBackdrop(e){
 function compactCombat(){
   const f=s.fight,e=G.enemies.find(a=>a.id===f.id),second=G.Echo.secondaryPet(s),primary=s.activePet,interval=G.stats(s).interval,paused=battlePaused();
   const challenge=rift.rules(s);
-  const title=G.Echo.meetings[f.echoMeeting]?.name||(f.elite?'Редкий противник':f.tame?'Приручение':e.boss?'Босс':'Сражение');
+  const title=G.Echo.meetings[f.echoMeeting]?.name||(f.elite?'Редкий противник':f.tame?'Приручение · '+cardQualityNames[f.echoTameRank||0]:e.boss?'Босс':'Сражение');
   const kind=f.elite?'rare':e.boss?'boss':'normal',w=f.telegraph?'danger-alert':'';
   const enemyInterval=challenge?.interval??G.enemyRules[e.id][0];
   const timing=(left,total,cls)=>`<div class="battle-timing"><small>Атака ${G.ceilTime(Math.max(0,left))} с</small>${bar(total-Math.max(0,left),total,cls)}</div>`;

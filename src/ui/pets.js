@@ -136,7 +136,7 @@ function pets(){
  ${q.compare?'<small class="p24-prompt">Выберите второго питомца для сравнения</small>':''}
  <div class="p24-strip">${btn('‹','p24:page:-1',!q.page).replace('<button','<button aria-label="Назад по коллекции"')}<div>${list.slice(q.page*5,q.page*5+5).map(i=>{
  const x=s.pets[i],r=G.petRole(s,i),tag={active:'П',farm:'Ф',belt:'Б',reserve:''}[r];
- return `<button type="button" class="p24-mini ${id===i?'selected':''}" data-act="p24:pick:${i}" aria-label="${esc(G.petDef(s,i).name)} · ур. ${x.lv} · ${infoRoleNames[r]}">${petArt(G.petDef(s,i),'mini',species(i),x.stage)}<b>${tag} ${x.lv}</b></button>`;
+ return `<button type="button" class="p24-mini ${id===i?'selected':''}" data-act="p24:pick:${i}" aria-label="${esc(G.petDef(s,i).name)} · ур. ${x.lv} · ${infoRoleNames[r]} · ${G.Echo.quality[G.Echo.petQuality(s,i).rank]}">${petArt(G.petDef(s,i),'mini',species(i),x.stage)}${cardQualityBadge(G.Echo.petQuality(s,i).rank)}<b>${tag} ${x.lv}</b></button>`;
  }).join('')||'<small>Нет совпадений</small>'}</div>${btn('›','p24:page:1',q.page+1>=pages).replace('<button','<button aria-label="Вперёд по коллекции"')}</div>`;
  const b=infoUnity(s,id,'belt'),u=infoUnity(s,id,'active'),r=G.petRules[k];
  const stageReady=p.stage<3&&p.lv>=G.petEvolveLevel(p),canQuality=quality<3&&p.lv>=[10,35,65][quality]&&s.echo.essence>=G.Echo.upgradeCosts[quality];
