@@ -29,16 +29,23 @@ async function exercise(b,l,width){
  assert(await p.evaluate(()=>app.firstElementChild.getBoundingClientRect().top>=59&&nav.querySelector('button').getBoundingClientRect().bottom<=innerHeight-34));
  await insets.evaluate(el=>el.remove());
  const checks=await p.evaluate(()=>{
-  const counts={dialogs:0,views:0},problems=[];
+  const counts={dialogs:0,views:0},problems=[],styleAudit=[];
   function inspect(id){
    const box=el=>el.getBoundingClientRect();
    const sheet=app.querySelector('[role=dialog]');
    if(document.documentElement.scrollWidth>innerWidth||sheet&&box(sheet).right>innerWidth+1)problems.push(id);
+   let buttons=0,painted=0,technical=0,unexpected=[];
    for(const node of (sheet||app).querySelectorAll('button:not(.inv-backdrop),select')){
     const r=box(node);
     if(!r.width||node.closest('.atlas-viewport'))continue;
     if(r.left<-1||r.right>innerWidth+1)problems.push([id,node.dataset.act,r.x,r.right]);
+    if(node.tagName==='BUTTON'){
+     buttons++;const art=getComputedStyle(node).backgroundImage.includes('buttons.webp');if(art)painted++;
+     if(node.matches('.echo-items>button,.echo-slots>button,.echo-tabs>button,.p24-talents>button,.p24-roles>button,.p24-tools>button,.inv-filters>button,.era-tabs>button,.era-tools>button,.pulse-last')){technical++;if(art)unexpected.push(node.dataset.act||node.className);}
+    }
    }
+   styleAudit.push({id,buttons,painted,technical,unexpected});
+   if(unexpected.length)problems.push([id,'unexpected painted utility/item',unexpected]);
   }
   for(const k of ['hero','sources','belt','guide','sets','setCatalog','autoskills','worldmap','bestiary','favzones','guild','petbook','petcompare','worldchat','worldstories','worldrelations','worldmarket','worldrank','arena','eventlog','meter','bosssets','petkind/wolf','skill/bolt','trade/buy:potion','monster/rat','quest/'+Object.keys(G.quests)[0],'dungeon/'+Object.keys(G.dungeons)[0],'bosscard/'+Object.keys(G.bossCards)[0],'pet/'+s.activePet,...Object.keys(INFO_HELP).map(i=>'help/'+i)]){
    act('infoOpen:'+k);
@@ -59,9 +66,10 @@ async function exercise(b,l,width){
     act(a);inspect(a);counts.views++;
    }
   }
-  return {counts,problems};
+  return {counts,problems,styleAudit};
  });
- console.log('VIEW',width,JSON.stringify(checks));assert.deepEqual(checks.problems,[]);
+ fs.writeFileSync(out+'/style-audit.json',JSON.stringify(checks,null,2));
+ console.log('VIEW',width,JSON.stringify({counts:checks.counts,problems:checks.problems,styleAudited:checks.styleAudit.length}));assert.deepEqual(checks.problems,[]);
  await tap('tab:hunt');
  assert(await p.evaluate(()=>{
   const d=app.querySelector('.world-target .era-fold');
@@ -97,6 +105,9 @@ async function exercise(b,l,width){
  const echoItems=await skin('.echo-items button');assert(echoItems.every(x=>!x.painted),'echo item has command artwork');
  await shot('obsidian-echo');
  await tap('tab:pets');
+ // The earlier taming visit intentionally leaves its UI preference selected.
+ // Return via the real control, rather than reset the game or bypass navigation.
+ if(await p.locator('#ui21Taming').count())await tap('p24:tame');
  await tap('p24:pane:skills');
  await noPaint('.p24-roles button');
  await noPaint('.p24-talents button');
