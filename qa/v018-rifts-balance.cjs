@@ -31,7 +31,7 @@ function make(Game,lv,{path,spec},band,i) {
   const cards=Object.keys(Game.bossCards).filter(k=>Game.enemies.find(e=>e.id===k).lv<=lv);
   s.bossCards=band===0?[]:band===1?cards.slice(0,4):cards;
   if(s.bossCards.length)assert(Game.equipBossCard(s,s.bossCards[i%s.bossCards.length]));
-  for(const k of Object.keys(Game.skills))if(Game.canLearn(s,k))s.skill[k]=Math.min(5,2+band+(lv>=50?1:0));
+  for(const k of Object.keys(Game.skills))if(Game.canLearn(s,k))s.skill[k]=Math.min(Game.skills[k].legend?Game.skillRankCap(s,Game.skills[k]):5,2+band+(lv>=50?1:0));
   const skills=Object.keys(Game.skills).filter(k=>s.skill[k]&&Game.canLearn(s,k));
   const priority=['stun','ward','drain','spiritward','renewal',...skills.filter(k=>k.startsWith('sig_')),'bolt',...skills];
   s.farm.skills=[...new Set(priority)].filter(k=>skills.includes(k));
