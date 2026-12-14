@@ -1626,7 +1626,12 @@ button.atlas-site{position:absolute;z-index:3;transform:translate(-50%,-50%);wid
 .arena-battle .arena-impact[data-kind="pet"]{color:#ffd096}
 .arena-battle .arena-impact[data-kind="skill"]{color:#c1ceff}
 .arena-battle .pulse-duel{position:absolute;top:3px;right:2px;max-width:calc(100% - 4px);z-index:6;pointer-events:none;animation-duration:.78s;max-height:30px}
-.arena-battle .echo-portraits:has(.arena-pet) .pulse-duel{max-width:calc(100% - 48px)}
+.arena-battle .echo-portraits:has(.arena-pet) .pulse-duel{max-width:calc(100% - 69px)}
+.arena-battle .battle-enemy .pulse-duel{left:2px;right:auto}
+.arena-battle .pulse-duel b{white-space:normal;overflow-wrap:anywhere;line-height:12px}
+.arena-battle .battle-hero:has(.arena-pet) .arena-impact{left:70%}
+.arena-battle .battle-enemy:has(.arena-pet) .arena-impact{left:30%}
+@media(max-width:350px){.arena-battle .echo-portraits:has(.arena-pet) .pulse-duel b{display:none}}
 </style></head><body><span aria-hidden="true" class="world-layer" data-src="assets/r11art/menu.webp" data-align="0"></span><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 const enemies=[

@@ -1,8 +1,9 @@
 const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const BASE='e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
-const engine=process.argv[2]||'chromium',out='qa-output/v026/'+engine;fs.mkdirSync(out,{recursive:true});
+const pulse=process.argv.includes('--pulse'),previous=pulse?'V0.26.1':'V0.25.1',candidate=pulse?'V0.27 RC1':'V0.26.1',count=pulse?895:879;
+const BASE=pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+const engine=process.argv[2]||'chromium',out='qa-output/'+(pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
 function pass(text){console.log('PASS',text);checks.push(text)}
 const watch=p=>p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
@@ -30,14 +31,15 @@ async function update(p){
  });
 }
 async function upgrade(b,l){
- l.old=true;const c=await context(b,393,2);
+ l.old=true;
+ if(pulse)l.transform=(name,data)=>name==='ASSET-CREDITS.md'?get(BASE,name):data;const c=await context(b,393,2);
  await c.addInitScript(()=>{Date.now=()=>1796900000000;localStorage.setItem('summoners-world-fx-v023','off')});
  let p=await c.newPage();watch(p);await p.goto(l.url);await ready(p);
- assert.equal((await status(p)).version,'V0.25.1');
+ assert.equal((await status(p)).version,previous);
  await p.goto(l.url+GAME);
  const hero=stable.load(JSON.stringify(profile()));assert(hero);assert(stable.start(hero,'eternalking'));stable.tick(hero,seed(22),.5);
  await p.evaluate(({key,hero})=>{localStorage.setItem(key,JSON.stringify(hero))},{key,hero});
- pass('V0.25.1 installation + active battle');
+ pass(previous+' installation + active battle');
  l.old=false;
  for(const fault of ['cut','quota','bad']){
   const initialHits=l.hits;
@@ -49,23 +51,28 @@ async function upgrade(b,l){
   };
   const state=await update(p);assert.equal(state,'redundant',state);
   if(fault==='cut')assert(l.hits>initialHits);
-  assert.equal((await status(p)).version,'V0.25.1');
+  assert.equal((await status(p)).version,previous);
   assert.equal((await p.evaluate(()=>caches.keys())).length,1);
   pass('rejected '+fault+', old cache retained');
  }
  l.fail=null;l.transform=null;
- await l.cut();await p.reload();assert((await p.title()).includes('V0.25.1'));
+ await l.cut();await p.reload();assert((await p.title()).includes(previous));
  // Older normal-load behavior discards a manual fight. Prepare the upgrade from an active session.
  assert(await p.evaluate(hero=>{s=hero;return save()},hero));
  l.blocked=false;assert.equal(await update(p),'installed');
- assert.equal((await status(p)).version,'V0.25.1');assert.equal((await p.evaluate(()=>caches.keys())).length,2);
+ assert.equal((await status(p)).version,previous);assert.equal((await p.evaluate(()=>caches.keys())).length,2);
  pass('waiting worker, old session intact');
  await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
  await p.goto(l.url);await ready(p);
- const r=await status(p);assert.equal(r.version,'V0.26.1');assert.equal(r.count,879);assert(r.complete);
+ const r=await status(p);assert.equal(r.version,candidate);assert.equal(r.count,count);assert(r.complete);
  assert(await p.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
  await p.goto(l.url+GAME);await p.waitForFunction(()=>typeof s!=='undefined'&&s?.fight);
  assert(await p.evaluate(()=>s.fight.id==='eternalking'&&s.lv===150&&storeOk&&journal.backupOk));
+ if(pulse){
+  await p.evaluate(()=>{if(!soundOn)toggleSound()});
+  assert(await p.evaluate(async()=>{const clips=await Promise.all([...soundBank.values()]);return clips.length===16&&clips.every(x=>x?.duration>0)}));
+  pass('16 clips decoded offline');
+ }
  pass('cold offline update, probe rejected, live battle restored');
  await p.evaluate(()=>{
   s.fight=null;s.run=null;s.auto=false;tab='hunt';
@@ -82,11 +89,11 @@ async function upgrade(b,l){
  await p.evaluate(()=>{s.run=null;s.fight=null;s.auto=false;tab='hunt';worldPage='field';render();act('infoOpen:worldmap')});
  assert.equal(await p.locator('.atlas-pin').count(),14);await p.locator('.atlas-painted').evaluate(x=>x.decode());
  assert(await p.locator('.atlas-painted').evaluate(x=>x.naturalWidth===1060&&x.naturalHeight===1484));
- await p.screenshot({path:out+'/upgraded-offline-map.png'});pass('approved painted map available after actual V0.25.1 upgrade');
+ await p.screenshot({path:out+'/upgraded-offline-map.png'});pass('approved painted map available after actual '+previous+' upgrade');
  l.blocked=false;
  assert.equal(await p.evaluate(async name=>{const cache=await caches.open(name),url=new URL('assets/world-map/world-continent.webp',location.href).href;await cache.put(url,new Response('bad'));return (await cache.match(url)).text()},r.cache),'bad');
- const invalid=await status(p,'PWA_CACHE_VERIFY');assert.equal(invalid.count,878);
- const repaired=await status(p,'PWA_CACHE_REPAIR');assert.equal(repaired.count,879);assert(repaired.complete);
+ const invalid=await status(p,'PWA_CACHE_VERIFY');assert.equal(invalid.count,count-1);
+ const repaired=await status(p,'PWA_CACHE_REPAIR');assert.equal(repaired.count,count);assert(repaired.complete);
  pass('SHA-256 corruption detection and repair');
  await p.evaluate(()=>{localStorage.setItem(KEY,'{');s=null});await p.reload();
  assert(await p.evaluate(()=>!s&&localStorage.getItem(KEY)==='{'&&!!journal.candidate()));

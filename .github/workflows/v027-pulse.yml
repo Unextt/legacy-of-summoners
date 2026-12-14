@@ -1,0 +1,58 @@
+name: V027 Pulse qualification
+on:
+  push:
+    branches: [dev/v027-battle-pulse]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -eu
+          npm ci
+          git diff --check 7d913423a7f6c9bad84555fe4d8db418070ebf2b HEAD
+          npm run build
+          git diff --exit-code
+          npm run check
+          npm run catalog
+          npm run test:pulse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v027-isolated-pwa
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -eu
+          npm ci
+          npx playwright install --with-deps ${{ matrix.engine }}
+          node qa/v027-browser.cjs ${{ matrix.engine }}
+          node qa/v026-upgrade.cjs ${{ matrix.engine }} --pulse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v027-${{ matrix.engine }}
+          path: qa-output/v027/
+          retention-days: 7
