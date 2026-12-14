@@ -18,10 +18,12 @@ jobs:
           node-version: '24'
       - run: |
           npm ci
+          git diff --exit-code 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 HEAD -- src/core src/save src/data src/items src/characters src/skills src/arena src/loot src/pets src/quests src/crafting src/rifts src/chat src/offline src/economy src/dungeons src/combat src/world src/render
           git diff --check 872a7e23c5dfb5ff17d52434a9c53e6470a16a52 HEAD
           npm run build
           git diff --exit-code
           npm run check
+          node qa/v028-integrity.cjs
           npm run catalog
           node qa/v0271-inventory.mjs
           npm test
@@ -55,6 +57,9 @@ jobs:
         run: |
           python3 -m pip install Pillow -q
           python3 qa/v028-preview.py qa-output/v028/chromium/after
+      - name: Navigation, transactions and save round trip
+        if: always()
+        run: node qa/v028-touch.cjs ${{ matrix.engine }}
       - name: Battle and inventory
         if: always()
         run: node qa/v027-browser.cjs ${{ matrix.engine }}

@@ -1,5 +1,17 @@
 // Per-character view state. Never serialize navigation or write it into Game.
 const eraViews=new WeakMap();
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(!s||tab!=='shop'||!el.matches('select[data-stock]'))return;
+ const view=era();
+ view[el.dataset.stock]=el.value;
+ const state=catalogState.get(s);
+ if(state){state.marketBuy=0;state.equipment=0}
+ render();
+});
+function eraSelect(field,label,items){
+ return '<select aria-label="'+label+'" data-stock="'+field+'">'+Object.entries(items).map(([id,n])=>'<option value="'+esc(id)+'" '+((era()[field]||'all')===id?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
+}
 function era(){
  if(!eraViews.has(s))eraViews.set(s,{growth:'active',goods:'gear',market:'buy',more:'home',positions:new Map()});
  return eraViews.get(s);
@@ -12,6 +24,9 @@ function eraFold(id,title,content){
 }
 function eraAction(key,value){
  if(infoStack.length)return;
+ if(key==='gear'){
+  document.querySelector('.inv-bag')?.scrollIntoView({block:'start'});return;
+ }
  if(key==='bag'){
   inventoryPage='cards';act('tab:inventory');return;
  }
@@ -60,4 +75,8 @@ function eraAlerts(tab){
  if(tab==='shop')return s.marketIncome>0;
  if(tab==='skills')return !s.fight&&Object.keys(G.skills).some(k=>s.skill[k]<5&&s.jp>=20*(s.skill[k]+1)&&G.canLearn(s,k));
  return false;
+}
+function eraMenuArt(key){
+ const icons={'era:more:farm':'huntcall','era:more:save':'ward','era:more:history':'power','infoOpen:meter':'frenzy','era:more:display':'arcane','infoOpen:eventlog':'bond','infoOpen:guide':'renewal','era:more:about':'bolt'};
+ return skillArt(icons[key]);
 }

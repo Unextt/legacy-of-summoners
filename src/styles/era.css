@@ -107,3 +107,17 @@ body.art-entry #app .race-entry{background:linear-gradient(160deg,#102131bd,#0a1
  #app .inv-tabgrid:has(>:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
  #app .era-team{grid-template-columns:1fr 1fr}
 }
+#app .era-stock{gap:6px;margin:6px 0}
+#app .era-stock select{width:auto;max-width:52%;min-width:0;min-height:44px}
+#app .era-stock small{min-width:0}
+#app .era-menu-grid button{display:flex;align-items:center;text-align:left;gap:7px;padding-left:7px}
+#app .era-menu-grid button :is(img,svg,.art,.skill-sprite){width:27px;height:27px;flex:none;object-fit:contain}
+#app .inv-equipped .echo-entry{display:grid;grid-template-columns:2fr 1fr;align-items:stretch;gap:4px;padding:3px 0 0;background:none;box-shadow:none;border:0}
+#app .inv-equipped .echo-entry button{height:auto;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:2px;margin:0;font-size:12px}
+#app .inv-equipped .echo-slots{margin:0;gap:4px}
+#app .inv-equipped .echo-slots button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#app .inv-equipped .echo-slots button span{min-width:0;overflow-wrap:anywhere}
+#app .inv-bag{scroll-margin-top:calc(6px + env(safe-area-inset-top))}
+#app .ui21-equipment-heading{gap:4px}
+#app .ui21-equipment-heading button{min-height:44px;padding:4px;font-size:12px}
+@media(max-width:365px){#app .ui21-equipment-heading h2{font-size:15px}#app .ui21-equipment-heading h2 small{display:block}}

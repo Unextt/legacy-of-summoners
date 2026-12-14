@@ -1,0 +1,90 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {profile,host,launch,context,GAME}=require('./rebirth/lab.cjs');
+const engine=process.argv[2],errors=[];
+async function exercise(b,l,width){
+ const c=await context(b,width,1),p=await c.newPage(),out='qa-output/v028/'+engine+'/checks/'+width;
+ fs.mkdirSync(out,{recursive:true});
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ await p.addInitScript(()=>{
+  navigator.serviceWorker.register=()=>Promise.reject(Error('isolated UI'));
+  const timer=window.setInterval;
+  window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a);
+  Date.now=()=>1796900000000;
+ });
+ await p.goto(l.url+GAME);
+ const tap=async a=>{
+  const loc=p.locator(a.startsWith('.')?a:'[data-act="'+a+'"]').first();
+  await loc.tap({timeout:4500});
+ };
+ const shot=async n=>{if(width===393)await p.screenshot({path:out+'/'+n+'.png'})};
+ await p.evaluate(x=>{s=G.load(JSON.stringify(x));s.fight=null;s.run=null;s.auto=false;tab='hunt';save();render()},profile(150,11));
+ const checks=await p.evaluate(()=>{
+  const counts={dialogs:0,views:0},problems=[];
+  function inspect(id){
+   const box=el=>el.getBoundingClientRect();
+   const sheet=app.querySelector('[role=dialog]');
+   if(document.documentElement.scrollWidth>innerWidth||sheet&&box(sheet).right>innerWidth+1)problems.push(id);
+   for(const node of (sheet||app).querySelectorAll('button:not(.inv-backdrop),select')){
+    const r=box(node);
+    if(!r.width||node.closest('.atlas-viewport'))continue;
+    if(r.left<-1||r.right>innerWidth+1)problems.push([id,node.dataset.act,r.x,r.right]);
+   }
+  }
+  for(const k of ['hero','sources','belt','guide','sets','setCatalog','autoskills','worldmap','bestiary','favzones','guild','petbook','petcompare','worldchat','worldstories','worldrelations','worldmarket','worldrank','arena','eventlog','meter','bosssets','petkind/wolf','skill/bolt','trade/buy:potion','monster/rat','quest/'+Object.keys(G.quests)[0],'dungeon/'+Object.keys(G.dungeons)[0],'bosscard/'+Object.keys(G.bossCards)[0],'pet/'+s.activePet,...Object.keys(INFO_HELP).map(i=>'help/'+i)]){
+   act('infoOpen:'+k);
+   if(!app.querySelector('#info-title')||!nav.inert)throw Error('Missing '+k);
+   inspect(k);counts.dialogs++;act('infoClose');
+  }
+  for(const [t,list] of Object.entries({
+   hunt:['world:city','world:dungeon','world:boss','world:rifts','world:field'],
+   pets:['p24:pane:gear','p24:pane:enchant','p24:pane:growth','p24:pane:skills','p24:tame','p24:tame'],
+   skills:['era:growth:job','era:growth:passive','era:growth:cards','era:growth:active'],
+   shop:['era:goods:cards','era:goods:premium','era:goods:supply','era:goods:gear','shopPage:market','era:market:lots','era:market:sell','era:market:orders','era:market:buy','shopPage:warehouse','shopPage:village','shopPage:shop'],
+   settings:['era:more:save','era:more:home','era:more:display','era:more:home','era:more:about','era:more:home','era:more:farm','era:more:home','era:more:history','era:more:home'],
+   inventory:['invpage:cards','invpage:materials','invpage:rifts','invpage:echo','invpage:gear','forge:'+s.weapon,'forgeMode:stones','forgeMode:transfer','forgeMode:reforge','forgeMode:salvage','invForgeBack','invClose']
+  })){
+   act('tab:'+t);
+   for(const a of list){
+    if(!app.querySelector('[data-act="'+a+'"]'))throw Error('Missing '+a);
+    act(a);inspect(a);counts.views++;
+   }
+  }
+  return {counts,problems};
+ });
+ console.log('VIEW',width,JSON.stringify(checks));assert.deepEqual(checks.problems,[]);
+ await tap('tab:hunt');await tap('infoOpen:worldmap');assert.equal(await p.locator('.atlas-pin').count(),14);await shot('atlas');await tap('.info-close');
+ await tap('tab:skills');await tap('era:growth:job');await shot('job');await tap('era:growth:passive');await shot('passives');
+ await tap('tab:pets');await tap('p24:pane:growth');await shot('growth');await tap('p24:tame');await shot('tame');
+ await tap('era:bag');await tap('invpage:gear');
+ await tap('.inv-equipped [data-act^="forge:"]');await shot('forge');
+ await tap('invForgeBack');await shot('compare');await tap('.inv-sheet-head [data-act="invClose"]');
+ await tap('tab:shop');await tap('era:goods:supply');await tap('infoOpen:trade/buy:potion');
+ const g=await p.evaluate(()=>s.gold);
+ await tap('buy:potion');assert.equal(await p.evaluate(()=>s.gold),g-15);await tap('.info-close');
+ await tap('tab:settings');await tap('era:more:save');await shot('save');
+ assert(await p.locator('[data-act="reset"]').isHidden());
+ const [download]=await Promise.all([p.waitForEvent('download',{timeout:6000}),tap('export')]);
+ const raw=fs.readFileSync(await download.path()),state=JSON.parse(raw).payload;
+ assert.equal(state.gold,g-15);
+ await p.evaluate(()=>{s.gold=2;save()});
+ p.once('dialog',d=>d.accept());
+ await p.locator('#file').setInputFiles({name:'hero.json',mimeType:'application/json',buffer:raw});
+ await p.waitForFunction(n=>s.gold===n,g-15,{timeout:5000});
+ assert.deepEqual(await p.evaluate(()=>[s.lv,s.weapon,s.owned.length,s.jp]),[state.lv,state.weapon,state.owned.length,state.jp]);
+ console.log('PASS',width,'touch, trade and exported save restored');
+ await p.evaluate(()=>{
+  infoStack=[];tab='inventory';inventoryPage='gear';invReset();
+  const keys=Object.keys(G.gear).filter(k=>!G.gear[k].dropOnly);
+  for(let i=0;s.owned.length<G.ITEM_LIMIT&&i<200;i++)G.grantGear(s,keys[i%keys.length],()=>.123,true);
+  if(s.owned.length!==G.ITEM_LIMIT)throw Error('full bag');
+  render();
+ });
+ await tap('gearPage:next');await tap('.inv-bag-grid button');await shot('full-bag');
+ assert(await p.locator('.inv-compare').count()>0);await tap('.inv-sheet-head [data-act="invClose"]');
+ await tap('invBulk');assert(await p.locator('.inv-bulk-submit').count()>0);
+ console.log('PASS',width,'full bag, paging, comparison, bulk mode');
+ await c.close();
+}
+(async()=>{const l=await host(),b=await launch(engine);try{
+ for(const w of [393,320,430])await exercise(b,l,w);assert.deepEqual(errors,[]);
+}finally{await b.close();l.close()}})().catch(e=>{console.error(e);process.exitCode=1});
