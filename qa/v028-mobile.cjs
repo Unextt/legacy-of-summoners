@@ -1,7 +1,7 @@
 const {profile,host,launch,context,GAME,stats}=require('./rebirth/lab.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const engine=process.argv[2],targeted=process.argv[3]==='targeted';
-const base='872a7e23c5dfb5ff17d52434a9c53e6470a16a52';
+const base=process.env.QA_UPGRADE_BASE||'872a7e23c5dfb5ff17d52434a9c53e6470a16a52';
 const screens=['entry','hunt','city','dungeon','boss','rifts','inventory','cards','materials','skills','pets','shop','market','warehouse','village','settings','worldchat','arena','worldrank','worldmarket'];
 async function sample(b,l,width,old,level){
  l.old=old;

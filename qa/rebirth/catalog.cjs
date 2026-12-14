@@ -5,7 +5,10 @@ const files=new Set(JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTR
 const asset=p=>assert(files.has(p)&&fs.existsSync(p),String(p));
 const seen=new Set(),counts={};
 for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests','specs','paths','tradeGoods','bossCards','guildContracts','Echo','Rifts']){
- assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
+ if(name==='skills'){
+  assert.deepEqual(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend)),stable.skills);
+  assert.equal(Object.keys(G.skills).filter(k=>G.skills[k].legend).length,45);
+ }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }
 for(const e of G.enemies){assert(!seen.has(e.id)&&G.zones[e.zone]&&e.hp>0&&e.lv<=150&&e.lv>0&&G.enemyRules[e.id]);seen.add(e.id);if(e.pet)assert(G.pets[e.pet]);asset(A.enemy(e))}
@@ -22,14 +25,15 @@ for(const id of keys(G.pets)){
  for(const n of [1,2,3]){asset(A.pet(id,n));asset(A.petIcon(id,n))}
  asset(A.petCard(id));asset(A.petBookCard(id));
 }
-for(const id of keys(G.skills))asset(A.skill(id));
+for(const id of keys(G.skills))if(!G.skills[id].legend)asset(A.skill(id));
+for(const n of [1,2,3])asset('assets/legend/atlas-'+n+'.webp');
 for(const id of keys(G.gear))asset(A.gear(G,id==='rift_watch_belt'?'celestial_belt':id));
 for(const v of Object.values(G.Echo.catalog))asset(A.echo(({riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'})[v.id]||v.id,v.slot));
 for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(id)));
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
 // The read-only portal recognizes a numeric release and a separate subtitle.
 const launcher=fs.readFileSync('index.html','utf8');
-assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.28','Новая эра']);
+assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.29','Путь легенды']);
 const page=fs.readFileSync(GAME,'utf8');
 assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,WorldChat,WorldEconomy,'));
-assert(launcher.includes('V0.28 RC1')&&page.includes('V0.28 RC1'));
+assert(launcher.includes('V0.29 RC1')&&page.includes('V0.29 RC1'));

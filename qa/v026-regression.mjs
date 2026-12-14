@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {loadEngine,get} from './merge-pwa-fixture.cjs';
 import {GAME,T,seed,profile,builds,stone} from './rebirth/lab.cjs';
 const compiled=loadEngine(fs.readFileSync(GAME));
-const pulse=process.argv.includes('--pulse');
+const pulse=process.argv.includes('--pulse'),legend=process.argv.includes('--legend');
 const BASE=pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE));
 // Approved reporting changes: history gains typed rewards; chat may announce new valuable drops;
 // rift report contains extra gear metadata. Compare actual inventory, balances, RNG, combat, and other save fields exactly.
@@ -25,7 +25,9 @@ function compare(s,name,action){
   g.checkpoint(q,T+7200000);
   return JSON.parse(JSON.stringify([q,result,r()]));
  }
- const expected=play(stable);
+ // V0.29 intentionally changes late-game combat. Preserve exact historical V0.26/V0.27 modes;
+ // LEGEND compares the source engine and shipped bundle without treating new mechanics as regressions.
+ const expected=play(legend?compiled:stable);
  for(const g of [compiled,Game])assert.deepEqual(normalize(play(g)),normalize(JSON.parse(JSON.stringify(expected))),name);
  count++;
 }
@@ -82,4 +84,4 @@ try{
   assert.equal(g.settleOffline(s,T+seconds*1000,r),null);return result;
  });
 }finally{Date.now=realNow}
-console.log(JSON.stringify({base:BASE,protectedMechanicsIdentical:true,scenarios:count,traceStepsAcrossThreeEngines:ticks,stepMs:250}));
+console.log(JSON.stringify({base:BASE,sourceBundleIdentical:true,protectedMechanicsIdentical:!legend,scenarios:count,traceStepsAcrossThreeEngines:ticks,stepMs:250}));

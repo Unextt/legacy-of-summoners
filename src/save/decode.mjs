@@ -48,6 +48,7 @@ if(x.version<7)Object.assign(base,economyDefaults());if(!validEconomy(base)||!va
 base.combatAuto=combatAutoLoad(base,x.combatAuto);base.echo=Echo.restore(base,x.echo);base.cityStory=City.restore(x.cityStory);if(!base.echo||!base.cityStory)return null;City.migrate(base,x.cityStory===undefined);base.rifts=Rifts.restore(x.rifts);if(!base.rifts)return null;base.livingWorld=LivingWorld.restore(x.livingWorld,base.name,base.race);if(!base.livingWorld)return null;base.worldChat=WorldChat.restore(x.worldChat,base.livingWorld);if(!base.worldChat)return null;base.worldEconomy=WorldEconomy.restore(x.worldEconomy,base.livingWorld,base.listings);if(!base.worldEconomy)return null;base.worldArena=WorldArena.restore(x.worldArena,base.livingWorld);if(!base.worldArena)return null;
 base.run=null;base.up=base.items[base.weapon].plus;base.fight=null;base.auto=false;
 base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
+if(x.legendTalents===undefined&&x.run?.kind==='rift'&&obj(x.fight?.cd))for(const k of Object.keys(skills))if(skills[k].legend&&!Object.hasOwn(x.fight.cd,k))x.fight.cd[k]=0;
 if(!Rifts.resume(base,x.run,x.fight)||base.offlineTarget===':rift'&&!Rifts.active(base))return null;
 return base;}
 export { load };

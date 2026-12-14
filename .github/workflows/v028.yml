@@ -1,7 +1,7 @@
 name: New Era QA
 on:
   push:
-    branches: [dev/v028-new-era-ui, dev/v0281-obsidian, dev/v0282-ui-polish]
+    branches: [dev/v028-new-era-ui, dev/v0281-obsidian, dev/v0282-ui-polish, dev/v029-path-of-legend]
     paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md', 'qa/v028-results.json']
 permissions:
   contents: read
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.event.head_commit.message, '[FULL]') }}
 env:
   QA_BOTH_BROWSERS: ${{ github.ref_name == 'dev/v0282-ui-polish' && '1' || '0' }}
-  QA_UPGRADE_BASE: ${{ github.ref_name == 'dev/v0282-ui-polish' && '07056d6f9877d56b1f00187a13af3fce94afd675' || '' }}
+  QA_UPGRADE_BASE: ${{ github.ref_name == 'dev/v029-path-of-legend' && '904c1110d9e531301195b8d48338506151e81a2a' || github.ref_name == 'dev/v0282-ui-polish' && '07056d6f9877d56b1f00187a13af3fce94afd675' || '' }}
   LEVEL: ${{ startsWith(github.event.head_commit.message, '[FULL]') && 'FULL' || startsWith(github.event.head_commit.message, '[FAST]') && 'FAST' || 'TARGETED' }}
 jobs:
   fast:
@@ -36,6 +36,7 @@ jobs:
         run: |
           from=872a7e23c5dfb5ff17d52434a9c53e6470a16a52
           if [ "$GITHUB_REF_NAME" = dev/v0282-ui-polish ]; then from=07056d6f9877d56b1f00187a13af3fce94afd675; fi
+          if [ "$GITHUB_REF_NAME" = dev/v029-path-of-legend ]; then from=904c1110d9e531301195b8d48338506151e81a2a; fi
           if [ "$LEVEL" = TARGETED ]; then
             candidates=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/v028.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=30" --jq '.workflow_runs[] | select(.name=="New Era QA") | select(.head_commit.message | startswith("[FAST]") | not) | .head_sha') || candidates=""
             for sha in $candidates; do

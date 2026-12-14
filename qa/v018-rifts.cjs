@@ -47,7 +47,7 @@ assert.equal(manifest.start_url,'./index.html');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
 assert.equal(manifest.orientation,'portrait');
-assert.equal(manifest.short_name,'Призыватели V0.28 RC1');
+assert.equal(manifest.short_name,'Призыватели V0.29 RC1');
 for(const icon of manifest.icons)assert(available.has(icon.src));
 
 const riftArt=[...Array.from({length:6},(_,i)=>'assets/collection-frames/item-'+(i+1)+'.webp'),
@@ -57,7 +57,9 @@ for(const path of riftArt)assert(available.has(path)&&fs.statSync(path).size>0,p
 for(const [i,build] of builds.entries()){
  const from=make(A,150,build,i%3,i),a=A.load(JSON.stringify(from)),b=load(from);
  assert(a&&b);
- assert.deepEqual(protectedState(require('./rebirth/legacy.cjs')(a)),protectedState(b),build.spec);
+ const expected=protectedState(require('./rebirth/legacy.cjs')(a));
+ for(const [k,d] of Object.entries(G.skills))if(d.legend){expected.skill[k]=0;expected.skillCards[k]=[0,0,0,0,0];}
+ assert.deepEqual(protectedState(b),expected,build.spec);
  assert.deepEqual(plain(b.rifts),plain(R.blank()));
  assert.deepEqual(plain(load(b)),plain(b));
 }
