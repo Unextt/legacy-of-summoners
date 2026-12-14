@@ -15,3 +15,10 @@ assert.equal(fs.readFileSync('sw.js','utf8').match(/const VERSION = "([^"]+)";/)
 assert.deepEqual(JSON.parse(fs.readFileSync('src/order.json','utf8')).rules,JSON.parse(get(base,'src/order.json').toString()).rules);
 assert(kernel(get(base))===current,'Game has changed');
 console.log('PASS identical kernel',Buffer.byteLength(current),crypto.createHash('sha256').update(current).digest('hex'));
+// Mirror the legacy chat suite's timing guard early, before starting long jobs.
+function clock(source){
+ const a=source.indexOf('/* Read-only visual clock');
+ const b=source.indexOf('function render(){',a);
+ assert(a>=0&&b>a);return source.slice(a,b);
+}
+assert(clock(page)===clock(get(base).toString()),'Read-only visual clock boundary changed');

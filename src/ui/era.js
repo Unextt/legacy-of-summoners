@@ -80,3 +80,16 @@ function eraMenuArt(key){
  const icons={'era:more:farm':'huntcall','era:more:save':'ward','era:more:history':'sig_ranger','infoOpen:meter':'frenzy','era:more:display':'arcane','infoOpen:eventlog':'bond','infoOpen:guide':'renewal','era:more:about':'bolt'};
  return skillArt(icons[key]);
 }
+
+// Skip only repeat paints of unchanged, non-modal screens. Keep the existing
+// reconciliation for changed markup, inventory dialogs, combat and failed art.
+let idlePaint=null;
+function paintScreen(html){
+ const eligible=!s.fight&&!s.run&&!infoStack.length&&!message&&!invSelected&&
+  (tab==='inventory'&&inventoryPage==='gear'||tab==='hunt'&&worldPage==='field');
+ if(eligible&&idlePaint?.state===s&&idlePaint.html===html&&idlePaint.failures===failedArt.size)return;
+ idlePaint=null;
+ updateMarkup(app,html);
+ if(tab==='inventory')centerGearIcons();
+ if(eligible)idlePaint={state:s,html,failures:failedArt.size};
+}
