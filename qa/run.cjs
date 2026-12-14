@@ -66,7 +66,8 @@ function browser(id){
  if(t.touch)node('qa/v028-touch.cjs',id);
  if(t.battle)node('qa/v027-browser.cjs',id);
  if(t.visual)node('qa/v029-mobile.cjs',id);
- if(t.upgrade)node('qa/v026-upgrade.cjs',id,'--legend');
+ // Separate fault origins prevent stale queued Chromium updates from leaking across injections.
+ if(t.upgrade)node('qa/v026-upgrade.cjs',id,'--legend',...(id==='chromium'?['--isolated-faults']:[]));
 }
 try{
  console.log('QA plan',JSON.stringify(t));
