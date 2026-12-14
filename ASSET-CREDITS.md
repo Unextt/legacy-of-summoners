@@ -22,3 +22,12 @@ Original AI-generated artwork for Legacy of Summoners (ChatGPT image generation,
 
 ## V0.24.3 UI.LEVEL.1
 Оригинальные AI-изображения 150 уровней, предоставленные владельцем проекта. Атлас 121–150 заменён утверждённой генерацией с альфа-каналом, гербы выделены по связным областям и уложены в ячейки 96×96. Пять WebP в assets/hero-levels/. Источники сохранены в переписке проекта.
+
+## Pulse audio — V0.27
+
+The 16 mono WAV clips under assets/pulse/ are original procedurally rendered
+audio, released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+No samples, recordings, pre-existing music or external sound libraries are used.
+Rebuild with python3 tools/pulse_audio.py (NumPy and SciPy). The source combines
+shaped noise, resonant partials, short impacts and convolution tails. Game playback
+uses local 24 kHz PCM buffers, with no runtime synthesis or internet dependency.

@@ -46,6 +46,94 @@ function itemArt(action){const [k,v,w]=action.split(':');if(k==='buy'&&Object.ha
 // Convert only text nodes in newly rendered templates, never attributes or input values.
 const SYMBOL_PATTERN=/[☀☠⚔⚙⚠⚡✓✦✨❄🌌🌑🌕🌙🌲🌳🌿🎒🏰🐀🐈🐉🐗🐺🐾👁👑👻💀🔒🔥🔮🗿🛡🦂🦅🦇🦉🦏🧙🧚🧪🪙◆◈]\ufe0f?/gu;
 function decorate(t){const walker=document.createTreeWalker(t.content,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const n of nodes){if(!n.parentElement||n.parentElement.closest('input,textarea,script,style,h1,.inv-flag,.world-status'))continue;const value=n.nodeValue;SYMBOL_PATTERN.lastIndex=0;if(!SYMBOL_PATTERN.test(value))continue;SYMBOL_PATTERN.lastIndex=0;const tmp=document.createElement('template');let pos=0;for(const m of value.matchAll(SYMBOL_PATTERN)){tmp.content.append(document.createTextNode(value.slice(pos,m.index)));const a=document.createElement('template');a.innerHTML=({'🪙':'gold','◆':'crystal','◈':'souls','🧪':'potions'})[m[0]]?resourceArt(({'🪙':'gold','◆':'crystal','◈':'souls','🧪':'potions'})[m[0]],'mini'):symbolArt(m[0],undefined,n.parentElement.classList.contains('big')?'portrait':'mini');tmp.content.append(a.content);pos=m.index+m[0].length;}tmp.content.append(document.createTextNode(value.slice(pos)));n.replaceWith(tmp.content);}}
-let soundOn=false;try{soundOn=localStorage.getItem('summoners-art-sound-v0131')==='1'}catch{}let audioCtx=null;
-function sound(kind){if(!soundOn||document.hidden)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{});if(audioCtx.state==='closed')return;const notes=({click:[330],cast:[440,660],win:[392,523,659],loss:[220,165],buy:[523,784],start:[220,330]}[kind]||[330]);const now=audioCtx.currentTime;notes.forEach((hz,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=now+i*.065;o.type=kind==='loss'?'triangle':'sine';o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.15);});}catch{}}
-function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('summoners-art-sound-v0131',soundOn?'1':'0')}catch{}if(soundOn)sound('buy');render();}
+let soundOn=false,soundVolume=45,audioCtx=null,soundMaster=null,soundEpoch=0;
+try{
+ soundOn=localStorage.getItem('summoners-art-sound-v0131')==='1';
+ const value=localStorage.getItem('summoners-pulse-volume');
+ if(value!==null&&Number.isFinite(+value))soundVolume=Math.min(100,Math.max(0,+value));
+}catch{}
+const pulseClips='blade heavy quick bow arcane dark crit heal shield block pet warn win loss loot click'.split(' ');
+const soundBank=new Map(),voices=new Map(),lastClip=new Map();
+let nextImpact=0;
+function soundStop(){
+ soundEpoch++;
+ for(const node of voices.keys())node.stop();
+ voices.clear();
+ lastClip.clear();nextImpact=0;
+}
+function soundUnlock(){
+ if(!soundOn||document.hidden)return;
+ try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{});
+  if(!soundMaster){
+   soundMaster=audioCtx.createGain();soundMaster.connect(audioCtx.destination);
+   soundMaster.gain.value=soundVolume/100;
+  }
+  for(const name of pulseClips)if(!soundBank.has(name)){
+   const pending=fetch('assets/pulse/'+name+'.wav').then(r=>r.arrayBuffer()).then(b=>audioCtx.decodeAudioData(b)).catch(()=>{soundBank.delete(name);return null});
+   soundBank.set(name,pending);
+  }
+ }catch{}
+}
+async function sound(name,priority=1,auto=false){
+ if(!soundOn||document.hidden||!soundVolume||!soundBank.has(name))return;
+ const epoch=soundEpoch,buffer=await soundBank.get(name);
+ if(!buffer||epoch!==soundEpoch||audioCtx.state!=='running')return;
+ const now=performance.now();
+ if(now<(lastClip.get(name)||0)||priority<4&&now<nextImpact)return;
+ if(voices.size>=3){
+  const [victim,rank]=[...voices].sort((a,b)=>a[1]-b[1])[0];
+  if(priority<=rank)return;
+  victim.stop();voices.delete(victim);
+ }
+ lastClip.set(name,now+(auto&&name==='win'?8000:name==='click'?70:auto?520:160));
+ nextImpact=now+(name==='click'?60:auto?335:135);
+ const node=audioCtx.createBufferSource(),gain=audioCtx.createGain();
+ node.buffer=buffer;
+ gain.gain.value=(name==='click'?.22:auto&&priority<4?.32:.56);
+ node.connect(gain);gain.connect(soundMaster);
+ voices.set(node,priority);
+ node.onended=()=>{voices.delete(node);node.disconnect();gain.disconnect()};
+ node.start();
+}
+function pulseSound(events,auto){
+ if(!soundOn||document.hidden)return;
+ let cue=null,rank=0;
+ for(const e of events){
+  let name=null,p=1;
+  if(e.type==='bossWarn'){name='warn';p=6}
+  else if(e.type==='bossInterrupt'){name='block';p=5}
+  else if(e.type==='absorb'){name='block';p=2}
+  else if(e.type==='heal'||e.type==='shield'){name=e.type;p=3}
+  else if(e.type==='bossImpact'){name='heavy';p=4}
+  else if(e.type==='hit'){
+   if(e.crit){name='crit';p=4}
+   else if(e.source.startsWith('pet'))name='pet';
+   else if(e.source==='enemy')name=e.magic?'arcane':'heavy';
+   else if(e.magic)name=s.race==='shadow'||['drain','curse','calamity'].includes(e.skillId)?'dark':'arcane';
+   else name=s.spec==='ranger'?'bow':s.spec==='assassin'?'quick':['guardian','ravager'].includes(s.spec)?'heavy':'blade';
+  }else if(e.type==='skill')name=e.source.startsWith('pet')?'pet':'arcane';
+  if(name&&p>rank){rank=p;cue=name}
+ }
+ if(cue)sound(cue,rank,auto);
+}
+function toggleSound(){
+ soundOn=!soundOn;
+ try{localStorage.setItem('summoners-art-sound-v0131',soundOn?'1':'0')}catch{}
+ if(soundOn){soundUnlock();sound('shield')}else soundStop();
+ render();
+}
+for(const type of ['pointerdown','touchend','keydown','click'])document.addEventListener(type,soundUnlock,{capture:true,passive:true});
+document.addEventListener('input',e=>{
+ if(e.target.id!=='battle-volume')return;
+ soundVolume=Number(e.target.value);
+ if(soundMaster)soundMaster.gain.value=soundVolume/100;
+ if(!soundVolume)soundStop();
+ try{localStorage.setItem('summoners-pulse-volume',String(soundVolume))}catch{}
+});
+function pauseAudio(){
+ soundStop();if(audioCtx?.state==='running')audioCtx.suspend().catch(()=>{});
+}
+window.addEventListener('pagehide',pauseAudio);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio();else if(audioCtx)soundUnlock()});

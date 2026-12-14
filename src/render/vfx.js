@@ -13,6 +13,11 @@ function vfxClear(){
 function collectBattleVfx(){
  const prior=vfxFight;
  const events=vfxState===s&&s?G.vfxDrain(s):[];
+ if(events.length&&!document.hidden&&tab==='hunt'){
+  const ended=events.findLast(e=>e.type==='result');
+  if(ended)sound(ended.clip,5,ended.auto);
+  else pulseSound(events,!!s.auto);
+ }
  if(vfxState!==s&&vfxState)G.vfxObserve(vfxState,false);
  if(prior!==s?.fight||!vfxVisible())vfxClear();
  if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
