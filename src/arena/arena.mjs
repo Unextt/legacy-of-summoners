@@ -53,7 +53,7 @@ const WorldArena=(()=>{
  // Read shared PvE skill previews and progression; project only into isolated arena state.
  function skillProfile(z,k){
   const d=skillPreview(z,k);if(!d)return null;const v=l=>Number(d.rows.find(r=>r.label===l)?.value)||0,hit=d.rows.find(r=>r.label.includes('урон до защиты и крита')),a=skills[k];
-  if(['bond','huntcall','spiritward','sig_dragonmaster','sig_wardenpet','sig_soulbinder','pack'].includes(k)&&!z.activePet)return null;
+  if((a.needsPet||['bond','huntcall','spiritward','sig_dragonmaster','sig_wardenpet','sig_soulbinder','pack'].includes(k))&&!z.activePet)return null;
   const heal=v('Лечение до'),shield=v('Новый усиленный щит')||v('Щит до'),bleed=v('Урон кровотечения за тик'),poison=v('Урон яда за тик'),burn=v('Горение за тик'),weak=v('Снижение урона врага'),stun=v('Оглушение обычной цели')||v('Оглушение'),bond=v('Усиление атак питомца');
   if(!(hit||heal||shield||bleed||poison||burn||weak||stun||bond))return null;
   return {key:k,name:racialSkill(z,k).name,damage:hit?.value||0,magic:hit?.label.startsWith('Магический')||false,heal,shield,shieldTime:v('Длительность щита')||v('Длительность нового, более сильного щита')||6,bleed,poison,burn,weak,stun,bond,duration:v('Длительность')||8,drain:v('Лечение от фактического урона')||v('Лечение от рассчитанного урона (до ограничения HP цели)')||v('Лечение от нанесённого урона'),refund:v('Возврат MP (не выше 50% расхода)')||v('Возврат MP'),slow:v('Замедление обычной цели'),haste:v('Прибавка к бонусу скорости атаки (до общего лимита)'),mark:v('Следующая обычная атака врага: снижение'),cost:d.mp,cd:Math.max(1,Math.ceil(d.cd)),cast:d.cast||0,pet:a.effect==='petstrike'||k==='huntcall'};

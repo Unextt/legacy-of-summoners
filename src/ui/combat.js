@@ -35,7 +35,7 @@ function worldField(){const es=worldEnemies(s.zone),e=es.find(a=>a.id===enemySel
 
 function regionPicker(city=false){return worldRegionPicker(city);}
 /* R12.6 compact battle bar */
-function battleSkillButton(k,a){a=G.racialSkill(s,k);const f=s.fight,auto=s.combatAuto.skills.includes(k),off=battlePaused()||!G.canLearn(s,k)||!G.ready(f,k)||s.mp<G.skillMp(s,k)||((['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!active()),cd=f.cd[k]>0?G.ceilTime(f.cd[k]):0,mp=G.skillMp(s,k);return '<button type="button" class="battle-skill '+(auto&&s.combatAuto.enabled?'battle-auto-selected':'')+'" data-act="cast:'+k+'" '+(cd?'data-cd style="--cooldown:'+Math.max(0,Math.min(1,f.cd[k]/Math.max(a.cd,0.01)))+'turn"':'')+' aria-label="'+esc(a.name+' · '+(cd?'откат '+cd+' с':mp+' MP')+(auto?' · выбрано авто':''))+'" title="'+esc(a.name)+'" '+(off?'disabled':'')+'>'+skillArt(k)+(cd?'<span class="battle-cd">'+cd+'</span>':'')+'<span class="battle-mp">'+mp+' MP</span>'+(auto?'<span class="battle-auto-dot">А</span>':'')+'</button>';}
+function battleSkillButton(k,a){a=G.racialSkill(s,k);const f=s.fight,auto=s.combatAuto.skills.includes(k),off=battlePaused()||!G.canLearn(s,k)||!G.ready(f,k)||s.mp<G.skillMp(s,k)||((a.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!active()),cd=f.cd[k]>0?G.ceilTime(f.cd[k]):0,mp=G.skillMp(s,k);return '<button type="button" class="battle-skill '+(auto&&s.combatAuto.enabled?'battle-auto-selected':'')+'" data-act="cast:'+k+'" '+(cd?'data-cd style="--cooldown:'+Math.max(0,Math.min(1,f.cd[k]/Math.max(a.cd,0.01)))+'turn"':'')+' aria-label="'+esc(a.name+' · '+(cd?'откат '+cd+' с':mp+' MP')+(auto?' · выбрано авто':''))+'" title="'+esc(a.name)+'" '+(off?'disabled':'')+'>'+skillArt(k)+(cd?'<span class="battle-cd">'+cd+'</span>':'')+'<span class="battle-mp">'+mp+' MP</span>'+(auto?'<span class="battle-auto-dot">А</span>':'')+'</button>';}
 const pulseProfiles={farm:'Фарм',boss:'Боссы',survival:'Выживание',pvp:'PvP'};
 function autoSkillView(){
  const a=s.combatAuto,active=a.active||'farm';
@@ -45,7 +45,7 @@ function autoSkillView(){
  const rows=[...chosen,...keys.filter(k=>!chosen.includes(k))].map(k=>{
   const i=chosen.indexOf(k),skill=G.racialSkill(s,k);
   const move=(dir,symbol,disabled)=>'<button data-act="combatAuto:'+dir+':'+k+'" aria-label="'+esc(skill.name)+(dir==='up'?' выше':' ниже')+'" '+(disabled?'disabled':'')+'>'+symbol+'</button>';
-  const pet=['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(skill.effect);
+  const pet=skill.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(skill.effect);
   return '<div class="pulse-option">'+btn(skillArt(k)+'<span>'+esc(skill.name)+'<small>'+(pet&&!s.activePet?'Нужен питомец':G.skillMp(s,k)+' MP · '+skill.cd+' с')+'</small></span>','infoOpen:skill/'+k,false,'pulse-option-name')+
    (i>=0?move('up','↑',i===0)+move('down','↓',i===chosen.length-1):'')+
    btn(i<0?'+':'✓ '+(i+1),'combatAuto:'+k,false,i<0?'':'selected')+'</div>';

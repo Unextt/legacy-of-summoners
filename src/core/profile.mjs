@@ -2,7 +2,7 @@ import { extraStoneDefaults, pets, MAX_LEVEL, zones, enemies } from '../data/cat
 import { stoneBonus } from '../items/stones.mjs';
 import { blankItem } from '../data/equipment.mjs';
 import { cardRank, namedBonus } from '../items/gear.mjs';
-import { races, skills } from '../data/skills.mjs';
+import { races, skills, skillMaxRank, legendSkillScale } from '../data/skills.mjs';
 import { racialSkill, growthEffects, growthOwnHeal, raceSlots } from '../skills/racial.mjs';
 import { offensivePet } from '../characters/jobs.mjs';
 import { petAttack } from '../pets/companions.mjs';
@@ -53,11 +53,15 @@ function encounterAccept(s){const a=s.encounterMeta.pending;if(!a||s.fight||s.ru
 /* Read-only projections of existing resolve() formulas, without RNG or target defence. */
 
 function skillPreview(s,k,rank=s.skill[k],card=cardRank(s,k)){
- const a=racialSkill(s,k);if(!a||!Number.isInteger(rank)||rank<1||rank>5||!Number.isInteger(card)||card<0||card>5)return null;
+ const a=racialSkill(s,k);if(!a||!Number.isInteger(rank)||rank<1||rank>skillMaxRank(a)||!Number.isInteger(card)||card<0||card>5)return null;
  const z={...s,fight:null},r=rank+card*.25,H=maxHp(z),M=maxMp(z),A=attack(z),e=growthEffects(z),off=offensivePet(z),kind=z.race;
  const out={mp:Math.max(1,a.mp-card),cd:a.cd,cast:castTime(z,k),rows:[]},add=(label,value,unit='')=>out.rows.push({label,value,unit});
  const dmg=(raw,magic)=>add(magic?'Магический урон до защиты и крита':'Физический урон до защиты и крита',raw*(1+Math.min(8,e.directPower)/100)+(magic?namedBonus(z,'magic')+stoneBonus(z,'magic'):0));
  const heal=n=>add('Лечение до',Math.ceil(growthOwnHeal(z,n)),' HP'),shield=n=>add('Щит до',Math.ceil(n),' HP'),sec=(l,n)=>add(l,n,' с');
+ if(a.legend){const scale=legendSkillScale(rank,card),ops=a.legend,hasPet=z.pets[z.activePet],physical=ops.filter(o=>o[0]==='strike').reduce((n,o)=>n+A*o[1],0),magic=ops.filter(o=>o[0]==='magic').reduce((n,o)=>n+A*o[1],0),pet=ops.filter(o=>['pet','pair'].includes(o[0])).reduce((n,o)=>n+(hasPet?petAttack(z,z.activePet)*petPower(z)*o[1]:0)+(o[0]==='pair'&&Echo.secondaryPet(z)?petAttack(z,Echo.secondaryPet(z))*petPower(z)*o[1]*.6:0),0);
+ if(magic)dmg(magic*scale,true);if(physical)dmg(physical*scale,false);if(pet)add('Физический урон до защиты и крита',pet*scale);if(a.needsPet&&!hasPet)add('Требуется призванный питомец',null);
+ for(const [op,v,t] of ops)switch(op){case 'heal':heal(H*v*scale);break;case 'shield':shield(H*v*scale);sec('Длительность щита',6);break;case 'mana':add('Возврат MP',Math.ceil(M*v*scale),' MP');break;case 'weak':add('Снижение урона врага',28,'%');sec('Длительность',v);break;case 'slow':add('Замедление обычной цели',10,'%');sec('Длительность',v);break;case 'burn':add('Горение за тик',Math.ceil(A*v*scale),' HP');sec('Длительность',t);break;case 'bleed':add('Урон кровотечения за тик',Math.ceil(A*v*scale),' HP');sec('Длительность',t);break;case 'bond':add('Усиление атак питомца',40,'%');sec('Длительность',v);break;case 'petfast':add('Ускоряет ближайшую атаку питомца',null);break;case 'fast':add('Ускоряет ближайшую автоатаку героя',null);break;case 'execute':add('Доп. урон при HP цели ≤ 40%',A*v*scale);break;case 'ignite':add('Макс. доп. урон детонации горения',A*v*scale);break;case 'shatter':add('Доп. урон по замедленной цели',A*v*scale);break;case 'shieldstrike':add('Доп. урон при щите',A*v*scale);break;case 'sacrifice':add('Расход HP',Math.ceil(H*v),' HP');break;case 'leech':add('Лечение от фактического урона',v*scale*100,'%');break;case 'interrupt':sec('Оглушение обычной цели',v);add('Прерывает тяжёлую атаку',null);break;case 'packward':add('Бюджет защиты стаи',Math.ceil(H*v*scale),' HP');break;}
+ add('Бонус полного классового ресурса',12,'%');return out;}
  if(raceSlots.includes(k)){
   switch(k){
    case 'bolt':dmg(A*(kind==='shadow'?1.5+.5*r:1.45+.45*r),kind!=='wild');if(kind==='dawn'){add('Следующая обычная атака врага: снижение',8,'%');sec('Метка света',3);}break;

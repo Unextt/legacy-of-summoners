@@ -74,3 +74,21 @@ for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
 }
 assert.equal(identityCount,15);assert.equal(smokeCount,15);
 console.log('PASS LEGEND.2: 15 distinct class triggers, cooldown, reset, level gate and 15 synthetic battle smoke cases');
+
+// LEGEND.3 — all 45 skills, 450 purchases, real casts, UI previews and save roundtrips.
+let legendCount=0,legendRanks=0,legendCasts=0;
+for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
+ const hero=G.fresh('Legend active QA',Object.keys(G.races)[0]);hero.path=path;hero.spec=spec;hero.jlv=50;hero.jp=1e6;
+ const a=G.grantPet(hero,'wolf'),b=G.grantPet(hero,'fairy');G.assignPet(hero,a,'active');if(spec==='soulbinder'){hero.lv=50;G.Echo.setSecond(hero,b);}
+ const keys=Object.keys(G.skills).filter(k=>G.skills[k].legend&&G.skills[k].spec===spec);assert.equal(keys.length,3);let spent=0;
+ for(const k of keys){const skill=G.skills[k];legendCount++;assert.equal(G.skillMaxRank(skill),10);hero.lv=skill.unlock-1;assert(!G.learn(hero,k));hero.lv=150;
+ for(let r=1;r<=10;r++){hero.lv=G.skillRankLevel(skill,r);assert(G.skillCanTrain(hero,k),k+' train '+r);const cost=G.skillLearnCost(hero,k),before=hero.jp;assert(G.learn(hero,k));assert.equal(before-hero.jp,cost);spent+=cost;legendRanks++;assert(!G.learn(hero,k),k+' rank gate '+r);}
+ assert.equal(hero.skill[k],10);assert(G.skillPreview(hero,k,10,5),k+' preview');hero.hp=G.maxHp(hero);hero.mp=G.maxMp(hero);
+ assert(G.start(hero,'rat'),k+' start');hero.fight.hp=100000;hero.fight.maxHp=100000;hero.fight.heroNext=100;hero.fight.enemyNext=100;hero.fight.petNext=100;hero.fight.effects.bond=2;
+ assert(G.cast(hero,k,()=>.5),k+' cast');G.tick(hero,()=>.5,2);assert(hero.fight&&Number.isFinite(hero.fight.hp)&&Number.isFinite(hero.hp)&&Number.isFinite(hero.mp),k+' finite');assert(hero.fight.cd[k]>0);hero.fight=null;legendCasts++;
+ }
+ hero.lv=150;assert.equal(spent,44550);const restored=G.load(JSON.stringify(hero));assert(restored,spec+' load');for(const k of keys)assert.equal(restored.skill[k],10);assert(Object.keys(restored.skillCards).length===Object.keys(G.skills).length);
+ const foreign=Object.keys(G.skills).find(k=>G.skills[k].legend&&G.skills[k].spec!==spec);assert(!G.learn(hero,foreign));hero.run={};assert(!G.skillCanTrain(hero,keys[0]));hero.run=null;
+}
+assert.equal(legendCount,45);assert.equal(legendRanks,450);assert.equal(legendCasts,45);
+console.log('PASS LEGEND.3: 45 skills, 450 rank purchases, 45 real casts, previews and saves');
