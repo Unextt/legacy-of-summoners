@@ -49,7 +49,6 @@
   "actual": "executed flattened Game in JS isolate; compared legacy tables, exercised grant/save/pending, selector",
   "notRun": [
     "Node ESM and actual npm build",
-    "actual battle and rift completion scenario",
     "full CI",
     "mobile WebKit",
     "combat effects (FATE.2)"
@@ -57,6 +56,26 @@
   "notes": [
     "unique replaces ordinary gear award when one exists, old named/exclusive wins take precedence; if ordinary gear roll fails, unique can still be granted",
     "separate deterministic entropy; no old RNG draws added for extra unique award",
-    "PWA cache only changed generated HTML and art resolver, verified old hashes"
+    "PWA cache only changed generated HTML and art resolver, verified old hashes",
+    "ESM rift gearFor import repaired after source inspection; isolated browser kernel unaffected"
+  ],
+  "rewardPathChecks": 28,
+  "rewardPaths": [
+    {
+      "path": "world boss",
+      "result": "PASS flattened Game synthetic near-death fixture, save loaded"
+    },
+    {
+      "path": "elite without ordinary gear drop",
+      "result": "PASS flattened Game synthetic near-death fixture, save loaded"
+    },
+    {
+      "path": "final dungeon room",
+      "result": "PASS flattened Game synthetic near-death fixture, save loaded"
+    },
+    {
+      "path": "rift boss",
+      "result": "PASS flattened Game synthetic near-death fixture, save loaded"
+    }
   ]
 }

@@ -1,5 +1,5 @@
 import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
-import { enemies, stoneId, gear } from '../data/catalog.mjs';
+import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
 import { grantGear, dropQuality } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
 import { petGain } from '../pets/companions.mjs';
