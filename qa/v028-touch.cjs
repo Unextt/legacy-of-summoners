@@ -62,7 +62,15 @@ async function exercise(b,l,width){
   return {counts,problems};
  });
  console.log('VIEW',width,JSON.stringify(checks));assert.deepEqual(checks.problems,[]);
- await tap('tab:hunt');await tap('infoOpen:worldmap');assert.equal(await p.locator('.atlas-pin').count(),14);await shot('atlas');await tap('.info-close');
+ await tap('tab:hunt');
+ assert(await p.evaluate(()=>{
+  const d=app.querySelector('.world-target .era-fold');
+  d.open=true;render();const saved=d.isConnected&&d.open;
+  const previous=s.hp;s.hp=previous-1;render();
+  const changed=app.querySelector('.era-metrics').textContent.includes(String(Math.ceil(s.hp))+'/');
+  s.hp=previous;render();return saved&&changed;
+ }));
+ await tap('infoOpen:worldmap');assert.equal(await p.locator('.atlas-pin').count(),14);await shot('atlas');await tap('.info-close');
  await tap('tab:skills');await tap('infoOpen:autoskills');
  for(const id of ['boss','survival','pvp','farm']){
   await tap('combatAuto:profile:'+id);assert.equal(await p.evaluate(()=>s.combatAuto.active||'farm'),id);

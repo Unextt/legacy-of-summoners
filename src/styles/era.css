@@ -121,3 +121,9 @@ body.art-entry #app .race-entry{background:linear-gradient(160deg,#102131bd,#0a1
 #app .ui21-equipment-heading{gap:4px}
 #app .ui21-equipment-heading button{min-height:44px;padding:4px;font-size:12px}
 @media(max-width:365px){#app .ui21-equipment-heading h2{font-size:15px}#app .ui21-equipment-heading h2 small{display:block}}
+/* Keep both companion shortcuts without pushing the skill mode below the fold. */
+#app .p24 .era-team{margin:0 0 3px}
+#app .p24 .p24-profile{padding-block:3px;margin:2px 0}
+#app .p24 .p24-tools{margin:3px 0}
+#app .p24 .p24-book,#app .p24 .p24-sub{padding-block:5px}
+#app .p24 .p24-skill{margin-block:2px;padding-block:3px}

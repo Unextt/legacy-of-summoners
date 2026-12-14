@@ -53,7 +53,7 @@ function eraHero(){
  const context=huntTab?
   stat('HP',Math.ceil(s.hp)+'/'+G.maxHp(s))+stat('MP',Math.floor(s.mp)+'/'+G.maxMp(s))+stat('Выносл.',Math.floor(s.stamina)+'/100'):
   skillsTab?stat('JP',s.jp)+stat('JLv',s.jlv+'/'+G.jobCap(s))+stat('Кубы навыков',s.skillCubes):
-  petsTab?stat('JP героя',s.jp)+stat('Существа',Object.keys(s.pets).length+'/'+G.PET_LIMIT)+stat('Порошок',s.petPowder):
+  petsTab?'':
   tab==='shop'?'':stat('Золото',money('gold',s.gold))+stat('Кристаллы',money('crystal',s.crystals))+stat('Души',money('souls',s.souls));
  return '<header class="era-hero"><div class="era-id"><div class="era-face">'+heroArt('portrait')+'</div><div><h1>'+esc(s.name)+'</h1><small>'+esc(G.profession(s))+'</small></div>'+heroLevelBadge(s.lv)+btn('Герой ›','infoOpen:hero')+'</div>'+
   (context?'<div class="era-metrics">'+context+'</div>':'')+
