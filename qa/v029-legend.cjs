@@ -128,3 +128,15 @@ assert.equal(Object.values(artTables.legendTalentArt).flat().length,180);assert(
 assert.equal(Object.keys(artTables.legendIdentityArt).length,15);assert(Object.values(artTables.legendIdentityArt).every(validRef));
 assert(legendArtHtml.includes('legend-hero-skills')&&legendArtHtml.includes('legend-pet-skills'));
 console.log('PASS LEGEND.5–6: 45 distinct active art refs, 180 talent refs, 15 identities, battle groups');
+
+// LEGEND.7a — conditional auto-use and multi-component arena profile.
+{
+ const h=G.fresh('Auto policy QA');h.lv=150;h.jlv=50;h.path='mage';h.spec='oracle';h.hp=G.maxHp(h);h.mp=G.maxMp(h);
+ assert(G.start(h,'rat'));assert(!G.legendAutoEligible(h,'legend_oracle_1'));assert(!G.legendAutoEligible(h,'legend_oracle_3'));
+ h.mp=0;assert(G.legendAutoEligible(h,'legend_oracle_1'));h.mp=G.maxMp(h);h.hp=Math.floor(G.maxHp(h)*.5);assert(G.legendAutoEligible(h,'legend_oracle_3'));
+ h.spec='bloodsage';h.hp=1;assert(!G.legendAutoEligible(h,'legend_bloodsage_2'));h.hp=G.maxHp(h);assert(G.legendAutoEligible(h,'legend_bloodsage_1'));
+ h.spec='frostseer';h.fight.telegraph=1;assert.equal(G.legendAutoOrder(h,['bolt','legend_frostseer_2'])[0],'legend_frostseer_2');h.fight.telegraph=0;assert.equal(G.legendAutoOrder(h,['bolt','legend_frostseer_2'])[0],'bolt');
+ h.fight=null;h.path='summoner';h.spec='soulbinder';h.skill.legend_soulbinder_3=10;const a=G.grantPet(h,'wolf'),b=G.grantPet(h,'fairy');G.assignPet(h,a,'active');G.Echo.setSecond(h,b);
+ const prof=G.WorldArena.heroProfile(h).skills.find(k=>k.key==='legend_soulbinder_3');assert(prof);assert.equal(prof.legendHits.length,2);assert(prof.legendHits.some(x=>x.magic)&&prof.legendHits.some(x=>!x.magic));assert.equal(prof.damage,prof.legendHits.reduce((n,x)=>n+x.raw,0));
+}
+console.log('PASS LEGEND.7a: context-sensitive automation and mixed arena damage projection');

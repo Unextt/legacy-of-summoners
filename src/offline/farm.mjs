@@ -59,8 +59,22 @@ function configureCombatAuto(s,k){
  a.skills=a.skills.includes(k)?a.skills.filter(x=>x!==k):[...a.skills,k];return true;
 }
 function combatAutoActive(s){return !!(s.fight&&s.combatAuto?.enabled&&s.combatAuto.skills.length&&(!offlineRewardStates.has(s)||Rifts.active(s)));}
-function combatAutoCast(s,rng){if(!combatAutoActive(s))return false;for(const k of s.combatAuto.skills)if(cast(s,k,rng))return true;return false;}
-function autoActions(s,rng){const f=s.farm, hp=s.hp/maxHp(s)*100;if(f.potionAt&&hp<=f.potionAt)potion(s);const reason=farmStopReason(s);if(reason){stopFarm(s,reason);return;}if(combatAutoActive(s))return;for(const k of f.skills){const a=skills[k],now=s.fight;if(!now)return;if((['drain','renewal','spiritward'].includes(k)||['drain','heal'].includes(a.effect))&&s.hp/maxHp(s)>.70)continue;if((['ward','bastion'].includes(k)||a.effect==='shield')&&(now.shield>0||s.hp/maxHp(s)>.80))continue;if(k==='curse'&&(s.race==='wild'?now.racial?.poison>0:now.effects.weak>0))continue;if((k==='bond'||a.effect==='bond')&&now.effects.bond>0)continue;if(cast(s,k,rng))break;}}
+// LEGEND.7: apply context-sensitive automation only to the new abilities.
+function legendAutoEligible(s,k){const a=skills[k],f=s.fight;if(!a?.legend)return true;if(!f||a.needsPet&&!s.pets[s.activePet])return false;
+ const ops=a.legend,has=op=>ops.some(o=>o[0]===op),hp=s.hp/maxHp(s),mp=s.mp/maxMp(s);
+ if(has('sacrifice')&&hp<.30)return false;
+ const damage=ops.some(o=>['magic','strike','pet','pair','burn','bleed'].includes(o[0]));
+ if(damage)return true;
+ const heal=(has('heal')||has('leech'))&&hp<=.70;
+ const ward=(has('shield')||has('packward'))&&(hp<=.85||f.telegraph>0)&&(!has('shield')||f.shield<=0)&&(!has('packward')||!f.packWardLeft||!f.packWard);
+ const mana=has('mana')&&mp<=.65;
+ const bond=has('bond')&&!!s.pets[s.activePet]&&!(f.effects.bond>0);
+ const control=has('interrupt')&&f.telegraph>0;
+ return heal||ward||mana||bond||control;
+}
+function legendAutoOrder(s,keys){if(!s.fight?.telegraph)return keys;const interrupt=keys.filter(k=>skills[k]?.legend?.some(o=>o[0]==='interrupt'));return interrupt.length?[...interrupt,...keys.filter(k=>!interrupt.includes(k))]:keys;}
+function combatAutoCast(s,rng){if(!combatAutoActive(s))return false;for(const k of legendAutoOrder(s,s.combatAuto.skills))if(legendAutoEligible(s,k)&&cast(s,k,rng))return true;return false;}
+function autoActions(s,rng){const f=s.farm, hp=s.hp/maxHp(s)*100;if(f.potionAt&&hp<=f.potionAt)potion(s);const reason=farmStopReason(s);if(reason){stopFarm(s,reason);return;}if(combatAutoActive(s))return;for(const k of legendAutoOrder(s,f.skills)){const a=skills[k],now=s.fight;if(!now)return;if(a.legend){if(legendAutoEligible(s,k)&&cast(s,k,rng))break;continue;}if((['drain','renewal','spiritward'].includes(k)||['drain','heal'].includes(a.effect))&&s.hp/maxHp(s)>.70)continue;if((['ward','bastion'].includes(k)||a.effect==='shield')&&(now.shield>0||s.hp/maxHp(s)>.80))continue;if(k==='curse'&&(s.race==='wild'?now.racial?.poison>0:now.effects.weak>0))continue;if((k==='bond'||a.effect==='bond')&&now.effects.bond>0)continue;if(cast(s,k,rng))break;}}
 function filterDrop(s,id,e,f){if(!s.farm.enabled||!s.auto||!s.farm.sellLower||s.run||e.boss||f.tame)return false;const a=s.items[id],g=gearFor(id),current=equipped(s).find(k=>gearFor(k).slot===g.slot);if(!current||s.items[current].broken||g.dropOnly||rarityOf(a,g)>=1||g.lv>=gearFor(current).lv||g.rank>=gearFor(current).rank||a.affix!=='plain'||a.plus||a.grade!==1||a.stones.length)return false;if(sellGear(s,id)){note(s,'Фильтр добычи: продано '+g.name);return true;}return false;}
 function offlineHuntReason(s,id){if(!eligible(s,id))return 'Выбери доступного обычного противника';if(s.run)return 'Сначала выйди из подземелья';if(s.fight&&(s.fight.id!==id||s.fight.tame||s.fight.elite))return 'Сначала заверши текущий бой';if(s.hp<=0)return 'Восстанови здоровье';return farmStopReason(s);}
 function startOfflineHunt(s,id){const reason=offlineHuntReason(s,id);if(reason)return {ok:false,reason};if(!s.fight&&!start(s,id))return {ok:false,reason:'Не удалось начать бой'};s.farm={...s.farm,enabled:true,offline:true};s.auto=true;s.farmReason='';return {ok:true};}
@@ -81,4 +95,4 @@ if(s.farm.enabled&&s.farm.offline&&eligible(s,target)){s.auto=true;s.farmReason=
 if(s.farm.offline&&s.pets[farmId]){for(let m=0;m<Math.floor((seconds-used)/60);m++){const p=s.pets[farmId],amount=Math.max(1,Math.floor(petNeed(p)*.02));petGain(s,farmId,amount);passive++;}}
 // Market continues during the remainder without expiring active-time premium buffs.
 marketTick(s,Math.max(0,tradeSeconds-used));const p=s.pets[farmId];return {elapsed,questsReady:Object.keys(quests).filter(id=>City.ready(s,id)&&!readyBefore.has(id)),simulated:used,tradeSeconds,reason:reason||(target?'Охота отключена':'Автоохота не была запущена'),kills:s.kills-before.kills,gold:s.gold-before.gold,jp:s.jp-before.jp,xp:xpTotal(s)-before.xp,levels:s.lv-before.lv,crystals:s.crystals-before.crystals,souls:s.souls-before.souls,potions:s.potions-before.potions,gear:s.owned.length-before.gear,cards:Object.values(s.cards).reduce((a,b)=>a+b,0)-before.cards,market:s.marketIncome-before.income,sold:before.listed-s.listings.length,farmLevels:(p?.lv||0)-oldPetLv,farmXpDelta:(p?.xp||0)-oldPetXp,farmMinutes:passive,echo:Object.fromEntries(Object.entries(s.echo.received).map(([k,n])=>[k,n-echoBefore[k]]))};}
-export { combatAutoActive, xpTotal, combatAutoDefault, farmDefaults, stopFarm, filterDrop, farmStopReason, farmActive, autoActions, combatAutoCast, validFarm, combatAutoLoad, configureCombatAuto, configureFarm, offlineHuntReason, startOfflineHunt, checkpoint, settleOffline };
+export { legendAutoEligible, legendAutoOrder, combatAutoActive, xpTotal, combatAutoDefault, farmDefaults, stopFarm, filterDrop, farmStopReason, farmActive, autoActions, combatAutoCast, validFarm, combatAutoLoad, configureCombatAuto, configureFarm, offlineHuntReason, startOfflineHunt, checkpoint, settleOffline };

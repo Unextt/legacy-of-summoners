@@ -55,8 +55,9 @@ const WorldArena=(()=>{
   const d=skillPreview(z,k);if(!d)return null;const v=l=>Number(d.rows.find(r=>r.label===l)?.value)||0,hit=d.rows.find(r=>r.label.includes('урон до защиты и крита')),a=skills[k];
   if((a.needsPet||['bond','huntcall','spiritward','sig_dragonmaster','sig_wardenpet','sig_soulbinder','pack'].includes(k))&&!z.activePet)return null;
   const heal=v('Лечение до'),shield=v('Новый усиленный щит')||v('Щит до'),bleed=v('Урон кровотечения за тик'),poison=v('Урон яда за тик'),burn=v('Горение за тик'),weak=v('Снижение урона врага'),stun=v('Оглушение обычной цели')||v('Оглушение'),bond=v('Усиление атак питомца');
-  if(!(hit||heal||shield||bleed||poison||burn||weak||stun||bond))return null;
-  return {key:k,name:racialSkill(z,k).name,damage:hit?.value||0,magic:hit?.label.startsWith('Магический')||false,heal,shield,shieldTime:v('Длительность щита')||v('Длительность нового, более сильного щита')||6,bleed,poison,burn,weak,stun,bond,duration:v('Длительность')||8,drain:v('Лечение от фактического урона')||v('Лечение от рассчитанного урона (до ограничения HP цели)')||v('Лечение от нанесённого урона'),refund:v('Возврат MP (не выше 50% расхода)')||v('Возврат MP'),slow:v('Замедление обычной цели'),haste:v('Прибавка к бонусу скорости атаки (до общего лимита)'),mark:v('Следующая обычная атака врага: снижение'),cost:d.mp,cd:Math.max(1,Math.ceil(d.cd)),cast:d.cast||0,pet:a.effect==='petstrike'||k==='huntcall'};
+  const legendHits=a.legend?d.rows.filter(r=>r.label.includes('урон до защиты и крита')).map(r=>({raw:Number(r.value)||0,magic:r.label.startsWith('Магический')})):null,refund=v('Возврат MP (не выше 50% расхода)')||v('Возврат MP');
+  if(!(hit||heal||shield||bleed||poison||burn||weak||stun||bond||a.legend&&refund))return null;
+  return {key:k,name:racialSkill(z,k).name,damage:legendHits?legendHits.reduce((n,x)=>n+x.raw,0):hit?.value||0,magic:hit?.label.startsWith('Магический')||false,...(legendHits?{legendHits}:{}),heal,shield,shieldTime:v('Длительность щита')||v('Длительность нового, более сильного щита')||6,bleed,poison,burn,weak,stun,bond,duration:v('Длительность')||8,drain:v('Лечение от фактического урона')||v('Лечение от рассчитанного урона (до ограничения HP цели)')||v('Лечение от нанесённого урона'),refund:v('Возврат MP (не выше 50% расхода)')||v('Возврат MP'),slow:v('Замедление обычной цели'),haste:v('Прибавка к бонусу скорости атаки (до общего лимита)'),mark:v('Следующая обычная атака врага: снижение'),cost:d.mp,cd:Math.max(1,Math.ceil(d.cd)),cast:d.cast||0,pet:a.effect==='petstrike'||k==='huntcall'};
  }
  function petProfile(z,id,secondary=false){
   const p=z.pets[id];if(!p)return null;const species=petSpecies(z,id),rule=petRules[species],strength=petSkillPower(p),scale=secondary?.6:1;
@@ -97,7 +98,7 @@ const WorldArena=(()=>{
   for(const k of Object.keys(skills))if(canLearn(z,k))z.skill[k]=1;
   if(p.path==='summoner'){const species=p.level>=110?'wyrm':p.level>=75?'seraph':p.level>=50?'griffin':p.level>=25?'mistlynx':'wolf';z.pets[species]=newPet(species,p.level,0);z.activePet=species;}
   const a=heroProfile(z),ratio=b.atk/a.atk,hRatio=b.hp/a.hp;
-  const scale=p.level<4?1:.65;const options=a.skills.map(k=>({...k,damage:k.damage*ratio*scale,heal:k.heal*hRatio*scale,shield:k.shield*hRatio*scale,bleed:k.bleed*ratio*scale,poison:k.poison*ratio*scale,burn:k.burn*ratio*scale}));
+  const scale=p.level<4?1:.65;const options=a.skills.map(k=>({...k,damage:k.damage*ratio*scale,...(k.legendHits?{legendHits:k.legendHits.map(x=>({...x,raw:x.raw*ratio*scale}))}:{}),heal:k.heal*hRatio*scale,shield:k.shield*hRatio*scale,bleed:k.bleed*ratio*scale,poison:k.poison*ratio*scale,burn:k.burn*ratio*scale}));
   if(p.level<4)options.splice(0,options.length,...b.skills.map(k=>({...k,key:'bolt'})));
   return {...b,atk:b.atk*scale,skills:options,companions:a.companions.map(c=>({...c,attack:b.pet/.36*scale,skillAttack:b.pet/.36*scale,shield:c.shield*hRatio*scale,heal:c.heal*hRatio*scale})),race:p.race,path:p.path,spec:p.spec,level:p.level,castSpeed:0,passive:{hpRegen:b.hp*.0015,mpRegen:b.mp*.002,life:0,guard:0,pen:0}};
  }
@@ -143,6 +144,7 @@ const WorldArena=(()=>{
   }
   function eligible(i,k){
    const t=states[i],j=1-i,low=hp[i]<q[i].hp*.70;
+   if(k.legendHits&&k.refund&&mp[i]<q[i].mp*.65&&!k.damage)return true;
    if(k.shield&&!k.damage&&!k.heal)return t.shield<=0&&hp[i]<q[i].hp*.86;
    if(k.heal&&!k.damage&&!k.bond)return low;
    if(k.bond&&!k.damage)return t.bond<=r&&q[i].companions.length>0;
@@ -152,7 +154,7 @@ const WorldArena=(()=>{
   }
   function castSkill(i,k){
    const z=q[i],t=states[i],j=1-i,enemy=states[j];let n=0;
-   if(k.damage){let raw=k.damage;if(k.key==='frenzy')raw*=1.04;if(k.key==='sig_assassin'&&hp[j]<q[j].hp*.35)raw*=1.08;if(k.key==='sig_ranger'&&enemy.bleed>r)raw*=1.05;if(k.pet&&t.bond>r)raw*=1.4;if(k.key==='sig_dragonmaster')raw*=1.25;n=hit(i,raw,k.magic,'skill',k.name);}
+   if(k.legendHits?.length){for(const x of k.legendHits){if(hp[j]<=0)break;n+=hit(i,x.raw*(k.pet&&t.bond>r&&!x.magic?1.4:1),x.magic,'skill',k.name);}}else if(k.damage){let raw=k.damage;if(k.key==='frenzy')raw*=1.04;if(k.key==='sig_assassin'&&hp[j]<q[j].hp*.35)raw*=1.08;if(k.key==='sig_ranger'&&enemy.bleed>r)raw*=1.05;if(k.pet&&t.bond>r)raw*=1.4;if(k.key==='sig_dragonmaster')raw*=1.25;n=hit(i,raw,k.magic,'skill',k.name);}
    if(k.heal)heal(i,k.heal,k.name);if(k.drain&&n)heal(i,Math.min(n*k.drain/100,z.hp*.28),k.name);if(k.key==='sig_bloodsage'&&n)heal(i,Math.min(n*.05,z.hp*.02),k.name);
    if(k.shield)shield(i,k.shield,k.shieldTime,k.name);if(k.refund)mp[i]=Math.min(z.mp,mp[i]+k.refund);if(hp[j]<=0)return;
    if(k.weak){enemy.weak=r+Math.ceil(k.duration*.65);enemy.weakPct=Math.min(.22,k.weak/100);if(z.race==='shadow')t.expose=r+3;status(i,k.name);}

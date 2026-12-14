@@ -5,7 +5,7 @@ import { petGain } from '../pets/companions.mjs';
 import { bossCards, enemyRules } from '../data/regions.mjs';
 import { BossCollection } from '../loot/boss.mjs';
 import { maxHp, maxMp } from '../characters/stats.mjs';
-import { combatAutoActive, xpTotal } from '../offline/farm.mjs';
+import { legendAutoEligible, legendAutoOrder, combatAutoActive, xpTotal } from '../offline/farm.mjs';
 import { Echo } from '../items/echo.mjs';
 import { note, gain } from '../core/profile.mjs';
 import { beginFight, damageHero, potion, cast, offlineRewardStates, step } from '../combat/battle.mjs';
@@ -326,8 +326,9 @@ const Rifts = (() => {
     if(!s.rifts.auto)return;
     if(s.farm.potionAt&&s.hp/maxHp(s)*100<=s.farm.potionAt)potion(s);
     if(combatAutoActive(s))return;
-    for(const k of s.farm.skills){
+    for(const k of legendAutoOrder(s,s.farm.skills)){
       const a=skills[k];
+      if(a.legend){if(legendAutoEligible(s,k)&&cast(s,k,rng))break;continue;}
       if((['renewal','spiritward'].includes(k)||a.effect==='heal')&&s.hp>maxHp(s)*.7)continue;
       if(cast(s,k,rng))break;
     }

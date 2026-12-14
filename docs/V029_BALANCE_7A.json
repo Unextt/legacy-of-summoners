@@ -1,0 +1,2370 @@
+{
+  "baseline": "904c1110d9e531301195b8d48338506151e81a2a",
+  "candidateBase": "c06f0dc5e9203ba195badd5e403b4714ba70bad8",
+  "method": "Fixed level fixtures, same +3 gear, 2 RNG seeds; new candidate includes rank-capped skills, mastery and first-branch talent spending. Not a clean progression playthrough.",
+  "rows": [
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 5.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 43.5,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 36.5,
+        "potions": 4,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 46,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 41,
+        "potions": 4,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 9.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 6.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 9.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 6.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 57,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 39.5,
+        "potions": 4,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "chaos",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 56,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 44.5,
+        "potions": 4,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 8,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 53,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 50,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 53,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 51,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 11.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 11.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 66.5,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 63.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "oracle",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 66.5,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 63.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 6,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 4.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 45,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": false,
+        "t": 9,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 44,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": false,
+        "t": 9,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 8.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 8.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 6,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 56,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 43,
+        "potions": 4,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "pyro",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 54.5,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 45.5,
+        "potions": 4,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 6,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 49.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 43,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 49.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 47,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 8,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 8,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 62.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 52,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "frostseer",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 62.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 52,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 8,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 6,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 47.5,
+        "potions": 2,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 42.5,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 47.5,
+        "potions": 2,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 45.5,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 11.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 64,
+        "potions": 2,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 52,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "mage",
+      "spec": "bloodsage",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 61,
+        "potions": 2,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 54,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 56,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 50.5,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 55,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 52.5,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 74,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 61.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "guardian",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 68,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 62,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 48,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 40,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 47.5,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 39,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 57,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 47.5,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ravager",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 58.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 47,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 48,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 40,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 48,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 38,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 58.5,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 42.5,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "assassin",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 58.5,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 45,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 55.5,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 54,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 56,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 56,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 70.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 59,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "templar",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 69.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 62,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 4.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 48.5,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 39,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 49.5,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 43.5,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 61,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 48,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "warrior",
+      "spec": "ranger",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 60,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 46.5,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 9,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 9,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 55.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 48,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 54.5,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 49,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 13,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 13,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 76,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 61.5,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "beast",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 77,
+        "potions": 3,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 61.5,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 68.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 77,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 69,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 72,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 94.5,
+        "potions": 2,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 97,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "spirit",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 94.5,
+        "potions": 2,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 96,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 7.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 58,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 55,
+        "potions": 5,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 60,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": false,
+        "t": 57,
+        "potions": 5,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 13,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 14,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 80.5,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 66,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "dragonmaster",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 82,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 64,
+        "potions": 3,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 67,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 67,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 68.5,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 68,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 13,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 15,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 90,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 83.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "wardenpet",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 89,
+        "potions": 1,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 76.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 80,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 80,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 11,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 10.5,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 80,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 65,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 62,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 80,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 66.5,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 62.5,
+        "potions": 2,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 150,
+      "boss": false,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 13,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 150,
+      "boss": false,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 16,
+        "potions": 0,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 13,
+        "potions": 0,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 150,
+      "boss": true,
+      "seed": 1234567,
+      "base": {
+        "win": true,
+        "t": 86,
+        "potions": 5,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 77,
+        "potions": 1,
+        "timeout": false
+      }
+    },
+    {
+      "path": "summoner",
+      "spec": "soulbinder",
+      "lv": 150,
+      "boss": true,
+      "seed": 9876543,
+      "base": {
+        "win": true,
+        "t": 85,
+        "potions": 4,
+        "timeout": false
+      },
+      "candidate": {
+        "win": true,
+        "t": 77,
+        "potions": 1,
+        "timeout": false
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "lv": 80,
+      "boss": false,
+      "base": {
+        "wins": 30,
+        "n": 30,
+        "median": 7.5,
+        "min": 4.5,
+        "max": 11,
+        "potions": 0
+      },
+      "candidate": {
+        "wins": 30,
+        "n": 30,
+        "median": 7,
+        "min": 4,
+        "max": 10.5,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 80,
+      "boss": true,
+      "base": {
+        "wins": 30,
+        "n": 30,
+        "median": 53,
+        "min": 43.5,
+        "max": 69,
+        "potions": 92
+      },
+      "candidate": {
+        "wins": 27,
+        "n": 30,
+        "median": 49,
+        "min": 36.5,
+        "max": 77,
+        "potions": 56
+      }
+    },
+    {
+      "lv": 150,
+      "boss": false,
+      "base": {
+        "wins": 30,
+        "n": 30,
+        "median": 11,
+        "min": 8.5,
+        "max": 16,
+        "potions": 0
+      },
+      "candidate": {
+        "wins": 30,
+        "n": 30,
+        "median": 10,
+        "min": 5,
+        "max": 16,
+        "potions": 0
+      }
+    },
+    {
+      "lv": 150,
+      "boss": true,
+      "base": {
+        "wins": 30,
+        "n": 30,
+        "median": 66.5,
+        "min": 54.5,
+        "max": 94.5,
+        "potions": 91
+      },
+      "candidate": {
+        "wins": 30,
+        "n": 30,
+        "median": 61.5,
+        "min": 39.5,
+        "max": 97,
+        "potions": 54
+      }
+    }
+  ],
+  "estimatedJP": 279610
+}
