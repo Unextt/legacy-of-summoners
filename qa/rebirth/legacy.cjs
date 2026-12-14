@@ -1,3 +1,11 @@
-// V0.24 introduced exactly these zeroed card counters on older profiles.
+// Historical expectations for intentional additive save migrations. Never normalize actual output.
 const ids='barkheart geode cinderwing mirehex glyph rimefang starweaver dawnblade mirage nightclaw lunaria skyward reaver foresight oathkeeper dusk'.split(' ');
-module.exports=s=>({...s,cards:{...Object.fromEntries(ids.map(id=>[id,0])),...s.cards}});
+const specs='chaos oracle pyro frostseer bloodsage guardian ravager assassin templar ranger beast spirit dragonmaster wardenpet soulbinder'.split(' ');
+const keys=specs.flatMap(spec=>[1,2,3].map(n=>'legend_'+spec+'_'+n));
+function legend(s){
+ return {...s,legendTalents:s.legendTalents??{},
+  skill:{...Object.fromEntries(keys.map(k=>[k,0])),...s.skill},
+  skillCards:{...Object.fromEntries(keys.map(k=>[k,[0,0,0,0,0]])),...s.skillCards}};
+}
+module.exports=s=>legend({...s,cards:{...Object.fromEntries(ids.map(id=>[id,0])),...s.cards}});
+module.exports.legend=legend;

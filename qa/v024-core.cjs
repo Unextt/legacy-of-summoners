@@ -38,7 +38,8 @@ if(test('migration')){
   const a=old.load(json(s)),b=G.load(json(s));assert(a&&b,spec);
   assert.equal(json(a.worldEconomy),json(b.worldEconomy));
   const next=protectedState(b);for(const id of ids){assert.equal(next.cards[id],0);delete next.cards[id]}
-  assert.deepEqual(next,protectedState(a));
+  const expected=require('./rebirth/legacy.cjs').legend(protectedState(a));delete expected.legendTalents;
+  assert.deepEqual(next,expected);
   assert.deepEqual(protectedState(G.load(json(b))),protectedState(b));
   assert(!G.load(json({...b,cards:{...b.cards,glyph:-1}})));
  }
