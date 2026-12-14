@@ -107,14 +107,18 @@ jobs:
       - name: Prepare browser
         run: |
           engine=${{ matrix.engine }}
-          if [ "$engine" = chromium ]; then
-            npx playwright install chromium --only-shell
+          if [ "${{ steps.browser.outputs.cache-hit }}" = true ] && node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            echo "Validated cached $engine"
           else
-            npx playwright install webkit
-          fi
-          if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
-            npx playwright install-deps "$engine"
-            node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            if [ "$engine" = chromium ]; then
+              npx playwright install chromium --only-shell
+            else
+              npx playwright install webkit
+            fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
           fi
       - name: Browser acceptance
         env:
