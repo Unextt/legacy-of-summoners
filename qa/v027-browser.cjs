@@ -139,7 +139,7 @@ async function sample(b,l,width,old){
  assert.deepEqual(death,{ended:true,clone:false,final:true});
  // Verify the visible item bounds, equipment and bag alignment, plus the same aura at +16.
  await p.evaluate(x=>{s=G.load(JSON.stringify(x));s.fight=null;s.run=null;s.items[s.weapon].plus=16;tab='inventory';inventoryPage='gear';gearFilter='all';render()},profile(150,11));
- await p.evaluate(async()=>{for(const im of document.querySelectorAll(gearIconSelector)){im.loading='eager';await im.decode().catch(()=>{});}centerGearIcons();});
+ await p.evaluate(async()=>{for(const im of document.querySelectorAll(gearIconSelector)){im.loading='eager';await im.decode().catch(()=>{});}await centerGearIcons();});
  const centered=await p.evaluate(()=>{
   const aura=document.querySelector('.ui21-hero-aura'),imgs=[...document.querySelectorAll('.inv-cell > img.item-frame-art')];
   let maxDelta=0,worst=null;

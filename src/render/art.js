@@ -28,34 +28,43 @@ function petBookArt(k,kind='portrait'){return petSpeciesCard(k,symbolArt(G.pets[
 const petTierRank=k=>({'Обычный':1,'Необычный':2,'Редкий':3,'Исключительный':4,'Эпический':4,'Легендарный':5,'Мифический':6}[G.petMeta[k]?.tier]||0);
 function petSpeciesOrder(){return Object.keys(G.pets).sort((a,b)=>petTierRank(a)-petTierRank(b)||G.pets[a].name.localeCompare(G.pets[b].name,'ru')||a.localeCompare(b));}
 // Inventory art: geometric centering plus the actual visible alpha bounds, cached per asset.
-const gearIconCenters=new Map(),gearIconNodes=new WeakMap();
+const gearIconCenters=new Map(),gearIconNodes=new WeakMap(),gearIconPending=new Map();
 const gearIconSelector='.inv-cell > img.item-frame-art,.inv-detail-art > img.item-frame-art';
-function gearIconCenter(im,force=false){
+async function gearIconBounds(path){
+ if(gearIconCenters.has(path))return gearIconCenters.get(path);
+ if(gearIconPending.has(path))return gearIconPending.get(path);
+ // Decode a dedicated source image once; Safari may otherwise expose an incomplete lazy image to canvas.
+ const task=(async()=>{
+  const source=new Image();source.src=path;await source.decode();
+  const scale=96/Math.max(source.naturalWidth,source.naturalHeight),w=Math.max(1,Math.round(source.naturalWidth*scale)),h=Math.max(1,Math.round(source.naturalHeight*scale));
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,0,0,w,h);
+  const data=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1,count=0;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(data[(j*w+i)*4+3]>=48){minX=Math.min(minX,i);maxX=Math.max(maxX,i);minY=Math.min(minY,j);maxY=Math.max(maxY,j);count++;}
+  if(count<=8)throw Error('empty decoded item art');
+  const bounds={w,h,x:(minX+maxX+1-w)/2,y:(minY+maxY+1-h)/2};
+  gearIconCenters.set(path,bounds);return bounds;
+ })().catch(()=>null).finally(()=>gearIconPending.delete(path));
+ gearIconPending.set(path,task);return task;
+}
+async function gearIconCenter(im,force=false){
  if(!im?.matches(gearIconSelector)||!im.complete||!im.naturalWidth||!im.naturalHeight||!im.classList.contains('art-png'))return;
  const path=im.getAttribute('src'),prev=gearIconNodes.get(im),parent=im.parentElement;
  const cw=parent.clientWidth,ch=parent.clientHeight;
  if(!cw||!ch)return;
  if(!force&&prev?.path===path&&prev.cw===cw&&prev.ch===ch&&im.getAttribute('style')===prev.css)return;
- let bounds=gearIconCenters.get(path);
- if(!bounds){
-  try{
-   const scale=96/Math.max(im.naturalWidth,im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
-   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,w,h);
-   const data=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1,count=0;
-   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(data[(j*w+i)*4+3]>=48){minX=Math.min(minX,i);maxX=Math.max(maxX,i);minY=Math.min(minY,j);maxY=Math.max(maxY,j);count++;}
-   bounds={w,h,x:count>8?(minX+maxX+1-w)/2:0,y:count>8?(minY+maxY+1-h)/2:0};
-  }catch{bounds={w:1,h:1,x:0,y:0};}
-  gearIconCenters.set(path,bounds);
- }
- // Absolute coordinates account for Safari's button containing-block offset as well as transparent padding.
+ const bounds=gearIconCenters.get(path)||await gearIconBounds(path);
+ if(!im.isConnected||im.getAttribute('src')!==path||im.parentElement!==parent)return;
+ // Use real DOM rectangles, including the browser's own containing-block offset.
  im.setAttribute('style','--item-center-x:0px;--item-center-y:0px');
- const r=im.getBoundingClientRect(),p=parent.getBoundingClientRect(),fit=Math.min(r.width/bounds.w,r.height/bounds.h);
- const x=p.left+p.width/2-(r.left+r.width/2+bounds.x*fit),y=p.top+p.height/2-(r.top+r.height/2+bounds.y*fit);
+ const r=im.getBoundingClientRect(),p=parent.getBoundingClientRect();
+ const fit=bounds?Math.min(r.width/bounds.w,r.height/bounds.h):0;
+ const x=p.left+p.width/2-(r.left+r.width/2+(bounds?.x||0)*fit),y=p.top+p.height/2-(r.top+r.height/2+(bounds?.y||0)*fit);
  const css='--item-center-x:'+x.toFixed(3)+'px;--item-center-y:'+y.toFixed(3)+'px';
- im.setAttribute('style',css);gearIconNodes.set(im,{path,cw,ch,css});
+ im.setAttribute('style',css);
+ if(bounds)gearIconNodes.set(im,{path,cw:parent.clientWidth,ch:parent.clientHeight,css});
 }
-function centerGearIcons(force=false){for(const im of document.querySelectorAll(gearIconSelector))gearIconCenter(im,force);}
+function centerGearIcons(force=false){return Promise.all([...document.querySelectorAll(gearIconSelector)].map(im=>gearIconCenter(im,force)));}
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)gearIconCenter(e.target)},true);
 window.addEventListener('resize',()=>centerGearIcons(true),{passive:true});
 function gearArt(id,rarity=null){const g=G.gearFor(id);if(!g)return '';const key=g.slot==='weapon'?(/клинок/i.test(g.name)?'blade':'staff'):({armor:'armor',head:'helm',feet:'boots',ring:'ring',belt:'belt'}[g.slot]||'gem');const path=R10eAssets.gear(G,G.gearModel(id)==='rift_watch_belt'?'celestial_belt':id),markup=pngArt(path,art(key,ART_COLORS[g.rank-1]||ART_COLORS[0],'tile')).replace('class="','class="item-frame-art item-frame-q'+(Number.isInteger(rarity)?rarity:G.rarityOf(s?.items?.[id],g))+' ');return markup;}
