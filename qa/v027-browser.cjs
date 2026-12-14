@@ -142,7 +142,7 @@ async function sample(b,l,width,old){
  await p.evaluate(async()=>{for(const im of document.querySelectorAll(gearIconSelector)){im.loading='eager';await im.decode().catch(()=>{});}centerGearIcons();});
  const centered=await p.evaluate(()=>{
   const aura=document.querySelector('.ui21-hero-aura'),imgs=[...document.querySelectorAll('.inv-cell > img.item-frame-art')];
-  let maxDelta=0;
+  let maxDelta=0,worst=null;
   for(const im of imgs){
    if(!im.naturalWidth||!im.classList.contains('art-png'))continue;
    const scale=96/Math.max(im.naturalWidth,im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
@@ -152,9 +152,9 @@ async function sample(b,l,width,old){
    if(number<=8)continue;
    const r=im.getBoundingClientRect(),parent=im.parentElement.getBoundingClientRect(),fit=Math.min(r.width/w,r.height/h);
    const cx=r.x+r.width/2+((x0+x1+1)/2-w/2)*fit,cy=r.y+r.height/2+((y0+y1+1)/2-h/2)*fit;
-   maxDelta=Math.max(maxDelta,Math.abs(cx-parent.x-parent.width/2),Math.abs(cy-parent.y-parent.height/2));
+   const delta=Math.max(Math.abs(cx-parent.x-parent.width/2),Math.abs(cy-parent.y-parent.height/2));if(delta>maxDelta){maxDelta=delta;worst={src:im.getAttribute('src'),delta,style:im.getAttribute('style'),box:[r.width,r.height],parent:[parent.width,parent.height]};}
   }
-  return {aura:aura?.dataset.auraPlus,layer:getComputedStyle(aura,'::before').animationName,overflow:document.documentElement.scrollWidth-innerWidth,icons:imgs.length,maxDelta,centered:imgs.every(im=>getComputedStyle(im).position==='absolute'&&(!im.classList.contains('art-png')||im.style.getPropertyValue('--item-center-x')!==''))};
+  return {aura:aura?.dataset.auraPlus,layer:getComputedStyle(aura,'::before').animationName,overflow:document.documentElement.scrollWidth-innerWidth,icons:imgs.length,maxDelta,worst,centered:imgs.every(im=>getComputedStyle(im).position==='absolute'&&(!im.classList.contains('art-png')||im.style.getPropertyValue('--item-center-x')!==''))};
  });
  assert.equal(centered.aura,'16');assert.equal(centered.layer,'weapon-aura-breathe');assert.equal(centered.overflow,0);assert(centered.icons>0&&centered.centered&&centered.maxDelta<3,JSON.stringify(centered));
  await shot('inventory-centered');

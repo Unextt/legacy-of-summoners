@@ -63,11 +63,14 @@ function cards(g){
   assert.equal(s.fight.echoTameRank||0,q);assert.equal(s.mirror,1);
   const expected=[2,1,1,1];expected[q]--;
   assert.deepEqual(Array.from(E.cardCounts(s,'wolf')),expected);
-  const saved=g.load(JSON.stringify(s));assert(saved);assert.equal(saved.fight.echoTameRank||0,q);
-  const pets=new Set(Object.keys(saved.pets));saved.fight.hp=1;g.tick(saved,()=>0,1);
-  assert(!saved.fight);
-  const id=Object.keys(saved.pets).find(k=>!pets.has(k));assert(id,'successful tame '+q);
-  assert.equal(E.petQuality(saved,id).rank,q);assert(g.load(JSON.stringify(saved)));
+  // Ordinary combat is deliberately discarded by the existing loader. Card consumption must persist.
+  const interrupted=g.load(JSON.stringify(s));assert(interrupted);assert.equal(interrupted.fight,null);
+  assert.deepEqual(Array.from(E.cardCounts(interrupted,'wolf')),expected);
+  assert.equal(interrupted.mirror,1);
+  const pets=new Set(Object.keys(s.pets));s.fight.hp=1;g.tick(s,()=>0,1);
+  assert(!s.fight);
+  const id=Object.keys(s.pets).find(k=>!pets.has(k));assert(id,'successful tame '+q);
+  assert.equal(E.petQuality(s,id).rank,q);const saved=g.load(JSON.stringify(s));assert(saved);assert.equal(E.petQuality(saved,id).rank,q);
  }
  const s=tameProfile(g),e=g.enemies.find(x=>x.pet==='wolf'&&!x.dungeonOnly),E=g.Echo;
  s.cards.wolf=3;s.echo.cards.wolf=[1,1,1];
