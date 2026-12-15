@@ -1,9 +1,11 @@
-const {BASE,GAME,T,launch,context,host,profile,stats,stable,seed}=require('./lab.cjs');
+const lab=require('./lab.cjs'),{GAME,T,launch,context,host,profile,stats,stable,seed}=lab;
+const core=process.argv.includes('--core34'),suite=require('../core-profile.cjs'),BASE=core?suite.BASE:lab.BASE;
+const old=process.argv.includes('--before');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const engine=process.argv[2]||'chromium',out='qa-output/rebirth/'+engine;
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
- const b=await launch(engine),l=await host(),c=await context(b,393,3);
+ const b=await launch(engine),l=await host(old,BASE),c=await context(b,393,core?1:3);
  const p=await c.newPage(),errors=[];
  p.on('pageerror',err=>errors.push(err.message));
  await p.addInitScript(()=>{
@@ -23,6 +25,66 @@ fs.mkdirSync(out,{recursive:true});
    intervals:intervals.size,fx:WorldFX.inspect()});
  });
  try{
+  if(core){
+   const {loadEngine,get}=require('../merge-pwa-fixture.cjs');
+   const ref=loadEngine(get(BASE)),hero=suite.fixture(ref),samples=[];
+   const variant=old?'before':'after',dir=out+'/'+variant;
+   fs.mkdirSync(dir,{recursive:true});
+   await p.addInitScript(()=>{
+    let x=42;
+    Math.random=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);
+    window.qaPaused=true;const original=window.setInterval;
+    window.setInterval=(cb,ms,...a)=>original(ms===250?()=>{if(!window.qaPaused)cb(...a)}:cb,ms,...a);
+    const t=performance.now();Date.now=()=>1796900000000+(window.qaPaused?0:Math.floor(performance.now()-t));
+   });
+   await p.goto(l.url+GAME);
+   await p.evaluate(hero=>{
+    s=G.load(JSON.stringify(hero));if(!s)throw Error('fixture');
+    const q=document.createElement('select');q.id='world-quality';q.add(new Option('off','off'));document.body.append(q);q.dispatchEvent(new Event('change',{bubbles:true}));q.remove();
+   },hero);
+   const css=await p.addStyleTag({content:'*,*::before,*::after{animation-play-state:paused!important;transition:none!important}'});
+   for(const view of ['hunt','inventory','pets','skills','battle']){
+    await p.evaluate(async view=>{
+     tab=view==='battle'?'hunt':view;
+     if(view==='battle'&&!G.start(s,'eternalking'))throw Error(view);
+     render();smoothStop();scrollTo(0,0);
+     await document.fonts.ready;
+     await Promise.all([...app.querySelectorAll('img')].map(img=>{img.loading='eager';return img.decode()}));
+     if(tab==='inventory')centerGearIcons();
+     if(document.documentElement.scrollWidth>innerWidth)throw Error(view+' overflow');
+    },view);
+    await p.screenshot({path:dir+'/'+view+'.png'});
+   }
+   await css.evaluate(x=>x.remove());
+   if(engine==='chromium'&&!process.argv.includes('--shots-only')){
+    await p.evaluate(hero=>{
+     const q=document.createElement('select');q.id='world-quality';q.add(new Option('low','low'));document.body.append(q);q.dispatchEvent(new Event('change',{bubbles:true}));q.remove();
+     s=G.load(JSON.stringify(hero));tab='hunt';
+     if(!G.startOfflineHunt(s,'eternalknight').ok||!save())throw Error('farm');
+     window.qaPaused=false;last=performance.now();render();
+    },hero);
+    const start=performance.now();
+    for(let i=0;i<=6;i++){
+     if(i)await p.waitForTimeout(30000);
+     const row=await p.evaluate(i=>{
+      for(let n=0;n<6;n++){tab='inventory';render();tab='pets';render();tab='hunt';render()}
+      if(i===3){
+       window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+       window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+      }
+      const {nodes,gl,heap,listeners,intervals}=snapshot();
+      if(!storeOk||!journal.read(storageBytes))throw Error('persistence');
+      return {nodes,gl,heap,listeners,intervals,kills:s.kills,fighting:!!s.fight,fx:document.querySelectorAll('.pulse-float').length};
+     },i);
+     row.seconds=Math.round((performance.now()-start)/1000);
+     samples.push(row);console.log('SESSION',variant,JSON.stringify(row));
+    }
+    assert(samples.every(v=>v.gl<=1&&v.listeners===samples[0].listeners&&v.intervals===samples[0].intervals));
+    assert(samples.at(-1).kills>samples[0].kills);
+    fs.writeFileSync(dir+'/session.json',JSON.stringify(samples,null,2));
+   }
+   assert.deepEqual(errors,[]);return;
+  }
   const result={BASE,engine,browser:b.version(),dpr:3};
   await p.goto(l.url+GAME+'#dev-v025-telemetry');
   const big=profile();for(let i=big.owned.length;i<stable.ITEM_LIMIT;i++)assert(stable.grantGear(big,'staff',seed(i)));

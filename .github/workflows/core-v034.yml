@@ -38,17 +38,15 @@ jobs:
       - run: node qa/core-trace.cjs
       - run: node qa/aura-v033.mjs
       - run: node qa/aura-v033-integration.mjs
-      - run: npm run build
-      - run: npm run check
-      - name: Full core regression
-        if: env.QA_FULL == '1'
+      - name: Verify package and core regression
         run: |
-          node qa/v028-integrity.cjs
-          node qa/v029-legend.cjs
-          node qa/v029-acceptance.cjs
-          node qa/v0271-inventory.mjs
-          npm run catalog
-          npm test
+          if [ "$QA_FULL" = 1 ]; then
+            npm run qa:full -- core
+          else
+            npm run build
+            git diff --exit-code -- summoners-v010c-demo.html sw.js
+          fi
+          npm run check
       - uses: actions/upload-artifact@v4
         if: success() && env.QA_FULL == '1'
         with:
@@ -104,15 +102,18 @@ jobs:
       - name: Targeted mobile comparison
         if: env.QA_FULL != '1'
         run: node qa/v028-mobile.cjs ${{ matrix.engine }} targeted
-      - run: node qa/aura-v033-browser.cjs ${{ matrix.engine }}
-      - name: Full mobile regression and upgrade from V0.33
+      - name: Targeted aura regression
+        if: env.QA_FULL != '1'
+        run: node qa/aura-v033-browser.cjs ${{ matrix.engine }}
+      - name: Fixed screenshots
         if: env.QA_FULL == '1'
         run: |
-          node qa/v028-mobile.cjs ${{ matrix.engine }}
-          node qa/v028-touch.cjs ${{ matrix.engine }}
-          node qa/v027-browser.cjs ${{ matrix.engine }}
-          node qa/v029-mobile.cjs ${{ matrix.engine }}
-          node qa/v026-upgrade.cjs ${{ matrix.engine }} --core34 --isolated-faults
+          node qa/rebirth/stress.cjs ${{ matrix.engine }} --core34 --before --shots-only
+          node qa/rebirth/stress.cjs ${{ matrix.engine }} --core34 --shots-only
+          node qa/core-compare.cjs ${{ matrix.engine }}
+      - name: Full mobile regression, upgrade and rollback
+        if: env.QA_FULL == '1'
+        run: npm run qa:full -- browser ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -131,8 +132,59 @@ jobs:
         with:
           node-version: '24'
       - run: node qa/core-hours.mjs
+      - run: node qa/core-hours.mjs --managed
+        if: env.QA_FULL == '1'
       - uses: actions/upload-artifact@v4
         with:
           name: core-hours
           path: qa-output/core/
+          retention-days: 14
+
+  session:
+    if: ${{ startsWith(github.event.head_commit.message, '[FULL]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+      - name: Prepare browser
+        run: |
+          engine=${{ matrix.engine }}
+          if [ "${{ steps.browser.outputs.cache-hit }}" = true ] && node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            echo "Validated cached $engine"
+          else
+            if [ "$engine" = chromium ]; then
+              npx playwright install chromium --only-shell
+            else
+              npx playwright install webkit
+            fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
+          fi
+      - name: Auto hunt under real time
+        run: |
+          node qa/rebirth/stress.cjs chromium --core34 --before
+          node qa/rebirth/stress.cjs chromium --core34
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-session
+          path: qa-output/rebirth/
           retention-days: 14
