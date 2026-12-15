@@ -32,3 +32,6 @@ function classTests(G,A,J,ok){
  return rows;
 }
 const rows=classTests(G,A,J,(v,m)=>assert.ok(v,m));assert.equal(rows.length,15);console.log('FATE.2 class smoke PASS',JSON.stringify(rows));
+
+// FATE.4: final candidate challenge is part of the existing targeted suite.
+await import('./fate4-challenge.cjs');

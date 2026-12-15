@@ -36,7 +36,7 @@ for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
 // The read-only portal recognizes a numeric release and a separate subtitle.
 const launcher=fs.readFileSync('index.html','utf8');
-assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.29','Путь легенды']);
+assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.30','Оружие судьбы']);
 const page=fs.readFileSync(GAME,'utf8');
 assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,WorldChat,WorldEconomy,'));
-assert(launcher.includes('V0.29 RC1')&&page.includes('V0.29 RC1'));
+assert(launcher.includes('V0.30 RC1')&&page.includes('V0.30 RC1'));
