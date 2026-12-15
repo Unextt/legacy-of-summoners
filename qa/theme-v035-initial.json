@@ -11,7 +11,16 @@
     "themeUnit": "added; not run in Node yet",
     "browsers": "NOT RUN",
     "themeLogicIsolate": "39 PASS (mock DOM/storage; actual committed JS)",
-    "browser": "not run at commit creation; dedicated CI configured"
+    "browser": "not run at commit creation; dedicated CI configured",
+    "sourceCI": {
+      "run": 49645833864,
+      "result": "PASS",
+      "sha": "f35f78dae78c2a63c4930605e70f79f2e74b9a64"
+    },
+    "browserCI": {
+      "run": 49645833864,
+      "result": "FAIL both engines before theme assertions; legacy fixture was assigned without current G.load; fixed migration and froze game interval in test only"
+    }
   },
   "remaining": [
     "Node unit/build check",

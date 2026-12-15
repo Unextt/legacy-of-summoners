@@ -10,12 +10,12 @@ fs.mkdirSync(out,{recursive:true});
   for(const w of [320,393,430]){
    const c=await context(browser,w,1),p=await c.newPage(),errors=[];
    p.on('pageerror',e=>errors.push(e.message));
-   await p.addInitScript(()=>{navigator.serviceWorker.register=()=>Promise.reject(Error('isolated UI'));localStorage.setItem('summoners-world-fx-v023','off')});
+   await p.addInitScript(()=>{navigator.serviceWorker.register=()=>Promise.reject(Error('isolated UI'));localStorage.setItem('summoners-world-fx-v023','off');const timer=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a)});
    await p.goto(l.url+GAME);
    await p.fill('#create [name=name]','Призыватель');
    await p.locator('#create button.primary').tap();
    await p.waitForSelector('.hunt-banner');
-   await p.evaluate(hero=>{s=hero;save();render()},profile());
+   await p.evaluate(hero=>{s=G.load(JSON.stringify(hero));if(!s||!s.aura)throw Error('fixture migration');s.fight=null;s.run=null;s.auto=false;if(!save())throw Error('save fixture');render()},profile());
    const colors=new Set();
    for(const id of ids){
     await p.evaluate(()=>{act('tab:settings');act('era:more:display')});
