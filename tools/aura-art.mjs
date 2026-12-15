@@ -12,11 +12,11 @@ const recipes={
  storm:['storm','397fff','e1edff',.95,41],souls:['specter','34a8a5','bbfff1',.98,53],
  fire:['flame','e64714','ffec94',1.12,59],abyss:['rift','7313cf','e1a2ff',1.10,61],
  death:['skull','338b69','d7ffb0',1.18,73],dragon:['dragon','ed5a16','fff0a8',1.20,79],
- astral:['astral','4654df','e1ddff',1.26,83],fracture:['crack','b829cc','fff3cf',1.28,97],
+ astral:['astral','4654df','e1ddff',1.26,83],fracture:['shatter','b829cc','fff3cf',1.28,97],
  arena1:['embers','b08957','ffe5b8',.52,103],arena2:['metal','bd7336','ffd49a',.65,107],
  arena3:['blade','849dbb','e9fcff',.74,109],arena4:['rays','dca21d','fff3bd',.88,113],
  arena5:['crown','a6b1c8','f6f7ff',.92,127],arena6:['ice','40d6e5','e4ffff',1.03,131],
- arena7:['rune','a34bff','f3d9ff',1.06,137],arena8:['crown','9232d3','ffdf95',1.13,139],
+ arena7:['masterblades','8e42e9','e9caff',1.06,137],arena8:['crown','9232d3','ffdf95',1.13,139],
  arena9:['flame','c21b35','fff4aa',1.18,149],arena10:['legend','e9b64a','fff9df',1.30,151]
 };
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -47,7 +47,9 @@ const painted={
  frost:readRGBA('assets/skill/sig_frostseer.png'),
  skull:readRGBA('assets/pet/skel_s3.png'),
  soul:readRGBA('assets/skill/sig_soulbinder.png'),
- ward:readRGBA('assets/skill/spiritward.png')
+ ward:readRGBA('assets/skill/spiritward.png'),
+ masterblade:readRGBA('assets/equipment/void_blade.png'),
+ shard:readRGBA('assets/skill/arcane.png')
 };
 function surface(w,h){
  const a=new Float32Array(w*h*4);
@@ -122,6 +124,70 @@ function render(id,frame){
    const mid=warm?mix(col,[255,133,33],.60):mix(col,core,.33);
    const rgbv=mix(mix(col,mid,smooth(.10,.52,energy)),core,heat*.94);
    s.put(x,y,rgbv,opacity);
+  }
+ }
+ // AURA.6g — high-rarity silhouettes: complex art, not extra screen brightness.
+ // Two complementary cosmic streams form a galaxy with fine star clusters and small planets.
+ if(kind==='astral'){
+  for(let y=5;y<H-6;y++)for(let x=5;x<W-5;x++){
+   const u=x/W,v=y/H,dx=(u-.5)*1.03,dy=(v-.46)*1.05;
+   const rad=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+   const tex=fbm(u*15+.65*Math.sin(p),v*14+.55*Math.cos(p),seed+301);
+   const fine=fbm(u*41,v*39,seed+117),edge=smooth(0,.045,u)*smooth(0,.045,1-u)*smooth(0,.045,v)*smooth(0,.08,1-v);
+   const spiral=Math.cos(2*ang-9.2*rad+.22*Math.sin(p));
+   const lane=Math.exp(-((rad-.34-.037*Math.sin(ang*2+p))**2)/(.0017+.0007*tex));
+   const arm=smooth(.15,.94,spiral)*smooth(.14,.28,rad)*(1-smooth(.39,.49,rad));
+   const a=clamp((lane*.45+arm*.57)*smooth(.30,.73,tex)*edge);
+   const tint=mix([64,46,177],[59,171,234],smooth(-.7,.8,Math.sin(ang)));
+   if(a>.025)s.put(x,y,mix(tint,core,smooth(.53,.87,fine)*.79),a);
+  }
+  for(const [cx,cy,radius,phase] of [[.19,.25,9,0],[.80,.22,12,2],[.86,.52,6,4]]){
+   const x=fx(cx+.008*Math.sin(p+phase)),y=fy(cy+.012*Math.cos(p+phase));
+   s.blob(x,y,radius*1.6,radius*1.6,[108,109,245],.19,2);
+   for(let j=Math.floor(y-radius);j<=Math.ceil(y+radius);j++)for(let i=Math.floor(x-radius);i<=Math.ceil(x+radius);i++){
+    const dx=(i-x)/radius,dy=(j-y)/radius,d=dx*dx+dy*dy;if(d>=1)continue;
+    const z=Math.sqrt(1-d),light=clamp(.17+.75*(-.5*dx-.37*dy+.65*z));
+    const tex=fbm(i*.22,j*.22,seed+phase);
+    s.put(i,j,mix([27,25,83],[153,198,253],light*(.67+.33*tex)),.89*smooth(0,.11,1-d));
+   }
+   for(let k=0;k<52;k++){const a=k/52*TAU,xx=x+radius*Math.cos(a),yy=y+radius*Math.sin(a);s.blob(xx,yy,1.3,1.3,core,.44*smooth(-.3,.8,-Math.cos(a)-.4*Math.sin(a)));}
+  }
+  const stars=random(seed+739);
+  for(let i=0;i<34;i++){const side=i%2?1:-1,x=fx(.5+side*(.21+.23*stars())),y=fy(.11+.70*stars()),b=.34+.65*Math.abs(Math.sin(p+i*1.7)),r=.65+stars()*1.3;s.blob(x,y,r*3,r*3,[115,153,255],b*.22);s.blob(x,y,r,r,core,b);if(i%6===0){s.blob(x,y,r*.58,r*3.4,core,b*.68);s.blob(x,y,r*3.4,r*.58,core,b*.68);}}
+ }
+ // A torn dimensional boundary with dark fissure interiors, fractured painted crystals and colored edges.
+ if(kind==='shatter'){
+  const cuts=[];
+  for(const side of [-1,1])for(let n=0;n<3;n++){
+   const pts=Array.from({length:15},(_,j)=>{const t=j/14;return [fx(.5+side*(.22+.055*n+.035*Math.sin(t*7+n)+.025*Math.sin(t*19+n*3)+.008*Math.sin(p+n))),fy(.10+.74*t)]});
+   cuts.push({pts,side,n});
+  }
+  for(const {pts,side,n} of cuts){
+   for(let j=1;j<pts.length;j++){
+    const [x0,y0]=pts[j-1],[x1,y1]=pts[j],len=Math.hypot(x1-x0,y1-y0),steps=Math.ceil(len);
+    for(let k=0;k<steps;k++){
+     const t=k/steps,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,w=(2.4+n*1.3)*(.5+.75*hash(j,k,seed+n));
+     s.blob(x,y,w*2.7,w*2.7,[123,24,189],.095,2);
+     s.blob(x,y,w*1.35,w*1.35,[21,5,45],.36,1.3);
+     s.blob(x+side*w*.72,y,w*.46,w*.69,[222,97,255],.66,1.1);
+     s.blob(x+side*w*.95,y,w*.23,w*.42,[255,224,255],.80,1.1);
+    }
+   }
+   for(let j=2;j<13;j+=3){const [x,y]=pts[j],dx=side*(8+9*hash(j,n,seed));s.line([[x,y],[x+dx*.5,y-6],[x+dx,y-14]],[105,28,192],[231,166,255],.85,.56,seed+j);}
+  }
+  const crops=[[.33,.02,.68,.53],[.03,.22,.35,.64],[.64,.20,.98,.62]];
+  for(let i=0;i<8;i++){
+   const side=i%2?1:-1,x=fx(.5+side*(.31+.075*Math.sin(i*2.4)+.011*Math.sin(p+i))),y=fy(.17+(i%4)*.17+.015*Math.cos(p+i)),h=26+12*hash(i,2,seed),w=h*.64;
+   s.stamp(painted.shard,crops[i%3],x,y,w,h,[120,41,194],[237,173,255],.94,p+i,side<0,false);
+  }
+ }
+ if(kind==='masterblades'){
+  for(const side of [-1,1]){
+   const x=fx(.5+side*.30),y=fy(.40+.035*Math.sin(p+side*.9)),h=H*.60,w=h*painted.masterblade.w/painted.masterblade.h;
+   s.stamp(painted.masterblade,[0,0,1,1],x,y,w,h,col,core,.98,p,side<0,false);
+   const trail=Array.from({length:37},(_,j)=>{const t=j/36;return [fx(.5+side*(.25+.14*Math.sin(t*2.8)+.02*Math.sin(t*12+p))),fy(.78-.52*t)]});
+   L(trail,1.05,.48);
+   for(let j=0;j<5;j++){const xx=x+side*(10+4*j),yy=y+25-j*12;s.blob(xx,yy,3,3,col,.23);s.blob(xx,yy,.9,1.5,core,.68);}
   }
  }
  // Distinct compositions, shaped using textured raster strokes and actual alpha pixels.

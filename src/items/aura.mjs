@@ -11,7 +11,7 @@ const Aura = (()=>{
   ['death','Владыка смерти','xp',4],['dragon','Дыхание дракона','gold',4],
   ['astral','Астральная вечность','xp',5],['fracture','Разлом реальности','gold',5]
  ];
- const arenaNames=['Искра новобранца','Бронзовый страж','Серебряный клинок','Золотой триумф','Платиновый ореол','Алмазная буря','Печать мастера','Венец грандмастера','Пламя чемпиона','Сияние легенды'];
+ const arenaNames=['Искра новобранца','Бронзовый страж','Серебряный клинок','Золотой триумф','Платиновый ореол','Алмазная буря','Клинки мастера','Венец грандмастера','Пламя чемпиона','Сияние легенды'];
  const catalog=Object.freeze(Object.fromEntries([
   ...rows.map(([id,name,stat,tier])=>[id,Object.freeze({id,name,source:'chest',stat,tier,pct:bonuses[tier]})]),
   ...arenaNames.map((name,i)=>{const id='arena'+(i+1);return [id,Object.freeze({id,name,source:'arena',rank:i+1,tier:Math.min(5,Math.floor(i*6/10)),pct:0})];})

@@ -69,7 +69,7 @@ fs.mkdirSync(out,{recursive:true});
    assert(await p.evaluate(()=>getComputedStyle(app.querySelector('.aura-preview .elemental-aura')).animationName==='none'));
    await p.emulateMedia({reducedMotion:'no-preference'});
    if(width===393){
-    for(const id of ['arena1','arena3','arena5','arena7','arena9','arena10']){
+    for(const id of ['arena1','arena3','arena5','arena6','arena7','arena9','arena10']){
      await p.locator('[data-act="auraPreview:'+id+'"]').tap();
      await p.locator('.aura-preview').screenshot({path:out+'/preview-'+id+'.png'});
     }
