@@ -90,13 +90,20 @@ async function grids(p,out){
     body.push('<div data-check="'+k+'"><small>'+k+'</small><div style="display:flex;align-items:center;gap:3px"><div style="width:48px">'+cell+'</div><div class="inv-equip-grid" style="display:block;width:52px">'+cell+'</div><div class="inv-detail-art" style="width:64px">'+art+'</div><div class="forge-profile"><div class="inv-detail-art" style="width:50px">'+art+'</div></div><div style="width:46px">'+loot.replace(/<span>.*<\/span>/,'')+'</div><div style="width:45px;background:#fff">'+art+'</div></div></div>');
    }
    panel.innerHTML=body.join('');
+   // The synthetic catalogue lacks the normal bag and detail layout. Give each
+   // real frame its production-size square, rather than a flex-collapsed strip.
+   for(const im of panel.querySelectorAll(gearIconSelector)){
+    const frame=im.parentElement;
+    const size=frame.classList.contains('inv-cell')?(frame.closest('.inv-equip-grid')?52:44):(frame.closest('.forge-profile')?52:64);
+    Object.assign(frame.style,{width:size+'px',height:size+'px',minWidth:size+'px',minHeight:size+'px',maxWidth:size+'px',maxHeight:size+'px',flexShrink:'0',boxSizing:'border-box'});
+   }
    await Promise.all([...panel.querySelectorAll('img')].map(im=>{im.loading='eager';return im.decode()}));
    await centerGearIcons(true);
    return [...panel.children].map(node=>({key:node.dataset.check,geometry:[...node.querySelectorAll(gearIconSelector)].map(im=>{
     const a=gearIconCenters.get(im.getAttribute('src')),r=im.getBoundingClientRect(),p=im.parentElement.getBoundingClientRect();
     if(!a)return null;
     const fit=Math.min(r.width/a.w,r.height/a.h),extent=Math.max(a.visibleW,a.visibleH)*fit;
-    return {coverage:extent/Math.min(p.width,p.height),dx:r.left+r.width/2+a.x*fit-p.left-p.width/2,dy:r.top+r.height/2+a.y*fit-p.top-p.height/2};
+    return {frame:[p.width,p.height],coverage:extent/Math.min(p.width,p.height),dx:r.left+r.width/2+a.x*fit-p.left-p.width/2,dy:r.top+r.height/2+a.y*fit-p.top-p.height/2};
    }),images:[...node.querySelectorAll('img')].map(im=>{
     const rect=im.getBoundingClientRect();return [im.getAttribute('src'),im.naturalWidth,im.naturalHeight,rect.width,rect.height,getComputedStyle(im).objectFit];
    })}));
@@ -105,7 +112,8 @@ async function grids(p,out){
   if(slot!=='companion'){
    const geo=rows.flatMap(r=>r.geometry.map(g=>({id:r.key,...g})));
    assert(geo.length>=rows.length*3,slot+' geometry sample');
-   assert(geo.every(g=>Number.isFinite(g.coverage)&&Math.abs(g.dx)<=2&&Math.abs(g.dy)<=2&&g.coverage<=.96),slot+' alpha bounds '+JSON.stringify(geo.filter(g=>!Number.isFinite(g.coverage)||Math.abs(g.dx)>2||Math.abs(g.dy)>2||g.coverage>.96).slice(0,10)));
+   const valid=g=>g.frame?.every(n=>n>=44&&n<=64)&&Math.abs(g.frame[0]-g.frame[1])<=1&&Number.isFinite(g.coverage)&&Math.abs(g.dx)<=2&&Math.abs(g.dy)<=2&&g.coverage<=.96;
+   assert(geo.every(valid),slot+' alpha bounds '+JSON.stringify(geo.filter(g=>!valid(g)).slice(0,10)));
    console.log('GEOMETRY '+slot+' '+JSON.stringify({count:geo.length,min:Math.min(...geo.map(g=>g.coverage)),max:Math.max(...geo.map(g=>g.coverage)),under60:geo.filter(g=>g.coverage<.6).map(g=>g.id)}));
   }
   await p.locator('#catalog-test').screenshot({path:out+'/grid-'+slot+'.png',timeout:30000});
