@@ -1,0 +1,288 @@
+﻿art_id;model_id;Название;Слот;Уровень;Ранг;Профиль;Значение;Комплект;Основа;Цена;Статус;SHA256
+loot32_a01_weapon_01;art_a01_weapon_01;Клинок пилигрима;weapon;1;1;Скорость атаки;0.84;—;blade;170;В игре;383c8f7ea23a60b11e2afc21d9d05484c595b1d698f526dbe44a094ca8c81549
+loot32_a01_weapon_02;art_a01_weapon_02;Меч дозорного;weapon;1;1;Скорость чар;1.16;—;blade;170;В игре;02f4d76061a3c1f80beb80101f0a5b204056c65fe46232b00d28bfbc435cb965
+loot32_a01_weapon_03;art_a01_weapon_03;Клинок полуночи;weapon;6;1;Урон питомцев;1.42;—;blade;180;В игре;eec4dc3e7019a6da560a8a2268c9bd3ae2856c43589ca178db12af8c9d30ce31
+loot32_a01_weapon_04;art_a01_weapon_04;Сабля пепла;weapon;6;1;Вампиризм;0.44;—;blade;180;В игре;8078672ab27a5dcb0d909685a0340ec4cdefbd65249e300305bda68ffaec7213
+loot32_a01_weapon_05;art_a01_weapon_05;Секира звездопада;weapon;10;2;Точность;0.88;—;blade2;520;В игре;f0e7325a6bc403bde5bad882a8ccce57762ae120ad45e8ded3c08fac0cd2c97c
+loot32_a01_weapon_06;art_a01_weapon_06;Жезл ордена;weapon;15;2;Критический урон;2.63;—;blade2;551;В игре;224c15853897e56c9ab6f3b175baabe70f04265c893318d3e1c715144c458ecd
+loot32_a01_weapon_07;art_a01_weapon_07;Посох заката;weapon;15;2;Скорость атаки;1.04;—;blade2;551;В игре;ebf96d305698a158b814859b2c989342ad8c8ea2c6becaeaf56a0e947babbb06
+loot32_a01_weapon_08;art_a01_weapon_08;Серп белого пера;weapon;20;2;Скорость чар;0.79;Танцующий с тенью;silver_staff;850;В игре;0369ab3d1919b310cb4a7b70a33deafb5dbafbd8c05f1575290ce500cd1ce691
+loot32_a02_weapon_01;art_a02_weapon_01;Клинок изгнанника;weapon;25;2;Вампиризм;0.3;Вестник смерти;silver_staff;901;В игре;156039de9cb8655a5675ffa250842e175e574577bac76ff6e87b193d48a8fba6
+loot32_a02_weapon_02;art_a02_weapon_02;Меч зимней охоты;weapon;25;2;Точность;0.48;Вестник смерти;silver_staff;901;В игре;07a45f5f8b7809abe1f36f5e884ac741e615225cb2a5115e2df1a282fbaeada1
+loot32_a02_weapon_03;art_a02_weapon_03;Клинок ледяной стражи;weapon;30;3;Критический урон;1.72;Несокрушимый;rune_staff;1700;В игре;3bcae4c5ec5c844794377dd3f10d94f71b50dbc12c17f7e039ac61859b991746
+loot32_a02_weapon_04;art_a02_weapon_04;Сабля пожара;weapon;35;3;Скорость атаки;1.23;—;rune_staff;1802;В игре;9290dbc14bfc7f671d31768c0259752b999238f9983868ac356b781de9d3d916
+loot32_a02_weapon_05;art_a02_weapon_05;Секира затмения;weapon;35;3;Скорость чар;0.94;Пожиратель душ;rune_staff;1802;В игре;18d974759a0c65d76549281fbeef7dd591f7b2cf9b169889375351865ed517d8
+loot32_a02_weapon_06;art_a02_weapon_06;Жезл капитана;weapon;40;3;Урон питомцев;1.14;Владыка зверей;frost_staff;3000;В игре;244eda73170110dd989f96ed5458848302301a3d808ac96a32af5d00cc6abed8
+loot32_a02_weapon_07;art_a02_weapon_07;Посох алой печати;weapon;40;3;Вампиризм;0.35;Владыка зверей;frost_staff;3000;В игре;01b05ec5659d2ae6a76bf0c5fd0c077b5c7132288c31141904e95a8a136f6ad7
+loot32_a02_weapon_08;art_a02_weapon_08;Серп рассвета;weapon;45;3;Точность;0.57;Танцующий с тенью;frost_staff;3180;В игре;3874908eae770a5963d4ecd0f6c7fef4f151d1540db004fbc38ea5a9fb3c86e7
+loot32_a03_weapon_01;art_a03_weapon_01;Клинок чащи;weapon;50;3;Скорость атаки;1.23;—;ember_staff;4500;В игре;1eb7243aaa8f877687ac88092e342fa5b622ddd89c596384ab3180a084e77d75
+loot32_a03_weapon_02;art_a03_weapon_02;Меч вепря;weapon;50;3;Скорость чар;0.94;Вестник смерти;ember_staff;4500;В игре;0fe4bd22f441c7bb546085f8667715ed78460bd12b6dbdd65664ae419990e2e9
+loot32_a03_weapon_03;art_a03_weapon_03;Клинок грозового перевала;weapon;55;3;Урон питомцев;1.14;Кровавый охотник;ember_staff;4770;В игре;0ae181288ce6598f309753e5d0dc558452aaa7b53ef6f13677a7a37b8d3ab7ed
+loot32_a03_weapon_04;art_a03_weapon_04;Сабля ворона;weapon;60;3;Вампиризм;0.35;Пожиратель душ;ember_staff;5040;В игре;db2ed76cb87abdf928b442e1f7e8b099571b4f90799c6c1ca1bf3714c23b0ca5
+loot32_a03_weapon_05;art_a03_weapon_05;Секира бездонной ночи;weapon;60;3;Точность;0.57;Пожиратель душ;ember_staff;5040;В игре;eca70b8a6bf0e8839e57018735cef9e94d4b0e14dd2ac26d645e33adf305d1e4
+loot32_a03_weapon_06;art_a03_weapon_06;Жезл солнечного диска;weapon;65;3;Критический урон;3.13;—;obsidian_staff;6500;В игре;1f08b6a3beff45512061f66e8151364c261f730020fd6b1cfd29ebec6aab92ff
+loot32_a03_weapon_07;art_a03_weapon_07;Посох кровавой клятвы;weapon;70;3;Скорость атаки;0.68;Танцующий с тенью;obsidian_staff;6890;В игре;f809d7da02df569a2e5d2c639318e82524a32b6319404dbec8c21dec81aae523
+loot32_a03_weapon_08;art_a03_weapon_08;Серп ветерана;weapon;70;3;Скорость чар;0.94;Танцующий с тенью;obsidian_staff;6890;В игре;5bfcfd1b9b8ae0b9d15e1f7748b878e69c7af196f489a6db705bd9b6ae8bafda
+loot32_a04_weapon_01;art_a04_weapon_01;Клинок разведчика;weapon;75;3;Вампиризм;0.35;Вестник смерти;obsidian_staff;7280;В игре;8a804d0c538337b71d43ee7e13f7a790ed813e089be74a777fc16902650d9dca
+loot32_a04_weapon_02;art_a04_weapon_02;Меч медной крепости;weapon;75;3;Точность;0.57;Вестник смерти;obsidian_staff;7280;В игре;2419cbffcb7c026054de2d020ee67b106207c6ec8a96b2d2ccd711654135e0d9
+loot32_a04_weapon_03;art_a04_weapon_03;Клинок северной звезды;weapon;79;3;Критический урон;3.13;—;obsidian_staff;7592;В игре;79111c7c556caa4cc3bb94815f8ee32760f035138370ac93e030a4ac05922195
+loot32_a04_weapon_04;art_a04_weapon_04;Сабля седого ветра;weapon;80;4;Скорость атаки;0.78;Несокрушимый;storm_staff;9000;В игре;bf712754a2b03f231958aa1a642b4a0c6d2b9e763fbc820908055b03001ed610
+loot32_a04_weapon_05;art_a04_weapon_05;Секира забвения;weapon;80;4;Скорость чар;1.08;Несокрушимый;storm_staff;9000;В игре;9689b0d7e5b390c1868d0f9c1d14962bceeb7c67fdf1dd5bd2e8fa5e2cc1aa42
+loot32_a04_weapon_06;art_a04_weapon_06;Жезл дальнего бастиона;weapon;85;4;Урон питомцев;1.33;Владыка зверей;storm_staff;9540;В игре;099cc41050fbfd72446917ef518718bb314842a1f9f3faa592470fefc235ad23
+loot32_a04_weapon_07;art_a04_weapon_07;Посох раскола;weapon;90;4;Вампиризм;0.41;Танцующий с тенью;moon_staff;11500;В игре;a0d05454d0ce7fc0668b3c542cdf60e79ab15eefa3dbcd27d734846ce3bf6e05
+loot32_a04_weapon_08;art_a04_weapon_08;Серп серафима;weapon;90;4;Точность;1.21;—;moon_staff;11500;В игре;401a6e6d941fd1e85d869fa53c85c235bdd8ad7a2f25a32af90818c2039b8025
+loot32_a05_weapon_01;art_a05_weapon_01;Клинок прилива;weapon;95;4;Скорость атаки;0.78;Вестник смерти;moon_staff;12190;В игре;747d00100a973c0d3dc59fccf625786d48d3d4b6b06ad27c63d54d563a07df67
+loot32_a05_weapon_02;art_a05_weapon_02;Кинжал зенита;weapon;100;5;Скорость чар;1.23;Кровавый охотник;ancient_staff;15000;В игре;23d48ca0d088344f78d7f7b7ff93d50ae35b5ea5f9629fc52b0339853c462869
+loot32_a05_weapon_03;art_a05_weapon_03;Меч багряной зари;weapon;100;5;Урон питомцев;1.51;Кровавый охотник;ancient_staff;15000;В игре;cfaa3c87abbf5b2e19ee2e9d699806130ca0054601abbe656415222052c4d44a
+loot32_a05_weapon_04;art_a05_weapon_04;Клеймор стужи;weapon;105;5;Вампиризм;0.47;Несокрушимый;ancient_staff;15900;В игре;a1a1ed8e3a58f793df666147e5c49d60725e3801d987d1eba79ead656fa8797b
+loot32_a05_weapon_05;art_a05_weapon_05;Сабля змея;weapon;105;5;Точность;1.37;—;ancient_staff;15900;В игре;7290699dcdd0b573fe766ea19a5b14538ec553bbb69a0a1f8aaed6f8045e9cc2
+loot32_a05_weapon_06;art_a05_weapon_06;Молот чёрной луны;weapon;110;5;Критический урон;2.26;Пожиратель душ;sun_staff;19000;В игре;00eb8bb6b8e5e674f4f1bdfa33622766527a2091e09f58360e4e6a692d0ddfee
+loot32_a05_weapon_07;art_a05_weapon_07;Жезл каменного стража;weapon;115;5;Скорость атаки;0.89;Танцующий с тенью;sun_staff;20140;В игре;7ea86ba82accf2d5b2655d6fcd4024aa876f92604bece3e7ec8a5b6aad483ba2
+loot32_a06_weapon_01;art_a06_weapon_01;Клинок мирового древа;weapon;115;5;Урон питомцев;1.51;Танцующий с тенью;sun_staff;20140;В игре;84c26779d81d7d18a40be7b2854eec846dbd75a0164f9cca031e929692b66fdb
+loot32_a06_weapon_02;art_a06_weapon_02;Меч первого огня;weapon;120;6;Вампиризм;0.52;Вестник смерти;abyss_staff;24000;В игре;a755853e68c0bdb1b72d629654453237a744b8114d928b51b2f50c5ba5d422aa
+loot32_a06_weapon_03;art_a06_weapon_03;Клинок созвездий;weapon;128;6;Точность;1.54;—;abyss_staff;26304;В игре;2075cd271d7b55b994ca4cef904e10cc6c54f9192cae5c51294a630930e7158a
+loot32_a06_weapon_04;art_a06_weapon_04;Сабля вечного пламени;weapon;128;6;Критический урон;2.53;Кровавый охотник;abyss_staff;26304;В игре;9172908d4c5d9484f613c475f2cbbb16fedfa4935f24780ddb7f5150827ff3c3
+loot32_a06_weapon_05;art_a06_weapon_05;Секира пустоты;weapon;135;6;Скорость атаки;1;Несокрушимый;void_staff;32000;В игре;cd1a4f6e58b021365f56d0c03f00c38d4766a3ad093794cd62ba0552d554f922
+loot32_a06_weapon_06;art_a06_weapon_06;Жезл небесного трона;weapon;140;6;Скорость чар;1.38;Пожиратель душ;void_staff;33920;В игре;00fc5458f8b02b868ae8a2adc0d1937da8d926d92460510a17c80575aa7a6a77
+loot32_a06_weapon_07;art_a06_weapon_07;Посох чёрного солнца;weapon;140;6;Урон питомцев;1.69;Пожиратель душ;void_staff;33920;В игре;7ca63636428a9bf02272d93440798416956dfffb4224afc56aec1a31dc1a358f
+loot32_a06_weapon_08;art_a06_weapon_08;Серп золотого крыла;weapon;150;7;Вампиризм;1.05;—;celestial_staff;40000;В игре;20acc575aef5e005c48e221710f9c0efb5507e33cf3a9342dead67aef41f9bfd
+loot32_a01_armor_01;art_a01_armor_01;Доспех пилигрима;armor;1;1;Макс. MP;1.55;—;robe;120;В игре;3f827d8ecc7c1af9632cef0d6bcf3b96b0e14dc6f7e9244ae8b69c68f52967ee
+loot32_a01_armor_02;art_a01_armor_02;Кираса дозорного;armor;1;1;Лечение навыками;1.03;—;robe;120;В игре;c06112673dab888eb25d16d04b6fec2ba84a145ecef3731984f92e70d98c13cd
+loot32_a01_armor_03;art_a01_armor_03;Латы полуночи;armor;6;1;Критический урон;2.13;—;robe;127;В игре;0186c33b362de4047fb6190eff0cd95eba70208425b321f70236b7bff5508b8c
+loot32_a01_armor_04;art_a01_armor_04;Панцирь пепла;armor;6;1;Урон питомцев;1.42;—;robe;127;В игре;ed3f52ecee43e8bb3d2b4df8e135157d7a84cc29778747bfca0e4896a0acffb1
+loot32_a01_armor_05;art_a01_armor_05;Броня звездопада;armor;10;2;Макс. HP;1.28;—;robe2;420;В игре;d710be1187665761d3de553f8d43357faa448c4f0377c2446769d609cd09c58c
+loot32_a01_armor_06;art_a01_armor_06;Доспех ордена;armor;10;2;Уклонение;0.52;—;robe2;420;В игре;464d23b15401a3716b45ed6269c8754dd4aeb76c345a813755ace14271d64b2d
+loot32_a01_armor_07;art_a01_armor_07;Кираса заката;armor;15;2;Макс. MP;1.91;—;robe2;445;В игре;176fdd16f394507c6a1b17832cef442cea4ee2912a922975cc269d3df49e9ba8
+loot32_a01_armor_08;art_a01_armor_08;Латы белого пера;armor;15;2;Лечение навыками;1.28;—;robe2;445;В игре;9f101619c287c4cc311e764722dc2f43c6a8a6b548b6ec32b057a1498c5a6d13
+loot32_a01_armor_09;art_a01_armor_09;Панцирь оккультиста;armor;20;2;Критический урон;1.44;Танцующий с тенью;silver_armor;723;В игре;35ac813f9b9a87a0aa6cf5f457d674b7b47137416cf8afff53999e891a2c2205
+loot32_a01_armor_10;art_a01_armor_10;Броня следопыта;armor;20;2;Урон питомцев;0.96;Танцующий с тенью;silver_armor;723;В игре;341a1806f50b7f50aa9a8738e20e2d057e9d1d026421db23576012c26513373d
+loot32_a02_armor_01;art_a02_armor_01;Доспех изгнанника;armor;25;2;Уклонение;0.52;—;silver_armor;766;В игре;410bf4687c30ec24ca3c3d68ceab2799244daa256f741a38a4fc8db6034c0d2e
+loot32_a02_armor_02;art_a02_armor_02;Кираса зимней охоты;armor;25;2;Макс. MP;1.05;Вестник смерти;silver_armor;766;В игре;f3f40b737e6622c90767f4ede8d6859461380f08285109692cdfb4e8af2e52b3
+loot32_a02_armor_03;art_a02_armor_03;Латы ледяной стражи;armor;30;3;Лечение навыками;0.83;Несокрушимый;rune_armor;1445;В игре;2a49e5df6dbfb0079548941369ff08a1bddef635710d634a966650d45c759a11
+loot32_a02_armor_04;art_a02_armor_04;Панцирь пожара;armor;30;3;Критический урон;1.72;Несокрушимый;rune_armor;1445;В игре;3e799eac7b2576b56b8714871c4f9b547efbdd92a7a294a32025ae1a06a55241
+loot32_a02_armor_05;art_a02_armor_05;Броня затмения;armor;35;3;Урон питомцев;1.14;Пожиратель душ;rune_armor;1532;В игре;c2004bca2f2570d6664686c745669f480b9bbf8c6a1c2006b499f893402209d0
+loot32_a02_armor_06;art_a02_armor_06;Доспех капитана;armor;35;3;Макс. HP;1.52;—;rune_armor;1532;В игре;de1b45cc70e1d47c3e7fb6580feb6d2dcd52fed481ae7820a4498a6033988cdc
+loot32_a02_armor_07;art_a02_armor_07;Кираса алой печати;armor;40;3;Уклонение;0.34;Владыка зверей;frost_armor;2550;В игре;178650eaecc7b8599f25b868b37d7a80a1346c7e48dffe0ede2f7bc47ecaa4b5
+loot32_a02_armor_08;art_a02_armor_08;Латы рассвета;armor;40;3;Макс. MP;1.25;Владыка зверей;frost_armor;2550;В игре;8841873dc47d20a4a726c49f3b8d0569d54bda8d60dc9518b71335e1056fec55
+loot32_a02_armor_09;art_a02_armor_09;Панцирь чародея;armor;45;3;Лечение навыками;0.83;Танцующий с тенью;frost_armor;2703;В игре;f94d614df428deebb31051e8541a5c365e871e529a58f14ad21bf7575a76de8a
+loot32_a02_armor_10;art_a02_armor_10;Броня рощи;armor;45;3;Критический урон;1.72;Танцующий с тенью;frost_armor;2703;В игре;8cca1ec7733418cd5266b40b4470bc0ad828c260c73c102e687c7ec7fc88d1be
+loot32_a03_armor_01;art_a03_armor_01;Доспех чащи;armor;50;3;Макс. HP;1.52;—;ember_armor;3825;В игре;a08affeaf1e2de709333764a0b73b9dbd8fa6b51cbc445af4e672fa84e48092b
+loot32_a03_armor_02;art_a03_armor_02;Кираса вепря;armor;50;3;Уклонение;0.34;Вестник смерти;ember_armor;3825;В игре;290d9aedbd7e1d872458233d5444a4caf2ffc4367dcf1713ce09fda2682fc459
+loot32_a03_armor_03;art_a03_armor_03;Латы грозового перевала;armor;55;3;Макс. MP;1.25;Кровавый охотник;ember_armor;4055;В игре;2250a0ae5dc594536978fd423f5f624e0ed94afb7581e62bcdc20fa8ac3a98c5
+loot32_a03_armor_04;art_a03_armor_04;Панцирь ворона;armor;55;3;Лечение навыками;0.83;Кровавый охотник;ember_armor;4055;В игре;d1cd61fdfcb070df8a958abbd6b0621053fd0aec6df634c7e8ac9dc0311f3f6e
+loot32_a03_armor_05;art_a03_armor_05;Броня бездонной ночи;armor;60;3;Критический урон;1.72;Пожиратель душ;ember_armor;4284;В игре;43b9d04cb5ff5df8ecc9fc7ebf1554f9373adf9e3b394450d704a4bca055d635
+loot32_a03_armor_06;art_a03_armor_06;Доспех солнечного диска;armor;60;3;Урон питомцев;2.08;—;ember_armor;4284;В игре;e95972c41829d4c5d0a1655ee80012162be9b9715dfdf5e92c12a08c1cf5cb7c
+loot32_a03_armor_07;art_a03_armor_07;Кираса кровавой клятвы;armor;65;3;Макс. HP;0.83;Владыка зверей;obsidian_armor;5525;В игре;a418ce8886d308c2961be231e53760753e4bf53872d43e3ac1abba07d4b432ab
+loot32_a03_armor_08;art_a03_armor_08;Латы ветерана;armor;65;3;Уклонение;0.34;Владыка зверей;obsidian_armor;5525;В игре;24f6dbc27ef95df8ee91b5225ac3d91f0df1c052ff4b548939b8cccadb55f590
+loot32_a03_armor_09;art_a03_armor_09;Панцирь тумана;armor;70;3;Макс. MP;1.25;Танцующий с тенью;obsidian_armor;5857;В игре;3f04834f63bc5aced11ba34624481ab5a574ead0c02ad789989c7704cd9d62c4
+loot32_a03_armor_10;art_a03_armor_10;Броня небосклона;armor;70;3;Лечение навыками;0.83;Танцующий с тенью;obsidian_armor;5857;В игре;44997e2cb98c1fdd68e8ab25d97f821c3cebf227a855362a9e986559fef3d5b6
+loot32_a04_armor_01;art_a04_armor_01;Доспех разведчика;armor;75;3;Урон питомцев;2.08;—;obsidian_armor;6188;В игре;619263e7f10a61126d0942a484b37fd4a7385c9c79a43af1dea68cbd650f3b25
+loot32_a04_armor_02;art_a04_armor_02;Кираса медной крепости;armor;75;3;Макс. HP;0.83;Вестник смерти;obsidian_armor;6188;В игре;fc010d638cfe6cb30ec0aa8fa34255c20c3c1a37dbfc752dd3da3bd4b9f3ce54
+loot32_a04_armor_03;art_a04_armor_03;Латы северной звезды;armor;79;3;Уклонение;0.34;Кровавый охотник;obsidian_armor;6453;В игре;80e769ebde0141099b36a193bc646dbd31d2ca0f2b322d24d3f87eec5755091c
+loot32_a04_armor_04;art_a04_armor_04;Панцирь седого ветра;armor;79;3;Макс. MP;1.25;Кровавый охотник;obsidian_armor;6453;В игре;22322dba9239eeb4cbe212a8e89c2c8ac6d2a42c19d7adf523442eae3a20d453
+loot32_a04_armor_05;art_a04_armor_05;Броня забвения;armor;80;4;Лечение навыками;0.96;Несокрушимый;storm_armor;7650;В игре;b2d26833bcccf2f183350377053834bcd6d4ede9941345b6d38d1fc3bbf6cfc4
+loot32_a04_armor_06;art_a04_armor_06;Доспех дальнего бастиона;armor;80;4;Критический урон;3.62;—;storm_armor;7650;В игре;412a69ce781c7980e4c41ac454c52d687b25f617f1ae6f1736dd23ba8b51463f
+loot32_a04_armor_07;art_a04_armor_07;Кираса раскола;armor;85;4;Урон питомцев;1.33;Владыка зверей;storm_armor;8109;В игре;2c92d18c15a3e5714e5f710be40b4ef54b9a49c011b46f8fe50b270d6c16d4b3
+loot32_a04_armor_08;art_a04_armor_08;Латы серафима;armor;85;4;Макс. HP;0.96;Владыка зверей;storm_armor;8109;В игре;eed9847bed044d5d04b3f1f1bd647806dbd05f2273d10700fd7a2627be946709
+loot32_a04_armor_09;art_a04_armor_09;Панцирь архонта;armor;90;4;Уклонение;0.39;Танцующий с тенью;moon_armor;9775;В игре;64b44b1e7389d4fb9944cff7960d875912e002222ab1459f2f4b1951030b53f0
+loot32_a04_armor_10;art_a04_armor_10;Броня короны;armor;90;4;Макс. MP;1.45;Танцующий с тенью;moon_armor;9775;В игре;794e6596570b78c838758498b81976059734fe5989409ff45dfb88b3af157798
+loot32_a05_armor_01;art_a05_armor_01;Доспех прилива;armor;95;4;Критический урон;3.62;—;moon_armor;10362;В игре;25fe0a6f526c6dc042c02aecab3e66f2d486a0f19d71cda981e52a4915cdc8db
+loot32_a05_armor_02;art_a05_armor_02;Кираса зенита;armor;95;4;Урон питомцев;1.33;Вестник смерти;moon_armor;10362;В игре;5c4f56f400cbbf5b56c7f8cc337a2c87d1fc8acc8d9625901ab5115f5d066a52
+loot32_a05_armor_03;art_a05_armor_03;Латы багряной зари;armor;100;5;Макс. HP;1.1;Кровавый охотник;ancient_armor;12750;В игре;5d3b4229c85c785bdadaa94ebdede065041c29c6b15551f5cc4a3dfb3874d83c
+loot32_a05_armor_04;art_a05_armor_04;Панцирь стужи;armor;100;5;Уклонение;0.45;Кровавый охотник;ancient_armor;12750;В игре;f4dc045b40f750f4189bdeae8bf880200a53dfa91400dbb908c878296f09e7b8
+loot32_a05_armor_05;art_a05_armor_05;Броня змея;armor;105;5;Макс. MP;1.64;Несокрушимый;ancient_armor;13515;В игре;17eef24c6ccd95bf59e5a99609c11ba4b688494d2af2f9a846fa6da100af65b6
+loot32_a05_armor_06;art_a05_armor_06;Доспех чёрной луны;armor;105;5;Лечение навыками;2;—;ancient_armor;13515;В игре;ecfc005ba14d4afc99b6a93265ea2922d912504925b891670cd9e36ba0ed6535
+loot32_a05_armor_07;art_a05_armor_07;Кираса каменного стража;armor;110;5;Критический урон;2.26;Пожиратель душ;sun_armor;16150;В игре;39db06bfaf47dc662ed8d55f18cb2d06cbb22860ff4a9438352b2ccbf5c88e7e
+loot32_a05_armor_08;art_a05_armor_08;Латы метели;armor;110;5;Урон питомцев;1.51;Пожиратель душ;sun_armor;16150;В игре;bf71a39a811657d26088a0c995deb686da3469c89751d4a0a98d9cfdbcc6115a
+loot32_a05_armor_09;art_a05_armor_09;Панцирь белого волка;armor;115;5;Макс. HP;1.1;Танцующий с тенью;sun_armor;17119;В игре;255efa9cf30181c7a9da98b722066f245e0c566c3b32655e10d86eb9a9a87550
+loot32_a05_armor_10;art_a05_armor_10;Броня углей;armor;115;5;Уклонение;0.45;Танцующий с тенью;sun_armor;17119;В игре;adc7609af3ba0daba6f1df9f45a9ffaa3a56be2bf492756c72f06dae64a66306
+loot32_a06_armor_01;art_a06_armor_01;Доспех мирового древа;armor;120;6;Лечение навыками;2.24;—;abyss_armor;20400;В игре;d0bcf0efab7cb5c3d63e58a24fe71dab9e1292f756816f1343742f3f9eda0486
+loot32_a06_armor_02;art_a06_armor_02;Кираса первого огня;armor;120;6;Критический урон;2.53;Вестник смерти;abyss_armor;20400;В игре;036b67b94526323137bd2de20c5cbb1850d71ebcef58c4741bdf91ce297818e1
+loot32_a06_armor_03;art_a06_armor_03;Латы созвездий;armor;128;6;Урон питомцев;1.69;Кровавый охотник;abyss_armor;22358;В игре;5eb5ffbb0dc13fc113c66ad5c4a4a88c1ed386cbbc9ac9a7114fb0200e480c95
+loot32_a06_armor_04;art_a06_armor_04;Панцирь вечного пламени;armor;128;6;Макс. HP;1.23;Кровавый охотник;abyss_armor;22358;В игре;423bec2bc4ab13613142cef282fb2848ff5c5ce4ed41af994b8b2d244aaac150
+loot32_a06_armor_05;art_a06_armor_05;Броня пустоты;armor;135;6;Уклонение;0.5;Несокрушимый;void_armor;27200;В игре;9c2fd70077ceeaa2496a3bbcf0b3d439fec86e9ab9da9550c970c69eea70a384
+loot32_a06_armor_06;art_a06_armor_06;Доспех небесного трона;armor;135;6;Макс. MP;3.36;—;void_armor;27200;В игре;4cfb9a943086810591cc132d3e9c1ccc4dce56317a53d637270f833d571c8f53
+loot32_a06_armor_07;art_a06_armor_07;Кираса чёрного солнца;armor;140;6;Лечение навыками;1.23;Пожиратель душ;void_armor;28832;В игре;ca959d900c6f68a381edefc8e0d1a7347d084422ad19fd9600327919b7fbb443
+loot32_a06_armor_08;art_a06_armor_08;Латы золотого крыла;armor;140;6;Критический урон;2.53;Пожиратель душ;void_armor;28832;В игре;e7c638f27f617b82a62c7bc4db0be9afb58fbb5b4d7416982c23c95cf4eb04d3
+loot32_a06_armor_09;art_a06_armor_09;Панцирь времени;armor;150;7;Урон питомцев;1.87;Владыка зверей;celestial_armor;34000;В игре;1525f79bb0d7289d0415a9a1353ef675be6d0858cc4a23fac4d3392514cfac76
+loot32_a06_armor_10;art_a06_armor_10;Броня бессмертия;armor;150;7;Макс. HP;1.36;Владыка зверей;celestial_armor;34000;В игре;b398cdf70c6c917cf6801c702d92fea1582f186b700478a8fcb3c7b231127f3f
+loot32_a01_head_01;art_a01_head_01;Капюшон пилигрима;head;1;1;Шанс крита;0.81;—;hood;75;В игре;02365b61c4fe5766ecfa95ed7223046559e5eccbf7a8a7d8bfb10ced82785151
+loot32_a01_head_02;art_a01_head_02;Клобук дозорного;head;1;1;Восстановление MP;1.94;—;hood;75;В игре;48e309b2da12923401a365babd5ee9c70ed2e755f657015bd48699a2a57929bd
+loot32_a01_head_03;art_a01_head_03;Шлем полуночи;head;6;1;Макс. HP;1.03;—;hood;80;В игре;3408797a817bbbcd3badeebe3af3b1766ab1968a39f7f4ed17dc7fe3a1b77ce4
+loot32_a01_head_04;art_a01_head_04;Венец пепла;head;6;1;Точность;0.71;—;hood;80;В игре;1e5abf361f326ed48d408c909e83d2848d1b1bfcc33514cfc5ecc20d599e1ce3
+loot32_a01_head_05;art_a01_head_05;Шлем звездопада;head;10;2;Макс. MP;1.91;—;helm2;380;В игре;5c848c363e74f03518b555eb897249ebb5c69d15b9131429907d6a7c56c740da
+loot32_a01_head_06;art_a01_head_06;Шлем ордена;head;10;2;Скорость чар;1.43;—;helm2;380;В игре;061540936b2290e98692671a3658d5102f6d992c2c8edca24bc8f5d26cf1ef62
+loot32_a01_head_07;art_a01_head_07;Корона заката;head;15;2;Шанс крита;1;—;helm2;403;В игре;c393e5427d39e12b61eeba176c67024bbe0993159cd3e27c4262950585036b3a
+loot32_a01_head_08;art_a01_head_08;Забрало белого пера;head;15;2;Восстановление MP;2.39;—;helm2;403;В игре;a1d1d7b31ab2188efa00600d1e178d31c94ad856f94807c3135b854c0f6ca4aa
+loot32_a01_head_09;art_a01_head_09;Капюшон оккультиста;head;20;2;Макс. HP;0.7;Танцующий с тенью;silver_head;553;В игре;cdec35318fdd82eddfda390504c4bd2d2ec38bbf2b0838608a3523995e25f163
+loot32_a01_head_10;art_a01_head_10;Венец следопыта;head;20;2;Точность;0.88;—;silver_head;553;В игре;4084d681c6bf4ea4d40782bec8e23e529ef4eecc46c3b7f8aa7de152dab03371
+loot32_a02_head_01;art_a02_head_01;Капюшон изгнанника;head;25;2;Скорость чар;0.79;Вестник смерти;silver_head;586;В игре;fd3ff18c86c4326af749cb928b4f6431b9afe7185d09d6014d602f10779b2511
+loot32_a02_head_02;art_a02_head_02;Клобук зимней охоты;head;25;2;Шанс крита;0.55;Вестник смерти;silver_head;586;В игре;e839938733dfe72db134d18d59a4be6677295884adf38415c60c74933b4dfa29
+loot32_a02_head_03;art_a02_head_03;Шлем ледяной стражи;head;30;3;Восстановление MP;1.56;Несокрушимый;rune_head;1105;В игре;03caf7371ef2ee4c38d37b9a98bb8447c45d739a795bee51775645842da5d2c6
+loot32_a02_head_04;art_a02_head_04;Венец пожара;head;30;3;Макс. HP;0.83;Несокрушимый;rune_head;1105;В игре;c0f1d40afec25e1e17abaf05d425fcf2630c70bdfa3620661d0b95c5d4c8dcd0
+loot32_a02_head_05;art_a02_head_05;Шлем затмения;head;35;3;Точность;1.04;—;rune_head;1171;В игре;6c59ac786d71139932d539163403cadcc4f94f2b63067f1e1e713093c8c89804
+loot32_a02_head_06;art_a02_head_06;Шлем капитана;head;35;3;Макс. MP;1.25;Пожиратель душ;rune_head;1171;В игре;b4fd21f3d8d63d5ee0f7ce36ab0133af9fda20c4d2cbd581913d1b74e4680287
+loot32_a02_head_07;art_a02_head_07;Корона алой печати;head;40;3;Скорость чар;0.94;Владыка зверей;frost_head;1950;В игре;8609846dd728fe3ee3b0eea925897291a38779129a2765a5930cc849db0a1e6a
+loot32_a02_head_08;art_a02_head_08;Забрало рассвета;head;40;3;Шанс крита;0.65;Владыка зверей;frost_head;1950;В игре;727a741a3df8b036eafa6f2d8dbad5ef45bb2b510d34fb3f786e66f3d82051bb
+loot32_a02_head_09;art_a02_head_09;Капюшон чародея;head;45;3;Восстановление MP;1.56;Танцующий с тенью;frost_head;2067;В игре;454365e035eaf141f12901b783709ab9aa2a59471eab986ec491068f0fd81e68
+loot32_a02_head_10;art_a02_head_10;Венец рощи;head;45;3;Макс. HP;1.52;—;frost_head;2067;В игре;442e43397ac78ca4c45caecdd5652e1b764c3c005caa2eae1f4474908f2b753b
+loot32_a03_head_01;art_a03_head_01;Капюшон чащи;head;50;3;Макс. MP;1.25;Вестник смерти;ember_head;2925;В игре;c2fe59dec28075b44db575e98b333d4941ef85206f14b122d4f3350e08e69536
+loot32_a03_head_02;art_a03_head_02;Клобук вепря;head;50;3;Скорость чар;0.94;Вестник смерти;ember_head;2925;В игре;95e7a7d91f5760f5f91383eabb173a3558adf4adc67ab4086d415bf3f3580a99
+loot32_a03_head_03;art_a03_head_03;Шлем грозового перевала;head;55;3;Шанс крита;0.65;Кровавый охотник;ember_head;3101;В игре;11a3739dddda49654fcd8d91fddb4af601ff1906e47c503fd88ed2ac7be48a9a
+loot32_a03_head_04;art_a03_head_04;Венец ворона;head;55;3;Восстановление MP;1.56;Кровавый охотник;ember_head;3101;В игре;bd1f854e799d443c96abca6386c0c5f76ad60456191b982fae68e9268cf08cbe
+loot32_a03_head_05;art_a03_head_05;Шлем бездонной ночи;head;60;3;Макс. HP;1.52;—;ember_head;3276;В игре;2af0070422ca7153f2bb9269beb541f88cde8cb05dd22e097e880a855cb1ab8d
+loot32_a03_head_06;art_a03_head_06;Шлем солнечного диска;head;60;3;Точность;0.57;Пожиратель душ;ember_head;3276;В игре;63685c73834fafb596bd311f5ff597e1c701bf77a676277e03f18234283e2a4e
+loot32_a03_head_07;art_a03_head_07;Корона кровавой клятвы;head;65;3;Макс. MP;1.25;Владыка зверей;obsidian_head;4225;В игре;46d83c18e7a24d6da4c792c1ff1fc1a4a1e358451c2cf15613f46282878900c8
+loot32_a03_head_08;art_a03_head_08;Забрало ветерана;head;65;3;Скорость чар;0.94;Владыка зверей;obsidian_head;4225;В игре;b745769b36e87d337c0e3f539df19bbeefdf6e056297d820184360efab2714a5
+loot32_a03_head_09;art_a03_head_09;Капюшон тумана;head;70;3;Шанс крита;0.65;Танцующий с тенью;obsidian_head;4479;В игре;73c17545fc5b1f3e709a6a9ed252fcd770d45fbe39e1108b59cdb1406270740b
+loot32_a03_head_10;art_a03_head_10;Венец небосклона;head;70;3;Восстановление MP;2.84;—;obsidian_head;4479;В игре;1dbe7e900670540f0c373b87b242a921d745960a8eac4bf68ed0d5fa89c69e0d
+loot32_a04_head_01;art_a04_head_01;Капюшон разведчика;head;75;3;Точность;0.57;Вестник смерти;obsidian_head;4732;В игре;77c6b4094491090ced995ebae4bd9190c3aecb437a82c651ea16cd375cb5f9cc
+loot32_a04_head_02;art_a04_head_02;Клобук медной крепости;head;75;3;Макс. MP;1.25;Вестник смерти;obsidian_head;4732;В игре;a2a67492744b9eda956d3bc84fb74dcbc8de163039c8da2fa31484c2a2940f0f
+loot32_a04_head_03;art_a04_head_03;Шлем северной звезды;head;79;3;Скорость чар;0.94;Кровавый охотник;obsidian_head;4935;В игре;4218338386e9dee26e31f59313fcb20be13d1d56e118f3fa8adc91b897e751d9
+loot32_a04_head_04;art_a04_head_04;Венец седого ветра;head;79;3;Шанс крита;0.65;Кровавый охотник;obsidian_head;4935;В игре;88a87e4c84b74b104b5a352b9e51c671559d56878fa2d4d4344fc3d997934399
+loot32_a04_head_05;art_a04_head_05;Шлем забвения;head;80;4;Восстановление MP;3.29;—;storm_head;5850;В игре;2a7539cd779068012936034a710de07d88a2332d837dd2617aa76777b957c3a5
+loot32_a04_head_06;art_a04_head_06;Шлем дальнего бастиона;head;80;4;Макс. HP;0.96;Несокрушимый;storm_head;5850;В игре;fbeeab133a704424e5e022e2410ab40d6bb6d1a40ed953ba7b457578b350530d
+loot32_a04_head_07;art_a04_head_07;Корона раскола;head;85;4;Точность;0.66;Владыка зверей;storm_head;6201;В игре;18fc869f935ac93adb8cd6cea070b90938bff581387c9e9a2bd9c74211a3d4f9
+loot32_a04_head_08;art_a04_head_08;Забрало серафима;head;85;4;Макс. MP;1.45;Владыка зверей;storm_head;6201;В игре;ff0c4e7956378e141333a1483242b5e904d2d410acf4b91c88b4b0a3a527a472
+loot32_a04_head_09;art_a04_head_09;Капюшон архонта;head;90;4;Скорость чар;1.08;Танцующий с тенью;moon_head;7475;В игре;0a4b647f09b96126ac0c4682add0b8ec533502376b37e29ce56e380b27c15b22
+loot32_a04_head_10;art_a04_head_10;Венец короны;head;90;4;Шанс крита;1.37;—;moon_head;7475;В игре;a65160c3b772b0776e13d35c84e46112fbb0d187f795af18b90fd7c71ad92ae7
+loot32_a05_head_01;art_a05_head_01;Капюшон прилива;head;95;4;Макс. HP;0.96;Вестник смерти;moon_head;7924;В игре;933ec8490ecfef8ae6af040955537ba0f60f5b2a70853a8bdd148c323a5b4a92
+loot32_a05_head_02;art_a05_head_02;Капюшон зенита;head;95;4;Точность;0.66;Вестник смерти;moon_head;7924;В игре;5e072ba09ff436fc61c292bcacb707a76fe8c1ecf3a27703d21060e1c8ec4e6e
+loot32_a05_head_03;art_a05_head_03;Шлем багряной зари;head;100;5;Макс. MP;1.64;Кровавый охотник;ancient_head;9750;В игре;41c7020f90a5db6fa6ee92f677fccbb961c02e08a0b56029d54aee1d6e053b6c
+loot32_a05_head_04;art_a05_head_04;Венец стужи;head;100;5;Скорость чар;1.23;Кровавый охотник;ancient_head;9750;В игре;60af587ec9b8672910c41968451b4e92215bed8795e71884e267988b57566b21
+loot32_a05_head_05;art_a05_head_05;Шлем змея;head;105;5;Шанс крита;1.56;—;ancient_head;10335;В игре;6bb2813a12590e6972cd4f125c03a8ff6137c6da673d694db01135ca71ca5f69
+loot32_a05_head_06;art_a05_head_06;Шлем чёрной луны;head;105;5;Восстановление MP;2.05;Несокрушимый;ancient_head;10335;В игре;95599df9fd043f3798471ed5a8ffaf97cdc003e166745b93cae45419c30358f9
+loot32_a05_head_07;art_a05_head_07;Корона каменного стража;head;110;5;Макс. HP;1.1;Пожиратель душ;sun_head;12350;В игре;0b0f2253cf6ffdcb85f2b095037a51a4815b7723918fdbf9c34abf4f68c4ef17
+loot32_a05_head_08;art_a05_head_08;Забрало метели;head;110;5;Точность;0.75;Пожиратель душ;sun_head;12350;В игре;ecec8c36d8fb6a69f4e67ad225013936321cafa4c6f08b17af8d7468c5574329
+loot32_a05_head_09;art_a05_head_09;Личина белого волка;head;115;5;Макс. MP;1.64;Танцующий с тенью;sun_head;13091;В игре;c54454c702d365afb287c1774ee72ce3267bf29aca9ed5c5138aca93a81df633
+loot32_a05_head_10;art_a05_head_10;Венец углей;head;115;5;Скорость чар;2.25;—;sun_head;13091;В игре;98ceb1681cd036efef8a4d985177d031cfdee092563fd89832a00d7b43763dc2
+loot32_a06_head_01;art_a06_head_01;Капюшон мирового древа;head;120;6;Восстановление MP;2.3;Вестник смерти;abyss_head;15600;В игре;c05da4c0b4203ed742584cde1aa2592db21374b66c71656518b5050c11517425
+loot32_a06_head_02;art_a06_head_02;Клобук первого огня;head;120;6;Макс. HP;1.23;Вестник смерти;abyss_head;15600;В игре;fe4af03ae43eace951f4e49720c6b4f9ca8d0f0448415ae954c6eb98534f2b4a
+loot32_a06_head_03;art_a06_head_03;Шлем созвездий;head;128;6;Точность;0.84;Кровавый охотник;abyss_head;17098;В игре;2cad228147ccdd8517b19f5553fdcad3f70ef7bf76708d1a751e6d26450602aa
+loot32_a06_head_04;art_a06_head_04;Венец вечного пламени;head;128;6;Макс. MP;1.84;Кровавый охотник;abyss_head;17098;В игре;a5909e9a332be22f32cb9047aa4a3674063037bf282b1f0fa295c4440f04837a
+loot32_a06_head_05;art_a06_head_05;Шлем пустоты;head;135;6;Скорость чар;2.52;—;void_head;20800;В игре;517e462491153c72ac65951654b37d8651c80aef3f038f430d77d4f986722464
+loot32_a06_head_06;art_a06_head_06;Шлем небесного трона;head;135;6;Шанс крита;0.96;Несокрушимый;void_head;20800;В игре;8714703e400bb83e2bc973fe3133d5f8683f274e059dfdd4a695b63e5ba4bad3
+loot32_a06_head_07;art_a06_head_07;Корона чёрного солнца;head;140;6;Восстановление MP;2.3;Пожиратель душ;void_head;22048;В игре;59e9e4f611cd8a67a9e1186206137e46188d637f1c37355389a0a62926601546
+loot32_a06_head_08;art_a06_head_08;Забрало золотого крыла;head;140;6;Макс. HP;1.23;Пожиратель душ;void_head;22048;В игре;b82963bace438a8489fbaa5a610a08e4755c19fa04e3887a21b277b3bfb9a1aa
+loot32_a06_head_09;art_a06_head_09;Капюшон времени;head;150;7;Точность;0.94;Владыка зверей;celestial_head;26000;В игре;abc5a8f140540ba1da132e7403e7974e46409694d03a45edbd77c60f5deca3cf
+loot32_a06_head_10;art_a06_head_10;Венец бессмертия;head;150;7;Макс. MP;3.72;—;celestial_head;26000;В игре;0fe5e31fa92eb12d8c8f4981b17bf2fd354d26897102022c38d0ef8c3151a50b
+loot32_a01_feet_01;art_a01_feet_01;Сапоги пилигрима;feet;1;1;Вампиризм;0.44;—;boots;90;В игре;22e2064de7a6112044915499e87b20ae1b9020c723175122d58e8a7d517eb533
+loot32_a01_feet_02;art_a01_feet_02;Ботфорты дозорного;feet;1;1;Точность;0.71;—;boots;90;В игре;2b219c9578badbcc29171e13529c28bca6083a6839c7cafe9fda7da0d7578a05
+loot32_a01_feet_03;art_a01_feet_03;Сабатоны полуночи;feet;6;1;Скорость атаки;0.84;—;boots;95;В игре;5dc03f60d0862493540c116b2ee61fe50304676f3b14b4b32de7bc31ab31c3ca
+loot32_a01_feet_04;art_a01_feet_04;Башмаки пепла;feet;6;1;Уклонение;0.42;—;boots;95;В игре;3dec58cd12ef0c6194d3529fc43d18e9839877ad28af4968787ee8cc47d82120
+loot32_a01_feet_05;art_a01_feet_05;Поножи звездопада;feet;10;2;Скорость чар;1.43;—;boots2;330;В игре;ea07c4136c107db42dd27a6b342fa8d58357077590249a245007373271415b50
+loot32_a01_feet_06;art_a01_feet_06;Сапоги ордена;feet;10;2;Макс. HP;1.28;—;boots2;330;В игре;e51716154cc92dd2a154f36c809c9e69c44ada7aa60dffd234b59a1bcee13769
+loot32_a01_feet_07;art_a01_feet_07;Ботфорты заката;feet;15;2;Вампиризм;0.54;—;boots2;350;В игре;714ebfe9675dcd9add177eb6f35a42fac0a555c53d0d8a53d149ce5fbfd57008
+loot32_a01_feet_08;art_a01_feet_08;Сабатоны белого пера;feet;15;2;Точность;0.88;—;boots2;350;В игре;5fe8c6788ea2d9d505391e6f7acabd1cc38d5cdcc137aa1acc42dd2029d45f56
+loot32_a01_feet_09;art_a01_feet_09;Башмаки оккультиста;feet;20;2;Скорость атаки;1.04;—;silver_feet;510;В игре;b0b9094b0acf7adf0c146dd414648119b42b4d04b4c943fffd2198c58d168972
+loot32_a01_feet_10;art_a01_feet_10;Поножи следопыта;feet;20;2;Уклонение;0.28;Танцующий с тенью;silver_feet;510;В игре;5299d761473fd3e49a0e2cf8ed29a81d6f5c6c57e91ae76450f9fdcffee24e26
+loot32_a02_feet_01;art_a02_feet_01;Сапоги изгнанника;feet;25;2;Макс. HP;0.7;Вестник смерти;silver_feet;541;В игре;4f9ef4840441b59d77f7c29956e325ef7350a37f7bd7634dba5e2244b9175a0f
+loot32_a02_feet_02;art_a02_feet_02;Ботфорты зимней охоты;feet;25;2;Вампиризм;0.3;Вестник смерти;silver_feet;541;В игре;fb861e0b8bb6d8941db3fed6018e2ef851bf595c1b5155f587e1fe957a10bd6b
+loot32_a02_feet_03;art_a02_feet_03;Сабатоны ледяной стражи;feet;30;3;Точность;0.57;Несокрушимый;rune_feet;1020;В игре;bcdf033d39ad45e38ccab7b96bb17fb8c7889b354b8f7f2efd82990f7453fdbd
+loot32_a02_feet_04;art_a02_feet_04;Башмаки пожара;feet;30;3;Скорость атаки;1.23;—;rune_feet;1020;В игре;e0d8ea44074e69cdbb9c0c01727a4cf8b2e0df5c5af60b47efbefd7f37047d6b
+loot32_a02_feet_05;art_a02_feet_05;Поножи затмения;feet;35;3;Уклонение;0.34;Пожиратель душ;rune_feet;1081;В игре;eeb76193123f4d22a87c47e8b7ced48949b9985b78a96c403d9c1ce2c04b424e
+loot32_a02_feet_06;art_a02_feet_06;Сапоги капитана;feet;35;3;Скорость чар;0.94;Пожиратель душ;rune_feet;1081;В игре;7876b02f872d5619866676a348de6c3d85475ee4f089596b61ec3faf88dc1e42
+loot32_a02_feet_07;art_a02_feet_07;Ботфорты алой печати;feet;40;3;Макс. HP;0.83;Владыка зверей;frost_feet;1800;В игре;4ce2cd201b3aad448f8201baa940a6b65d163965a17a67d77e07a65c16a49cec
+loot32_a02_feet_08;art_a02_feet_08;Сабатоны рассвета;feet;40;3;Вампиризм;0.35;Владыка зверей;frost_feet;1800;В игре;1dd5429a33ce0bb324f94dfa1b6c5339db87785811160d70c87f5ee9d2438bcf
+loot32_a02_feet_09;art_a02_feet_09;Башмаки чародея;feet;45;3;Точность;1.04;—;frost_feet;1908;В игре;64c6c71dac63b765eb61a44d56677a5f46b4bfe71c02b0442d2e418543bfe36f
+loot32_a02_feet_10;art_a02_feet_10;Поножи рощи;feet;45;3;Скорость атаки;0.68;Танцующий с тенью;frost_feet;1908;В игре;19de54e80980763543ebfb54f8a58dc2fbf1b6422c4bcd836980f73c3b8b9829
+loot32_a03_feet_01;art_a03_feet_01;Сапоги чащи;feet;50;3;Скорость чар;0.94;Вестник смерти;ember_feet;2700;В игре;2d3e9e63413155e42b32a2e49bf66184b720eb3ffc4008156b32c81961b35e29
+loot32_a03_feet_02;art_a03_feet_02;Ботфорты вепря;feet;50;3;Макс. HP;0.83;Вестник смерти;ember_feet;2700;В игре;103f3f8f949691c323690c826a5ccd5a39038af3417adb91f009f7649099e73c
+loot32_a03_feet_03;art_a03_feet_03;Сабатоны грозового перевала;feet;55;3;Вампиризм;0.35;Кровавый охотник;ember_feet;2862;В игре;aa7366e02618d9c409e32f1d6fb6beeb78d3fb77451dccd1bd8c71c75c8b24d0
+loot32_a03_feet_04;art_a03_feet_04;Башмаки ворона;feet;55;3;Точность;1.04;—;ember_feet;2862;В игре;93e40258117335689e8c799bbd6181548f1996a4c115a983e9f8cc18b902f45b
+loot32_a03_feet_05;art_a03_feet_05;Поножи бездонной ночи;feet;60;3;Скорость атаки;0.68;Пожиратель душ;ember_feet;3024;В игре;7e2285b7724e81c8a68f8a19ebb26161f81910ce8e6cc87bbaea75e77a992967
+loot32_a03_feet_06;art_a03_feet_06;Сапоги солнечного диска;feet;60;3;Уклонение;0.34;Пожиратель душ;ember_feet;3024;В игре;9fd3e11dbc2c6212b453e2aad9bb570bbaedc6f55c3d7f22a88374bcf1530e20
+loot32_a03_feet_07;art_a03_feet_07;Ботфорты кровавой клятвы;feet;65;3;Скорость чар;0.94;Владыка зверей;obsidian_feet;3900;В игре;2eee39d358bfcf736cf35e9b4e32c5a1dc155b2a49b1e65e23e61547681bb9ac
+loot32_a03_feet_08;art_a03_feet_08;Сабатоны ветерана;feet;65;3;Макс. HP;0.83;Владыка зверей;obsidian_feet;3900;В игре;75d28c9f8e4a7391467ed1a0734d191ebf592d945a2ae165c2ba106e7c54ddc2
+loot32_a03_feet_09;art_a03_feet_09;Башмаки тумана;feet;70;3;Вампиризм;0.64;—;obsidian_feet;4134;В игре;8d3d96fc0e8002f448fd867a60ab14afdec658710dca580ac06cc4d9cbdc3bfe
+loot32_a03_feet_10;art_a03_feet_10;Поножи небосклона;feet;70;3;Точность;0.57;Танцующий с тенью;obsidian_feet;4134;В игре;f0c5acb81d7402895929754026db0cff3cb8d057f65525a6b2ad517bda4c632e
+loot32_a04_feet_01;art_a04_feet_01;Сапоги разведчика;feet;75;3;Уклонение;0.34;Вестник смерти;obsidian_feet;4368;В игре;6075912ba8babdcab3881ac9c1381a8319cfcabc4ae4bbc517acd84d10c0a6c4
+loot32_a04_feet_02;art_a04_feet_02;Ботфорты медной крепости;feet;75;3;Скорость чар;0.94;Вестник смерти;obsidian_feet;4368;В игре;9ef277202cd1f9f347487220f610518b470b2f1b80c5940c3b8aa62c9485a59e
+loot32_a04_feet_03;art_a04_feet_03;Сабатоны северной звезды;feet;79;3;Макс. HP;0.83;Кровавый охотник;obsidian_feet;4555;В игре;06709401ac399282de885a7b358efd68d3889248a71111766d183c1c54ec1aab
+loot32_a04_feet_04;art_a04_feet_04;Башмаки седого ветра;feet;79;3;Вампиризм;0.64;—;obsidian_feet;4555;В игре;fc5977eb2a2c0f7cc553ac17c84365e0c693d1ea2e1a333a7377c526a18140ef
+loot32_a04_feet_05;art_a04_feet_05;Поножи забвения;feet;80;4;Точность;0.66;Несокрушимый;storm_feet;5400;В игре;8acd18374cccf38d7b9ace3a0c6916b1a286b63ab141707d2f9cac7e88dc70c8
+loot32_a04_feet_06;art_a04_feet_06;Сапоги дальнего бастиона;feet;80;4;Скорость атаки;0.78;Несокрушимый;storm_feet;5400;В игре;cc276e0d382036f1e3b2cf17abeb7b8e4b8f102a35cbdb3d6fdf9c1b5d85f663
+loot32_a04_feet_07;art_a04_feet_07;Ботфорты раскола;feet;85;4;Уклонение;0.39;Владыка зверей;storm_feet;5724;В игре;7b049b3a36df4333f6e86875a66c986408e0e2e1c85576953a362c282c83a195
+loot32_a04_feet_08;art_a04_feet_08;Сабатоны серафима;feet;85;4;Скорость чар;1.08;Владыка зверей;storm_feet;5724;В игре;6469b585d7bc0d0b1b65a464a1f5414fc0c347e21890ddc71837ba70584789e7
+loot32_a04_feet_09;art_a04_feet_09;Башмаки архонта;feet;90;4;Макс. HP;1.76;—;moon_feet;6900;В игре;6e03aa72fb32f96b52bcfb570843aad786d401166c6aa1e67eb6ee2dd33efffb
+loot32_a04_feet_10;art_a04_feet_10;Поножи короны;feet;90;4;Вампиризм;0.41;Танцующий с тенью;moon_feet;6900;В игре;d32a9bb9c6fb6c6cc8dcc68def47de2f3cd17817bbf831bb98aa7ef8613b0e70
+loot32_a05_feet_01;art_a05_feet_01;Сапоги прилива;feet;95;4;Скорость атаки;0.78;Вестник смерти;moon_feet;7314;В игре;39292dfdf6a685af2d48e57a4d3ce0aa1918e326d4702afb7e4024b3b010b189
+loot32_a05_feet_02;art_a05_feet_02;Ботфорты зенита;feet;95;4;Уклонение;0.39;Вестник смерти;moon_feet;7314;В игре;a41a768687bc8e69c7240fb6a84387064d0959f6abe2f2c6da6f15602651d015
+loot32_a05_feet_03;art_a05_feet_03;Сабатоны багряной зари;feet;100;5;Скорость чар;1.23;Кровавый охотник;ancient_feet;9000;В игре;14138b07598559d8194438505ea62cf2053144633b11ff8138f6d784c8ba4f58
+loot32_a05_feet_04;art_a05_feet_04;Башмаки стужи;feet;100;5;Макс. HP;2;—;ancient_feet;9000;В игре;395ca90f7d8698eb3f9d01270228b5cdb7c10055ed45e72539c9722e15a5cd03
+loot32_a05_feet_05;art_a05_feet_05;Поножи змея;feet;105;5;Вампиризм;0.47;Несокрушимый;ancient_feet;9540;В игре;75aa5fb447bb15fcc13177b2a22ef755c34b8b7b630f853426183ab8ff6a2c90
+loot32_a05_feet_06;art_a05_feet_06;Сапоги чёрной луны;feet;105;5;Точность;0.75;Несокрушимый;ancient_feet;9540;В игре;2d5663463cbc09645e4af114fe49735f6f2dbecf8fe1ead053d79be5a80c0852
+loot32_a05_feet_07;art_a05_feet_07;Ботфорты каменного стража;feet;110;5;Скорость атаки;0.89;Пожиратель душ;sun_feet;11400;В игре;6574e22b709fffbbf032a393da0f5a6a3b7f15d66fa3bf3cd6d818b225ada38d
+loot32_a05_feet_08;art_a05_feet_08;Сабатоны метели;feet;110;5;Уклонение;0.45;Пожиратель душ;sun_feet;11400;В игре;ef1acd178de4d81cefcc6f37eaf60ddf53ef160f877d5aa532caaaffc7d0122e
+loot32_a05_feet_09;art_a05_feet_09;Башмаки белого волка;feet;115;5;Скорость чар;2.25;—;sun_feet;12084;В игре;f25e6ef42a978685e285fff3aabf3bd772c0db02d69c8afa16be5ff3325392a9
+loot32_a05_feet_10;art_a05_feet_10;Поножи углей;feet;115;5;Макс. HP;1.1;Танцующий с тенью;sun_feet;12084;В игре;e021778b076f3b2b0ca15a6233adb4ad087d5f58221419ddc95f1c7863c7b4c8
+loot32_a06_feet_01;art_a06_feet_01;Сапоги мирового древа;feet;120;6;Точность;0.84;Вестник смерти;abyss_feet;14400;В игре;780ef0c02cfd3cdb1c9b835fb95cbd00033dea962fc5be1385fe11ff6b826cbc
+loot32_a06_feet_02;art_a06_feet_02;Ботфорты первого огня;feet;120;6;Скорость атаки;1;Вестник смерти;abyss_feet;14400;В игре;00f94e24352ff2b108da1ab6f0a0468586e72760d0ffcd0604ad5668a5118ba6
+loot32_a06_feet_03;art_a06_feet_03;Сабатоны созвездий;feet;128;6;Уклонение;0.5;Кровавый охотник;abyss_feet;15782;В игре;77f1f45fe28a68cbf0a18e268e0887204479769ee17285b990be1dbc1e968ce6
+loot32_a06_feet_04;art_a06_feet_04;Башмаки вечного пламени;feet;128;6;Скорость чар;2.52;—;abyss_feet;15782;В игре;d5c0acc5f1f0899372097a1296fedd7c4b85cda808da5ec3856a7663056440d5
+loot32_a06_feet_05;art_a06_feet_05;Поножи пустоты;feet;135;6;Макс. HP;1.23;Несокрушимый;void_feet;19200;В игре;4469db80f95dfaddf56de3e52f9f679cfdd0bd21e94d236b507fdb5f90675620
+loot32_a06_feet_06;art_a06_feet_06;Сапоги небесного трона;feet;135;6;Вампиризм;0.52;Несокрушимый;void_feet;19200;В игре;460fd8710749c6f46f03b24c575c3bd9a7dc40add2da81e8b869b0e37b975915
+loot32_a06_feet_07;art_a06_feet_07;Ботфорты чёрного солнца;feet;140;6;Точность;0.84;Пожиратель душ;void_feet;20352;В игре;aeba58dbe7e51232972a9c5551eeb11730685dec95b47536ead65027b40776b0
+loot32_a06_feet_08;art_a06_feet_08;Сабатоны золотого крыла;feet;140;6;Скорость атаки;1;Пожиратель душ;void_feet;20352;В игре;83fe3d2581eb8144beeb79fbadaaa1eb6cfd2ef8a588c362a35af1b2a1252d3a
+loot32_a06_feet_09;art_a06_feet_09;Башмаки времени;feet;150;7;Уклонение;1.01;—;celestial_feet;24000;В игре;0f93f29d48182a5eef7796d06df97651506c09a9a478688da5d5e42091998e4e
+loot32_a06_feet_10;art_a06_feet_10;Поножи бессмертия;feet;150;7;Скорость чар;1.53;Владыка зверей;celestial_feet;24000;В игре;ab80843801d97863d1f8a0fde2ab36b5b24a94c827aa21b83d07ed2462b736e5
+loot32_a01_ring_01;art_a01_ring_01;Перстень пилигрима;ring;1;1;Скорость чар;1.16;—;ring;110;В игре;526117fb255a90cae8b936f510ea51d0e0b88d1ee1625293f9ea1a3cb372ef34
+loot32_a01_ring_02;art_a01_ring_02;Кольцо дозорного;ring;6;1;Шанс крита;0.81;—;ring;117;В игре;3de7233661f1622a5c047b9bf0469d23a4f00ed27c3027a57434ab849d8a69a2
+loot32_a01_ring_03;art_a01_ring_03;Печать полуночи;ring;10;2;Вампиризм;0.54;—;ring2;450;В игре;3a5832f1384d65ef1bbb5b2517bc527deb07f4faa82196bf36da3859c666b695
+loot32_a01_ring_04;art_a01_ring_04;Перстень пепла;ring;15;2;Макс. MP;1.91;—;ring2;477;В игре;708020e9a6ff33bc2e600ec2e85613de66c15cef3db5374f14a17e252b6d392b
+loot32_a01_ring_05;art_a01_ring_05;Кольцо звездопада;ring;20;2;Урон питомцев;0.96;Танцующий с тенью;silver_ring;595;В игре;6a8d5ce704ccbf0ba392b8bccef25df5769786936349111a91ef2b710097e6b8
+loot32_a02_ring_01;art_a02_ring_01;Перстень изгнанника;ring;25;2;Скорость чар;0.79;Вестник смерти;silver_ring;631;В игре;0bdcdb4b72514c0ecd14e7ef84555b8f70ef200666061cb6d9ab4db514716a4c
+loot32_a02_ring_02;art_a02_ring_02;Кольцо зимней охоты;ring;30;3;Шанс крита;0.65;Несокрушимый;rune_ring;1190;В игре;a790aa25bc8e92ccc0b81aa9666ce0229dd4e52f01246a0539788e2e40b2152b
+loot32_a02_ring_03;art_a02_ring_03;Печать ледяной стражи;ring;35;3;Вампиризм;0.64;—;rune_ring;1261;В игре;884522e87b27f28fdf3f2e3af0340f48c6600ce1d934f9d9320f50c337788093
+loot32_a02_ring_04;art_a02_ring_04;Перстень пожара;ring;40;3;Макс. MP;1.25;Владыка зверей;frost_ring;2100;В игре;44b855e76e969bb95d1bc4a22a754a033525e472a02a6561e8240c59a2c1da07
+loot32_a02_ring_05;art_a02_ring_05;Кольцо затмения;ring;45;3;Урон питомцев;1.14;Танцующий с тенью;frost_ring;2226;В игре;2e9729c27fd516ce14615912fea29c87f4f5d4a3f5eced7e658286aa36795bba
+loot32_a03_ring_01;art_a03_ring_01;Перстень чащи;ring;50;3;Скорость чар;0.94;Вестник смерти;ember_ring;3150;В игре;1580b1da240de0de5ba43f2191034f07160f3513ce8d57cb074b719b57eb68ce
+loot32_a03_ring_02;art_a03_ring_02;Кольцо вепря;ring;55;3;Шанс крита;0.65;Кровавый охотник;ember_ring;3339;В игре;e442bc31e57b7130ca420f4c7625cafb79cc4b18ac6806a53bea7a487af3ed8e
+loot32_a03_ring_03;art_a03_ring_03;Печать грозового перевала;ring;60;3;Вампиризм;0.64;—;ember_ring;3528;В игре;995c240fdbda2538aa2654f5dd394af4f93646122acf3213e3b8240ce801163f
+loot32_a03_ring_04;art_a03_ring_04;Перстень ворона;ring;65;3;Макс. MP;1.25;Владыка зверей;obsidian_ring;4550;В игре;fb26976afceb16a129fbb30fd4c7cc8125370ed37373beb621a8c0169c809282
+loot32_a03_ring_05;art_a03_ring_05;Кольцо бездонной ночи;ring;70;3;Урон питомцев;1.14;Танцующий с тенью;obsidian_ring;4823;В игре;f65fbb73111c8989e623a6a0d04201bf19921c3c2279421ca44202b34d8d3e45
+loot32_a04_ring_01;art_a04_ring_01;Перстень разведчика;ring;75;3;Скорость чар;0.94;Вестник смерти;obsidian_ring;5096;В игре;fcc24c34904987adf7ced10614ea9924e60ea72ed0bc493171f04e32e1637099
+loot32_a04_ring_02;art_a04_ring_02;Кольцо медной крепости;ring;79;3;Шанс крита;0.65;Кровавый охотник;obsidian_ring;5314;В игре;823030d66da2cfd1339875010c3b3b487545be43dd6af473c0dcad13741898b1
+loot32_a04_ring_03;art_a04_ring_03;Печать северной звезды;ring;80;4;Вампиризм;0.75;—;storm_ring;6300;В игре;12bf3a5d1e16b53b1a5aa1c423f5b34ea74d0bfc663f76f67db82003e8c2c469
+loot32_a04_ring_04;art_a04_ring_04;Перстень седого ветра;ring;85;4;Макс. MP;1.45;Владыка зверей;storm_ring;6678;В игре;b5292d55fcec0fb84ffe7e5f38ea1905a77c7ddac6a43dd62d1bd8442be6336c
+loot32_a04_ring_05;art_a04_ring_05;Кольцо забвения;ring;90;4;Урон питомцев;1.33;Танцующий с тенью;moon_ring;8050;В игре;b6543982d3361bc4e30a7ce75fdd91b3bc24c5788753f18a84fe5065879b31d1
+loot32_a05_ring_01;art_a05_ring_01;Перстень прилива;ring;95;4;Скорость чар;1.08;Вестник смерти;moon_ring;8533;В игре;8f142fd261b33f03609f7c98323d97521ed3f8dcd8b64606f378c465257982d3
+loot32_a05_ring_02;art_a05_ring_02;Кольцо зенита;ring;100;5;Шанс крита;0.86;Кровавый охотник;ancient_ring;10500;В игре;9825d26ae2f6173e8ce75038f8b879ec75af5e074c38be5215a5737f241fd840
+loot32_a05_ring_03;art_a05_ring_03;Печать багряной зари;ring;105;5;Вампиризм;0.85;—;ancient_ring;11130;В игре;6959a44446a6bf384c60b00a972d5c45db119df2951138feb6c035a3e47a660d
+loot32_a05_ring_04;art_a05_ring_04;Перстень стужи;ring;110;5;Макс. MP;1.64;Пожиратель душ;sun_ring;13300;В игре;09a1a19c0d9eeb9fc7445353a40fe787a980f60a2a635f7a68157f27c6741ad0
+loot32_a05_ring_05;art_a05_ring_05;Кольцо змея;ring;115;5;Урон питомцев;1.51;Танцующий с тенью;sun_ring;14098;В игре;b8a77c9decb41956aea9516187652ef6fac8f3ff03b6d04854f099e2c5de5c5f
+loot32_a06_ring_01;art_a06_ring_01;Перстень мирового древа;ring;120;6;Скорость чар;1.38;Вестник смерти;abyss_ring;16800;В игре;29b235b1c71d761eb5810afc00eaa919515e260dd16722baba3598870e7a0a80
+loot32_a06_ring_02;art_a06_ring_02;Кольцо первого огня;ring;128;6;Шанс крита;0.96;Кровавый охотник;abyss_ring;18413;В игре;18d80bf64564f8ed1857349779a2cce1bcf0853f690ded9817f7bc112f99649c
+loot32_a06_ring_03;art_a06_ring_03;Печать созвездий;ring;135;6;Вампиризм;0.95;—;void_ring;22400;В игре;79504207f023e4ed0379687033978b89a50363a185eaf35ce0d99ab44acdf833
+loot32_a06_ring_04;art_a06_ring_04;Перстень вечного пламени;ring;140;6;Макс. MP;1.84;Пожиратель душ;void_ring;23744;В игре;829f4142e408f7ac589976ec8e8383cfbea9f963909311f1b71ef193e61a42c5
+loot32_a06_ring_05;art_a06_ring_05;Кольцо пустоты;ring;150;7;Урон питомцев;1.87;Владыка зверей;celestial_ring;28000;В игре;0a20dc98cbbea1aeeed54a9dbd530ecdf5b0794b969cc90277c310f85870555a
+loot32_a01_belt_01;art_a01_belt_01;Ремень пилигрима;belt;1;1;Макс. HP;1.03;—;belt;130;В игре;0ea4a625f15e13a4240e45e91d879b6f2039af5ff7435a56cfc8db1027754d46
+loot32_a01_belt_02;art_a01_belt_02;Пояс дозорного;belt;6;1;Восстановление MP;1.94;—;belt;138;В игре;256396af1cd0dc236c9597b5e8b308addc14f0995b03b9d67435f555060b6ee4
+loot32_a01_belt_03;art_a01_belt_03;Кушак полуночи;belt;10;2;Урон питомцев;1.75;—;belt2;420;В игре;7e46b03e68fea1e53cb09e6af7547b1e0b09e03428b73c7c2227a953c32eac8b
+loot32_a01_belt_04;art_a01_belt_04;Пояс пепла;belt;15;2;Уклонение;0.52;—;belt2;445;В игре;4f3da7d556da78c49a292b7b2866cd502df56747dcf0dbe6ed987d3f5816b34f
+loot32_a01_belt_05;art_a01_belt_05;Ремень звездопада;belt;20;2;Лечение навыками;0.7;Танцующий с тенью;silver_belt;595;В игре;12f192a846fb963845233265d03fa71ee25da38d799972b4f16dc1142b1ca5db
+loot32_a02_belt_01;art_a02_belt_01;Ремень изгнанника;belt;25;2;Макс. HP;0.7;Вестник смерти;silver_belt;631;В игре;cbc7b7dc32ce7a9eb905d797ffe98ceeb2f473143e112a3480c9c1b62537f5fc
+loot32_a02_belt_02;art_a02_belt_02;Пояс зимней охоты;belt;30;3;Восстановление MP;2.84;—;rune_belt;1190;В игре;538ccdb38b27ba44364177882b632e0d6236c498a38a94ca2fef7ac782aa61c7
+loot32_a02_belt_03;art_a02_belt_03;Кушак ледяной стражи;belt;35;3;Урон питомцев;1.14;Пожиратель душ;rune_belt;1261;В игре;1e35ac5ab3677aab02550d77ae86e844c20283621459680901d41c28cb83a127
+loot32_a02_belt_04;art_a02_belt_04;Пояс пожара;belt;40;3;Уклонение;0.34;Владыка зверей;frost_belt;2100;В игре;8e02fcde8010e17b984edc73f8db0a7c26c4487482d67c4f02ad94df713bd2cd
+loot32_a02_belt_05;art_a02_belt_05;Ремень затмения;belt;45;3;Лечение навыками;0.83;Танцующий с тенью;frost_belt;2226;В игре;e5517e4723d0b1bee98abc4c936b7779234b7d98f75006cbe0a4b1100e7c65dd
+loot32_a03_belt_01;art_a03_belt_01;Ремень чащи;belt;50;3;Макс. HP;0.83;Вестник смерти;ember_belt;3150;В игре;a03337c66189a0365b23b52233b8207bc634559ddd2e65c8f9de62dddc7002d7
+loot32_a03_belt_02;art_a03_belt_02;Пояс вепря;belt;55;3;Восстановление MP;2.84;—;ember_belt;3339;В игре;d8ca7cbad4c824ff552d703e30f6fb9a29b841d207c6340640d6f862147aa0d2
+loot32_a03_belt_03;art_a03_belt_03;Кушак грозового перевала;belt;60;3;Урон питомцев;1.14;Пожиратель душ;ember_belt;3528;В игре;39472351d9aca702c2e37a1292a66f3f0340e7f046b539acb33d369e8bdd2a1d
+loot32_a03_belt_04;art_a03_belt_04;Пояс ворона;belt;65;3;Уклонение;0.34;Владыка зверей;obsidian_belt;4550;В игре;d0a3e682484a9b4d69b64b73941e402c1daa5fe86c0b06c033fc847af3651c53
+loot32_a03_belt_05;art_a03_belt_05;Ремень бездонной ночи;belt;70;3;Лечение навыками;0.83;Танцующий с тенью;obsidian_belt;4823;В игре;ccf5ca7a5259f0d4c3584d2128c4c43b71f772afa156ae1aa3bc982bf7b9aa9d
+loot32_a04_belt_01;art_a04_belt_01;Ремень разведчика;belt;75;3;Макс. HP;0.83;Вестник смерти;obsidian_belt;5096;В игре;81fe15cf7069c858600d0f5a7f0cba5dd16920658a4d20608fcfb952faddca63
+loot32_a04_belt_02;art_a04_belt_02;Пояс медной крепости;belt;79;3;Восстановление MP;2.84;—;obsidian_belt;5314;В игре;1f38ad93a8fcebdc1bf6dd6d33238cbe1068a7c3cf6353a3a60641aff5462316
+loot32_a04_belt_03;art_a04_belt_03;Кушак северной звезды;belt;80;4;Урон питомцев;1.33;Несокрушимый;storm_belt;6300;В игре;be16912420b410ec0c697e0bbf1716ed6551188a2d896a5e6b499beb9e473863
+loot32_a04_belt_04;art_a04_belt_04;Пояс седого ветра;belt;85;4;Уклонение;0.39;Владыка зверей;storm_belt;6678;В игре;0c6d312c8fa6ba9b7f1f9388c4cc2b6fcf15845de6cb3743375fcd64e2f9e599
+loot32_a04_belt_05;art_a04_belt_05;Ремень забвения;belt;90;4;Лечение навыками;0.96;Танцующий с тенью;moon_belt;8050;В игре;d4e5763a7461c367d189b4006ba87bdf32631b38d1a90f54057575d66a826921
+loot32_a05_belt_01;art_a05_belt_01;Ремень прилива;belt;95;4;Макс. HP;0.96;Вестник смерти;moon_belt;8533;В игре;3b3b5a81bc93d221d4f3433dc143bec9e8ca4d6e56c56271cbff1c86ca36d7c4
+loot32_a05_belt_02;art_a05_belt_02;Пояс зенита;belt;100;5;Восстановление MP;3.75;—;ancient_belt;10500;В игре;e19eb3c26a5c2da83ddf456e6d07162aac0e672bd3155592b00fb75a4fe998bd
+loot32_a05_belt_03;art_a05_belt_03;Кушак багряной зари;belt;105;5;Урон питомцев;1.51;Несокрушимый;ancient_belt;11130;В игре;e1f90abcc91dbfb72c27e54c8c6d9f085899c0233ba406434ad33e8f7a2a6bf0
+loot32_a05_belt_04;art_a05_belt_04;Пояс стужи;belt;110;5;Уклонение;0.45;Пожиратель душ;sun_belt;13300;В игре;08cdcb21f294a580f2b324101618f136411e6d2054677a42603ac07dc5663c24
+loot32_a05_belt_05;art_a05_belt_05;Ремень змея;belt;115;5;Лечение навыками;1.1;Танцующий с тенью;sun_belt;14098;В игре;0478c5ae41eab3b8357fb51e9ccc05e933f4a018abed5a5ae5af0a080cb4786b
+loot32_a06_belt_01;art_a06_belt_01;Ремень мирового древа;belt;120;6;Макс. HP;1.23;Вестник смерти;abyss_belt;16800;В игре;cf75753db81dc04831d6ebfe196bf5d974df106239d4e8d582bd6de40136e00c
+loot32_a06_belt_02;art_a06_belt_02;Пояс первого огня;belt;128;6;Восстановление MP;4.2;—;abyss_belt;18413;В игре;cff3c2292cdaca12948963626739a189ad9e92c8fe7c0eba939137ef9b2c05ec
+loot32_a06_belt_03;art_a06_belt_03;Кушак созвездий;belt;135;6;Урон питомцев;1.69;Несокрушимый;void_belt;22400;В игре;e56dc7c8a9bf6e239d8868d95a8d1baaff8c3114f4d2c5f4c080f1d055836b43
+loot32_a06_belt_04;art_a06_belt_04;Пояс вечного пламени;belt;140;6;Уклонение;0.5;Пожиратель душ;void_belt;23744;В игре;dfd740238744a344ffa23fa07e1ec5d78f3b95b5919777af0d61d847df464f60
+loot32_a06_belt_05;art_a06_belt_05;Ремень пустоты;belt;150;7;Лечение навыками;1.36;Владыка зверей;celestial_belt;28000;В игре;e09cc68e93ef3ce306878d2ec38408980a3edcd822744a5051ce5c73acb48465

@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [core, legend, fate, comp, candidate]
+        job: [fast, core, chromium, webkit, candidate, gallery, touchkit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,20 +23,38 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --prefer-offline --no-audit
-      - if: matrix.job == 'chromium' || matrix.job == 'webkit'
+      - if: contains(fromJSON('["chromium","webkit","gallery","touchkit"]'), matrix.job)
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: loot-${{ runner.os }}-${{ runner.arch }}-${{ matrix.job }}-${{ hashFiles('package-lock.json') }}
-      - if: matrix.job == 'chromium' || matrix.job == 'webkit'
-        run: npx playwright install --with-deps ${{ matrix.job }}
+          key: loot-${{ runner.os }}-${{ runner.arch }}-${{ matrix.job == 'gallery' && 'chromium' || matrix.job == 'touchkit' && 'webkit' || matrix.job }}-${{ hashFiles('package-lock.json') }}
+      - if: contains(fromJSON('["chromium","webkit","gallery","touchkit"]'), matrix.job)
+        run: npx playwright install --with-deps ${{ matrix.job == 'gallery' && 'chromium' || matrix.job == 'touchkit' && 'webkit' || matrix.job }}
       - run: |
           case "${{ matrix.job }}" in
-            fast) npm run qa:fast -- fast && node qa/loot32.mjs ;;
-            core) node qa/loot32-comp.mjs && node qa/fate-art.mjs && node qa/fate-combat.mjs && node qa/fate-integration.mjs && node qa/run.cjs TARGETED core ;;
-            legend|fate|comp|candidate) node qa/loot32-balance.cjs ${{ matrix.job }} --economy-only ;;
-            *) node qa/loot32-ui.cjs ${{ matrix.job }} ;;
+            fast) npm run qa:full -- fast && node qa/loot32.mjs && node qa/loot32-stress.mjs ;;
+            core) node qa/loot32-comp.mjs && node qa/fate-art.mjs && node qa/fate-combat.mjs && node qa/fate-integration.mjs && node qa/run.cjs FULL core ;;
+            candidate) node qa/loot32-balance.cjs candidate ;;
+            gallery) node qa/loot32-ui.cjs chromium ;;
+            touchkit) node qa/loot32-ui.cjs webkit ;;
+            *) QA_UPGRADE_BASE=473723223081f0f52ad80058ca565d8a8d0b1c6d node qa/run.cjs FULL browser ${{ matrix.job }} ;;
           esac
+      - if: matrix.job == 'core'
+        run: |
+          mkdir -p preview
+          cp -r dist preview/
+          cp tools/loot32-preview.cjs tools/loot32-readme.txt preview/
+          node preview/loot32-preview.cjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:18332/ | grep -q 'V0.32 RC1'
+      - if: matrix.job == 'core'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Legacy-of-Summoners-V032-RC1-${{ github.sha }}
+          path: preview/
+          include-hidden-files: true
+          retention-days: 30
       - if: always()
         uses: actions/upload-artifact@v4
         with:

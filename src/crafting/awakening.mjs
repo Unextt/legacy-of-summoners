@@ -14,7 +14,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function validLines(slot,lines){return Array.isArray(lines)&&lines.length<=3&&lines.every(x=>x&&pools[slot]?.includes(x.stat)&&Number.isInteger(x.quality)&&x.quality>=0&&x.quality<4&&Number.isInteger(x.value)&&x.value>=1&&x.value<=ranges[x.stat][x.quality]&&x.value>=(x.quality?ranges[x.stat][x.quality-1]+1:1))&&new Set(lines.map(x=>x.stat)).size===lines.length;}
 function validState(slot,a){if(a===undefined)return true;return !!a&&validLines(slot,a.lines)&&Number.isSafeInteger(a.spent)&&a.spent>=0&&(a.pending===null||a.pending&&validLines(slot,a.pending.lines)&&a.pending.lines.length===a.lines.length&&Number.isSafeInteger(a.pending.cost)&&a.pending.cost>0);}
 function quote(s,G,id,action,locks=[],candidate='M'){
- const a=s.items[id],g=G.gearFor(id),p=prices[candidate];if(!a||!g||!p||!pools[g.slot]||a.broken||s.fight||s.run||!s.owned.includes(id)||s.lv<g.lv||!validState(g.slot,a.awaken)||a.awaken?.pending)return null;
+ const a=s.items[id],g=G.gearFor(id),p=prices[candidate];if(!a||!g||!p||!pools[g.slot]||a.proposal||a.broken||s.fight||s.run||!s.owned.includes(id)||s.lv<g.lv||!validState(g.slot,a.awaken)||a.awaken?.pending)return null;
  const n=capacity(a.plus),lines=a.awaken?.lines||[];if(!n||!Array.isArray(locks)||locks.some(i=>!Number.isInteger(i)||i<0||i>=n)||new Set(locks).size!==locks.length)return null;
  let base;if(action==='unlock'){if(lines.length>=n||locks.length)return null;base=p[0];}else if(action==='reroll'){if(lines.length!==n||locks.length>=n)return null;base=p[1+locks.length];}else return null;
  // Rank-scaled; min rank1 is affordable, never tied to a player's current wallet.
@@ -38,7 +38,7 @@ const A={pools,ranges,capacity,quote,validState};
 // A separate optional route, not a pity counter that can be reset or exploited.
 const tiers={D1:[1000000,1500000,2250000],D2:[750000,1250000,2000000],D3:[1250000,2000000,3000000]};
 function directedQuote(s,G,id,index,stat,candidate='D1'){
- const a=s.items[id],g=G.gearFor(id),p=tiers[candidate];if(!a||!g||!p||!Number.isInteger(index)||!A.pools[g.slot]?.includes(stat)||!a.awaken||!A.validState(g.slot,a.awaken)||a.awaken.pending)return null;
+ const a=s.items[id],g=G.gearFor(id),p=tiers[candidate];if(!a||!g||!p||a.proposal||!Number.isInteger(index)||!A.pools[g.slot]?.includes(stat)||!a.awaken||!A.validState(g.slot,a.awaken)||a.awaken.pending)return null;
  const n=A.capacity(a.plus),lines=a.awaken.lines;if(index<0||index>=n||lines.length!==n||lines.some((x,i)=>i!==index&&x.stat===stat))return null;
  const locks=lines.flatMap((x,i)=>i===index?[]:[i]);const ordinary=A.quote(s,G,id,'reroll',locks,'M');if(!ordinary)return null;
  const quality=2,value=A.ranges[stat][quality-1]+1;if(lines[index].stat===stat&&lines[index].value>=value)return null;

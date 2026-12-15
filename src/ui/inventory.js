@@ -113,7 +113,7 @@ function lootForge(id){
  const a=s.items[id],g=G.gearFor(id),q=G.rarityOf(a,g),L=G.Loot32,state=lootState(id),lines=a.lines||[];
  const button=(label,action,off=false,on=false)=>btn(label,'lootForge:'+action,off,on?'selected':'');
  if(a.proposal)return '<h3>Предложение кузнеца</h3>'+lootLines(a,g,a.proposal)+'<small>Цена уже уплачена. Отказ сохранит старые свойства.</small><div class="inv-actions">'+button('Принять','take')+button('Оставить старые','keep')+'</div><h3>Сейчас</h3>'+(a.lines?lootLines(a,g,lines):itemPropertyRowsBase(id));
- if(!q||G.gearModel(id)==='twig')return '<small>У предмета нет случайных свойств. Заточка и улучшение доступны отдельно.</small>';
+ if(a.awaken?.pending)return '<small>Сначала заверши пробуждение в кузнице.</small>';if(!q||G.gearModel(id)==='twig')return '<small>У предмета нет случайных свойств. Заточка и улучшение доступны отдельно.</small>';
  const {mode,index,locks,family}=state;
  const price=L.quote(s,id,mode,index,locks,family);
  const controls=lines.map((l,i)=>button((mode==='all'?(locks.includes(i)?'Закреплено · ':''):i===index?'✓ ':'')+lootText(a,g,l),'line:'+i,mode==='all'&&!locks.includes(i)&&locks.length>=Math.min(2,q-1),mode==='all'?locks.includes(i):i===index)).join('');

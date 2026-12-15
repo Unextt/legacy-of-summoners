@@ -58,6 +58,7 @@ const Loot32=(()=>{
   return true;
  }
  function valid(a,g){
+  if(a.proposal!==undefined&&(a.broken||a.awaken?.pending||!size(a,g)))return false;
   if(a.lines===undefined)return (a.temper===undefined||Number.isSafeInteger(a.temper)&&a.temper>0)&&
    (a.proposal===undefined||a.temper>0&&validLines(a,g,a.proposal));
   return a.affix==='plain'&&!Object.keys(a.mastery||{}).length&&rarityValid(a.rarity)&&validLines(a,g,a.lines)&&

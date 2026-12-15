@@ -40,7 +40,7 @@ async function sample(l,b,width,old){
    return {page:document.documentElement.scrollWidth-innerWidth,dialog:sheet?sheet.scrollWidth-sheet.clientWidth:0,nav:btn&&style(btn),height:sheet?.scrollHeight};
   });
   const image=await p.screenshot({path:out+'/'+n+'.png',animations:'disabled'});
-  if(!old&&engine==='chromium'&&width===320&&['forge','card','pets1'].includes(n)){
+  if(!old&&engine==='chromium'&&width===393&&['bag','offer','card'].includes(n)){
    const small=await p.screenshot({type:'jpeg',quality:62,animations:'disabled'});console.log('QAIMAGE '+n+' '+small.toString('base64'));
   }
   if(metrics[n].page||metrics[n].dialog>1)console.log('OVERFLOW',old?'base':'candidate',width,n,metrics[n],await p.evaluate(()=>{const box=document.querySelector('.inv-sheet-body');if(!box)return [];return [...box.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>box.getBoundingClientRect().right+1).slice(0,10).map(x=>[x.className,x.offsetWidth])}));
@@ -98,6 +98,17 @@ async function grids(p,out){
   },slot);
   assert(rows.every(r=>r.images.length>=6&&r.images.every(i=>i[1]&&i[2]&&i[3]&&i[4])),slot+' render');
   await p.locator('#catalog-test').screenshot({path:out+'/grid-'+slot+'.png',timeout:30000});
+  if(engine==='chromium'){
+   await p.evaluate(async()=>{
+    const table=document.querySelector('#catalog-test');
+    const nodes=[...table.querySelectorAll('[data-check]')].map(row=>row.querySelector('button')||row.querySelector('img'));
+    table.replaceChildren(...nodes);table.className='panel inv-bag-grid';
+    table.style.cssText='display:grid;grid-template-columns:repeat(7,44px);gap:4px;width:350px;height:auto;max-height:none;overflow:visible;margin:auto;padding:7px';
+    await centerGearIcons(true);
+   });
+   const pic=await p.locator('#catalog-test').screenshot({type:'jpeg',quality:84,path:out+'/cells-'+slot+'.jpg'});
+   for(let i=0;i<pic.length;i+=12000)console.log('CELLS '+slot+' '+i+' '+pic.subarray(i,i+12000).toString('base64'));
+  }
   all.push(...rows);
  }
  assert.equal(all.length,497);fs.writeFileSync(out+'/icons.json',JSON.stringify(all));

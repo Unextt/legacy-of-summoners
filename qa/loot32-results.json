@@ -1,0 +1,1158 @@
+{
+  "base": "473723223081f0f52ad80058ca565d8a8d0b1c6d",
+  "legend": "05a47d4d8a39832704d69c544965c8285ad1b094",
+  "comp": "e71b112fcf3acfab47edabb1b50404f37c725646",
+  "previousQA": "89ff8ce9d5e1e1703fdf876f8695a897760cbacd",
+  "workflow": 49490211261,
+  "scope": "Предварительная парная матрица. Финальный SHA и приёмку см. в GitHub Actions.",
+  "columns": [
+    "kind",
+    "total",
+    "wins",
+    "medianSecondsOnWin",
+    "potions",
+    "gold"
+  ],
+  "seed": 41,
+  "out": {
+    "baseFixed": [
+      [
+        "normal",
+        200,
+        200,
+        10.75,
+        0,
+        135341
+      ],
+      [
+        "boss",
+        199,
+        144,
+        57.25,
+        215,
+        174590
+      ],
+      [
+        "elite",
+        54,
+        54,
+        29,
+        0,
+        44796
+      ]
+    ],
+    "compFixed": [
+      [
+        "normal",
+        200,
+        200,
+        10.75,
+        0,
+        135341
+      ],
+      [
+        "boss",
+        199,
+        144,
+        57.25,
+        215,
+        174590
+      ],
+      [
+        "elite",
+        54,
+        54,
+        29,
+        0,
+        44796
+      ]
+    ],
+    "setFixed": [
+      [
+        "normal",
+        200,
+        200,
+        10.75,
+        0,
+        135341
+      ],
+      [
+        "boss",
+        199,
+        156,
+        56.5,
+        200,
+        190997
+      ],
+      [
+        "elite",
+        54,
+        54,
+        29,
+        0,
+        44796
+      ]
+    ],
+    "newFixed": [
+      [
+        "normal",
+        200,
+        200,
+        10.75,
+        0,
+        135341
+      ],
+      [
+        "boss",
+        199,
+        156,
+        56.75,
+        215,
+        190077
+      ],
+      [
+        "elite",
+        54,
+        54,
+        28,
+        0,
+        44796
+      ]
+    ]
+  },
+  "economy": {
+    "legend": {
+      "economyOnly": true,
+      "matrix": 0,
+      "extra": 0,
+      "runs": 0,
+      "dungeons": 0,
+      "rifts": 0,
+      "offline": 60,
+      "kills": 1132,
+      "gold": 255661.33333333334,
+      "xp": 1750406.3333333333,
+      "gear": 42.333333333333336,
+      "valuable": 27
+    },
+    "fate": {
+      "economyOnly": true,
+      "matrix": 0,
+      "extra": 0,
+      "runs": 0,
+      "dungeons": 0,
+      "rifts": 0,
+      "offline": 60,
+      "kills": 1132,
+      "gold": 255661.33333333334,
+      "xp": 1750406.3333333333,
+      "gear": 42.333333333333336,
+      "valuable": 27
+    },
+    "comp": {
+      "economyOnly": true,
+      "matrix": 0,
+      "extra": 0,
+      "runs": 0,
+      "dungeons": 0,
+      "rifts": 0,
+      "offline": 60,
+      "kills": 1132,
+      "gold": 255661.33333333334,
+      "xp": 1750406.3333333333,
+      "gear": 42.333333333333336,
+      "valuable": 27
+    },
+    "candidate": {
+      "economyOnly": true,
+      "matrix": 0,
+      "extra": 0,
+      "runs": 0,
+      "dungeons": 0,
+      "rifts": 0,
+      "offline": 60,
+      "kills": 1164,
+      "gold": 263640.6666666667,
+      "xp": 1803179.6666666667,
+      "gear": 41.333333333333336,
+      "valuable": 30
+    }
+  },
+  "stress": [
+    {
+      "spec": "chaos",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2335,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 42.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "chaos",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3351,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 29.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "chaos",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 4136,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 20.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "oracle",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2122,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1347
+      },
+      "t": 65.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "oracle",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3047,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1051
+      },
+      "t": 42.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "oracle",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3760,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1377
+      },
+      "t": 34.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "pyro",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2335,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 45.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "pyro",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3351,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 29.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "pyro",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 4136,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 24.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "frostseer",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2122,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 50,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "frostseer",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3047,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 32,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "frostseer",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3760,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "bloodsage",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2207,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 48.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "bloodsage",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3169,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 30.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "bloodsage",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3910,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 24.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "guardian",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2122,
+        "def": 1448,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 57.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "guardian",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3047,
+        "def": 1152,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 37.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "guardian",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3760,
+        "def": 1478,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 27.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "ravager",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2122,
+        "def": 1444,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 0.956297217175098,
+        "resist": 1343
+      },
+      "t": 41.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "ravager",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3047,
+        "def": 1148,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 0.97323600973236,
+        "resist": 1047
+      },
+      "t": 25.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "ravager",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3760,
+        "def": 1474,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 0.97323600973236,
+        "resist": 1373
+      },
+      "t": 19.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "assassin",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2292,
+        "def": 1444,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 43.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "assassin",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3291,
+        "def": 1148,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 25.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "assassin",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 4061,
+        "def": 1474,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 20,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "templar",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2122,
+        "def": 1444,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 54,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "templar",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3047,
+        "def": 1148,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 35.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "templar",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3760,
+        "def": 1474,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 27,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "ranger",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 2250,
+        "def": 1444,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 43.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "ranger",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 3230,
+        "def": 1148,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 27,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "ranger",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3986,
+        "def": 1474,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 22,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "beast",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 1965,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 44,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "beast",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 2821,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 37,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "beast",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3481,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 31,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "spirit",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 1965,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 73.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "spirit",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 2821,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 53.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "spirit",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3481,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 44.5,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "dragonmaster",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 1965,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 49.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "dragonmaster",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 2821,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 40.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "dragonmaster",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3481,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 33.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "wardenpet",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 1965,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 64.25,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "wardenpet",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 2821,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 48,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "wardenpet",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3481,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 40.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "soulbinder",
+      "mode": "pack",
+      "sets": {
+        "packlord": 6
+      },
+      "stats": {
+        "accuracy": 3.56,
+        "evasion": 2.44,
+        "attackSpeed": 4.57,
+        "castSpeed": 7.09,
+        "atk": 1965,
+        "def": 1442,
+        "crit": 0.3644,
+        "critMult": 1.6702,
+        "interval": 1.1953715214688725,
+        "resist": 1343
+      },
+      "t": 60.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "soulbinder",
+      "mode": "mix",
+      "sets": {
+        "hunter": 2,
+        "bastion": 2
+      },
+      "stats": {
+        "accuracy": 3.19,
+        "evasion": 2.24,
+        "attackSpeed": 2.75,
+        "castSpeed": 6.609999999999999,
+        "atk": 2821,
+        "def": 1146,
+        "crit": 0.3731,
+        "critMult": 1.6978,
+        "interval": 1.21654501216545,
+        "resist": 1047
+      },
+      "t": 46.75,
+      "won": true,
+      "arena": "win"
+    },
+    {
+      "spec": "soulbinder",
+      "mode": "fate",
+      "sets": {},
+      "stats": {
+        "accuracy": 2.89,
+        "evasion": 1.76,
+        "attackSpeed": 2.75,
+        "castSpeed": 5.12,
+        "atk": 3481,
+        "def": 1472,
+        "crit": 0.3791,
+        "critMult": 1.7129999999999999,
+        "interval": 1.21654501216545,
+        "resist": 1373
+      },
+      "t": 39.75,
+      "won": true,
+      "arena": "win"
+    }
+  ]
+}

@@ -106,6 +106,18 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
   pass('16 clips decoded offline');
  }
  pass('cold offline update, probe rejected, live battle restored');
+ if(loot32){
+  const decoded=await p.evaluate(async()=>{
+   const ids=Object.values(G.gear).filter(g=>g.art32||g.fate);
+   const names=Object.keys(G.gear).filter(k=>G.gear[k].art32||G.gear[k].fate);
+   const paths=names.map(k=>R10eAssets.gear(G,k)).concat(Object.keys(G.Companions.models).map(k=>'assets/fate/companions/'+k+'.webp'));
+   for(let i=0;i<paths.length;i+=16)await Promise.all(paths.slice(i,i+16).map(async path=>{
+    const im=new Image();im.src=path;await im.decode();if(!im.naturalWidth||!im.naturalHeight)throw Error(path);
+   }));
+   return [ids.length,new Set(paths).size];
+  });
+  assert.deepEqual(decoded,[359,395]);pass('395 LOOT32, FATE and COMP icons decoded with origin disconnected');
+ }
  await p.evaluate(()=>{
   s.fight=null;s.run=null;s.auto=false;tab='hunt';
   for(const k of ['field','city','dungeon','rifts','boss']){worldPage=k;render();if(!app.textContent.trim())throw Error(k)}
