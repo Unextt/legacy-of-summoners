@@ -189,3 +189,10 @@ body.collection-fx-off #app .aura-render>.elemental-aura{animation:none}
 #app .aura-render>.elemental-aura{filter:none}
 #app .aura-preview-portrait>.elemental-aura{height:90%;bottom:18%}
 #app .scene-pilot .battle-hero .battle-portrait.aura-render>.elemental-aura{height:90%;bottom:18%}
+
+/* R1–R14 is the visible level progression; retain the old rank-based frame and forge groups. */
+#app .inv-cell .inv-rank{white-space:nowrap;display:inline-flex;align-items:center;gap:1px;max-width:calc(100% - 4px);color:#e3ddce}
+#app .inv-cell .inv-rank-delta{font-size:8px;line-height:1;flex:none}
+#app .inv-cell .inv-rank-delta.inv-up{color:#7bdf99}
+#app .inv-cell .inv-rank-delta.inv-down{color:#ef8585}
+#app .inv-rank-note{display:block;margin:2px 0 4px;font-size:11px}
