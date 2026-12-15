@@ -1,0 +1,103 @@
+name: FATE.3c WebKit offline acceptance
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths: ['.github/workflows/fate3-webkit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Mobile unique item dialogs and actual offline cache
+        run: |
+          cat > qa/fate-mobile-local.cjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {host,launch,context,ready,GAME}=require('./rebirth/lab.cjs');
+          const engine=process.argv[2],out='qa-output/fate3/'+engine;
+          fs.mkdirSync(out,{recursive:true});
+          (async()=>{
+            const l=await host(),b=await launch(engine),report=[];
+            try{
+              for(const width of [320,393,430]){
+                const c=await context(b,width,1),p=await c.newPage(),errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                await p.addInitScript(()=>{localStorage.setItem('summoners-world-fx-v023','off');const timer=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a);});
+                if(width===393){await p.goto(l.url);await ready(p);}
+                await p.goto(l.url+GAME);
+                const ids=await p.evaluate(()=>{
+                  s=G.fresh('Призыватель','shadow');s.lv=150;s.hp=G.maxHp(s);s.mp=G.maxMp(s);
+                  for(const a of G.FateCatalog.filter(x=>x.owner==='hero'))if(!G.grantGear(s,a.id,()=>.75,true,{lv:a.level,boss:true}))throw Error(a.id);
+                  infoStack=[];tab='inventory';inventoryPage='gear';invReset();render();act('gearFilter:unique');
+                  if(invFiltered().length!==72)throw Error('unique filter '+invFiltered().length);
+                  if(!save())throw Error('save');
+                  return invFiltered();
+                });
+                assert.equal(ids.length,72);
+                const sample=width===393?ids:ids.filter(x=>x.endsWith('_08'));
+                for(const id of sample){
+                  await p.evaluate(id=>act('invOpen:'+id),id);
+                  const m=await p.evaluate(async id=>{
+                    const panel=document.querySelector('.inv-sheet'),effect=panel?.querySelector('.fate-item-panel'),img=panel?.querySelector('.inv-detail-art img');
+                    if(!panel||!effect||!img||!effect.innerText.includes('Уникальный эффект'))throw Error('detail '+id);
+                    img.loading='eager';await img.decode();
+                    if(img.naturalWidth!==192||img.naturalHeight!==192||!img.getAttribute('src').endsWith(id+'.webp'))throw Error('art '+id);
+                    const rect=panel.getBoundingClientRect();
+                    if(rect.left<-1||rect.right>innerWidth+1||document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+id);
+                    if(id.endsWith('ring_08')&&(!effect.innerText.includes('третий')||!effect.innerText.includes('12%')))throw Error('ring label');
+                    return {id,width:innerWidth};
+                  },id);report.push(m);
+                  if(id.endsWith('ring_08'))await p.screenshot({path:out+'/ring-'+width+'.png'});
+                  await p.evaluate(()=>act('invClose'));
+                }
+                if(width===393){
+                  const paths=await p.evaluate(async()=>{
+                    const cache=await caches.keys(),urls=(await Promise.all(cache.map(async k=>(await (await caches.open(k)).keys()).map(x=>x.url)))).flat();
+                    return urls.filter(x=>x.includes('/assets/fate/hero/'));
+                  });
+                  assert.equal(new Set(paths).size,72);
+                  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+                  await l.cut();
+                  try {
+                    await p.reload();
+                  } catch(e) {
+                    if(!String(e).includes('WebKit encountered an internal error'))throw e;
+                    // A fresh tab must still navigate entirely through the actual service worker.
+                    await p.goto(l.url+GAME);
+                  }
+                  assert(await p.evaluate(async()=>{try{await fetch('/fate3-origin-unavailable');return false}catch{return true}}),'origin must actually be unavailable');
+                  await p.waitForFunction(()=>typeof s!=='undefined'&&s&&s.owned.filter(k=>G.gearFor(k)?.fate).length===72&&s.owned.includes('fate_hero_ring_08'));
+                  await p.evaluate(()=>{tab='inventory';inventoryPage='gear';render();act('invOpen:fate_hero_ring_08')});
+                  await p.evaluate(async()=>{const im=document.querySelector('.inv-detail-art img');await im.decode();if(im.naturalWidth!==192)throw Error('offline art');});
+                  const decoded=await p.evaluate(async paths=>{for(const path of paths){const im=new Image();im.src=path;await im.decode();if(im.naturalWidth!==192||im.naturalHeight!==192)throw Error(path);}return paths.length;},paths);
+                  assert.equal(decoded,72);
+                  report.push({offline:true,cached:72,decoded,saveReload:true});
+                  l.blocked=false;
+                }
+                assert.deepEqual(errors,[]);await c.close();
+              }
+              console.log('FATE.3b mobile PASS',engine,report.length);
+            }finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await b.close();l.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node qa/fate-mobile-local.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate3-mobile-${{ matrix.engine }}
+          path: qa-output/fate3/
