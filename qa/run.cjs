@@ -43,7 +43,7 @@ function fast(){
  assert(test('src/order.json').battle&&!test('src/order.json').heavy);
  assert(test('src/ui/battle.js').battle&&test('src/save/decode.mjs').heavy&&test('src/save/decode.mjs').upgrade);
  assert(test('sw.js').upgrade&&test('pwa.js').upgrade&&test('new-runtime').heavy);
- run('git','diff','--check',base);
+ run('git','diff','--check',ref);
  run('git','diff','--exit-code',historicalBase,base,'--','src/core','src/save','src/data','src/items','src/characters','src/skills','src/arena','src/loot','src/pets','src/quests','src/crafting','src/rifts','src/chat','src/offline','src/economy','src/dungeons','src/combat','src/world','src/render');
  for(const f of files)if(/^(qa|tools)\/.*\.[cm]?js$/.test(f)&&fs.existsSync(f))node('--check',f);
  npm('check');

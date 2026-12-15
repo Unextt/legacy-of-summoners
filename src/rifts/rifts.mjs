@@ -1,9 +1,8 @@
-import { lootPoolPick } from '../items/gear.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
-import { grantGear, dropQuality } from '../items/gear.mjs';
+import { grantGear, dropQuality, lootPoolPick } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
 import { petGain } from '../pets/companions.mjs';
 import { bossCards, enemyRules } from '../data/regions.mjs';

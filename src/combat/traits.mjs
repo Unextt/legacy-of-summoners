@@ -1,8 +1,7 @@
-import { Loot32 } from '../items/gear.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { gearFor } from '../data/catalog.mjs';
 import { equipped } from '../data/equipment.mjs';
-import { cleanProperties, rarityOf, traitRates, traitCaps } from '../items/gear.mjs';
+import { cleanProperties, rarityOf, traitRates, traitCaps, Loot32 } from '../items/gear.mjs';
 import { PM } from '../skills/mastery.mjs';
 import { growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, racialSkill, burstOnHit, passiveEnabled, raceState } from '../skills/racial.mjs';
 import { aw } from '../characters/jobs.mjs';

@@ -1,6 +1,5 @@
-import { lootPoolPick } from '../items/gear.mjs';
 import { zones, enemies, ITEM_LIMIT, gear, pets } from '../data/catalog.mjs';
-import { grantGear, setFavorite, rarityNames, rarityOf } from '../items/gear.mjs';
+import { grantGear, setFavorite, rarityNames, rarityOf, lootPoolPick } from '../items/gear.mjs';
 import { dungeons, quests, cities } from '../data/regions.mjs';
 import { questAvailable } from '../dungeons/rooms.mjs';
 import { maxHp, maxMp } from '../characters/stats.mjs';

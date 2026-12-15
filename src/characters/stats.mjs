@@ -1,6 +1,5 @@
-import { Loot32 } from '../items/gear.mjs';
 import { stoneBonus } from '../items/stones.mjs';
-import { gearBonus, bonusEquip } from '../items/gear.mjs';
+import { gearBonus, bonusEquip, Loot32 } from '../items/gear.mjs';
 import { PM } from '../skills/mastery.mjs';
 import { specs } from '../data/skills.mjs';
 import { growthSpeed } from '../skills/racial.mjs';

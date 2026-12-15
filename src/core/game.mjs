@@ -1,4 +1,3 @@
-import { Loot32 } from '../items/gear.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { FateCatalog, FateEffects, FateChances, fateCandidates, fatePick, fateSelect, fateBattleSource } from '../data/fate-candidate.mjs';
@@ -8,7 +7,7 @@ bindVitals(maxHp,maxMp);
 import { stoneFamilies, stoneQualityNames, stoneId, stoneRanks, stoneLevels, MAX_LEVEL, ITEM_LIMIT, gearModel, gearFor, rankSets, slots, materials, stoneTypes, enemies, zones, pets, gear } from '../data/catalog.mjs';
 import { stoneValue, stoneBonus, stoneCaps, stoneCraftQuote, stoneCraft, stoneCanSocket } from '../items/stones.mjs';
 import { affixes, blankItem, equipped } from '../data/equipment.mjs';
-import { traitRates, traitCaps, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, namedBonus, bonusEquip, equipPreview, rarityNames, rarityColors, rarityOf, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, setFavorite, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, sellGear, itemBonus, gearBonus, socketCount, grantGear, forgeQuote, enchant, repair, gradeCost, improve, socket, unsocket, cardRank, skillMp, giveSkillCard, equipCard, combineCard } from '../items/gear.mjs';
+import { traitRates, traitCaps, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, namedBonus, bonusEquip, equipPreview, rarityNames, rarityColors, rarityOf, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, setFavorite, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, sellGear, itemBonus, gearBonus, socketCount, grantGear, forgeQuote, enchant, repair, gradeCost, improve, socket, unsocket, cardRank, skillMp, giveSkillCard, equipCard, combineCard, Loot32 } from '../items/gear.mjs';
 import { PM, Talent } from '../skills/mastery.mjs';
 import { skillMaxRank, skillRankLevel, skillRankCap, jobCap, pathLevel, pathJob, specLevel, specJob, races, paths, specs, skills } from '../data/skills.mjs';
 import { Legend, burstEligible, growthCatalog, growthQuote, growthTrain, growthEffects, growthSpeedValue, growthInterval, growthRegenRates, racialSkill, raceSlots } from '../skills/racial.mjs';

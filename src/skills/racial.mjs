@@ -1,9 +1,8 @@
-import { Loot32 } from '../items/gear.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { enemies, gearFor } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
 import { equipped } from '../data/equipment.mjs';
-import { cardRank, rarityOf, cleanProperties, skillMp } from '../items/gear.mjs';
+import { cardRank, rarityOf, cleanProperties, skillMp, Loot32 } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
 import { aw, offensivePet } from '../characters/jobs.mjs';
 import { enemyRules } from '../data/regions.mjs';

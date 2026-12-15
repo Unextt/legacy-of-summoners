@@ -1,10 +1,9 @@
-import { lootPoolPick } from '../items/gear.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { fateBattleSource, fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
 import { enemies, materials, pets, gear, gearFor, stoneTypes, zones, ITEM_LIMIT } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
-import { rarityValid, rarityNames, giveSkillCard, grantGear, dropQuality, namedBonus, cardRank, skillMp, syncUp, enchant } from '../items/gear.mjs';
+import { rarityValid, rarityNames, giveSkillCard, grantGear, dropQuality, namedBonus, cardRank, skillMp, syncUp, enchant, lootPoolPick } from '../items/gear.mjs';
 import { skills, legendSkillScale } from '../data/skills.mjs';
 import { Talent } from '../skills/mastery.mjs';
 import { Legend, racialSkill, growthPetAction, growthHeroDamage, growthLife, passiveEnabled, raceState, RACE_CANDIDATE, growthGuard, identityBefore, growthAsPet, identityAfter, raceSlots, racialResolve, growthOwnHeal, growthRegen, growthRegenRates, growthSpeed, growthInterval, burstTick, racialTick, identityTick, secondary } from '../skills/racial.mjs';
