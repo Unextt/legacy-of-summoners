@@ -640,3 +640,6 @@ CI 49481631323: 95% and 98% rejected (67/288 wins each), 100% accepted (70/288 v
 
 ## CORE.1 · V0.34 «Фундамент вечности» · DEV
 База и откат [release/v033-rc1](https://github.com/Unextt/legacy-of-summoners/commit/b75b21eb2501d7f6207c5243ed2ea47e7506571d), FULL исходника b01693e [3/3](https://github.com/Unextt/legacy-of-summoners/actions/runs/49558167918). Ветка dev/core-foundation-of-eternity. Выявлены повторные проходы Loot32, расчёт stats при крите, двойной JSON.parse и устаревшая версия диагностики. Начат замер node qa/core-profile.cjs с двумя питомцами и аурами. Следующие шаги — парные трассы, проверка хранилища и мобильных экранов. Без публикации.
+
+### CORE.2/3
+CORE.1 bd5cd60 [FAST](https://github.com/Unextt/legacy-of-summoners/actions/runs/49563343506) integration PASS, visual пропущен по уровню. Node 24, 5 повторов, V0.33 медианы 27,406 мс / 200 stats, 28,843 мс / 12 load, 98,03 мс / бой до 240 шагов. Изменены src/characters/stats, combat/traits, combat/battle, items/gear. Нет кэша между вызовами. QA node qa/core-trace.cjs, изолированный V8 до коммита — 45 пар, 8121 шаг, 5445 RNG совпали. Дальше — журнал, UI и версия PWA.

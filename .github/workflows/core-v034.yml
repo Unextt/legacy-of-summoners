@@ -27,6 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run qa:fast
       - run: node qa/core-profile.cjs
+      - run: node qa/core-trace.cjs
       - run: node qa/aura-v033.mjs
       - run: node qa/aura-v033-integration.mjs
       - run: npm run build

@@ -80,7 +80,7 @@ const Loot32=(()=>{
   for(const id of Object.keys(counts))for(const t of R.catalog[id].tiers)if(counts[id]>=t.count)raw[t.stat]=(raw[t.stat]||0)+t.value;
   return raw;
  }
- function stat(s,k){return Math.min(R.stats[k].cap,R.round(totals(s)[k]||0))}
+ function stat(s,k,lines=totals(s)){return Math.min(R.stats[k].cap,R.round(lines[k]||0))}
  function quote(s,id,mode,index=0,locks=[],family='any'){
   const a=s.items?.[id],g=gearFor(id);
   if(!g||!a||!s.owned.includes(id)||s.fight||s.run||a.broken||a.proposal||a.awaken?.pending||
