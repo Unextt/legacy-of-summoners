@@ -1,0 +1,234 @@
+name: FATE.3b contours, mobile UI and comparative battles
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths: ['.github/workflows/fate3-accept.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fate3-accept-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  polish:
+    if: github.ref == 'refs/heads/dev/v030-v031-fate-companions'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: python3 -m pip install --break-system-packages Pillow
+      - name: Remove only visually verified neighboring fragments and improve unique inventory
+        run: |
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          # Inspected 108 icons on dark background; preserve intentional floating crystals.
+          fixes={'fate_hero_feet_02':(0,48,13,72),'fate_hero_head_05':(87,178,105,192),'fate_hero_head_06':(0,170,192,192),'fate_hero_head_07':(75,171,105,192),'fate_pet_weapon_08':(111,177,132,192)}
+          for id,box in fixes.items():
+              p=Path('assets/fate')/('hero' if '_hero_' in id else 'companions')/(id+'.webp')
+              im=Image.open(p).convert('RGBA')
+              assert im.size==(192,192)
+              im.paste((0,0,0,0),box)
+              im.save(p,format='WEBP',lossless=True,method=6)
+          def patch(path,old,new):
+              p=Path(path);s=p.read_text()
+              if new in s:return
+              assert s.count(old)==1,(path,old,s.count(old))
+              p.write_text(s.replace(old,new,1))
+          patch('src/ui/inventory.js',"gearFilter==='all'||gearFilter==='equipped'","gearFilter==='all'||gearFilter==='unique'&&!!G.gearFor(k).fate||gearFilter==='equipped'")
+          patch('src/ui/actions.js',"['all','equipped','spare','favorite'].includes(v)","['all','equipped','spare','favorite','unique'].includes(v)")
+          patch('src/ui/skills.js',"['favorite','★ Избр.']","['favorite','★ Избр.'],['unique','◆ Уник.']")
+          patch('src/ui/skills.js',"С — доп. свойство.","С — доп. свойство, ◆ — уникальный эффект.")
+          patch('src/ui/inventory.js',"return fateItemPanel(k)+itemPropertyRowsBase(k);","return itemPropertyRowsBase(k);")
+          patch('src/ui/skills.js','<div class="inv-actions ui21-item-quick-actions">','${fateItemPanel(k)}<div class="inv-actions ui21-item-quick-actions">')
+          patch('src/ui/inventory.js',"function fateEffectLabel(g){return G.FateEffects[g.fate.effect]+' · +'+g.fate.pct+'%';}","function fateEffectLabel(g){return g.fate.effect==='seriesEcho'?'Каждый третий успешный обычный удар героя: +'+g.fate.pct+'% урона до защиты. Без дополнительной атаки.':G.FateEffects[g.fate.effect]+' · '+(g.fate.effect.endsWith('Guard')?'':' +')+g.fate.pct+'%';}")
+          PY
+      - run: npm run build && npm run check && npm run catalog
+      - run: node qa/fate-art.mjs
+      - name: Commit visual fixes only to DEV
+        id: commit
+        run: |
+          git add assets/fate src/ui/inventory.js src/ui/skills.js src/ui/actions.js summoners-v010c-demo.html sw.js
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then git commit -m "FATE.3b: clean five icons, unique filter and visible effect"; git push origin HEAD:refs/heads/dev/v030-v031-fate-companions; fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  balance:
+    needs: polish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.polish.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - name: Paired unforced fights for every unique item
+        run: |
+          cat > qa/fate-balance-local.cjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {G,make,builds,seed,rotate}=require('./v018-rifts-balance.cjs');
+          const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
+          const old=loadEngine(get('05a47d4d8a39832704d69c544965c8285ad1b094'));
+          const rows=[],legacy=[];
+          function fight(g,s,e,code){
+            const r=seed(code),kills=s.kills,potions=s.potions,trace=[];
+            s.hp=g.maxHp(s);s.mp=g.maxMp(s);s.auto=false;s.pendingLoot=null;
+            assert(g.start(s,e.id),'start '+e.id);
+            let ticks=0,damage=0;
+            while(s.fight&&ticks<1440){
+              if(ticks%4===0)rotate(g,s,r);
+              if(!s.fight)break;
+              g.tick(s,r,.25);ticks++;
+              trace.push([s.hp,s.mp,s.fight?.hp??null,s.fight?.shield??null,s.fight?.elapsed??null]);
+            }
+            return {win:s.kills>kills,timeout:!!s.fight,seconds:ticks/4,potionsUsed:Math.max(0,potions-s.potions),hp:s.hp,mp:s.mp,enemyHp:s.fight?.hp??null,trace};
+          }
+          function light(x){const {trace,...v}=x;return v;}
+          function load(g,s){const q=g.load(JSON.stringify(s));assert(q,'profile load');return q;}
+          function enemy(lv,boss){return G.enemies.filter(e=>!!e.boss===boss&&!e.dungeonOnly&&e.lv<=lv).sort((a,b)=>b.lv-a.lv)[0];}
+          function wear(s,id,model,rarity,band){
+            const k=G.grantGear(s,model,()=>.75,true,{lv:G.gear[model].lv,boss:true});
+            assert(k&&G.equip(s,k),id+' equip '+model);
+            Object.assign(s.items[k],{rarity,mastery:{},affix:'plain',plus:[0,5,10][band],grade:[1,4,8][band]});
+          }
+          for(const [i,b] of builds.entries())for(const lv of [50,150]){
+            const a=make(old,lv,b,1,i),e=enemy(lv,true);
+            const x=fight(old,load(old,a),e,100+i),y=fight(G,load(G,a),e,100+i);
+            assert.deepEqual(JSON.parse(JSON.stringify(x.trace)),JSON.parse(JSON.stringify(y.trace)),b.spec+' '+lv+' legacy trace');
+            assert.equal(x.win,y.win);legacy.push({spec:b.spec,lv,...light(y)});
+          }
+          const bySpec=n=>builds.findIndex(b=>b.spec===n);
+          for(const [i,a] of G.FateCatalog.filter(x=>x.owner==='hero').entries()){
+            const m=G.gear[a.id],effect=a.effect;
+            let index=i%builds.length;
+            if(a.form==='blade')index=bySpec(effect==='bleedDamage'||effect==='seriesEcho'?'assassin':'ravager');
+            if(a.form==='staff')index=bySpec(effect==='petSkillDamage'?'beast':effect==='burnDamage'?'pyro':effect==='frostDamage'?'frostseer':'chaos');
+            if(effect==='seriesEcho'||effect==='evadeDamage')index=bySpec('assassin');
+            if(effect==='dualPetDamage'||effect==='petSkillDamage')index=bySpec('beast');
+            if(effect==='burnDamage')index=bySpec('pyro');
+            if(effect==='frostDamage')index=bySpec('frostseer');
+            if(effect==='bleedDamage')index=bySpec('assassin');
+            const build=builds[index]||builds[i%builds.length];
+            for(const band of [1,2])for(const boss of [false,true]){
+              const p=make(G,a.level,build,band,index),ordinary=load(G,p),unique=load(G,p),e=enemy(a.level,boss);
+              wear(ordinary,a.id,m.fate.baseModel,a.rarity,band);
+              wear(unique,a.id,a.id,a.rarity,band);
+              assert(G.FateCombat.bonuses(unique)[effect]>0);
+              const code=10000+i*19+band*2+Number(boss);
+              const x=fight(G,ordinary,e,code),y=fight(G,unique,e,code);
+              rows.push({id:a.id,effect,spec:build.spec,band,boss,enemy:e.id,ordinary:light(x),unique:light(y)});
+            }
+          }
+          assert.equal(rows.length,288);assert.equal(legacy.length,30);
+          const summary={pairs:rows.length,legacy:legacy.length,ordinaryWins:rows.filter(r=>r.ordinary.win).length,uniqueWins:rows.filter(r=>r.unique.win).length,improvedWins:rows.filter(r=>!r.ordinary.win&&r.unique.win).length,lostWins:rows.filter(r=>r.ordinary.win&&!r.unique.win).length,timeouts:rows.filter(r=>r.ordinary.timeout||r.unique.timeout).length,scope:'matched synthetic full fights, equal rarity/forge, limited builds and seeds; not final live balance'};
+          fs.mkdirSync('qa-output/fate3',{recursive:true});fs.writeFileSync('qa-output/fate3/balance.json',JSON.stringify({summary,legacy,rows},null,2));
+          console.log(JSON.stringify(summary));console.log('RING',JSON.stringify(rows.filter(r=>r.id==='fate_hero_ring_08')));
+          JS
+          node qa/fate-balance-local.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate3-balance
+          path: qa-output/fate3/
+  mobile:
+    needs: polish
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.polish.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Mobile unique item dialogs and actual offline cache
+        run: |
+          cat > qa/fate-mobile-local.cjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {host,launch,context,ready,GAME}=require('./rebirth/lab.cjs');
+          const engine=process.argv[2],out='qa-output/fate3/'+engine;
+          fs.mkdirSync(out,{recursive:true});
+          (async()=>{
+            const l=await host(),b=await launch(engine),report=[];
+            try{
+              for(const width of [320,393,430]){
+                const c=await context(b,width,1),p=await c.newPage(),errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                await p.addInitScript(()=>{localStorage.setItem('summoners-world-fx-v023','off');const timer=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a);});
+                if(width===393){await p.goto(l.url);await ready(p);}
+                await p.goto(l.url+GAME);
+                const ids=await p.evaluate(()=>{
+                  s=G.fresh('Призыватель','shadow');s.lv=150;s.hp=G.maxHp(s);s.mp=G.maxMp(s);
+                  for(const a of G.FateCatalog.filter(x=>x.owner==='hero'))if(!G.grantGear(s,a.id,()=>.75,true,{lv:a.level,boss:true}))throw Error(a.id);
+                  infoStack=[];tab='inventory';inventoryPage='gear';invReset();render();act('gearFilter:unique');
+                  if(invFiltered().length!==72)throw Error('unique filter '+invFiltered().length);
+                  if(!save())throw Error('save');
+                  return invFiltered();
+                });
+                assert.equal(ids.length,72);
+                const sample=width===393?ids:ids.filter(x=>x.endsWith('_08'));
+                for(const id of sample){
+                  await p.evaluate(id=>act('invOpen:'+id),id);
+                  const m=await p.evaluate(async id=>{
+                    const panel=document.querySelector('.inv-sheet'),effect=panel?.querySelector('.fate-item-panel'),img=panel?.querySelector('.inv-detail-art img');
+                    if(!panel||!effect||!img||!effect.innerText.includes('Уникальный эффект'))throw Error('detail '+id);
+                    img.loading='eager';await img.decode();
+                    if(img.naturalWidth!==192||img.naturalHeight!==192||!img.getAttribute('src').endsWith(id+'.webp'))throw Error('art '+id);
+                    const rect=panel.getBoundingClientRect();
+                    if(rect.left<-1||rect.right>innerWidth+1||document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+id);
+                    if(id.endsWith('ring_08')&&(!effect.innerText.includes('третий')||!effect.innerText.includes('12%')))throw Error('ring label');
+                    return {id,width:innerWidth};
+                  },id);report.push(m);
+                  if(id.endsWith('ring_08'))await p.screenshot({path:out+'/ring-'+width+'.png'});
+                  await p.evaluate(()=>act('invClose'));
+                }
+                if(width===393){
+                  const paths=await p.evaluate(async()=>{
+                    const cache=await caches.keys(),urls=(await Promise.all(cache.map(async k=>(await (await caches.open(k)).keys()).map(x=>x.url)))).flat();
+                    return urls.filter(x=>x.includes('/assets/fate/hero/'));
+                  });
+                  assert.equal(new Set(paths).size,72);
+                  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+                  await c.setOffline(true);
+                  await p.reload();
+                  await p.waitForFunction(()=>typeof s!=='undefined'&&s&&s.owned.includes('fate_hero_ring_08'));
+                  await p.evaluate(()=>{tab='inventory';inventoryPage='gear';render();act('invOpen:fate_hero_ring_08')});
+                  await p.evaluate(async()=>{const im=document.querySelector('.inv-detail-art img');await im.decode();if(im.naturalWidth!==192)throw Error('offline art');});
+                  report.push({offline:true,cached:72,saveReload:true});
+                }
+                assert.deepEqual(errors,[]);await c.close();
+              }
+              console.log('FATE.3b mobile PASS',engine,report.length);
+            }finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await b.close();l.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node qa/fate-mobile-local.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate3-mobile-${{ matrix.engine }}
+          path: qa-output/fate3/
