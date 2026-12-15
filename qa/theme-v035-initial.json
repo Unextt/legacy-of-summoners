@@ -1,5 +1,5 @@
 {
-  "stage": "THEME.5–6 acceptance WIP",
+  "stage": "THEME.7 RC1 candidate",
   "base": "14daa276fcc4e2289edae9f199d6aed1e82822ae",
   "checks": {
     "originalHtmlSha256": "PASS",
@@ -25,13 +25,35 @@
         16929164687,
         16931527029
       ]
+    },
+    "expandedCI": {
+      "run": 49653944239,
+      "sha": "1d8fa3c37e293084608ed5a9f9b4db946810e17d",
+      "result": "3/3 PASS",
+      "cacheCount": 1338,
+      "artifacts": [
+        16933781640,
+        16934170914
+      ]
+    },
+    "releaseLabel": {
+      "version": "V0.35 RC1",
+      "cacheSuffix": "9024d44f8064a4c3",
+      "changedCacheEntries": [
+        "index.html",
+        "manifest.webmanifest",
+        "pwa.js",
+        "summoners-v010c-demo.html"
+      ],
+      "originalHashes": "PASS",
+      "kernelBytes": "PASS",
+      "pending": "Repeat targeted CI on labeled candidate; physical iPhone and direct screenshot review not performed"
     }
   },
   "remaining": [
-    "Expanded dialog and rarity/contrast checks",
-    "Actual offline upgrade and cold launch",
-    "Inspect screenshots",
-    "Final release labeling and acceptance"
+    "CI on version-labeled candidate",
+    "Visual owner acceptance",
+    "Publication only after separate authorization"
   ],
   "mainChanged": false
 }

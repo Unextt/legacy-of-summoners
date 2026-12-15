@@ -32,7 +32,7 @@ async function stage(p){
   const c=await context(b,393,1);
   await c.addInitScript(()=>{localStorage.setItem('summoners-world-fx-v023','off');const timer=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a);});
   let p=await c.newPage();await p.goto(l.url);await ready(p);
-  const old=await status(p);assert(old.complete);
+  const old=await status(p);assert(old.complete);assert.equal(old.version,'V0.34 RC1');
   await p.goto(l.url+GAME);
   await p.fill('#create [name=name]','Тест темы');
   await p.locator('#create button.primary').tap();
@@ -43,7 +43,7 @@ async function stage(p){
   await p.close();await new Promise(r=>setTimeout(r,1400));await l.cut();
   p=await c.newPage();await p.goto(l.url);await ready(p);
   const next=await status(p,'PWA_CACHE_VERIFY');
-  assert(next.complete);assert.equal(next.count,expected);assert.notEqual(next.cache,old.cache);
+  assert(next.complete);assert.equal(next.version,'V0.35 RC1');assert.equal(next.count,expected);assert.notEqual(next.cache,old.cache);
   await p.goto(l.url+GAME);
   await p.waitForFunction(()=>typeof gameThemeId!=='undefined'&&typeof s!=='undefined'&&!!s);
   assert.deepEqual(await p.evaluate(()=>[s.name,s.lv,s.gold,s.weapon]),before);
@@ -61,7 +61,7 @@ async function stage(p){
   await p.locator('#game-theme-select').selectOption('legacy');
   await p.reload();assert.equal(await p.evaluate(()=>gameThemeId),'legacy');
   assert.deepEqual(await p.evaluate(()=>[s.name,s.lv,s.gold,s.weapon]),before);
-  console.log('PASS',engine,'V0.34 to theme candidate, verified cache',next.count,'cold offline boot, offline switch and reload, intact hero');
+  console.log('PASS',engine,'V0.34 to V0.35 RC1, verified cache',next.count,'cold offline boot, offline switch and reload, intact hero');
   fs.writeFileSync(out+'/offline.json',JSON.stringify({old,next,hero:before,success:true},null,2));
   await c.close();
  }finally{await b.close();l.close()}
