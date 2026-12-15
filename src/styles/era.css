@@ -179,3 +179,6 @@ body:not(.battle-stable) #app :is(.p24-stats,.p24-skill,.ui21-world-summary,.ui2
 #app .aura-row[role=status]{grid-template-columns:minmax(0,1fr)}
 @keyframes elemental-aura-frames{0.00000%{background-position:0.00000% 0}8.33333%{background-position:9.09091% 0}16.66667%{background-position:18.18182% 0}25.00000%{background-position:27.27273% 0}33.33333%{background-position:36.36364% 0}41.66667%{background-position:45.45455% 0}50.00000%{background-position:54.54545% 0}58.33333%{background-position:63.63636% 0}66.66667%{background-position:72.72727% 0}75.00000%{background-position:81.81818% 0}83.33333%{background-position:90.90909% 0}91.66667%{background-position:100.00000% 0}100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){#app .aura-render>.elemental-aura{animation:none;background-position:0 0}}
+
+/* V0.33: obey the existing user preference for collection effects. */
+body.collection-fx-off #app .aura-render>.elemental-aura{animation:none}

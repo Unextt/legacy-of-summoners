@@ -1,5 +1,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {GAME,profile,host,launch,context}=require('./rebirth/lab.cjs');
+const http=require('node:http'),path=require('node:path');
+const {chromium,webkit}=require('playwright');
+const GAME='summoners-v010c-demo.html';
+const launch=engine=>({chromium,webkit})[engine].launch();
+const context=(browser,width)=>browser.newContext({viewport:{width,height:852},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+async function host(){
+ const mime={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.wav':'audio/wav'};
+ const srv=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';if(!/^[a-zA-Z0-9._/-]+$/.test(name)||name.includes('..'))return res.writeHead(404).end();const f=path.join('dist',name);if(!fs.statSync(f,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res);});
+ await new Promise(r=>srv.listen(0,'127.0.0.1',r));return {url:'http://127.0.0.1:'+srv.address().port+'/',close:()=>{srv.closeAllConnections();srv.close()}};
+}
 const engine=process.argv[2]||'chromium',out='qa-output/aura-v033/'+engine;
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
@@ -12,8 +21,12 @@ fs.mkdirSync(out,{recursive:true});
    await p.goto(l.url+GAME);
    await p.fill('#create [name=name]','Ауры');await p.locator('#create button.primary').tap();
    await p.waitForSelector('.hunt-banner');
-   await p.evaluate(f=>{s=G.load(JSON.stringify(f));if(!s)throw Error('fixture');s.aura.owned=['fire','astral','arena10'];s.aura.worn='fire';s.aura.arenaWorn='arena10';s.items[s.weapon].plus=20;tab='inventory';render()},profile());
+   await p.evaluate(()=>{s.lv=150;s.bosses=G.enemies.filter(e=>e.boss).map(e=>e.id);s.hp=G.maxHp(s);s.mp=G.maxMp(s);s.aura.owned=['fire','astral','arena10'];s.aura.worn='fire';s.aura.arenaWorn='arena10';s.items[s.weapon].plus=20;s=G.load(JSON.stringify(s));if(!s)throw Error('fixture');if(!save())throw Error('save fixture');tab='inventory';render()});
    const info=await p.evaluate(async()=>{
+    const catalog=Object.keys(G.Aura.catalog),decoded=[];
+    for(const id of catalog){const img=new Image();img.src='assets/auras/'+id+'.png';await img.decode();if(img.naturalWidth!==2304||img.naturalHeight!==208)throw Error('Sheet '+id);decoded.push(id);}
+    if(decoded.length!==22)throw Error('Aura catalog');
+
     const hero=app.querySelector('.ui21-hero-aura'),fx=hero.querySelector('.elemental-aura'),style=getComputedStyle(fx),sheet=new Image();sheet.src='assets/auras/fire.png';await sheet.decode();
     if(sheet.naturalWidth!==2304||sheet.naturalHeight!==208||style.animationName!=='elemental-aura-frames')throw Error('bitmap animation');
     if(!hero.hasAttribute('data-weapon-aura')||getComputedStyle(hero.querySelector('img')).zIndex!=='1')throw Error('layering');
@@ -25,12 +38,26 @@ fs.mkdirSync(out,{recursive:true});
    await p.locator('[data-act="auraPreview:astral"]').tap();
    assert(await p.evaluate(()=>!!app.querySelector('.aura-preview [data-elemental-aura="astral"]')&&s.aura.worn==='fire'));
    if(width===393)await p.locator('.aura-preview').screenshot({path:out+'/preview-astral.png'});
+   if(width===393)for(const id of ['fire','frost','dragon','death','souls','nature','fracture','light']){
+    await p.locator('[data-act="auraPreview:'+id+'"]').tap();
+    assert(await p.evaluate(id=>!!app.querySelector('.aura-preview [data-elemental-aura="'+id+'"]')&&s.aura.worn==='fire',id));
+    await p.locator('.aura-preview').screenshot({path:out+'/preview-'+id+'.png'});
+   }
    await p.locator('[data-act="auraMode:arena"]').tap();
    await p.locator('[data-act="auraPreview:arena10"]').tap();
    assert(await p.evaluate(()=>!!app.querySelector('.aura-preview [data-elemental-aura="arena10"]')&&s.aura.worn==='fire'));
    await p.emulateMedia({reducedMotion:'reduce'});
    assert(await p.evaluate(()=>getComputedStyle(app.querySelector('.aura-preview .elemental-aura')).animationName==='none'));
    await p.emulateMedia({reducedMotion:'no-preference'});
+   if(width===393)await p.locator('.aura-preview').screenshot({path:out+'/preview-arena10.png'});
+   await p.locator('.info-close').tap();
+   await p.evaluate(()=>{tab='hunt';render();act('infoOpen:arena')});
+   const duel=p.locator('[data-act^="arenaPlay:"]:not([disabled])').first();
+   await duel.tap();
+   await p.waitForSelector('.arena-replay .battle-hero [data-elemental-aura="arena10"]');
+   assert(await p.evaluate(()=>!app.querySelector('.arena-replay .battle-enemy [data-elemental-aura]')&&s.aura.worn==='fire'));
+   if(width===393)await p.locator('.arena-replay .battle-hero .battle-portrait').screenshot({path:out+'/arena-legend.png'});
+   await p.locator('[data-act="arenaReplay:back"]').tap();
    await p.locator('.info-close').tap();
    await p.evaluate(()=>{tab='hunt';if(!G.start(s,'eternalking'))throw Error('fixture boss');render()});
    assert(await p.evaluate(()=>!!app.querySelector('.battle-hero [data-elemental-aura="fire"]')&&!app.querySelector('.battle-enemy [data-elemental-aura]')&&document.documentElement.scrollWidth<=innerWidth));

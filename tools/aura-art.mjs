@@ -1,7 +1,7 @@
 // AURA.6: offline raster VFX bake; no client canvas, SVG, WebGL or network.
 // Candidate procedural artwork. Keep source recipes and deterministic frame order for replacement by approved painted sheets.
 import fs from 'node:fs';
-import {deflateSync} from 'node:zlib';
+import {deflateSync,inflateSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {Aura} from '../src/items/aura.mjs';
 const W=192,H=208,N=12,TAU=Math.PI*2;
@@ -27,21 +27,61 @@ function random(seed){let n=seed>>>0;return ()=>((n=(Math.imul(n,1664525)+101390
 function hash(x,y,seed){let n=Math.imul(x,0x1f123bb5)^Math.imul(y,0x5f356495)^seed;n=Math.imul(n^(n>>>16),0x7feb352d);return ((n^(n>>>15))>>>0)/4294967295}
 function noise(x,y,seed){const ix=Math.floor(x),iy=Math.floor(y),u=x-ix,v=y-iy,a=u*u*(3-2*u),b=v*v*(3-2*v);return (hash(ix,iy,seed)*(1-a)+hash(ix+1,iy,seed)*a)*(1-b)+(hash(ix,iy+1,seed)*(1-a)+hash(ix+1,iy+1,seed)*a)*b}
 const fbm=(x,y,s)=>noise(x,y,s)*.57+noise(x*2.1,y*2.1,s+7)*.28+noise(x*4.7,y*4.7,s+13)*.15;
+// Sample the game's own painted PNG art, retaining its fine tonal detail.
+// The input art stays unmodified; only alpha-masked, recolored pixels are baked.
+function readRGBA(path){
+ const b=fs.readFileSync(path),w=b.readUInt32BE(16),h=b.readUInt32BE(20);
+ if(b[24]!==8||b[25]!==6||b[28]!==0||w<1||h<1||w*h>4000000)throw Error('Unsupported art PNG '+path);
+ const chunks=[];for(let i=8;i<b.length;){const n=b.readUInt32BE(i),tag=b.toString('ascii',i+4,i+8);if(tag==='IDAT')chunks.push(b.subarray(i+8,i+8+n));i+=12+n;}
+ const raw=inflateSync(Buffer.concat(chunks)),stride=w*4,data=Buffer.alloc(w*h*4);
+ if(raw.length!==(stride+1)*h)throw Error('Art PNG length '+path);
+ const paeth=(a,b,c)=>{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c};
+ for(let y=0;y<h;y++){const f=raw[y*(stride+1)];if(f>4)throw Error('Art PNG filter '+path);for(let x=0;x<stride;x++){
+  const i=y*stride+x,a=x>=4?data[i-4]:0,b=y?data[i-stride]:0,c=y&&x>=4?data[i-stride-4]:0;
+  data[i]=(raw[y*(stride+1)+1+x]+(f===0?0:f===1?a:f===2?b:f===3?Math.floor((a+b)/2):paeth(a,b,c)))&255;
+ }}
+ return {w,h,data};
+}
+const painted={
+ dragon:readRGBA('assets/skill/sig_dragonmaster.png'),
+ frost:readRGBA('assets/skill/sig_frostseer.png'),
+ skull:readRGBA('assets/pet/skel_s3.png'),
+ soul:readRGBA('assets/skill/sig_soulbinder.png'),
+ ward:readRGBA('assets/skill/spiritward.png')
+};
 function surface(w,h){
  const a=new Float32Array(w*h*4);
  function put(x,y,col,alpha){if(x<0||y<0||x>=w||y>=h||alpha<=.001)return;const i=(y*w+x)*4,t=clamp(alpha),d=1-t;for(let j=0;j<3;j++)a[i+j]=col[j]*t+a[i+j]*d;a[i+3]=t+a[i+3]*d;}
  function blob(cx,cy,rx,ry,col,op,hard=2){for(let y=Math.max(0,Math.floor(cy-ry));y<Math.min(h,Math.ceil(cy+ry+1));y++)for(let x=Math.max(0,Math.floor(cx-rx));x<Math.min(w,Math.ceil(cx+rx+1));x++){const q=((x+.5-cx)/rx)**2+((y+.5-cy)/ry)**2;if(q<1)put(x,y,col,op*(1-q)**hard)}}
  function line(points,col,core,width,op,seed){for(let j=1;j<points.length;j++){let [ax,ay]=points[j-1],[bx,by]=points[j],dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(d/1.45));for(let k=0;k<n;k++){let t=k/n,x=ax+dx*t,y=ay+dy*t,r=width*(.72+.48*hash(j,k,seed));blob(x,y,r*3.1,r*3.1,col,op*.065,2);blob(x,y,r,r,col,op*.32,1.3);blob(x,y,Math.max(.7,r*.48),Math.max(.7,r*.48),core,op*.58,1.3);}}}
  function facet(points,col,seed){const minx=Math.max(0,Math.floor(Math.min(...points.map(p=>p[0])))),maxx=Math.min(w-1,Math.ceil(Math.max(...points.map(p=>p[0])))),miny=Math.max(0,Math.floor(Math.min(...points.map(p=>p[1])))),maxy=Math.min(h-1,Math.ceil(Math.max(...points.map(p=>p[1]))));for(let y=miny;y<=maxy;y++)for(let x=minx;x<=maxx;x++){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [ax,ay]=points[i],[bx,by]=points[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;}if(inside){const v=.68+.32*noise(x*.16,y*.16,seed);put(x,y,col.map(c=>c*v),.82)}}}
+ // Bilinear sampling from painted sources with softly torn crop edges.
+ function stamp(src,crop,cx,cy,dw,dh,col,core,opacity,phase=0,flip=false,oval=false,mask=null){
+  const [u0,v0,u1,v1]=crop;
+  for(let y=Math.max(0,Math.floor(cy-dh/2));y<Math.min(h,Math.ceil(cy+dh/2));y++)for(let x=Math.max(0,Math.floor(cx-dw/2));x<Math.min(w,Math.ceil(cx+dw/2));x++){
+   let u=(x+.5-cx)/dw+.5,v=(y+.5-cy)/dh+.5;if(u<0||u>=1||v<0||v>=1)continue;
+   if(flip)u=1-u;
+   const sx=clamp((u0+(u1-u0)*u)*(src.w-1),0,src.w-1),sy=clamp((v0+(v1-v0)*v)*(src.h-1),0,src.h-1),ix=Math.floor(sx),iy=Math.floor(sy),a=sx-ix,b=sy-iy;
+   const px=[0,1,2,3].map(c=>{const x1=Math.min(src.w-1,ix+1),y1=Math.min(src.h-1,iy+1),d=src.data;return (d[(iy*src.w+ix)*4+c]*(1-a)+d[(iy*src.w+x1)*4+c]*a)*(1-b)+(d[(y1*src.w+ix)*4+c]*(1-a)+d[(y1*src.w+x1)*4+c]*a)*b});
+   const lum=(px[0]*.299+px[1]*.587+px[2]*.114)/255;
+   const edge=smooth(0,.085,u)*smooth(0,.085,1-u)*smooth(0,.075,v)*smooth(0,.13,1-v);
+   const form=oval?1-smooth(.62,1.04,Math.hypot((u-.5)*2,(v-.5)*2)):1;
+   const texture=fbm(u*7+Math.sin(phase)*.7,v*9+Math.cos(phase)*.6,119);
+   const strength=mask?mask(px,u,v):1;
+   const alpha=px[3]/255*edge*form*strength*opacity*(.55+.45*smooth(.15,.72,texture))*(.48+.52*smooth(.06,.68,lum));
+   const tinted=mix(col.map(v=>v*.60),core,smooth(.10,.86,lum));
+   put(x,y,mix(tinted,px,.09),alpha);
+  }
+ }
  function pixels(){const out=Buffer.alloc(w*h*4);for(let i=0;i<out.length;i+=4){const alpha=a[i+3];if(alpha>.004){for(let c=0;c<3;c++)out[i+c]=Math.round(clamp(a[i+c]/alpha,0,255));out[i+3]=Math.round(clamp(alpha)*255)}}return out}
- return {put,blob,line,facet,pixels};
+ return {put,blob,line,facet,stamp,pixels};
 }
 function render(id,frame){
  const [kind,palette,hot,intensity,seed]=recipes[id],col=rgb(palette),core=rgb(hot),p=frame/N*TAU,r=random(seed),s=surface(W,H),L=(pts,w,o=1)=>s.line(pts,col,core,w,o,seed);
  const fx=(x)=>x*W,fy=(y)=>y*H;
  // Turbulent, opaque-core plumes: individually shaped tongues, torn edges,
  // two-scale detail and fire-like color gradients. All pixels are baked offline.
- const organic=['flame','embers','ribbon','rift','dragon','specter','skull','legend','astral','nature'].includes(kind);
+ const organic=['flame','embers','ribbon','rift','dragon','specter','skull'].includes(kind);
  const tongues=[];
  for(const side of [-1,1])for(let i=0;i<5;i++){
   const q=hash(i,side,seed),j=hash(i,side,seed+17),k=hash(i,side,seed+29);
@@ -73,7 +113,7 @@ function render(id,frame){
    const dx=(u-.5)*1.03,dy=(v-.52)*1.24,ang=Math.atan2(dy,dx),rad=Math.hypot(dx,dy);
    const target=.32+.027*Math.sin(ang*3+p)+.016*Math.sin(ang*7-p),width=.028+.025*a;
    const arc=Math.exp(-(((rad-target+(detail-.5)*.024)/width)**2))*smooth(.23,.72,b)*smooth(-.8,.65,Math.cos(ang*2+p));
-   energy=Math.max(energy,arc*(kind==='astral'?.97:.68));
+   energy=Math.max(energy,arc*(kind==='astral'?1.02:.68));
   }
   const opacity=clamp(energy*edge*intensity*1.35);
   if(opacity>.025){
@@ -103,29 +143,47 @@ function render(id,frame){
   for(let n=0;n<6;n++){const side=n%2?1:-1,pts=[];for(let j=0;j<9;j++){let t=j/8;pts.push([fx(.5+side*(.14+.24*Math.sin(t*2.1)+.055*Math.sin(j*13+n*3+p))),fy(.08+.82*t)])}L(pts,(.6+r()*1.3)*intensity,.44+.48*Math.abs(Math.sin(p+n)));for(let j=2;j<7;j+=2){const [x,y]=pts[j];L([[x,y],[x+side*(7+r()*10),y-6],[x+side*(15+r()*8),y-16]],.65,.53)}}
  }
  if(['ice','blade','metal'].includes(kind)){
-  for(let i=0;i<(kind==='ice'?14:8);i++){const side=i%2?1:-1,x=fx(.5+side*(.19+.23*r())+.016*Math.sin(p+i)),y=fy(.36+.51*r()),h=14+38*r()*intensity,w=3+6*r(),tip=[x+side*(5+r()*13),y-h],left=[x-w,y+7],right=[x+w,y+7],bottom=[x,y+13];
-   s.facet([tip,left,bottom,[x,y-5]],mix(col,core,.16),seed+i);s.facet([tip,[x,y-5],bottom,right],mix(col,core,.57),seed+i+1);L([tip,[x,y-5],bottom],.8,.85);L([left,tip,right],.48,.65);
+  // Shards sampled from the painted frost skill border rather than flat facets.
+  // Tall top spike and side crystals use different crops.
+  const crops=[[.39,0,.62,.34],[.02,.37,.31,.64],[.70,.30,.99,.67],[.40,.69,.65,1]];
+  for(let i=0;i<(kind==='ice'?12:7);i++){
+   const side=i%2?1:-1,x=fx(.5+side*(.21+.18*r())+.013*Math.sin(p+i)),y=fy(.30+.56*r()),h=20+27*r()*intensity,w=h*(.40+.21*r());
+   const crop=crops[i%crops.length];
+   s.stamp(painted.frost,crop,x,y,w,h,col,core,.76+.18*Math.sin(p+i),p+i,side<0,false);
+   s.blob(x,y,w*.55,h*.45,col,.10,2);
   }
  }
  if(kind==='vine'){
   for(const side of [-1,1])for(let i=0;i<3;i++){const pts=wave(side,i,.67,.7);L(pts,1.25,.78);for(let j=5;j<35;j+=5){const [x,y]=pts[j],sx=side*(j%2?1:-1),tip=[x+sx*(7+r()*7),y-11],root=[x,y];s.facet([root,[x+sx*12,y-2],tip,[x+sx*2,y-8]],mix(col,core,.25+r()*.4),seed+j);L([root,tip],.48,.72)}}
  }
  if(['specter','skull'].includes(kind)){
-  for(let i=0;i<(kind==='skull'?4:6);i++){const side=i%2?1:-1,t=(i*.19+.065*Math.sin(p+i)+.5)%1,x=fx(.5+side*(.25+.08*Math.sin(p+i*2))),y=fy(.23+.53*t),w=7+r()*4,h=11+r()*5;
-   s.blob(x,y,w*2,h*1.6,col,.36);s.blob(x,y,w,h,core,.72,1.1);s.blob(x-w*.39,y-1,w*.26,h*.24,[10,18,22],.82,.8);s.blob(x+w*.39,y-1,w*.26,h*.24,[10,18,22],.82,.8);
-   if(kind==='skull'){s.blob(x,y+h*.35,w*.17,h*.20,[9,15,19],.74);for(let j=-2;j<=2;j++)s.blob(x+j*w*.24,y+h*.67,1.1,2.4,core,.85,1)}
-   L([[x,y+h],[x+side*7,y+h+9],[x-side*4,y+h+21],[x+side*9,y+h+32]],1.15,.59);
+  // Ghost faces are sampled from existing painted creature/skill art.
+  // Crop edges are faded, no solid icon frame or cartoon eyes.
+  for(let i=0;i<4;i++){
+   const side=i%2?1:-1,t=(i*.23+.055*Math.sin(p+i)+.5)%1,x=fx(.5+side*(.29+.065*Math.sin(p+i*2))),y=fy(.19+.52*t),w=30+9*r(),h=39+13*r();
+   const isSkull=kind==='skull',crop=isSkull?[.345,0,.55,.31]:[.22,.13,.53,.78];
+   s.blob(x,y,w*.60,h*.54,col,.13,2);
+   s.stamp(isSkull?painted.skull:painted.soul,crop,x,y,w,h,col,core,.89+.07*Math.sin(p+i),p+i,side===1,true,isSkull?null:px=>smooth(.04,.40,(px[2]-px[0])/255));
+   L([[x,y+h*.32],[x+side*7,y+h*.55],[x-side*4,y+h*.71],[x+side*9,y+h]],.95,.36);
   }
  }
  if(kind==='dragon'){
-  const side=1,pts=Array.from({length:62},(_,j)=>{const t=j/61;return [fx(.5+Math.sin(t*TAU*1.15-.9+Math.sin(p)*.22)*(.18+.19*t)),fy(.92-.77*t)]});L(pts,6.8,.62);L(pts,2.4,.72);
-  const [x,y]=pts.at(-1),tip=[x+20,y+3];s.facet([[x-8,y+7],[x-11,y-13],[x+2,y-6],[x+10,y-9],tip,[x+11,y+10],[x,y+13]],mix(col,core,.48),seed);L([[x-11,y-13],[x+2,y-6],[x+10,y-9],tip],1.2,.92);s.blob(x+7,y-1,2.1,1.8,[255,255,225],.99);
-  for(let j=13;j<51;j+=5){const [x,y]=pts[j];L([[x,y],[x+(j%2?1:-1)*10,y-10],[x+(j%2?1:-1)*6,y+3]],1,.65)}
+  // Painted spectral head, broad textured neck and flame filaments.
+  const sway=Math.sin(p),pts=Array.from({length:62},(_,j)=>{const t=j/61;return [fx(.5+Math.sin(t*TAU*.86-.8+sway*.17)*(.18+.19*t)),fy(.92-.65*t)]});
+  L(pts,5.2,.46);
+  s.stamp(painted.dragon,[0,0,1,1],fx(.66+.018*sway),fy(.27+.018*Math.cos(p)),W*.59,H*.43,col,core,.94,p,true,false);
+  for(let j=13;j<51;j+=5){const [x,y]=pts[j];s.blob(x,y,5,8,col,.18,2);}
+ }
+ if(kind==='legend'||kind==='crown'){
+  const alpha=(kind==='legend'?.86:.56)*(.92+.08*Math.sin(p));
+  // Gold/metal wing feathers sampled from painted guardian art; no hero silhouette in the crop.
+  s.stamp(painted.ward,[.01,.14,.34,.91],fx(.18),fy(.55),W*.35,H*.66,col,core,alpha,p,false,false);
+  s.stamp(painted.ward,[.66,.14,.99,.91],fx(.82),fy(.55),W*.35,H*.66,col,core,alpha,p,false,false);
  }
  if(['astral','legend','rune','crown'].includes(kind)){
   const loops=kind==='astral'?0:kind==='legend'?0:1;
   for(let k=0;k<loops;k++){const pts=Array.from({length:75},(_,i)=>{const a=i/74*TAU*.86+Math.sin(p)*.23+k*2.1,x=Math.cos(a)*(.34-.035*k),y=Math.sin(a)*(.32-.045*k);return [fx(.5+x+y*.27*Math.sin(k+1)),fy(.51+y+x*.26*Math.cos(k+1))]});L(pts,.7+intensity*.54,.64+.15*Math.sin(p+k));}
-  if(kind==='crown'||kind==='legend'){for(let i=0;i<7;i++){const x=fx(.18+i*.105),y=fy(.21+.08*Math.abs(i-3)/3),h=10+12*(1-Math.abs(i-3)/3);L([[x,y+8],[x,y-h]],1.7,.67);s.blob(x,y-h,3.8,5.2,core,.84);}}
+  if(kind==='crown'||kind==='legend'){for(let i=0;i<7;i++){const x=fx(.18+i*.105),y=fy(.21+.08*Math.abs(i-3)/3),h=10+12*(1-Math.abs(i-3)/3);s.blob(x,y-h,3.8,5.2,core,.54);}}
   if(kind==='rune'){for(let i=0;i<9;i++){const a=i/9*TAU+Math.sin(p)*.17,x=fx(.5+.32*Math.cos(a)),y=fy(.51+.31*Math.sin(a));L([[x-4,y+4],[x,y-5],[x+4,y+4],[x-3,y],[x+3,y]],.7,.73);}}
  }
  // Spark trajectories use periodic positions and fade at the wrap. Count and brightness track rarity.
