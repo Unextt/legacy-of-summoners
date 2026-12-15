@@ -1,0 +1,44 @@
+name: LOOT32 private verification
+on:
+  push:
+    branches: [dev/v032-age-of-artifacts]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [fast, core, chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - if: matrix.job == 'chromium' || matrix.job == 'webkit'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: loot-${{ runner.os }}-${{ runner.arch }}-${{ matrix.job }}-${{ hashFiles('package-lock.json') }}
+      - if: matrix.job == 'chromium' || matrix.job == 'webkit'
+        run: npx playwright install --with-deps ${{ matrix.job }}
+      - run: |
+          case "${{ matrix.job }}" in
+            fast) npm run check && npm run catalog ;;
+            core) npm test && node qa/v029-acceptance.cjs ;;
+            *) node qa/v029-mobile.cjs ${{ matrix.job }} ;;
+          esac
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loot32-${{ matrix.job }}-${{ github.sha }}
+          path: qa-output/
+          retention-days: 14
