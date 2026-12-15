@@ -987,3 +987,8 @@ AURA.3 — 1177 проверок ядра PASS; исходники четвёр�
 
 ## V0.33 RC1 — квалификация релиза
 FULL 49558167918 3/3 PASS, разрешение на публикацию получено. [Описание](docs/V033-RELEASE.md). Подготовка проверенного артефакта и резервная ветка V0.32; статус публичного размещения проверяется отдельно.
+
+
+## 15.12.2026 · V0.34 RC1 «Фундамент вечности» · CORE.10
+
+Ветка [dev/core-foundation-of-eternity](https://github.com/Unextt/legacy-of-summoners/tree/dev/core-foundation-of-eternity), база и резерв [release/v033-rc1](https://github.com/Unextt/legacy-of-summoners/commit/b75b21eb2501d7f6207c5243ed2ea47e7506571d). Проверен [4a8d40f0ff127eeaeecbebb5e32725474dbebd41](https://github.com/Unextt/legacy-of-summoners/commit/4a8d40f0ff127eeaeecbebb5e32725474dbebd41). [FULL 49567129697](https://github.com/Unextt/legacy-of-summoners/actions/runs/49567129697) 6/6 PASS, 45 парных боёв, 150 уровней, 2 × 24 игровых часа с совпадающими хешами, Chromium и WebKit 320/393/430, обновление и откат V0.33 ↔ V0.34. [Отчёт](docs/CORE_FOUNDATION_REPORT.md) и [протокол](qa/core-results.json). Промежуточный сбой 0fe1634 устранён фиксацией времени до создания питомца. RC1 READY FOR USER ACCEPTANCE. Отдельно проверить на iPhone 16 плавность, инвентарь с аурой и офлайн. WebKit в CI показал вариативность снимков и низкую частоту кадров. Публикация и портал не разрешены в рамках CORE. Дальше только ручная приёмка и отдельное решение владельца.

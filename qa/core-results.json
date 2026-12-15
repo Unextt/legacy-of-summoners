@@ -1,0 +1,2202 @@
+{
+  "head": "4a8d40f0ff127eeaeecbebb5e32725474dbebd41",
+  "run": 49567129697,
+  "runs": [
+    {
+      "id": 49563343506,
+      "sha": "bd5cd60d1be9153fc9156b53f63887dd718e4e12",
+      "msg": "[FAST] CORE.1: pin V0.33 release and measure seeded combat and decoding",
+      "files": [
+        ".github/workflows/core-v034.yml",
+        "qa/core-profile.cjs",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "FAST · база",
+      "jobs": [
+        {
+          "id": 152608794319,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 15,
+          "skippedSteps": [
+            "Full core regression",
+            "Run actions/upload-artifact@v4"
+          ]
+        },
+        {
+          "id": 152608798486,
+          "name": "visual",
+          "conclusion": "skipped"
+        }
+      ],
+      "artifacts": [],
+      "results": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 49563947526,
+      "sha": "17ff46d93abaa6e8decf000fc9842ca4d1a92e1a",
+      "msg": "[FAST] CORE.2–3: narrow critical and resistance reads, compare seeded combat traces",
+      "files": [
+        "src/items/gear.mjs",
+        "src/combat/traits.mjs",
+        "src/characters/stats.mjs",
+        "src/combat/battle.mjs",
+        "summoners-v010c-demo.html",
+        "sw.js",
+        "qa/core-trace.cjs",
+        ".github/workflows/core-v034.yml",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "FAST · бой",
+      "jobs": [
+        {
+          "id": 152610905899,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 16,
+          "skippedSteps": [
+            "Full core regression",
+            "Run actions/upload-artifact@v4"
+          ]
+        },
+        {
+          "id": 152610909461,
+          "name": "visual",
+          "conclusion": "skipped"
+        }
+      ],
+      "artifacts": [],
+      "results": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 49564336567,
+      "sha": "101cc3b76fb211be42aca1e1d9d1dd62cb5023cb",
+      "msg": "CORE.4–6: limit HUD calculations, guard recovery and assemble V0.34 RC1 candidate",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        "tools/package.mjs",
+        "src/shell.html",
+        "pwa.js",
+        "manifest.webmanifest",
+        "index.html",
+        "qa/rebirth/catalog.cjs",
+        "qa/v018-rifts.cjs",
+        "src/characters/stats.mjs",
+        "src/core/game.mjs",
+        "src/ui/battle.js",
+        "src/ui/render.js",
+        "src/platform/diagnostics.js",
+        "src/save/decode.mjs",
+        "src/save/journal.mjs",
+        "qa/rebirth/storage.mjs",
+        "qa/v026-upgrade.cjs",
+        "qa/run.cjs",
+        ".github/workflows/core-v034.yml",
+        "summoners-v010c-demo.html",
+        "sw.js",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "TARGETED · UI и журнал",
+      "jobs": [
+        {
+          "id": 152612292670,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 16,
+          "skippedSteps": [
+            "Full core regression",
+            "Run actions/upload-artifact@v4"
+          ]
+        },
+        {
+          "id": 152612293461,
+          "name": "visual (chromium)",
+          "conclusion": "success",
+          "steps": 15,
+          "skippedSteps": [
+            "Full mobile regression and upgrade from V0.33"
+          ]
+        },
+        {
+          "id": 152612293587,
+          "name": "visual (webkit)",
+          "conclusion": "success",
+          "steps": 15,
+          "skippedSteps": [
+            "Full mobile regression and upgrade from V0.33"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16890759060,
+          "name": "core-v034-webkit",
+          "size_in_bytes": 7756993,
+          "expires_at": "2027-03-15T14:33:32Z"
+        },
+        {
+          "id": 16890443980,
+          "name": "core-v034-chromium",
+          "size_in_bytes": 8227930,
+          "expires_at": "2027-03-15T14:33:32Z"
+        }
+      ],
+      "results": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 49564882694,
+      "sha": "0227e1ed99f72f48798d024a59872195790a87b3",
+      "msg": "[PROFILE] CORE.7–8: validate content, exercise rollback, benchmark and simulate 24 hours",
+      "files": [
+        "pwa.js",
+        "sw.js",
+        "qa/rebirth/catalog.cjs",
+        "qa/core-content.cjs",
+        "qa/core-hours.mjs",
+        "qa/rebirth/bench.cjs",
+        "qa/v026-upgrade.cjs",
+        ".github/workflows/core-v034.yml",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "TARGETED · профиль A/B",
+      "jobs": [
+        {
+          "id": 152614239821,
+          "name": "hours",
+          "conclusion": "success",
+          "steps": 8,
+          "skippedSteps": []
+        },
+        {
+          "id": 152614240373,
+          "name": "visual (chromium)",
+          "conclusion": "success",
+          "steps": 16,
+          "skippedSteps": [
+            "Full mobile regression and upgrade from V0.33"
+          ]
+        },
+        {
+          "id": 152614240531,
+          "name": "visual (webkit)",
+          "conclusion": "success",
+          "steps": 16,
+          "skippedSteps": [
+            "Full mobile regression and upgrade from V0.33"
+          ]
+        },
+        {
+          "id": 152614240671,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 16,
+          "skippedSteps": [
+            "Full core regression",
+            "Run actions/upload-artifact@v4"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16892947598,
+          "name": "core-v034-chromium",
+          "size_in_bytes": 8217950,
+          "expires_at": "2027-03-15T14:36:05Z"
+        },
+        {
+          "id": 16892608077,
+          "name": "core-hours",
+          "size_in_bytes": 444,
+          "expires_at": "2026-12-29T14:36:51Z"
+        },
+        {
+          "id": 16892543865,
+          "name": "core-v034-webkit",
+          "size_in_bytes": 7730842,
+          "expires_at": "2027-03-15T14:36:05Z"
+        }
+      ],
+      "results": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 49565433082,
+      "sha": "9fb282fd8eaeeac371d24594966d40124ad7aad8",
+      "msg": "[FULL] CORE.9: qualify V0.34 RC1 with paired UI, lifecycle, upgrade and 24-hour trials",
+      "files": [
+        ".github/workflows/core-v034.yml",
+        "qa/core-hours.mjs",
+        "qa/rebirth/stress.cjs",
+        "qa/core-compare.cjs",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "FULL · первая серия",
+      "jobs": [
+        {
+          "id": 152616216066,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 14,
+          "skippedSteps": []
+        },
+        {
+          "id": 152616216322,
+          "name": "visual (chromium)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        },
+        {
+          "id": 152616216432,
+          "name": "hours",
+          "conclusion": "success",
+          "steps": 9,
+          "skippedSteps": []
+        },
+        {
+          "id": 152616216496,
+          "name": "session (chromium)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        },
+        {
+          "id": 152616216665,
+          "name": "visual (webkit)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16892854016,
+          "name": "v034-offline-rc1",
+          "size_in_bytes": 84932496,
+          "expires_at": "2026-12-29T14:40:59Z"
+        },
+        {
+          "id": 16892818251,
+          "name": "core-v034-chromium",
+          "size_in_bytes": 42048750,
+          "expires_at": "2027-03-15T14:38:42Z"
+        },
+        {
+          "id": 16892004320,
+          "name": "core-session",
+          "size_in_bytes": 2874268,
+          "expires_at": "2026-12-29T14:45:17Z"
+        },
+        {
+          "id": 16891364634,
+          "name": "core-v034-webkit",
+          "size_in_bytes": 35785564,
+          "expires_at": "2027-03-15T14:38:42Z"
+        },
+        {
+          "id": 16891209456,
+          "name": "core-hours",
+          "size_in_bytes": 909,
+          "expires_at": "2026-12-29T14:41:22Z"
+        }
+      ],
+      "results": [
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 49566373594,
+      "sha": "0fe1634a3937852afc7dcdbeeb6a5f66334de343",
+      "msg": "[FULL] CORE.9b: pin Echo clock, compare V0.33 stress checkpoints and verify rich saves",
+      "files": [
+        "qa/core-hours.mjs",
+        "qa/core-edges.cjs",
+        "qa/run.cjs",
+        ".github/workflows/core-v034.yml",
+        "qa/core-compare.cjs",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "FULL · расхождение времени",
+      "jobs": [
+        {
+          "id": 152619613701,
+          "name": "visual (chromium)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        },
+        {
+          "id": 152619614086,
+          "name": "hours",
+          "conclusion": "failure",
+          "steps": 8,
+          "skippedSteps": [
+            "Run actions/upload-artifact@v4",
+            "Post Run actions/setup-node@v4"
+          ]
+        },
+        {
+          "id": 152619614111,
+          "name": "session (chromium, after)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        },
+        {
+          "id": 152619614300,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 14,
+          "skippedSteps": []
+        },
+        {
+          "id": 152619614407,
+          "name": "session (chromium, before)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        },
+        {
+          "id": 152619614611,
+          "name": "visual (webkit)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16894840017,
+          "name": "core-v034-chromium",
+          "size_in_bytes": 41987982,
+          "expires_at": "2027-03-15T14:43:07Z"
+        },
+        {
+          "id": 16893585716,
+          "name": "v034-offline-rc1",
+          "size_in_bytes": 84932496,
+          "expires_at": "2026-12-29T14:45:45Z"
+        },
+        {
+          "id": 16893521118,
+          "name": "core-v034-webkit",
+          "size_in_bytes": 35745125,
+          "expires_at": "2027-03-15T14:43:07Z"
+        },
+        {
+          "id": 16893495921,
+          "name": "core-session-after",
+          "size_in_bytes": 1437135,
+          "expires_at": "2026-12-29T14:46:25Z"
+        },
+        {
+          "id": 16891814586,
+          "name": "core-session-before",
+          "size_in_bytes": 1437230,
+          "expires_at": "2026-12-29T14:46:29Z"
+        }
+      ],
+      "results": [
+        5,
+        1,
+        0
+      ]
+    },
+    {
+      "id": 49566982334,
+      "sha": "23fd4058ae3ce513fcc33ef1d187e00a73f30485",
+      "msg": "[FULL] CORE.9c: freeze time before pet creation and compare every serialized checkpoint",
+      "files": [
+        "qa/core-hours.mjs",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "FULL · сравнение счётчиков",
+      "jobs": [
+        {
+          "id": 152621766813,
+          "name": "hours",
+          "conclusion": "success",
+          "steps": 8,
+          "skippedSteps": []
+        },
+        {
+          "id": 152621767352,
+          "name": "visual (chromium)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        },
+        {
+          "id": 152621767360,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 14,
+          "skippedSteps": []
+        },
+        {
+          "id": 152621767380,
+          "name": "session (chromium, before)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        },
+        {
+          "id": 152621767537,
+          "name": "visual (webkit)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        },
+        {
+          "id": 152621767543,
+          "name": "session (chromium, after)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16895220590,
+          "name": "core-hours",
+          "size_in_bytes": 1955,
+          "expires_at": "2026-12-29T14:51:10Z"
+        },
+        {
+          "id": 16894885572,
+          "name": "v034-offline-rc1",
+          "size_in_bytes": 84932496,
+          "expires_at": "2026-12-29T14:47:58Z"
+        },
+        {
+          "id": 16894625803,
+          "name": "core-session-before",
+          "size_in_bytes": 1437241,
+          "expires_at": "2026-12-29T14:49:14Z"
+        },
+        {
+          "id": 16893885698,
+          "name": "core-v034-chromium",
+          "size_in_bytes": 42106396,
+          "expires_at": "2027-03-15T14:45:55Z"
+        },
+        {
+          "id": 16893526903,
+          "name": "core-v034-webkit",
+          "size_in_bytes": 35759985,
+          "expires_at": "2027-03-15T14:45:55Z"
+        },
+        {
+          "id": 16893358448,
+          "name": "core-session-after",
+          "size_in_bytes": 1437202,
+          "expires_at": "2026-12-29T14:49:30Z"
+        }
+      ],
+      "results": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 49567129697,
+      "sha": "4a8d40f0ff127eeaeecbebb5e32725474dbebd41",
+      "msg": "[FULL] CORE.9d: require accumulated save digests in each paired milestone",
+      "files": [
+        "qa/core-hours.mjs",
+        "docs/DEV_CHECKPOINT.md"
+      ],
+      "stage": "FULL · сверка SHA-256",
+      "jobs": [
+        {
+          "id": 152622304406,
+          "name": "integration",
+          "conclusion": "success",
+          "steps": 14,
+          "skippedSteps": []
+        },
+        {
+          "id": 152622304988,
+          "name": "visual (chromium)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        },
+        {
+          "id": 152622305065,
+          "name": "hours",
+          "conclusion": "success",
+          "steps": 8,
+          "skippedSteps": []
+        },
+        {
+          "id": 152622305169,
+          "name": "session (chromium, before)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        },
+        {
+          "id": 152622305370,
+          "name": "visual (webkit)",
+          "conclusion": "success",
+          "steps": 17,
+          "skippedSteps": [
+            "Paired five-session profiles",
+            "Targeted mobile comparison",
+            "Targeted aura regression"
+          ]
+        },
+        {
+          "id": 152622305486,
+          "name": "session (chromium, after)",
+          "conclusion": "success",
+          "steps": 12,
+          "skippedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16895555088,
+          "name": "core-session-after",
+          "size_in_bytes": 1437205,
+          "expires_at": "2026-12-29T14:49:59Z"
+        },
+        {
+          "id": 16895330086,
+          "name": "v034-offline-rc1",
+          "size_in_bytes": 84932496,
+          "expires_at": "2026-12-29T14:48:53Z"
+        },
+        {
+          "id": 16895130386,
+          "name": "core-hours",
+          "size_in_bytes": 2636,
+          "expires_at": "2026-12-29T14:51:06Z"
+        },
+        {
+          "id": 16895100705,
+          "name": "core-session-before",
+          "size_in_bytes": 1437143,
+          "expires_at": "2026-12-29T14:50:10Z"
+        },
+        {
+          "id": 16894965600,
+          "name": "core-v034-chromium",
+          "size_in_bytes": 42094269,
+          "expires_at": "2027-03-15T14:46:38Z"
+        },
+        {
+          "id": 16894030903,
+          "name": "core-v034-webkit",
+          "size_in_bytes": 35734060,
+          "expires_at": "2027-03-15T14:46:38Z"
+        }
+      ],
+      "results": [
+        6,
+        0,
+        0
+      ]
+    }
+  ],
+  "base": "b75b21eb2501d7f6207c5243ed2ea47e7506571d",
+  "branch": "dev/core-foundation-of-eternity",
+  "bench": [
+    {
+      "meta": {
+        "BASE": "b75b21eb2501d7f6207c5243ed2ea47e7506571d",
+        "variant": "A",
+        "engine": "chromium",
+        "browser": "145.0.7632.6",
+        "platform": "linux",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "node": "v24.22.3",
+        "viewport": [
+          393,
+          852
+        ],
+        "dpr": 2,
+        "T": 1796900000000,
+        "seed": 42
+      },
+      "html": 1595326,
+      "cache": 85970562,
+      "files": 1338,
+      "worker": 190770,
+      "results": {
+        "first": {
+          "n": 5,
+          "median": 143.4,
+          "p95": 153.4
+        },
+        "resources": {
+          "n": 5,
+          "median": 23,
+          "p95": 23
+        },
+        "transfer": {
+          "n": 5,
+          "median": 1310446,
+          "p95": 1310446
+        },
+        "repeat": {
+          "n": 5,
+          "median": 157.8,
+          "p95": 273.2
+        },
+        "offline": {
+          "n": 5,
+          "median": 187.9,
+          "p95": 353.6
+        },
+        "load": {
+          "n": 30,
+          "median": 1.4,
+          "p95": 2.6
+        },
+        "journal": {
+          "n": 30,
+          "median": 1.2,
+          "p95": 2.2
+        },
+        "save": {
+          "n": 30,
+          "median": 1.7,
+          "p95": 2.2
+        },
+        "inventory": {
+          "n": 30,
+          "median": 6.2,
+          "p95": 15
+        },
+        "pets": {
+          "n": 30,
+          "median": 3.2,
+          "p95": 8.2
+        },
+        "skills": {
+          "n": 30,
+          "median": 2.6,
+          "p95": 10.1
+        },
+        "hunt": {
+          "n": 30,
+          "median": 2.9,
+          "p95": 5.7
+        },
+        "map": {
+          "n": 30,
+          "median": 4.6,
+          "p95": 10.5
+        },
+        "world": {
+          "n": 30,
+          "median": 0.9,
+          "p95": 4
+        },
+        "ordinary": {
+          "n": 30,
+          "median": 1.1,
+          "p95": 5.7
+        },
+        "dungeon": {
+          "n": 30,
+          "median": 22.6,
+          "p95": 36.9
+        },
+        "rift": {
+          "n": 30,
+          "median": 0.9,
+          "p95": 1.8
+        },
+        "farm": {
+          "n": 30,
+          "median": 58.2,
+          "p95": 85
+        },
+        "input": {
+          "n": 5,
+          "median": 40.2,
+          "p95": 42.5
+        },
+        "battle": {
+          "n": 5,
+          "median": 16.2,
+          "p95": 18.7
+        },
+        "rafInterval": {
+          "n": 594,
+          "median": 16.7,
+          "p95": 16.7
+        },
+        "slowPct": {
+          "n": 5,
+          "median": 0,
+          "p95": 5.263
+        },
+        "rafHz": {
+          "n": 5,
+          "median": 60.003,
+          "p95": 60.006
+        },
+        "glInterval": {
+          "n": 300,
+          "median": 33.3,
+          "p95": 33.5
+        },
+        "glSubmitHz": {
+          "n": 5,
+          "median": 30.002,
+          "p95": 30.003
+        },
+        "heap": {
+          "n": 5,
+          "median": 13400000,
+          "p95": 14300000
+        },
+        "longCount": {
+          "n": 5,
+          "median": 1,
+          "p95": 2
+        },
+        "longTotal": {
+          "n": 5,
+          "median": 791,
+          "p95": 981
+        },
+        "contexts": {
+          "n": 5,
+          "median": 1,
+          "p95": 1
+        },
+        "dom": {
+          "n": 5,
+          "median": 192,
+          "p95": 192
+        }
+      }
+    },
+    {
+      "meta": {
+        "BASE": "b75b21eb2501d7f6207c5243ed2ea47e7506571d",
+        "variant": "B",
+        "engine": "chromium",
+        "browser": "145.0.7632.6",
+        "platform": "linux",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "node": "v24.22.3",
+        "viewport": [
+          393,
+          852
+        ],
+        "dpr": 2,
+        "T": 1796900000000,
+        "seed": 42
+      },
+      "html": 1596799,
+      "cache": 85972039,
+      "files": 1338,
+      "worker": 190770,
+      "results": {
+        "first": {
+          "n": 5,
+          "median": 138.8,
+          "p95": 145.1
+        },
+        "resources": {
+          "n": 5,
+          "median": 23,
+          "p95": 23
+        },
+        "transfer": {
+          "n": 5,
+          "median": 1310446,
+          "p95": 1310446
+        },
+        "repeat": {
+          "n": 5,
+          "median": 159.1,
+          "p95": 176.9
+        },
+        "offline": {
+          "n": 5,
+          "median": 184.8,
+          "p95": 234.7
+        },
+        "load": {
+          "n": 30,
+          "median": 1.3,
+          "p95": 3.6
+        },
+        "journal": {
+          "n": 30,
+          "median": 1.1,
+          "p95": 2.3
+        },
+        "save": {
+          "n": 30,
+          "median": 1.5,
+          "p95": 2.5
+        },
+        "inventory": {
+          "n": 30,
+          "median": 5.8,
+          "p95": 13.3
+        },
+        "pets": {
+          "n": 30,
+          "median": 3.1,
+          "p95": 7.1
+        },
+        "skills": {
+          "n": 30,
+          "median": 2.4,
+          "p95": 8.7
+        },
+        "hunt": {
+          "n": 30,
+          "median": 2.8,
+          "p95": 4.2
+        },
+        "map": {
+          "n": 30,
+          "median": 4.4,
+          "p95": 10.8
+        },
+        "world": {
+          "n": 30,
+          "median": 1.1,
+          "p95": 3.2
+        },
+        "ordinary": {
+          "n": 30,
+          "median": 0.9,
+          "p95": 5
+        },
+        "dungeon": {
+          "n": 30,
+          "median": 17.9,
+          "p95": 30.6
+        },
+        "rift": {
+          "n": 30,
+          "median": 0.8,
+          "p95": 1.7
+        },
+        "farm": {
+          "n": 30,
+          "median": 54.3,
+          "p95": 74.1
+        },
+        "input": {
+          "n": 5,
+          "median": 38,
+          "p95": 46.8
+        },
+        "battle": {
+          "n": 5,
+          "median": 14.7,
+          "p95": 16.2
+        },
+        "rafInterval": {
+          "n": 598,
+          "median": 16.7,
+          "p95": 16.8
+        },
+        "slowPct": {
+          "n": 5,
+          "median": 0,
+          "p95": 1.695
+        },
+        "rafHz": {
+          "n": 5,
+          "median": 60,
+          "p95": 60.003
+        },
+        "glInterval": {
+          "n": 300,
+          "median": 33.3,
+          "p95": 33.6
+        },
+        "glSubmitHz": {
+          "n": 5,
+          "median": 30.002,
+          "p95": 30.002
+        },
+        "heap": {
+          "n": 5,
+          "median": 12700000,
+          "p95": 13400000
+        },
+        "longCount": {
+          "n": 5,
+          "median": 1,
+          "p95": 3
+        },
+        "longTotal": {
+          "n": 5,
+          "median": 718,
+          "p95": 878
+        },
+        "contexts": {
+          "n": 5,
+          "median": 1,
+          "p95": 1
+        },
+        "dom": {
+          "n": 5,
+          "median": 192,
+          "p95": 192
+        }
+      }
+    },
+    {
+      "meta": {
+        "BASE": "b75b21eb2501d7f6207c5243ed2ea47e7506571d",
+        "variant": "A",
+        "engine": "webkit",
+        "browser": "26.0",
+        "platform": "linux",
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "node": "v24.22.3",
+        "viewport": [
+          393,
+          852
+        ],
+        "dpr": 2,
+        "T": 1796900000000,
+        "seed": 42
+      },
+      "html": 1595326,
+      "cache": 85970562,
+      "files": 1338,
+      "worker": 190770,
+      "results": {
+        "first": {
+          "n": 5,
+          "median": 376,
+          "p95": 506
+        },
+        "resources": {
+          "n": 5,
+          "median": 25,
+          "p95": 25
+        },
+        "transfer": {
+          "n": 5,
+          "median": 1502411,
+          "p95": 1502411
+        },
+        "repeat": {
+          "n": 5,
+          "median": 137,
+          "p95": 149
+        },
+        "offline": {
+          "n": 5,
+          "median": 303,
+          "p95": 379
+        },
+        "load": {
+          "n": 30,
+          "median": 2,
+          "p95": 4
+        },
+        "journal": {
+          "n": 30,
+          "median": 2,
+          "p95": 3
+        },
+        "save": {
+          "n": 30,
+          "median": 2,
+          "p95": 4
+        },
+        "inventory": {
+          "n": 30,
+          "median": 7,
+          "p95": 43
+        },
+        "pets": {
+          "n": 30,
+          "median": 4,
+          "p95": 28
+        },
+        "skills": {
+          "n": 30,
+          "median": 4,
+          "p95": 18
+        },
+        "hunt": {
+          "n": 30,
+          "median": 4,
+          "p95": 6
+        },
+        "map": {
+          "n": 30,
+          "median": 6,
+          "p95": 34
+        },
+        "world": {
+          "n": 30,
+          "median": 1,
+          "p95": 2
+        },
+        "ordinary": {
+          "n": 30,
+          "median": 1,
+          "p95": 8
+        },
+        "dungeon": {
+          "n": 30,
+          "median": 27,
+          "p95": 55
+        },
+        "rift": {
+          "n": 30,
+          "median": 1,
+          "p95": 2
+        },
+        "farm": {
+          "n": 30,
+          "median": 83,
+          "p95": 123
+        },
+        "input": {
+          "n": 5,
+          "median": 283,
+          "p95": 2092
+        },
+        "battle": {
+          "n": 5,
+          "median": 60,
+          "p95": 68
+        },
+        "rafInterval": {
+          "n": 33,
+          "median": 332,
+          "p95": 511
+        },
+        "slowPct": {
+          "n": 5,
+          "median": 100,
+          "p95": 100
+        },
+        "rafHz": {
+          "n": 5,
+          "median": 3.597,
+          "p95": 4.195
+        },
+        "glInterval": {
+          "n": 33,
+          "median": 331,
+          "p95": 512
+        },
+        "glSubmitHz": {
+          "n": 5,
+          "median": 3.599,
+          "p95": 4.195
+        },
+        "contexts": {
+          "n": 5,
+          "median": 1,
+          "p95": 1
+        },
+        "dom": {
+          "n": 5,
+          "median": 193,
+          "p95": 193
+        }
+      }
+    },
+    {
+      "meta": {
+        "BASE": "b75b21eb2501d7f6207c5243ed2ea47e7506571d",
+        "variant": "B",
+        "engine": "webkit",
+        "browser": "26.0",
+        "platform": "linux",
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "node": "v24.22.3",
+        "viewport": [
+          393,
+          852
+        ],
+        "dpr": 2,
+        "T": 1796900000000,
+        "seed": 42
+      },
+      "html": 1596799,
+      "cache": 85972039,
+      "files": 1338,
+      "worker": 190770,
+      "results": {
+        "first": {
+          "n": 5,
+          "median": 327,
+          "p95": 357
+        },
+        "resources": {
+          "n": 5,
+          "median": 25,
+          "p95": 25
+        },
+        "transfer": {
+          "n": 5,
+          "median": 1502413,
+          "p95": 1502413
+        },
+        "repeat": {
+          "n": 5,
+          "median": 126,
+          "p95": 148
+        },
+        "offline": {
+          "n": 5,
+          "median": 299,
+          "p95": 310
+        },
+        "load": {
+          "n": 30,
+          "median": 2,
+          "p95": 5
+        },
+        "journal": {
+          "n": 30,
+          "median": 2,
+          "p95": 3
+        },
+        "save": {
+          "n": 30,
+          "median": 2,
+          "p95": 3
+        },
+        "inventory": {
+          "n": 30,
+          "median": 7,
+          "p95": 41
+        },
+        "pets": {
+          "n": 30,
+          "median": 5,
+          "p95": 31
+        },
+        "skills": {
+          "n": 30,
+          "median": 4,
+          "p95": 20
+        },
+        "hunt": {
+          "n": 30,
+          "median": 4,
+          "p95": 5
+        },
+        "map": {
+          "n": 30,
+          "median": 6,
+          "p95": 32
+        },
+        "world": {
+          "n": 30,
+          "median": 1,
+          "p95": 2
+        },
+        "ordinary": {
+          "n": 30,
+          "median": 1,
+          "p95": 7
+        },
+        "dungeon": {
+          "n": 30,
+          "median": 23,
+          "p95": 46
+        },
+        "rift": {
+          "n": 30,
+          "median": 1,
+          "p95": 2
+        },
+        "farm": {
+          "n": 30,
+          "median": 75,
+          "p95": 112
+        },
+        "input": {
+          "n": 5,
+          "median": 265,
+          "p95": 275
+        },
+        "battle": {
+          "n": 5,
+          "median": 57,
+          "p95": 59
+        },
+        "rafInterval": {
+          "n": 41,
+          "median": 317,
+          "p95": 419
+        },
+        "slowPct": {
+          "n": 5,
+          "median": 100,
+          "p95": 100
+        },
+        "rafHz": {
+          "n": 5,
+          "median": 3.988,
+          "p95": 4.319
+        },
+        "glInterval": {
+          "n": 41,
+          "median": 316,
+          "p95": 419
+        },
+        "glSubmitHz": {
+          "n": 5,
+          "median": 3.986,
+          "p95": 4.319
+        },
+        "contexts": {
+          "n": 5,
+          "median": 1,
+          "p95": 1
+        },
+        "dom": {
+          "n": 5,
+          "median": 193,
+          "p95": 193
+        }
+      }
+    }
+  ],
+  "profile": [
+    {
+      "stats": {
+        "n": 5,
+        "median": 34.903,
+        "p95": 39.206,
+        "ms": [
+          39.20567699999992,
+          38.486450000000104,
+          34.48516800000016,
+          34.382298999999875,
+          34.90342900000019
+        ]
+      },
+      "load": {
+        "n": 5,
+        "median": 37.891,
+        "p95": 39.953,
+        "ms": [
+          39.87624400000004,
+          37.891022999999905,
+          37.61697499999991,
+          36.851957000000084,
+          39.95335199999977
+        ]
+      },
+      "battle": {
+        "n": 5,
+        "median": 122.639,
+        "p95": 145.355,
+        "ms": [
+          145.35481200000004,
+          122.63864000000012,
+          117.80249200000003,
+          126.30707000000007,
+          116.22983699999986
+        ]
+      }
+    },
+    {
+      "stats": {
+        "n": 5,
+        "median": 35.206,
+        "p95": 38.973,
+        "ms": [
+          38.97262899999987,
+          35.85541999999987,
+          35.205547000000024,
+          33.889376000000084,
+          33.8491869999998
+        ]
+      },
+      "load": {
+        "n": 5,
+        "median": 38.528,
+        "p95": 43.164,
+        "ms": [
+          43.163960000000316,
+          38.528000999999676,
+          38.19997400000011,
+          37.98567699999967,
+          39.69218499999988
+        ]
+      },
+      "battle": {
+        "n": 5,
+        "median": 85.097,
+        "p95": 102.064,
+        "ms": [
+          102.06449699999985,
+          89.91004699999985,
+          85.09699500000033,
+          84.19118299999991,
+          83.77946299999985
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "engine": "chromium",
+      "metrics": [
+        {
+          "page": "393-150",
+          "count": 20,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "320-150",
+          "count": 20,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "430-150",
+          "count": 20,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "393-1",
+          "count": 6,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "393-75",
+          "count": 6,
+          "overflow": 0,
+          "broken": 0
+        }
+      ],
+      "pixels": [
+        "hunt 0 of 334836 ",
+        "inventory 55 of 334836 [21,514,194,743]",
+        "pets 0 of 334836 ",
+        "skills 0 of 334836 ",
+        "battle 57 of 334836 [5,805,387,847]"
+      ],
+      "touch": [
+        "393 {\"counts\":{\"dialogs\":56,\"views\":49},\"problems\":[],\"styleAudited\":105}",
+        "320 {\"counts\":{\"dialogs\":56,\"views\":49},\"problems\":[],\"styleAudited\":105}",
+        "430 {\"counts\":{\"dialogs\":56,\"views\":49},\"problems\":[],\"styleAudited\":105}"
+      ],
+      "passed": [
+        "chromium 320 { image: [ 2304, 208 ], animation: 'elemental-aura-frames' }",
+        "chromium 393 { image: [ 2304, 208 ], animation: 'elemental-aura-frames' }",
+        "chromium 430 { image: [ 2304, 208 ], animation: 'elemental-aura-frames' }",
+        "393 touch, trade and exported save restored",
+        "393 full bag, paging, comparison, bulk mode",
+        "320 touch, trade and exported save restored",
+        "320 full bag, paging, comparison, bulk mode",
+        "430 touch, trade and exported save restored",
+        "430 full bag, paging, comparison, bulk mode",
+        "chromium",
+        "LEGEND mobile chromium 441",
+        "V0.33 RC1 installation + active battle",
+        "rejected cut, old cache retained",
+        "V0.33 RC1 installation + active battle",
+        "rejected quota, old cache retained",
+        "V0.33 RC1 installation + active battle",
+        "rejected bad, old cache retained",
+        "V0.33 RC1 installation + active battle",
+        "waiting worker, old session intact",
+        "16 clips decoded offline",
+        "cold offline update, probe rejected, live battle restored",
+        "44 aura images decoded offline, legacy migration and collection persisted",
+        "395 LOOT32, FATE and COMP icons decoded with origin disconnected",
+        "offline features, dungeon recovery and verified retirement",
+        "approved painted map available after actual V0.33 RC1 upgrade",
+        "SHA-256 corruption detection and repair",
+        "invalid save untouched, explicit recovery",
+        "offline downgrade to V0.33 with candidate profile and verified cache"
+      ],
+      "samples": [
+        "qa-output/v028/chromium/before/393-150 {\"n\":196,\"median\":0.175,\"p95\":0.4}",
+        "qa-output/v028/chromium/after/393-150 {\"n\":196,\"median\":0.15,\"p95\":0.35}"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "metrics": [
+        {
+          "page": "393-150",
+          "count": 20,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "320-150",
+          "count": 20,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "430-150",
+          "count": 20,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "393-1",
+          "count": 6,
+          "overflow": 0,
+          "broken": 0
+        },
+        {
+          "page": "393-75",
+          "count": 6,
+          "overflow": 0,
+          "broken": 0
+        }
+      ],
+      "pixels": [
+        "hunt 3908 of 334836 [9,7,375,794]",
+        "inventory 19647 of 334836 [9,7,383,793]",
+        "pets 478 of 334836 [18,26,374,163]",
+        "skills 64 of 334836 [310,26,373,26]",
+        "battle 0 of 334836 "
+      ],
+      "touch": [
+        "393 {\"counts\":{\"dialogs\":56,\"views\":49},\"problems\":[],\"styleAudited\":105}",
+        "320 {\"counts\":{\"dialogs\":56,\"views\":49},\"problems\":[],\"styleAudited\":105}",
+        "430 {\"counts\":{\"dialogs\":56,\"views\":49},\"problems\":[],\"styleAudited\":105}"
+      ],
+      "passed": [
+        "webkit 320 { image: [ 2304, 208 ], animation: 'elemental-aura-frames' }",
+        "webkit 393 { image: [ 2304, 208 ], animation: 'elemental-aura-frames' }",
+        "webkit 430 { image: [ 2304, 208 ], animation: 'elemental-aura-frames' }",
+        "393 touch, trade and exported save restored",
+        "393 full bag, paging, comparison, bulk mode",
+        "320 touch, trade and exported save restored",
+        "320 full bag, paging, comparison, bulk mode",
+        "430 touch, trade and exported save restored",
+        "430 full bag, paging, comparison, bulk mode",
+        "webkit",
+        "LEGEND mobile webkit 441",
+        "V0.33 RC1 installation + active battle",
+        "rejected cut, old cache retained",
+        "V0.33 RC1 installation + active battle",
+        "rejected quota, old cache retained",
+        "V0.33 RC1 installation + active battle",
+        "rejected bad, old cache retained",
+        "V0.33 RC1 installation + active battle",
+        "waiting worker, old session intact",
+        "16 clips decoded offline",
+        "cold offline update, probe rejected, live battle restored",
+        "44 aura images decoded offline, legacy migration and collection persisted",
+        "395 LOOT32, FATE and COMP icons decoded with origin disconnected",
+        "offline features, dungeon recovery and verified retirement",
+        "approved painted map available after actual V0.33 RC1 upgrade",
+        "SHA-256 corruption detection and repair",
+        "invalid save untouched, explicit recovery",
+        "offline downgrade to V0.33 with candidate profile and verified cache"
+      ],
+      "samples": [
+        "qa-output/v028/webkit/before/393-150 {\"n\":196,\"median\":0.25,\"p95\":0.75}",
+        "qa-output/v028/webkit/after/393-150 {\"n\":196,\"median\":0.25,\"p95\":1}"
+      ]
+    }
+  ],
+  "sessions": [
+    [
+      {
+        "nodes": 188,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 0,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 0
+      },
+      {
+        "nodes": 228,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 6,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 30
+      },
+      {
+        "nodes": 222,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 10,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 60
+      },
+      {
+        "nodes": 225,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 12,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 90
+      },
+      {
+        "nodes": 230,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 15,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 120
+      },
+      {
+        "nodes": 228,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 18,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 150
+      },
+      {
+        "nodes": 234,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 20,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 180
+      }
+    ],
+    [
+      {
+        "nodes": 188,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 0,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 0
+      },
+      {
+        "nodes": 231,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 6,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 30
+      },
+      {
+        "nodes": 222,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 10,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 60
+      },
+      {
+        "nodes": 225,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 12,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 90
+      },
+      {
+        "nodes": 230,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 15,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 120
+      },
+      {
+        "nodes": 228,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 18,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 150
+      },
+      {
+        "nodes": 237,
+        "gl": 0,
+        "heap": 10000000,
+        "listeners": 52,
+        "intervals": 1,
+        "kills": 20,
+        "fighting": true,
+        "fx": 0,
+        "seconds": 181
+      }
+    ]
+  ],
+  "stress": [
+    {
+      "digest": "2eb54b8e9049b38be36e4d1aec1b15729da757b6d22c6ed26be3bfa8645ae0a5",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 1,
+      "tick": 14400,
+      "activeSeconds": 3600,
+      "events": 687,
+      "draws": 11737,
+      "saves": 60,
+      "kills": 326,
+      "items": 37,
+      "log": 24,
+      "bytes": 63000,
+      "stop": "",
+      "elapsedMs": 4423
+    },
+    {
+      "digest": "10f3739344dd9284e854a7018dc4b5631219d7faa1b61ea14d404307ec687c3d",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 4,
+      "tick": 57600,
+      "activeSeconds": 11968.25,
+      "events": 2281,
+      "draws": 38803,
+      "saves": 240,
+      "kills": 1076,
+      "items": 120,
+      "log": 24,
+      "bytes": 81588,
+      "stop": "Забери ценную добычу",
+      "elapsedMs": 14645
+    },
+    {
+      "digest": "812bdfde1e9d9dece223300359d3f900c504a34166af84bd4b99f6e35d83d07d",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 8,
+      "tick": 115200,
+      "activeSeconds": 11968.25,
+      "events": 2297,
+      "draws": 38803,
+      "saves": 480,
+      "kills": 1076,
+      "items": 120,
+      "log": 24,
+      "bytes": 82844,
+      "stop": "Забери ценную добычу",
+      "elapsedMs": 18201
+    },
+    {
+      "digest": "c6087753e4ce6b0977a52bdb2488c9792dd925399a10fa73303c41149f6d7625",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 24,
+      "tick": 345600,
+      "activeSeconds": 11968.25,
+      "events": 2361,
+      "draws": 38803,
+      "saves": 1440,
+      "kills": 1076,
+      "items": 120,
+      "log": 24,
+      "bytes": 89535,
+      "stop": "Забери ценную добычу",
+      "elapsedMs": 32450
+    },
+    {
+      "digest": "2eb54b8e9049b38be36e4d1aec1b15729da757b6d22c6ed26be3bfa8645ae0a5",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 1,
+      "tick": 14400,
+      "activeSeconds": 3600,
+      "events": 687,
+      "draws": 11737,
+      "saves": 60,
+      "kills": 326,
+      "items": 37,
+      "log": 24,
+      "bytes": 63000,
+      "stop": "",
+      "elapsedMs": 3964
+    },
+    {
+      "digest": "10f3739344dd9284e854a7018dc4b5631219d7faa1b61ea14d404307ec687c3d",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 4,
+      "tick": 57600,
+      "activeSeconds": 11968.25,
+      "events": 2281,
+      "draws": 38803,
+      "saves": 240,
+      "kills": 1076,
+      "items": 120,
+      "log": 24,
+      "bytes": 81588,
+      "stop": "Забери ценную добычу",
+      "elapsedMs": 12918
+    },
+    {
+      "digest": "812bdfde1e9d9dece223300359d3f900c504a34166af84bd4b99f6e35d83d07d",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 8,
+      "tick": 115200,
+      "activeSeconds": 11968.25,
+      "events": 2297,
+      "draws": 38803,
+      "saves": 480,
+      "kills": 1076,
+      "items": 120,
+      "log": 24,
+      "bytes": 82844,
+      "stop": "Забери ценную добычу",
+      "elapsedMs": 15257
+    },
+    {
+      "digest": "c6087753e4ce6b0977a52bdb2488c9792dd925399a10fa73303c41149f6d7625",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": false,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 24,
+      "tick": 345600,
+      "activeSeconds": 11968.25,
+      "events": 2361,
+      "draws": 38803,
+      "saves": 1440,
+      "kills": 1076,
+      "items": 120,
+      "log": 24,
+      "bytes": 89535,
+      "stop": "Забери ценную добычу",
+      "elapsedMs": 24661
+    },
+    {
+      "digest": "2eb54b8e9049b38be36e4d1aec1b15729da757b6d22c6ed26be3bfa8645ae0a5",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 1,
+      "tick": 14400,
+      "activeSeconds": 3600,
+      "events": 687,
+      "draws": 11737,
+      "saves": 60,
+      "kills": 326,
+      "items": 37,
+      "log": 24,
+      "bytes": 63000,
+      "stop": "",
+      "elapsedMs": 4352
+    },
+    {
+      "digest": "e5fff599d79d9160503bcf31f2efbbbae7256ddfc18d611111b0ac4a7dbef79e",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 1,
+      "sold": 114,
+      "hours": 4,
+      "tick": 57600,
+      "activeSeconds": 14400,
+      "events": 2740,
+      "draws": 46665,
+      "saves": 240,
+      "kills": 1292,
+      "items": 32,
+      "log": 24,
+      "bytes": 69235,
+      "stop": "",
+      "elapsedMs": 17092
+    },
+    {
+      "digest": "a31e5eee478d1036eba9904f3e32d36a2f6f8769b195de177540ea39ff972afc",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 2,
+      "sold": 228,
+      "hours": 8,
+      "tick": 115200,
+      "activeSeconds": 28800,
+      "events": 5453,
+      "draws": 93211,
+      "saves": 480,
+      "kills": 2575,
+      "items": 49,
+      "log": 24,
+      "bytes": 73377,
+      "stop": "",
+      "elapsedMs": 34638
+    },
+    {
+      "digest": "c94a10635ef20e36ae2c9bb2ed029b550efa03a37050da81ef0859965f80dbc7",
+      "baseline": true,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 6,
+      "sold": 684,
+      "hours": 24,
+      "tick": 345600,
+      "activeSeconds": 86400,
+      "events": 16363,
+      "draws": 279742,
+      "saves": 1440,
+      "kills": 7744,
+      "items": 101,
+      "log": 24,
+      "bytes": 90440,
+      "stop": "",
+      "elapsedMs": 105011
+    },
+    {
+      "digest": "2eb54b8e9049b38be36e4d1aec1b15729da757b6d22c6ed26be3bfa8645ae0a5",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 0,
+      "sold": 0,
+      "hours": 1,
+      "tick": 14400,
+      "activeSeconds": 3600,
+      "events": 687,
+      "draws": 11737,
+      "saves": 60,
+      "kills": 326,
+      "items": 37,
+      "log": 24,
+      "bytes": 63000,
+      "stop": "",
+      "elapsedMs": 3844
+    },
+    {
+      "digest": "e5fff599d79d9160503bcf31f2efbbbae7256ddfc18d611111b0ac4a7dbef79e",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 1,
+      "sold": 114,
+      "hours": 4,
+      "tick": 57600,
+      "activeSeconds": 14400,
+      "events": 2740,
+      "draws": 46665,
+      "saves": 240,
+      "kills": 1292,
+      "items": 32,
+      "log": 24,
+      "bytes": 69235,
+      "stop": "",
+      "elapsedMs": 14767
+    },
+    {
+      "digest": "a31e5eee478d1036eba9904f3e32d36a2f6f8769b195de177540ea39ff972afc",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 2,
+      "sold": 228,
+      "hours": 8,
+      "tick": 115200,
+      "activeSeconds": 28800,
+      "events": 5453,
+      "draws": 93211,
+      "saves": 480,
+      "kills": 2575,
+      "items": 49,
+      "log": 24,
+      "bytes": 73377,
+      "stop": "",
+      "elapsedMs": 29708
+    },
+    {
+      "digest": "c94a10635ef20e36ae2c9bb2ed029b550efa03a37050da81ef0859965f80dbc7",
+      "baseline": false,
+      "seed": 42,
+      "last": 1796900000000,
+      "managed": true,
+      "restarts": 6,
+      "sold": 684,
+      "hours": 24,
+      "tick": 345600,
+      "activeSeconds": 86400,
+      "events": 16363,
+      "draws": 279742,
+      "saves": 1440,
+      "kills": 7744,
+      "items": 101,
+      "log": 24,
+      "bytes": 90440,
+      "stop": "",
+      "elapsedMs": 89606
+    }
+  ],
+  "matches": [
+    "hours all four checkpoints",
+    "managed all four checkpoints"
+  ],
+  "traces": {
+    "cases": 45,
+    "ticks": 8121,
+    "rolls": 5445,
+    "wins": 34,
+    "minInterval": 0.3333333333333333
+  },
+  "edge": {
+    "levels": 150,
+    "fastTicks": 32,
+    "hits": 29,
+    "interval": 0.25,
+    "writes": 100,
+    "malformed": 8
+  },
+  "tasks": [
+    [
+      "integration",
+      18288,
+      23
+    ],
+    [
+      "integration",
+      84682,
+      4
+    ],
+    [
+      "visual (chromium)",
+      121831,
+      6
+    ],
+    [
+      "visual (webkit)",
+      178221,
+      6
+    ]
+  ],
+  "static": {
+    "kernel": 550233,
+    "css": 602820,
+    "assets": {
+      ".webp": [
+        1009,
+        45492752
+      ],
+      ".png": [
+        304,
+        38345982
+      ],
+      ".wav": [
+        16,
+        459104
+      ],
+      ".js": [
+        3,
+        53431
+      ],
+      ".html": [
+        2,
+        1602920
+      ]
+    },
+    "raf": 5,
+    "handlers": 34,
+    "intervals": 1,
+    "cache": "const CACHE = PREFIX+VERSION+'-f9579d997f4c6d0a';",
+    "counts": {
+      "rules": 39,
+      "ui": 27
+    },
+    "duplicates": 12,
+    "rules": 2800
+  },
+  "hashes": [
+    {
+      "path": "index.html",
+      "sha256": "fa7566f024dbbd9fe8a425e7dcd3ec050f0be612375b361ebc40e90fdec99af8",
+      "bytes": 7596
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "70c4b5d17a049d28950f1c4cc07170d0902dccece4ee90e9034bf8a09a13f320",
+      "bytes": 597
+    },
+    {
+      "path": "pwa.js",
+      "sha256": "f6e2e341afc71f1d42bd5b56e42b6f209729fd7a3c6345d4b292f2dd3116c8ab",
+      "bytes": 4357
+    },
+    {
+      "path": "summoners-v010c-demo.html",
+      "sha256": "6dbec6dff5966d20325a38dec15c79b19cd4a59f65438645081e590b1603c9f7",
+      "bytes": 1596799
+    }
+  ],
+  "runtimeDiffSinceProfile": [
+    ".github/workflows/core-v034.yml",
+    "docs/DEV_CHECKPOINT.md",
+    "qa/core-compare.cjs",
+    "qa/core-edges.cjs",
+    "qa/core-hours.mjs",
+    "qa/rebirth/stress.cjs",
+    "qa/run.cjs"
+  ],
+  "verdict": "RC1 READY FOR USER ACCEPTANCE",
+  "portalMain": "a58b11a66359561b331a9f1cfc1bf820f106a266",
+  "notes": {
+    "physicalIPhone": false,
+    "profileSha": "0227e1ed99f72f48798d024a59872195790a87b3",
+    "coverage": "Synthetic profiles only. See docs/CORE_FOUNDATION_REPORT.md for scope, metric units and WebKit differences.",
+    "timings": "Rows in tasks show job, elapsed milliseconds, child process count. Run results are successful, failed, skipped jobs in order."
+  },
+  "commands": [
+    "npm ci",
+    "npx playwright install --with-deps chromium webkit",
+    "export QA_FROM=b75b21eb2501d7f6207c5243ed2ea47e7506571d",
+    "export QA_UPGRADE_BASE=\"$QA_FROM\"",
+    "npm run build",
+    "npm run qa:fast",
+    "npm run qa:targeted",
+    "npm run qa:full",
+    "node qa/aura-v033.mjs",
+    "node qa/aura-v033-integration.mjs",
+    "node qa/core-profile.cjs",
+    "node qa/core-trace.cjs",
+    "node qa/core-edges.cjs",
+    "node qa/rebirth/bench.cjs chromium A --core34",
+    "node qa/rebirth/bench.cjs chromium B --core34",
+    "node qa/rebirth/stress.cjs chromium --core34 --before",
+    "node qa/rebirth/stress.cjs chromium --core34 --after",
+    "node qa/core-compare.cjs chromium",
+    "mkdir -p qa-output/v033",
+    "git archive \"$QA_FROM\" src/ | tar -x -C qa-output/v033",
+    "for mode in '' '--managed'; do",
+    "  node qa/core-hours.mjs $mode --baseline",
+    "  node qa/core-hours.mjs $mode --compare",
+    "done"
+  ]
+}
