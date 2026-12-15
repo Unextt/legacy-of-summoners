@@ -1,3 +1,4 @@
+import { ArtifactRules } from './artifacts.mjs';
 import { FateCatalog } from './fate-candidate.mjs';
 // rules
 const enemies=[
@@ -38,6 +39,7 @@ for(const a of FateCatalog.filter(x=>x.owner==='hero')){
  for(const stat of ['atk','def','hp'])if(g[stat])model[stat]=Math.max(1,Math.round(g[stat]*100/100));
  gear[a.id]=model;
 }
+ArtifactRules.addModels(gear);
 const gearModel=k=>typeof k==='string'?k.split('~')[0]:null;
 const gearFor=k=>Object.hasOwn(gear,gearModel(k))?gear[gearModel(k)]:undefined;
 const validItemId=k=>typeof k==='string'&&!!gearFor(k)&&(/^[a-z0-9_]+$/.test(k)||/^[a-z0-9_]+~[1-9][0-9]*$/.test(k));

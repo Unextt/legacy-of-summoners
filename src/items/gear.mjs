@@ -1,3 +1,4 @@
+import { ArtifactRules } from '../data/artifacts.mjs';
 import { Talent } from '../skills/mastery.mjs';
 import { gearFor, stoneTypes, gear, ITEM_LIMIT, rankSets, gearModel } from '../data/catalog.mjs';
 import { stoneValue, stoneCanSocket } from '../items/stones.mjs';
@@ -24,6 +25,102 @@ function proposedSale(a,g){return a&&g?Math.max(1,Math.floor(g.price*(a.broken?.
 function rollProperties(q,slot,rng){if(!Number.isInteger(q)||q<1||q>5||!pools[slot])return {};let avail=pools[slot].slice(),out={};let count=q>=2&&avail.length>1&&rng()<.5?2:1,remaining=q;for(let i=0;i<count;i++){const k=avail.splice(Math.min(avail.length-1,Math.floor(rng()*avail.length)),1)[0];const pts=i===count-1?remaining:1+Math.min(remaining-(count-i),Math.floor(rng()*(remaining-(count-i)+1)));out[k]=pts;remaining-=pts;}return out;}
 function cleanProperties(raw,q,slot){if(!Number.isInteger(q)||q<1||q>5||!pools[slot]||!raw||typeof raw!=='object'||Array.isArray(raw))return {};const ks=Object.keys(raw);if(ks.some(k=>!pools[slot].includes(k)||!Number.isInteger(raw[k])||raw[k]<1)||ks.reduce((n,k)=>n+raw[k],0)>q)return {};return Object.fromEntries(ks.map(k=>[k,raw[k]]));}
 const rarityBonus=rarityIncrement;
+// Instance rolls never read combat RNG or reroll on deserialization.
+const Loot32=(()=>{
+ const R=ArtifactRules;
+ function random(seed){
+  let x=2166136261;
+  for(const c of String(seed))x=Math.imul(x^c.charCodeAt(0),16777619);
+  return ()=>{x=(x+0x6d2b79f5)|0;let t=Math.imul(x^x>>>15,1|x);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296};
+ }
+ const size=(a,g)=>rarityOf(a,g);
+ const value=(a,g,l)=>R.amount(g,l.key,size(a,g),l.roll);
+ const available=(g,keys)=>R.pools[g.slot].filter(k=>k!==g.profile&&!keys.includes(k));
+ function choose(g,keys,rng,family){
+  let pool=available(g,keys);
+  const target=pool.filter(k=>R.stats[k].family===family);
+  if(target.length&&rng()<.72)pool=target;
+  return pool[Math.floor(rng()*pool.length)];
+ }
+ function seedItem(a,g,seed){
+  if(a.lines!==undefined)return false;
+  const rng=random(seed),lines=[];
+  for(let i=0;i<size(a,g);i++)lines.push({key:choose(g,lines.map(x=>x.key),rng),roll:60+Math.floor(rng()*41)});
+  a.lines=lines;a.temper=0;return true;
+ }
+ function validLines(a,g,lines){
+  if(!Array.isArray(lines)||lines.length!==size(a,g)||lines.length>5)return false;
+  const keys=[];
+  for(const l of lines){
+   if(!l||!available(g,keys).includes(l.key)||!Number.isInteger(l.roll)||l.roll<60||l.roll>100)return false;
+   keys.push(l.key);
+  }
+  return true;
+ }
+ function valid(a,g){
+  if(a.lines===undefined)return (a.temper===undefined||Number.isSafeInteger(a.temper)&&a.temper>0)&&
+   (a.proposal===undefined||a.temper>0&&validLines(a,g,a.proposal));
+  return a.affix==='plain'&&!Object.keys(a.mastery||{}).length&&rarityValid(a.rarity)&&validLines(a,g,a.lines)&&
+   Number.isSafeInteger(a.temper)&&a.temper>=0&&(a.proposal===undefined||a.temper>0&&validLines(a,g,a.proposal));
+ }
+ function item(a,g,k){
+  if(!a||a.broken||!g)return 0;
+  const l=a.lines?.find(x=>x.key===k);
+  return (g.profile===k?R.signature(g):0)+(l?value(a,g,l):0);
+ }
+ function totals(s){
+  const raw={},counts={};
+  for(const id of equipped(s)){
+   const a=s.items[id],g=gearFor(id);if(!a||a.broken||!g)continue;
+   if(g.profile)raw[g.profile]=(raw[g.profile]||0)+R.signature(g);
+   for(const l of a.lines||[])raw[l.key]=(raw[l.key]||0)+value(a,g,l);
+   if(g.family)counts[g.family]=(counts[g.family]||0)+1;
+  }
+  for(const id of Object.keys(counts))for(const t of R.catalog[id].tiers)if(counts[id]>=t.count)raw[t.stat]=(raw[t.stat]||0)+t.value;
+  return raw;
+ }
+ function stat(s,k){return Math.min(R.stats[k].cap,R.round(totals(s)[k]||0))}
+ function quote(s,id,mode,index=0,locks=[],family='any'){
+  const a=s.items?.[id],g=gearFor(id);
+  if(!g||!a||!s.owned.includes(id)||s.fight||s.run||a.broken||a.proposal||a.awaken?.pending||
+   !['swap','roll','all'].includes(mode)||!Array.isArray(locks)||!Number.isInteger(index)||!size(a,g)||gearModel(id)==='twig'||
+   family!=='any'&&!Object.hasOwn(R.families,family)||a.temper>=Number.MAX_SAFE_INTEGER)return null;
+  const q=size(a,g),indices=Array.from({length:q},(_,i)=>i);
+  if(!a.lines&&mode!=='all'||locks.length>Math.min(2,q-1)||new Set(locks).size!==locks.length||
+   locks.some(i=>!indices.includes(i))||!indices.includes(index)||mode!=='all'&&(locks.length||family!=='any'&&mode==='roll')||
+   !a.lines&&locks.length)return null;
+  const keys=(a.lines||[]).map(l=>l.key),reserved=mode==='all'?locks.map(i=>keys[i]):keys;
+  const pool=available(g,reserved);
+  if(mode==='swap'&&!pool.length||family!=='any'&&!pool.some(k=>R.stats[k].family===family))return null;
+  const scale=(1+Math.min(8,a.temper||0)*.125)*(1+locks.length*.75)*(family==='any'?1:1.55);
+  const gold=Math.ceil((45+g.rank*35)*(1+.22*q)*scale*(mode==='all'?1.5:mode==='roll'?.8:1));
+  return {gold,count:1+locks.length+(mode==='all'?1:0),mat:g.slot==='weapon'?'cubes':'armorCubes'};
+ }
+ function offer(s,id,mode,index=0,locks=[],family='any'){
+  const p=quote(s,id,mode,index,locks,family);if(!p||s.gold<p.gold||s[p.mat]<p.count)return false;
+  const a=s.items[id],g=gearFor(id),rng=random([s.name,id,a.temper||0,g.lv,mode,index,locks.join(','),family].join('|'));
+  const proposal=Array.from({length:size(a,g)},(_,i)=>a.lines?.[i]?{...a.lines[i]}:null);
+  const keys=mode==='all'?locks.map(i=>proposal[i].key):proposal.map(l=>l.key);
+  for(let i=0;i<proposal.length;i++){
+   if(mode==='all'?locks.includes(i):i!==index)continue;
+   const key=mode==='roll'?proposal[i].key:choose(g,keys,rng,family);
+   keys.push(key);
+   let roll=60+Math.floor(rng()*41);
+   if(mode==='roll'&&roll===proposal[i].roll)roll=60+(roll-59)%41;
+   proposal[i]={key,roll};
+  }
+  if(!validLines(a,g,proposal))return false;
+  s.gold-=p.gold;s[p.mat]-=p.count;
+  a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
+ }
+ function decide(s,id,accept){
+  const a=s.items[id];if(s.run||s.fight||!s.owned.includes(id)||!a?.proposal||typeof accept!=='boolean')return false;
+  if(accept){a.lines=a.proposal;a.affix='plain';a.mastery={};}
+  delete a.proposal;syncUp(s);return true;
+ }
+ return Object.freeze({...R,seedItem,value,valid,item,stat,totals,quote,offer,decide});
+})();
+
 function masteryRoll(q,g,roll,seq,k){let n=(Math.floor(roll*4294967296)^Math.imul(seq,2654435761))>>>0;for(const c of k)n=(Math.imul(n,16777619)^c.charCodeAt(0))>>>0;return rollProperties(q,g.slot,()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;});}
 function masteryItem(a,g,stat){return !a||!g||a.broken?0:(cleanProperties(a.mastery,rarityOf(a,g),g.slot)[stat]||0)*g.rank*(traitRates[stat]??(stat==='atk'?1:stat==='def'?.5:5));}
 function masterySources(s,stat){if(Object.hasOwn(traitCaps,stat)){const raw=equipped(s).reduce((n,k)=>n+masteryItem(s.items[k],gearFor(k),stat),0),cap=traitCaps[stat];return {raw,cap,applied:Math.min(cap,raw)};}const ids=equipped(s).filter(k=>!s.items[k]?.broken),base=(stat==='atk'?10+(s.lv-1)*4:stat==='def'?s.lv-1:100+(s.lv-1)*23)+ids.reduce((n,k)=>n+(gearFor(k)?.[stat]||0),0),cap=Math.max(.5,Math.floor(base*(stat==='hp'?.05:.04)*100)/100),raw=ids.reduce((n,k)=>n+masteryItem(s.items[k],gearFor(k),stat),0);return {raw,cap,applied:Math.min(cap,raw)};}
@@ -48,19 +145,27 @@ const setPatterns={
  celestial:[[2,'hp',.08],[4,'def',.09],[6,'atk',.07]]
 };
 const setCatalog=Object.fromEntries(rankSets.map(r=>[r.id,{id:r.id,name:r.label+' комплект',lv:r.lv,tiers:setPatterns[r.id].map(([count,stat,n])=>({count,stat,value:stat==='petPct'?n:Math.max(1,Math.floor(r[stat]*n))}))}]));
+Object.assign(setCatalog,ArtifactRules.catalog);
 const namedCatalog={relic:{name:'Пепельная печать',effects:{magic:3}},eternal_relic:{name:'Эхо Вечности',effects:{hp:120,petPct:3}},rift_watch_belt:{name:'Последний дозор',effects:{riftHeavy:12}}};
-const setFamily=k=>{const model=gearModel(k),g=gearFor(k),id=model?.split('_')[0];return g&&Object.hasOwn(setCatalog,id)?id:null;};
+const setFamily=k=>{const model=gearModel(k),g=gearFor(k),id=model?.split('_')[0];return g?.family||(g&&Object.hasOwn(setCatalog,id)?id:null);};
 function effectItems(s){const result=[],seen=new Set();for(const k of equipped(s)){const g=gearFor(k);if(!g||!s.items?.[k]||s.items[k].broken||seen.has(g.slot))continue;seen.add(g.slot);result.push(k);}return result;}
 function setCounts(s){const result={};for(const k of effectItems(s)){const id=setFamily(k);if(id)result[id]=(result[id]||0)+1;}return result;}
-function setBonus(s,stat){let value=0;for(const [id,count] of Object.entries(setCounts(s)))for(const t of setCatalog[id].tiers)if(count>=t.count&&t.stat===stat)value+=t.value;return value;}
+function setBonus(s,stat){let value=0;for(const [id,count] of Object.entries(setCounts(s)))for(const t of setCatalog[id].tiers)if(!ArtifactRules.catalog[id]&&count>=t.count&&t.stat===stat)value+=t.value;return value;}
 function namedBonus(s,stat){let value=0;for(const k of effectItems(s))value+=namedCatalog[gearModel(k)]?.effects[stat]||0;return value;}
 const bonusEquip=(s,stat,mode=3)=>(mode&1?setBonus(s,stat):0)+(mode&2?namedBonus(s,stat):0);
 function equipPreview(s,k){const g=gearFor(k);if(!g||!s.items?.[k]||s.items[k].broken||!s.owned.includes(k)||s.lv<g.lv)return null;const z={...s,extraGear:{...s.extraGear}};if(g.slot==='weapon')z.weapon=k;else if(g.slot==='armor')z.armor=k;else z.extraGear[g.slot]=k;return z;}
 
 const socketCount=k=>['weapon','armor'].includes(gearFor(k)?.slot)?2:1;
 const syncUp=s=>{s.up=s.items[s.weapon]?.plus||0;s.hp=Math.min(s.hp,maxHp(s));s.mp=Math.min(s.mp,maxMp(s));};
-function grantGear(s,k,rng=Math.random,random=false,source=null){if(!Object.hasOwn(gear,k)||gear[k].fate&&(!random||!source))return false;if(s.owned.length>=ITEM_LIMIT&&!source){if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}if(s.pendingLoot&&source)return false;const roll=random?rng():1;const affix=roll<.15?'fierce':roll<.30?'sturdy':roll<.45?'vital':'plain';const a=blankItem(affix);if(random&&source){a.rarity=gear[k].fate?.rarity??rollRarity((roll*997)%1,source,gear[k]);a.mastery=masteryRoll(a.rarity,gear[k],roll,s.itemSeq,k);dropQuality.set(s,a.rarity);}if(s.owned.length>=ITEM_LIMIT){if(random&&source&&(rarityOf(a,gear[k])>=1||gear[k].dropOnly||affix!=='plain')){s.pendingLoot={model:k,item:a};note(s,'Ценная добыча сохранена отдельно. Освободи место в сумке.');}else if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}return putGear(s,k,a);}
-function canSellGear(s,id){return !s.fight&&!s.run&&s.owned.includes(id)&&!equipped(s).includes(id)&&s.items[id]?.favorite!==true&&!s.items[id]?.awaken?.pending;}
+function lootPoolPick(list,roll){
+ const old=list.filter(k=>!gear[k].art32),modern=list.filter(k=>gear[k].art32);
+ if(!old.length||!modern.length)return list[Math.min(list.length-1,Math.floor(roll*list.length))];
+ const sample=roll<.45?old:modern,x=roll<.45?roll/.45:(roll-.45)/.55;
+ return sample[Math.min(sample.length-1,Math.floor(x*sample.length))];
+}
+function grantGear(s,k,rng=Math.random,random=false,source=null){if(!Object.hasOwn(gear,k)||gear[k].fate&&(!random||!source))return false;if(s.owned.length>=ITEM_LIMIT&&!source){if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}if(s.pendingLoot&&source)return false;const roll=random?rng():1;const affix=roll<.15?'fierce':roll<.30?'sturdy':roll<.45?'vital':'plain';const a=blankItem(affix);if(!random&&gear[k].art32){a.rarity=0;Loot32.seedItem(a,gear[k],k);}if(random&&!source){a.rarity=affix==='plain'?0:1;a.affix='plain';Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));}
+if(random&&source){a.rarity=gear[k].fate?.rarity??rollRarity((roll*997)%1,source,gear[k]);a.affix='plain';a.mastery={};Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));dropQuality.set(s,a.rarity);}if(s.owned.length>=ITEM_LIMIT){if(random&&source&&(rarityOf(a,gear[k])>=1||gear[k].dropOnly||a.affix!=='plain')){s.pendingLoot={model:k,item:a};note(s,'Ценная добыча сохранена отдельно. Освободи место в сумке.');}else if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}return putGear(s,k,a);}
+function canSellGear(s,id){return !s.fight&&!s.run&&s.owned.includes(id)&&!equipped(s).includes(id)&&!s.items[id]?.proposal&&s.items[id]?.favorite!==true&&!s.items[id]?.awaken?.pending;}
 function salePrice(s,id){return proposedSale(s.items[id],gearFor(id));}
 function setFavorite(s,id,value){if(!s.owned.includes(id)||!s.items[id]||typeof value!=='boolean')return false;if(value)s.items[id].favorite=true;else delete s.items[id].favorite;return true;}
 function bulkEligible(s,id){const a=s.items[id],g=gearFor(id);return !!(canSellGear(s,id)&&a&&g&&!g.dropOnly&&rarityOf(a,g)===0&&!a.broken&&!a.plus&&a.grade===1&&a.affix==='plain'&&!a.stones.length&&!a.awaken?.lines.length);}
@@ -73,14 +178,14 @@ function salvageQuote(s,id){if(!manualBulkEligible(s,id))return null;const g=gea
 function bulkSalvageQuote(s,ids){if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)return null;const totals={};for(const id of ids){const q=salvageQuote(s,id);if(!q)return null;totals[q.mat]=(totals[q.mat]||0)+q.count;}return Object.entries(totals).every(([k,n])=>Number.isSafeInteger(s[k]+n))?totals:null;}
 function bulkSalvage(s,ids){const totals=bulkSalvageQuote(s,ids);if(!totals)return false;for(const [k,n] of Object.entries(totals))s[k]+=n;const remove=new Set(ids);for(const id of ids)delete s.items[id];s.owned=s.owned.filter(id=>!remove.has(id));return true;}
 function salvage(s,id){return bulkSalvage(s,[id]);}
-function reforgeQuote(s,id,affix){const a=s.items[id],g=gearFor(id);if(s.fight||s.run||!s.owned.includes(id)||!a||!g||a.broken||gearModel(id)==='twig'||!Object.hasOwn(affixes,affix)||affix==='plain'||a.affix===affix)return null;return {gold:75*g.rank,mat:g.slot==='weapon'?'cubes':'armorCubes',count:1};}
+function reforgeQuote(s,id,affix){const a=s.items[id],g=gearFor(id);if(s.fight||s.run||!s.owned.includes(id)||!a||!g||a.broken||a.lines||a.proposal||gearModel(id)==='twig'||!Object.hasOwn(affixes,affix)||affix==='plain'||a.affix===affix)return null;return {gold:75*g.rank,mat:g.slot==='weapon'?'cubes':'armorCubes',count:1};}
 function reforge(s,id,affix){const q=reforgeQuote(s,id,affix);if(!q||s.gold<q.gold||s[q.mat]<q.count)return false;s.gold-=q.gold;s[q.mat]-=q.count;masteryLoad(s.items[id],gearFor(id));s.items[id].affix=affix;syncUp(s);return true;}
-function transferQuote(s,from,to){const a=s.items[from],b=s.items[to],g=gearFor(from),t=gearFor(to);if(s.fight||s.run||from===to||!canSellGear(s,from)||!s.owned.includes(to)||!a||!b||!g||!t||a.broken||b.broken||a.awaken?.pending||b.awaken?.pending||g.dropOnly||gearModel(to)==='twig'||!['weapon','armor','head','feet'].includes(g.slot)||g.slot!==t.slot||g.rank!==t.rank||a.plus<1||b.plus!==0)return null;return {plus:a.plus,gold:50*g.rank*a.plus};}
+function transferQuote(s,from,to){const a=s.items[from],b=s.items[to],g=gearFor(from),t=gearFor(to);if(s.fight||s.run||from===to||!canSellGear(s,from)||!s.owned.includes(to)||!a||!b||!g||!t||a.broken||b.broken||a.proposal||b.proposal||a.awaken?.pending||b.awaken?.pending||g.dropOnly||gearModel(to)==='twig'||!['weapon','armor','head','feet'].includes(g.slot)||g.slot!==t.slot||g.rank!==t.rank||a.plus<1||b.plus!==0)return null;return {plus:a.plus,gold:50*g.rank*a.plus};}
 function transfer(s,from,to){const q=transferQuote(s,from,to);if(!q||s.gold<q.gold)return false;s.gold-=q.gold;s.items[to].plus=q.plus;s.items[from].plus=0;syncUp(s);return true;}
 function stoneExchange(s,from,to){const a=stoneTypes[from],b=stoneTypes[to];if(s.fight||s.run||from===to||!a||!b||a.quality!==b.quality||s.lv<b.minLv||s[from]<2||s.gold<40*(b.quality+1)||!Number.isSafeInteger(s[to]+1))return false;s[from]-=2;s[to]++;s.gold-=40*(b.quality+1);return true;}
 
 const forgeQuote=(s,k,ancient=false)=>{const g=gearFor(k),a=s.items[k];if(!g||!a)return null;return {cost:30*g.rank+Math.max(0,a.plus-5)*20*g.rank,mat:ancient?'ancient':g.slot==='weapon'?'cubes':'armorCubes',chance:Math.min(1,Math.max(.15,1-a.plus*.12)+(ancient?.15:0)),risk:a.plus>=4};};
-function enchant(s,k,rng=Math.random,protect=false,ancient=false){const a=s.items[k],q=forgeQuote(s,k,ancient);if(s.fight||!a||!q||!['weapon','armor','head','feet'].includes(gearFor(k).slot)||a.broken||a.awaken?.pending||a.plus>=20||s[q.mat]<1||s.gold<q.cost||(protect&&s.powder<1))return false;s[q.mat]--;s.gold-=q.cost;if(protect)s.powder--;if(rng()<q.chance){a.plus++;City.event(s,'upgrade',s.zone);note(s,gearFor(k).name+' +'+a.plus);if(a.plus>=5)heroReaction(s,'enchant',gearFor(k).name+' +'+a.plus);}else if(q.risk&&!protect){a.broken=true;note(s,'Предмет повреждён: '+gearFor(k).name);heroReaction(s,'enchantFail',gearFor(k).name+' +'+a.plus+' (повреждён)');}else {note(s,'Неудача. Предмет сохранён.');if(a.plus>=4)heroReaction(s,'enchantFail',gearFor(k).name+' +'+a.plus+' (сохранён)');}syncUp(s);return true;}
+function enchant(s,k,rng=Math.random,protect=false,ancient=false){const a=s.items[k],q=forgeQuote(s,k,ancient);if(s.fight||!a||a.proposal||!q||!['weapon','armor','head','feet'].includes(gearFor(k).slot)||a.broken||a.awaken?.pending||a.plus>=20||s[q.mat]<1||s.gold<q.cost||(protect&&s.powder<1))return false;s[q.mat]--;s.gold-=q.cost;if(protect)s.powder--;if(rng()<q.chance){a.plus++;City.event(s,'upgrade',s.zone);note(s,gearFor(k).name+' +'+a.plus);if(a.plus>=5)heroReaction(s,'enchant',gearFor(k).name+' +'+a.plus);}else if(q.risk&&!protect){a.broken=true;note(s,'Предмет повреждён: '+gearFor(k).name);heroReaction(s,'enchantFail',gearFor(k).name+' +'+a.plus+' (повреждён)');}else {note(s,'Неудача. Предмет сохранён.');if(a.plus>=4)heroReaction(s,'enchantFail',gearFor(k).name+' +'+a.plus+' (сохранён)');}syncUp(s);return true;}
 function repair(s,k){const a=s.items[k];if(s.fight||!a?.broken||s.restore<1)return false;s.restore--;a.broken=false;syncUp(s);return true;}
 const gradeCost=(s,k)=>s.items[k]?gearFor(k).rank*(25+15*s.items[k].grade):null;
 function improve(s,k){const a=s.items[k],cost=gradeCost(s,k);if(s.fight||!a||a.broken||a.grade>=10||s.gold<cost)return false;s.gold-=cost;a.grade++;syncUp(s);City.event(s,'upgrade',s.zone);return true;}
@@ -91,4 +196,4 @@ const skillMp=(s,k)=>Math.max(1,Math.ceil((skills[k].mp-cardRank(s,k))*(1-(skill
 function giveSkillCard(s,k,n=1){if(!Object.hasOwn(skills,k)||!Number.isInteger(n)||n<1||n>10)return false;s.skillCards[k][0]+=n;return true;}
 function equipCard(s,k,r){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<0||r>5||r>0&&(!s.skill[k]||!s.skillCards[k][r-1]))return false;const old=cardRank(s,k);if(old===r)return false;if(old)s.skillCards[k][old-1]++;if(r)s.skillCards[k][r-1]--;s.skillEquipped[k]=r;return true;}
 function combineCard(s,k,r,rng=Math.random){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<1||r>=5||s.skillCards[k][r-1]<2||s.skillCubes<1)return false;s.skillCards[k][r-1]-=2;s.skillCubes--;if(rng()<[.85,.65,.45,.30][r-1]){s.skillCards[k][r]++;note(s,'Карта '+racialSkill(s,k).name+' +'+(r+1));}else note(s,'Объединение карт не удалось.');return true;}
-export { socketCount, cardRank, rarityOf, cleanProperties, skillMp, bonusEquip, grantGear, setFavorite, rarityNames, syncUp, traitRates, traitCaps, gearBonus, sellGear, forgeQuote, namedBonus, rarityValid, giveSkillCard, dropQuality, enchant, masteryLoad, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, equipPreview, rarityColors, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, itemBonus, repair, gradeCost, improve, socket, unsocket, equipCard, combineCard };
+export { lootPoolPick, Loot32, socketCount, cardRank, rarityOf, cleanProperties, skillMp, bonusEquip, grantGear, setFavorite, rarityNames, syncUp, traitRates, traitCaps, gearBonus, sellGear, forgeQuote, namedBonus, rarityValid, giveSkillCard, dropQuality, enchant, masteryLoad, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, equipPreview, rarityColors, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, itemBonus, repair, gradeCost, improve, socket, unsocket, equipCard, combineCard };

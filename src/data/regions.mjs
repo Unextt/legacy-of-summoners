@@ -1,3 +1,4 @@
+import { Loot32 } from '../items/gear.mjs';
 import { enemies, zones, gear } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
 import { bonusEquip } from '../items/gear.mjs';
@@ -7,7 +8,7 @@ import { growthEffects } from '../skills/racial.mjs';
 import { aw } from '../characters/jobs.mjs';
 import { extraPets } from '../data/companions.mjs';
 // rules
-const petPower=s=>(s.race==='wild'?1.1:1)*(s.path==='summoner'?(s.lv>=50?1.65:1.15):1)*(s.spec==='beast'?1.25:1)*(specs[s.spec]?.pet||1)*(s.fight?.effects.bond>0?1.4:1)*(1+(bonusEquip(s,'petPct')+stoneBonus(s,'pet'))/100)*(1+PM.effects(s).pet/100)*(1+Math.min(14,growthEffects(s).petPower+aw(s).petPower)/100);
+const petPower=s=>(s.race==='wild'?1.1:1)*(s.path==='summoner'?(s.lv>=50?1.65:1.15):1)*(s.spec==='beast'?1.25:1)*(specs[s.spec]?.pet||1)*(s.fight?.effects.bond>0?1.4:1)*(1+(bonusEquip(s,'petPct')+Loot32.stat(s,'petPct')+stoneBonus(s,'pet'))/100)*(1+PM.effects(s).pet/100)*(1+Math.min(14,growthEffects(s).petPower+aw(s).petPower)/100);
 const enemyRules={rat:[1.25,0,0],wolf:[1,1,1],guard:[1.5,4,3],skel:[1.25,4,2],shade:[1.25,2,8],warden:[1.5,7,5],golem:[1.75,12,4],dragon:[1.5,10,12]};
 // R06: data-driven world, quest journal, instanced dungeons and boss cards.
 const cities=[{name:'Приют Искателей',npc:'Элира, наставница',desc:'Первый лагерь на границе леса.'},{name:'Крепость Ворон',npc:'Бран, хранитель печатей',desc:'Оплот охотников за нежитью.'},{name:'Пепельная цитадель',npc:'Сайра, исследовательница',desc:'Последняя крепость перед руинами.'}];

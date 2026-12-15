@@ -9,8 +9,10 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend))),JSON.stringify(stable.skills),'legacy skills');
   assert.equal(Object.keys(G.skills).filter(k=>G.skills[k].legend).length,45);
  }else if(name==='gear'){
-  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.gear).filter(([,g])=>!g.fate))),JSON.stringify(stable.gear),'legacy gear');
+  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.gear).filter(([,g])=>!g.fate&&!g.art32))),JSON.stringify(stable.gear),'legacy gear');
   assert.equal(Object.values(G.gear).filter(g=>g.fate).length,72);
+  assert.equal(Object.values(G.gear).filter(g=>g.art32).length,287);
+  for(const k in G.Companions.models)asset('assets/fate/companions/'+k+'.webp');
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }
@@ -36,7 +38,7 @@ for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
 // The read-only portal recognizes a numeric release and a separate subtitle.
 const launcher=fs.readFileSync('index.html','utf8');
-assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.30','Оружие судьбы']);
+assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.32','Эпоха артефактов']);
 const page=fs.readFileSync(GAME,'utf8');
 assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,WorldChat,WorldEconomy,'));
-assert(launcher.includes('V0.30 RC1')&&page.includes('V0.30 RC1'));
+assert(launcher.includes('V0.32 RC1')&&page.includes('V0.32 RC1'));

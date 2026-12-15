@@ -1,3 +1,4 @@
+import { lootPoolPick } from '../items/gear.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
@@ -391,7 +392,7 @@ const Rifts = (() => {
       const models=Object.keys(gear).filter(k=>!gear[k].dropOnly&&gear[k].lv<=lv&&gear[k].lv>=lv-18);
       const exclusiveGear=x.tier===7&&x.rarity>=4&&rng()<.023*lootFactor;
       if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
-        const legacy=exclusiveGear?'rift_watch_belt':pick(models,rng);
+        const legacy=exclusiveGear?'rift_watch_belt':lootPoolPick(models,rng());
         const model=fate&&!exclusiveGear?fate.id:legacy;
         const id=grantGear(s,model,rng,true,{...e,lv,boss:false});
         loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;

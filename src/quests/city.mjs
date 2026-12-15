@@ -1,3 +1,4 @@
+import { lootPoolPick } from '../items/gear.mjs';
 import { zones, enemies, ITEM_LIMIT, gear, pets } from '../data/catalog.mjs';
 import { grantGear, setFavorite, rarityNames, rarityOf } from '../items/gear.mjs';
 import { dungeons, quests, cities } from '../data/regions.mjs';
@@ -245,7 +246,7 @@ const City = (() => {
    if(s.owned.length>=ITEM_LIMIT)return false;
    const list=Object.keys(gear).filter(k=>k!=='twig'&&gear[k].lv>=Math.max(1,level-8)&&gear[k].lv<=Math.min(s.lv,level+8)&&!gear[k].dropOnly);
    if(!list.length)return false;
-   const k=list[Math.min(list.length-1,Math.floor(rng()*list.length))];
+   const k=lootPoolPick(list,rng());
    const id=grantGear(s,k,rng,true);
    if(!id)return false;
    setFavorite(s,id,true);

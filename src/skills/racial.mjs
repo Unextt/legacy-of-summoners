@@ -1,3 +1,4 @@
+import { Loot32 } from '../items/gear.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { enemies, gearFor } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
@@ -96,7 +97,7 @@ function growthEffects(s){const out={attackSpeed:0,castSpeed:0,hpRegen:0,mpRegen
 const growthCaps={A:{attack:[75,125],cast:[40,60],hp:.5,mp:.6,baseHp:.08,baseMp:.12},B:{attack:[175,300],cast:[75,100],hp:1,mp:1,baseHp:.15,baseMp:.20},C:{attack:[175,300],cast:[100,150],hp:1.5,mp:1.5,baseHp:.25,baseMp:.30}};
 function growthSpeedValue(raw,temp,type){const cap=growthCaps[GROWTH_CANDIDATE][type];const permanent=Math.min(cap[0],Math.min(75,Math.max(0,raw))+.5*Math.max(0,raw-75));return Math.min(cap[1],permanent+Math.max(0,temp));}
 function growthInterval(s){return Math.max(.25,normalInterval(s)/(1+combatTraits(s).attackSpeed/100));}
-function growthRegenRates(s){const c=growthCaps[GROWTH_CANDIDATE],e=growthEffects(s),H=maxHp(s),M=maxMp(s),stone=1+stoneBonus(s,'regen')/100;
+function growthRegenRates(s){const c=growthCaps[GROWTH_CANDIDATE],e=growthEffects(s),H=maxHp(s),M=maxMp(s),stone=1+(stoneBonus(s,'regen')+Loot32.stat(s,'regen'))/100;
  return {hp:H*Math.min(c.hp,c.baseHp+e.hpRegen+aw(s).hpRegen/100+(s.pets[s.activePet]?e.linkedRegen:0))/100,mp:Math.max(1*stone,Math.min(M*c.mp/100,Math.max(1,M*(c.baseMp+e.mpRegen+aw(s).mpRegen/100)/100)*stone))};}
 
 
@@ -105,12 +106,12 @@ function growthAsPet(s,fn){const had=growthPetAction.has(s);growthPetAction.add(
 function growthHeroDamage(s,raw,magic,rng){const e=growthEffects(s),f=s.fight,armor=Rifts.rules(s)?.resist??enemyRules[f.id][2];
  if(f.racial?.expose>0){raw*=1+f.racial.expose;f.racial.expose=0;}
  return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+Math.min(8,e.directPower)/100)+(magic?armor*Math.min(10,e.magicPen)/100:0),magic,rng);}
-function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s),fateLife=FateCombat.leech(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100+fateLife))return;
+function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s),itemLife=Loot32.stat(s,'leech'),fateLife=FateCombat.leech(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife))return;
  const t=Math.floor(f.elapsed+1e-8);if(f.growthLifeSecond!==t){f.growthLifeSecond=t;f.growthLifeUsed=0;}
- const heal=Math.max(0,Math.min(actual*Math.min(fateLife?10:6,e.lifesteal+aw(s).lifesteal/100+fateLife)/100,H*(fateLife?.004:.003)-(f.growthLifeUsed||0),H-s.hp));
+ const heal=Math.max(0,Math.min(actual*Math.min(fateLife?10:6,e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife)/100,H*(fateLife?.004:.003)-(f.growthLifeUsed||0),H-s.hp));
  s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;
 }
-function growthOwnHeal(s,n){return n*(1+(Math.min(10,growthEffects(s).healPower)+Talent.effect(s,'heal'))/100);}
+function growthOwnHeal(s,n){return n*(1+(Math.min(10,growthEffects(s).healPower+Loot32.stat(s,'heal'))+Talent.effect(s,'heal'))/100);}
 function growthGuard(s,dmg,minimum){return Math.max(minimum,Math.floor(dmg*(1-(Math.min(8,growthEffects(s).ordinaryGuard+aw(s).guard)+Talent.effect(s,'guard'))/100)));}
 
 function burstEligible(s){if(s.lv<120||!['ravager','assassin','ranger'].includes(s.spec)||!s.fight)return false;
