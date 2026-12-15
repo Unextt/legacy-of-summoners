@@ -1,0 +1,94 @@
+{
+  "testedCommit": "1275584f27a9e2a72c5345e075ce3426d73d8ee4",
+  "stage": "AURA.4/5",
+  "method": "JS isolate with exact changed source bodies applied to checked main kernel; no browser, Node, or packaged PWA",
+  "petChecksPassed": 85,
+  "roles": [
+    "active",
+    "belt",
+    "farm",
+    "reserve",
+    "secondary"
+  ],
+  "offlineChecksPassed": 50,
+  "offline": [
+    {
+      "seconds": 20,
+      "base": {
+        "kills": 26,
+        "xp": 528,
+        "gold": 312,
+        "jp": 228,
+        "lv": 11
+      },
+      "xp": {
+        "kills": 26,
+        "xp": 802,
+        "gold": 312,
+        "jp": 228,
+        "lv": 12
+      },
+      "gold": {
+        "kills": 26,
+        "xp": 528,
+        "gold": 468,
+        "jp": 228,
+        "lv": 11
+      }
+    },
+    {
+      "seconds": 30,
+      "base": {
+        "kills": 40,
+        "xp": 780,
+        "gold": 480,
+        "jp": 340,
+        "lv": 12
+      },
+      "xp": {
+        "kills": 40,
+        "xp": 1180,
+        "gold": 480,
+        "jp": 340,
+        "lv": 13
+      },
+      "gold": {
+        "kills": 40,
+        "xp": 780,
+        "gold": 720,
+        "jp": 340,
+        "lv": 12
+      }
+    },
+    {
+      "seconds": 120,
+      "base": {
+        "kills": 155,
+        "xp": 2136,
+        "gold": 1860,
+        "jp": 924,
+        "lv": 16
+      },
+      "xp": {
+        "kills": 145,
+        "xp": 2240,
+        "gold": 1740,
+        "jp": 612,
+        "lv": 16
+      },
+      "gold": {
+        "kills": 155,
+        "xp": 2136,
+        "gold": 2790,
+        "jp": 924,
+        "lv": 16
+      }
+    }
+  ],
+  "limitations": [
+    "20/30/120-second synthetic rat hunt at starting level 10; no aura chest eligible in this fixture",
+    "120-second assertion of invariant total gold for XP aura initially failed (faster leveling changes kills and relevance); corrected criterion for equal wins in short comparison; longer result retained, broader economy checks still required",
+    "UI and physical device not tested",
+    "Node QA script prepared, not executed"
+  ]
+}

@@ -1,0 +1,26 @@
+name: Aura V0.33 targeted
+on:
+  push:
+    branches:
+      - dev/v033-elemental-auras
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aura-v033-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node qa/aura-v033.mjs
+      - run: node qa/aura-v033-integration.mjs
+      - run: npm run build
+      - run: npm run check
