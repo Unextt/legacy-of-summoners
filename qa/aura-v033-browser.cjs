@@ -34,9 +34,16 @@ fs.mkdirSync(out,{recursive:true});
     render();if(fx!==app.querySelector('.ui21-hero-aura .elemental-aura'))throw Error('repaint reset');
     return {image:[sheet.naturalWidth,sheet.naturalHeight],animation:style.animationName};
    });
+   if(width===393)await p.locator('.ui21-hero-figure').screenshot({path:out+'/inventory-fire.png'});
    await p.locator('[data-act="infoOpen:aura/field"]').tap();
    await p.locator('[data-act="auraPreview:astral"]').tap();
    assert(await p.evaluate(()=>!!app.querySelector('.aura-preview [data-elemental-aura="astral"]')&&s.aura.worn==='fire'));
+   const geometry=await p.evaluate(async()=>{
+    const parent=app.querySelector('.aura-preview-portrait'),img=parent.querySelector('img');await img.decode();
+    const p=parent.getBoundingClientRect(),r=img.getBoundingClientRect(),fx=parent.querySelector('.elemental-aura').getBoundingClientRect();
+    return {image:r.height,box:p.height,delta:Math.abs(r.top-p.top)+Math.abs(r.bottom-p.bottom),fit:getComputedStyle(img).objectFit,fx:fx.width,overflow:document.documentElement.scrollWidth>innerWidth};
+   });
+   assert(geometry.delta<=2&&geometry.fit==='contain'&&geometry.fx>=140&&!geometry.overflow,JSON.stringify(geometry));
    if(width===393)await p.locator('.aura-preview').screenshot({path:out+'/preview-astral.png'});
    if(width===393)for(const id of ['fire','frost','dragon','death','souls','nature','fracture','light']){
     await p.locator('[data-act="auraPreview:'+id+'"]').tap();
