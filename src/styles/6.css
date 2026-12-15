@@ -18,3 +18,14 @@ button,select,.inv-cell{touch-action:manipulation}
 .inv-bulk-submit{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:5;padding:6px;background:#20252d;border:1px solid #81704d;border-radius:6px}
 .inv-bulk-submit small{display:block;font-size:11px;line-height:1.3;margin-bottom:4px}
 .inv-bulk-submit .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* LOOT.7: allow long names, totals and forge choices to wrap within the item sheet. */
+.inv-overlay .inv-sheet-body,.inv-overlay .inv-forge{grid-template-columns:minmax(0,1fr)}
+.inv-overlay .inv-sheet-body>*,
+.inv-overlay .inv-forge>*,
+.inv-overlay .inv-detail-main>*,
+.inv-overlay .forge-profile>*,
+#ui21PetGear .info-slot>*{min-width:0;overflow-wrap:anywhere}
+.inv-overlay .inv-sheet-body .inv-tags{flex-wrap:wrap}
+.inv-overlay .inv-forge .info-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.inv-bag .inv-filters{grid-template-columns:repeat(3,minmax(0,1fr))}

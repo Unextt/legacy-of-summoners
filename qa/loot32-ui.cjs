@@ -43,7 +43,8 @@ async function sample(l,b,width,old){
   if(!old&&engine==='chromium'&&width===320&&['forge','card','pets1'].includes(n)){
    const small=await p.screenshot({type:'jpeg',quality:62,animations:'disabled'});console.log('QAIMAGE '+n+' '+small.toString('base64'));
   }
-  assert.equal(metrics[n].page,0,n+' page');assert(metrics[n].dialog<=1,n+' sheet');
+  if(metrics[n].page||metrics[n].dialog>1)console.log('OVERFLOW',old?'base':'candidate',width,n,metrics[n],await p.evaluate(()=>{const box=document.querySelector('.inv-sheet-body');if(!box)return [];return [...box.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>box.getBoundingClientRect().right+1).slice(0,10).map(x=>[x.className,x.offsetWidth])}));
+  if(!old){assert.equal(metrics[n].page,0,n+' page');assert(metrics[n].dialog<=1,n+' sheet');}
  };
  await shot('bag');
  await p.evaluate(id=>act('invOpen:'+id),key);await shot('card');
@@ -86,7 +87,7 @@ async function grids(p,out){
     const cell=pet?compIcon(k):invCell(k);
     const art=pet?compIcon(k):gearArt(k);
     const loot=lootItem({type:pet?'companion':'gear',id:k,count:1,rarity:3,status:'kept'});
-    body.push('<div data-check="'+k+'"><small>'+k+'</small><div style="display:flex;align-items:center;gap:3px"><div style="width:48px">'+cell+'</div><div class="inv-equip-grid" style="display:block;width:52px">'+cell+'</div><div class="inv-detail-art">'+art+'</div><div class="forge-profile"><div class="inv-detail-art">'+art+'</div></div><div style="width:46px">'+loot.replace(/<span>.*<\/span>/,'')+'</div><div style="width:45px;background:#fff">'+art+'</div></div></div>');
+    body.push('<div data-check="'+k+'"><small>'+k+'</small><div style="display:flex;align-items:center;gap:3px"><div style="width:48px">'+cell+'</div><div class="inv-equip-grid" style="display:block;width:52px">'+cell+'</div><div class="inv-detail-art" style="width:64px">'+art+'</div><div class="forge-profile"><div class="inv-detail-art" style="width:50px">'+art+'</div></div><div style="width:46px">'+loot.replace(/<span>.*<\/span>/,'')+'</div><div style="width:45px;background:#fff">'+art+'</div></div></div>');
    }
    panel.innerHTML=body.join('');
    await Promise.all([...panel.querySelectorAll('img')].map(im=>{im.loading='eager';return im.decode()}));

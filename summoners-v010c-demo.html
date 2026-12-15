@@ -532,6 +532,17 @@ button,select,.inv-cell{touch-action:manipulation}
 .inv-bulk-submit{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:5;padding:6px;background:#20252d;border:1px solid #81704d;border-radius:6px}
 .inv-bulk-submit small{display:block;font-size:11px;line-height:1.3;margin-bottom:4px}
 .inv-bulk-submit .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* LOOT.7: allow long names, totals and forge choices to wrap within the item sheet. */
+.inv-overlay .inv-sheet-body,.inv-overlay .inv-forge{grid-template-columns:minmax(0,1fr)}
+.inv-overlay .inv-sheet-body>*,
+.inv-overlay .inv-forge>*,
+.inv-overlay .inv-detail-main>*,
+.inv-overlay .forge-profile>*,
+#ui21PetGear .info-slot>*{min-width:0;overflow-wrap:anywhere}
+.inv-overlay .inv-sheet-body .inv-tags{flex-wrap:wrap}
+.inv-overlay .inv-forge .info-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.inv-bag .inv-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style><style>/* MOBILE.UI.2 / Issue #2, canonical visual identity and clear offline launch. */
 .identity-card{object-fit:contain!important;background:radial-gradient(ellipse at 50% 35%,#303642,#10151c 80%);border:1px solid var(--identity-rarity,#8b949e);border-radius:5px;padding:3px;box-shadow:inset 0 0 8px #0007}
 .identity-card[data-identity-rarity="2"]{--identity-rarity:#82b88a}.identity-card[data-identity-rarity="3"]{--identity-rarity:#70aaff}.identity-card[data-identity-rarity="4"]{--identity-rarity:#c095e9}.identity-card[data-identity-rarity="5"]{--identity-rarity:#e8c278}.identity-card[data-identity-rarity="6"]{--identity-rarity:#efd3ef}
@@ -3444,7 +3455,7 @@ function lootPoolPick(list,roll){
  const sample=roll<.45?old:modern,x=roll<.45?roll/.45:(roll-.45)/.55;
  return sample[Math.min(sample.length-1,Math.floor(x*sample.length))];
 }
-function grantGear(s,k,rng=Math.random,random=false,source=null){if(!Object.hasOwn(gear,k)||gear[k].fate&&(!random||!source))return false;if(s.owned.length>=ITEM_LIMIT&&!source){if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}if(s.pendingLoot&&source)return false;const roll=random?rng():1;const affix=roll<.15?'fierce':roll<.30?'sturdy':roll<.45?'vital':'plain';const a=blankItem(affix);if(!random&&gear[k].art32){a.rarity=0;Loot32.seedItem(a,gear[k],k);}if(random&&!source){a.rarity=affix==='plain'?0:1;a.affix='plain';Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));}
+function grantGear(s,k,rng=Math.random,random=false,source=null){if(!Object.hasOwn(gear,k)||gear[k].fate&&(!random||!source))return false;if(s.owned.length>=ITEM_LIMIT&&!source){if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}if(s.pendingLoot&&source)return false;const roll=random?rng():1;const affix=roll<.15?'fierce':roll<.30?'sturdy':roll<.45?'vital':'plain';const a=blankItem(affix);if(random&&!source){a.rarity=affix==='plain'?0:1;a.affix='plain';Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));}
 if(random&&source){a.rarity=gear[k].fate?.rarity??rollRarity((roll*997)%1,source,gear[k]);a.affix='plain';a.mastery={};Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));dropQuality.set(s,a.rarity);}if(s.owned.length>=ITEM_LIMIT){if(random&&source&&(rarityOf(a,gear[k])>=1||gear[k].dropOnly||a.affix!=='plain')){s.pendingLoot={model:k,item:a};note(s,'Ценная добыча сохранена отдельно. Освободи место в сумке.');}else if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}return putGear(s,k,a);}
 function canSellGear(s,id){return !s.fight&&!s.run&&s.owned.includes(id)&&!equipped(s).includes(id)&&!s.items[id]?.proposal&&s.items[id]?.favorite!==true&&!s.items[id]?.awaken?.pending;}
 function salePrice(s,id){return proposedSale(s.items[id],gearFor(id));}
@@ -8013,7 +8024,7 @@ function masteryHeroView(){return professionMasterySources()+'<div class="info-b
 
 function itemPropertyRows(k){
  const a=s.items[k],g=G.gearFor(k),core=lootProfile(g),lines=lootLines(a,g,a.lines||[]);
- return (core||lines?'<section class="item-stat-section"><h3>Свойства</h3>'+core+lines+'</section>':'')+(!a.lines&&(Object.keys(a.mastery||{}).length||a.affix!=='plain')?itemPropertyRowsBase(k):'');
+ const aw=(a.awaken?.lines||[]).map((l,i)=>'<small>'+esc(awText(l))+(i>=G.awCapacity(a.plus)?' · неактивно':'')+'</small>').join('');return (core||lines?'<section class="item-stat-section"><h3>Свойства</h3>'+core+lines+'</section>':'')+(!a.lines&&(Object.keys(a.mastery||{}).length||a.affix!=='plain')?itemPropertyRowsBase(k):'')+(aw?'<details class="mastery-details"><summary>Пробуждение · '+a.awaken.lines.length+'</summary>'+aw+'</details>':'');
 }
 function itemPropertyRowsBase(k){const a=s.items[k],g=G.gearFor(k),rows=[],labels={atk:'Атака',def:'Защита',hp:'Здоровье',...masteryTraitNames};for(const st of Object.keys(labels)){const aff=['atk','def','hp'].includes(st)?(G.affixes[a.affix]?.[st]||0):0,extra=G.masteryItem(a,g,st),q=['atk','def','hp'].includes(st)?G.rarityBonus(a,g,st):0;if(aff)rows.push([labels[st],aff,'Свойство',st]);if(extra)rows.push([labels[st],extra,'Доп. свойство',st]);if(q)rows.push([labels[st],q,'Редкость',st]);}for(const stone of a.stones){const st=G.stoneTypes[stone]?.stat;if(st)rows.push([G.materials[stone],G.stoneValue(stone,g.rank),'Камень',st]);}return '<section class="item-stat-section"><h3>Дополнительные свойства</h3>'+(rows.length?'<div class="item-property-grid">'+rows.map(([name,v,source,st])=>'<div class="item-property-row"><span>'+esc(name)+'<small>'+esc(source)+'</small></span><b class="'+(a.broken?'':'inv-up')+'">'+esc(source==='Камень'&&stoneProbability(st,v)?stoneProbability(st,v):Object.hasOwn(masteryTraitNames,st)&&['accuracy','evasion'].includes(st)?percentExample(v,st==='accuracy'?85:0):infoSigned(v)+(Object.hasOwn(masteryTraitNames,st)||source==='Камень'&&stonePercent(st)?'%':''))+'</b></div>').join('')+'</div>':'<small>Нет дополнительных свойств</small>')+(a.broken&&rows.length?'<small>Предмет повреждён: бонусы отключены.</small>':'')+'</section>';}
 function itemHeroComparison(k){return itemHeroComparisonBase(k)+fateCompare(k);}
