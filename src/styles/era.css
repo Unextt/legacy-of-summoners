@@ -164,7 +164,7 @@ body:not(.battle-stable) #app :is(.p24-stats,.p24-skill,.ui21-world-summary,.ui2
 
 /* AURA.6: bitmap strip, one animation per visible portrait, unchanged weapon aura pseudo-elements. */
 #app .aura-render{position:relative;isolation:isolate}
-#app .aura-render>.elemental-aura{position:absolute;z-index:0;pointer-events:none;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:192/208;max-width:100%;transform:translateX(-50%);background-image:var(--elemental-sheet);background-repeat:no-repeat;background-size:1200% 100%;background-position:0 0;animation:elemental-aura-frames 1.65s steps(1,end) infinite}
+#app .aura-render>.elemental-aura{position:absolute;z-index:0;pointer-events:none;left:50%;bottom:24%;height:76%;width:100%;max-width:100%;transform:translateX(-50%);background-image:var(--elemental-sheet);background-repeat:no-repeat;background-size:1200% 100%;background-position:0 0;animation:elemental-aura-frames 1.65s steps(1,end) infinite}
 #app .aura-render>img{position:relative;z-index:1}
 #app .aura-render.scene-fallback>.elemental-aura{display:none}
 #app .arena-impact{z-index:2}
@@ -184,4 +184,11 @@ body:not(.battle-stable) #app :is(.p24-stats,.p24-skill,.ui21-world-summary,.ui2
 body.collection-fx-off #app .aura-render>.elemental-aura{animation:none}
 
 /* Preview art must fit the whole figure: grid intrinsic minimums otherwise crop the lower body. */
-#app .aura-preview-portrait>.elemental-aura{height:100%;width:112%;max-width:230px;aspect-ratio:auto;bottom:0}
+#app .aura-preview-portrait>.elemental-aura{width:100%;max-width:255px}
+
+/* AURA.6e: upper-back silhouette, separated from the weapon enhancement floor ring.
+   Never move the hero, change the hitbox, or paint in front of the actor. */
+#app .aura-render>.elemental-aura{filter:brightness(1.19) saturate(1.10)}
+#app .ui21-hero-aura>.elemental-aura{width:100%}
+#app .scene-pilot .battle-hero .battle-portrait.aura-render>.elemental-aura{width:108%;max-width:108%;bottom:25%;height:75%}
+#app .scene-pilot .battle-hero .battle-portrait.scene-with-pets.aura-render>.elemental-aura{width:100%;max-width:100%}

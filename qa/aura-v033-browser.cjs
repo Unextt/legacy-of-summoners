@@ -30,6 +30,7 @@ fs.mkdirSync(out,{recursive:true});
     const hero=app.querySelector('.ui21-hero-aura'),fx=hero.querySelector('.elemental-aura'),style=getComputedStyle(fx),sheet=new Image();sheet.src='assets/auras/fire.png';await sheet.decode();
     if(sheet.naturalWidth!==2304||sheet.naturalHeight!==208||style.animationName!=='elemental-aura-frames')throw Error('bitmap animation');
     if(!hero.hasAttribute('data-weapon-aura')||getComputedStyle(hero.querySelector('img')).zIndex!=='1')throw Error('layering');
+    const h=hero.getBoundingClientRect(),a=fx.getBoundingClientRect();if(h.bottom-a.bottom<h.height*.21||a.height>h.height*.80||a.width<h.width*.95)throw Error('Aura must be raised and widened in inventory');
     if(app.querySelectorAll('.echo-entry .echo-gear-icon').length!==4||document.documentElement.scrollWidth>innerWidth)throw Error('inventory layout');
     render();if(fx!==app.querySelector('.ui21-hero-aura .elemental-aura'))throw Error('repaint reset');
     return {image:[sheet.naturalWidth,sheet.naturalHeight],animation:style.animationName};
@@ -41,9 +42,9 @@ fs.mkdirSync(out,{recursive:true});
    const geometry=await p.evaluate(async()=>{
     const parent=app.querySelector('.aura-preview-portrait'),img=parent.querySelector('img');await img.decode();
     const p=parent.getBoundingClientRect(),r=img.getBoundingClientRect(),fx=parent.querySelector('.elemental-aura').getBoundingClientRect();
-    return {image:r.height,box:p.height,delta:Math.abs(r.top-p.top)+Math.abs(r.bottom-p.bottom),fit:getComputedStyle(img).objectFit,fx:fx.width,overflow:document.documentElement.scrollWidth>innerWidth};
+    return {image:r.height,box:p.height,delta:Math.abs(r.top-p.top)+Math.abs(r.bottom-p.bottom),fit:getComputedStyle(img).objectFit,fx:fx.width,clearance:(p.bottom-fx.bottom)/p.height,relativeHeight:fx.height/p.height,overflow:document.documentElement.scrollWidth>innerWidth};
    });
-   assert(geometry.delta<=2&&geometry.fit==='contain'&&geometry.fx>=140&&!geometry.overflow,JSON.stringify(geometry));
+   assert(geometry.delta<=2&&geometry.fit==='contain'&&geometry.fx>=140&&geometry.clearance>=.21&&geometry.relativeHeight<=.80&&!geometry.overflow,JSON.stringify(geometry));
    if(width===393)await p.locator('.aura-preview').screenshot({path:out+'/preview-astral.png'});
    if(width===393)for(const id of ['fire','frost','dragon','death','souls','nature','fracture','light']){
     await p.locator('[data-act="auraPreview:'+id+'"]').tap();
@@ -68,6 +69,7 @@ fs.mkdirSync(out,{recursive:true});
    await p.locator('.info-close').tap();
    await p.evaluate(()=>{tab='hunt';if(!G.start(s,'eternalking'))throw Error('fixture boss');render()});
    assert(await p.evaluate(()=>!!app.querySelector('.battle-hero [data-elemental-aura="fire"]')&&!app.querySelector('.battle-enemy [data-elemental-aura]')&&document.documentElement.scrollWidth<=innerWidth));
+   assert(await p.evaluate(()=>{const h=app.querySelector('.battle-hero .battle-portrait'),a=h.querySelector('.elemental-aura'),r=h.getBoundingClientRect(),f=a.getBoundingClientRect();return (r.bottom-f.bottom)/r.height>=.22&&f.height/r.height<=.80}));
    if(width===393)await p.locator('.battle-hero .battle-portrait').screenshot({path:out+'/battle-fire.png'});
    assert.deepEqual(errors,[]);console.log('PASS',engine,width,info);await c.close();
   }
