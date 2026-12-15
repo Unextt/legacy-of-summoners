@@ -1,0 +1,1737 @@
+{
+ "base": "473723223081f0f52ad80058ca565d8a8d0b1c6d",
+ "legend": "05a47d4d8a39832704d69c544965c8285ad1b094",
+ "fateCI": 49482025737,
+ "control": 49486581877,
+ "verified": 287,
+ "pairs": 109,
+ "art": [
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_01.webp",
+   "slot": "weapon",
+   "bytes": 23094,
+   "sha256": "383c8f7ea23a60b11e2afc21d9d05484c595b1d698f526dbe44a094ca8c81549"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_02.webp",
+   "slot": "weapon",
+   "bytes": 24918,
+   "sha256": "02f4d76061a3c1f80beb80101f0a5b204056c65fe46232b00d28bfbc435cb965"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_03.webp",
+   "slot": "weapon",
+   "bytes": 24832,
+   "sha256": "eec4dc3e7019a6da560a8a2268c9bd3ae2856c43589ca178db12af8c9d30ce31"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_04.webp",
+   "slot": "weapon",
+   "bytes": 26114,
+   "sha256": "8078672ab27a5dcb0d909685a0340ec4cdefbd65249e300305bda68ffaec7213"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_05.webp",
+   "slot": "weapon",
+   "bytes": 34784,
+   "sha256": "f0e7325a6bc403bde5bad882a8ccce57762ae120ad45e8ded3c08fac0cd2c97c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_06.webp",
+   "slot": "weapon",
+   "bytes": 20406,
+   "sha256": "224c15853897e56c9ab6f3b175baabe70f04265c893318d3e1c715144c458ecd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_07.webp",
+   "slot": "weapon",
+   "bytes": 25628,
+   "sha256": "ebf96d305698a158b814859b2c989342ad8c8ea2c6becaeaf56a0e947babbb06"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_weapon_08.webp",
+   "slot": "weapon",
+   "bytes": 31040,
+   "sha256": "0369ab3d1919b310cb4a7b70a33deafb5dbafbd8c05f1575290ce500cd1ce691"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_01.webp",
+   "slot": "armor",
+   "bytes": 42228,
+   "sha256": "3f827d8ecc7c1af9632cef0d6bcf3b96b0e14dc6f7e9244ae8b69c68f52967ee"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_02.webp",
+   "slot": "armor",
+   "bytes": 37964,
+   "sha256": "c06112673dab888eb25d16d04b6fec2ba84a145ecef3731984f92e70d98c13cd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_03.webp",
+   "slot": "armor",
+   "bytes": 41260,
+   "sha256": "0186c33b362de4047fb6190eff0cd95eba70208425b321f70236b7bff5508b8c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_04.webp",
+   "slot": "armor",
+   "bytes": 46980,
+   "sha256": "ed3f52ecee43e8bb3d2b4df8e135157d7a84cc29778747bfca0e4896a0acffb1"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_05.webp",
+   "slot": "armor",
+   "bytes": 37314,
+   "sha256": "d710be1187665761d3de553f8d43357faa448c4f0377c2446769d609cd09c58c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_06.webp",
+   "slot": "armor",
+   "bytes": 44494,
+   "sha256": "464d23b15401a3716b45ed6269c8754dd4aeb76c345a813755ace14271d64b2d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_07.webp",
+   "slot": "armor",
+   "bytes": 42578,
+   "sha256": "176fdd16f394507c6a1b17832cef442cea4ee2912a922975cc269d3df49e9ba8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_08.webp",
+   "slot": "armor",
+   "bytes": 45064,
+   "sha256": "9f101619c287c4cc311e764722dc2f43c6a8a6b548b6ec32b057a1498c5a6d13"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_09.webp",
+   "slot": "armor",
+   "bytes": 41938,
+   "sha256": "35ac813f9b9a87a0aa6cf5f457d674b7b47137416cf8afff53999e891a2c2205"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_armor_10.webp",
+   "slot": "armor",
+   "bytes": 44744,
+   "sha256": "341a1806f50b7f50aa9a8738e20e2d057e9d1d026421db23576012c26513373d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_01.webp",
+   "slot": "head",
+   "bytes": 35380,
+   "sha256": "02365b61c4fe5766ecfa95ed7223046559e5eccbf7a8a7d8bfb10ced82785151"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_02.webp",
+   "slot": "head",
+   "bytes": 30896,
+   "sha256": "48e309b2da12923401a365babd5ee9c70ed2e755f657015bd48699a2a57929bd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_03.webp",
+   "slot": "head",
+   "bytes": 33248,
+   "sha256": "3408797a817bbbcd3badeebe3af3b1766ab1968a39f7f4ed17dc7fe3a1b77ce4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_04.webp",
+   "slot": "head",
+   "bytes": 38182,
+   "sha256": "1e5abf361f326ed48d408c909e83d2848d1b1bfcc33514cfc5ecc20d599e1ce3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_05.webp",
+   "slot": "head",
+   "bytes": 31060,
+   "sha256": "5c848c363e74f03518b555eb897249ebb5c69d15b9131429907d6a7c56c740da"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_06.webp",
+   "slot": "head",
+   "bytes": 36094,
+   "sha256": "061540936b2290e98692671a3658d5102f6d992c2c8edca24bc8f5d26cf1ef62"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_07.webp",
+   "slot": "head",
+   "bytes": 36516,
+   "sha256": "c393e5427d39e12b61eeba176c67024bbe0993159cd3e27c4262950585036b3a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_08.webp",
+   "slot": "head",
+   "bytes": 33512,
+   "sha256": "a1d1d7b31ab2188efa00600d1e178d31c94ad856f94807c3135b854c0f6ca4aa"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_09.webp",
+   "slot": "head",
+   "bytes": 31474,
+   "sha256": "cdec35318fdd82eddfda390504c4bd2d2ec38bbf2b0838608a3523995e25f163"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_head_10.webp",
+   "slot": "head",
+   "bytes": 37338,
+   "sha256": "4084d681c6bf4ea4d40782bec8e23e529ef4eecc46c3b7f8aa7de152dab03371"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_01.webp",
+   "slot": "feet",
+   "bytes": 35026,
+   "sha256": "22e2064de7a6112044915499e87b20ae1b9020c723175122d58e8a7d517eb533"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_02.webp",
+   "slot": "feet",
+   "bytes": 35636,
+   "sha256": "2b219c9578badbcc29171e13529c28bca6083a6839c7cafe9fda7da0d7578a05"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_03.webp",
+   "slot": "feet",
+   "bytes": 38104,
+   "sha256": "5dc03f60d0862493540c116b2ee61fe50304676f3b14b4b32de7bc31ab31c3ca"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_04.webp",
+   "slot": "feet",
+   "bytes": 41846,
+   "sha256": "3dec58cd12ef0c6194d3529fc43d18e9839877ad28af4968787ee8cc47d82120"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_05.webp",
+   "slot": "feet",
+   "bytes": 37642,
+   "sha256": "ea07c4136c107db42dd27a6b342fa8d58357077590249a245007373271415b50"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_06.webp",
+   "slot": "feet",
+   "bytes": 40560,
+   "sha256": "e51716154cc92dd2a154f36c809c9e69c44ada7aa60dffd234b59a1bcee13769"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_07.webp",
+   "slot": "feet",
+   "bytes": 40160,
+   "sha256": "714ebfe9675dcd9add177eb6f35a42fac0a555c53d0d8a53d149ce5fbfd57008"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_08.webp",
+   "slot": "feet",
+   "bytes": 39084,
+   "sha256": "5fe8c6788ea2d9d505391e6f7acabd1cc38d5cdcc137aa1acc42dd2029d45f56"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_09.webp",
+   "slot": "feet",
+   "bytes": 39968,
+   "sha256": "b0b9094b0acf7adf0c146dd414648119b42b4d04b4c943fffd2198c58d168972"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_feet_10.webp",
+   "slot": "feet",
+   "bytes": 39702,
+   "sha256": "5299d761473fd3e49a0e2cf8ed29a81d6f5c6c57e91ae76450f9fdcffee24e26"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_ring_01.webp",
+   "slot": "ring",
+   "bytes": 34494,
+   "sha256": "526117fb255a90cae8b936f510ea51d0e0b88d1ee1625293f9ea1a3cb372ef34"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_ring_02.webp",
+   "slot": "ring",
+   "bytes": 37892,
+   "sha256": "3de7233661f1622a5c047b9bf0469d23a4f00ed27c3027a57434ab849d8a69a2"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_ring_03.webp",
+   "slot": "ring",
+   "bytes": 34038,
+   "sha256": "3a5832f1384d65ef1bbb5b2517bc527deb07f4faa82196bf36da3859c666b695"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_ring_04.webp",
+   "slot": "ring",
+   "bytes": 36548,
+   "sha256": "708020e9a6ff33bc2e600ec2e85613de66c15cef3db5374f14a17e252b6d392b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_ring_05.webp",
+   "slot": "ring",
+   "bytes": 36586,
+   "sha256": "6a8d5ce704ccbf0ba392b8bccef25df5769786936349111a91ef2b710097e6b8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_belt_01.webp",
+   "slot": "belt",
+   "bytes": 27740,
+   "sha256": "0ea4a625f15e13a4240e45e91d879b6f2039af5ff7435a56cfc8db1027754d46"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_belt_02.webp",
+   "slot": "belt",
+   "bytes": 32300,
+   "sha256": "256396af1cd0dc236c9597b5e8b308addc14f0995b03b9d67435f555060b6ee4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_belt_03.webp",
+   "slot": "belt",
+   "bytes": 31724,
+   "sha256": "7e46b03e68fea1e53cb09e6af7547b1e0b09e03428b73c7c2227a953c32eac8b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_belt_04.webp",
+   "slot": "belt",
+   "bytes": 36200,
+   "sha256": "4f3da7d556da78c49a292b7b2866cd502df56747dcf0dbe6ed987d3f5816b34f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a01_belt_05.webp",
+   "slot": "belt",
+   "bytes": 33890,
+   "sha256": "12f192a846fb963845233265d03fa71ee25da38d799972b4f16dc1142b1ca5db"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_01.webp",
+   "slot": "weapon",
+   "bytes": 24204,
+   "sha256": "156039de9cb8655a5675ffa250842e175e574577bac76ff6e87b193d48a8fba6"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_02.webp",
+   "slot": "weapon",
+   "bytes": 26194,
+   "sha256": "07a45f5f8b7809abe1f36f5e884ac741e615225cb2a5115e2df1a282fbaeada1"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_03.webp",
+   "slot": "weapon",
+   "bytes": 28044,
+   "sha256": "3bcae4c5ec5c844794377dd3f10d94f71b50dbc12c17f7e039ac61859b991746"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_04.webp",
+   "slot": "weapon",
+   "bytes": 25534,
+   "sha256": "9290dbc14bfc7f671d31768c0259752b999238f9983868ac356b781de9d3d916"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_05.webp",
+   "slot": "weapon",
+   "bytes": 34516,
+   "sha256": "18d974759a0c65d76549281fbeef7dd591f7b2cf9b169889375351865ed517d8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_06.webp",
+   "slot": "weapon",
+   "bytes": 20894,
+   "sha256": "244eda73170110dd989f96ed5458848302301a3d808ac96a32af5d00cc6abed8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_07.webp",
+   "slot": "weapon",
+   "bytes": 24680,
+   "sha256": "01b05ec5659d2ae6a76bf0c5fd0c077b5c7132288c31141904e95a8a136f6ad7"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_weapon_08.webp",
+   "slot": "weapon",
+   "bytes": 31248,
+   "sha256": "3874908eae770a5963d4ecd0f6c7fef4f151d1540db004fbc38ea5a9fb3c86e7"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_01.webp",
+   "slot": "armor",
+   "bytes": 40180,
+   "sha256": "410bf4687c30ec24ca3c3d68ceab2799244daa256f741a38a4fc8db6034c0d2e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_02.webp",
+   "slot": "armor",
+   "bytes": 39578,
+   "sha256": "f3f40b737e6622c90767f4ede8d6859461380f08285109692cdfb4e8af2e52b3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_03.webp",
+   "slot": "armor",
+   "bytes": 41286,
+   "sha256": "2a49e5df6dbfb0079548941369ff08a1bddef635710d634a966650d45c759a11"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_04.webp",
+   "slot": "armor",
+   "bytes": 47708,
+   "sha256": "3e799eac7b2576b56b8714871c4f9b547efbdd92a7a294a32025ae1a06a55241"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_05.webp",
+   "slot": "armor",
+   "bytes": 39120,
+   "sha256": "c2004bca2f2570d6664686c745669f480b9bbf8c6a1c2006b499f893402209d0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_06.webp",
+   "slot": "armor",
+   "bytes": 42544,
+   "sha256": "de1b45cc70e1d47c3e7fb6580feb6d2dcd52fed481ae7820a4498a6033988cdc"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_07.webp",
+   "slot": "armor",
+   "bytes": 40488,
+   "sha256": "178650eaecc7b8599f25b868b37d7a80a1346c7e48dffe0ede2f7bc47ecaa4b5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_08.webp",
+   "slot": "armor",
+   "bytes": 45764,
+   "sha256": "8841873dc47d20a4a726c49f3b8d0569d54bda8d60dc9518b71335e1056fec55"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_09.webp",
+   "slot": "armor",
+   "bytes": 44972,
+   "sha256": "f94d614df428deebb31051e8541a5c365e871e529a58f14ad21bf7575a76de8a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_armor_10.webp",
+   "slot": "armor",
+   "bytes": 44650,
+   "sha256": "8cca1ec7733418cd5266b40b4470bc0ad828c260c73c102e687c7ec7fc88d1be"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_01.webp",
+   "slot": "head",
+   "bytes": 35006,
+   "sha256": "fd3ff18c86c4326af749cb928b4f6431b9afe7185d09d6014d602f10779b2511"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_02.webp",
+   "slot": "head",
+   "bytes": 32856,
+   "sha256": "e839938733dfe72db134d18d59a4be6677295884adf38415c60c74933b4dfa29"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_03.webp",
+   "slot": "head",
+   "bytes": 32342,
+   "sha256": "03caf7371ef2ee4c38d37b9a98bb8447c45d739a795bee51775645842da5d2c6"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_04.webp",
+   "slot": "head",
+   "bytes": 41412,
+   "sha256": "c0f1d40afec25e1e17abaf05d425fcf2630c70bdfa3620661d0b95c5d4c8dcd0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_05.webp",
+   "slot": "head",
+   "bytes": 30348,
+   "sha256": "6c59ac786d71139932d539163403cadcc4f94f2b63067f1e1e713093c8c89804"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_06.webp",
+   "slot": "head",
+   "bytes": 36190,
+   "sha256": "b4fd21f3d8d63d5ee0f7ce36ab0133af9fda20c4d2cbd581913d1b74e4680287"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_07.webp",
+   "slot": "head",
+   "bytes": 37820,
+   "sha256": "8609846dd728fe3ee3b0eea925897291a38779129a2765a5930cc849db0a1e6a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_08.webp",
+   "slot": "head",
+   "bytes": 34490,
+   "sha256": "727a741a3df8b036eafa6f2d8dbad5ef45bb2b510d34fb3f786e66f3d82051bb"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_09.webp",
+   "slot": "head",
+   "bytes": 34652,
+   "sha256": "454365e035eaf141f12901b783709ab9aa2a59471eab986ec491068f0fd81e68"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_head_10.webp",
+   "slot": "head",
+   "bytes": 37202,
+   "sha256": "442e43397ac78ca4c45caecdd5652e1b764c3c005caa2eae1f4474908f2b753b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_01.webp",
+   "slot": "feet",
+   "bytes": 40222,
+   "sha256": "4f9ef4840441b59d77f7c29956e325ef7350a37f7bd7634dba5e2244b9175a0f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_02.webp",
+   "slot": "feet",
+   "bytes": 39570,
+   "sha256": "fb861e0b8bb6d8941db3fed6018e2ef851bf595c1b5155f587e1fe957a10bd6b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_03.webp",
+   "slot": "feet",
+   "bytes": 41712,
+   "sha256": "bcdf033d39ad45e38ccab7b96bb17fb8c7889b354b8f7f2efd82990f7453fdbd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_04.webp",
+   "slot": "feet",
+   "bytes": 40520,
+   "sha256": "e0d8ea44074e69cdbb9c0c01727a4cf8b2e0df5c5af60b47efbefd7f37047d6b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_05.webp",
+   "slot": "feet",
+   "bytes": 36240,
+   "sha256": "eeb76193123f4d22a87c47e8b7ced48949b9985b78a96c403d9c1ce2c04b424e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_06.webp",
+   "slot": "feet",
+   "bytes": 40090,
+   "sha256": "7876b02f872d5619866676a348de6c3d85475ee4f089596b61ec3faf88dc1e42"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_07.webp",
+   "slot": "feet",
+   "bytes": 41374,
+   "sha256": "4ce2cd201b3aad448f8201baa940a6b65d163965a17a67d77e07a65c16a49cec"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_08.webp",
+   "slot": "feet",
+   "bytes": 39792,
+   "sha256": "1dd5429a33ce0bb324f94dfa1b6c5339db87785811160d70c87f5ee9d2438bcf"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_09.webp",
+   "slot": "feet",
+   "bytes": 43242,
+   "sha256": "64c6c71dac63b765eb61a44d56677a5f46b4bfe71c02b0442d2e418543bfe36f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_feet_10.webp",
+   "slot": "feet",
+   "bytes": 43394,
+   "sha256": "19de54e80980763543ebfb54f8a58dc2fbf1b6422c4bcd836980f73c3b8b9829"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_ring_01.webp",
+   "slot": "ring",
+   "bytes": 34328,
+   "sha256": "0bdcdb4b72514c0ecd14e7ef84555b8f70ef200666061cb6d9ab4db514716a4c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_ring_02.webp",
+   "slot": "ring",
+   "bytes": 38434,
+   "sha256": "a790aa25bc8e92ccc0b81aa9666ce0229dd4e52f01246a0539788e2e40b2152b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_ring_03.webp",
+   "slot": "ring",
+   "bytes": 34138,
+   "sha256": "884522e87b27f28fdf3f2e3af0340f48c6600ce1d934f9d9320f50c337788093"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_ring_04.webp",
+   "slot": "ring",
+   "bytes": 34846,
+   "sha256": "44b855e76e969bb95d1bc4a22a754a033525e472a02a6561e8240c59a2c1da07"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_ring_05.webp",
+   "slot": "ring",
+   "bytes": 37198,
+   "sha256": "2e9729c27fd516ce14615912fea29c87f4f5d4a3f5eced7e658286aa36795bba"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_belt_01.webp",
+   "slot": "belt",
+   "bytes": 29634,
+   "sha256": "cbc7b7dc32ce7a9eb905d797ffe98ceeb2f473143e112a3480c9c1b62537f5fc"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_belt_02.webp",
+   "slot": "belt",
+   "bytes": 32200,
+   "sha256": "538ccdb38b27ba44364177882b632e0d6236c498a38a94ca2fef7ac782aa61c7"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_belt_03.webp",
+   "slot": "belt",
+   "bytes": 32448,
+   "sha256": "1e35ac5ab3677aab02550d77ae86e844c20283621459680901d41c28cb83a127"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_belt_04.webp",
+   "slot": "belt",
+   "bytes": 33458,
+   "sha256": "8e02fcde8010e17b984edc73f8db0a7c26c4487482d67c4f02ad94df713bd2cd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a02_belt_05.webp",
+   "slot": "belt",
+   "bytes": 35018,
+   "sha256": "e5517e4723d0b1bee98abc4c936b7779234b7d98f75006cbe0a4b1100e7c65dd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_01.webp",
+   "slot": "weapon",
+   "bytes": 18514,
+   "sha256": "1eb7243aaa8f877687ac88092e342fa5b622ddd89c596384ab3180a084e77d75"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_02.webp",
+   "slot": "weapon",
+   "bytes": 22970,
+   "sha256": "0fe4bd22f441c7bb546085f8667715ed78460bd12b6dbdd65664ae419990e2e9"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_03.webp",
+   "slot": "weapon",
+   "bytes": 19660,
+   "sha256": "0ae181288ce6598f309753e5d0dc558452aaa7b53ef6f13677a7a37b8d3ab7ed"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_04.webp",
+   "slot": "weapon",
+   "bytes": 20506,
+   "sha256": "db2ed76cb87abdf928b442e1f7e8b099571b4f90799c6c1ca1bf3714c23b0ca5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_05.webp",
+   "slot": "weapon",
+   "bytes": 35436,
+   "sha256": "eca70b8a6bf0e8839e57018735cef9e94d4b0e14dd2ac26d645e33adf305d1e4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_06.webp",
+   "slot": "weapon",
+   "bytes": 19400,
+   "sha256": "1f08b6a3beff45512061f66e8151364c261f730020fd6b1cfd29ebec6aab92ff"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_07.webp",
+   "slot": "weapon",
+   "bytes": 23726,
+   "sha256": "f809d7da02df569a2e5d2c639318e82524a32b6319404dbec8c21dec81aae523"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_weapon_08.webp",
+   "slot": "weapon",
+   "bytes": 30320,
+   "sha256": "5bfcfd1b9b8ae0b9d15e1f7748b878e69c7af196f489a6db705bd9b6ae8bafda"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_01.webp",
+   "slot": "armor",
+   "bytes": 34628,
+   "sha256": "a08affeaf1e2de709333764a0b73b9dbd8fa6b51cbc445af4e672fa84e48092b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_02.webp",
+   "slot": "armor",
+   "bytes": 35422,
+   "sha256": "290d9aedbd7e1d872458233d5444a4caf2ffc4367dcf1713ce09fda2682fc459"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_03.webp",
+   "slot": "armor",
+   "bytes": 36032,
+   "sha256": "2250a0ae5dc594536978fd423f5f624e0ed94afb7581e62bcdc20fa8ac3a98c5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_04.webp",
+   "slot": "armor",
+   "bytes": 39452,
+   "sha256": "d1cd61fdfcb070df8a958abbd6b0621053fd0aec6df634c7e8ac9dc0311f3f6e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_05.webp",
+   "slot": "armor",
+   "bytes": 33096,
+   "sha256": "43b9d04cb5ff5df8ecc9fc7ebf1554f9373adf9e3b394450d704a4bca055d635"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_06.webp",
+   "slot": "armor",
+   "bytes": 39370,
+   "sha256": "e95972c41829d4c5d0a1655ee80012162be9b9715dfdf5e92c12a08c1cf5cb7c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_07.webp",
+   "slot": "armor",
+   "bytes": 40262,
+   "sha256": "a418ce8886d308c2961be231e53760753e4bf53872d43e3ac1abba07d4b432ab"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_08.webp",
+   "slot": "armor",
+   "bytes": 37304,
+   "sha256": "24f6dbc27ef95df8ee91b5225ac3d91f0df1c052ff4b548939b8cccadb55f590"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_09.webp",
+   "slot": "armor",
+   "bytes": 38810,
+   "sha256": "3f04834f63bc5aced11ba34624481ab5a574ead0c02ad789989c7704cd9d62c4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_armor_10.webp",
+   "slot": "armor",
+   "bytes": 45866,
+   "sha256": "44997e2cb98c1fdd68e8ab25d97f821c3cebf227a855362a9e986559fef3d5b6"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_01.webp",
+   "slot": "head",
+   "bytes": 30078,
+   "sha256": "c2fe59dec28075b44db575e98b333d4941ef85206f14b122d4f3350e08e69536"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_02.webp",
+   "slot": "head",
+   "bytes": 32300,
+   "sha256": "95e7a7d91f5760f5f91383eabb173a3558adf4adc67ab4086d415bf3f3580a99"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_03.webp",
+   "slot": "head",
+   "bytes": 29956,
+   "sha256": "11a3739dddda49654fcd8d91fddb4af601ff1906e47c503fd88ed2ac7be48a9a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_04.webp",
+   "slot": "head",
+   "bytes": 36460,
+   "sha256": "bd1f854e799d443c96abca6386c0c5f76ad60456191b982fae68e9268cf08cbe"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_05.webp",
+   "slot": "head",
+   "bytes": 31358,
+   "sha256": "2af0070422ca7153f2bb9269beb541f88cde8cb05dd22e097e880a855cb1ab8d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_06.webp",
+   "slot": "head",
+   "bytes": 31086,
+   "sha256": "63685c73834fafb596bd311f5ff597e1c701bf77a676277e03f18234283e2a4e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_07.webp",
+   "slot": "head",
+   "bytes": 31904,
+   "sha256": "46d83c18e7a24d6da4c792c1ff1fc1a4a1e358451c2cf15613f46282878900c8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_08.webp",
+   "slot": "head",
+   "bytes": 33592,
+   "sha256": "b745769b36e87d337c0e3f539df19bbeefdf6e056297d820184360efab2714a5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_09.webp",
+   "slot": "head",
+   "bytes": 30054,
+   "sha256": "73c17545fc5b1f3e709a6a9ed252fcd770d45fbe39e1108b59cdb1406270740b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_head_10.webp",
+   "slot": "head",
+   "bytes": 35028,
+   "sha256": "1dbe7e900670540f0c373b87b242a921d745960a8eac4bf68ed0d5fa89c69e0d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_01.webp",
+   "slot": "feet",
+   "bytes": 33790,
+   "sha256": "2d3e9e63413155e42b32a2e49bf66184b720eb3ffc4008156b32c81961b35e29"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_02.webp",
+   "slot": "feet",
+   "bytes": 34822,
+   "sha256": "103f3f8f949691c323690c826a5ccd5a39038af3417adb91f009f7649099e73c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_03.webp",
+   "slot": "feet",
+   "bytes": 34514,
+   "sha256": "aa7366e02618d9c409e32f1d6fb6beeb78d3fb77451dccd1bd8c71c75c8b24d0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_04.webp",
+   "slot": "feet",
+   "bytes": 39160,
+   "sha256": "93e40258117335689e8c799bbd6181548f1996a4c115a983e9f8cc18b902f45b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_05.webp",
+   "slot": "feet",
+   "bytes": 38040,
+   "sha256": "7e2285b7724e81c8a68f8a19ebb26161f81910ce8e6cc87bbaea75e77a992967"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_06.webp",
+   "slot": "feet",
+   "bytes": 36336,
+   "sha256": "9fd3e11dbc2c6212b453e2aad9bb570bbaedc6f55c3d7f22a88374bcf1530e20"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_07.webp",
+   "slot": "feet",
+   "bytes": 34610,
+   "sha256": "2eee39d358bfcf736cf35e9b4e32c5a1dc155b2a49b1e65e23e61547681bb9ac"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_08.webp",
+   "slot": "feet",
+   "bytes": 37524,
+   "sha256": "75d28c9f8e4a7391467ed1a0734d191ebf592d945a2ae165c2ba106e7c54ddc2"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_09.webp",
+   "slot": "feet",
+   "bytes": 38598,
+   "sha256": "8d3d96fc0e8002f448fd867a60ab14afdec658710dca580ac06cc4d9cbdc3bfe"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_feet_10.webp",
+   "slot": "feet",
+   "bytes": 37358,
+   "sha256": "f0c5acb81d7402895929754026db0cff3cb8d057f65525a6b2ad517bda4c632e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_ring_01.webp",
+   "slot": "ring",
+   "bytes": 29864,
+   "sha256": "1580b1da240de0de5ba43f2191034f07160f3513ce8d57cb074b719b57eb68ce"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_ring_02.webp",
+   "slot": "ring",
+   "bytes": 36252,
+   "sha256": "e442bc31e57b7130ca420f4c7625cafb79cc4b18ac6806a53bea7a487af3ed8e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_ring_03.webp",
+   "slot": "ring",
+   "bytes": 31852,
+   "sha256": "995c240fdbda2538aa2654f5dd394af4f93646122acf3213e3b8240ce801163f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_ring_04.webp",
+   "slot": "ring",
+   "bytes": 34996,
+   "sha256": "fb26976afceb16a129fbb30fd4c7cc8125370ed37373beb621a8c0169c809282"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_ring_05.webp",
+   "slot": "ring",
+   "bytes": 32294,
+   "sha256": "f65fbb73111c8989e623a6a0d04201bf19921c3c2279421ca44202b34d8d3e45"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_belt_01.webp",
+   "slot": "belt",
+   "bytes": 28594,
+   "sha256": "a03337c66189a0365b23b52233b8207bc634559ddd2e65c8f9de62dddc7002d7"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_belt_02.webp",
+   "slot": "belt",
+   "bytes": 38226,
+   "sha256": "d8ca7cbad4c824ff552d703e30f6fb9a29b841d207c6340640d6f862147aa0d2"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_belt_03.webp",
+   "slot": "belt",
+   "bytes": 38168,
+   "sha256": "39472351d9aca702c2e37a1292a66f3f0340e7f046b539acb33d369e8bdd2a1d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_belt_04.webp",
+   "slot": "belt",
+   "bytes": 39716,
+   "sha256": "d0a3e682484a9b4d69b64b73941e402c1daa5fe86c0b06c033fc847af3651c53"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a03_belt_05.webp",
+   "slot": "belt",
+   "bytes": 37306,
+   "sha256": "ccf5ca7a5259f0d4c3584d2128c4c43b71f772afa156ae1aa3bc982bf7b9aa9d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_01.webp",
+   "slot": "weapon",
+   "bytes": 18926,
+   "sha256": "8a804d0c538337b71d43ee7e13f7a790ed813e089be74a777fc16902650d9dca"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_02.webp",
+   "slot": "weapon",
+   "bytes": 21844,
+   "sha256": "2419cbffcb7c026054de2d020ee67b106207c6ec8a96b2d2ccd711654135e0d9"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_03.webp",
+   "slot": "weapon",
+   "bytes": 20210,
+   "sha256": "79111c7c556caa4cc3bb94815f8ee32760f035138370ac93e030a4ac05922195"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_04.webp",
+   "slot": "weapon",
+   "bytes": 21146,
+   "sha256": "bf712754a2b03f231958aa1a642b4a0c6d2b9e763fbc820908055b03001ed610"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_05.webp",
+   "slot": "weapon",
+   "bytes": 30724,
+   "sha256": "9689b0d7e5b390c1868d0f9c1d14962bceeb7c67fdf1dd5bd2e8fa5e2cc1aa42"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_06.webp",
+   "slot": "weapon",
+   "bytes": 18290,
+   "sha256": "099cc41050fbfd72446917ef518718bb314842a1f9f3faa592470fefc235ad23"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_07.webp",
+   "slot": "weapon",
+   "bytes": 19744,
+   "sha256": "a0d05454d0ce7fc0668b3c542cdf60e79ab15eefa3dbcd27d734846ce3bf6e05"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_weapon_08.webp",
+   "slot": "weapon",
+   "bytes": 28258,
+   "sha256": "401a6e6d941fd1e85d869fa53c85c235bdd8ad7a2f25a32af90818c2039b8025"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_01.webp",
+   "slot": "armor",
+   "bytes": 36866,
+   "sha256": "619263e7f10a61126d0942a484b37fd4a7385c9c79a43af1dea68cbd650f3b25"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_02.webp",
+   "slot": "armor",
+   "bytes": 32776,
+   "sha256": "fc010d638cfe6cb30ec0aa8fa34255c20c3c1a37dbfc752dd3da3bd4b9f3ce54"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_03.webp",
+   "slot": "armor",
+   "bytes": 38488,
+   "sha256": "80e769ebde0141099b36a193bc646dbd31d2ca0f2b322d24d3f87eec5755091c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_04.webp",
+   "slot": "armor",
+   "bytes": 40532,
+   "sha256": "22322dba9239eeb4cbe212a8e89c2c8ac6d2a42c19d7adf523442eae3a20d453"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_05.webp",
+   "slot": "armor",
+   "bytes": 32836,
+   "sha256": "b2d26833bcccf2f183350377053834bcd6d4ede9941345b6d38d1fc3bbf6cfc4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_06.webp",
+   "slot": "armor",
+   "bytes": 38926,
+   "sha256": "412a69ce781c7980e4c41ac454c52d687b25f617f1ae6f1736dd23ba8b51463f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_07.webp",
+   "slot": "armor",
+   "bytes": 36496,
+   "sha256": "2c92d18c15a3e5714e5f710be40b4ef54b9a49c011b46f8fe50b270d6c16d4b3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_08.webp",
+   "slot": "armor",
+   "bytes": 36226,
+   "sha256": "eed9847bed044d5d04b3f1f1bd647806dbd05f2273d10700fd7a2627be946709"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_09.webp",
+   "slot": "armor",
+   "bytes": 37638,
+   "sha256": "64b44b1e7389d4fb9944cff7960d875912e002222ab1459f2f4b1951030b53f0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_armor_10.webp",
+   "slot": "armor",
+   "bytes": 38286,
+   "sha256": "794e6596570b78c838758498b81976059734fe5989409ff45dfb88b3af157798"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_01.webp",
+   "slot": "head",
+   "bytes": 28740,
+   "sha256": "77c6b4094491090ced995ebae4bd9190c3aecb437a82c651ea16cd375cb5f9cc"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_02.webp",
+   "slot": "head",
+   "bytes": 32482,
+   "sha256": "a2a67492744b9eda956d3bc84fb74dcbc8de163039c8da2fa31484c2a2940f0f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_03.webp",
+   "slot": "head",
+   "bytes": 28862,
+   "sha256": "4218338386e9dee26e31f59313fcb20be13d1d56e118f3fa8adc91b897e751d9"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_04.webp",
+   "slot": "head",
+   "bytes": 33414,
+   "sha256": "88a87e4c84b74b104b5a352b9e51c671559d56878fa2d4d4344fc3d997934399"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_05.webp",
+   "slot": "head",
+   "bytes": 25282,
+   "sha256": "2a7539cd779068012936034a710de07d88a2332d837dd2617aa76777b957c3a5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_06.webp",
+   "slot": "head",
+   "bytes": 30260,
+   "sha256": "fbeeab133a704424e5e022e2410ab40d6bb6d1a40ed953ba7b457578b350530d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_07.webp",
+   "slot": "head",
+   "bytes": 31236,
+   "sha256": "18fc869f935ac93adb8cd6cea070b90938bff581387c9e9a2bd9c74211a3d4f9"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_08.webp",
+   "slot": "head",
+   "bytes": 32004,
+   "sha256": "ff0c4e7956378e141333a1483242b5e904d2d410acf4b91c88b4b0a3a527a472"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_09.webp",
+   "slot": "head",
+   "bytes": 32822,
+   "sha256": "0a4b647f09b96126ac0c4682add0b8ec533502376b37e29ce56e380b27c15b22"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_head_10.webp",
+   "slot": "head",
+   "bytes": 33746,
+   "sha256": "a65160c3b772b0776e13d35c84e46112fbb0d187f795af18b90fd7c71ad92ae7"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_01.webp",
+   "slot": "feet",
+   "bytes": 33880,
+   "sha256": "6075912ba8babdcab3881ac9c1381a8319cfcabc4ae4bbc517acd84d10c0a6c4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_02.webp",
+   "slot": "feet",
+   "bytes": 36292,
+   "sha256": "9ef277202cd1f9f347487220f610518b470b2f1b80c5940c3b8aa62c9485a59e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_03.webp",
+   "slot": "feet",
+   "bytes": 36224,
+   "sha256": "06709401ac399282de885a7b358efd68d3889248a71111766d183c1c54ec1aab"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_04.webp",
+   "slot": "feet",
+   "bytes": 37210,
+   "sha256": "fc5977eb2a2c0f7cc553ac17c84365e0c693d1ea2e1a333a7377c526a18140ef"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_05.webp",
+   "slot": "feet",
+   "bytes": 39726,
+   "sha256": "8acd18374cccf38d7b9ace3a0c6916b1a286b63ab141707d2f9cac7e88dc70c8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_06.webp",
+   "slot": "feet",
+   "bytes": 35050,
+   "sha256": "cc276e0d382036f1e3b2cf17abeb7b8e4b8f102a35cbdb3d6fdf9c1b5d85f663"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_07.webp",
+   "slot": "feet",
+   "bytes": 35120,
+   "sha256": "7b049b3a36df4333f6e86875a66c986408e0e2e1c85576953a362c282c83a195"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_08.webp",
+   "slot": "feet",
+   "bytes": 34298,
+   "sha256": "6469b585d7bc0d0b1b65a464a1f5414fc0c347e21890ddc71837ba70584789e7"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_09.webp",
+   "slot": "feet",
+   "bytes": 38766,
+   "sha256": "6e03aa72fb32f96b52bcfb570843aad786d401166c6aa1e67eb6ee2dd33efffb"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_feet_10.webp",
+   "slot": "feet",
+   "bytes": 37508,
+   "sha256": "d32a9bb9c6fb6c6cc8dcc68def47de2f3cd17817bbf831bb98aa7ef8613b0e70"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_ring_01.webp",
+   "slot": "ring",
+   "bytes": 31576,
+   "sha256": "fcc24c34904987adf7ced10614ea9924e60ea72ed0bc493171f04e32e1637099"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_ring_02.webp",
+   "slot": "ring",
+   "bytes": 35532,
+   "sha256": "823030d66da2cfd1339875010c3b3b487545be43dd6af473c0dcad13741898b1"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_ring_03.webp",
+   "slot": "ring",
+   "bytes": 32934,
+   "sha256": "12bf3a5d1e16b53b1a5aa1c423f5b34ea74d0bfc663f76f67db82003e8c2c469"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_ring_04.webp",
+   "slot": "ring",
+   "bytes": 35210,
+   "sha256": "b5292d55fcec0fb84ffe7e5f38ea1905a77c7ddac6a43dd62d1bd8442be6336c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_ring_05.webp",
+   "slot": "ring",
+   "bytes": 32952,
+   "sha256": "b6543982d3361bc4e30a7ce75fdd91b3bc24c5788753f18a84fe5065879b31d1"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_belt_01.webp",
+   "slot": "belt",
+   "bytes": 24732,
+   "sha256": "81fe15cf7069c858600d0f5a7f0cba5dd16920658a4d20608fcfb952faddca63"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_belt_02.webp",
+   "slot": "belt",
+   "bytes": 32280,
+   "sha256": "1f38ad93a8fcebdc1bf6dd6d33238cbe1068a7c3cf6353a3a60641aff5462316"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_belt_03.webp",
+   "slot": "belt",
+   "bytes": 29070,
+   "sha256": "be16912420b410ec0c697e0bbf1716ed6551188a2d896a5e6b499beb9e473863"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_belt_04.webp",
+   "slot": "belt",
+   "bytes": 35544,
+   "sha256": "0c6d312c8fa6ba9b7f1f9388c4cc2b6fcf15845de6cb3743375fcd64e2f9e599"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a04_belt_05.webp",
+   "slot": "belt",
+   "bytes": 32082,
+   "sha256": "d4e5763a7461c367d189b4006ba87bdf32631b38d1a90f54057575d66a826921"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_01.webp",
+   "slot": "weapon",
+   "bytes": 23962,
+   "sha256": "747d00100a973c0d3dc59fccf625786d48d3d4b6b06ad27c63d54d563a07df67"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_02.webp",
+   "slot": "weapon",
+   "bytes": 26716,
+   "sha256": "23d48ca0d088344f78d7f7b7ff93d50ae35b5ea5f9629fc52b0339853c462869"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_03.webp",
+   "slot": "weapon",
+   "bytes": 27052,
+   "sha256": "cfaa3c87abbf5b2e19ee2e9d699806130ca0054601abbe656415222052c4d44a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_04.webp",
+   "slot": "weapon",
+   "bytes": 25904,
+   "sha256": "a1a1ed8e3a58f793df666147e5c49d60725e3801d987d1eba79ead656fa8797b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_05.webp",
+   "slot": "weapon",
+   "bytes": 28830,
+   "sha256": "7290699dcdd0b573fe766ea19a5b14538ec553bbb69a0a1f8aaed6f8045e9cc2"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_06.webp",
+   "slot": "weapon",
+   "bytes": 31470,
+   "sha256": "00eb8bb6b8e5e674f4f1bdfa33622766527a2091e09f58360e4e6a692d0ddfee"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_weapon_07.webp",
+   "slot": "weapon",
+   "bytes": 29354,
+   "sha256": "7ea86ba82accf2d5b2655d6fcd4024aa876f92604bece3e7ec8a5b6aad483ba2"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_01.webp",
+   "slot": "armor",
+   "bytes": 37862,
+   "sha256": "25fe0a6f526c6dc042c02aecab3e66f2d486a0f19d71cda981e52a4915cdc8db"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_02.webp",
+   "slot": "armor",
+   "bytes": 45478,
+   "sha256": "5c4f56f400cbbf5b56c7f8cc337a2c87d1fc8acc8d9625901ab5115f5d066a52"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_03.webp",
+   "slot": "armor",
+   "bytes": 45370,
+   "sha256": "5d3b4229c85c785bdadaa94ebdede065041c29c6b15551f5cc4a3dfb3874d83c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_04.webp",
+   "slot": "armor",
+   "bytes": 42338,
+   "sha256": "f4dc045b40f750f4189bdeae8bf880200a53dfa91400dbb908c878296f09e7b8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_05.webp",
+   "slot": "armor",
+   "bytes": 45310,
+   "sha256": "17eef24c6ccd95bf59e5a99609c11ba4b688494d2af2f9a846fa6da100af65b6"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_06.webp",
+   "slot": "armor",
+   "bytes": 40054,
+   "sha256": "ecfc005ba14d4afc99b6a93265ea2922d912504925b891670cd9e36ba0ed6535"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_07.webp",
+   "slot": "armor",
+   "bytes": 41540,
+   "sha256": "39db06bfaf47dc662ed8d55f18cb2d06cbb22860ff4a9438352b2ccbf5c88e7e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_08.webp",
+   "slot": "armor",
+   "bytes": 44196,
+   "sha256": "bf71a39a811657d26088a0c995deb686da3469c89751d4a0a98d9cfdbcc6115a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_09.webp",
+   "slot": "armor",
+   "bytes": 40524,
+   "sha256": "255efa9cf30181c7a9da98b722066f245e0c566c3b32655e10d86eb9a9a87550"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_armor_10.webp",
+   "slot": "armor",
+   "bytes": 40716,
+   "sha256": "adc7609af3ba0daba6f1df9f45a9ffaa3a56be2bf492756c72f06dae64a66306"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_01.webp",
+   "slot": "head",
+   "bytes": 35720,
+   "sha256": "933ec8490ecfef8ae6af040955537ba0f60f5b2a70853a8bdd148c323a5b4a92"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_02.webp",
+   "slot": "head",
+   "bytes": 36096,
+   "sha256": "5e072ba09ff436fc61c292bcacb707a76fe8c1ecf3a27703d21060e1c8ec4e6e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_03.webp",
+   "slot": "head",
+   "bytes": 35540,
+   "sha256": "41c7020f90a5db6fa6ee92f677fccbb961c02e08a0b56029d54aee1d6e053b6c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_04.webp",
+   "slot": "head",
+   "bytes": 34084,
+   "sha256": "60af587ec9b8672910c41968451b4e92215bed8795e71884e267988b57566b21"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_05.webp",
+   "slot": "head",
+   "bytes": 35070,
+   "sha256": "6bb2813a12590e6972cd4f125c03a8ff6137c6da673d694db01135ca71ca5f69"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_06.webp",
+   "slot": "head",
+   "bytes": 30190,
+   "sha256": "95599df9fd043f3798471ed5a8ffaf97cdc003e166745b93cae45419c30358f9"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_07.webp",
+   "slot": "head",
+   "bytes": 32412,
+   "sha256": "0b0f2253cf6ffdcb85f2b095037a51a4815b7723918fdbf9c34abf4f68c4ef17"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_08.webp",
+   "slot": "head",
+   "bytes": 35900,
+   "sha256": "ecec8c36d8fb6a69f4e67ad225013936321cafa4c6f08b17af8d7468c5574329"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_09.webp",
+   "slot": "head",
+   "bytes": 31476,
+   "sha256": "c54454c702d365afb287c1774ee72ce3267bf29aca9ed5c5138aca93a81df633"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_head_10.webp",
+   "slot": "head",
+   "bytes": 34312,
+   "sha256": "98ceb1681cd036efef8a4d985177d031cfdee092563fd89832a00d7b43763dc2"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_01.webp",
+   "slot": "feet",
+   "bytes": 38826,
+   "sha256": "39292dfdf6a685af2d48e57a4d3ce0aa1918e326d4702afb7e4024b3b010b189"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_02.webp",
+   "slot": "feet",
+   "bytes": 40464,
+   "sha256": "a41a768687bc8e69c7240fb6a84387064d0959f6abe2f2c6da6f15602651d015"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_03.webp",
+   "slot": "feet",
+   "bytes": 40130,
+   "sha256": "14138b07598559d8194438505ea62cf2053144633b11ff8138f6d784c8ba4f58"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_04.webp",
+   "slot": "feet",
+   "bytes": 39516,
+   "sha256": "395ca90f7d8698eb3f9d01270228b5cdb7c10055ed45e72539c9722e15a5cd03"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_05.webp",
+   "slot": "feet",
+   "bytes": 41156,
+   "sha256": "75aa5fb447bb15fcc13177b2a22ef755c34b8b7b630f853426183ab8ff6a2c90"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_06.webp",
+   "slot": "feet",
+   "bytes": 38918,
+   "sha256": "2d5663463cbc09645e4af114fe49735f6f2dbecf8fe1ead053d79be5a80c0852"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_07.webp",
+   "slot": "feet",
+   "bytes": 37042,
+   "sha256": "6574e22b709fffbbf032a393da0f5a6a3b7f15d66fa3bf3cd6d818b225ada38d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_08.webp",
+   "slot": "feet",
+   "bytes": 39858,
+   "sha256": "ef1acd178de4d81cefcc6f37eaf60ddf53ef160f877d5aa532caaaffc7d0122e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_09.webp",
+   "slot": "feet",
+   "bytes": 36016,
+   "sha256": "f25e6ef42a978685e285fff3aabf3bd772c0db02d69c8afa16be5ff3325392a9"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_feet_10.webp",
+   "slot": "feet",
+   "bytes": 40742,
+   "sha256": "e021778b076f3b2b0ca15a6233adb4ad087d5f58221419ddc95f1c7863c7b4c8"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_ring_01.webp",
+   "slot": "ring",
+   "bytes": 34468,
+   "sha256": "8f142fd261b33f03609f7c98323d97521ed3f8dcd8b64606f378c465257982d3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_ring_02.webp",
+   "slot": "ring",
+   "bytes": 37894,
+   "sha256": "9825d26ae2f6173e8ce75038f8b879ec75af5e074c38be5215a5737f241fd840"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_ring_03.webp",
+   "slot": "ring",
+   "bytes": 34246,
+   "sha256": "6959a44446a6bf384c60b00a972d5c45db119df2951138feb6c035a3e47a660d"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_ring_04.webp",
+   "slot": "ring",
+   "bytes": 36284,
+   "sha256": "09a1a19c0d9eeb9fc7445353a40fe787a980f60a2a635f7a68157f27c6741ad0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_ring_05.webp",
+   "slot": "ring",
+   "bytes": 37198,
+   "sha256": "b8a77c9decb41956aea9516187652ef6fac8f3ff03b6d04854f099e2c5de5c5f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_belt_01.webp",
+   "slot": "belt",
+   "bytes": 33958,
+   "sha256": "3b3b5a81bc93d221d4f3433dc143bec9e8ca4d6e56c56271cbff1c86ca36d7c4"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_belt_02.webp",
+   "slot": "belt",
+   "bytes": 34970,
+   "sha256": "e19eb3c26a5c2da83ddf456e6d07162aac0e672bd3155592b00fb75a4fe998bd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_belt_03.webp",
+   "slot": "belt",
+   "bytes": 37766,
+   "sha256": "e1f90abcc91dbfb72c27e54c8c6d9f085899c0233ba406434ad33e8f7a2a6bf0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_belt_04.webp",
+   "slot": "belt",
+   "bytes": 33780,
+   "sha256": "08cdcb21f294a580f2b324101618f136411e6d2054677a42603ac07dc5663c24"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a05_belt_05.webp",
+   "slot": "belt",
+   "bytes": 40618,
+   "sha256": "0478c5ae41eab3b8357fb51e9ccc05e933f4a018abed5a5ae5af0a080cb4786b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_01.webp",
+   "slot": "weapon",
+   "bytes": 25040,
+   "sha256": "84c26779d81d7d18a40be7b2854eec846dbd75a0164f9cca031e929692b66fdb"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_02.webp",
+   "slot": "weapon",
+   "bytes": 30706,
+   "sha256": "a755853e68c0bdb1b72d629654453237a744b8114d928b51b2f50c5ba5d422aa"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_03.webp",
+   "slot": "weapon",
+   "bytes": 32132,
+   "sha256": "2075cd271d7b55b994ca4cef904e10cc6c54f9192cae5c51294a630930e7158a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_04.webp",
+   "slot": "weapon",
+   "bytes": 32796,
+   "sha256": "9172908d4c5d9484f613c475f2cbbb16fedfa4935f24780ddb7f5150827ff3c3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_05.webp",
+   "slot": "weapon",
+   "bytes": 40094,
+   "sha256": "cd1a4f6e58b021365f56d0c03f00c38d4766a3ad093794cd62ba0552d554f922"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_06.webp",
+   "slot": "weapon",
+   "bytes": 27740,
+   "sha256": "00fc5458f8b02b868ae8a2adc0d1937da8d926d92460510a17c80575aa7a6a77"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_07.webp",
+   "slot": "weapon",
+   "bytes": 29634,
+   "sha256": "7ca63636428a9bf02272d93440798416956dfffb4224afc56aec1a31dc1a358f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_weapon_08.webp",
+   "slot": "weapon",
+   "bytes": 37072,
+   "sha256": "20acc575aef5e005c48e221710f9c0efb5507e33cf3a9342dead67aef41f9bfd"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_01.webp",
+   "slot": "armor",
+   "bytes": 49654,
+   "sha256": "d0bcf0efab7cb5c3d63e58a24fe71dab9e1292f756816f1343742f3f9eda0486"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_02.webp",
+   "slot": "armor",
+   "bytes": 47592,
+   "sha256": "036b67b94526323137bd2de20c5cbb1850d71ebcef58c4741bdf91ce297818e1"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_03.webp",
+   "slot": "armor",
+   "bytes": 50010,
+   "sha256": "5eb5ffbb0dc13fc113c66ad5c4a4a88c1ed386cbbc9ac9a7114fb0200e480c95"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_04.webp",
+   "slot": "armor",
+   "bytes": 56484,
+   "sha256": "423bec2bc4ab13613142cef282fb2848ff5c5ce4ed41af994b8b2d244aaac150"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_05.webp",
+   "slot": "armor",
+   "bytes": 49244,
+   "sha256": "9c2fd70077ceeaa2496a3bbcf0b3d439fec86e9ab9da9550c970c69eea70a384"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_06.webp",
+   "slot": "armor",
+   "bytes": 51838,
+   "sha256": "4cfb9a943086810591cc132d3e9c1ccc4dce56317a53d637270f833d571c8f53"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_07.webp",
+   "slot": "armor",
+   "bytes": 50540,
+   "sha256": "ca959d900c6f68a381edefc8e0d1a7347d084422ad19fd9600327919b7fbb443"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_08.webp",
+   "slot": "armor",
+   "bytes": 49886,
+   "sha256": "e7c638f27f617b82a62c7bc4db0be9afb58fbb5b4d7416982c23c95cf4eb04d3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_09.webp",
+   "slot": "armor",
+   "bytes": 50908,
+   "sha256": "1525f79bb0d7289d0415a9a1353ef675be6d0858cc4a23fac4d3392514cfac76"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_armor_10.webp",
+   "slot": "armor",
+   "bytes": 49764,
+   "sha256": "b398cdf70c6c917cf6801c702d92fea1582f186b700478a8fcb3c7b231127f3f"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_01.webp",
+   "slot": "head",
+   "bytes": 43224,
+   "sha256": "c05da4c0b4203ed742584cde1aa2592db21374b66c71656518b5050c11517425"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_02.webp",
+   "slot": "head",
+   "bytes": 42570,
+   "sha256": "fe4af03ae43eace951f4e49720c6b4f9ca8d0f0448415ae954c6eb98534f2b4a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_03.webp",
+   "slot": "head",
+   "bytes": 40934,
+   "sha256": "2cad228147ccdd8517b19f5553fdcad3f70ef7bf76708d1a751e6d26450602aa"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_04.webp",
+   "slot": "head",
+   "bytes": 45190,
+   "sha256": "a5909e9a332be22f32cb9047aa4a3674063037bf282b1f0fa295c4440f04837a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_05.webp",
+   "slot": "head",
+   "bytes": 38972,
+   "sha256": "517e462491153c72ac65951654b37d8651c80aef3f038f430d77d4f986722464"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_06.webp",
+   "slot": "head",
+   "bytes": 40564,
+   "sha256": "8714703e400bb83e2bc973fe3133d5f8683f274e059dfdd4a695b63e5ba4bad3"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_07.webp",
+   "slot": "head",
+   "bytes": 42700,
+   "sha256": "59e9e4f611cd8a67a9e1186206137e46188d637f1c37355389a0a62926601546"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_08.webp",
+   "slot": "head",
+   "bytes": 42672,
+   "sha256": "b82963bace438a8489fbaa5a610a08e4755c19fa04e3887a21b277b3bfb9a1aa"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_09.webp",
+   "slot": "head",
+   "bytes": 42168,
+   "sha256": "abc5a8f140540ba1da132e7403e7974e46409694d03a45edbd77c60f5deca3cf"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_head_10.webp",
+   "slot": "head",
+   "bytes": 43266,
+   "sha256": "0fe5e31fa92eb12d8c8f4981b17bf2fd354d26897102022c38d0ef8c3151a50b"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_01.webp",
+   "slot": "feet",
+   "bytes": 46398,
+   "sha256": "780ef0c02cfd3cdb1c9b835fb95cbd00033dea962fc5be1385fe11ff6b826cbc"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_02.webp",
+   "slot": "feet",
+   "bytes": 46438,
+   "sha256": "00f94e24352ff2b108da1ab6f0a0468586e72760d0ffcd0604ad5668a5118ba6"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_03.webp",
+   "slot": "feet",
+   "bytes": 46722,
+   "sha256": "77f1f45fe28a68cbf0a18e268e0887204479769ee17285b990be1dbc1e968ce6"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_04.webp",
+   "slot": "feet",
+   "bytes": 49002,
+   "sha256": "d5c0acc5f1f0899372097a1296fedd7c4b85cda808da5ec3856a7663056440d5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_05.webp",
+   "slot": "feet",
+   "bytes": 46800,
+   "sha256": "4469db80f95dfaddf56de3e52f9f679cfdd0bd21e94d236b507fdb5f90675620"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_06.webp",
+   "slot": "feet",
+   "bytes": 47206,
+   "sha256": "460fd8710749c6f46f03b24c575c3bd9a7dc40add2da81e8b869b0e37b975915"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_07.webp",
+   "slot": "feet",
+   "bytes": 48304,
+   "sha256": "aeba58dbe7e51232972a9c5551eeb11730685dec95b47536ead65027b40776b0"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_08.webp",
+   "slot": "feet",
+   "bytes": 50284,
+   "sha256": "83fe3d2581eb8144beeb79fbadaaa1eb6cfd2ef8a588c362a35af1b2a1252d3a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_09.webp",
+   "slot": "feet",
+   "bytes": 48006,
+   "sha256": "0f93f29d48182a5eef7796d06df97651506c09a9a478688da5d5e42091998e4e"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_feet_10.webp",
+   "slot": "feet",
+   "bytes": 47600,
+   "sha256": "ab80843801d97863d1f8a0fde2ab36b5b24a94c827aa21b83d07ed2462b736e5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_ring_01.webp",
+   "slot": "ring",
+   "bytes": 43994,
+   "sha256": "29b235b1c71d761eb5810afc00eaa919515e260dd16722baba3598870e7a0a80"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_ring_02.webp",
+   "slot": "ring",
+   "bytes": 47636,
+   "sha256": "18d80bf64564f8ed1857349779a2cce1bcf0853f690ded9817f7bc112f99649c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_ring_03.webp",
+   "slot": "ring",
+   "bytes": 44810,
+   "sha256": "79504207f023e4ed0379687033978b89a50363a185eaf35ce0d99ab44acdf833"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_ring_04.webp",
+   "slot": "ring",
+   "bytes": 47762,
+   "sha256": "829f4142e408f7ac589976ec8e8383cfbea9f963909311f1b71ef193e61a42c5"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_ring_05.webp",
+   "slot": "ring",
+   "bytes": 46432,
+   "sha256": "0a20dc98cbbea1aeeed54a9dbd530ecdf5b0794b969cc90277c310f85870555a"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_belt_01.webp",
+   "slot": "belt",
+   "bytes": 44752,
+   "sha256": "cf75753db81dc04831d6ebfe196bf5d974df106239d4e8d582bd6de40136e00c"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_belt_02.webp",
+   "slot": "belt",
+   "bytes": 45818,
+   "sha256": "cff3c2292cdaca12948963626739a189ad9e92c8fe7c0eba939137ef9b2c05ec"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_belt_03.webp",
+   "slot": "belt",
+   "bytes": 47026,
+   "sha256": "e56dc7c8a9bf6e239d8868d95a8d1baaff8c3114f4d2c5f4c080f1d055836b43"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_belt_04.webp",
+   "slot": "belt",
+   "bytes": 43244,
+   "sha256": "dfd740238744a344ffa23fa07e1ec5d78f3b95b5919777af0d61d847df464f60"
+  },
+  {
+   "path": "assets/equipment/loot32/loot32_a06_belt_05.webp",
+   "slot": "belt",
+   "bytes": 48068,
+   "sha256": "e09cc68e93ef3ce306878d2ec38408980a3edcd822744a5051ce5c73acb48465"
+  }
+ ],
+ "matrix": {
+  "matches": 453,
+  "wins": 398,
+  "seed": 41
+ }
+}
