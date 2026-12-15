@@ -11,11 +11,11 @@ const manifestLine = /const ENTRIES = (\[[^\n]+\]);/;
 const cacheLine = /const CACHE = PREFIX\+VERSION\+'-([0-9a-f]{16})';/;
 const version = source.match(/const VERSION = "([^"]+)";/)[1];
 const old = JSON.parse(source.match(manifestLine)[1]);
-const assetDirs = ['assets/pulse/', 'assets/echoes/', 'assets/boss-cards/', 'assets/ui12/', 'assets/hero-levels/', 'assets/world-map/', 'assets/legend/', 'assets/fate/hero/', 'assets/fate/companions/', 'assets/equipment/loot32/'];
+const assetDirs = ['assets/pulse/', 'assets/echoes/', 'assets/boss-cards/', 'assets/ui12/', 'assets/hero-levels/', 'assets/world-map/', 'assets/legend/', 'assets/fate/hero/', 'assets/fate/companions/', 'assets/equipment/loot32/', 'assets/auras/'];
 const files = old.map(a => a.path).filter(p => !assetDirs.some(d => p.startsWith(d)));
 for (const assets of assetDirs) if (fs.existsSync(assets)) {
   for (const p of fs.readdirSync(assets, { recursive: true, withFileTypes: true })) {
-    if(p.isFile() && p.name.endsWith(assets==='assets/pulse/'?'.wav':'.webp')) files.push(path.join(p.parentPath || p.path, p.name));
+    if(p.isFile() && (assets==='assets/auras/'?p.name.endsWith('.png')||p.name==='manifest.json':p.name.endsWith(assets==='assets/pulse/'?'.wav':'.webp'))) files.push(path.join(p.parentPath || p.path, p.name));
   }
 }
 const approvedMap='assets/world-map/world-continent.webp';

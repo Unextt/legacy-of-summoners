@@ -1,0 +1,127 @@
+// AURA.6: offline raster VFX bake; no client canvas, SVG, WebGL or network.
+// Candidate procedural artwork. Keep source recipes and deterministic frame order for replacement by approved painted sheets.
+import fs from 'node:fs';
+import {deflateSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {Aura} from '../src/items/aura.mjs';
+const W=192,H=208,N=12,TAU=Math.PI*2;
+const dir='assets/auras';
+const recipes={
+ light:['rays','ffd891','fff3ce',.65,11],nature:['vine','27a66a','ddffad',.68,19],
+ frost:['ice','278bca','c6f7ff',.85,23],blood:['ribbon','aa1644','ff9b9e',.82,37],
+ storm:['storm','397fff','e1edff',.95,41],souls:['specter','34a8a5','bbfff1',.98,53],
+ fire:['flame','e64714','ffec94',1.12,59],abyss:['rift','7313cf','e1a2ff',1.10,61],
+ death:['skull','338b69','d7ffb0',1.18,73],dragon:['dragon','ed5a16','fff0a8',1.20,79],
+ astral:['astral','4654df','e1ddff',1.26,83],fracture:['crack','b829cc','fff3cf',1.28,97],
+ arena1:['embers','b08957','ffe5b8',.52,103],arena2:['metal','bd7336','ffd49a',.65,107],
+ arena3:['blade','849dbb','e9fcff',.74,109],arena4:['rays','dca21d','fff3bd',.88,113],
+ arena5:['crown','a6b1c8','f6f7ff',.92,127],arena6:['ice','40d6e5','e4ffff',1.03,131],
+ arena7:['rune','a34bff','f3d9ff',1.06,137],arena8:['crown','9232d3','ffdf95',1.13,139],
+ arena9:['flame','c21b35','fff4aa',1.18,149],arena10:['legend','e9b64a','fff9df',1.30,151]
+};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+function random(seed){let n=seed>>>0;return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)}
+function hash(x,y,seed){let n=Math.imul(x,0x1f123bb5)^Math.imul(y,0x5f356495)^seed;n=Math.imul(n^(n>>>16),0x7feb352d);return ((n^(n>>>15))>>>0)/4294967295}
+function noise(x,y,seed){const ix=Math.floor(x),iy=Math.floor(y),u=x-ix,v=y-iy,a=u*u*(3-2*u),b=v*v*(3-2*v);return (hash(ix,iy,seed)*(1-a)+hash(ix+1,iy,seed)*a)*(1-b)+(hash(ix,iy+1,seed)*(1-a)+hash(ix+1,iy+1,seed)*a)*b}
+const fbm=(x,y,s)=>noise(x,y,s)*.57+noise(x*2.1,y*2.1,s+7)*.28+noise(x*4.7,y*4.7,s+13)*.15;
+function surface(w,h){
+ const a=new Float32Array(w*h*4);
+ function put(x,y,col,alpha){if(x<0||y<0||x>=w||y>=h||alpha<=.001)return;const i=(y*w+x)*4,t=clamp(alpha),d=1-t;for(let j=0;j<3;j++)a[i+j]=col[j]*t+a[i+j]*d;a[i+3]=t+a[i+3]*d;}
+ function blob(cx,cy,rx,ry,col,op,hard=2){for(let y=Math.max(0,Math.floor(cy-ry));y<Math.min(h,Math.ceil(cy+ry+1));y++)for(let x=Math.max(0,Math.floor(cx-rx));x<Math.min(w,Math.ceil(cx+rx+1));x++){const q=((x+.5-cx)/rx)**2+((y+.5-cy)/ry)**2;if(q<1)put(x,y,col,op*(1-q)**hard)}}
+ function line(points,col,core,width,op,seed){for(let j=1;j<points.length;j++){let [ax,ay]=points[j-1],[bx,by]=points[j],dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(d/1.45));for(let k=0;k<n;k++){let t=k/n,x=ax+dx*t,y=ay+dy*t,r=width*(.72+.48*hash(j,k,seed));blob(x,y,r*3.1,r*3.1,col,op*.065,2);blob(x,y,r,r,col,op*.32,1.3);blob(x,y,Math.max(.7,r*.48),Math.max(.7,r*.48),core,op*.58,1.3);}}}
+ function facet(points,col,seed){const minx=Math.max(0,Math.floor(Math.min(...points.map(p=>p[0])))),maxx=Math.min(w-1,Math.ceil(Math.max(...points.map(p=>p[0])))),miny=Math.max(0,Math.floor(Math.min(...points.map(p=>p[1])))),maxy=Math.min(h-1,Math.ceil(Math.max(...points.map(p=>p[1]))));for(let y=miny;y<=maxy;y++)for(let x=minx;x<=maxx;x++){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [ax,ay]=points[i],[bx,by]=points[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;}if(inside){const v=.68+.32*noise(x*.16,y*.16,seed);put(x,y,col.map(c=>c*v),.82)}}}
+ function pixels(){const out=Buffer.alloc(w*h*4);for(let i=0;i<out.length;i+=4){const alpha=a[i+3];if(alpha>.004){for(let c=0;c<3;c++)out[i+c]=Math.round(clamp(a[i+c]/alpha,0,255));out[i+3]=Math.round(clamp(alpha)*255)}}return out}
+ return {put,blob,line,facet,pixels};
+}
+function render(id,frame){
+ const [kind,palette,hot,intensity,seed]=recipes[id],col=rgb(palette),core=rgb(hot),p=frame/N*TAU,r=random(seed),s=surface(W,H),L=(pts,w,o=1)=>s.line(pts,col,core,w,o,seed);
+ const fx=(x)=>x*W,fy=(y)=>y*H;
+ // Continuous turbulent ribbons. Low-opacity halo only follows the visible filament, never a full-screen haze.
+ for(let y=4;y<H-4;y++)for(let x=3;x<W-3;x++){
+  const u=x/W,v=y/H,edge=smooth(0,.045,u)*smooth(0,.045,1-u)*smooth(0,.04,v)*smooth(0,.035,1-v);
+  const a=fbm(u*7+Math.sin(p)*.55,v*8+Math.cos(p)*.65,seed),b=fbm(u*12+Math.cos(p)*.8,v*5+Math.sin(p)*.8,seed+21);
+  const rise=kind==='embers'||kind==='metal'?.54:kind==='flame'||kind==='dragon'?.13:.10;
+  const bottom=smooth(.03,.16,1-v),height=smooth(rise,rise+.23,v)*bottom;
+  const band=.30+.07*Math.sin(v*9+p*.5+seed)+.04*Math.sin(v*21+Math.sin(p)*2);
+  const side=Math.abs(Math.abs(u-.5)-band),w=.035+.018*a;
+  let filament=Math.exp(-(((side+(a-.5)*.11)/w)**2))*smooth(.39,.75,b);
+  if(['rays','ice','storm','blade','crown','crack','rune','metal'].includes(kind))filament*=.34;
+  if(kind==='astral'||kind==='legend')filament*=.72;
+  if(kind==='flame'||kind==='dragon')filament*=1.24;
+  const alpha=clamp(filament*height*edge*intensity*.78);
+  if(alpha>.025)s.put(x,y,mix(col,core,smooth(.52,.92,b)*.88),alpha);
+ }
+ // Distinct compositions, shaped using textured raster strokes and actual alpha pixels.
+ const wave=(side,i,span,amp=1)=>Array.from({length:42},(_,j)=>{const t=j/41,v=.93-t*span,ang=t*9+i*1.6+p;return [fx(.5+side*(.10+.26*t+.075*Math.sin(ang)*amp+.027*Math.sin(t*23-p+i))),fy(v)]});
+ const span=kind==='embers'?.40:kind==='metal'?.55:.72;
+ if(['flame','ribbon','rift','dragon','specter','skull','embers'].includes(kind)){
+  for(const side of [-1,1])for(let i=0;i<(kind==='embers'?3:7);i++){
+   const h=span*(.55+.45*r()),pts=wave(side,i,h,kind==='ribbon'?1.5:1);
+   L(pts,(.8+r()*1.5)*intensity,kind==='specter'||kind==='skull'?.66:.83);
+  }
+ }
+ if(['rays','legend','rune','metal'].includes(kind)){
+  for(let i=0;i<(kind==='legend'?20:12);i++){
+   let t=i/11,side=i%2?1:-1,x=.5+side*(.16+.23*r()),y=.15+.66*r(),a=.56+.35*Math.sin(p+i);
+   L([[fx(.5+side*.07),fy(.96)],[fx(x+.025*Math.sin(p+i)),fy(y)]],.65+intensity*r(),a);
+  }
+ }
+ if(['storm','crack'].includes(kind)){
+  for(let n=0;n<6;n++){const side=n%2?1:-1,pts=[];for(let j=0;j<9;j++){let t=j/8;pts.push([fx(.5+side*(.14+.24*Math.sin(t*2.1)+.055*Math.sin(j*13+n*3+p))),fy(.08+.82*t)])}L(pts,(.6+r()*1.3)*intensity,.44+.48*Math.abs(Math.sin(p+n)));for(let j=2;j<7;j+=2){const [x,y]=pts[j];L([[x,y],[x+side*(7+r()*10),y-6],[x+side*(15+r()*8),y-16]],.65,.53)}}
+ }
+ if(['ice','blade','metal'].includes(kind)){
+  for(let i=0;i<(kind==='ice'?14:8);i++){const side=i%2?1:-1,x=fx(.5+side*(.19+.23*r())+.016*Math.sin(p+i)),y=fy(.36+.51*r()),h=14+38*r()*intensity,w=3+6*r(),tip=[x+side*(5+r()*13),y-h],left=[x-w,y+7],right=[x+w,y+7],bottom=[x,y+13];
+   s.facet([tip,left,bottom,[x,y-5]],mix(col,core,.16),seed+i);s.facet([tip,[x,y-5],bottom,right],mix(col,core,.57),seed+i+1);L([tip,[x,y-5],bottom],.8,.85);L([left,tip,right],.48,.65);
+  }
+ }
+ if(kind==='vine'){
+  for(const side of [-1,1])for(let i=0;i<3;i++){const pts=wave(side,i,.67,.7);L(pts,1.25,.78);for(let j=5;j<35;j+=5){const [x,y]=pts[j],sx=side*(j%2?1:-1),tip=[x+sx*(7+r()*7),y-11],root=[x,y];s.facet([root,[x+sx*12,y-2],tip,[x+sx*2,y-8]],mix(col,core,.25+r()*.4),seed+j);L([root,tip],.48,.72)}}
+ }
+ if(['specter','skull'].includes(kind)){
+  for(let i=0;i<(kind==='skull'?4:6);i++){const side=i%2?1:-1,t=(i*.19+.065*Math.sin(p+i)+.5)%1,x=fx(.5+side*(.25+.08*Math.sin(p+i*2))),y=fy(.23+.53*t),w=7+r()*4,h=11+r()*5;
+   s.blob(x,y,w*2,h*1.6,col,.36);s.blob(x,y,w,h,core,.72,1.1);s.blob(x-w*.39,y-1,w*.26,h*.24,[10,18,22],.82,.8);s.blob(x+w*.39,y-1,w*.26,h*.24,[10,18,22],.82,.8);
+   if(kind==='skull'){s.blob(x,y+h*.35,w*.17,h*.20,[9,15,19],.74);for(let j=-2;j<=2;j++)s.blob(x+j*w*.24,y+h*.67,1.1,2.4,core,.85,1)}
+   L([[x,y+h],[x+side*7,y+h+9],[x-side*4,y+h+21],[x+side*9,y+h+32]],1.15,.59);
+  }
+ }
+ if(kind==='dragon'){
+  const side=1,pts=Array.from({length:62},(_,j)=>{const t=j/61;return [fx(.5+Math.sin(t*TAU*1.15-.9+p*.15)*(.18+.19*t)),fy(.92-.77*t)]});L(pts,4.2,.82);L(pts,1.2,.96);
+  const [x,y]=pts.at(-1),tip=[x+20,y+3];s.facet([[x-8,y+7],[x-11,y-13],[x+2,y-6],[x+10,y-9],tip,[x+11,y+10],[x,y+13]],mix(col,core,.48),seed);L([[x-11,y-13],[x+2,y-6],[x+10,y-9],tip],1.2,.92);s.blob(x+7,y-1,2.1,1.8,[255,255,225],.99);
+  for(let j=13;j<51;j+=5){const [x,y]=pts[j];L([[x,y],[x+(j%2?1:-1)*10,y-10],[x+(j%2?1:-1)*6,y+3]],1,.65)}
+ }
+ if(['astral','legend','rune','crown'].includes(kind)){
+  const loops=kind==='astral'?3:kind==='legend'?4:2;
+  for(let k=0;k<loops;k++){const pts=Array.from({length:75},(_,i)=>{const a=i/74*TAU*.86+p*.16+k*2.1,x=Math.cos(a)*(.34-.035*k),y=Math.sin(a)*(.32-.045*k);return [fx(.5+x+y*.27*Math.sin(k+1)),fy(.51+y+x*.26*Math.cos(k+1))]});L(pts,.7+intensity*.54,.64+.15*Math.sin(p+k));}
+  if(kind==='crown'||kind==='legend'){for(let i=0;i<7;i++){const x=fx(.18+i*.105),y=fy(.21+.08*Math.abs(i-3)/3),h=10+12*(1-Math.abs(i-3)/3);L([[x-5,y+7],[x,y-h],[x+5,y+7]],1.2,.9);s.blob(x,y-h,3,3,core,.82);}}
+  if(kind==='rune'){for(let i=0;i<9;i++){const a=i/9*TAU+p*.12,x=fx(.5+.32*Math.cos(a)),y=fy(.51+.31*Math.sin(a));L([[x-4,y+4],[x,y-5],[x+4,y+4],[x-3,y],[x+3,y]],.7,.73);}}
+ }
+ // Spark trajectories use periodic positions and fade at the wrap. Count and brightness track rarity.
+ const n=kind==='embers'?22:Math.round(36+intensity*31);
+ for(let i=0;i<n;i++){const side=r()<.5?-1:1,phase=r(),speed=1+Math.floor(r()*2),t=(phase+frame/N*speed)%1,x=fx(.5+side*(.12+.32*r())+.025*Math.sin(p+i)),y=fy(.95-t*(.44+.44*r())),alpha=Math.sin(Math.PI*t)**1.2*(.35+.55*r()),size=.65+r()*1.65;
+  s.blob(x,y,size*3,size*3,col,alpha*.26);s.blob(x,y,size,size*(kind==='flame'?1.7:1),core,alpha);
+  if(kind==='astral'||kind==='legend'){s.blob(x,y,size*.45,size*3,core,alpha*.52);s.blob(x,y,size*3,size*.45,core,alpha*.52);}
+ }
+ return s.pixels();
+}
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function chunk(tag,data){const key=Buffer.from(tag),b=Buffer.concat([key,data]);let crc=0xffffffff;for(const x of b)crc=crcTable[(crc^x)&255]^(crc>>>8);const head=Buffer.alloc(4),tail=Buffer.alloc(4);head.writeUInt32BE(data.length);tail.writeUInt32BE((crc^0xffffffff)>>>0);return Buffer.concat([head,b,tail]);}
+function png(w,h,pixels){const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;head[9]=6;const stride=w*4,raw=Buffer.alloc((stride+1)*h);for(let y=0;y<h;y++){const off=y*(stride+1);raw[off]=1;for(let i=0;i<stride;i++)raw[off+1+i]=(pixels[y*stride+i]-(i>=4?pixels[y*stride+i-4]:0))&255;}return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(raw,{level:9})),chunk('IEND',Buffer.alloc(0))]);}
+function resize(src,w,h){const dst=Buffer.alloc(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let xx=Math.min(W-1,Math.floor((x+.5)*W/w)),yy=Math.min(H-1,Math.floor((y+.5)*H/h));src.copy(dst,(y*w+x)*4,(yy*W+xx)*4,(yy*W+xx)*4+4)}return dst}
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const rows=[];
+function write(name,w,h,pixels){const data=png(w,h,pixels),file=dir+'/'+name+'.png';fs.writeFileSync(file,data);rows.push({path:file,width:w,height:h,bytes:data.length,sha256:digest(data)});}
+if(process.argv.includes('--check')){
+ const m=JSON.parse(fs.readFileSync(dir+'/manifest.json','utf8'));if(m.frames!==N||m.width!==W||m.height!==H||m.files.length!==44)throw Error('Aura manifest');for(const r of m.files){const d=fs.readFileSync(r.path);if(digest(d)!==r.sha256||d.length!==r.bytes||d.readUInt32BE(16)!==r.width||d.readUInt32BE(20)!==r.height)throw Error(r.path);}console.log('Aura art cache verified',m.files.length);process.exit(0);
+}
+if(Object.keys(recipes).sort().join()!==Object.keys(Aura.catalog).sort().join())throw Error('Aura catalog mismatch');
+fs.mkdirSync(dir,{recursive:true});
+for(const id of Object.keys(recipes)){
+ const sheet=Buffer.alloc(W*N*H*4);
+ for(let f=0;f<N;f++){const pixels=render(id,f);if(f===0)write(id+'-icon',72,78,resize(pixels,72,78));for(let y=0;y<H;y++)pixels.copy(sheet,(y*W*N+f*W)*4,y*W*4,(y+1)*W*4);}
+ write(id,W*N,H,sheet);
+}
+fs.writeFileSync(dir+'/manifest.json',JSON.stringify({version:1,width:W,height:H,frames:N,files:rows},null,2)+'\n');
+console.log('Aura raster bake',rows.length,'assets',rows.reduce((n,r)=>n+r.bytes,0),'bytes');

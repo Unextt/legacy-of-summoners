@@ -161,3 +161,21 @@ body:not(.battle-stable) #app :is(.p24-stats,.p24-skill,.ui21-world-summary,.ui2
 #app .unique-emblem{font-family:Georgia,serif;color:#f0c46c;font-variant-emoji:text;text-shadow:0 0 3px #8d5a25;line-height:1}
 #app .pet-release-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 #app .pet-release-tools button{min-height:44px}
+
+/* AURA.6: bitmap strip, one animation per visible portrait, unchanged weapon aura pseudo-elements. */
+#app .aura-render{position:relative;isolation:isolate}
+#app .aura-render>.elemental-aura{position:absolute;z-index:0;pointer-events:none;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:192/208;max-width:100%;transform:translateX(-50%);background-image:var(--elemental-sheet);background-repeat:no-repeat;background-size:1200% 100%;background-position:0 0;animation:elemental-aura-frames 1.65s steps(1,end) infinite}
+#app .aura-render>img{position:relative;z-index:1}
+#app .aura-render.scene-fallback>.elemental-aura{display:none}
+#app .arena-impact{z-index:2}
+#app .aura-preview{display:grid;justify-items:center;gap:3px;padding:5px;border:1px solid #66543a;border-radius:6px;background:#1a1815}
+#app .aura-preview-portrait{height:170px;width:100%;overflow:hidden;display:grid;place-items:center}
+#app .aura-preview-portrait>img{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+#app .aura-row{grid-template-columns:42px minmax(0,1fr) auto;gap:6px}
+#app .aura-preview-button{width:42px;min-width:42px;height:44px;padding:0;overflow:hidden}
+#app .aura-icon{display:block;width:40px;height:44px;object-fit:contain;pointer-events:none;margin:auto}
+#app .aura-entry-label .aura-tile-art{width:36px;height:33px}
+#app .aura-entry-label small{font-size:10px;white-space:nowrap}
+#app .aura-row[role=status]{grid-template-columns:minmax(0,1fr)}
+@keyframes elemental-aura-frames{0.00000%{background-position:0.00000% 0}8.33333%{background-position:9.09091% 0}16.66667%{background-position:18.18182% 0}25.00000%{background-position:27.27273% 0}33.33333%{background-position:36.36364% 0}41.66667%{background-position:45.45455% 0}50.00000%{background-position:54.54545% 0}58.33333%{background-position:63.63636% 0}66.66667%{background-position:72.72727% 0}75.00000%{background-position:81.81818% 0}83.33333%{background-position:90.90909% 0}91.66667%{background-position:100.00000% 0}100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){#app .aura-render>.elemental-aura{animation:none;background-position:0 0}}
