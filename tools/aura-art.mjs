@@ -12,7 +12,7 @@ const recipes={
  storm:['storm','397fff','e1edff',.95,41],souls:['specter','34a8a5','bbfff1',.98,53],
  fire:['flame','e64714','ffec94',1.12,59],abyss:['rift','7313cf','e1a2ff',1.10,61],
  death:['skull','338b69','d7ffb0',1.18,73],dragon:['dragon','ed5a16','fff0a8',1.20,79],
- astral:['astral','4654df','e1ddff',1.26,83],fracture:['shatter','b829cc','fff3cf',1.28,97],
+ astral:['astral','4654df','e1ddff',1.26,83],fracture:['portal','a73be5','f5d2ff',1.28,97],
  arena1:['embers','b08957','ffe5b8',.52,103],arena2:['metal','bd7336','ffd49a',.65,107],
  arena3:['blade','849dbb','e9fcff',.74,109],arena4:['rays','dca21d','fff3bd',.88,113],
  arena5:['crown','a6b1c8','f6f7ff',.92,127],arena6:['ice','40d6e5','e4ffff',1.03,131],
@@ -48,8 +48,7 @@ const painted={
  skull:readRGBA('assets/pet/skel_s3.png'),
  soul:readRGBA('assets/skill/sig_soulbinder.png'),
  ward:readRGBA('assets/skill/spiritward.png'),
- masterblade:readRGBA('assets/equipment/void_blade.png'),
- shard:readRGBA('assets/skill/arcane.png')
+ masterblade:readRGBA('assets/equipment/void_blade.png')
 };
 function surface(w,h){
  const a=new Float32Array(w*h*4);
@@ -106,7 +105,7 @@ function render(id,frame){
     const tip=smooth(0,.08,t)*smooth(0,.17,1-t);
     energy=Math.max(energy,shape*cuts*tip*(.65+.65*detail));
    }
-  }else{
+  }else if(kind!=='portal'){
    const band=.30+.055*Math.sin(v*9+Math.sin(p)*.7+seed)+.035*Math.sin(v*21+Math.sin(p)*2);
    energy=Math.exp(-(((Math.abs(Math.abs(u-.5)-band)+(a-.5)*.08)/(.025+.018*a))**2))*smooth(.43,.82,b)*smooth(.18,.42,v)*smooth(.03,.16,1-v)*.55;
   }
@@ -155,30 +154,55 @@ function render(id,frame){
   const stars=random(seed+739);
   for(let i=0;i<34;i++){const side=i%2?1:-1,x=fx(.5+side*(.21+.23*stars())),y=fy(.11+.70*stars()),b=.34+.65*Math.abs(Math.sin(p+i*1.7)),r=.65+stars()*1.3;s.blob(x,y,r*3,r*3,[115,153,255],b*.22);s.blob(x,y,r,r,core,b);if(i%6===0){s.blob(x,y,r*.58,r*3.4,core,b*.68);s.blob(x,y,r*3.4,r*.58,core,b*.68);}}
  }
- // A torn dimensional boundary with dark fissure interiors, fractured painted crystals and colored edges.
- if(kind==='shatter'){
-  const cuts=[];
-  for(const side of [-1,1])for(let n=0;n<3;n++){
-   const pts=Array.from({length:15},(_,j)=>{const t=j/14;return [fx(.5+side*(.22+.055*n+.035*Math.sin(t*7+n)+.025*Math.sin(t*19+n*3)+.008*Math.sin(p+n))),fy(.10+.74*t)]});
-   cuts.push({pts,side,n});
-  }
-  for(const {pts,side,n} of cuts){
-   for(let j=1;j<pts.length;j++){
-    const [x0,y0]=pts[j-1],[x1,y1]=pts[j],len=Math.hypot(x1-x0,y1-y0),steps=Math.ceil(len);
-    for(let k=0;k<steps;k++){
-     const t=k/steps,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,w=(2.4+n*1.3)*(.5+.75*hash(j,k,seed+n));
-     s.blob(x,y,w*2.7,w*2.7,[123,24,189],.095,2);
-     s.blob(x,y,w*1.35,w*1.35,[21,5,45],.36,1.3);
-     s.blob(x+side*w*.72,y,w*.46,w*.69,[222,97,255],.66,1.1);
-     s.blob(x+side*w*.95,y,w*.23,w*.42,[255,224,255],.80,1.1);
-    }
+ // A single irregular opening into the void. No detached sticks, crystals,
+ // or geometric outline: turbulent plasma and smoke form the edge itself.
+ if(kind==='portal'){
+  for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+   const u=(x+.5)/W,v=(y+.5)/H;
+   const dx=(u-.5)/.365,dy=(v-.465)/.405;
+   const theta=Math.atan2(dy,dx),r=Math.hypot(dx,dy);
+   // Periodic angular noise gives the tear a jagged, living silhouette.
+   const wobble=.062*Math.sin(theta*3+.4)+.036*Math.sin(theta*7-1.3)+.027*Math.sin(theta*13+1.5)+.028*Math.sin(theta*5+p);
+   const detail=fbm(u*24+.6*Math.sin(p),v*25+.6*Math.cos(p),seed+401);
+   const broad=fbm(u*9+.45*Math.sin(p),v*8+.45*Math.cos(p),seed+203);
+   const edge=1+wobble+(detail-.5)*.11;
+   const d=r-edge;
+   const fade=smooth(0,.055,u)*smooth(0,.055,1-u)*smooth(0,.035,v)*smooth(0,.055,1-v);
+   // Localized smoke wraps the opening, leaving the rest of the portrait clean.
+   const curl=fbm(Math.cos(theta)*3.2+Math.sin(p)*.42+r*2,Math.sin(theta)*3.2+Math.cos(p)*.42-r*3,seed+631);
+   const outer=Math.exp(-((d-.105)**2)/.031)*smooth(.24,.76,curl)*smooth(-.06,.07,d)*fade;
+   if(outer>.012)s.put(x,y,mix([47,14,100],[140,51,195],smooth(.34,.81,broad)),outer*.63);
+   // Dark interior with a slowly breathing purple/blue vortex, not a flat disc.
+   const inside=(1-smooth(-.11,-.025,d))*fade;
+   if(inside>.012){
+    const spiral=.5+.5*Math.sin(theta*2-8.5*r+.55*Math.sin(p)+broad*3.4);
+    const cloud=smooth(.24,.81,broad)*smooth(.12,.95,spiral)*(.33+.67*smooth(.12,.94,r));
+    const tint=mix([13,5,32],[77,21,128],cloud);
+    const depth=mix(tint,[91,54,170],smooth(.58,.93,detail)*cloud*.55);
+    s.put(x,y,depth,inside*(.70+.17*cloud));
    }
-   for(let j=2;j<13;j+=3){const [x,y]=pts[j],dx=side*(8+9*hash(j,n,seed));s.line([[x,y],[x+dx*.5,y-6],[x+dx,y-14]],[105,28,192],[231,166,255],.85,.56,seed+j);}
+   // Textured torn plasma rim, with dark notches and uneven bright filaments.
+   const ridge=Math.exp(-(d*d)/(.0068+.005*curl));
+   const fiber=Math.exp(-((d+.022+(detail-.5)*.055)**2)/.00125);
+   const energy=clamp(ridge*(.46+.76*broad)*(.60+.40*curl));
+   if(energy*fade>.018){
+    const rim=mix([79,19,164],[202,70,249],smooth(.23,.82,energy));
+    const hot=clamp(fiber*smooth(.24,.88,detail)*.88);
+    s.put(x,y,mix(rim,[247,221,255],hot),energy*fade*.91);
+   }
+   // A narrow inner luminous lip creates the impression of depth.
+   const lip=Math.exp(-((d+.14)**2)/.004)*smooth(.40,.81,curl)*fade;
+   if(lip>.025)s.put(x,y,[130,74,230],lip*.39);
   }
-  const crops=[[.33,.02,.68,.53],[.03,.22,.35,.64],[.64,.20,.98,.62]];
-  for(let i=0;i<8;i++){
-   const side=i%2?1:-1,x=fx(.5+side*(.31+.075*Math.sin(i*2.4)+.011*Math.sin(p+i))),y=fy(.17+(i%4)*.17+.015*Math.cos(p+i)),h=26+12*hash(i,2,seed),w=h*.64;
-   s.stamp(painted.shard,crops[i%3],x,y,w,h,[120,41,194],[237,173,255],.94,p+i,side<0,false);
+  // Wisps and drifting sparks follow the rim and fade continuously at loop ends.
+  const pr=random(seed+827);
+  for(let i=0;i<32;i++){
+   const a=pr()*TAU,phase=pr(),speed=1+Math.floor(pr()*2),t=(phase+frame/N*speed)%1;
+   const theta=a+.10*Math.sin(p+i),rad=.94+.17*t;
+   const x=fx(.5+.365*rad*Math.cos(theta)),y=fy(.465+.405*rad*Math.sin(theta));
+   const alpha=Math.sin(Math.PI*t)*(.32+.45*pr()),size=.55+pr()*1.5;
+   s.blob(x,y,size*3,size*3,[162,51,244],alpha*.24,2);
+   s.blob(x,y,size,size*1.35,[237,189,255],alpha,1.2);
   }
  }
  if(kind==='masterblades'){
@@ -253,7 +277,7 @@ function render(id,frame){
   if(kind==='rune'){for(let i=0;i<9;i++){const a=i/9*TAU+Math.sin(p)*.17,x=fx(.5+.32*Math.cos(a)),y=fy(.51+.31*Math.sin(a));L([[x-4,y+4],[x,y-5],[x+4,y+4],[x-3,y],[x+3,y]],.7,.73);}}
  }
  // Spark trajectories use periodic positions and fade at the wrap. Count and brightness track rarity.
- const n=kind==='embers'?22:Math.round(36+intensity*31);
+ const n=kind==='portal'?0:kind==='embers'?22:Math.round(36+intensity*31);
  for(let i=0;i<n;i++){const side=r()<.5?-1:1,phase=r(),speed=1+Math.floor(r()*2),t=(phase+frame/N*speed)%1,x=fx(.5+side*(.12+.32*r())+.025*Math.sin(p+i)),y=fy(.95-t*(.44+.44*r())),alpha=Math.sin(Math.PI*t)**1.2*(.35+.55*r()),size=.65+r()*1.65;
   s.blob(x,y,size*3,size*3,col,alpha*.26);s.blob(x,y,size,size*(kind==='flame'?1.7:1),core,alpha);
   if(kind==='astral'||kind==='legend'){s.blob(x,y,size*.45,size*3,core,alpha*.52);s.blob(x,y,size*3,size*.45,core,alpha*.52);}
