@@ -52,6 +52,7 @@ function fast(){
  node('qa/v029-acceptance.cjs');
  npm('catalog');
  node('qa/rebirth/storage.mjs');
+ node('qa/core-edges.cjs');
  if(t.rifts)node('qa/v018-rifts.cjs');
  if(t.gear)node('qa/v0271-inventory.mjs');
  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'matrix='+JSON.stringify(t.matrix)+'\nheavy='+t.heavy+'\n');

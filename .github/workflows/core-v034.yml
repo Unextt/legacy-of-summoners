@@ -131,9 +131,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node qa/core-hours.mjs
-      - run: node qa/core-hours.mjs --managed
-        if: env.QA_FULL == '1'
+      - name: Replay identical clocks and compare milestones
+        run: |
+          mkdir -p qa-output/v033
+          git archive "$QA_FROM" src/ | tar -x -C qa-output/v033
+          node qa/core-hours.mjs --baseline
+          node qa/core-hours.mjs --compare
+          if [ "$QA_FULL" = 1 ]; then
+            node qa/core-hours.mjs --managed --baseline
+            node qa/core-hours.mjs --managed --compare
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: core-hours
@@ -148,6 +155,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium]
+        variant: [before, after]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -180,11 +188,10 @@ jobs:
           fi
       - name: Auto hunt under real time
         run: |
-          node qa/rebirth/stress.cjs chromium --core34 --before
-          node qa/rebirth/stress.cjs chromium --core34
+          node qa/rebirth/stress.cjs chromium --core34 --${{ matrix.variant }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: core-session
+          name: core-session-${{ matrix.variant }}
           path: qa-output/rebirth/
           retention-days: 14

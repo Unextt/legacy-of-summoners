@@ -1,11 +1,15 @@
-import {Game as G} from '../src/core/game.mjs';
+import {Game as candidate} from '../src/core/game.mjs';
 import {createJournal} from '../src/save/journal.mjs';
 import {createRuntime} from '../src/events/runtime.mjs';
 import {T,key,seed} from './rebirth/lab.cjs';
 import {fixture} from './core-profile.cjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+const baseline=process.argv.includes('--baseline');
+const {Game:G}=baseline?await import('../qa-output/v033/src/core/game.mjs'):{Game:candidate};
 const s=fixture(G),random=seed(42),store=new Map(),rows=[];
+// Echo seeds its independent reward stream from the creation timestamp.
+s.last=T;
 const journal=createJournal(G,key,()=>({getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}));
 const managed=process.argv.includes('--managed');
 let restarts=0,sold=0;
@@ -39,11 +43,19 @@ for(const hours of [1,4,8,24]){
    saves++;
   }
  }
+ if(managed)assert.equal(active,tick,'managed hunt stopped');
  const raw=store.get(key),copy=journal.read(raw);
  assert(copy&&copy.kills===s.kills&&copy.gold===s.gold&&copy.owned.length===s.owned.length);
- const row={managed,restarts,sold,hours,tick,activeSeconds:active/4,events,draws,saves,kills:s.kills,items:s.owned.length,
+ const row={baseline,seed:42,last:s.last,managed,restarts,sold,hours,tick,activeSeconds:active/4,events,draws,saves,kills:s.kills,items:s.owned.length,
   log:s.log.length,bytes:Buffer.byteLength(raw),stop:s.farmReason,elapsedMs:Math.round(performance.now()-start)};
  rows.push(row);console.log('STRESS',JSON.stringify(row));
 }
 fs.mkdirSync('qa-output/core',{recursive:true});
-fs.writeFileSync('qa-output/core/'+(managed?'managed':'hours')+'.json',JSON.stringify(rows,null,2));
+const name=managed?'managed':'hours';
+const file='qa-output/core/'+name;
+if(!baseline&&process.argv.includes('--compare')){
+ const strip=({elapsedMs,baseline,...metrics})=>metrics;
+ assert.deepEqual(rows.map(strip),JSON.parse(fs.readFileSync(file+'-base.json')).map(strip));
+ console.log('MATCH',name,'all four checkpoints');
+}
+fs.writeFileSync(file+(baseline?'-base':'')+'.json',JSON.stringify(rows,null,2));
