@@ -1,3 +1,4 @@
+import { Aura } from '../items/aura.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
@@ -363,16 +364,16 @@ const Rifts = (() => {
     const relevance=Math.max(.15,1-Math.max(0,s.lv-lv-5)*.07);
     const lootFactor=1+bonus(x)/100+run.risk*.08+run.boon*.05;
     const factor=1+Math.min(2.7,bonus(x)/100)*.32+run.risk*.06+run.boon*.05;
-    const gold=Math.floor(base('gold')*1.85*factor*relevance),xp=Math.floor(base('xp')*1.50*factor*relevance),
+    const baseXp=base('xp')*1.50*factor*relevance,petXp=Math.floor(baseXp),gold=Math.floor(base('gold')*1.85*factor*relevance*Aura.factor(s.aura,'gold')),xp=Math.floor(baseXp*Aura.factor(s.aura,'xp')),
       jp=Math.floor(base('jp')*1.75*factor*relevance);
     const loot={gold,xp:0,jp,
       cubes:1+Math.floor(x.rarity/2),armorCubes:1+Math.floor(run.boon/2)};
-    const fate=fateSelect(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1),before=xpTotal(s),goldBefore=s.gold;
+    const fate=fateSelect(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1),before=xpTotal(s),goldBefore=s.gold,auraHeroLv=s.lv;
     s.gold+=gold;s.jp+=jp;gain(s,xp);
     loot.xp=xpTotal(s)-before;
     s.cubes+=loot.cubes;s.armorCubes+=loot.armorCubes;
-    petGain(s,s.activePet,Math.floor(xp*.72));
-    if(s.petFarm)petGain(s,s.petFarm,Math.floor(xp*.28));
+    petGain(s,s.activePet,Math.floor(petXp*.72));
+    if(s.petFarm)petGain(s,s.petFarm,Math.floor(petXp*.28));
     if(rng()<.25*factor){s.skillCubes++;loot.skillCubes=1;}
     if(x.tier>=3&&rng()<.12*factor){s.powder++;loot.powder=1;}
     if(relevance>.5&&rng()<.14*lootFactor){
@@ -413,6 +414,7 @@ const Rifts = (() => {
     const next=offer(s,'clear',lv,relevance>.5&&rng()<.24+Math.min(.16,run.risk*.04));
     if(next)loot.stone=next.id;
     const first=x.tier>state.highest;
+    if(Aura.drop(s.aura,'rift',auraHeroLv,lv,false,fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,'aura-chest'))){loot.auraChest=1;note(s,'Добыча: '+Aura.chest.name);}
     const companion=Companions.grant(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1);
     if(companion){loot.companion=companion.id;note(s,'Спутники · '+companion.name);}
     state.wins=Math.min(Number.MAX_SAFE_INTEGER,state.wins+1);

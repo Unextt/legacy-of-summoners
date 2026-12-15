@@ -16,7 +16,7 @@ const Aura = (()=>{
   ...rows.map(([id,name,stat,tier])=>[id,Object.freeze({id,name,source:'chest',stat,tier,pct:bonuses[tier]})]),
   ...arenaNames.map((name,i)=>{const id='arena'+(i+1);return [id,Object.freeze({id,name,source:'arena',rank:i+1,tier:Math.min(5,Math.floor(i*6/10)),pct:0})];})
  ]));
- const chest=Object.freeze({name:'Сундук стихий',weights:Object.freeze([62,25,10,2.5,.45,.05]),pity:40,minimum:2,drop:Object.freeze({normal:.003,elite:.025,boss:.05,dungeon:.012,rare:.08})});
+ const chest=Object.freeze({name:'Сундук стихий',weights:Object.freeze([62,25,10,2.5,.45,.05]),pity:40,minimum:2,drop:Object.freeze({normal:.003,elite:.025,boss:.05,dungeon:.012,rare:.08,rift:.05})});
  const pools=bonuses.map((_,i)=>Object.freeze(rows.filter(r=>r[3]===i).map(r=>r[0])));
  const blank=()=>({version:1,owned:[],worn:null,arenaWorn:null,chests:0,pity:0,dust:0});
  const int=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
