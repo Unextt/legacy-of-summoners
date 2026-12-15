@@ -1,0 +1,32 @@
+{
+  "stage": "AURA.3",
+  "testedCommit": "7006b24bba98e70b442197ee253aa8c1935e40ec",
+  "baseline": "1b716555276976b24e91b592dddc6c65a771e4df",
+  "method": "JavaScript isolate: exact main HTML kernel with six changed module bodies replaced from source, Aura body inserted in source order; exposed win/xpTotal for synthetic tests",
+  "checksPassed": 1177,
+  "pairedVictoryScenarios": 48,
+  "riftFinalRoomScenarios": 12,
+  "actualChestDrops": 1,
+  "profileRoundtrips": 22,
+  "legacyProfileMigrated": true,
+  "comparedFields": [
+    "lv",
+    "xp",
+    "gold",
+    "jp",
+    "hp",
+    "mp",
+    "kills",
+    "owned",
+    "items",
+    "echo",
+    "cards",
+    "pets",
+    "rifts",
+    "crystals"
+  ],
+  "nodeExecuted": false,
+  "offlineSimulationExecuted": false,
+  "browserExecuted": false,
+  "notes": "Direct win and final rift room fixtures, not full combat simulation; no iPhone or PWA build."
+}

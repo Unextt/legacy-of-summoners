@@ -14,7 +14,7 @@ if(rift.active(s)&&['cast','potion','petcast','petmode','echoSpecial','echoSuppo
     echoSpecial:()=>G.Echo.special(s,v),echoSupport:()=>G.Echo.support(s,G.Echo.secondaryPet(s))};
   riftAtomic(actions[k]);render();return;
 }
-if(echoAction(k,v,rest))return;if(k.startsWith('aw')){awAction(k,rest);return;}if(['invClose','invForgeBack','forge','invOpen','tab'].includes(k)){awOpenId=null;awLocks.clear();awPickIndex=-1;}if(k==='battleStatus'){
+if(auraAction(k,v))return;if(petReleaseAction(k,v))return;if(echoAction(k,v,rest))return;if(k.startsWith('aw')){awAction(k,rest);return;}if(['invClose','invForgeBack','forge','invOpen','tab'].includes(k)){awOpenId=null;awLocks.clear();awPickIndex=-1;}if(k==='battleStatus'){
  const f=s?.fight;
  if(f&&!infoStack.length&&battleStatuses().some(entry=>entry.id===v)){
   if(battleStatusSelection.get(f)===v)battleStatusSelection.delete(f);

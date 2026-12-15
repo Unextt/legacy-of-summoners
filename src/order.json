@@ -52,6 +52,7 @@
     "ui/combat",
     "ui/meter",
     "ui/echo",
+    "ui/aura",
     "ui/battle",
     "ui/inventory",
     "ui/skills",

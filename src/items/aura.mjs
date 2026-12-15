@@ -16,7 +16,7 @@ const Aura = (()=>{
   ...rows.map(([id,name,stat,tier])=>[id,Object.freeze({id,name,source:'chest',stat,tier,pct:bonuses[tier]})]),
   ...arenaNames.map((name,i)=>{const id='arena'+(i+1);return [id,Object.freeze({id,name,source:'arena',rank:i+1,tier:Math.min(5,Math.floor(i*6/10)),pct:0})];})
  ]));
- const chest=Object.freeze({name:'Сундук стихий',weights:Object.freeze([62,25,10,2.5,.45,.05]),pity:40,minimum:2,drop:Object.freeze({normal:.003,elite:.025,boss:.05,dungeon:.012,rare:.08,rift:.05})});
+ const chest=Object.freeze({name:'Сундук стихий',dustCost:24,weights:Object.freeze([62,25,10,2.5,.45,.05]),pity:40,minimum:2,drop:Object.freeze({normal:.003,elite:.025,boss:.05,dungeon:.012,rare:.08,rift:.05})});
  const pools=bonuses.map((_,i)=>Object.freeze(rows.filter(r=>r[3]===i).map(r=>r[0])));
  const blank=()=>({version:1,owned:[],worn:null,arenaWorn:null,chests:0,pity:0,dust:0});
  const int=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -51,6 +51,7 @@ const Aura = (()=>{
   if(duplicate)a.dust=Math.min(Number.MAX_SAFE_INTEGER,a.dust+tier+1);else a.owned.push(id);
   return {id,tier,duplicate,dust:duplicate?tier+1:0};
  }
+ function exchange(a){if(!a||!int(a.dust)||a.dust<chest.dustCost||!int(a.chests)||a.chests===Number.MAX_SAFE_INTEGER)return false;a.dust-=chest.dustCost;a.chests++;return true;}
  // Existing profiles receive ranks supported by actual retained duel history.
  // No free awards for a profile that has never played (initial rating is 1000).
  function syncArena(a,arena,tiers){
@@ -60,6 +61,6 @@ const Aura = (()=>{
   for(const t of tiers){const id='arena'+t.id;if(peak>=t.min&&model(id)?.source==='arena'&&!a.owned.includes(id)){a.owned.push(id);unlocked.push(id);}}
   return unlocked;
  }
- return Object.freeze({rarity,bonuses,catalog,chest,blank,restore,equip,factor,drop,open,syncArena});
+ return Object.freeze({rarity,bonuses,catalog,chest,blank,restore,equip,factor,drop,open,exchange,syncArena});
 })();
 export { Aura };
