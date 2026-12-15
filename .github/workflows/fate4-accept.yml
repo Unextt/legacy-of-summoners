@@ -1,0 +1,277 @@
+name: FATE.4a challenge balance and real V0.29 upgrade
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths: ['.github/workflows/fate4-accept.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - name: Challenge boss comparisons
+        run: |
+          cat > qa/fate4-challenge.cjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {G,make,builds,seed,rotate}=require('./v018-rifts-balance.cjs');
+          const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
+          const old=loadEngine(get('05a47d4d8a39832704d69c544965c8285ad1b094'));
+          const rows=[],legacy=[];
+          function fight(g,s,e,code){
+            const r=seed(code),kills=s.kills,potions=s.potions,trace=[];
+            s.hp=g.maxHp(s);s.mp=g.maxMp(s);s.auto=false;s.pendingLoot=null;
+            assert(g.start(s,e.id),'start '+e.id);
+            let ticks=0,damage=0;
+            while(s.fight&&ticks<1440){
+              if(ticks%4===0)rotate(g,s,r);
+              if(!s.fight)break;
+              g.tick(s,r,.25);ticks++;
+              trace.push([s.hp,s.mp,s.fight?.hp??null,s.fight?.shield??null,s.fight?.elapsed??null]);
+            }
+            return {win:s.kills>kills,timeout:!!s.fight,seconds:ticks/4,potionsUsed:Math.max(0,potions-s.potions),hp:s.hp,mp:s.mp,enemyHp:s.fight?.hp??null,trace};
+          }
+          function light(x){const {trace,...v}=x;return v;}
+          function load(g,s){const q=g.load(JSON.stringify(s));assert(q,'profile load');return q;}
+          function enemy(lv,boss){return G.enemies.filter(e=>!!e.boss===boss&&!e.dungeonOnly&&e.lv<=lv).sort((a,b)=>b.lv-a.lv)[0];}
+          function wear(s,id,model,rarity,band){
+            const k=G.grantGear(s,model,()=>.75,true,{lv:G.gear[model].lv,boss:true});
+            assert(k&&G.equip(s,k),id+' equip '+model);
+            Object.assign(s.items[k],{rarity,mastery:{},affix:'plain',plus:[0,5,10][band],grade:[1,4,8][band]});
+          }
+          for(const [i,b] of builds.entries())for(const lv of [50,150]){
+            const a=make(old,lv,b,1,i),e=enemy(lv,true);
+            const x=fight(old,load(old,a),e,100+i),y=fight(G,load(G,a),e,100+i);
+            assert.deepEqual(JSON.parse(JSON.stringify(x.trace)),JSON.parse(JSON.stringify(y.trace)),b.spec+' '+lv+' legacy trace');
+            assert.equal(x.win,y.win);legacy.push({spec:b.spec,lv,...light(y)});
+          }
+          const bySpec=n=>builds.findIndex(b=>b.spec===n);
+          for(const [i,a] of G.FateCatalog.filter(x=>x.owner==='hero').entries()){
+            const m=G.gear[a.id],effect=a.effect;
+            let index=i%builds.length;
+            if(a.form==='blade')index=bySpec(effect==='bleedDamage'||effect==='seriesEcho'?'assassin':'ravager');
+            if(a.form==='staff')index=bySpec(effect==='petSkillDamage'?'beast':effect==='burnDamage'?'pyro':effect==='frostDamage'?'frostseer':'chaos');
+            if(effect==='seriesEcho'||effect==='evadeDamage')index=bySpec('assassin');
+            if(effect==='dualPetDamage'||effect==='petSkillDamage')index=bySpec('beast');
+            if(effect==='burnDamage')index=bySpec('pyro');
+            if(effect==='frostDamage')index=bySpec('frostseer');
+            if(effect==='bleedDamage')index=bySpec('assassin');
+            const build=builds[index]||builds[i%builds.length];
+            for(const band of [0,1])for(const seedIndex of [0,1]){
+                const boss=true;
+              const p=make(G,a.level,build,band,index);
+                // Less developed equipment and limited consumables; no modification of enemies.
+                p.potions=band?2:0;
+                for(const k of G.equipped(p)){p.items[k].plus=0;p.items[k].grade=1;}
+                const e=G.enemies.filter(e=>e.boss&&!e.dungeonOnly&&e.lv<=a.level+14&&G.openZone(p,e.zone)).sort((a,b)=>b.lv-a.lv)[0]||enemy(a.level,true);
+                const ordinary=load(G,p),unique=load(G,p);
+              wear(ordinary,a.id,m.fate.baseModel,a.rarity,band);
+              wear(unique,a.id,a.id,a.rarity,band);
+              assert(G.FateCombat.bonuses(unique)[effect]>0);
+              const code=10000+i*19+band*2+seedIndex;
+              const x=fight(G,ordinary,e,code),y=fight(G,unique,e,code);
+              rows.push({id:a.id,effect,spec:build.spec,band,seedIndex,level:a.level,enemy:e.id,enemyLevel:e.lv,ordinary:light(x),unique:light(y)});
+            }
+          }
+          assert.equal(rows.length,288);assert.equal(legacy.length,30);
+          const summary={pairs:rows.length,legacy:legacy.length,ordinaryWins:rows.filter(r=>r.ordinary.win).length,uniqueWins:rows.filter(r=>r.unique.win).length,improvedWins:rows.filter(r=>!r.ordinary.win&&r.unique.win).length,lostWins:rows.filter(r=>r.ordinary.win&&!r.unique.win).length,timeouts:rows.filter(r=>r.ordinary.timeout||r.unique.timeout).length,scope:'paired challenge bosses, restricted consumables and lower budget, equal comparison-slot rarity/forge, two seeds; not final live balance'};
+          fs.mkdirSync('qa-output/fate4',{recursive:true});fs.writeFileSync('qa-output/fate4/balance.json',JSON.stringify({summary,legacy,rows},null,2));
+          const perItem=G.FateCatalog.filter(x=>x.owner==='hero').map(x=>{const r=rows.filter(v=>v.id===x.id);return {id:x.id,wonMore:r.filter(v=>!v.ordinary.win&&v.unique.win).length,lostMore:r.filter(v=>v.ordinary.win&&!v.unique.win).length,fasterBothWin:r.filter(v=>v.ordinary.win&&v.unique.win&&v.unique.seconds<v.ordinary.seconds).length,slowerBothWin:r.filter(v=>v.ordinary.win&&v.unique.win&&v.unique.seconds>v.ordinary.seconds).length};});
+          fs.writeFileSync('qa-output/fate4/balance.json',JSON.stringify({summary,legacy,rows,perItem},null,2));
+          console.log(JSON.stringify(summary));console.log('PER ITEM',JSON.stringify(perItem));console.log('RING',JSON.stringify(rows.filter(r=>r.id==='fate_hero_ring_08')));
+          JS
+          node qa/fate4-challenge.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate4-challenge
+          path: qa-output/fate4/
+  upgrade:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real published V0.29 upgrade with fault injection and offline art
+        run: |
+          cat > qa/fate4-upgrade.cjs <<'JS'
+          const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
+          const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const legend=process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=obsidian?'V0.29 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=legend?970:pulse?895:879;
+          const BASE=legend?'05a47d4d8a39832704d69c544965c8285ad1b094':obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+          const engine=process.argv[2]||'chromium',out='qa-output/'+(pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
+          const errors=[],checks=[];
+          function pass(text){console.log('PASS',text);checks.push(text)}
+          const watch=p=>p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+          async function status(p,type='PWA_CACHE_STATUS'){
+           return p.evaluate(async type=>{
+            const reg=await navigator.serviceWorker.ready;
+            return new Promise((ok,fail)=>{
+             const channel=new MessageChannel(),timer=setTimeout(()=>fail(Error(type)),120000);
+             channel.port1.onmessage=e=>{clearTimeout(timer);ok(e.data)};
+             reg.active.postMessage({type},[channel.port2]);
+            });
+           },type);
+          }
+          async function update(p){
+           return p.evaluate(async()=>{
+            const reg=await navigator.serviceWorker.ready;
+            return new Promise((resolve,reject)=>{
+             let worker=null,done=false;
+             const finish=v=>{if(done)return;done=true;clearTimeout(timer);clearInterval(poll);reg.removeEventListener('updatefound',observe);worker?.removeEventListener('statechange',inspect);resolve(v)};
+             const inspect=()=>{if(worker&&['redundant','installed','activating','activated'].includes(worker.state))finish(worker.state==='redundant'?'redundant':'installed')};
+             const observe=()=>{if(!worker){worker=reg.installing||reg.waiting;if(worker)worker.addEventListener('statechange',inspect)}inspect()};
+             const poll=setInterval(observe,50);
+             const timer=setTimeout(()=>{if(done)return;done=true;clearInterval(poll);reg.removeEventListener('updatefound',observe);worker?.removeEventListener('statechange',inspect);reject(Error('SW update timeout: '+(worker?.state||'no worker observed')))},150000);
+             reg.addEventListener('updatefound',observe);
+             reg.update().then(observe).catch(e=>finish('rejected:'+e.message));
+            });
+           });
+          }
+          async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
+           l.old=true;
+           if(pulse&&!hotfix)l.transform=(name,data)=>name==='ASSET-CREDITS.md'?get(BASE,name):data;const c=await context(b,393,2);
+           await c.addInitScript(()=>{Date.now=()=>1796900000000;localStorage.setItem('summoners-world-fx-v023','off')});
+           let p=await c.newPage();watch(p);await p.goto(l.url);await ready(p);
+           const installed=await status(p);assert.equal(installed.version,previous);const oldCache=installed.cache;
+           await p.goto(l.url+GAME);
+           const hero=stable.load(JSON.stringify(profile()));assert(hero);assert(stable.start(hero,'eternalking'));stable.tick(hero,seed(22),.5);
+           await p.evaluate(({key,hero})=>{localStorage.setItem(key,JSON.stringify(hero))},{key,hero});
+           pass(previous+' installation + active battle');
+           l.old=false;
+           for(const fault of faults){
+            console.log('FAULT',fault,'starting');
+            const initialHits=l.hits;
+            let badServed=0,attempt=0;
+            const initialProof=l.quotaProof||0;
+            l.fail=fault==='cut'?GAME:null;
+            l.transform=(name,data)=>{
+             if(name==='sw.js'){
+              let source=data.toString('utf8')+'\n// '+fault+' attempt '+attempt;
+              if(fault==='quota'){
+               const write='await cache.put(key,await valid(reused,entry)?reused:await verifiedResponse(entry));';
+               assert(source.includes(write),'Quota fault injection point missing');
+               source=source.replace(write,'await fetch(new URL("__qa_quota_proof",self.registration.scope),{cache:"no-store"});throw new DOMException("QA","QuotaExceededError");');
+              }
+              return source;
+             }
+             if(fault==='bad'&&name===GAME){badServed++;return 'corrupted';}
+             return data;
+            };
+            const proof=()=>fault==='cut'?l.hits>initialHits:fault==='quota'?(l.quotaProof||0)>initialProof:badServed>0;
+            let state;
+            // A browser may reject registration.update() rather than expose a redundant worker.
+            // Never count that as a fault-test pass without evidence that the actual fault ran.
+            for(attempt=1;attempt<=3;attempt++){
+             state=await update(p);
+             console.log('FAULT result',fault,state,'injected',proof());
+             if(state==='installed')throw Error('Faulty worker installed: '+fault+' (injected='+proof()+')');
+             if(proof())break;
+             if(!state.startsWith('rejected:')&&state!=='redundant')throw Error(state);
+             await p.waitForFunction(async()=>{const r=await navigator.serviceWorker.ready;return !r.installing&&!r.waiting},null,{timeout:15000});
+            }
+            assert(proof(),'Fault not exercised: '+fault+' ('+state+')');
+            assert(state==='redundant'||state.startsWith('rejected:'),state);
+            const retained=await status(p);assert.equal(retained.version,previous);assert.equal(retained.cache,oldCache);assert(retained.complete);
+            // WebKit can deliver the redundant state before CacheStorage changes become visible.
+            // Wait for the same strict postcondition, never delete a cache from the test.
+            try{await p.waitForFunction(async name=>{const keys=await caches.keys();return keys.length===1&&keys[0]===name},oldCache,{timeout:15000});}
+            catch(e){console.error('FAULT',fault,'cache keys',await p.evaluate(()=>caches.keys()));throw e;}
+            assert.deepEqual(await p.evaluate(()=>caches.keys()),[oldCache]);
+            await p.waitForFunction(async()=>{const r=await navigator.serviceWorker.ready;return !r.installing&&!r.waiting},null,{timeout:15000});
+            const verified=await status(p,'PWA_CACHE_VERIFY');assert.equal(verified.cache,oldCache);assert(verified.complete);
+            pass('rejected '+fault+', old cache retained');
+           }
+           l.fail=null;l.transform=null;
+           if(!complete){await c.close();return;}
+           await l.cut();await p.reload();assert((await p.title()).includes(previous));
+           // Older normal-load behavior discards a manual fight. Prepare the upgrade from an active session.
+           assert(await p.evaluate(hero=>{s=hero;return save()},hero));
+           l.blocked=false;assert.equal(await update(p),'installed');
+           assert.equal((await status(p)).version,previous);assert.equal((await p.evaluate(()=>caches.keys())).length,2);
+           pass('waiting worker, old session intact');
+           await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
+           await p.goto(l.url);await ready(p);
+           const r=await status(p);assert.equal(r.version,candidate);assert.notEqual(r.cache,oldCache,'must activate a different cache even for same version label');assert.equal(r.count,count);assert(r.complete);
+           assert(await p.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
+           await p.goto(l.url+GAME);await p.waitForFunction(()=>typeof s!=='undefined'&&s?.fight);
+           assert(await p.evaluate(()=>s.fight.id==='eternalking'&&s.lv===150&&storeOk&&journal.backupOk));
+           if(pulse){
+            await p.evaluate(()=>{if(!soundOn)toggleSound()});
+            assert(await p.evaluate(async()=>{const clips=await Promise.all([...soundBank.values()]);return clips.length===16&&clips.every(x=>x?.duration>0)}));
+            pass('16 clips decoded offline');
+           }
+           pass('cold offline update, probe rejected, live battle restored');
+           await p.evaluate(()=>{
+            s.fight=null;s.run=null;s.auto=false;tab='hunt';
+            for(const k of ['field','city','dungeon','rifts','boss']){worldPage=k;render();if(!app.textContent.trim())throw Error(k)}
+            for(const k of ['worldmap','worldchat','worldmarket','worldrank','arena','petbook']){
+             infoStack=[k];render();if(!document.querySelector('.info-close'))throw Error(k);
+            }
+            infoStack=[];for(const k of ['inventory','pets','shop']){tab=k;render()}
+            if(!G.enterDungeon(s,'eternalDungeon')||!G.nextRoom(s)||!save())throw Error('run');
+           });
+           await p.reload();assert(await p.evaluate(()=>s.run?.id==='eternalDungeon'&&!!s.fight));
+           await p.waitForFunction(async()=> (await caches.keys()).length===1,null,{timeout:120000});
+           pass('offline features, dungeon recovery and verified retirement');
+           await p.evaluate(async()=>{s.run=null;s.fight=null;s.auto=false;const ids=G.FateCatalog.filter(a=>a.owner==='hero');if(ids.length!==72)throw Error('catalog');for(const a of ids){const im=new Image();im.src='assets/fate/hero/'+a.id+'.webp';await im.decode();if(im.naturalWidth!==192||im.naturalHeight!==192)throw Error(a.id);}});
+           pass('72 unique hero icons decoded after actual V0.29 offline upgrade');
+           await p.evaluate(()=>{s.run=null;s.fight=null;s.auto=false;tab='hunt';worldPage='field';render();act('infoOpen:worldmap')});
+           assert.equal(await p.locator('.atlas-pin').count(),14);await p.locator('.atlas-painted').evaluate(x=>x.decode());
+           assert(await p.locator('.atlas-painted').evaluate(x=>x.naturalWidth===1060&&x.naturalHeight===1484));
+           await p.screenshot({path:out+'/upgraded-offline-map.png'});pass('approved painted map available after actual '+previous+' upgrade');
+           l.blocked=false;
+           assert.equal(await p.evaluate(async name=>{const cache=await caches.open(name),url=new URL('assets/world-map/world-continent.webp',location.href).href;await cache.put(url,new Response('bad'));return (await cache.match(url)).text()},r.cache),'bad');
+           const invalid=await status(p,'PWA_CACHE_VERIFY');assert.equal(invalid.count,count-1);
+           const repaired=await status(p,'PWA_CACHE_REPAIR');assert.equal(repaired.count,count);assert(repaired.complete);
+           pass('SHA-256 corruption detection and repair');
+           await p.evaluate(()=>{localStorage.setItem(KEY,'{');s=null});await p.reload();
+           assert(await p.evaluate(()=>!s&&localStorage.getItem(KEY)==='{'&&!!journal.candidate()));
+           p.once('dialog',d=>d.accept());await p.locator('[data-act="recoverVerified"]').tap();
+           assert(await p.evaluate(()=>s?.lv===150&&storeOk));pass('invalid save untouched, explicit recovery');
+           await c.close();
+          }
+          
+          const pWait=ms=>new Promise(r=>setTimeout(r,ms));
+          (async()=>{const b=await launch(engine);try{
+           if(process.argv.includes('--isolated-faults')){
+            // Independent origins and contexts prevent Chromium from reusing a previous
+            // installing worker or a queued update across fault scenarios.
+            for(const fault of ['cut','quota','bad']){
+             const l=await host(true,BASE);try{await upgrade(b,l,[fault],false)}finally{l.close()}
+            }
+            const l=await host(true,BASE);try{await upgrade(b,l,[],true)}finally{l.close()}
+           }else{
+            const l=await host(true,BASE);try{await upgrade(b,l)}finally{l.close()}
+           }
+           assert.deepEqual(errors,[]);
+          }finally{fs.writeFileSync(out+'/upgrade.json',JSON.stringify({BASE,engine,checks,errors},null,2)+'\n');await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          
+          JS
+          node qa/fate4-upgrade.cjs ${{ matrix.engine }} --legend --isolated-faults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate4-upgrade-${{ matrix.engine }}
+          path: qa-output/v027/
