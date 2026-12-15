@@ -159,7 +159,7 @@ function pets(){
 
 const pmLabels={hp:'Макс. HP',mp:'Макс. MP',atk:'Атака',pet:'Урон питомца',accuracy:'Точность',castSpeed:'Скорость колдовства',attackSpeed:'Скорость атаки'};
 function compGearView(id){
- const C=G.Companions,c=s.companions,busy=!!(s.fight||s.run),who=id===s.activePet?'Призыв I':id===G.Echo.secondaryPet(s)?'Призыв II':'Вне боя';
+ const C=G.Companions,c=s.companions||C.blank(),busy=!!(s.fight||s.run),who=id===s.activePet?'Призыв I':id===G.Echo.secondaryPet(s)?'Призыв II':'Вне боя';
  return '<small>'+who+' · Только у призванного существа. Защита хозяина до 6%, урон спутника до 12%.</small>'+Object.entries(C.slots).map(([slot,name])=>{
   const worn=c.worn[id]?.[slot],keys=Object.keys(c.bag).filter(k=>C.models[k].slot===slot).sort((a,b)=>Number(b===worn)-Number(a===worn)||C.models[b].level-C.models[a].level);
   return '<details'+(keys.length&&keys.length<3?' open':'')+'><summary>'+name+' · '+esc(C.models[worn]?.name||'Свободно')+'</summary>'+(keys.map(k=>{
