@@ -1,0 +1,63 @@
+name: V0.34 WebKit isolated qualification
+on:
+  push:
+    branches: [qa/v034-webkit-container]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v034-webkit-container
+  cancel-in-progress: false
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 14daa276fcc4e2289edae9f199d6aed1e82822ae
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "14daa276fcc4e2289edae9f199d6aed1e82822ae"
+          node --version
+          test "$(node -p "process.versions.node.split('.')[0]")" = 24
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+        timeout-minutes: 5
+      - uses: actions/download-artifact@v4
+        with:
+          name: v034-rank-offline
+          path: dist
+          run-id: 49572192843
+          github-token: ${{ github.token }}
+      - name: Verify packaged game matches qualified checkout
+        run: |
+          cmp dist/summoners-v010c-demo.html summoners-v010c-demo.html
+          cmp dist/sw.js sw.js
+          cmp dist/index.html index.html
+      - name: Validate preinstalled WebKit
+        timeout-minutes: 2
+        run: |
+          node -e "require('node:assert/strict').equal(require('playwright/package.json').version,'1.58.2'); require('playwright').webkit.launch().then(b=>b.close()).catch(e=>{console.error(e);process.exitCode=1})"
+      - run: node qa/rank-v034-browser.cjs webkit
+        timeout-minutes: 5
+      - run: npm run qa:full -- browser webkit
+        timeout-minutes: 20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v034-rank-webkit
+          path: qa-output/
