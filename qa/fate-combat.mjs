@@ -5,7 +5,7 @@ const ctx={"own":false,"pet":false,"skill":false,"ordinary":false,"hp":0.5,"mp":
 function effectTests(G,J,ok){
  const F=G.FateCombat;
  for(const [k,c] of cases){ok(F.damagePct({[k]:10},{...ctx,...c},F.blank())===10,k);ok(F.damagePct({[k]:10},ctx,F.blank())===0,"inactive "+k)}
- let f=F.blank();f.evade=true;ok(F.damagePct({evadeDamage:10},{...ctx,own:true},f)===10&&!f.evade,"evade consume");f.interrupt=true;ok(F.damagePct({interruptDamage:10},{...ctx,own:true,skill:true},f)===10&&!f.interrupt,"interrupt consume");for(let i=1;i<=10;i++)ok(F.damagePct({seriesEcho:10},{...ctx,own:true,ordinary:true},f)===(i%5===0?10:0),"series "+i);
+ let f=F.blank();f.evade=true;ok(F.damagePct({evadeDamage:10},{...ctx,own:true},f)===10&&!f.evade,"evade consume");f.interrupt=true;ok(F.damagePct({interruptDamage:10},{...ctx,own:true,skill:true},f)===10&&!f.interrupt,"interrupt consume");for(let i=1;i<=12;i++){ok(F.damagePct({seriesEcho:12},{...ctx,own:true,skill:true},f)===0,"skill does not count");ok(F.damagePct({seriesEcho:12},{...ctx,pet:true,ordinary:true},f)===0,"pet does not count");ok(F.damagePct({seriesEcho:12},{...ctx,own:true,ordinary:true},f)===(i%3===0?12:0),"series "+i);}
  ok(F.damagePct({burnDamage:12,frostDamage:12,bleedDamage:12},{...ctx,own:true,burn:true,slow:true,bleed:true},F.blank())===18,"damage cap");
  for(const [k,c] of guardCases){ok(F.guardPct({[k]:10},{...ctx,...c})===10,k);ok(F.guardPct({[k]:10},ctx)===0,"inactive "+k)}
  ok(F.guardPct({lowHpGuard:12,magicGuard:12,bossGuard:12},{hp:.2,magic:true,boss:true})===12,"guard cap");

@@ -27,7 +27,7 @@ const FateCombat=(()=>{
    add('highMpDamage',c.skill&&c.mp>.80);add('bossSkillDamage',c.skill&&c.boss);
    if(t&&t.evade){add('evadeDamage',true);t.evade=false}
    if(t&&t.interrupt&&c.skill){add('interruptDamage',true);t.interrupt=false}
-   if(t&&c.ordinary&&percent(b,'seriesEcho')){t.ordinary=(t.ordinary+1)%5;add('seriesEcho',t.ordinary===0)}
+   if(t&&c.ordinary&&percent(b,'seriesEcho')){t.ordinary=(t.ordinary+1)%3;add('seriesEcho',t.ordinary===0)}
   }else if(c.pet){
    add('petSkillDamage',c.skill);add('dualPetDamage',c.pet2&&c.dual);
   }

@@ -17,3 +17,5 @@
 .legend-pet-skills>button{width:46px;min-height:44px;flex:none}
 .legend-hero-skills>.battle-skill{min-width:0;min-height:44px}
 @media(max-width:350px){.legend-hero-skills{grid-template-columns:repeat(5,minmax(0,1fr))}.legend-pet-skills>button{width:44px}}
+
+.fate-item-panel{border:1px solid rgba(202,160,91,.38);border-radius:8px;padding:8px;overflow-wrap:anywhere}.fate-item-panel h3{color:#d8b576}.fate-item-panel b,.fate-item-panel small{display:block;line-height:1.35}.fate-item-panel small{margin-top:4px}
