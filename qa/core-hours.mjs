@@ -5,11 +5,19 @@ import {T,key,seed} from './rebirth/lab.cjs';
 import {fixture} from './core-profile.cjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 const baseline=process.argv.includes('--baseline');
 const {Game:G}=baseline?await import('../qa-output/v033/src/core/game.mjs'):{Game:candidate};
+// Echo.changeQuality assigns talents inside make(), before fixture() returns.
+// Freeze at creation, not after. Keep the actual game RNG and all its draws.
+const clock=Date.now;
+Date.now=()=>T;
 const s=fixture(G),random=seed(42),store=new Map(),rows=[];
-// Echo seeds its independent reward stream from the creation timestamp.
-s.last=T;
+Date.now=clock;
+assert.equal(s.last,T);
+assert.equal(s.echo.rng,732557142,'unexpected initial Echo stream');
+const digest=createHash('sha256');
+digest.update(JSON.stringify(s));
 const journal=createJournal(G,key,()=>({getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}));
 const managed=process.argv.includes('--managed');
 let restarts=0,sold=0;
@@ -40,7 +48,7 @@ for(const hours of [1,4,8,24]){
    G.checkpoint(s,T+tick*250);
    const raw=JSON.stringify(s);
    assert(journal.write(store.get(key)??null,raw)&&journal.backupOk);
-   saves++;
+   digest.update(raw);saves++;
   }
  }
  if(managed)assert.equal(active,tick,'managed hunt stopped');
