@@ -26,15 +26,17 @@ jobs:
           ref: 14daa276fcc4e2289edae9f199d6aed1e82822ae
           fetch-depth: 0
           persist-credentials: false
+      - name: Trust only the mounted checkout in this job
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
       - name: Confirm exact candidate
         run: |
           test "$(git rev-parse HEAD)" = "14daa276fcc4e2289edae9f199d6aed1e82822ae"
           node --version
           test "$(node -p "process.versions.node.split('.')[0]")" = 24
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
       - run: npm ci --prefer-offline --no-audit
         timeout-minutes: 5
       - uses: actions/download-artifact@v4
