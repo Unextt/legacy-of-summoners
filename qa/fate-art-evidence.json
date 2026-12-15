@@ -10,120 +10,120 @@
       "level": 15,
       "stat": "atk",
       "base": 21,
-      "unique": 20,
+      "unique": 21,
       "effect": "lowHpLeech",
       "pct": 6,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_02",
       "level": 25,
       "stat": "atk",
       "base": 40,
-      "unique": 38,
+      "unique": 40,
       "effect": "burnDamage",
       "pct": 8,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_03",
       "level": 40,
       "stat": "atk",
       "base": 116,
-      "unique": 110,
+      "unique": 116,
       "effect": "frostDamage",
       "pct": 8,
-      "baseDeficit": 6
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_04",
       "level": 50,
       "stat": "atk",
       "base": 155,
-      "unique": 147,
+      "unique": 155,
       "effect": "lowMpDamage",
       "pct": 10,
-      "baseDeficit": 8
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_05",
       "level": 60,
       "stat": "atk",
       "base": 163,
-      "unique": 155,
+      "unique": 163,
       "effect": "bleedDamage",
       "pct": 9,
-      "baseDeficit": 8
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_06",
       "level": 75,
       "stat": "atk",
       "base": 215,
-      "unique": 204,
+      "unique": 215,
       "effect": "interruptDamage",
       "pct": 10,
-      "baseDeficit": 11
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_07",
       "level": 90,
       "stat": "atk",
       "base": 368,
-      "unique": 350,
+      "unique": 368,
       "effect": "executeDamage",
       "pct": 12,
-      "baseDeficit": 18
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_08",
       "level": 100,
       "stat": "atk",
       "base": 420,
-      "unique": 399,
+      "unique": 420,
       "effect": "petSkillDamage",
       "pct": 10,
-      "baseDeficit": 21
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_09",
       "level": 115,
       "stat": "atk",
       "base": 515,
-      "unique": 489,
+      "unique": 515,
       "effect": "lowHpDamage",
       "pct": 12,
-      "baseDeficit": 26
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_10",
       "level": 125,
       "stat": "atk",
       "base": 570,
-      "unique": 542,
+      "unique": 570,
       "effect": "bossSkillDamage",
       "pct": 10,
-      "baseDeficit": 28
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_11",
       "level": 140,
       "stat": "atk",
       "base": 714,
-      "unique": 678,
+      "unique": 714,
       "effect": "longFightDamage",
       "pct": 12,
-      "baseDeficit": 36
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_weapon_12",
       "level": 150,
       "stat": "atk",
       "base": 800,
-      "unique": 760,
+      "unique": 800,
       "effect": "highMpDamage",
       "pct": 12,
-      "baseDeficit": 40
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_01",
@@ -140,110 +140,110 @@
       "level": 25,
       "stat": "def",
       "base": 13,
-      "unique": 12,
+      "unique": 13,
       "effect": "healReceived",
       "pct": 6,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_03",
       "level": 40,
       "stat": "def",
       "base": 34,
-      "unique": 32,
+      "unique": 34,
       "effect": "shieldReceived",
       "pct": 8,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_04",
       "level": 50,
       "stat": "def",
       "base": 48,
-      "unique": 46,
+      "unique": 48,
       "effect": "lowMpRegen",
       "pct": 7,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_05",
       "level": 60,
       "stat": "def",
       "base": 48,
-      "unique": 46,
+      "unique": 48,
       "effect": "emergencyWard",
       "pct": 8,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_06",
       "level": 75,
       "stat": "def",
       "base": 68,
-      "unique": 65,
+      "unique": 68,
       "effect": "magicGuard",
       "pct": 7,
-      "baseDeficit": 3
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_07",
       "level": 90,
       "stat": "def",
       "base": 120,
-      "unique": 114,
+      "unique": 120,
       "effect": "telegraphGuard",
       "pct": 10,
-      "baseDeficit": 6
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_08",
       "level": 100,
       "stat": "def",
       "base": 145,
-      "unique": 138,
+      "unique": 145,
       "effect": "shieldReceived",
       "pct": 10,
-      "baseDeficit": 7
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_09",
       "level": 115,
       "stat": "def",
       "base": 175,
-      "unique": 166,
+      "unique": 175,
       "effect": "longFightGuard",
       "pct": 8,
-      "baseDeficit": 9
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_10",
       "level": 125,
       "stat": "def",
       "base": 200,
-      "unique": 190,
+      "unique": 200,
       "effect": "bossGuard",
       "pct": 7,
-      "baseDeficit": 10
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_11",
       "level": 140,
       "stat": "def",
       "base": 240,
-      "unique": 228,
+      "unique": 240,
       "effect": "lowHpGuard",
       "pct": 9,
-      "baseDeficit": 12
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_armor_12",
       "level": 150,
       "stat": "def",
       "base": 285,
-      "unique": 271,
+      "unique": 285,
       "effect": "healReceived",
       "pct": 11,
-      "baseDeficit": 14
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_01",
@@ -270,100 +270,100 @@
       "level": 40,
       "stat": "def",
       "base": 14,
-      "unique": 13,
+      "unique": 14,
       "effect": "interruptDamage",
       "pct": 7,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_04",
       "level": 50,
       "stat": "def",
       "base": 19,
-      "unique": 18,
+      "unique": 19,
       "effect": "bossSkillDamage",
       "pct": 7,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_05",
       "level": 60,
       "stat": "def",
       "base": 19,
-      "unique": 18,
+      "unique": 19,
       "effect": "highMpDamage",
       "pct": 8,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_06",
       "level": 75,
       "stat": "def",
       "base": 27,
-      "unique": 26,
+      "unique": 27,
       "effect": "burnDamage",
       "pct": 10,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_07",
       "level": 90,
       "stat": "def",
       "base": 48,
-      "unique": 46,
+      "unique": 48,
       "effect": "telegraphGuard",
       "pct": 8,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_08",
       "level": 100,
       "stat": "def",
       "base": 58,
-      "unique": 55,
+      "unique": 58,
       "effect": "lowHpDamage",
       "pct": 9,
-      "baseDeficit": 3
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_09",
       "level": 115,
       "stat": "def",
       "base": 70,
-      "unique": 67,
+      "unique": 70,
       "effect": "lowMpDamage",
       "pct": 10,
-      "baseDeficit": 3
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_10",
       "level": 125,
       "stat": "def",
       "base": 80,
-      "unique": 76,
+      "unique": 80,
       "effect": "executeDamage",
       "pct": 10,
-      "baseDeficit": 4
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_11",
       "level": 140,
       "stat": "def",
       "base": 96,
-      "unique": 91,
+      "unique": 96,
       "effect": "longFightGuard",
       "pct": 9,
-      "baseDeficit": 5
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_head_12",
       "level": 150,
       "stat": "def",
       "base": 114,
-      "unique": 108,
+      "unique": 114,
       "effect": "bossSkillDamage",
       "pct": 12,
-      "baseDeficit": 6
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_01",
@@ -390,100 +390,100 @@
       "level": 40,
       "stat": "def",
       "base": 12,
-      "unique": 11,
+      "unique": 12,
       "effect": "burnDamage",
       "pct": 7,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_04",
       "level": 50,
       "stat": "def",
       "base": 17,
-      "unique": 16,
+      "unique": 17,
       "effect": "evadeDamage",
       "pct": 8,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_05",
       "level": 60,
       "stat": "def",
       "base": 17,
-      "unique": 16,
+      "unique": 17,
       "effect": "telegraphGuard",
       "pct": 7,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_06",
       "level": 75,
       "stat": "def",
       "base": 24,
-      "unique": 23,
+      "unique": 24,
       "effect": "bleedDamage",
       "pct": 9,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_07",
       "level": 90,
       "stat": "def",
       "base": 42,
-      "unique": 40,
+      "unique": 42,
       "effect": "evadeDamage",
       "pct": 10,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_08",
       "level": 100,
       "stat": "def",
       "base": 51,
-      "unique": 48,
+      "unique": 51,
       "effect": "interruptDamage",
       "pct": 9,
-      "baseDeficit": 3
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_09",
       "level": 115,
       "stat": "def",
       "base": 61,
-      "unique": 58,
+      "unique": 61,
       "effect": "lowHpGuard",
       "pct": 8,
-      "baseDeficit": 3
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_10",
       "level": 125,
       "stat": "def",
       "base": 70,
-      "unique": 67,
+      "unique": 70,
       "effect": "longFightDamage",
       "pct": 10,
-      "baseDeficit": 3
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_11",
       "level": 140,
       "stat": "def",
       "base": 84,
-      "unique": 80,
+      "unique": 84,
       "effect": "executeDamage",
       "pct": 11,
-      "baseDeficit": 4
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_feet_12",
       "level": 150,
       "stat": "def",
       "base": 100,
-      "unique": 95,
+      "unique": 100,
       "effect": "highHpDamage",
       "pct": 12,
-      "baseDeficit": 5
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_01",
@@ -510,220 +510,220 @@
       "level": 40,
       "stat": "atk",
       "base": 25,
-      "unique": 24,
+      "unique": 25,
       "effect": "lowHpLeech",
       "pct": 7,
-      "baseDeficit": 1
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_04",
       "level": 50,
       "stat": "atk",
       "base": 36,
-      "unique": 34,
+      "unique": 36,
       "effect": "burnDamage",
       "pct": 8,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_05",
       "level": 60,
       "stat": "atk",
       "base": 36,
-      "unique": 34,
+      "unique": 36,
       "effect": "frostDamage",
       "pct": 9,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_06",
       "level": 75,
       "stat": "atk",
       "base": 49,
-      "unique": 47,
+      "unique": 49,
       "effect": "lowMpDamage",
       "pct": 9,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_07",
       "level": 90,
       "stat": "atk",
       "base": 81,
-      "unique": 77,
+      "unique": 81,
       "effect": "bleedDamage",
       "pct": 10,
-      "baseDeficit": 4
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_08",
       "level": 100,
       "stat": "atk",
       "base": 97,
-      "unique": 92,
+      "unique": 97,
       "effect": "seriesEcho",
       "pct": 12,
-      "baseDeficit": 5
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_09",
       "level": 115,
       "stat": "atk",
       "base": 113,
-      "unique": 107,
+      "unique": 113,
       "effect": "petSkillDamage",
       "pct": 9,
-      "baseDeficit": 6
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_10",
       "level": 125,
       "stat": "atk",
       "base": 131,
-      "unique": 124,
+      "unique": 131,
       "effect": "longFightDamage",
       "pct": 11,
-      "baseDeficit": 7
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_11",
       "level": 140,
       "stat": "atk",
       "base": 156,
-      "unique": 148,
+      "unique": 156,
       "effect": "executeDamage",
       "pct": 11,
-      "baseDeficit": 8
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_ring_12",
       "level": 150,
       "stat": "atk",
       "base": 184,
-      "unique": 175,
+      "unique": 184,
       "effect": "bossSkillDamage",
       "pct": 12,
-      "baseDeficit": 9
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_01",
       "level": 15,
       "stat": "hp",
       "base": 45,
-      "unique": 43,
+      "unique": 45,
       "effect": "healReceived",
       "pct": 5,
-      "baseDeficit": 2
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_02",
       "level": 25,
       "stat": "hp",
       "base": 85,
-      "unique": 81,
+      "unique": 85,
       "effect": "magicGuard",
       "pct": 5,
-      "baseDeficit": 4
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_03",
       "level": 40,
       "stat": "hp",
       "base": 230,
-      "unique": 219,
+      "unique": 230,
       "effect": "evadeDamage",
       "pct": 7,
-      "baseDeficit": 11
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_04",
       "level": 50,
       "stat": "hp",
       "base": 320,
-      "unique": 304,
+      "unique": 320,
       "effect": "lowMpRegen",
       "pct": 7,
-      "baseDeficit": 16
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_05",
       "level": 60,
       "stat": "hp",
       "base": 320,
-      "unique": 304,
+      "unique": 320,
       "effect": "petSkillDamage",
       "pct": 8,
-      "baseDeficit": 16
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_06",
       "level": 75,
       "stat": "hp",
       "base": 430,
-      "unique": 409,
+      "unique": 430,
       "effect": "lowHpLeech",
       "pct": 8,
-      "baseDeficit": 21
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_07",
       "level": 90,
       "stat": "hp",
       "base": 690,
-      "unique": 656,
+      "unique": 690,
       "effect": "shieldReceived",
       "pct": 9,
-      "baseDeficit": 34
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_08",
       "level": 100,
       "stat": "hp",
       "base": 850,
-      "unique": 808,
+      "unique": 850,
       "effect": "lowHpGuard",
       "pct": 8,
-      "baseDeficit": 42
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_09",
       "level": 115,
       "stat": "hp",
       "base": 1050,
-      "unique": 998,
+      "unique": 1050,
       "effect": "bossSkillDamage",
       "pct": 10,
-      "baseDeficit": 52
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_10",
       "level": 125,
       "stat": "hp",
       "base": 1250,
-      "unique": 1188,
+      "unique": 1250,
       "effect": "emergencyWard",
       "pct": 10,
-      "baseDeficit": 62
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_11",
       "level": 140,
       "stat": "hp",
       "base": 1500,
-      "unique": 1425,
+      "unique": 1500,
       "effect": "longFightGuard",
       "pct": 9,
-      "baseDeficit": 75
+      "baseDeficit": 0
     },
     {
       "id": "fate_hero_belt_12",
       "level": 150,
       "stat": "hp",
       "base": 1750,
-      "unique": 1663,
+      "unique": 1750,
       "effect": "dualPetDamage",
       "pct": 10,
-      "baseDeficit": 87
+      "baseDeficit": 0
     }
   ]
 }

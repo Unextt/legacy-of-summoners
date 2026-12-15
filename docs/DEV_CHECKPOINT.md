@@ -527,3 +527,6 @@ DEV dev/v030-v031-fate-companions; базовый main 05a47d4. Игровой �
 ## 14.12.2026 · FATE.2 кандидат
 
 DEV dev/v030-v031-fate-companions; main 05a47d4. FATE.1a CI 49382011342 PASS. Игровой FATE.2 коммит 75d3ef9d54815ce55d56ec7e69f461b3bc5ead28: 25 семейств героя, 223 тика старых боёв без расхождений. CI 49383967417 обнаружил цикл инициализации ESM, FATE.2a исправляет зависимость, исключает двойное усиление вампиризма и учитывает укус Цербера. 696 проверок классов в изоляте: 45 старых PvP совпали, 45 новых дуэлей и 15 офлайн-охот прошли технически. Cache e7639a4571804a5d. Ожидается повторный CI; полная балансировка и UI ещё не выполнены, питомцы COMP позже. Main не менять.
+
+## FATE.4e — V0.30 RC1 candidate
+CI 49481631323: 95% and 98% rejected (67/288 wins each), 100% accepted (70/288 vs 69/288 normal); 30 legacy combat traces identical. Same effect values and enemies. Ring Echo unchanged. Candidate core acceptance passed; branded upgrade pending. Live iPhone acceptance remains outstanding. Main unchanged.
