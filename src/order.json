@@ -62,6 +62,7 @@
     "ui/rifts",
     "ui/hunt",
     "ui/pets",
+    "ui/theme",
     "ui/trade",
     "ui/reconcile",
     "render/vfx",

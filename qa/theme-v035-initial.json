@@ -1,0 +1,22 @@
+{
+  "stage": "THEME.1–4 WIP",
+  "base": "14daa276fcc4e2289edae9f199d6aed1e82822ae",
+  "checks": {
+    "originalHtmlSha256": "PASS",
+    "originalCacheSuffix": "PASS",
+    "kernelBytes": "PASS",
+    "generatedHtml": "patched using exact source splice; npm build --check pending",
+    "newCacheSha256": "f33d4363f23bcc34e2c98d293d23f352a099c26da42025f4298576fe0e373dad",
+    "newCacheSuffix": "cc338895a7f14da6",
+    "themeUnit": "added; not run in Node yet",
+    "browsers": "NOT RUN"
+  },
+  "remaining": [
+    "Node unit/build check",
+    "screen-by-screen colors and semantics",
+    "Chromium/WebKit 320/393/430",
+    "offline upgrade and screenshots",
+    "release version after approval"
+  ],
+  "mainChanged": false
+}

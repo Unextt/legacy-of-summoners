@@ -1886,6 +1886,46 @@ body.collection-fx-off #app .aura-render>.elemental-aura{animation:none}
 @media(max-width:350px){.legend-hero-skills{grid-template-columns:repeat(5,minmax(0,1fr))}.legend-pet-skills>button{width:44px}}
 
 .fate-item-panel{border:1px solid rgba(202,160,91,.38);border-radius:8px;padding:8px;overflow-wrap:anywhere}.fate-item-panel h3{color:#d8b576}.fate-item-panel b,.fate-item-panel small{display:block;line-height:1.35}.fate-item-panel small{margin-top:4px}
+</style><style id="game-theme-style">/* THEME.2–4 — opt-in palette overrides; classic has no theme attribute. */
+html[data-game-theme="abyss"]{--theme-bg:#0e0b17;--theme-panel:#271e3b;--theme-line:#645082;--theme-accent:#bf9bf5;--theme-text:#eee6fa;--theme-muted:#c8badb}
+html[data-game-theme="crimson"]{--theme-bg:#140c0e;--theme-panel:#351b22;--theme-line:#82454d;--theme-accent:#f18c91;--theme-text:#f6e1de;--theme-muted:#d6b7b9}
+html[data-game-theme="emerald"]{--theme-bg:#0b1410;--theme-panel:#20372b;--theme-line:#4d7964;--theme-accent:#a0d4b5;--theme-text:#e2f0e5;--theme-muted:#b4cebe}
+html[data-game-theme="frost"]{--theme-bg:#0b111c;--theme-panel:#1e3249;--theme-line:#426a8e;--theme-accent:#92cef3;--theme-text:#e4f0fc;--theme-muted:#b7ccdf}
+html[data-game-theme="obsidian"]{--theme-bg:#090909;--theme-panel:#292929;--theme-line:#646464;--theme-accent:#d0d0d0;--theme-text:#f1f1f1;--theme-muted:#bfbfbf}
+html[data-game-theme="phoenix"]{--theme-bg:#180f0a;--theme-panel:#39251a;--theme-line:#895d3b;--theme-accent:#f1ae72;--theme-text:#f5e4d5;--theme-muted:#d8bda6}
+.game-theme-pref{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--theme-line,#66543a)}
+.game-theme-pref select{width:100%;min-height:44px}
+.game-theme-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}
+.game-theme-preview i{height:13px;border:1px solid var(--theme-line,#66543a);border-radius:3px;background:var(--theme-bg,#10100f)}
+.game-theme-preview i:nth-child(2){background:var(--theme-panel,#302b24)}
+.game-theme-preview i:nth-child(3){background:var(--theme-line,#66543a)}
+.game-theme-preview i:nth-child(4){background:var(--theme-accent,#e6c58b)}
+.game-theme-preview i:nth-child(5){background:var(--theme-text,#ede4d3)}
+html[data-game-theme]{--bg:var(--theme-bg);--panel:var(--theme-panel);--line:var(--theme-line);--gold:var(--theme-accent);--muted:var(--theme-muted);--text:var(--theme-text);--nav:var(--theme-bg);--surface:var(--theme-panel);background-color:var(--theme-bg)}
+html[data-game-theme] body[data-ui21-section]{--night:var(--theme-bg);--ink:var(--theme-panel);--rim:var(--theme-line);--light:var(--theme-text);--accent:var(--theme-accent);--pale:var(--theme-muted);background-color:var(--theme-bg);color:var(--theme-text)}
+html[data-game-theme][data-game-theme] body[data-ui21-section] #app :is(.panel,.era-hero,.info-sheet,.inv-sheet):not(.world-section-tabs):not(.inv-tabs):not(.echo-entry):not(.echo-combat){background-color:var(--theme-panel);background-image:linear-gradient(135deg,var(--theme-panel),var(--theme-bg));border-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app :is(.world-list-row,.city-task,.world-bestiary-card,.trade-row,.info-block,.echo-detail,.inv-cell.inv-empty,.world-target .ui21-world-rewards>span,.p24-stats,.p24-skill,.ui21-world-summary,.ui21-dungeon-summary,.ui21-wallet,.aura-row,.aura-preview,.race-card-body){background-color:var(--theme-panel);border-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app :is(.world-list-row,.city-task,.trade-row,.info-block,.p24-stats,.p24-skill,.ui21-wallet,.aura-row,.aura-preview){background-image:none}
+html[data-game-theme][data-game-theme] #app :is(.era-id button,.era-tools button,.era-audio button,.era-menu-grid button,.era-tabs button,.era-team button,.p24-roles button,.p24-nav button,.p24-tools button,.inv-filters button,.forge-tabs button,.pulse-last,.world-filter>button,.boss-filters>button,.p24-talents>button,.echo-actions>button,.echo-pager>button,.ui21-growth-nav>button,.ui21-market-nav>button,.ui3-display-toggles>button,.petbook-filters>button,.petbook-options>button,.arena-tabs>button,.world-rank-tabs>button,.ui21-settings-world-grid>button,.world-section-tabs>button,.inv-tabgrid>button,.world-shortcuts>button,.city-tabs>button):not(:disabled){background:linear-gradient(var(--theme-panel),var(--theme-bg));border-color:var(--theme-line);color:var(--theme-text);box-shadow:none}
+html[data-game-theme][data-game-theme] #app :is(.era-tabs,.era-tools,.era-audio,.era-team,.era-menu-grid,.inv-filters,.world-filter,.boss-filters,.forge-tabs,.p24-roles,.p24-nav,.p24-tools,.p24-talents,.echo-actions,.echo-pager,.ui21-growth-nav,.ui21-market-nav,.ui3-display-toggles,.petbook-filters,.petbook-options,.arena-tabs,.world-rank-tabs,.ui21-settings-world-grid,.world-section-tabs,.inv-tabgrid,.world-shortcuts,.city-tabs)>button:is(.selected,[aria-pressed=true]):not(:disabled){border-color:var(--theme-accent);color:var(--theme-accent);box-shadow:inset 0 -2px var(--theme-accent)}
+html[data-game-theme][data-game-theme] body[data-ui21-section] #nav{background-color:var(--theme-bg);border-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] body[data-ui21-section] #nav button{background:linear-gradient(var(--theme-panel),var(--theme-bg));border-color:var(--theme-line);color:var(--theme-muted)}
+html[data-game-theme][data-game-theme] body[data-ui21-section] #nav button.selected{border-color:var(--theme-accent);color:var(--theme-accent);box-shadow:inset 0 -2px var(--theme-accent)}
+html[data-game-theme][data-game-theme] #app :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select){background-color:var(--theme-bg);border-color:var(--theme-line);color:var(--theme-text)}
+html[data-game-theme][data-game-theme] #app :is(.era-face,.era-metrics,.era-fold){border-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app :is(.era-metrics b,.era-fold summary,.aura-entry-label){color:var(--theme-accent)}
+html[data-game-theme][data-game-theme] #app :is(.era-metrics,.era-exp,.era-id small){color:var(--theme-muted)}
+html[data-game-theme][data-game-theme] #app .ui21-paper-doll{background:radial-gradient(ellipse at 50% 70%,var(--theme-panel),transparent 65%),var(--theme-bg)}
+html[data-game-theme][data-game-theme] #app :is(.inv-statline>span,.ui21-skill-summary>div,.ui21-world-summary>span){background-color:var(--theme-bg)}
+html[data-game-theme][data-game-theme] #app :is(.skill-list-row,.pm-row){background-image:linear-gradient(90deg,var(--theme-panel),var(--theme-bg));border-bottom-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app .p24-profile{background:radial-gradient(circle at 18% 55%,var(--theme-panel),transparent 47%),var(--theme-bg);border-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app .info-overlay[data-ui21-dialog="worldchat"] .world-chat-line:not(.world-chat-self){background-color:var(--theme-bg);border-bottom-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app .echo-combat.scene-pilot:not(.combat-rare):not(.combat-boss):not(.arena-battle):not(:has(.rift-strip)){--ui21-combat-edge:var(--theme-line);--ui21-combat-title:var(--theme-accent);--ui21-combat-name:var(--theme-text);background-image:linear-gradient(145deg,var(--theme-panel),var(--theme-bg)),var(--ui21-panel-grain)}
+html[data-game-theme][data-game-theme] #app .echo-combat.scene-pilot .battle-name{background-image:linear-gradient(var(--theme-bg),var(--theme-panel)),var(--ui21-panel-grain);border-color:var(--theme-line)}
+html[data-game-theme][data-game-theme] #app .echo-combat.scene-pilot .battle-actions button:not(:disabled):not([data-act=retreat]):not([data-act=riftQuit]):not([data-act=potion]){background-image:linear-gradient(var(--theme-panel),var(--theme-bg));border-color:var(--theme-line);color:var(--theme-text)}
+html[data-game-theme][data-game-theme] #app .echo-combat.scene-pilot .battle-actions button:is(.selected,.primary):not(:disabled):not([data-act=retreat]):not([data-act=riftQuit]):not([data-act=potion]){border-color:var(--theme-accent);color:var(--theme-accent)}
+html[data-game-theme][data-game-theme] #app .echo-combat .battle-title .pulse-dps{background:linear-gradient(var(--theme-panel),var(--theme-bg));border-color:var(--theme-line);color:var(--theme-accent)}
+html[data-game-theme][data-game-theme] #app .game-theme-pref select:focus-visible{outline:2px solid var(--theme-accent);outline-offset:2px}
 </style></head><body><span aria-hidden="true" class="world-layer" data-src="assets/r11art/menu.webp" data-align="0"></span><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 // Percentages, sources and tiers are candidates, not approved balance.
@@ -8900,6 +8940,30 @@ function compGearView(id){
 }
 function compIcon(id){return '<img width="40" height="40" style="object-fit:contain" alt="" src="assets/fate/companions/'+id+'.webp">';}
 
+/* THEME.2 — presentation-only preferences; never touches the character journal. */
+const gameThemeKey='summoners-ui-theme-v035';
+const gameThemePalettes=Object.freeze([["legacy","Наследие","#10100f","#302b24","#66543a","#e6c58b","#ede4d3","#cfc2af"],["abyss","Бездна","#0e0b17","#271e3b","#645082","#bf9bf5","#eee6fa","#c8badb"],["crimson","Багровый закат","#140c0e","#351b22","#82454d","#f18c91","#f6e1de","#d6b7b9"],["emerald","Изумрудный лес","#0b1410","#20372b","#4d7964","#a0d4b5","#e2f0e5","#b4cebe"],["frost","Ледяная вечность","#0b111c","#1e3249","#426a8e","#92cef3","#e4f0fc","#b7ccdf"],["obsidian","Обсидиан","#090909","#292929","#646464","#d0d0d0","#f1f1f1","#bfbfbf"],["phoenix","Пепел феникса","#180f0a","#39251a","#895d3b","#f1ae72","#f5e4d5","#d8bda6"]].map(row=>Object.freeze(row)));
+function gameThemeNormalize(id){return gameThemePalettes.some(row=>row[0]===id)?id:'legacy';}
+let gameThemeId='legacy';
+try{gameThemeId=gameThemeNormalize(localStorage.getItem(gameThemeKey));}catch{}
+function gameThemeApply(id,persist=false){
+ gameThemeId=gameThemeNormalize(id);
+ const root=document.documentElement;
+ if(gameThemeId==='legacy')root.removeAttribute('data-game-theme');
+ else root.setAttribute('data-game-theme',gameThemeId);
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=gameThemeId==='legacy'?'#171a21':gameThemePalettes.find(row=>row[0]===gameThemeId)[2];
+ if(persist)try{localStorage.setItem(gameThemeKey,gameThemeId);}catch{}
+ return gameThemeId;
+}
+function gameThemeView(){
+ return '<div class="game-theme-pref"><label class="world-setting" for="game-theme-select">Цветовая тема<select id="game-theme-select">'+gameThemePalettes.map(row=>'<option value="'+row[0]+'"'+(row[0]===gameThemeId?' selected':'')+'>'+row[1]+'</option>').join('')+'</select></label><div class="game-theme-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><small>Оформление меняется сразу. Цвета редкости и боевых эффектов сохраняются.</small></div>';
+}
+gameThemeApply(gameThemeId);
+document.addEventListener('change',event=>{
+ if(event.target.id==='game-theme-select')event.target.value=gameThemeApply(event.target.value,true);
+});
+
 const pmIcons={hp:'ward',mp:'arcane',atk:'cleave',pet:'bond',accuracy:'sig_assassin',castSpeed:'bolt',attackSpeed:'frenzy'};
 function legendMasteryView(){if(!s.spec)return '';const key='legend_'+s.spec,d=G.PM.catalog[key],q=G.PM.quote(s,key);if(!d||!q)return '';const label=d.stat==='accuracy'?'Бонус точности':pmLabels[d.stat],bonus=n=>String(Math.round(n*d.per*10)/10).replace('.',',')+'%',next=q.rank>=100?'Легендарное мастерство освоено':!q.eligible?'Требуется JLv '+G.jobCap(s)+' и ур. 50':q.rank>=q.cap?'Следующий ранг на ур. '+(51+q.rank):'Следующий ранг: +'+bonus(q.rank+1);return '<section class="panel growth-profession"><div class="row"><h2 class="legend-heading">'+legendClassArt(s.spec)+' Путь легенды</h2><b>'+q.rank+'/100</b></div><small>'+esc(label)+' · +'+bonus(q.rank)+' · доступно '+q.cap+'/100</small>'+bar(q.rank,100,'xp')+'<small>'+esc(next)+'</small>'+btn(q.rank>=100?'Мастерство MAX':'Повысить мастерство · '+q.cost+' JP','pmTrain:'+key,!q.can,'primary full')+'</section>';}
 function talentTreeView(){if(!s.spec)return '';const T=G.Talent,nodes=T.bySpec[s.spec]||[],total=T.points(s),used=T.spent(s),refund=T.refund(s);return '<section class="panel pm-panel" id="legendTalents"><div class="row"><h2>Таланты</h2><b>'+used+'/'+total+'</b></div><small>Свободно '+(total-used)+' оч. · '+s.jp+' JP · +1 очко каждые 5 ур. после 50</small>'+bar(used,20,'xp')+'<small>Всего 20 очков из 36 возможных рангов. Для следующего узла нужно 2 ранга предыдущего.</small>'+[0,1,2].map(b=>{const list=nodes.filter(d=>d.branch===b),count=list.reduce((n,d)=>n+T.quote(s,d.id).rank,0);return '<details data-mastery-item="talent-'+b+'"'+(b===0?' open':'')+'><summary><b>'+esc(list[0].branchName)+'</b><small>'+count+'/12</small></summary>'+list.map(d=>{const q=T.quote(s,d.id),amount=n=>infoNum(n*d.per)+d.unit,why=q.rank===3?'MAX':s.lv<d.lv?'Ур. '+d.lv:d.requires&&(T.quote(s,d.requires).rank<2)?'Пред. ранг 2':q.free<=0?'Нет очков':q.cost+' JP';return '<div class="skill-list-row mastery-skill-row pm-row">'+talentArt(d)+'<div class="pm-description"><b>'+esc(d.name)+'</b><small>'+esc(d.label)+' · '+amount(q.rank)+' · '+q.rank+'/3</small>'+growthRank(q.rank,3)+'<small>'+esc(q.rank===3?'Максимальный ранг':'Следующий: '+amount(q.rank+1))+'</small></div><button type="button" class="skill-quick-plus" data-act="talentTrain:'+d.id+'" aria-label="'+esc(d.name+' '+why)+'" '+(!q.can?'disabled':'')+'><span>'+(q.rank===3?'✓':'+')+'</span><small>'+esc(why)+'</small></button></div>';}).join('')+'</details>';}).join('')+btn('Сброс талантов · вернуть '+refund+' JP','talentReset',!used||!!s.fight||!!s.run||!!s.offlineTarget,'full')+'<small>Сброс вне боя возвращает вложенные JP и очки. Мастерство и навыки сохраняются.</small></section>';}
@@ -8971,7 +9035,7 @@ function ui21SettingsWorld(){return '<section class="panel ui21-settings-world">
 function settings(){
  const page=era().more;
  const pages={farm:farmView,history:historyView,save:()=>`<div class="panel jump-target ui3-save-panel" id="savePanel"><h2>Сохранение${infoHelpButton("save")}</h2><p>Побед: ${s.kills} · Боссов: ${s.bosses.length}/${Object.keys(G.bossCards).length}</p><p><small>Автосохранение после действий. Разлом сохраняется при перезапуске, обычный бой отменяется. Перед обновлением или переустановкой экспортируй сохранение. Импорт не начисляет прошлое отсутствие.</small></p><div class="grid" style="margin-top:10px">${btn('Экспорт','export')}${btn('Импорт','import')}</div><input id="file" type="file" accept="application/json,.json" hidden><details class="era-fold" data-ui-detail="restart"><summary>Начать заново</summary><p class="danger">Текущий герой будет удалён. Сначала экспортируй сохранение.</p>${btn('Новая игра','reset',!!s.fight)}</details></div>`,
- display:()=>`<section class="panel ui3-display-panel" id="ui21Display"><h2>Графика и эффекты</h2><label class="world-setting">Эффекты фона<select id="world-quality"><option value="auto">Автоматические</option><option value="high">Высокие</option><option value="medium">Средние</option><option value="low">Низкие</option><option value="off">Выключены</option></select></label><div class="ui3-display-toggles">${btn('Боевые эффекты: '+(vfxEnabled?'ВКЛ':'ВЫКЛ'),'vfxToggle',false,'full')}${btn('Эффекты коллекций: '+(collectionFxEnabled?'ВКЛ':'ВЫКЛ'),'collectionFxToggle',false,'full')}</div></section>`,
+ display:()=>`<section class="panel ui3-display-panel" id="ui21Display"><h2>Графика и эффекты</h2>${gameThemeView()}<label class="world-setting">Эффекты фона<select id="world-quality"><option value="auto">Автоматические</option><option value="high">Высокие</option><option value="medium">Средние</option><option value="low">Низкие</option><option value="off">Выключены</option></select></label><div class="ui3-display-toggles">${btn('Боевые эффекты: '+(vfxEnabled?'ВКЛ':'ВЫКЛ'),'vfxToggle',false,'full')}${btn('Эффекты коллекций: '+(collectionFxEnabled?'ВКЛ':'ВЫКЛ'),'collectionFxToggle',false,'full')}</div></section>`,
  about:()=>`<section class="panel"><h2>${esc(document.title)}</h2><p>Новая эра · одиночная офлайн-RPG</p><p>Чат, арена и торговля с виртуальными игроками работают на устройстве. Покупок за реальные деньги нет.</p><p><small>Звук по умолчанию выключен. Иконки: Font Awesome Free 5 (CC BY 4.0), адаптированы; дополнительные векторные символы и звуки — оригинальные. <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener">Лицензия</a>.</small></p></section>`};
  if(pages[page])return '<div class="era-tools">'+btn('‹ Ещё','era:more:home')+btn('Справка','infoOpen:guide')+'</div>'+pages[page]();
  return ui21SettingsWorld()+`<section class="panel era-menu"><h2>Игра и настройки</h2><div class="era-menu-grid">
