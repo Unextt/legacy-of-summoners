@@ -94,6 +94,13 @@ async function grids(p,out){
    // real frame its production-size square, rather than a flex-collapsed strip.
    for(const im of panel.querySelectorAll(gearIconSelector)){
     const frame=im.parentElement;
+    // In production both detail and forge frames carry inv-rN and inv-qN.
+    // These are also the CSS selectors that establish the absolute image's
+    // containing block. Without them the synthetic icon is relative to the app.
+    if(frame.classList.contains('inv-detail-art')){
+     const id=frame.closest('[data-check]').dataset.check,g=G.gearFor(id);
+     frame.classList.add('inv-r'+g.rank,'inv-q'+G.rarityOf(s.items[id],g));
+    }
     const size=frame.classList.contains('inv-cell')?(frame.closest('.inv-equip-grid')?52:44):(frame.closest('.forge-profile')?52:64);
     Object.assign(frame.style,{width:size+'px',height:size+'px',minWidth:size+'px',minHeight:size+'px',maxWidth:size+'px',maxHeight:size+'px',flexShrink:'0',boxSizing:'border-box'});
    }
@@ -102,6 +109,7 @@ async function grids(p,out){
    return [...panel.children].map(node=>({key:node.dataset.check,geometry:[...node.querySelectorAll(gearIconSelector)].map(im=>{
     const a=gearIconCenters.get(im.getAttribute('src')),r=im.getBoundingClientRect(),p=im.parentElement.getBoundingClientRect();
     if(!a)return null;
+    if(im.offsetParent!==im.parentElement)throw Error('wrong item containing block '+node.dataset.check);
     const fit=Math.min(r.width/a.w,r.height/a.h),extent=Math.max(a.visibleW,a.visibleH)*fit;
     return {frame:[p.width,p.height],coverage:extent/Math.min(p.width,p.height),dx:r.left+r.width/2+a.x*fit-p.left-p.width/2,dy:r.top+r.height/2+a.y*fit-p.top-p.height/2};
    }),images:[...node.querySelectorAll('img')].map(im=>{
