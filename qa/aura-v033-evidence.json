@@ -1,0 +1,16 @@
+{
+  "stage": "AURA.1",
+  "base": "1b716555276976b24e91b592dddc6c65a771e4df",
+  "testedModuleCommit": "d98af4770863804642f4332080c55c18425392bf",
+  "checksPassed": 1132,
+  "method": "JavaScript isolate; exact module source, export replaced with return",
+  "nodeScript": "qa/aura-v033.mjs",
+  "nodeExecuted": false,
+  "integratedBuildExecuted": false,
+  "ciVerified": false,
+  "limitations": [
+    "No local network checkout",
+    "No browser or device test",
+    "No graphics or UI implementation"
+  ]
+}

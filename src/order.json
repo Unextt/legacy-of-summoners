@@ -29,6 +29,7 @@
     "economy/contracts",
     "offline/farm",
     "items/echo",
+    "items/aura",
     "rifts/rifts",
     "world/population",
     "chat/world",

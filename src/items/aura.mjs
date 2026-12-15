@@ -1,4 +1,5 @@
 // V0.33 AURA.1 — independent collection rules. No combat RNG or renderer dependency.
+// rules
 const Aura = (()=>{
  const rarity=Object.freeze(['Обычная','Необычная','Редкая','Эпическая','Легендарная','Мифическая']);
  const bonuses=Object.freeze([5,10,15,25,35,50]);

@@ -1,3 +1,4 @@
+import { Aura } from '../items/aura.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { MAX_LEVEL, gearFor, ITEM_LIMIT, validItemId, gearModel, enemies, pets, materials, stoneTypes, gear } from '../data/catalog.mjs';
 import { blankItem, affixes } from '../data/equipment.mjs';
@@ -47,7 +48,7 @@ base.bossCollection=BossCollection.restore(x.version<6?undefined:x.bossCollectio
 for(const [id,a] of Object.entries(base.questState)){if(!Object.hasOwn(quests,id)||!obj(a)||!['active','claimed'].includes(a.status)||!nonneg(a.progress,quests[id].need)||a.status==='claimed'&&a.progress!==quests[id].need)return null;}
 for(const [id,n] of Object.entries(base.clears))if(!Object.hasOwn(dungeons,id)||!nonneg(n)||!n)return null;
 if(x.version<7)Object.assign(base,economyDefaults());if(!validEconomy(base)||!validFarm(base))return null;
-base.combatAuto=combatAutoLoad(base,x.combatAuto);base.echo=Echo.restore(base,x.echo);base.cityStory=City.restore(x.cityStory);if(!base.echo||!base.cityStory)return null;City.migrate(base,x.cityStory===undefined);base.rifts=Rifts.restore(x.rifts);if(!base.rifts)return null;base.livingWorld=LivingWorld.restore(x.livingWorld,base.name,base.race);if(!base.livingWorld)return null;base.worldChat=WorldChat.restore(x.worldChat,base.livingWorld);if(!base.worldChat)return null;base.worldEconomy=WorldEconomy.restore(x.worldEconomy,base.livingWorld,base.listings);if(!base.worldEconomy)return null;base.worldArena=WorldArena.restore(x.worldArena,base.livingWorld);if(!base.worldArena)return null;
+base.combatAuto=combatAutoLoad(base,x.combatAuto);base.echo=Echo.restore(base,x.echo);base.cityStory=City.restore(x.cityStory);if(!base.echo||!base.cityStory)return null;City.migrate(base,x.cityStory===undefined);base.rifts=Rifts.restore(x.rifts);if(!base.rifts)return null;base.livingWorld=LivingWorld.restore(x.livingWorld,base.name,base.race);if(!base.livingWorld)return null;base.worldChat=WorldChat.restore(x.worldChat,base.livingWorld);if(!base.worldChat)return null;base.worldEconomy=WorldEconomy.restore(x.worldEconomy,base.livingWorld,base.listings);if(!base.worldEconomy)return null;base.worldArena=WorldArena.restore(x.worldArena,base.livingWorld);if(!base.worldArena)return null;base.aura=Aura.restore(x.aura);if(!base.aura)return null;Aura.syncArena(base.aura,base.worldArena,WorldArena.tiers);
 base.run=null;base.up=base.items[base.weapon].plus;base.fight=null;base.auto=false;
 base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
 if(x.legendTalents===undefined&&x.run?.kind==='rift'&&obj(x.fight?.cd))for(const k of Object.keys(skills))if(skills[k].legend&&!Object.hasOwn(x.fight.cd,k))x.fight.cd[k]=0;
