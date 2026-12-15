@@ -55,6 +55,54 @@ fs.mkdirSync(out,{recursive:true});
      await p.screenshot({path:out+'/'+id+'-battle.png',animations:'disabled'});
     }
    }
+   // After the boss screenshots, end the synthetic combat before opening menus.
+   await p.evaluate(()=>{if(s.fight)G.retreat(s);s.run=null;s.auto=false;infoStack=[];tab='inventory';render()});
+   // Six actual inventory rarity classes, unchanged computed frame/label styling.
+   await p.evaluate(()=>{
+    tab='inventory';inventoryPage='gear';invReset();
+    for(let i=0;i<6;i++){
+     const id=G.grantGear(s,'silver_staff',()=>.5,false);
+     if(!id)throw Error('rarity fixture');
+     s.items[id].rarity=i;
+    }
+    invSort='rarity';render();
+   });
+   const rarity=()=>p.evaluate(()=>{
+    return Array.from({length:6},(_,i)=>{
+     const el=app.querySelector('.inv-cell.inv-q'+i);
+     if(!el)throw Error('missing rarity '+i);
+     const style=getComputedStyle(el),rank=el.querySelector('.inv-rank');
+     return [style.borderColor,style.boxShadow,style.backgroundImage,rank&&getComputedStyle(rank).color];
+    });
+   });
+   await p.evaluate(()=>gameThemeApply('legacy'));
+   const rarityBase=await rarity();
+   for(const id of ids){
+    await p.evaluate(id=>gameThemeApply(id),id);
+    assert.deepEqual(await rarity(),rarityBase,'rarity styling '+id);
+   }
+   // Text contrast for the declared palette foregrounds against both background and panel.
+   const contrast=await p.evaluate(()=>{
+    const lum=hex=>{const c=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+    return gameThemePalettes.map(([id,n,bg,panel,line,accent,text,muted])=>({id,min:Math.min(...[bg,panel].flatMap(b=>[accent,text,muted].map(f=>(Math.max(lum(f),lum(b))+.05)/(Math.min(lum(f),lum(b))+.05))))}));
+   });
+   for(const row of contrast)assert(row.min>=4.5,JSON.stringify(row));
+   // Additional actual game dialogs; no horizontal overflow, correct theme and nonempty modal.
+   for(const id of ids){
+    await p.evaluate(id=>{gameThemeApply(id);tab='hunt';worldPage='field';render()},id);
+    for(const dialog of ['hero','worldmap','worldchat','worldmarket','worldrank','arena','petbook','aura/field']){
+     const state=await p.evaluate(dialog=>{
+      act('infoOpen:'+dialog);
+      const sheet=app.querySelector('.info-sheet');
+      const result={open:infoStack.at(-1),content:sheet?.textContent.trim().length||0,overflow:document.documentElement.scrollWidth-innerWidth,theme:gameThemeId};
+      return result;
+     },dialog);
+     assert.equal(state.open,dialog,dialog+' '+id);assert(state.content>0,dialog+' empty');assert(state.overflow<=0,JSON.stringify(state));assert.equal(state.theme,id);
+     if(w===393&&['hero','worldchat','aura/field'].includes(dialog))await p.screenshot({path:out+'/'+id+'-dialog-'+dialog.replace('/','-')+'.png',animations:'disabled'});
+     await p.evaluate(()=>act('infoClose'));
+    }
+   }
+   console.log('PASS',engine,w,'six rarity styles, palette contrast, eight dialogs per theme');
    assert.deepEqual(errors,[]);
    console.log('PASS',engine,w,'seven themes, six tabs, persistence, legacy fallback, intact profile');
    await c.close();

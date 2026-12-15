@@ -1,15 +1,15 @@
 {
-  "stage": "THEME.1–4 WIP",
+  "stage": "THEME.5–6 acceptance WIP",
   "base": "14daa276fcc4e2289edae9f199d6aed1e82822ae",
   "checks": {
     "originalHtmlSha256": "PASS",
     "originalCacheSuffix": "PASS",
     "kernelBytes": "PASS",
-    "generatedHtml": "patched using exact source splice; npm build --check pending",
+    "generatedHtml": "PASS npm run check (49649153576)",
     "newCacheSha256": "f33d4363f23bcc34e2c98d293d23f352a099c26da42025f4298576fe0e373dad",
     "newCacheSuffix": "cc338895a7f14da6",
-    "themeUnit": "added; not run in Node yet",
-    "browsers": "NOT RUN",
+    "themeUnit": "PASS Node (49649153576)",
+    "browsers": "PASS Chromium and WebKit 320/393/430, all seven themes and six tabs (49649153576)",
     "themeLogicIsolate": "39 PASS (mock DOM/storage; actual committed JS)",
     "browser": "not run at commit creation; dedicated CI configured",
     "sourceCI": {
@@ -18,16 +18,20 @@
       "sha": "f35f78dae78c2a63c4930605e70f79f2e74b9a64"
     },
     "browserCI": {
-      "run": 49645833864,
-      "result": "FAIL both engines before theme assertions; legacy fixture was assigned without current G.load; fixed migration and froze game interval in test only"
+      "run": 49649153576,
+      "sha": "488b8741ca532b41e78903ab3d90d264f8f142b3",
+      "result": "3/3 PASS",
+      "artifacts": [
+        16929164687,
+        16931527029
+      ]
     }
   },
   "remaining": [
-    "Node unit/build check",
-    "screen-by-screen colors and semantics",
-    "Chromium/WebKit 320/393/430",
-    "offline upgrade and screenshots",
-    "release version after approval"
+    "Expanded dialog and rarity/contrast checks",
+    "Actual offline upgrade and cold launch",
+    "Inspect screenshots",
+    "Final release labeling and acceptance"
   ],
   "mainChanged": false
 }

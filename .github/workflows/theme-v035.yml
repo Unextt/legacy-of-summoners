@@ -30,7 +30,7 @@ jobs:
           node -e "const fs=require('fs'),cp=require('child_process'),f='summoners-v010c-demo.html';require('assert').strictEqual(fs.readFileSync(f,'utf8').split('<script>')[1],cp.execFileSync('git',['show','14daa276fcc4e2289edae9f199d6aed1e82822ae:'+f],{encoding:'utf8',maxBuffer:4000000}).split('<script>')[1])"
   visual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -62,6 +62,7 @@ jobs:
             fi
           fi
       - run: node qa/theme-v035-browser.cjs ${{ matrix.engine }}
+      - run: node qa/theme-v035-offline.cjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
