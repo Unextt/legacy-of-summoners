@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [fast, core, chromium, webkit]
+        job: [fast, core, chromium, webkit, legend, fate, comp, candidate]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +34,7 @@ jobs:
           case "${{ matrix.job }}" in
             fast) npm run qa:fast -- fast && node qa/loot32.mjs ;;
             core) node qa/loot32-comp.mjs && node qa/fate-art.mjs && node qa/fate-combat.mjs && node qa/fate-integration.mjs && node qa/run.cjs TARGETED core ;;
+            legend|fate|comp|candidate) node qa/loot32-balance.cjs ${{ matrix.job }} ;;
             *) node qa/loot32-ui.cjs ${{ matrix.job }} ;;
           esac
       - if: always()

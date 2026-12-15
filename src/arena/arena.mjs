@@ -13,6 +13,8 @@ import { LivingWorld } from '../world/population.mjs';
 import { WorldChat } from '../chat/world.mjs';
 import { skillPreview, fresh } from '../core/profile.mjs';
 import { meterNew, meterStrike, meterSnapshot, meterDuels } from '../combat/meter.mjs';
+import { Loot32 } from '../items/gear.mjs';
+import { Companions } from '../pets/equipment.mjs';
 // rules
 
 /* WORLD.4 DEV-1: isolated deterministic PvP duel simulation. */
@@ -62,14 +64,14 @@ const WorldArena=(()=>{
  }
  function petProfile(z,id,secondary=false){
   const p=z.pets[id];if(!p)return null;const species=petSpecies(z,id),rule=petRules[species],strength=petSkillPower(p),scale=secondary?.6:1;
-  return {species,stage:p.stage,level:p.lv,name:pets[species].name,skill:rule.skill,style:Echo.petStyle(species),interval:rule.interval*(secondary?1.35:1),cd:rule.cd+(secondary?2:0),attack:petAttack(z,id)*petPower(z)*scale,skillAttack:petAttack(z,id,3)*petPower(z)*strength*scale,shield:Math.ceil((maxHp(z)*.18*strength+3*(p.gear?.armor||0))*scale),heal:Math.ceil((maxHp(z)*(.18+(z.spec==='spirit'?.08:0))*strength+p.lv)*scale),bleed:Math.max(2,Math.floor(p.lv*1.5))*scale,quality:Echo.petQuality(z,id).rank,talents:Object.fromEntries(Echo.petQuality(z,id).talents.map(k=>Echo.talents[k]).filter(Boolean).map(t=>[t.group,t.value])),secondary};
+  return {...(z.companions?.worn[id]?{kitId:id}:{}),species,stage:p.stage,level:p.lv,name:pets[species].name,skill:rule.skill,style:Echo.petStyle(species),interval:rule.interval*(secondary?1.35:1),cd:rule.cd+(secondary?2:0),attack:petAttack(z,id)*petPower(z)*scale,skillAttack:petAttack(z,id,3)*petPower(z)*strength*scale,shield:Math.ceil((maxHp(z)*.18*strength+3*(p.gear?.armor||0))*scale),heal:Math.ceil((maxHp(z)*(.18+(z.spec==='spirit'?.08:0))*strength+p.lv)*scale),bleed:Math.max(2,Math.floor(p.lv*1.5))*scale,quality:Echo.petQuality(z,id).rank,talents:Object.fromEntries(Echo.petQuality(z,id).talents.map(k=>Echo.talents[k]).filter(Boolean).map(t=>[t.group,t.value])),secondary};
  }
  function heroProfile(s){
   const z={...s,fight:null,run:null},q=stats(z),hp=Math.max(1,maxHp(z)),mp=Math.max(0,maxMp(z)),options=[];
   for(const [k,n] of Object.entries(z.skill)){if(!n||!canLearn(z,k))continue;const d=skillProfile(z,k);if(d)options.push(d);}
   options.sort((a,b)=>(b.damage+b.heal*.7)/(b.cd||1)-(a.damage+a.heal*.7)/(a.cd||1));
   const companions=[petProfile(z,z.activePet),petProfile(z,Echo.secondaryPet(z),true)].filter(Boolean),g=growthEffects(z),regen=growthRegenRates(z),fate=FateCombat.bonuses(z);
-  return {...(Object.keys(fate).length?{fate}:{}),hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,path:z.path,spec:z.spec,level:z.lv,castSpeed:q.castSpeed,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
+  return {...(z.companions?{kit:{companions:z.companions}}:{}),...(Object.keys(fate).length?{fate}:{}),hp,mp,atk:Math.max(1,q.atk),def:Math.max(0,q.def),resist:Math.max(0,q.resist),crit:clamp(q.crit,0,.65),critMult:clamp(q.critMult,1,3),accuracy:q.accuracy,evasion:q.evasion,speed:clamp(1.25/q.interval,.6,2.2),magic:z.path!=='warrior',skills:options,pet:companions.reduce((n,p)=>n+p.attack*.36,0),companions,race:z.race,path:z.path,spec:z.spec,level:z.lv,castSpeed:q.castSpeed,passive:{hpRegen:regen.hp,mpRegen:regen.mp,life:Math.min(6,g.lifesteal+aw(z).lifesteal/100+Loot32.stat(z,'leech')),guard:Math.min(8,g.ordinaryGuard+aw(z).guard),pen:Math.min(10,g.magicPen)}};
  }
  const gearLevels=new Map();
  function levelGear(level){if(!gearLevels.has(level)){const list=Object.values(gear).filter(g=>!g.fate&&g.lv<=level),max=(slot,k)=>Math.max(0,...list.filter(g=>g.slot===slot).map(g=>g[k]||0));gearLevels.set(level,{atk:max('weapon','atk')+max('ring','atk'),def:max('armor','def')+max('head','def')+max('feet','def'),hp:max('belt','hp')});}return gearLevels.get(level);}
@@ -136,11 +138,15 @@ const WorldArena=(()=>{
    const hitRoll=rnd()*100,hitBase=94+att.accuracy+(u.accuracy>r?u.accuracyPct||8:0);if(hitRoll>=clamp(hitBase-target.evasion,65,99)){if(hitRoll<clamp(hitBase,65,99)&&FateCombat.percent(target.fate,'evadeDamage'))FateCombat.state(states[j]).evade=true;if(!i)meter.misses++;emit(r,i,'miss',0,name);return 0;}
    const crit=rnd()<att.crit,armor=(magic?target.resist:target.def)*(magic?1-att.passive.pen/100:1);
    if(u.expose>r){raw*=1.05;u.expose=0;}if(att.race==='shadow'&&u.passiveCd<=r&&hp[j]<target.hp*.35&&!ordinary){raw*=1.06;u.passiveCd=r+12;}
-   if(att.fate){const enemy=states[j],pet=!!petCtx,skill=pet?name!==petCtx.p.name:!ordinary;raw*=1+FateCombat.damagePct(att.fate,{own:!pet,pet,pet2:pet&&petCtx.p.secondary,dual:att.companions.length>1,skill,ordinary,hp:hp[i]/att.hp,mp:mp[i]/Math.max(1,att.mp),targetHp:hp[j]/target.hp,burn:enemy.burn>r,slow:enemy.slow>r,bleed:enemy.bleed>r,boss:false,elapsed:r},FateCombat.state(u))/100;}
+   if(att.fate||att.kit){const enemy=states[j],pet=!!petCtx,skill=pet?name!==petCtx.p.name:!ordinary;const ctx={weak:enemy.weak>r,own:!pet,pet,pet2:pet&&petCtx.p.secondary,dual:att.companions.length>1,skill,ordinary,hp:hp[i]/att.hp,mp:mp[i]/Math.max(1,att.mp),targetHp:hp[j]/target.hp,burn:enemy.burn>r,slow:enemy.slow>r,bleed:enemy.bleed>r,boss:false,elapsed:r};const pct=att.fate?FateCombat.damagePct(att.fate,ctx,FateCombat.state(u)):0;const extra=petCtx?.p.kitId?Companions.damage(att.kit,petCtx.p.kitId,ctx):0;raw*=1+Math.min(18,pct+extra)/100;}
    let n=raw*out*inc*(.88+rnd()*.24)*(crit?att.critMult:1)*100/(100+armor*100/(att.atk*3+100))*combatScale.damage;
    if(u.weak>r)n*=1-u.weakPct;if(u.poison>r&&u.weak<=r)n*=.82;if(u.mark>r&&ordinary){n*=1-u.markPct;u.mark=0;}if(ordinary){n*=1-target.passive.guard/100;const t=states[j];if(target.race==='dawn'&&hp[j]<=target.hp*.40&&t.passiveCd<=r){n*=.92;t.passiveCd=r+12;}n*=1-Math.min(12,target.companions.reduce((v,p)=>v+(p.talents.ward||0),0))/100;}
    if(petCtx){const {p,c}=petCtx,ta=p.talents;let extra=(ta.bite||0)+(att.companions.length>1?ta.pair||0:0)+(hp[j]<=target.hp*.30?ta.finish||0:0)+(crit?ta.crit||0:0);if(ta.follow&&c.follow<=r){extra+=ta.follow;c.follow=r+5;}n*=1+Math.min(16,extra)/100;}
-   if(target.fate)n*=1-FateCombat.guardPct(target.fate,{hp:hp[j]/target.hp,magic,heavy:false,boss:false,elapsed:r})/100;
+   if(target.fate||target.kit){
+    const ctx={hp:hp[j]/target.hp,magic,heavy:false,boss:false,elapsed:r};
+    const extra=target.kit?Companions.guard(target.kit,target.companions.map(x=>x.kitId),ctx):0;
+    n*=1-Math.min(12,FateCombat.guardPct(target.fate,ctx)+extra)/100;
+   }
    const fateLife=kind!=='pet'&&hp[i]<att.hp*.35?FateCombat.percent(att.fate,'lowHpLeech'):0;
    const dealt=damage(i,Math.max(1,n),kind,name,crit,petCtx?{source:petCtx.p.secondary?'pet2':'pet',skillId:name===petCtx.p.name?'':name}:null);
    if(dealt&&petCtx){const {p,c}=petCtx,ta=p.talents;if(ta.heal&&c.heal<=r){c.heal=r+5;heal(i,Math.min(dealt*ta.heal/100,att.hp*.012),p.name);}if(ta.weaken&&c.slow<=r){c.slow=r+8;states[j].slow=r+2;states[j].slowPct=Math.max(states[j].slowPct,ta.weaken*.25);status(i,'Сбивающий удар');}}
@@ -174,8 +180,8 @@ const WorldArena=(()=>{
     if(hp[j]<=0)break;
     if(c.cd<=r&&(p.style==='attack'||hp[i]<z.hp*.70)){c.cd=r+p.cd;
      if(p.style==='attack'){hit(i,p.skillAttack*combatScale.pet*power,false,'pet',p.skill,false,{p,c});if(hp[j]>0&&!p.secondary){dot(i,'bleed',p.bleed,4,'pet',p.skill);if(p.species==='mistlynx'){t.accuracy=r+4;t.accuracyPct=8;}if(p.species==='starbat'){if(z.path==='mage')t.cast=r+4;else{t.accuracy=r+4;t.accuracyPct=4;}}status(i,p.skill);}}
-     else if(p.style==='guard'){shield(i,p.shield,5,p.skill);if(p.species==='ironboar'){t.iron=r+5;t.ironBudget=Math.round(p.shield*.1*combatScale.shield);}}
-     else {heal(i,p.heal,p.skill);if(p.species==='iceowl'){states[j].slow=r+3;states[j].slowPct=.15;status(i,p.skill);}}
+     else if(p.style==='guard'){shield(i,p.shield*(1+(p.kitId?Companions.bonus(z.kit,p.kitId,{petShield:true}):0)/100),5,p.skill);if(p.species==='ironboar'){t.iron=r+5;t.ironBudget=Math.round(p.shield*.1*combatScale.shield);}}
+     else {heal(i,p.heal*(1+(p.kitId?Companions.bonus(z.kit,p.kitId,{petHeal:true}):0)/100),p.skill);if(p.species==='iceowl'){states[j].slow=r+3;states[j].slowPct=.15;status(i,p.skill);}}
     }
     if(hp[j]>0&&p.quality===3&&c.special<=r&&(p.style==='attack'||hp[i]<z.hp*.65)){c.special=r+18;if(p.style==='attack')hit(i,p.attack*.55*combatScale.pet*power,false,'pet',p.name+' · Особый навык',false,{p,c});else if(p.style==='heal')heal(i,z.hp*.035,p.name+' · Особый навык');else shield(i,z.hp*.045,4,p.name+' · Особый навык');}
    }

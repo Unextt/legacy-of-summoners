@@ -29,3 +29,5 @@ button,select,.inv-cell{touch-action:manipulation}
 .inv-overlay .inv-sheet-body .inv-tags{flex-wrap:wrap}
 .inv-overlay .inv-forge .info-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .inv-bag .inv-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ui21PetGear .info-slot small{display:block}
+#ui21PetGear summary{padding-block:10px;overflow-wrap:anywhere}

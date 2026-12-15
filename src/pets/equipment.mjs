@@ -47,7 +47,7 @@ const Companions=(()=>{
   return Math.min(cap,sum);
  }
  function damage(s,id,c){
-  return bonus(s,id,{petHighHpDamage:c.hp>.8,petFrostDamage:c.slow,petBleedDamage:c.bleed,
+  return bonus(s,id,{petSkillDamage:c.skill,petHighHpDamage:c.hp>.8,petFrostDamage:c.slow,petBleedDamage:c.bleed,
    petExecute:c.targetHp<.3,petWeakDamage:c.weak,petBurnDamage:c.burn,petTelegraphDamage:c.heavy,
    petBossDamage:c.boss,petLongFightDamage:c.elapsed>=20,petDualDamage:c.dual});
  }

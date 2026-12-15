@@ -10,7 +10,7 @@ function scenario(G,lv,spec,kind,seed,build='standard'){
   const pool=all.filter(([,g])=>build==='new'&&G.Loot32?g.art32:!g.art32);
   const pick=(pool.length?pool:all).sort((a,b)=>b[1].lv-a[1].lv)[0];if(!pick)continue;
   const [k,g]=pick,id=G.grantGear(s,k,()=>.8);s.items[id].plus=Math.min(Math.floor(lv/8),[0,1,3,7,10,20][mod]);
-  if(lv>=10){s.items[id].rarity=mod;if(G.Loot32)G.Loot32.seedItem(s.items[id],g,seed+g.lv+slot.length)}
+  if(lv>=10){s.items[id].rarity=mod;if(G.Loot32){delete s.items[id].lines;G.Loot32.seedItem(s.items[id],g,seed+g.lv+slot.length)}}
   if(!G.equip(s,id))throw Error(k);
  }
  for(const species of lv>=5?['wolf',...(G.Echo.dualAllowed(s)?['fairy']:[])]:[]){
@@ -25,17 +25,18 @@ function scenario(G,lv,spec,kind,seed,build='standard'){
  const save=JSON.stringify(s);
  if(kind==='elite'){s.encounterMeta.pending={kind:'elite',enemy:e.id};if(!G.encounterAccept(s))throw Error('elite '+lv)}
  else if(!G.start(s,e.id))throw Error('start '+lv);
- let t=0,dmg=0,cost=0;const pots=s.potions,bag=s.owned.length;
+ let t=0,dmg=0,cost=0,consumed=0;const pots=s.potions,bag=s.owned.length;
  while(s.fight&&t<180){
   let hp=s.hp,mp=s.mp;
-  if(s.hp<.35*ini.hp&&s.potions)G.potion(s);
+  if(s.hp<.35*ini.hp&&s.potions){const p=s.potions;G.potion(s);consumed+=p-s.potions;}
   if(!s.fight.casting){for(const k of ini.skills.slice().reverse())if(G.cast(s,k,rng))break;}
   if(s.fight&&s.activePet)G.petCast(s,rng);
   if(s.fight)G.tick(s,rng,.25);t+=.25;
   dmg+=Math.max(0,hp-s.hp);cost+=Math.max(0,mp-s.mp);
   if(!Number.isFinite(s.hp+s.mp))throw Error('invalid resources');
  }
- const row={...ini,win:s.kills>0,timeout:!!s.fight,t,netLoss:Math.round(dmg),mpUsed:Math.round(cost),potions:pots-s.potions,gold:s.gold,xp:G.rewardReport(s)?.last?.values?.xp??s.xp,items:s.owned.length-bag};
+ const meter=G.battleReport(s).last;
+ const row={...ini,incoming:meter?.received??null,healed:meter?.healed??null,win:s.kills>0,timeout:!!s.fight,t,netLoss:Math.round(dmg),mpUsed:Math.round(cost),potions:consumed,gold:s.gold,xp:G.rewardReport(s)?.last?.values?.xp??s.xp,items:s.owned.length-bag};
  return {row,save};
 }
 module.exports=scenario;
