@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "width": 192,
+  "height": 208,
+  "frames": 12,
+  "files": [
+    {
+      "path": "assets/auras/light-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 3851,
+      "sha256": "d28370a953faccf5fef177bc5a3fe091a83649de880c5732863548b24711d533"
+    },
+    {
+      "path": "assets/auras/light.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 209100,
+      "sha256": "6b7735a7a9b0cb9435578171083a3ebaf3599fbc286b33fa8d475940933535c8"
+    },
+    {
+      "path": "assets/auras/nature-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 5412,
+      "sha256": "7082323cb7fc81470d6c4f1322294acc4955e3ee2ecd3ae27999381908b2a966"
+    },
+    {
+      "path": "assets/auras/nature.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 311792,
+      "sha256": "e88e5186d709b2b9d00711ea8c8c90969034a7c0a0c2b96a51ae1e9bdc761ded"
+    },
+    {
+      "path": "assets/auras/frost-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 4975,
+      "sha256": "085c5b554c6185fa647d0154e9cf105889eb627a56ca478ac59bbb224c4f4154"
+    },
+    {
+      "path": "assets/auras/frost.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 316784,
+      "sha256": "e7fb037b7f04f8d275868aa1d5a7c492f01fd0f2ad9c818cf70b9dd8079a2ced"
+    },
+    {
+      "path": "assets/auras/blood-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 7323,
+      "sha256": "62d24b0d91641a98636e5e6d47bcb18f2c57ba0c4a50dd67f1520357e9832491"
+    },
+    {
+      "path": "assets/auras/blood.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 429634,
+      "sha256": "2f5982c90d10309f216cb75ec8ac2d52cdef39734b6e2fbf80efbb9641cf0d9f"
+    },
+    {
+      "path": "assets/auras/storm-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 4619,
+      "sha256": "994d7f5fa7fb8999a712037b871d513cf0426c585b947c148d46270d5833e52b"
+    },
+    {
+      "path": "assets/auras/storm.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 265699,
+      "sha256": "ab8f6c20da5bf808d94999669a73126f8289992ccc92d972c83b5070f98e15c8"
+    },
+    {
+      "path": "assets/auras/souls-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 8711,
+      "sha256": "d2c1abe1082ff8449c7bb0372b75a69e6f38a40036743c9763fe975954cbffb6"
+    },
+    {
+      "path": "assets/auras/souls.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 524638,
+      "sha256": "73dacb93b0a486986d066b9e180e92d948805c32e56534e88e0bece5382ffdc8"
+    },
+    {
+      "path": "assets/auras/fire-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 6304,
+      "sha256": "a7bc6f2386a619959db093ae630bed46e1e4b94cdbe0204bfa9f8c55238329bc"
+    },
+    {
+      "path": "assets/auras/fire.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 385707,
+      "sha256": "c5fa797e91789a5300254064c399d273958349041eb1038bcc7fc703d7545c22"
+    },
+    {
+      "path": "assets/auras/abyss-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 7394,
+      "sha256": "712c607c515748be608c15b03ffd3466ce5207f73bbe6917ab3ace474e1aee6e"
+    },
+    {
+      "path": "assets/auras/abyss.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 437827,
+      "sha256": "c550daa4eebb0959905daa13d84fadacec175f5630a995e16fb2cd8a1d9fc993"
+    },
+    {
+      "path": "assets/auras/death-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 9043,
+      "sha256": "de240ceee17ffa4052d8feff358f07876387f94160a5c3bd06eacb84ceeeecad"
+    },
+    {
+      "path": "assets/auras/death.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 554545,
+      "sha256": "4d13fff2e7a19fdd0c320cc34b614ded5d61e432742aae756719382c03976981"
+    },
+    {
+      "path": "assets/auras/dragon-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 10584,
+      "sha256": "34e769d0ee8558cab6e8ed9dba47c31c3f764a7552d0aad121bb943619522bc6"
+    },
+    {
+      "path": "assets/auras/dragon.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 668562,
+      "sha256": "8b658cc867be1f4bd16c1222c60d9d8582945d5057dabfa9f9252050a184bdbf"
+    },
+    {
+      "path": "assets/auras/astral-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 9835,
+      "sha256": "9d666ce660d007fb78423c04a1afdfd3898a4a6787b9cd050765bb05bb6cff04"
+    },
+    {
+      "path": "assets/auras/astral.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 588500,
+      "sha256": "01f470af239f869f46ec85813054af845f904b34f185a6e1f98e4fcae53288d2"
+    },
+    {
+      "path": "assets/auras/fracture-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 13191,
+      "sha256": "2d6b950feb9f07a3b8926da6613cafe565e25e613827117336c644dd3a1dbbad"
+    },
+    {
+      "path": "assets/auras/fracture.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 773192,
+      "sha256": "4f58e435090488b079a86a1a3eaf5d9494285f413377dc99fd581963e3c727e6"
+    },
+    {
+      "path": "assets/auras/arena1-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 2955,
+      "sha256": "f74f3511e3e1c348324a8738f48a1a7f6c07950d3684fd47304c54e30d0c645b"
+    },
+    {
+      "path": "assets/auras/arena1.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 160278,
+      "sha256": "cfc7dfa2e8c2353a14e8036f3cf46cb014fa8efde8ba7f536bf53616a73cc113"
+    },
+    {
+      "path": "assets/auras/arena2-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 5088,
+      "sha256": "f71539e88ce9f3567405f0ee6aa09e7e4baeef22e3a83f9ad8f05abf4d4facec"
+    },
+    {
+      "path": "assets/auras/arena2.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 307627,
+      "sha256": "dc0c9c9259598dc57222f599d52d181397bd3b6c4f6d0319ed26f31379ffb5d7"
+    },
+    {
+      "path": "assets/auras/arena3-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 4252,
+      "sha256": "622acbcf3b7fe7a300ca1bd40502946007027e84ad8f1d2d027648b9c5ef750b"
+    },
+    {
+      "path": "assets/auras/arena3.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 232767,
+      "sha256": "9ba8749cef9f6b2a1cea10fb9576934bb9a771b244fef2f7cd55c103d8531936"
+    },
+    {
+      "path": "assets/auras/arena4-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 4918,
+      "sha256": "08fef674b8db4c6375859e6937e669cc8ce72fd4748c42627f1d06e7dc8d0fd8"
+    },
+    {
+      "path": "assets/auras/arena4.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 269389,
+      "sha256": "0e6e5f99c5cc7b9b9db8cb7ab271c843702c3faf9a3dc36ed32d20f569344b85"
+    },
+    {
+      "path": "assets/auras/arena5-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 9031,
+      "sha256": "d5e1b5f1b95b1dc38ce859deb002bd06f58f058cc7c6c0e992308e22e61bb050"
+    },
+    {
+      "path": "assets/auras/arena5.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 549939,
+      "sha256": "6649e16a93aa55559d06639488707b5e19d70e80a5c9bb8db2cd049e7dafdc21"
+    },
+    {
+      "path": "assets/auras/arena6-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 5279,
+      "sha256": "24b81e2efb5b5fb35559c299d61e480a194d917e311ffd8908c128ec91320972"
+    },
+    {
+      "path": "assets/auras/arena6.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 320546,
+      "sha256": "57adb05cada81601f3100e29610bbf72162409db9cf32ac48f94f47210cf3651"
+    },
+    {
+      "path": "assets/auras/arena7-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 6843,
+      "sha256": "c04fff523e98b7884381f1e66022fbb9b399570bfd0333d4e3b07a9e3d94de2b"
+    },
+    {
+      "path": "assets/auras/arena7.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 438832,
+      "sha256": "d6cd08bd970d2ce0f3ef92e03453d186b9f8c5efc744314037f4165baaee3e48"
+    },
+    {
+      "path": "assets/auras/arena8-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 9385,
+      "sha256": "4f9c4c14cec0f2ab6eeb7237fdfe1cceda727c480406c8d21946043c68cfce31"
+    },
+    {
+      "path": "assets/auras/arena8.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 582501,
+      "sha256": "b7cf6150c8d0af2c51c3425a8579b28cb4a1baf7f3cac5e159f194dda659f39c"
+    },
+    {
+      "path": "assets/auras/arena9-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 6751,
+      "sha256": "c9dd598af3d52feee281435cca12eb5d71194c25b6d29edfbbf0c0b6340d2669"
+    },
+    {
+      "path": "assets/auras/arena9.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 406661,
+      "sha256": "60126cdbe0d3a7073639b419f61ee7e040cd231fc2423125678f9e11b29efe90"
+    },
+    {
+      "path": "assets/auras/arena10-icon.png",
+      "width": 72,
+      "height": 78,
+      "bytes": 9889,
+      "sha256": "2bf2c3fc95122cf20243b30894a8a9a1d86c36ed53bff10e50cbdde549739126"
+    },
+    {
+      "path": "assets/auras/arena10.png",
+      "width": 2304,
+      "height": 208,
+      "bytes": 652509,
+      "sha256": "f5a8c329a72cba21370bb4b1130ba31cd548d2563e558d83f8f01ee05544b2f3"
+    }
+  ]
+}
