@@ -1,0 +1,70 @@
+name: V0.35 theme targeted
+on:
+  push:
+    branches: [dev/v035-theme-variants]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v035-theme-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: node qa/theme-v035.cjs
+      - run: npm run check
+      - name: Confirm unchanged game rules
+        run: |
+          git diff --check 14daa276fcc4e2289edae9f199d6aed1e82822ae
+          git diff --exit-code 14daa276fcc4e2289edae9f199d6aed1e82822ae HEAD -- src/core src/data src/items src/combat src/save src/loot src/crafting src/characters src/pets src/skills
+          node -e "const fs=require('fs'),cp=require('child_process'),f='summoners-v010c-demo.html';require('assert').strictEqual(fs.readFileSync(f,'utf8').split('<script>')[1],cp.execFileSync('git',['show','14daa276fcc4e2289edae9f199d6aed1e82822ae:'+f],{encoding:'utf8',maxBuffer:4000000}).split('<script>')[1])"
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+      - name: Prepare browser
+        run: |
+          engine=${{ matrix.engine }}
+          if [ "${{ steps.browser.outputs.cache-hit }}" = true ] && node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            echo "Validated cached $engine"
+          else
+            if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
+          fi
+      - run: node qa/theme-v035-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v035-themes-${{ matrix.engine }}
+          path: qa-output/theme-v035/
+          retention-days: 14
