@@ -38,7 +38,10 @@ for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
 // The read-only portal recognizes a numeric release and a separate subtitle.
 const launcher=fs.readFileSync('index.html','utf8');
-assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.32','Эпоха артефактов']);
+assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.33','Воплощение стихии']);
 const page=fs.readFileSync(GAME,'utf8');
-assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,WorldChat,WorldEconomy,'));
-assert(launcher.includes('V0.32 RC1')&&page.includes('V0.32 RC1'));
+assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,Aura,WorldChat,WorldEconomy,'));
+assert(launcher.includes('V0.33 RC1')&&page.includes('V0.33 RC1'));
+assert.equal(keys(G.Aura.catalog).length,22);
+for(const id of keys(G.Aura.catalog)){asset('assets/auras/'+id+'.png');asset('assets/auras/'+id+'-icon.png');}
+asset('assets/auras/manifest.json');

@@ -47,7 +47,7 @@ async function exercise(b,l,width){
    styleAudit.push({id,buttons,painted,technical,unexpected});
    if(unexpected.length)problems.push([id,'unexpected painted utility/item',unexpected]);
   }
-  for(const k of ['hero','sources','belt','guide','sets','setCatalog','autoskills','worldmap','bestiary','favzones','guild','petbook','petcompare','worldchat','worldstories','worldrelations','worldmarket','worldrank','arena','eventlog','meter','bosssets','petkind/wolf','skill/bolt','trade/buy:potion','monster/rat','quest/'+Object.keys(G.quests)[0],'dungeon/'+Object.keys(G.dungeons)[0],'bosscard/'+Object.keys(G.bossCards)[0],'pet/'+s.activePet,...Object.keys(INFO_HELP).map(i=>'help/'+i)]){
+  for(const k of ['hero','sources','belt','guide','sets','setCatalog','autoskills','worldmap','bestiary','favzones','guild','petbook','petcompare','worldchat','worldstories','worldrelations','worldmarket','worldrank','arena','aura/field','aura/arena','aura/chests','eventlog','meter','bosssets','petkind/wolf','skill/bolt','trade/buy:potion','monster/rat','quest/'+Object.keys(G.quests)[0],'dungeon/'+Object.keys(G.dungeons)[0],'bosscard/'+Object.keys(G.bossCards)[0],'pet/'+s.activePet,...Object.keys(INFO_HELP).map(i=>'help/'+i)]){
    act('infoOpen:'+k);
    if(!app.querySelector('#info-title')||!nav.inert)throw Error('Missing '+k);
    inspect(k);counts.dialogs++;act('infoClose');
@@ -90,10 +90,10 @@ async function exercise(b,l,width){
   const navSkin=()=>[...nav.querySelectorAll('button')].map(b=>{const c=getComputedStyle(b);return [c.backgroundImage,c.backgroundPosition,c.backgroundSize,c.minHeight]});
   const normal=navSkin();document.body.classList.add('battle-stable');const combat=navSkin();document.body.classList.remove('battle-stable');
   const slots=[...app.querySelectorAll('.inv-equipped .echo-gear-icon')];
-  return {same:JSON.stringify(normal)===JSON.stringify(combat),painted:normal.every(x=>x[0].includes('buttons.webp')),slots:slots.map(b=>({label:b.getAttribute('aria-label'),act:b.dataset.act,w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height,art:!!b.querySelector('.art,.echo-art')}))};
+  return {same:JSON.stringify(normal)===JSON.stringify(combat),painted:normal.every(x=>x[0].includes('buttons.webp')),slots:slots.map(b=>({label:b.getAttribute('aria-label'),act:b.dataset.act,w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height,art:!!b.querySelector('.art,.echo-art,.aura-icon')}))};
  });
  assert(chrome.same&&chrome.painted,'navigation skin differs in combat');
- assert.equal(chrome.slots.length,3);assert(chrome.slots.every(x=>x.label&&x.act&&x.w>=44&&x.h>=44&&x.art),'compact accessible echo slots');
+ assert.equal(chrome.slots.length,4);assert.equal(chrome.slots.filter(x=>x.act==='infoOpen:aura/field').length,1);assert.equal(new Set(chrome.slots.map(x=>x.act)).size,4);assert(chrome.slots.every(x=>x.label&&x.act&&x.w>=44&&x.h>=44&&x.art),'compact accessible echo slots');
  await shot('obsidian-equipment');
  const skin=async selector=>p.evaluate(sel=>[...app.querySelectorAll(sel)].map(b=>({painted:getComputedStyle(b).backgroundImage.includes('buttons.webp'),act:b.dataset.act})),selector);
  const noPaint=async selector=>{const list=await skin(selector);assert(list.length>0,selector+' missing');assert(list.every(x=>!x.painted),JSON.stringify({selector,list}));};
