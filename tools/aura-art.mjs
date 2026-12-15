@@ -39,34 +39,64 @@ function surface(w,h){
 function render(id,frame){
  const [kind,palette,hot,intensity,seed]=recipes[id],col=rgb(palette),core=rgb(hot),p=frame/N*TAU,r=random(seed),s=surface(W,H),L=(pts,w,o=1)=>s.line(pts,col,core,w,o,seed);
  const fx=(x)=>x*W,fy=(y)=>y*H;
- // Continuous turbulent ribbons. Low-opacity halo only follows the visible filament, never a full-screen haze.
+ // Turbulent, opaque-core plumes: individually shaped tongues, torn edges,
+ // two-scale detail and fire-like color gradients. All pixels are baked offline.
+ const organic=['flame','embers','ribbon','rift','dragon','specter','skull','legend','astral','nature'].includes(kind);
+ const tongues=[];
+ for(const side of [-1,1])for(let i=0;i<5;i++){
+  const q=hash(i,side,seed),j=hash(i,side,seed+17),k=hash(i,side,seed+29);
+  tongues.push({side,root:.12+.20*q,height:(kind==='embers'?.26:kind==='metal'?.38:.48+.28*j),width:.04+.045*k,phase:i*2.7+side*.9});
+ }
  for(let y=4;y<H-4;y++)for(let x=3;x<W-3;x++){
-  const u=x/W,v=y/H,edge=smooth(0,.045,u)*smooth(0,.045,1-u)*smooth(0,.04,v)*smooth(0,.035,1-v);
-  const a=fbm(u*7+Math.sin(p)*.55,v*8+Math.cos(p)*.65,seed),b=fbm(u*12+Math.cos(p)*.8,v*5+Math.sin(p)*.8,seed+21);
-  const rise=kind==='embers'||kind==='metal'?.54:kind==='flame'||kind==='dragon'?.13:.10;
-  const bottom=smooth(.03,.16,1-v),height=smooth(rise,rise+.23,v)*bottom;
-  const band=.30+.07*Math.sin(v*9+p*.5+seed)+.04*Math.sin(v*21+Math.sin(p)*2);
-  const side=Math.abs(Math.abs(u-.5)-band),w=.035+.018*a;
-  let filament=Math.exp(-(((side+(a-.5)*.11)/w)**2))*smooth(.39,.75,b);
-  if(['rays','ice','storm','blade','crown','crack','rune','metal'].includes(kind))filament*=.34;
-  if(kind==='astral'||kind==='legend')filament*=.72;
-  if(kind==='flame'||kind==='dragon')filament*=1.24;
-  const alpha=clamp(filament*height*edge*intensity*.78);
-  if(alpha>.025)s.put(x,y,mix(col,core,smooth(.52,.92,b)*.88),alpha);
+  const u=x/W,v=y/H,edge=smooth(0,.045,u)*smooth(0,.045,1-u)*smooth(0,.03,v)*smooth(0,.025,1-v);
+  const a=fbm(u*8+Math.sin(p)*.65,v*7+Math.cos(p)*.65,seed),b=fbm(u*19+Math.cos(p)*.8,v*12+Math.sin(p)*.8,seed+21);
+  const detail=fbm(u*32+.6*Math.sin(p),v*26+.9*Math.cos(p),seed+103);
+  let energy=0;
+  if(organic){
+   for(const q of tongues){
+    const t=(.97-v)/q.height;if(t<0||t>=1)continue;
+    const sway=.065*Math.sin(t*7+q.phase+p)+.035*Math.sin(t*17-q.phase+Math.sin(p)*1.3);
+    const center=.5+q.side*(q.root+.055*t+sway*t);
+    const width=q.width*(1-t)**.68*(.72+.38*a);
+    const dist=Math.abs(u-center+(a-.5)*.045)/Math.max(.003,width);
+    const shape=1-smooth(.22,1.3,dist+(detail-.5)*.5);
+    const cuts=smooth(.27,.75,b+(.53-detail)*.24);
+    const tip=smooth(0,.08,t)*smooth(0,.17,1-t);
+    energy=Math.max(energy,shape*cuts*tip*(.65+.65*detail));
+   }
+  }else{
+   const band=.30+.055*Math.sin(v*9+Math.sin(p)*.7+seed)+.035*Math.sin(v*21+Math.sin(p)*2);
+   energy=Math.exp(-(((Math.abs(Math.abs(u-.5)-band)+(a-.5)*.08)/(.025+.018*a))**2))*smooth(.43,.82,b)*smooth(.18,.42,v)*smooth(.03,.16,1-v)*.55;
+  }
+  // An astral arc is a broken cloud of stars rather than a thin graphic ring.
+  if(kind==='astral'||kind==='legend'||kind==='rune'||kind==='crown'){
+   const dx=(u-.5)*1.03,dy=(v-.52)*1.24,ang=Math.atan2(dy,dx),rad=Math.hypot(dx,dy);
+   const target=.32+.027*Math.sin(ang*3+p)+.016*Math.sin(ang*7-p),width=.028+.025*a;
+   const arc=Math.exp(-(((rad-target+(detail-.5)*.024)/width)**2))*smooth(.23,.72,b)*smooth(-.8,.65,Math.cos(ang*2+p));
+   energy=Math.max(energy,arc*(kind==='astral'?.97:.68));
+  }
+  const opacity=clamp(energy*edge*intensity*1.35);
+  if(opacity>.025){
+   const heat=smooth(.23,.80,energy*.88+detail*.20);
+   const warm=kind==='flame'||kind==='dragon'||kind==='embers'||kind==='legend';
+   const mid=warm?mix(col,[255,133,33],.60):mix(col,core,.33);
+   const rgbv=mix(mix(col,mid,smooth(.10,.52,energy)),core,heat*.94);
+   s.put(x,y,rgbv,opacity);
+  }
  }
  // Distinct compositions, shaped using textured raster strokes and actual alpha pixels.
  const wave=(side,i,span,amp=1)=>Array.from({length:42},(_,j)=>{const t=j/41,v=.93-t*span,ang=t*9+i*1.6+p;return [fx(.5+side*(.10+.26*t+.075*Math.sin(ang)*amp+.027*Math.sin(t*23-p+i))),fy(v)]});
  const span=kind==='embers'?.40:kind==='metal'?.55:.72;
- if(['flame','ribbon','rift','dragon','specter','skull','embers'].includes(kind)){
-  for(const side of [-1,1])for(let i=0;i<(kind==='embers'?3:7);i++){
+ if(['ribbon','rift','specter','skull'].includes(kind)){
+  for(const side of [-1,1])for(let i=0;i<3;i++){
    const h=span*(.55+.45*r()),pts=wave(side,i,h,kind==='ribbon'?1.5:1);
-   L(pts,(.8+r()*1.5)*intensity,kind==='specter'||kind==='skull'?.66:.83);
+   L(pts,(.75+r()*1.8)*intensity,kind==='specter'||kind==='skull'?.32:.42);
   }
  }
  if(['rays','legend','rune','metal'].includes(kind)){
-  for(let i=0;i<(kind==='legend'?20:12);i++){
+  for(let i=0;i<(kind==='legend'?10:10);i++){
    let t=i/11,side=i%2?1:-1,x=.5+side*(.16+.23*r()),y=.15+.66*r(),a=.56+.35*Math.sin(p+i);
-   L([[fx(.5+side*.07),fy(.96)],[fx(x+.025*Math.sin(p+i)),fy(y)]],.65+intensity*r(),a);
+   L([[fx(.5+side*.07),fy(.96)],[fx(x+.025*Math.sin(p+i)),fy(y)]],.9+intensity*r(),a*.55);
   }
  }
  if(['storm','crack'].includes(kind)){
@@ -88,15 +118,15 @@ function render(id,frame){
   }
  }
  if(kind==='dragon'){
-  const side=1,pts=Array.from({length:62},(_,j)=>{const t=j/61;return [fx(.5+Math.sin(t*TAU*1.15-.9+p*.15)*(.18+.19*t)),fy(.92-.77*t)]});L(pts,4.2,.82);L(pts,1.2,.96);
+  const side=1,pts=Array.from({length:62},(_,j)=>{const t=j/61;return [fx(.5+Math.sin(t*TAU*1.15-.9+Math.sin(p)*.22)*(.18+.19*t)),fy(.92-.77*t)]});L(pts,6.8,.62);L(pts,2.4,.72);
   const [x,y]=pts.at(-1),tip=[x+20,y+3];s.facet([[x-8,y+7],[x-11,y-13],[x+2,y-6],[x+10,y-9],tip,[x+11,y+10],[x,y+13]],mix(col,core,.48),seed);L([[x-11,y-13],[x+2,y-6],[x+10,y-9],tip],1.2,.92);s.blob(x+7,y-1,2.1,1.8,[255,255,225],.99);
   for(let j=13;j<51;j+=5){const [x,y]=pts[j];L([[x,y],[x+(j%2?1:-1)*10,y-10],[x+(j%2?1:-1)*6,y+3]],1,.65)}
  }
  if(['astral','legend','rune','crown'].includes(kind)){
-  const loops=kind==='astral'?3:kind==='legend'?4:2;
-  for(let k=0;k<loops;k++){const pts=Array.from({length:75},(_,i)=>{const a=i/74*TAU*.86+p*.16+k*2.1,x=Math.cos(a)*(.34-.035*k),y=Math.sin(a)*(.32-.045*k);return [fx(.5+x+y*.27*Math.sin(k+1)),fy(.51+y+x*.26*Math.cos(k+1))]});L(pts,.7+intensity*.54,.64+.15*Math.sin(p+k));}
-  if(kind==='crown'||kind==='legend'){for(let i=0;i<7;i++){const x=fx(.18+i*.105),y=fy(.21+.08*Math.abs(i-3)/3),h=10+12*(1-Math.abs(i-3)/3);L([[x-5,y+7],[x,y-h],[x+5,y+7]],1.2,.9);s.blob(x,y-h,3,3,core,.82);}}
-  if(kind==='rune'){for(let i=0;i<9;i++){const a=i/9*TAU+p*.12,x=fx(.5+.32*Math.cos(a)),y=fy(.51+.31*Math.sin(a));L([[x-4,y+4],[x,y-5],[x+4,y+4],[x-3,y],[x+3,y]],.7,.73);}}
+  const loops=kind==='astral'?0:kind==='legend'?0:1;
+  for(let k=0;k<loops;k++){const pts=Array.from({length:75},(_,i)=>{const a=i/74*TAU*.86+Math.sin(p)*.23+k*2.1,x=Math.cos(a)*(.34-.035*k),y=Math.sin(a)*(.32-.045*k);return [fx(.5+x+y*.27*Math.sin(k+1)),fy(.51+y+x*.26*Math.cos(k+1))]});L(pts,.7+intensity*.54,.64+.15*Math.sin(p+k));}
+  if(kind==='crown'||kind==='legend'){for(let i=0;i<7;i++){const x=fx(.18+i*.105),y=fy(.21+.08*Math.abs(i-3)/3),h=10+12*(1-Math.abs(i-3)/3);L([[x,y+8],[x,y-h]],1.7,.67);s.blob(x,y-h,3.8,5.2,core,.84);}}
+  if(kind==='rune'){for(let i=0;i<9;i++){const a=i/9*TAU+Math.sin(p)*.17,x=fx(.5+.32*Math.cos(a)),y=fy(.51+.31*Math.sin(a));L([[x-4,y+4],[x,y-5],[x+4,y+4],[x-3,y],[x+3,y]],.7,.73);}}
  }
  // Spark trajectories use periodic positions and fade at the wrap. Count and brightness track rarity.
  const n=kind==='embers'?22:Math.round(36+intensity*31);
