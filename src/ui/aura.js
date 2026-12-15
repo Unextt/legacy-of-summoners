@@ -1,7 +1,10 @@
 // V0.33 — collection UI and independent baked raster animation layer.
 const auraReveals=new WeakMap(),auraPreviews=new WeakMap();
 function auraIcon(id,cls=''){if(!Object.hasOwn(G.Aura.catalog,id))return '';return '<img class="aura-icon '+cls+'" src="assets/auras/'+id+'-icon.png" alt="" decoding="async" loading="lazy" draggable="false">';}
-function auraLayer(id){if(!Object.hasOwn(G.Aura.catalog,id))return '';return '<span class="elemental-aura" data-elemental-aura="'+id+'" style="--elemental-sheet:url(assets/auras/'+id+'.png)" aria-hidden="true"></span>';}
+// Visual intensity is independent of the economic bonus and combat stats.
+const auraTierStrength=Object.freeze([.63,.70,.78,.88,.95,1]);
+function auraStrength(m){return m.source==='arena'?(.50+(m.rank-1)*.50/9):auraTierStrength[m.tier];}
+function auraLayer(id){if(!Object.hasOwn(G.Aura.catalog,id))return '';const m=G.Aura.catalog[id];return '<span class="elemental-aura" data-elemental-aura="'+id+'" data-elemental-tier="'+m.tier+'" style="--elemental-sheet:url(assets/auras/'+id+'.png);--elemental-strength:'+auraStrength(m).toFixed(4)+'" aria-hidden="true"></span>';}
 function auraPreview(m){if(!m)return '';return '<div class="aura-preview" aria-label="Предпросмотр: '+esc(m.name)+'"><div class="aura-preview-portrait aura-render">'+auraLayer(m.id)+'<img src="'+sceneHeroPath()+'" alt="" decoding="async" draggable="false"></div><b>'+esc(m.name)+'</b><small>'+G.Aura.rarity[m.tier]+'</small></div>';}
 
 function uniqueMark(){return '<span class="unique-emblem" aria-hidden="true">✥</span>';}

@@ -30,7 +30,8 @@ fs.mkdirSync(out,{recursive:true});
     const hero=app.querySelector('.ui21-hero-aura'),fx=hero.querySelector('.elemental-aura'),style=getComputedStyle(fx),sheet=new Image();sheet.src='assets/auras/fire.png';await sheet.decode();
     if(sheet.naturalWidth!==2304||sheet.naturalHeight!==208||style.animationName!=='elemental-aura-frames')throw Error('bitmap animation');
     if(!hero.hasAttribute('data-weapon-aura')||getComputedStyle(hero.querySelector('img')).zIndex!=='1')throw Error('layering');
-    const h=hero.getBoundingClientRect(),a=fx.getBoundingClientRect();if(h.bottom-a.bottom<h.height*.21||a.height>h.height*.80||a.width<h.width*.95)throw Error('Aura must be raised and widened in inventory');
+    const h=hero.getBoundingClientRect(),a=fx.getBoundingClientRect();if(h.bottom-a.bottom<h.height*.16||Math.abs(a.height/h.height-.90)>.02||Math.abs(a.width/a.height-192/208)>.015)throw Error('Aura aspect ratio / elevation in inventory');
+    if(Math.abs(Number(style.opacity)-.88)>.001||style.filter!=='none')throw Error('Fire intensity must be softened');
     if(app.querySelectorAll('.echo-entry .echo-gear-icon').length!==4||document.documentElement.scrollWidth>innerWidth)throw Error('inventory layout');
     render();if(fx!==app.querySelector('.ui21-hero-aura .elemental-aura'))throw Error('repaint reset');
     return {image:[sheet.naturalWidth,sheet.naturalHeight],animation:style.animationName};
@@ -42,22 +43,37 @@ fs.mkdirSync(out,{recursive:true});
    const geometry=await p.evaluate(async()=>{
     const parent=app.querySelector('.aura-preview-portrait'),img=parent.querySelector('img');await img.decode();
     const p=parent.getBoundingClientRect(),r=img.getBoundingClientRect(),fx=parent.querySelector('.elemental-aura').getBoundingClientRect();
-    return {image:r.height,box:p.height,delta:Math.abs(r.top-p.top)+Math.abs(r.bottom-p.bottom),fit:getComputedStyle(img).objectFit,fx:fx.width,clearance:(p.bottom-fx.bottom)/p.height,relativeHeight:fx.height/p.height,overflow:document.documentElement.scrollWidth>innerWidth};
+    return {image:r.height,box:p.height,delta:Math.abs(r.top-p.top)+Math.abs(r.bottom-p.bottom),fit:getComputedStyle(img).objectFit,fx:fx.width,ratio:fx.width/fx.height,clearance:(p.bottom-fx.bottom)/p.height,relativeHeight:fx.height/p.height,overflow:document.documentElement.scrollWidth>innerWidth};
    });
-   assert(geometry.delta<=2&&geometry.fit==='contain'&&geometry.fx>=140&&geometry.clearance>=.21&&geometry.relativeHeight<=.80&&!geometry.overflow,JSON.stringify(geometry));
+   assert(geometry.delta<=2&&geometry.fit==='contain'&&geometry.fx>=140&&Math.abs(geometry.ratio-192/208)<.015&&geometry.clearance>=.16&&Math.abs(geometry.relativeHeight-.90)<.02&&!geometry.overflow,JSON.stringify(geometry));
    if(width===393)await p.locator('.aura-preview').screenshot({path:out+'/preview-astral.png'});
-   if(width===393)for(const id of ['fire','frost','dragon','death','souls','nature','fracture','light']){
+   if(width===393)for(const id of ['fire','frost','dragon','death','souls','nature','fracture','light','blood','storm','abyss']){
     await p.locator('[data-act="auraPreview:'+id+'"]').tap();
     assert(await p.evaluate(id=>!!app.querySelector('.aura-preview [data-elemental-aura="'+id+'"]')&&s.aura.worn==='fire',id));
     await p.locator('.aura-preview').screenshot({path:out+'/preview-'+id+'.png'});
    }
+   const strength=await p.evaluate(()=>{
+    const rows=Object.values(G.Aura.catalog).map(m=>({id:m.id,tier:m.tier,rank:m.rank,source:m.source,value:auraStrength(m)}));
+    const field=rows.filter(m=>m.source==='chest');
+    const tiers=Array.from({length:6},(_,i)=>field.filter(m=>m.tier===i).map(m=>m.value));
+    if(tiers.some((a,i)=>a.length!==2||a[0]!==a[1]||i>0&&a[0]<=tiers[i-1][0]))throw Error('Non-monotonic tier strengths');
+    const arena=rows.filter(m=>m.source==='arena').sort((a,b)=>a.rank-b.rank);
+    if(arena.some((m,i)=>i>0&&m.value<=arena[i-1].value))throw Error('Non-monotonic arena strengths');
+    return {tiers:tiers.map(a=>a[0]),arena:arena.map(m=>m.value)};
+   });
+   assert.equal(strength.tiers[3],.88);
    await p.locator('[data-act="auraMode:arena"]').tap();
    await p.locator('[data-act="auraPreview:arena10"]').tap();
    assert(await p.evaluate(()=>!!app.querySelector('.aura-preview [data-elemental-aura="arena10"]')&&s.aura.worn==='fire'));
    await p.emulateMedia({reducedMotion:'reduce'});
    assert(await p.evaluate(()=>getComputedStyle(app.querySelector('.aura-preview .elemental-aura')).animationName==='none'));
    await p.emulateMedia({reducedMotion:'no-preference'});
-   if(width===393)await p.locator('.aura-preview').screenshot({path:out+'/preview-arena10.png'});
+   if(width===393){
+    for(const id of ['arena1','arena3','arena5','arena7','arena9','arena10']){
+     await p.locator('[data-act="auraPreview:'+id+'"]').tap();
+     await p.locator('.aura-preview').screenshot({path:out+'/preview-'+id+'.png'});
+    }
+   }
    await p.locator('.info-close').tap();
    await p.evaluate(()=>{tab='hunt';render();act('infoOpen:arena')});
    const duel=p.locator('[data-act^="arenaPlay:"]:not([disabled])').first();
@@ -69,7 +85,7 @@ fs.mkdirSync(out,{recursive:true});
    await p.locator('.info-close').tap();
    await p.evaluate(()=>{tab='hunt';if(!G.start(s,'eternalking'))throw Error('fixture boss');render()});
    assert(await p.evaluate(()=>!!app.querySelector('.battle-hero [data-elemental-aura="fire"]')&&!app.querySelector('.battle-enemy [data-elemental-aura]')&&document.documentElement.scrollWidth<=innerWidth));
-   assert(await p.evaluate(()=>{const h=app.querySelector('.battle-hero .battle-portrait'),a=h.querySelector('.elemental-aura'),r=h.getBoundingClientRect(),f=a.getBoundingClientRect();return (r.bottom-f.bottom)/r.height>=.22&&f.height/r.height<=.80}));
+   assert(await p.evaluate(()=>{const h=app.querySelector('.battle-hero .battle-portrait'),a=h.querySelector('.elemental-aura'),r=h.getBoundingClientRect(),f=a.getBoundingClientRect();return (r.bottom-f.bottom)/r.height>=.16&&Math.abs(f.height/r.height-.90)<.02&&Math.abs(f.width/f.height-192/208)<.015}));
    if(width===393)await p.locator('.battle-hero .battle-portrait').screenshot({path:out+'/battle-fire.png'});
    assert.deepEqual(errors,[]);console.log('PASS',engine,width,info);await c.close();
   }
