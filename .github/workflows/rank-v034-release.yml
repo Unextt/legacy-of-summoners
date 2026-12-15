@@ -42,8 +42,10 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "V0.34 RC1: generated rank-aware offline bundle"
-          git push origin HEAD:refs/heads/release/v034-rank-rc1
+          if ! git diff --cached --quiet; then
+            git commit -m "V0.34 RC1: generated rank-aware offline bundle"
+            git push origin HEAD:refs/heads/release/v034-rank-rc1
+          fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -87,6 +89,15 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --prefer-offline --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: v034-rank-offline
+          path: dist
+      - name: Verify packaged game matches qualified checkout
+        run: |
+          cmp dist/summoners-v010c-demo.html summoners-v010c-demo.html
+          cmp dist/sw.js sw.js
+          cmp dist/index.html index.html
       - uses: actions/cache@v4
         id: browser
         with:
