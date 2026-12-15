@@ -1,0 +1,63 @@
+name: FATE.4d isolated base-stat balance comparison
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths: ['.github/workflows/fate4-balance-scan.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        budget: [95, 98, 100]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - name: Evaluate isolated candidate without changing branch or enemies
+        env:
+          BUDGET: ${{ matrix.budget }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          budget=int(os.environ['BUDGET'])
+          assert budget in [95,98,100]
+          p=Path('src/data/catalog.mjs')
+          s=p.read_text()
+          old='Math.round(g[stat]*.95)'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,f'Math.round(g[stat]*{budget}/100)'))
+          PY
+          npm run build
+          npm run check
+      - name: Run existing challenge gate unchanged
+        run: node qa/fate4-challenge.cjs
+      - name: Record metrics even when balance gate rejects candidate
+        if: always()
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs');
+          const file='qa-output/fate4/balance.json';
+          if(!fs.existsSync(file))throw Error('Missing actual battle evidence');
+          const r=JSON.parse(fs.readFileSync(file,'utf8'));
+          console.log('BALANCE',JSON.stringify(r.summary));
+          console.log('RING',JSON.stringify(r.rows.filter(x=>x.id==='fate_hero_ring_08')));
+          const per=r.perItem;
+          console.log('PER ITEM',JSON.stringify(per));
+          console.log('BOTH WIN',JSON.stringify({faster:r.rows.filter(x=>x.ordinary.win&&x.unique.win&&x.unique.seconds<x.ordinary.seconds).length,slower:r.rows.filter(x=>x.ordinary.win&&x.unique.win&&x.unique.seconds>x.ordinary.seconds).length}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate4-budget-${{ matrix.budget }}
+          path: qa-output/fate4/balance.json
