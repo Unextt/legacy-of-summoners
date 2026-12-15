@@ -1,0 +1,122 @@
+name: FATE.3 integrate approved art and validate
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths: ['.github/workflows/fate3-integrate.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fate3-integrate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/dev/v030-v031-fate-companions'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Apply exact approved artwork and guarded source changes
+        run: |
+          python3 - <<'PY'
+          import hashlib, zipfile, re, json, pathlib
+          P=pathlib.Path
+          archive=P('FATE3_assets.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='00ea2ee83434fa61e7944c0819415b83ea71f4b5c1cc7794d0bc6b4c4e5fa122', 'Archive differs from inspected local copy'
+          expected={f'fate_{owner}_{slot}_{i:02}.webp' for owner,slots in [('hero',['weapon','armor','head','feet','ring','belt']),('pet',['weapon','armor','amulet'])] for slot in slots for i in range(1,13)}
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.namelist())==108 and set(z.namelist())==expected and z.testzip() is None
+              for n in sorted(expected):
+                  dest=P('assets/fate/hero' if n.startswith('fate_hero_') else 'assets/fate/companions')/n
+                  data=z.read(n)
+                  assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and len(data)<50000, n
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data)
+          def patch(path,old,new):
+              p=P(path); s=p.read_text()
+              if old not in s:
+                  assert new in s, (path,old)
+                  return
+              assert s.count(old)==1,(path,old,s.count(old))
+              p.write_text(s.replace(old,new,1))
+          patch('src/data/fate-candidate.mjs','Каждый пятый успешный обычный удар героя усилен','Каждый третий успешный обычный удар героя усилен')
+          patch('src/data/fate-candidate.mjs','"effect": "seriesEcho",\n    "pct": 9','"effect": "seriesEcho",\n    "pct": 12')
+          patch('src/combat/fate.mjs','(t.ordinary+1)%5','(t.ordinary+1)%3')
+          # Preserve legacy DEV battle counters 0..4; modulo normalizes on next successful ordinary attack.
+          patch('qa/fate-combat.mjs','for(let i=1;i<=10;i++)ok(F.damagePct({seriesEcho:10},{...ctx,own:true,ordinary:true},f)===(i%5===0?10:0),"series "+i);','for(let i=1;i<=12;i++){ok(F.damagePct({seriesEcho:12},{...ctx,own:true,skill:true},f)===0,"skill does not count");ok(F.damagePct({seriesEcho:12},{...ctx,pet:true,ordinary:true},f)===0,"pet does not count");ok(F.damagePct({seriesEcho:12},{...ctx,own:true,ordinary:true},f)===(i%3===0?12:0),"series "+i);}')
+          patch('r10e-assets.js',"const gear=(G,instance)=>lookup('equipment',G.gearFor(instance)?.fate?.baseModel||G.gearModel(instance));","const gear=(G,instance)=>G.gearFor(instance)?.fate?'assets/fate/hero/'+G.gearModel(instance)+'.webp':lookup('equipment',G.gearModel(instance));")
+          patch('qa/r14-cache.cjs',"'assets/legend/'];","'assets/legend/', 'assets/fate/hero/'];")
+          patch('src/ui/inventory.js','<span class="inv-rank">R${g.rank}</span>','<span class="inv-rank">${g.fate?\'◆ \':\'\'}R${g.rank}</span>')
+          patch('src/ui/inventory.js',"function itemPropertyRows(k){","function itemPropertyRows(k){return fateItemPanel(k)+itemPropertyRowsBase(k);}\nfunction itemPropertyRowsBase(k){")
+          patch('src/ui/inventory.js',"function itemHeroComparison(k){","function itemHeroComparison(k){return itemHeroComparisonBase(k)+fateCompare(k);}\nfunction itemHeroComparisonBase(k){")
+          ui=P('src/ui/inventory.js')
+          if 'function fateItemPanel(k)' not in ui.read_text():
+              with ui.open('a') as f:
+                  f.write("""
+          function fateEffectLabel(g){return G.FateEffects[g.fate.effect]+' · +'+g.fate.pct+'%';}
+          function fateItemPanel(k){
+           const g=G.gearFor(k),a=s.items[k];if(!g?.fate||!a)return '';
+           const f=g.fate,source={elite:'Элитные враги',boss:'Боссы',dungeon:'Подземелья',rift:'Разломы'}[f.source];
+           return '<section class="item-stat-section fate-item-panel"><h3>◆ Уникальный эффект</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(source)+' · ур. '+g.lv+' · фиксированный эффект</small><small>'+ (a.broken?'Не действует: предмет повреждён.':s.lv<g.lv?'Недостаточный уровень.':'Действует при экипировке и выполнении условия. Не усиливается заточкой.')+'</small></section>';
+          }
+          function fateCompare(k){
+           const g=G.gearFor(k);if(!g||G.equipped(s).includes(k))return '';
+           const current=G.gearFor(invEquipped(g.slot));if(!g.fate&&!current?.fate)return '';
+           const label=x=>x?.fate?esc(fateEffectLabel(x)):'Нет уникального эффекта';
+           return '<section class="item-stat-section fate-item-panel"><h3>Сравнение условных эффектов</h3><small>Сейчас: '+label(current)+'</small><small>После замены: '+label(g)+'</small><small>Эти эффекты зависят от боя и не входят в постоянные характеристики.</small></section>';
+          }
+          """)
+          css=P('src/styles/legend.css')
+          if '.fate-item-panel' not in css.read_text():
+              with css.open('a') as f:f.write('\n.fate-item-panel{border:1px solid rgba(202,160,91,.38);border-radius:8px;padding:8px;overflow-wrap:anywhere}.fate-item-panel h3{color:#d8b576}.fate-item-panel b,.fate-item-panel small{display:block;line-height:1.35}.fate-item-panel small{margin-top:4px}\n')
+          P('qa/fate-art.mjs').write_text("""
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {Game as G} from '../src/core/game.mjs';
+          import A from '../r10e-assets.js';
+          const rows=[],seen=new Set();
+          const entries=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTRIES = (.*);/)[1]);
+          const cache=new Set(entries.map(x=>x.path));
+          for(const x of G.FateCatalog){
+           const file='assets/fate/'+(x.owner==='hero'?'hero/':'companions/')+x.id+'.webp';
+           assert(!seen.has(file));seen.add(file);assert(fs.existsSync(file));
+           if(x.owner==='pet'){assert(!G.gear[x.id]);assert(!cache.has(file));continue;}
+           assert.equal(A.gear(G,x.id),file);assert.equal(A.gear(G,x.id+'~2'),file);assert(cache.has(file));
+           const g=G.gear[x.id],base=G.gear[g.fate.baseModel];assert(base);
+           const st=['atk','def','hp'].find(k=>base[k]);assert(st);
+           rows.push({id:x.id,level:x.level,stat:st,base:base[st],unique:g[st],effect:x.effect,pct:x.pct,baseDeficit:base[st]-g[st]});
+          }
+          assert.equal(seen.size,108);assert.equal(rows.length,72);
+          assert.equal(G.gear.fate_hero_ring_08.fate.pct,12);
+          const f=G.FateCombat.blank(), b={seriesEcho:12},c={own:true,ordinary:true,hp:.5,mp:.5,targetHp:.5,elapsed:0};
+          for(let i=1;i<=30;i++)assert.equal(G.FateCombat.damagePct(b,c,f),i%3===0?12:0);
+          const old={...G.FateCombat.blank(),ordinary:4};assert(G.FateCombat.valid({fate:old}));G.FateCombat.damagePct(b,c,old);assert(old.ordinary<=2);
+          fs.writeFileSync('qa/fate-art-evidence.json',JSON.stringify({art:108,hero:72,petDeferred:36,ringOrdinaryRawAveragePct:4,scope:'static comparison of base stats, not total DPS or boss balance',rows},null,2)+'\\n');
+          console.log('FATE.3 art/cache/instance resolver/ring/static usefulness audit PASS');
+          """)
+          PY
+      - run: npm ci --prefer-offline --no-audit
+      - run: npm run build
+      - run: npm run check
+      - run: node qa/fate-candidate.mjs && node qa/fate-integration.mjs && node qa/fate-combat.mjs && node qa/fate-class.mjs && node qa/fate-art.mjs
+      - run: npm run catalog
+      - run: npm test
+      - name: Record acceptance candidate and commit only to DEV
+        run: |
+          cat >> docs/V030_V031_FATE_COMPANIONS.md <<'EOF'
+
+          ## FATE.3 — approved art and effect UI candidate
+          108 approved images imported from verified archive, 72 hero images in offline manifest and 36 companion images staged separately (no pet gear activation). Unique effect descriptions, conditional comparison and compact diamond marker added. Ring of Echoes: +12% every third successful normal attack; existing caps and old DEV battle counters retained. Static comparison of all 72 base stats in qa/fate-art-evidence.json is not full build usefulness/boss balance. No enemy tuning. Physical iPhone and browser visual acceptance remain outstanding.
+          EOF
+          git add assets/fate r10e-assets.js src qa/r14-cache.cjs qa/fate-combat.mjs qa/fate-art.mjs qa/fate-art-evidence.json summoners-v010c-demo.html sw.js docs/V030_V031_FATE_COMPANIONS.md
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "FATE.3: approved unique art, effects UI and ring tuning"
+          git push origin HEAD:refs/heads/dev/v030-v031-fate-companions
