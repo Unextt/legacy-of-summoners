@@ -1,9 +1,9 @@
 const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const loot32=process.argv.includes('--loot32'),legend=loot32||process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=loot32?'V0.30 RC1':obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=loot32?'V0.32 RC1':legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=loot32?1293:legend?898:pulse?895:879;
-const BASE=loot32?'473723223081f0f52ad80058ca565d8a8d0b1c6d':legend?'904c1110d9e531301195b8d48338506151e81a2a':obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
-const engine=process.argv[2]||'chromium',out='qa-output/'+(pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
+const aura33=process.argv.includes('--aura33'),loot32=aura33||process.argv.includes('--loot32'),legend=loot32||process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=aura33?'V0.32 RC1':loot32?'V0.30 RC1':obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=aura33?'V0.33 RC1':loot32?'V0.32 RC1':legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=aura33?1338:loot32?1293:legend?898:pulse?895:879;
+const BASE=aura33?'1b716555276976b24e91b592dddc6c65a771e4df':loot32?'473723223081f0f52ad80058ca565d8a8d0b1c6d':legend?'904c1110d9e531301195b8d48338506151e81a2a':obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+const engine=process.argv[2]||'chromium',out='qa-output/'+(aura33?'aura-v033-upgrade':pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
 function pass(text){console.log('PASS',text);checks.push(text)}
 const watch=p=>p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
@@ -106,6 +106,27 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
   pass('16 clips decoded offline');
  }
  pass('cold offline update, probe rejected, live battle restored');
+ if(aura33){
+  const decoded=await p.evaluate(async()=>{
+   if(!s.aura||s.aura.owned.length||s.aura.worn!==null||s.aura.arenaWorn!==null)throw Error('Legacy aura migration');
+   const paths=Object.keys(G.Aura.catalog).flatMap(id=>['assets/auras/'+id+'.png','assets/auras/'+id+'-icon.png']);
+   for(let i=0;i<paths.length;i+=8)await Promise.all(paths.slice(i,i+8).map(async url=>{
+    const im=new Image();im.src=url;await im.decode();
+    const sheet=!url.endsWith('-icon.png');
+    if(im.naturalWidth!==(sheet?2304:72)||im.naturalHeight!==(sheet?208:78))throw Error(url);
+   }));
+   const manifest=await fetch('assets/auras/manifest.json').then(r=>r.json());
+   if(manifest.files.length!==44)throw Error('Aura asset manifest');
+   s.fight=null;s.run=null;s.auto=false;s.aura.chests=1;
+   const result=G.Aura.open(s.aura,.99999,.99);
+   if(result.id!=='fracture'||!G.Aura.equip(s.aura,result.id)||!save())throw Error('Offline collection transaction');
+   return paths.length;
+  });
+  assert.equal(decoded,44);
+  await p.reload();
+  assert(await p.evaluate(()=>s.aura.worn==='fracture'&&s.aura.owned.includes('fracture')&&s.aura.chests===0&&storeOk));
+  pass('44 aura images decoded offline, legacy migration and collection persisted');
+ }
  if(loot32){
   const decoded=await p.evaluate(async()=>{
    const ids=Object.values(G.gear).filter(g=>g.art32||g.fate);

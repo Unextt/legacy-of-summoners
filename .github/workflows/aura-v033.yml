@@ -1,4 +1,4 @@
-name: Aura V0.33 targeted
+name: Aura V0.33 QA
 on:
   push:
     branches:
@@ -9,12 +9,16 @@ permissions:
 concurrency:
   group: aura-v033-${{ github.ref }}
   cancel-in-progress: true
+env:
+  QA_FULL: ${{ startsWith(github.event.head_commit.message, '[FULL]') && '1' || '0' }}
 jobs:
   integration:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -24,16 +28,34 @@ jobs:
       - run: node qa/aura-v033-integration.mjs
       - run: npm run build
       - run: npm run check
+      - name: Full core regression
+        if: env.QA_FULL == '1'
+        run: |
+          node qa/v028-integrity.cjs
+          node qa/v029-legend.cjs
+          node qa/v029-acceptance.cjs
+          node qa/v0271-inventory.mjs
+          npm run catalog
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: success() && env.QA_FULL == '1'
+        with:
+          name: v033-offline-rc1
+          path: dist/
+          include-hidden-files: true
+          retention-days: 14
 
   visual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -62,8 +84,15 @@ jobs:
             fi
           fi
       - run: node qa/aura-v033-browser.cjs ${{ matrix.engine }}
+      - name: Full mobile regression and upgrade from V0.32
+        if: env.QA_FULL == '1'
+        run: |
+          node qa/v028-touch.cjs ${{ matrix.engine }}
+          node qa/v027-browser.cjs ${{ matrix.engine }}
+          node qa/v029-mobile.cjs ${{ matrix.engine }}
+          node qa/v026-upgrade.cjs ${{ matrix.engine }} --aura33 --isolated-faults
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: aura-v033-${{ matrix.engine }}
-          path: qa-output/aura-v033/
+          path: qa-output/
