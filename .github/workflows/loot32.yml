@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [fast, core]
+        job: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
           case "${{ matrix.job }}" in
             fast) npm run qa:fast -- fast && node qa/loot32.mjs ;;
             core) node qa/loot32-comp.mjs && node qa/fate-art.mjs && node qa/fate-combat.mjs && node qa/fate-integration.mjs && node qa/run.cjs TARGETED core ;;
-            *) QA_BOTH_BROWSERS=1 QA_UPGRADE_BASE=473723223081f0f52ad80058ca565d8a8d0b1c6d node qa/run.cjs TARGETED browser ${{ matrix.job }} ;;
+            *) node qa/loot32-ui.cjs ${{ matrix.job }} ;;
           esac
       - if: always()
         uses: actions/upload-artifact@v4
