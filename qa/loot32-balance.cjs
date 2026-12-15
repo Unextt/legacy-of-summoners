@@ -15,7 +15,7 @@ function validate(s){
  const loaded=G.load(JSON.stringify(s));assert(loaded,'invalid roundtrip '+s.lv+' '+s.spec);
  for(const k of ['items','owned','gold','jp','pets','companions'])assert.equal(JSON.stringify(loaded[k]),JSON.stringify(s[k]),k);
 }
-for(const lv of levels){
+if(!process.argv.includes('--economy-only'))for(const lv of levels){
  const specs=lv<10?['chaos']:lv<50?['chaos','guardian','beast']:Object.keys(G.specs);
  for(const spec of specs){
   for(const kind of ['normal','boss',...(lv>=10&&['chaos','guardian','beast'].includes(spec)?['elite']:[])]){
@@ -30,7 +30,7 @@ for(const lv of levels){
   }
  }
 }
-write(batch+'-combat',main);write(batch+'-controls',saves);write(batch+'-stress',extras);
+if(main.length){write(batch+'-combat',main);write(batch+'-controls',saves);write(batch+'-stress',extras);}
 function kit(lv,i,band){
  const s=make(G,lv,builds[i%builds.length],band,i);
  if(G.Loot32){
@@ -42,22 +42,22 @@ function kit(lv,i,band){
  }
  return s;
 }
-for(const [i,d] of Object.entries(G.dungeons).entries()){
+if(!process.argv.includes('--economy-only'))for(const [i,d] of Object.entries(G.dungeons).entries()){
  const [id,zone]=d,s=kit(150,i,2);
  if(zone.requires){s.clears[zone.requires]=1;s.keys[zone.requires]=1;}
  const r=scenario(G,s,'dungeon',{id},seed(392+i),true);
  assert(r.seconds<2400&&r.encounters.length>0);runs.push({role:'dungeon',id,...r});
 }
-for(const [i,lv] of G.Rifts.levels.entries()){
+if(!process.argv.includes('--economy-only'))for(const [i,lv] of G.Rifts.levels.entries()){
  const s=kit(lv,i,2);s.rifts.highest=i-1;
  const r=scenario(G,s,'rift',stone(G,s,i,0,3157,'forest'),seed(79+i),true);
  assert(r.seconds<2400&&r.encounters.length>0);runs.push({role:'rift',id:i,...r});
 }
-write(batch+'-runs',runs);
+if(runs.length)write(batch+'-runs',runs);
 for(let i=0;i<builds.length;i++)for(const lv of [50,80,120,150]){
  const s=kit(lv,i,1),e=G.enemies.filter(e=>!e.boss&&!e.dungeonOnly&&e.lv<=lv&&G.openZone(s,e.zone)).at(-1);
  const id=e.id,random=seed(297+i);
- const opponents=G.WorldArena.offers(s).choices,duel=G.WorldArena.play(s,opponents[0].id,'balanced',T,1);
+ G.checkpoint(s,T);const opponents=G.WorldArena.offers(s).choices,duel=G.WorldArena.play(s,opponents[0].id,'balanced',T,1);
  assert(duel&&duel.replay.frames.length);
  s.farm.skills=s.farm.skills.filter(k=>G.canLearn(s,k)&&s.skill[k]);
  assert(G.startOfflineHunt(s,id).ok);G.checkpoint(s,T);
@@ -71,7 +71,7 @@ for(let i=0;i<builds.length;i++)for(const lv of [50,80,120,150]){
 }
 write(batch+'-economy',economy);
 const sum=(list,k)=>list.reduce((n,x)=>n+x[k],0);
-const summary={matrix:main.length,extra:extras.length,runs:runs.length,dungeons:runs.filter(x=>x.role==='dungeon'&&x.win).length,
+const summary={economyOnly:process.argv.includes('--economy-only'),matrix:main.length,extra:extras.length,runs:runs.length,dungeons:runs.filter(x=>x.role==='dungeon'&&x.win).length,
  rifts:runs.filter(x=>x.role==='rift'&&x.win).length,offline:economy.length,kills:sum(economy,'kills'),gold:sum(economy,'goldHour')/economy.length,
  xp:sum(economy,'xpHour')/economy.length,gear:sum(economy,'gearHour')/economy.length,valuable:sum(economy,'valuable')};
 console.log('BALANCE',batch,JSON.stringify(summary));write(batch+'-summary',summary);
