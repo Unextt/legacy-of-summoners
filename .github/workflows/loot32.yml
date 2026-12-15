@@ -33,7 +33,7 @@ jobs:
       - run: |
           case "${{ matrix.job }}" in
             fast) npm run check && npm run catalog ;;
-            core) npm test && node qa/v029-acceptance.cjs ;;
+            core) node qa/loot32-comp.mjs && node qa/fate-art.mjs && node qa/fate-combat.mjs && node qa/fate-integration.mjs && npm test && node qa/v029-acceptance.cjs ;;
             *) node qa/v029-mobile.cjs ${{ matrix.job }} ;;
           esac
       - if: always()

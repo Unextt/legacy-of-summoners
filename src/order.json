@@ -1,6 +1,7 @@
 {
   "rules": [
     "data/fate-candidate",
+    "pets/equipment",
     "data/catalog",
     "items/stones",
     "data/equipment",

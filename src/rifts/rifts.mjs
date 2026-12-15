@@ -1,3 +1,4 @@
+import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
@@ -412,6 +413,8 @@ const Rifts = (() => {
     const next=offer(s,'clear',lv,relevance>.5&&rng()<.24+Math.min(.16,run.risk*.04));
     if(next)loot.stone=next.id;
     const first=x.tier>state.highest;
+    const companion=Companions.grant(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1);
+    if(companion){loot.companion=companion.id;note(s,'Спутники · '+companion.name);}
     state.wins=Math.min(Number.MAX_SAFE_INTEGER,state.wins+1);
     state.highest=Math.max(state.highest,x.tier);
     state.best[x.tier]=Math.min(state.best[x.tier]??Infinity,run.elapsed);

@@ -1,3 +1,4 @@
+import { Companions } from '../pets/equipment.mjs';
 // rules
 const FateCombat=(()=>{
  let equipped,gearFor,maxHp,maxMp,Rifts,Echo;
@@ -44,14 +45,16 @@ const FateCombat=(()=>{
    bleed:f.effects.bleed>0,boss:Rifts.rules(s)?.boss??!!e.boss};
  }
  function raw(s,f,e,raw,own,id,skill,ordinary){
-  const b=bonuses(s);if(!Object.keys(b).length||raw<=0)return raw;
+  const b=bonuses(s);if((!id||!s.companions?.worn[id])&&!Object.keys(b).length||raw<=0)return raw;
   const c={...context(s,f,e),own,pet:!!id,pet2:!!id&&id===Echo.secondaryPet(s),dual:!!s.activePet&&!!Echo.secondaryPet(s),skill:!!skill,ordinary};
   const t=(b.seriesEcho||b.evadeDamage||b.interruptDamage)?state(f):null;
-  return raw*(1+damagePct(b,c,t)/100);
+  const extra=id?Companions.damage(s,id,{...c,weak:f.effects.weak>0,heavy:f.telegraph>0}):0;
+  return raw*(1+Math.min(caps.damage,damagePct(b,c,t)+extra)/100);
  }
  function guard(s,f,e,dmg,magic,heavy){
-  const b=bonuses(s);if(!Object.keys(b).length||dmg<=0)return dmg;
-  const n=guardPct(b,{...context(s,f,e),magic,heavy});
+  const b=bonuses(s);if(!Object.keys(b).length&&!Object.keys(s.companions?.worn||{}).length||dmg<=0)return dmg;
+  const c={...context(s,f,e),magic,heavy};
+  const n=Math.min(caps.guard,guardPct(b,c)+Companions.guard(s,[s.activePet,Echo.secondaryPet(s)],c));
   return n?Math.max(1,Math.floor(dmg*(1-n/100))):dmg;
  }
  function dodge(s,f){if(percent(bonuses(s),'evadeDamage'))state(f).evade=true}
@@ -62,9 +65,10 @@ const FateCombat=(()=>{
   state(f).ward=true;
   const old=f.shield;f.shield=Math.max(old,Math.ceil(H*n/100));f.effects.ward=Math.max(f.effects.ward,4);return f.shield-old;
  }
- function support(s,f,hp,shield,allowHeal=true){
+ function support(s,f,hp,shield,allowHeal=true,petId=null){
   if(s.fight!==f||s.hp<=0)return;
-  const b=bonuses(s),heal=allowHeal?percent(b,'healReceived'):0,ward=percent(b,'shieldReceived');
+  const b=bonuses(s),heal=allowHeal?Math.min(12,percent(b,'healReceived')+Companions.bonus(s,petId,{petHeal:true})):0,
+   ward=Math.min(12,percent(b,'shieldReceived')+Companions.bonus(s,petId,{petShield:true}));
   if(heal&&s.hp>hp)s.hp=Math.min(maxHp(s),s.hp+(s.hp-hp)*heal/100);
   if(ward&&f.shield>shield)f.shield+=Math.floor((f.shield-shield)*ward/100);
  }

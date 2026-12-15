@@ -1,3 +1,4 @@
+import { Companions } from '../pets/equipment.mjs';
 import { pets, MAX_LEVEL } from '../data/catalog.mjs';
 import { PET_LIMIT, petMeta } from '../data/companions.mjs';
 import { City } from '../quests/city.mjs';
@@ -19,7 +20,7 @@ function evolvePet(s,id){const p=s.pets[id];if(s.fight||!p||p.stage>=3||p.lv<pet
 const petTrainCost=(p,k)=>1+(p.training[k]||0);
 function trainPet(s,id,k){const p=s.pets[id];if(s.fight||!p||!Object.hasOwn(p.training,k)||p.training[k]>=5||k==='unity'&&p.lv<3||p.jp<petTrainCost(p,k))return false;p.jp-=petTrainCost(p,k);p.training[k]++;return true;}
 const petEnchantChance=p=>[.9,.75,.55,.4,.25][p.plus]||0;
-function enchantPet(s,id,other,rng=Math.random,protect=false){const p=s.pets[id],q=s.pets[other];if(s.fight||!p||!q||id===other||petSpecies(s,id)!==petSpecies(s,other)||p.plus>=5||q.plus!==0||q.gear.weapon||q.gear.armor||s.echo?.quality[other]||s.echo?.second===other||petRole(s,other)!=='reserve'||s.gold<100*(p.plus+1)||protect&&s.petPowder<1)return false;s.gold-=100*(p.plus+1);if(protect)s.petPowder--;if(rng()<petEnchantChance(p)){delete s.pets[other];p.plus++;note(s,`Зачарование питомца: +${p.plus}`);}else{if(!protect)delete s.pets[other];note(s,protect?'Неудача. Донор сохранён.':'Неудача. Донор израсходован.');}return true;}
+function enchantPet(s,id,other,rng=Math.random,protect=false){const p=s.pets[id],q=s.pets[other];if(s.fight||!p||!q||id===other||petSpecies(s,id)!==petSpecies(s,other)||p.plus>=5||q.plus!==0||s.companions?.worn[other]||q.gear.weapon||q.gear.armor||s.echo?.quality[other]||s.echo?.second===other||petRole(s,other)!=='reserve'||s.gold<100*(p.plus+1)||protect&&s.petPowder<1)return false;s.gold-=100*(p.plus+1);if(protect)s.petPowder--;if(rng()<petEnchantChance(p)){delete s.pets[other];p.plus++;note(s,`Зачарование питомца: +${p.plus}`);}else{if(!protect)delete s.pets[other];note(s,protect?'Неудача. Донор сохранён.':'Неудача. Донор израсходован.');}return true;}
 const petGearCost=(p,k)=>120*(p.gear[k]+1);
 function improvePetGear(s,id,k){const p=s.pets[id];if(s.fight||!p||!Object.hasOwn(p.gear,k)||p.gear[k]>=5||s.gold<petGearCost(p,k))return false;s.gold-=petGearCost(p,k);p.gear[k]++;return true;}
 const petStrength=p=>(1+.12*((p.stage||1)-1)+.08*(p.plus||0)+.06*(p.training?.power||0));
