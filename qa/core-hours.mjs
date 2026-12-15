@@ -54,7 +54,7 @@ for(const hours of [1,4,8,24]){
  if(managed)assert.equal(active,tick,'managed hunt stopped');
  const raw=store.get(key),copy=journal.read(raw);
  assert(copy&&copy.kills===s.kills&&copy.gold===s.gold&&copy.owned.length===s.owned.length);
- const row={baseline,seed:42,last:s.last,managed,restarts,sold,hours,tick,activeSeconds:active/4,events,draws,saves,kills:s.kills,items:s.owned.length,
+ const row={digest:digest.copy().digest('hex'),baseline,seed:42,last:s.last,managed,restarts,sold,hours,tick,activeSeconds:active/4,events,draws,saves,kills:s.kills,items:s.owned.length,
   log:s.log.length,bytes:Buffer.byteLength(raw),stop:s.farmReason,elapsedMs:Math.round(performance.now()-start)};
  rows.push(row);console.log('STRESS',JSON.stringify(row));
 }
@@ -62,7 +62,10 @@ fs.mkdirSync('qa-output/core',{recursive:true});
 const name=managed?'managed':'hours';
 const file='qa-output/core/'+name;
 if(!baseline&&process.argv.includes('--compare')){
- const strip=({elapsedMs,baseline,...metrics})=>metrics;
+ const strip=({elapsedMs,baseline,...metrics})=>{
+  assert.match(metrics.digest,/^[0-9a-f]{64}$/);
+  return metrics;
+ };
  assert.deepEqual(rows.map(strip),JSON.parse(fs.readFileSync(file+'-base.json')).map(strip));
  console.log('MATCH',name,'all four checkpoints');
 }
