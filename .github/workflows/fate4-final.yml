@@ -1,0 +1,92 @@
+name: FATE.4e final candidate acceptance
+on:
+  push:
+    branches: [dev/v030-v031-fate-companions]
+    paths: ['.github/workflows/fate4-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/dev/v030-v031-fate-companions'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - name: Apply tested 100 percent base-stat candidate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/data/catalog.mjs')
+          s=p.read_text()
+          old='Math.round(g[stat]*.95)'
+          assert s.count(old)==1
+          s=s.replace(old,'Math.round(g[stat]*100/100)')
+          s=s.replace('conservative 95% base-stat budget','100% matched base-stat budget')
+          p.write_text(s)
+          PY
+      - run: npm run build && npm run check
+      - run: node qa/fate-candidate.mjs && node qa/fate-integration.mjs && node qa/fate-combat.mjs && node qa/fate-art.mjs
+      - run: npm run catalog && npm test
+      - run: node qa/v029-legend.cjs && node qa/v029-acceptance.cjs
+      - run: node qa/fate-class.mjs
+      - name: Record verified candidate on DEV only
+        id: commit
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          r=json.loads(Path('qa-output/fate4/balance.json').read_text())
+          assert r['summary']['ordinaryWins']==69 and r['summary']['uniqueWins']==70
+          Path('qa/fate4-balance-evidence.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+          with Path('docs/DEV_CHECKPOINT.md').open('a') as f:
+              f.write('\n## FATE.4e — V0.30 RC1 candidate\nCI 49481631323: 95% and 98% rejected (67/288 wins each), 100% accepted (70/288 vs 69/288 normal); 30 legacy combat traces identical. Same effect values and enemies. Ring Echo unchanged. Candidate core acceptance passed; branded upgrade pending. Live iPhone acceptance remains outstanding. Main unchanged.\n')
+          PY
+          git add src/data/catalog.mjs summoners-v010c-demo.html sw.js qa/fate-art-evidence.json qa/fate4-balance-evidence.json docs/DEV_CHECKPOINT.md
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "FATE.4e: verified 100% base-stat RC1 candidate"
+          git push origin HEAD:refs/heads/dev/v030-v031-fate-companions
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate4-final-balance
+          path: qa-output/fate4/
+  upgrade:
+    needs: candidate
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.candidate.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/fate4-upgrade.cjs ${{ matrix.engine }} --legend --isolated-faults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fate4-final-upgrade-${{ matrix.engine }}
+          path: qa-output/v027/
