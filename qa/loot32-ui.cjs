@@ -39,8 +39,15 @@ async function sample(l,b,width,old){
    const style=el=>{const st=getComputedStyle(el);return [st.color,st.backgroundColor,st.borderWidth,st.fontFamily,st.borderRadius,el.offsetHeight]};
    return {page:document.documentElement.scrollWidth-innerWidth,dialog:sheet?sheet.scrollWidth-sheet.clientWidth:0,nav:btn&&style(btn),height:sheet?.scrollHeight};
   });
+  if(!old){
+   const copy=await p.locator('#app').innerText();
+   assert(!copy.includes('п.п.'),n+' visible percentage unit');
+   assert(!copy.includes('% потенциала'),n+' obsolete roll label');
+   if(['card','offer'].includes(n))assert(copy.includes('Макс. для вещи:'),n+' item-specific max');
+   if(n.startsWith('pets'))assert(copy.includes('Щит от навыка этого питомца: +12%')&&copy.includes('Сам предмет щит не создаёт.'),n+' shield description');
+  }
   const image=await p.screenshot({path:out+'/'+n+'.png',animations:'disabled'});
-  if(!old&&engine==='chromium'&&width===393&&['bag','offer','card'].includes(n)){
+  if(!old&&engine==='chromium'&&width===393&&['bag','offer','card','pets1','pets2'].includes(n)){
    const small=await p.screenshot({type:'jpeg',quality:62,animations:'disabled'});console.log('QAIMAGE '+n+' '+small.toString('base64'));
   }
   if(metrics[n].page||metrics[n].dialog>1)console.log('OVERFLOW',old?'base':'candidate',width,n,metrics[n],await p.evaluate(()=>{const box=document.querySelector('.inv-sheet-body');if(!box)return [];return [...box.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>box.getBoundingClientRect().right+1).slice(0,10).map(x=>[x.className,x.offsetWidth])}));

@@ -158,13 +158,19 @@ function pets(){
 }
 
 const pmLabels={hp:'Макс. HP',mp:'Макс. MP',atk:'Атака',pet:'Урон питомца',accuracy:'Точность',castSpeed:'Скорость колдовства',attackSpeed:'Скорость атаки'};
+function compEffectText(a){
+ if(a.effect==='petShield')return 'Щит от навыка этого питомца: +'+infoNum(a.pct)+'% к добавляемой прочности. Сам предмет щит не создаёт.';
+ if(a.effect==='petHeal')return 'Лечение от навыка этого питомца: +'+infoNum(a.pct)+'% к восстановленному здоровью.';
+ const guard=a.effect.endsWith('Guard');
+ return G.FateEffects[a.effect]+(guard?' · ':' +')+infoNum(guard?a.pct/2:a.pct)+'%';
+}
 function compGearView(id){
  const C=G.Companions,c=s.companions||C.blank(),busy=!!(s.fight||s.run),who=id===s.activePet?'Призыв I':id===G.Echo.secondaryPet(s)?'Призыв II':'Вне боя';
  return '<small>'+who+' · Только у призванного существа. Защита хозяина до 6%, урон спутника до 12%.</small>'+Object.entries(C.slots).map(([slot,name])=>{
   const worn=c.worn[id]?.[slot],keys=Object.keys(c.bag).filter(k=>C.models[k].slot===slot).sort((a,b)=>Number(b===worn)-Number(a===worn)||C.models[b].level-C.models[a].level);
   return '<details'+(keys.length&&keys.length<3?' open':'')+'><summary>'+name+' · '+esc(C.models[worn]?.name||'Свободно')+'</summary>'+(keys.map(k=>{
    const a=C.models[k],free=c.bag[k]-C.used(c,k),on=worn===k;
-   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(a.name)+'</b><small>Ур. '+a.level+' · '+esc(G.FateEffects[a.effect])+' · '+(a.effect.endsWith('Guard')?a.pct/2:a.pct)+'% · свободно '+free+'</small></div>'+btn(on?'Снять':'Надеть','compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
+   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(a.name)+'</b><small>Ур. '+a.level+' · '+esc(compEffectText(a))+' · свободно '+free+'</small></div>'+btn(on?'Снять':'Надеть','compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
   }).join('')||'<small>Добыча с элит, боссов, в подземельях и разломах.</small>')+'</details>';
  }).join('')+'<h3 class="growth-section-title">Улучшения</h3>';
 }
