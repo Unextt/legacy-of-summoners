@@ -92,11 +92,22 @@ async function grids(p,out){
    panel.innerHTML=body.join('');
    await Promise.all([...panel.querySelectorAll('img')].map(im=>{im.loading='eager';return im.decode()}));
    await centerGearIcons(true);
-   return [...panel.children].map(node=>({key:node.dataset.check,images:[...node.querySelectorAll('img')].map(im=>{
+   return [...panel.children].map(node=>({key:node.dataset.check,geometry:[...node.querySelectorAll(gearIconSelector)].map(im=>{
+    const a=gearIconCenters.get(im.getAttribute('src')),r=im.getBoundingClientRect(),p=im.parentElement.getBoundingClientRect();
+    if(!a)return null;
+    const fit=Math.min(r.width/a.w,r.height/a.h),extent=Math.max(a.visibleW,a.visibleH)*fit;
+    return {coverage:extent/Math.min(p.width,p.height),dx:r.left+r.width/2+a.x*fit-p.left-p.width/2,dy:r.top+r.height/2+a.y*fit-p.top-p.height/2};
+   }),images:[...node.querySelectorAll('img')].map(im=>{
     const rect=im.getBoundingClientRect();return [im.getAttribute('src'),im.naturalWidth,im.naturalHeight,rect.width,rect.height,getComputedStyle(im).objectFit];
    })}));
   },slot);
   assert(rows.every(r=>r.images.length>=6&&r.images.every(i=>i[1]&&i[2]&&i[3]&&i[4])),slot+' render');
+  if(slot!=='companion'){
+   const geo=rows.flatMap(r=>r.geometry.map(g=>({id:r.key,...g})));
+   assert(geo.length>=rows.length*3,slot+' geometry sample');
+   assert(geo.every(g=>Number.isFinite(g.coverage)&&Math.abs(g.dx)<=2&&Math.abs(g.dy)<=2&&g.coverage<=.96),slot+' alpha bounds '+JSON.stringify(geo.filter(g=>!Number.isFinite(g.coverage)||Math.abs(g.dx)>2||Math.abs(g.dy)>2||g.coverage>.96).slice(0,10)));
+   console.log('GEOMETRY '+slot+' '+JSON.stringify({count:geo.length,min:Math.min(...geo.map(g=>g.coverage)),max:Math.max(...geo.map(g=>g.coverage)),under60:geo.filter(g=>g.coverage<.6).map(g=>g.id)}));
+  }
   await p.locator('#catalog-test').screenshot({path:out+'/grid-'+slot+'.png',timeout:30000});
   if(engine==='chromium'){
    await p.evaluate(async()=>{

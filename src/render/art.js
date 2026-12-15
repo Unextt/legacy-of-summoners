@@ -42,7 +42,7 @@ async function gearIconBounds(path){
   const data=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1,count=0;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(data[(j*w+i)*4+3]>=48){minX=Math.min(minX,i);maxX=Math.max(maxX,i);minY=Math.min(minY,j);maxY=Math.max(maxY,j);count++;}
   if(count<=8)throw Error('empty decoded item art');
-  const bounds={w,h,x:(minX+maxX+1-w)/2,y:(minY+maxY+1-h)/2};
+  const bounds={w,h,x:(minX+maxX+1-w)/2,y:(minY+maxY+1-h)/2,visibleW:maxX-minX+1,visibleH:maxY-minY+1};
   gearIconCenters.set(path,bounds);return bounds;
  })().catch(()=>null).finally(()=>gearIconPending.delete(path));
  gearIconPending.set(path,task);return task;
@@ -57,10 +57,17 @@ async function gearIconCenter(im,force=false){
  if(!im.isConnected||im.getAttribute('src')!==path||im.parentElement!==parent)return;
  // Use real DOM rectangles, including the browser's own containing-block offset.
  im.setAttribute('style','--item-center-x:0px;--item-center-y:0px');
- const r=im.getBoundingClientRect(),p=parent.getBoundingClientRect();
+ const p=parent.getBoundingClientRect(),initial=im.getBoundingClientRect();
+ // Equalize the visible silhouette, never the frame; retain the asset aspect ratio.
+ const naturalFit=bounds?Math.min(initial.width/bounds.w,initial.height/bounds.h):0;
+ const extent=bounds?Math.max(bounds.visibleW,bounds.visibleH)*naturalFit:0;
+ const factor=extent>0?Math.max(.75,Math.min(1.35,Math.min(p.width,p.height)*.82/extent)):1;
+ const width='width:'+(89*factor).toFixed(3)+'%!important;';
+ im.setAttribute('style',width+'--item-center-x:0px;--item-center-y:0px');
+ const r=im.getBoundingClientRect();
  const fit=bounds?Math.min(r.width/bounds.w,r.height/bounds.h):0;
  const x=p.left+p.width/2-(r.left+r.width/2+(bounds?.x||0)*fit),y=p.top+p.height/2-(r.top+r.height/2+(bounds?.y||0)*fit);
- const css='--item-center-x:'+x.toFixed(3)+'px;--item-center-y:'+y.toFixed(3)+'px';
+ const css=width+'--item-center-x:'+x.toFixed(3)+'px;--item-center-y:'+y.toFixed(3)+'px';
  im.setAttribute('style',css);
  if(bounds)gearIconNodes.set(im,{path,cw:parent.clientWidth,ch:parent.clientHeight,css});
 }

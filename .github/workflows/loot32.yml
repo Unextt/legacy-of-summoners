@@ -34,7 +34,7 @@ jobs:
           case "${{ matrix.job }}" in
             fast) npm run qa:full -- fast && node qa/loot32.mjs && node qa/loot32-stress.mjs ;;
             core) node qa/loot32-comp.mjs && node qa/fate-art.mjs && node qa/fate-combat.mjs && node qa/fate-integration.mjs && node qa/run.cjs FULL core ;;
-            candidate) node qa/loot32-balance.cjs candidate ;;
+            candidate) node qa/loot32-balance.cjs candidate && node qa/loot32-independent.cjs ;;
             gallery) node qa/loot32-ui.cjs chromium ;;
             touchkit) node qa/loot32-ui.cjs webkit ;;
             *) QA_UPGRADE_BASE=473723223081f0f52ad80058ca565d8a8d0b1c6d node qa/run.cjs FULL browser ${{ matrix.job }} ;;
