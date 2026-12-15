@@ -20,6 +20,12 @@ function testComp(G){
   check(G.start(s,'rat')&&!C.change(s,one,a.slot,'off'),k+' busy');
   count++;
  }
+ const h=G.fresh('Спутник');h.lv=150;h.bosses=G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);
+ const e=G.enemies.find(e=>e.id==='eternalking');let seq=1;
+ while(seq<20000&&!C.grant(h,'boss',e.lv,e.id,seq,150))seq++;
+ check(seq<20000,'boss candidate');delete h.companions;h.kills=seq-1;h.hp=G.maxHp(h);
+ check(G.start(h,e.id),'boss start');h.fight.hp=1;h.fight.heroNext=0;G.tick(h,()=>.5,1);
+ check(h.companions&&G.rewardReport(h).last.items.some(x=>x.type==='companion')&&G.load(JSON.stringify(h)),'boss grant');
  check(count===36,'count');return count;
 }
 console.log('COMP',testComp(Game));

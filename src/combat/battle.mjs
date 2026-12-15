@@ -77,7 +77,7 @@ function reactToReward(s,last,before,e){
  const pet=last.items.find(x=>x.type==='pet'&&x.status==='kept'),rare=last.items.find(x=>x.status==='kept'&&isValuableReward(x));
  if(pet)heroReaction(s,'tame',pets[pet.id].name);
  else if(last.tame)heroReaction(s,'tameFail',pets[e.pet].name);
- else if(rare){const name=rare.type==='gear'?gearFor(rare.id).name+' ('+rarityNames[rare.rarity||0]+')':rare.type==='boss'?bossCards[rare.id].name:rare.type==='chest'?Echo.chest[rare.id].name:rare.type==='echoItem'?Echo.catalog[rare.id].name:rare.type==='echoCard'?'карта '+pets[rare.id.split('~')[0]].name:rare.type==='riftStone'?'камень разлома «'+Rifts.themes[rare.id.split('~')[0]].name+'»':'карта '+pets[rare.id].name;heroReaction(s,'loot',name);}
+ else if(rare){const name=rare.type==='companion'?Companions.models[rare.id].name:rare.type==='gear'?gearFor(rare.id).name+' ('+rarityNames[rare.rarity||0]+')':rare.type==='boss'?bossCards[rare.id].name:rare.type==='chest'?Echo.chest[rare.id].name:rare.type==='echoItem'?Echo.catalog[rare.id].name:rare.type==='echoCard'?'карта '+pets[rare.id.split('~')[0]].name:rare.type==='riftStone'?'камень разлома «'+Rifts.themes[rare.id.split('~')[0]].name+'»':'карта '+pets[rare.id].name;heroReaction(s,'loot',name);}
  else if(Math.floor(s.lv/5)>Math.floor(before.lv/5))heroReaction(s,'level',s.lv+' уровень');
  else if(last.cleared)heroReaction(s,'win',dungeons[last.dungeon].name);
  else if(e.boss||last.elite||s.kills%25===0)heroReaction(s,'win',e.name);
