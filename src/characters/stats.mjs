@@ -20,9 +20,10 @@ const stats=(s,mode=3)=>{
  const lines=Loot32.totals(s),t=combatTraits(s,lines);
  return {...t,atk:attack(s,mode),def:def(s,mode),...criticalStats(s,lines),interval:attackInterval(s,t),resist:magicResistance(s,mode)};
 };
+const battleInterval=s=>attackInterval(s);
 const ceilTime=n=>Math.ceil(n*10)/10;
 const ready=(f,k)=>!(f.cd[k]>0)&&!f.casting;
 
 const maxHp=(s,mode=3)=>Math.floor((100+(s.lv-1)*23+s.over*3+Echo.stat(s,'hp')+gearBonus(s,'hp')+bonusEquip(s,'hp',mode)+petBonus(s,'hp')+bossBonus(s,'hp'))*race(s).hp*(s.spec==='guardian'?1.15:s.spec==='spirit'?1.10:1)*(specs[s.spec]?.hp||1)*(1+PM.effects(s).hp/100)*(1+(aw(s).maxHp+Loot32.stat(s,'hpPct'))/100)*City.factor(s,'hp')*BossCollection.factor(s,'hp')), maxMp=s=>Math.floor((65+(s.lv-1)*9+s.over*2+stoneBonus(s,'mp'))*race(s).mp*(s.path==='mage'?1.1:1)*(s.spec==='oracle'?1.2:1)*(specs[s.spec]?.mp||1)*(1+PM.effects(s).mp/100)*(1+(aw(s).maxMp+Loot32.stat(s,'mpPct'))/100)*City.factor(s,'mp')*BossCollection.factor(s,'mp')), need=s=>35+s.lv*25+Math.max(0,s.lv-15)**2*10+Math.max(0,s.lv-15)*65;
 const def=(s,mode=3)=>(Echo.stat(s,'def')+bossBonus(s,'def')+petBonus(s,'def')+(s.pets[s.activePet]?.gear?.armor||0)+gearBonus(s,'def')+bonusEquip(s,'def',mode)+(s.lv-1)+(s.race==='dawn'?1:0)+(s.path==='warrior'?2:0)+(s.spec==='guardian'?4:0))*City.factor(s,'def')*BossCollection.factor(s,'def'), attack=(s,mode=3)=>Math.floor((10+(s.lv-1)*4+Echo.stat(s,'atk')+gearBonus(s,'atk')+bonusEquip(s,'atk',mode)+petBonus(s,'atk')+bossBonus(s,'atk')+Math.floor((s.jlv-1)/2)+s.over)*race(s).atk*(s.path==='mage'||s.path==='warrior'?1.08:1)*(s.spec==='chaos'?1.10:1)*(specs[s.spec]?.atk||1)*(1+PM.effects(s).atk/100)*BossCollection.factor(s,'atk'));
-export { criticalStats, magicResistance, attackInterval, maxHp, maxMp, attack, need, stats, def, ready, ceilTime };
+export { battleInterval, criticalStats, magicResistance, attackInterval, maxHp, maxMp, attack, need, stats, def, ready, ceilTime };

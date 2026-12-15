@@ -5,7 +5,7 @@ const historicalBase='872a7e23c5dfb5ff17d52434a9c53e6470a16a52';
 const base='904c1110d9e531301195b8d48338506151e81a2a';
 const [level='TARGETED',job='all',engine]=process.argv.slice(2);
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
-const ref=process.env.QA_FROM||'473723223081f0f52ad80058ca565d8a8d0b1c6d';
+const ref=process.env.QA_FROM||'b75b21eb2501d7f6207c5243ed2ea47e7506571d';
 if(!/^[a-f0-9]{40}$/.test(ref))throw Error('QA_FROM must be a full commit');
 const head=git('rev-parse','HEAD');
 const files=[...new Set([...git('diff','--name-only','--no-renames','-z',ref).split('\0'),...git('ls-files','--others','--exclude-standard','-z').split('\0')].filter(Boolean))];
@@ -62,13 +62,14 @@ function core(){
 }
 function browser(id){
  assert(t.matrix.includes(id));
+ if(t.visual)node('qa/aura-v033-browser.cjs',id);
  if(t.visual)node('qa/v028-mobile.cjs',id,...(level==='TARGETED'?['targeted']:[]));
  if(t.touch)node('qa/v028-touch.cjs',id);
  if(t.battle)node('qa/v027-browser.cjs',id);
  if(t.visual)node('qa/v029-mobile.cjs',id);
  // Both engines can retain queued Service Worker updates across fault injections.
  // Exercise each failure on a fresh origin, keeping every strict cache assertion.
- if(t.upgrade)node('qa/v026-upgrade.cjs',id,'--loot32','--isolated-faults');
+ if(t.upgrade)node('qa/v026-upgrade.cjs',id,'--core34','--isolated-faults');
 }
 try{
  console.log('QA plan',JSON.stringify(t));

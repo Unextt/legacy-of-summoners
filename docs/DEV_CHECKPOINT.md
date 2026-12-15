@@ -643,3 +643,6 @@ CI 49481631323: 95% and 98% rejected (67/288 wins each), 100% accepted (70/288 v
 
 ### CORE.2/3
 CORE.1 bd5cd60 [FAST](https://github.com/Unextt/legacy-of-summoners/actions/runs/49563343506) integration PASS, visual пропущен по уровню. Node 24, 5 повторов, V0.33 медианы 27,406 мс / 200 stats, 28,843 мс / 12 load, 98,03 мс / бой до 240 шагов. Изменены src/characters/stats, combat/traits, combat/battle, items/gear. Нет кэша между вызовами. QA node qa/core-trace.cjs, изолированный V8 до коммита — 45 пар, 8121 шаг, 5445 RNG совпали. Дальше — журнал, UI и версия PWA.
+
+### CORE.4–6
+[17ff46d FAST](https://github.com/Unextt/legacy-of-summoners/actions/runs/49563947526) PASS integration, visual не назначен. CI подтвердил 45 пар, медиана боя 122,816 → 84,461 мс (Node, не FPS). Сужены запросы UI к расчёту интервала и HP. Диагностика по #dev-v025-telemetry. Журнал использует один разбор и проверяет обе записи перед восстановлением. V0.34 RC1 — обозначение пакета до приёмки. Далее — стресс, валидатор и FULL.

@@ -10,6 +10,7 @@ concurrency:
   group: foundation-${{ github.ref }}-${{ startsWith(github.event.head_commit.message, '[FULL]') && github.run_id || 'intermediate' }}
   cancel-in-progress: ${{ !startsWith(github.event.head_commit.message, '[FULL]') }}
 env:
+  QA_UPGRADE_BASE: 'b75b21eb2501d7f6207c5243ed2ea47e7506571d'
   QA_FROM: 'b75b21eb2501d7f6207c5243ed2ea47e7506571d'
   QA_FULL: ${{ startsWith(github.event.head_commit.message, '[FULL]') && '1' || '0' }}
 jobs:
@@ -25,7 +26,13 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run qa:fast
+      - name: Fast gates and change selection
+        run: |
+          case "${{ startsWith(github.event.head_commit.message, '[FAST]') && 'fast' || startsWith(github.event.head_commit.message, '[FULL]') && 'full' || 'targeted' }}" in
+            fast) npm run qa:fast ;;
+            targeted) npm run qa:targeted -- fast ;;
+            full) npm run qa:full -- fast ;;
+          esac
       - run: node qa/core-profile.cjs
       - run: node qa/core-trace.cjs
       - run: node qa/aura-v033.mjs
@@ -88,14 +95,18 @@ jobs:
               node -e "require('playwright').$engine.launch().then(b=>b.close())"
             fi
           fi
+      - name: Targeted mobile comparison
+        if: env.QA_FULL != '1'
+        run: node qa/v028-mobile.cjs ${{ matrix.engine }} targeted
       - run: node qa/aura-v033-browser.cjs ${{ matrix.engine }}
-      - name: Full mobile regression and upgrade from V0.32
+      - name: Full mobile regression and upgrade from V0.33
         if: env.QA_FULL == '1'
         run: |
+          node qa/v028-mobile.cjs ${{ matrix.engine }}
           node qa/v028-touch.cjs ${{ matrix.engine }}
           node qa/v027-browser.cjs ${{ matrix.engine }}
           node qa/v029-mobile.cjs ${{ matrix.engine }}
-          node qa/v026-upgrade.cjs ${{ matrix.engine }} --aura33 --isolated-faults
+          node qa/v026-upgrade.cjs ${{ matrix.engine }} --core34 --isolated-faults
       - uses: actions/upload-artifact@v4
         if: always()
         with:

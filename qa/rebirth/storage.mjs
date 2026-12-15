@@ -38,3 +38,17 @@ assert.equal(map.get(mig.BACKUP),valid);
 map.set(key,'{');assert(mig.commit(G,storage,encoded,T+3000,{replace:true}).ok);
 assert.equal(map.get(mig.BACKUP),valid);
 console.log('PASS JSON import, truncated V9 rejected, pre-import snapshot preserved');
+
+// Another tab commits during recovery validation. Its bytes must survive.
+for(const changed of [key,j.backup]){
+ const db=new Map([[key,'{'],[j.backup,valid]]);
+ let reads=0;
+ const race=createJournal(G,key,()=>({
+  getItem(k){if(k===changed&&++reads===2)db.set(k,bytes);return db.get(k)??null},
+  setItem(k,v){db.set(k,v)}
+ }));
+ assert.equal(race.recover('{',T+3000),false);
+ assert.equal(db.get(changed),bytes);
+ if(changed!==key)assert.equal(db.get(key),'{');
+}
+console.log('PASS conflicts during recovery of primary and backup');

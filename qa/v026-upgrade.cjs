@@ -1,8 +1,8 @@
 const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const aura33=process.argv.includes('--aura33'),loot32=aura33||process.argv.includes('--loot32'),legend=loot32||process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=aura33?'V0.32 RC1':loot32?'V0.30 RC1':obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=aura33?'V0.33 RC1':loot32?'V0.32 RC1':legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=aura33?1338:loot32?1293:legend?898:pulse?895:879;
-const BASE=aura33?'1b716555276976b24e91b592dddc6c65a771e4df':loot32?'473723223081f0f52ad80058ca565d8a8d0b1c6d':legend?'904c1110d9e531301195b8d48338506151e81a2a':obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
+const core34=process.argv.includes('--core34'),aura33=core34||process.argv.includes('--aura33'),loot32=aura33||process.argv.includes('--loot32'),legend=loot32||process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=core34?'V0.33 RC1':aura33?'V0.32 RC1':loot32?'V0.30 RC1':obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=core34?'V0.34 RC1':aura33?'V0.33 RC1':loot32?'V0.32 RC1':legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=aura33?1338:loot32?1293:legend?898:pulse?895:879;
+const BASE=core34?'b75b21eb2501d7f6207c5243ed2ea47e7506571d':aura33?'1b716555276976b24e91b592dddc6c65a771e4df':loot32?'473723223081f0f52ad80058ca565d8a8d0b1c6d':legend?'904c1110d9e531301195b8d48338506151e81a2a':obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
 const engine=process.argv[2]||'chromium',out='qa-output/'+(aura33?'aura-v033-upgrade':pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
 function pass(text){console.log('PASS',text);checks.push(text)}
@@ -39,7 +39,7 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
  let p=await c.newPage();watch(p);await p.goto(l.url);await ready(p);
  const installed=await status(p);assert.equal(installed.version,previous);const oldCache=installed.cache;
  await p.goto(l.url+GAME);
- const hero=stable.load(JSON.stringify(profile()));assert(hero);assert(stable.start(hero,'eternalking'));stable.tick(hero,seed(22),.5);
+ const hero=stable.load(JSON.stringify(profile()));assert(hero);if(core34){hero.aura.owned=['fire'];hero.aura.worn='fire'}assert(stable.start(hero,'eternalking'));stable.tick(hero,seed(22),.5);
  await p.evaluate(({key,hero})=>{localStorage.setItem(key,JSON.stringify(hero))},{key,hero});
  pass(previous+' installation + active battle');
  l.old=false;
@@ -107,8 +107,9 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
  }
  pass('cold offline update, probe rejected, live battle restored');
  if(aura33){
-  const decoded=await p.evaluate(async()=>{
-   if(!s.aura||s.aura.owned.length||s.aura.worn!==null||s.aura.arenaWorn!==null)throw Error('Legacy aura migration');
+  const decoded=await p.evaluate(async core=>{
+   if(core){if(s.aura?.worn!=='fire'||!s.aura.owned.includes('fire'))throw Error('Missing equipped aura')}
+   else if(!s.aura||s.aura.owned.length||s.aura.worn!==null||s.aura.arenaWorn!==null)throw Error('Legacy aura migration');
    const paths=Object.keys(G.Aura.catalog).flatMap(id=>['assets/auras/'+id+'.png','assets/auras/'+id+'-icon.png']);
    for(let i=0;i<paths.length;i+=8)await Promise.all(paths.slice(i,i+8).map(async url=>{
     const im=new Image();im.src=url;await im.decode();
@@ -121,7 +122,7 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
    const result=G.Aura.open(s.aura,.99999,.99);
    if(result.id!=='fracture'||!G.Aura.equip(s.aura,result.id)||!save())throw Error('Offline collection transaction');
    return paths.length;
-  });
+  },core34);
   assert.equal(decoded,44);
   await p.reload();
   assert(await p.evaluate(()=>s.aura.worn==='fracture'&&s.aura.owned.includes('fracture')&&s.aura.chests===0&&storeOk));

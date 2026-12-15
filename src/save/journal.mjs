@@ -9,9 +9,14 @@ export function createJournal(game,key,storage){
     'items','pets','cards','skill','bosses','questState','clears','keys','warehouse'];
   function read(bytes){
     try{
-      const data=JSON.parse(bytes);
-      if(data?.version===9&&!required.every(k=>Object.hasOwn(data,k)))return null;
-      const state=game.load(bytes);
+      let data;
+      const inspect=input=>{
+        data=input;
+        return input?.version!==9||required.every(k=>Object.hasOwn(input,k));
+      };
+      const state=game.load(bytes,inspect);
+      // Older engines used by migration fixtures do not accept a guard.
+      if(data===undefined&&!inspect(JSON.parse(bytes)))return null;
       if(!state)return null;
       if(data.version!==9||game.Rifts.active(state))return state;
       const run=data.run,f=data.fight;
@@ -62,7 +67,7 @@ export function createJournal(game,key,storage){
     if(!restored||read(expected)||db.getItem(key)!==expected)return false;
     restored.offlineStamp=Math.max(now,restored.offlineStamp||0);
     const bytes=JSON.stringify(restored);
-    if(!read(bytes))return false;
+    if(!read(bytes)||db.getItem(key)!==expected||db.getItem(backup)!==raw)return false;
     db.setItem(key,bytes);return db.getItem(key)===bytes;
   }
   return {read,write,candidate,recover,backup,get backupOk(){return backupOk}};
