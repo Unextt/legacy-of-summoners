@@ -10,6 +10,7 @@ concurrency:
   group: foundation-${{ github.ref }}-${{ startsWith(github.event.head_commit.message, '[FULL]') && github.run_id || 'intermediate' }}
   cancel-in-progress: ${{ !startsWith(github.event.head_commit.message, '[FULL]') }}
 env:
+  PROFILE: ${{ startsWith(github.event.head_commit.message, '[PROFILE]') && '1' || '0' }}
   QA_UPGRADE_BASE: 'b75b21eb2501d7f6207c5243ed2ea47e7506571d'
   QA_FROM: 'b75b21eb2501d7f6207c5243ed2ea47e7506571d'
   QA_FULL: ${{ startsWith(github.event.head_commit.message, '[FULL]') && '1' || '0' }}
@@ -95,6 +96,11 @@ jobs:
               node -e "require('playwright').$engine.launch().then(b=>b.close())"
             fi
           fi
+      - name: Paired five-session profiles
+        if: env.PROFILE == '1'
+        run: |
+          node qa/rebirth/bench.cjs ${{ matrix.engine }} A --core34
+          node qa/rebirth/bench.cjs ${{ matrix.engine }} B --core34
       - name: Targeted mobile comparison
         if: env.QA_FULL != '1'
         run: node qa/v028-mobile.cjs ${{ matrix.engine }} targeted
@@ -112,3 +118,21 @@ jobs:
         with:
           name: core-v034-${{ matrix.engine }}
           path: qa-output/
+
+  hours:
+    if: ${{ startsWith(github.event.head_commit.message, '[PROFILE]') || startsWith(github.event.head_commit.message, '[FULL]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node qa/core-hours.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-hours
+          path: qa-output/core/
+          retention-days: 14

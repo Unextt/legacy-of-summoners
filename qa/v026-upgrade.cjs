@@ -165,6 +165,17 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
  assert(await p.evaluate(()=>!s&&localStorage.getItem(KEY)==='{'&&!!journal.candidate()));
  p.once('dialog',d=>d.accept());await p.locator('[data-act="recoverVerified"]').tap();
  assert(await p.evaluate(()=>s?.lv===150&&storeOk));pass('invalid save untouched, explicit recovery');
+ if(core34){
+  const before=await p.evaluate(()=>{if(!save())throw Error('save');return [s.name,s.lv,s.gold,s.jp,s.owned,s.aura]});
+  l.old=true;assert.equal(await update(p),'installed');
+  await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
+  await p.goto(l.url);await ready(p);
+  const back=await status(p,'PWA_CACHE_VERIFY');
+  assert.equal(back.version,previous);assert.equal(back.cache,oldCache);assert(back.complete);
+  await p.goto(l.url+GAME);
+  assert.deepEqual(await p.evaluate(()=>{if(!storeOk||!journal.backupOk)throw Error('rollback');return [s.name,s.lv,s.gold,s.jp,s.owned,s.aura]}),before);
+  pass('offline downgrade to V0.33 with candidate profile and verified cache');
+ }
  await c.close();
 }
 

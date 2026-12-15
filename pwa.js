@@ -14,7 +14,7 @@
   });
   async function inspect(reg, repair=false) {
     if(!status)return;
-    if(reg.installing){show('Загружаем файлы для офлайн-режима (около 62 МБ). Не закрывайте страницу.');return;}
+    if(reg.installing){show('Загружаем файлы для офлайн-режима (около 86 МБ). Не закрывайте страницу.');return;}
     if(reg.waiting){show('Обновление готово. Закройте все открытые окна игры и откройте снова.',true);return;}
     if(!reg.active){show('Офлайн-кэш пока не готов. Проверьте подключение.',true);return;}
     try{if(repair)show('Проверяем и восстанавливаем файлы…');

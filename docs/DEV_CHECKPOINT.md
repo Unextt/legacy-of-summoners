@@ -646,3 +646,6 @@ CORE.1 bd5cd60 [FAST](https://github.com/Unextt/legacy-of-summoners/actions/runs
 
 ### CORE.4–6
 [17ff46d FAST](https://github.com/Unextt/legacy-of-summoners/actions/runs/49563947526) PASS integration, visual не назначен. CI подтвердил 45 пар, медиана боя 122,816 → 84,461 мс (Node, не FPS). Сужены запросы UI к расчёту интервала и HP. Диагностика по #dev-v025-telemetry. Журнал использует один разбор и проверяет обе записи перед восстановлением. V0.34 RC1 — обозначение пакета до приёмки. Далее — стресс, валидатор и FULL.
+
+### CORE.7–8
+[101cc3b TARGETED](https://github.com/Unextt/legacy-of-summoners/actions/runs/49564336567) 3/3 PASS. Включены 2 проверки конфликта восстановления, Chromium и WebKit. Добавлены qa/core-content.cjs и 5 мутаций в catalog, профиль сборок A/B в bench, ускоренные 1/4/8/24 ч и обратное обновление в v026-upgrade. Исправлена устаревшая оценка размера загрузки 62 → 86 МБ, сверено с manifest SW. Впереди проверка долгой сессии и FULL.

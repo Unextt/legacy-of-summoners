@@ -45,3 +45,15 @@ assert(launcher.includes('V0.34 RC1')&&page.includes('V0.34 RC1'));
 assert.equal(keys(G.Aura.catalog).length,22);
 for(const id of keys(G.Aura.catalog)){asset('assets/auras/'+id+'.png');asset('assets/auras/'+id+'-icon.png');}
 asset('assets/auras/manifest.json');
+
+const validate=require('../core-content.cjs');
+const ref=loadEngine(require('../merge-pwa-fixture.cjs').get(require('../core-profile.cjs').BASE));
+assert.deepEqual(validate(G,ref,files),[]);
+const bad={...G,FateCatalog:[...G.FateCatalog,G.FateCatalog[0]],
+ Aura:{...G.Aura,chest:{...G.Aura.chest,weights:[100]}},
+ skills:{...G.skills,broken:{cd:-1}},
+ Talent:{catalog:{...G.Talent.catalog,bad:{...G.Talent.catalog.tal_chaos_1,id:'bad',requires:'bad'}}}};
+const paths=new Set(files);paths.delete('assets/auras/fire.png');paths.add('assets/auras/Fire.png');
+const failures=validate(bad,ref,paths);
+for(const expected of ['duplicate ID','weights','skill/broken','talent/bad','Aura/fire.png'])assert(failures.some(x=>x.includes(expected)),expected);
+console.log('PASS CORE cross references and five injected catalog errors');
