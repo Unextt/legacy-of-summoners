@@ -74,7 +74,7 @@ function cityTitles(){
  '<div class="city-filters">'+citySelect('city-owned','Доступность титула',cityTitleFilter,[['all','Все титулы'],['owned','Полученные'],['locked','Не полученные']])+
  citySelect('city-rarity','Редкость титула',cityRarity,[['all','Все редкости'],...G.rarityNames.map((name,i)=>[i,name])])+
  citySelect('city-purpose','Назначение титула',cityPurpose,[['all','Все бонусы'],...Object.entries(G.City.labels)])+'</div>'+
- (list.map(([id,t])=>'<article class="city-title" style="--city-title-color:'+G.rarityColors[t.tier]+'">'+cityPrism(t)+'<div><h3>'+esc(t.name)+'</h3><small>'+esc(G.rarityNames[t.tier])+' · '+esc(t.source)+'</small><b>'+esc(cityBonus(t))+'</b></div>'+
+ (list.map(([id,t])=>'<article class="city-title" style="--city-title-color:'+G.rarityColors[t.tier]+'">'+cityPrism(t)+'<div><h3>'+esc(t.name)+'</h3><small>'+esc(displayName('rarity',t.tier))+' · '+esc(t.source)+'</small><b>'+esc(cityBonus(t))+'</b></div>'+
  (id===s.cityStory.active?'<small>'+uiLabel("Активен")+'</small>':s.cityStory.titles.includes(id)?btn('Выбрать','cityTitle:'+id,busy):'')+'</article>').join('')||'<small>'+uiLabel("Нет титулов с такими фильтрами.")+'</small>')+'</section>';
 }
 function cityView(){

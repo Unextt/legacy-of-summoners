@@ -162,7 +162,7 @@ function compEffectText(a){
  if(a.effect==='petShield')return 'Щит от навыка этого питомца: +'+infoNum(a.pct)+'% к добавляемой прочности. Сам предмет щит не создаёт.';
  if(a.effect==='petHeal')return 'Лечение от навыка этого питомца: +'+infoNum(a.pct)+'% к восстановленному здоровью.';
  const guard=a.effect.endsWith('Guard');
- return G.FateEffects[a.effect]+(guard?' · ':' +')+infoNum(guard?a.pct/2:a.pct)+'%';
+ return displayName('fateEffect',a.effect)+(guard?' · ':' +')+infoNum(guard?a.pct/2:a.pct)+'%';
 }
 function compGearView(id){
  const C=G.Companions,c=s.companions||C.blank(),busy=!!(s.fight||s.run),who=id===s.activePet?'Призыв I':id===G.Echo.secondaryPet(s)?'Призыв II':'Вне боя';

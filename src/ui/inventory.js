@@ -2,7 +2,7 @@
 
 function field(){return worldField();}let invSlot='all',invSort='new',invSelected=null,invForge=false,invBulk=false,invMarked=new Set(),invReturnAction=null;
 const INV_PAGE=20;
-const invName=k=>{const a=s.items[k],g=G.gearFor(k);return (a.broken?'⚠ ':'')+(a.plus?'+'+a.plus+' ':'')+displayGearName(k)+(k.includes('~')?' #'+k.split('~')[1]:'')+(a.affix!=='plain'?' · '+G.affixes[a.affix].name:'');};
+const invName=k=>{const a=s.items[k],g=G.gearFor(k);return (a.broken?'⚠ ':'')+(a.plus?'+'+a.plus+' ':'')+displayGearName(k)+(k.includes('~')?' #'+k.split('~')[1]:'')+(a.affix!=='plain'?' · '+displayName('affix',a.affix):'');};
 const invDesc=k=>['atk','def','hp'].map((st,i)=>G.itemBonus(s,k,st)?['АТК','ЗАЩ','HP'][i]+' +'+infoNum(G.itemBonus(s,k,st)):'').filter(Boolean).join(' · ')||'Нет активных бонусов';
 const invEquipped=slot=>slot==='weapon'?s.weapon:slot==='armor'?s.armor:s.extraGear[slot];
 // Display tier only: never use this in socket, forge, drop, set, sale or combat rules.
@@ -14,7 +14,7 @@ function invRankNote(g,current){if(!current)return '';const d=gearRankDelta(g,cu
 function invReset(){invSlot='all';invSort='new';invSelected=null;invForge=false;invBulk=false;invMarked.clear();invReturnAction=null;gearFilter='all';gearPage=0;}
 function invFiltered(){const worn=G.equipped(s);let ids=s.owned.filter(k=>(gearFilter==='all'||gearFilter==='sets'&&!!G.setFamily(k)||gearFilter==='unique'&&!!G.gearFor(k).fate||gearFilter==='equipped'&&worn.includes(k)||gearFilter==='spare'&&!worn.includes(k)||gearFilter==='favorite'&&s.items[k].favorite===true)&&(invSlot==='all'||G.gearFor(k).slot===invSlot));if(invSort==='new')ids.reverse();else if(invSort==='rarity')ids.sort((a,b)=>G.rarityOf(s.items[b],G.gearFor(b))-G.rarityOf(s.items[a],G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv);else if(invSort==='rank')ids.sort((a,b)=>gearDisplayRank(G.gearFor(b))-gearDisplayRank(G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='level')ids.sort((a,b)=>G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='name')ids.sort((a,b)=>G.gearFor(a).name.localeCompare(G.gearFor(b).name,'ru'));return ids;}
 function invPrune(){for(const id of invMarked)if(!G.manualBulkEligible(s,id))invMarked.delete(id);if(invSelected&&!s.owned.includes(invSelected)){invSelected=null;invForge=false;}}
-function invCell(k,equippedSlot=null){if(!k)return `<div class="inv-cell inv-empty" aria-label="${equippedSlot?esc(G.slots[equippedSlot])+' · пусто':'Пустая ячейка'}">${equippedSlot?'<span class="inv-placeholder">—</span>':''}</div>`;const a=s.items[k],g=G.gearFor(k),worn=G.equipped(s).includes(k),mark=invMarked.has(k),bulk=invBulk&&!equippedSlot,off=bulk&&!G.manualBulkEligible(s,k),delta=equippedSlot||worn||bulk?0:invRankDelta(k,g);return `<button type="button" class="inv-cell inv-r${g.rank} inv-q${G.rarityOf(a,g)}${g.dropOnly?' inv-exclusive':''}${a.broken?' inv-broken':''}${mark?' inv-marked':''}" data-act="${bulk?'invMark:':'invOpen:'}${esc(k)}" aria-label="${esc(invName(k)+' · ранг R'+gearDisplayRank(g)+(delta?' · '+(delta>0?'выше':'ниже')+' надетого на '+Math.abs(delta):'')+(g.fate?' · уникальный предмет':'')+(worn?' · надето':'')+(a.favorite?' · избранное':'')+(a.affix!=='plain'?' · свойство '+G.affixes[a.affix].name:'')+(mark?' · выбрано':''))}" ${bulk?'aria-pressed="'+mark+'"':''} ${off?'disabled':''}>${gearArt(k)}<span class="inv-rank">${g.fate?uniqueMark()+' ':''}R${gearDisplayRank(g)}${invRankArrow(delta)}</span>${a.favorite?'<span class="inv-star" aria-hidden="true">★</span>':''}${a.plus?'<span class="inv-plus">+'+a.plus+'</span>':''}${a.broken?'<span class="inv-flag">!</span>':worn&&!equippedSlot?'<span class="inv-flag inv-worn">✓</span>':mark?'<span class="inv-flag inv-worn">✓</span>':(a.affix!=='plain'||Object.keys(a.mastery||{}).length)?'<span class="inv-flag inv-affix" aria-hidden="true">'+uiLabel("С")+'</span>':''}</button>`;}
+function invCell(k,equippedSlot=null){if(!k)return `<div class="inv-cell inv-empty" aria-label="${equippedSlot?esc(displayName('slot',equippedSlot))+' · пусто':'Пустая ячейка'}">${equippedSlot?'<span class="inv-placeholder">—</span>':''}</div>`;const a=s.items[k],g=G.gearFor(k),worn=G.equipped(s).includes(k),mark=invMarked.has(k),bulk=invBulk&&!equippedSlot,off=bulk&&!G.manualBulkEligible(s,k),delta=equippedSlot||worn||bulk?0:invRankDelta(k,g);return `<button type="button" class="inv-cell inv-r${g.rank} inv-q${G.rarityOf(a,g)}${g.dropOnly?' inv-exclusive':''}${a.broken?' inv-broken':''}${mark?' inv-marked':''}" data-act="${bulk?'invMark:':'invOpen:'}${esc(k)}" aria-label="${esc(invName(k)+' · ранг R'+gearDisplayRank(g)+(delta?' · '+(delta>0?'выше':'ниже')+' надетого на '+Math.abs(delta):'')+(g.fate?' · уникальный предмет':'')+(worn?' · надето':'')+(a.favorite?' · избранное':'')+(a.affix!=='plain'?' · свойство '+displayName('affix',a.affix):'')+(mark?' · выбрано':''))}" ${bulk?'aria-pressed="'+mark+'"':''} ${off?'disabled':''}>${gearArt(k)}<span class="inv-rank">${g.fate?uniqueMark()+' ':''}R${gearDisplayRank(g)}${invRankArrow(delta)}</span>${a.favorite?'<span class="inv-star" aria-hidden="true">★</span>':''}${a.plus?'<span class="inv-plus">+'+a.plus+'</span>':''}${a.broken?'<span class="inv-flag">!</span>':worn&&!equippedSlot?'<span class="inv-flag inv-worn">✓</span>':mark?'<span class="inv-flag inv-worn">✓</span>':(a.affix!=='plain'||Object.keys(a.mastery||{}).length)?'<span class="inv-flag inv-affix" aria-hidden="true">'+uiLabel("С")+'</span>':''}</button>`;}
 
 let stoneQ=0,stoneFamily='ruby',stoneSource='ruby',stoneExchangeOpen=false;
 const stoneEffectNames={atk:'АТК',def:'ЗАЩ и сопротивление',hp:'HP',mp:'MP',potion:'лечение зельем',regen:'восстановление MP',crit:'шанс критического удара',pet:'сила питомца',critMult:'урон критического удара',magic:'маг. урона до защиты'};
@@ -81,7 +81,7 @@ function awAction(k,rest){if(!s)return;const id=invSelected;
  if(k==='awDecide'&&['yes','no'].includes(rest[0])){if(awCommit(()=>G.awDecide(s,id,rest[0]==='yes'))){awLocks.clear();awPickIndex=-1;}}
  render();}
 const growthLabels={"attackSpeed":"Скорость атаки","castSpeed":"Скорость колдовства","hpRegen":"HP от максимума в секунду","mpRegen":"MP от максимума в секунду","linkedRegen":"HP от максимума в секунду с питомцем","lifesteal":"Возврат здоровья за прямые попадания героя","ordinaryGuard":"Защита от обычных ударов","healPower":"Сила собственного лечения","petPower":"Сила питомца","magicPen":"Игнорирование сопротивления","directPower":"Сила прямых атак героя"};
-function fateEffectLabel(g){if(g.fate.effect==='shieldReceived')return 'Добавляемая прочность щита +'+g.fate.pct+'%. Предмет сам щит не создаёт.';return g.fate.effect==='seriesEcho'?'Каждый третий успешный обычный удар героя: +'+g.fate.pct+'% урона до защиты. Без дополнительной атаки.':G.FateEffects[g.fate.effect]+' · '+(g.fate.effect.endsWith('Guard')?'':' +')+g.fate.pct+'%';}
+function fateEffectLabel(g){if(g.fate.effect==='shieldReceived')return LosI18n.t('fate.ui.shield',{pct:g.fate.pct});return g.fate.effect==='seriesEcho'?LosI18n.t('fate.ui.echo',{pct:g.fate.pct}):displayName('fateEffect',g.fate.effect)+' · '+(g.fate.effect.endsWith('Guard')?'':' +')+g.fate.pct+'%';}
 function fateItemPanel(k){
  const g=G.gearFor(k),a=s.items[k];if(!g?.fate||!a)return '';
  const f=g.fate,source={elite:'Элитные враги',boss:'Боссы',dungeon:'Подземелья',rift:'Разломы'}[f.source];
@@ -102,17 +102,17 @@ function lootState(id){
 function lootProfile(g){
  if(!g.profile)return '';
  const L=G.Loot32,d=L.stats[g.profile];
- return '<small>'+esc(d.name)+' +'+infoNum(L.signature(g))+'% · основа</small>';
+ return '<small>'+esc(displayName('lootStat',g.profile))+' +'+infoNum(L.signature(g))+'% · '+LosI18n.t('gear.ui.signature')+'</small>';
 }
 function lootText(a,g,l){
- const L=G.Loot32,d=L.stats[l.key];return d.name+' +'+infoNum(L.value(a,g,l))+'%';
+ const L=G.Loot32,d=L.stats[l.key];return displayName('lootStat',l.key)+' +'+infoNum(L.value(a,g,l))+'%';
 }
 function lootLines(a,g,lines){
  if(!lines.length)return '';
  const L=G.Loot32;
  return '<div class="item-property-grid">'+lines.map(l=>{
   const d=L.stats[l.key],n=L.value(a,g,l),max=L.value(a,g,{...l,roll:100});
-  return '<div class="item-property-row"><span>'+esc(d.name)+'<small>Макс. для вещи: +'+infoNum(max)+'%</small></span><b class="'+(a.broken?'':'inv-up')+'">+'+infoNum(n)+'%</b></div>';
+  return '<div class="item-property-row"><span>'+esc(displayName('lootStat',l.key))+'<small>'+LosI18n.t('gear.ui.max')+'+'+infoNum(max)+'%</small></span><b class="'+(a.broken?'':'inv-up')+'">+'+infoNum(n)+'%</b></div>';
  }).join('')+'</div>';
 }
 function lootForge(id){

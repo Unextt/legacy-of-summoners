@@ -11606,6 +11606,526 @@
   "ui.label.574": [
     "Базовые значения до действующих усилителей, выносливости и поправки на уровень. Вероятности отдельных бросков, не суммируются.",
     "Base values before active boosts, stamina and level adjustment. Individual roll probabilities do not add together."
+  ],
+  "guide.city.name": [
+    "Города и гильдия",
+    "Cities and guild"
+  ],
+  "guide.city.desc": [
+    "Доступные задания принимаются автоматически. Прогресс учитывается и в офлайн-охоте. Награду забери после остановки охоты. У каждого города свой ранг репутации. Одновременно действует один выбранный титул.",
+    "Available quests are accepted automatically. Offline hunting also counts toward progress. Claim rewards after stopping your hunt. Each city has its own reputation rank. Only one selected title is active at a time."
+  ],
+  "guide.autoSkills.name": [
+    "Автоматические навыки",
+    "Automatic skills"
+  ],
+  "guide.autoSkills.desc": [
+    "Навыки применяются по готовности и при достаточной мане, в порядке выбора. Лечение и щиты тоже применяются по готовности. Список действует онлайн и в разломах, в том числе офлайн. Обычная офлайн-охота использует свой список. Отключение режима не сбрасывает выбор.",
+    "Skills activate when ready and mana is sufficient, in selection order. Healing and shields also activate when ready. This list applies online and in rifts, including offline. Normal offline hunting uses a separate list. Disabling the mode preserves your selection."
+  ],
+  "guide.encounters.name": [
+    "Случайные встречи",
+    "Random encounters"
+  ],
+  "guide.encounters.desc": [
+    "Каждые 10 подходящих побед: 15% — редкий противник, 10% — сокровищница, 5% — святилище, 70% — без события. Герой от ур. 5, враг от −5 до +3 уровней относительно героя. Только обычная онлайн-охота без приручения. Повтор остановится; встречу можно принять или пропустить позже. Сокровищница и святилище не считаются победами.",
+    "Every 10 eligible victories: 15% rare enemy, 10% treasure vault, 5% shrine, 70% no event. Hero level 5 or higher; enemy level −5 to +3 relative to hero. Normal online hunting only, without taming. Repeat hunting pauses; accept or skip the encounter later. Vaults and shrines do not count as victories."
+  ],
+  "guide.forgeExtra.name": [
+    "Расширенная кузница",
+    "Advanced forge"
+  ],
+  "guide.forgeExtra.desc": [
+    "Разбор подходящей запасной вещи даёт 1–3 материала. Перековка меняет свойство за 75 золота × ранг и 1 куб. Перенос заточки оружия, брони, шлема или обуви на исправную вещь +0 того же слота и ранга: 50 золота × ранг × заточка. Донор остаётся с +0. Избранные, надетые и именные доноры запрещены. Обмен: 2 камня одного типа на 1 другого того же качества за 40–240 золота (40 × номер качества). Операции вне боя и забега.",
+    "Salvage eligible spare gear for 1–3 materials. Reforging changes an affix for 75 gold × rank and 1 cube. Transfer enchantment from a weapon, armor, helmet or boots to undamaged +0 gear of the same slot and rank: 50 gold × rank × enchantment level. The donor remains at +0. Favorites, equipped and named donors are excluded. Exchange 2 stones of one type for 1 of another at the same quality for 40–240 gold (40 × quality tier). Operations are outside battle and runs."
+  ],
+  "guide.sets.name": [
+    "Комплекты и именные вещи",
+    "Sets and named items"
+  ],
+  "guide.sets.desc": [
+    "Бонусы за 2, 4 и 6 разных исправных надетых вещей одного комплекта складываются. Всего 12 семейств. Именные реликвии имеют собственные свойства и не входят в комплект. Предпросмотр вещи показывает изменение бонусов.",
+    "Bonuses for 2, 4 and 6 different, undamaged equipped items of the same set stack. There are 12 families. Named relics have their own effects and are not part of sets. Item previews show changes to bonuses."
+  ],
+  "guide.hero.name": [
+    "Характеристики",
+    "Stats"
+  ],
+  "guide.hero.desc": [
+    "Атака — урон до защиты и критического удара. Защита снижает физический урон, сопротивление — магический. HP — здоровье, MP — мана. Базовый шанс критического удара до 35%, камни добавляют до 3 п. п.; другие бонусы учитываются отдельно. Базовый множитель 1,65. Точность уменьшает штраф обычных атак против более сильных и элитных врагов. Уклонение не действует на тяжёлые атаки босса. Скорость атаки сокращает интервал ударов (до +175%, временно +300%); скорость колдовства — подготовку навыка (до +75%, временно +100%). Откат считается отдельно. Шаг боя 0,25 с. Навыки и питомцы не используют проверку попадания обычной атаки. В разломах действуют дополнительные модификаторы. «Критический шанс» повышает шанс, «Удача» — множитель критического удара.",
+    "Attack is damage before defense and critical hits. Defense reduces physical damage; resistance reduces magical damage. HP is health; MP is mana. Base critical chance is capped at 35%; stones add up to 3 percentage points, with other bonuses calculated separately. Base multiplier is 1.65. Accuracy reduces the basic attack penalty against stronger and elite enemies. Evasion does not apply to heavy boss attacks. Attack speed reduces attack intervals (up to +175%, temporarily +300%); cast speed reduces skill preparation (up to +75%, temporarily +100%). Cooldowns are separate. Combat ticks every 0.25 seconds. Skills and pets do not use the basic attack hit check. Additional modifiers apply in rifts. Critical chance raises the chance; Luck raises the critical damage multiplier."
+  ],
+  "guide.belt.name": [
+    "Пояс и единство",
+    "Belt and unity"
+  ],
+  "guide.belt.desc": [
+    "Призванный питомец даёт 100% единства, питомец в поясе — 60% с округлением вниз, но не атакует. Единство с ур. 3 растёт каждые 3 уровня, от обучения и заточки. Для здоровья бонус ×5 до округления. Слоты открываются на ур. 5, 10, 25, 40, 80, 120; бонусы складываются. Роли не совмещаются. Броня основного питомца добавляет защиту хозяину.",
+    "A summoned pet grants 100% unity; a belt pet grants 60%, rounded down, but does not attack. Unity unlocks at level 3 and grows every 3 levels, through training and enchantment. Health bonuses are multiplied by 5 before rounding. Slots unlock at levels 5, 10, 25, 40, 80 and 120; bonuses stack. Roles are mutually exclusive. The primary pet's armor increases the owner's defense."
+  ],
+  "guide.pets.name": [
+    "Питомцы и ферма",
+    "Pets and farm"
+  ],
+  "guide.pets.desc": [
+    "В обычной охоте основной питомец получает базовый опыт врага, ферма — 40%. Репутация может усилить опыт. В разломах распределение отдельное. При включённой офлайн-охоте ферма получает пассивный опыт за свободные полные минуты в пределах 2 ч. Предел — уровень героя и стадия эволюции. Пояс и обычный резерв не получают боевой опыт. Сила повышает атаку, навык — его эффект, единство — бонус героя.",
+    "In normal hunting, the primary pet receives the enemy's base experience and the farm receives 40%. Reputation can increase experience. Rifts use separate distribution. With offline hunting enabled, the farm receives passive experience for unused full minutes within the 2-hour limit. Progress is limited by hero level and evolution stage. Belt pets and ordinary reserve pets earn no combat experience. Power improves attack, skill improves its effect, and unity improves the hero's bonus."
+  ],
+  "guide.taming.name": [
+    "Приручение",
+    "Taming"
+  ],
+  "guide.taming.desc": [
+    "Выбери нужного врага и нажми «Приручить». Пустая карта расходуется при начале боя. Шанс проверяется после победы. Зеркальная карта возвращает пустую карту при неудаче после победы, но не при поражении. Мастерство умножает шанс на 1 + 0,04 × ранг (до 5). Редкие карты выпадают с соответствующих врагов.",
+    "Choose an enemy and tap Tame. An empty card is consumed at the start of battle. Success is rolled after victory. A mirror card restores the empty card if taming fails after victory, but not after defeat. Mastery multiplies the chance by 1 + 0.04 × rank (up to 5). Rare cards drop from their corresponding enemies."
+  ],
+  "guide.evolution.name": [
+    "Эволюция и овербридинг питомца",
+    "Pet evolution and overbreeding"
+  ],
+  "guide.evolution.desc": [
+    "Эволюция новых питомцев с ур. 50 и 100; пределы стадий: 60, 115, 150. Каждый уровень сверх требования даёт 1 дополнительный JP. У мигрированных питомцев пороги могут отличаться — смотри карточку. Зачарование до +5 требует резервного донора того же вида без заточки и экипировки. При успехе донор исчезает; при неудаче сохраняется только с защитой.",
+    "New pets evolve at levels 50 and 100; stage caps are 60, 115 and 150. Every level beyond the requirement grants 1 extra JP. Migrated pets may have different thresholds; check their card. Enchanting up to +5 requires an unenchanted reserve donor of the same species without equipment. On success the donor disappears; on failure it survives only with protection."
+  ],
+  "guide.jobs.name": [
+    "JP, JLv и профессии",
+    "JP, JLv and professions"
+  ],
+  "guide.jobs.desc": [
+    "JP — очки профессии за победы и задания. Тратятся на JLv, навыки и приручение. JLv — уровень профессии; при её смене сбрасывается до 1. Уровни сверх требования дают овербридинг: +3 базовых HP, +2 базовых MP, +1 к базовой атаке за уровень. У питомца собственные JP. Выбор профессии и специализации необратим.",
+    "JP are profession points earned from victories and quests. Spend them on JLv, skills and taming. JLv is profession level; it resets to 1 after changing profession. Levels beyond the requirement grant overbreeding: +3 base HP, +2 base MP and +1 base attack per level. Pets have their own JP. Profession and specialization choices are irreversible."
+  ],
+  "guide.gear.name": [
+    "Ранг и редкость",
+    "Rank and rarity"
+  ],
+  "guide.gear.desc": [
+    "Ранг R1–R7 и требуемый уровень определяют базовые характеристики. Редкость независима: обычная, необычная, редкая, эпическая, легендарная, мифическая. Чем выше редкость, тем сильнее бонусы ненулевых базовых характеристик. Величина зависит от ранга и характеристики; точные бонусы указаны в карточке вещи. Источник добычи ограничивает редкость. Избранное защищает от продажи.",
+    "Rank R1–R7 and required level determine base stats. Rarity is independent: common, uncommon, rare, epic, legendary and mythic. Higher rarity increases nonzero base stats more. The amount depends on rank and stat; exact bonuses are displayed on the item card. Loot sources limit rarity. Favorites are protected from sale."
+  ],
+  "guide.forge.name": [
+    "Заточка и улучшение",
+    "Enchanting and upgrading"
+  ],
+  "guide.forge.desc": [
+    "Оружие, броня, шлем и обувь затачиваются до +20 за куб и золото. С текущей заточки +4 есть риск поломки. Защитный порошок предотвращает поломку, древний куб повышает шанс. Повреждённая вещь не даёт бонусов; порошок восстановления чинит её. Улучшение до 10 повышает базовые характеристики отдельно. Шанс и цена — в кузнице.",
+    "Weapons, armor, helmets and boots can be enchanted to +20 using cubes and gold. From +4 there is a risk of breaking. Protection powder prevents breakage; ancient cubes increase the chance. Broken gear grants no bonuses; restoration powder repairs it. Upgrading to 10 improves base stats separately. See the forge for chances and prices."
+  ],
+  "guide.stones.name": [
+    "Камни душ",
+    "Soul stones"
+  ],
+  "guide.stones.desc": [
+    "10 типов, 6 качеств. Синтез: 3 одинаковых камня предыдущего качества и золото. Обмен: 2 камня на 1 другого типа того же качества за 40–240 золота. Требования по качеству: R1/2/3/4/5/7, ур. 1/20/30/80/100/150. Оружие и броня: 2 гнезда; остальные вещи: 1. Извлечение за 15 золота уничтожает камень. Особые свойства ограничены общими пределами. Камни дают до 3 п. п. шанса критического удара сверх базового. Повреждённая вещь не даёт бонусов.",
+    "10 types, 6 qualities. Synthesize using 3 identical stones of the previous quality and gold. Exchange 2 stones for 1 of another type at the same quality for 40–240 gold. Quality requirements: R1/2/3/4/5/7, levels 1/20/30/80/100/150. Weapons and armor have 2 sockets; other gear has 1. Extraction costs 15 gold and destroys the stone. Special effects are subject to global caps. Stones grant up to 3 percentage points of critical chance above the base. Broken gear grants no bonuses."
+  ],
+  "guide.cards.name": [
+    "Карты навыков",
+    "Skill cards"
+  ],
+  "guide.cards.desc": [
+    "Надетая карта снижает расход маны на свой ранг (минимум 1 MP) и прибавляет 0,25 эффективного ранга навыка за каждый +1. Откат и подготовка не меняются. Объединение: 2 свободные карты одного навыка и ранга, 1 куб. Шансы +1→+2: 85%, +2→+3: 65%, +3→+4: 45%, +4→+5: 30%. При неудаче карты и куб расходуются.",
+    "An equipped card reduces MP cost by its rank (minimum 1 MP) and adds 0.25 effective skill ranks per +1. Cooldown and cast time are unchanged. Combine 2 unequipped cards for the same skill and rank with 1 cube. Chances: +1→+2 85%, +2→+3 65%, +3→+4 45%, +4→+5 30%. Failure consumes both cards and the cube."
+  ],
+  "guide.boss.name": [
+    "Карты боссов",
+    "Boss cards"
+  ],
+  "guide.boss.desc": [
+    "Все полученные карты постоянно усиливают героя. Одна активная карта даёт дополнительную характеристику и эффект один раз за бой (кроме приручения). Полные комплекты дают постоянные +2,5–3,5%. Ранги I–V: 0/2/5/10/18 дубликатов сверх первой карты. Лишние копии продаются автоматически. Гарантия выпадения считается отдельно для каждого босса и отключается на ранге V. Точные значения — в каталоге.",
+    "Every collected card permanently strengthens the hero. One active card grants an additional stat and a once-per-battle effect (excluding taming). Complete sets permanently grant +2.5–3.5%. Ranks I–V: 0/2/5/10/18 duplicates beyond the first card. Excess copies are sold automatically. Guaranteed drops are tracked separately for each boss and cease at rank V. See the catalog for exact values."
+  ],
+  "guide.hunt.name": [
+    "Охота и бой",
+    "Hunting and combat"
+  ],
+  "guide.hunt.desc": [
+    "Обычные атаки автоматические. Навыки — вручную или в авторежиме. Зелье: базово 45% максимальных HP, откат 5 с. Камни усиливают лечение, модификаторы разлома могут менять лечение и откат. Боссы предупреждают о тяжёлой атаке. Обычное поражение отнимает 5% золота с округлением вниз; в разломе этого штрафа нет. Вне боя здоровье и мана восстанавливаются, кроме незавершённых забегов.",
+    "Basic attacks are automatic. Skills are manual or automatic. Potions restore 45% of maximum HP by default, with a 5-second cooldown. Stones improve healing; rift modifiers may alter healing and cooldown. Bosses telegraph heavy attacks. Normal defeat costs 5% of gold, rounded down; rifts have no such penalty. Health and mana regenerate outside combat except during unfinished runs."
+  ],
+  "guide.farm.name": [
+    "Автоохота и офлайн",
+    "Auto-hunt and offline play"
+  ],
+  "guide.farm.desc": [
+    "На обычной охоте нажми «Начать офлайн-охоту». Боссы, приручение и подземелья исключены. Для разломов есть собственные переключатели автобоя и офлайн-режима. Лимит офлайн — 2 ч, аукцион — 24 ч. Обычная охота прекращается при возвращении; разлом сохраняет маршрут. Награды за завершённые бои уже начислены. Резерв ценной добычи останавливает обычную охоту.",
+    "Tap Start offline hunt in normal hunting. Bosses, taming and dungeons are excluded. Rifts have separate auto-battle and offline switches. Offline limit: 2 hours; auction: 24 hours. Normal hunting stops on return; rifts preserve the route. Completed battle rewards have already been granted. Pending valuable loot stops normal hunting."
+  ],
+  "guide.loot.name": [
+    "Добыча и резерв",
+    "Loot and reserve"
+  ],
+  "guide.loot.desc": [
+    "Награды уже начислены. При полной сумке ценная вещь может попасть в резерв: освободи место и забери её. До этого новые бои приостановлены. История хранит последние 50 боёв с предметной добычей. Уведомления — в разделе «Ещё».",
+    "Rewards have already been granted. If the bag is full, a valuable item may enter the reserve: make room and claim it. New battles pause until then. History stores the last 50 battles with item loot. Notifications are in More."
+  ],
+  "guide.dungeon.name": [
+    "Подземелья и задания",
+    "Dungeons and quests"
+  ],
+  "guide.dungeon.desc": [
+    "В подземелье комнаты проходят по очереди, без автоматического восстановления здоровья и маны между ними. Скрытые подземелья требуют прохождения предшественника и ключа. Поражение или выход завершает забег, полученная добыча остаётся. Задания и награды — в городах.",
+    "Clear dungeon rooms in order, without automatic health or mana regeneration between rooms. Hidden dungeons require clearing the predecessor and a key. Defeat or leaving ends the run; collected loot is kept. Quests and rewards are in cities."
+  ],
+  "guide.economy.name": [
+    "Выносливость и валюты",
+    "Stamina and currencies"
+  ],
+  "guide.economy.desc": [
+    "При выносливости от 5 победа даёт +20% опыта и JP, расходуя 5 выносливости, если нет стабилизатора. 20 энергии душ обмениваются на 40 золота. Кристаллы добываются в игре. Скрытая деревня ускоряет восстановление выносливости вне боя.",
+    "With at least 5 stamina, victory grants +20% EXP and JP, consuming 5 stamina unless a stabilizer is active. Exchange 20 soul energy for 40 gold. Crystals are earned in-game. Hidden Village accelerates stamina regeneration outside combat."
+  ],
+  "guide.market.name": [
+    "Аукцион и склад",
+    "Auction and storage"
+  ],
+  "guide.market.desc": [
+    "На аукционе торгуют NPC. Цены и запасы меняются каждые 120 с активной игры. До 8 лотов. Сбор при выставлении — 5% (минимум 1), налог продажи — 5%, округление вверх. Склад: до 500 единиц расходников, материалов и пустых карт. Для использования забери их со склада.",
+    "NPCs trade at the auction. Prices and stocks change every 120 seconds of active play. Up to 8 listings. Listing fee 5% (minimum 1), sales tax 5%, rounded up. Storage holds up to 500 consumables, materials and empty cards. Withdraw them before use."
+  ],
+  "guide.save.name": [
+    "Сохранения и обновления",
+    "Saves and updates"
+  ],
+  "guide.save.desc": [
+    "Прогресс хранится на устройстве. Экспорт создаёт JSON-копию, импорт заменяет прогресс после подтверждения и не начисляет прошлое отсутствие. Обычный незавершённый бой при перезапуске отменяется; разлом сохраняет маршрут и бой. Перед удалением данных Safari или переустановкой обязательно экспортируй сохранение. Для обновления открой игру с интернетом.",
+    "Progress is stored on the device. Export creates a JSON backup; import replaces progress after confirmation and does not award past offline time. Unfinished normal battles cancel on restart; rifts preserve the route and fight. Always export your save before clearing Safari data or reinstalling. Open the game while connected to update."
+  ],
+  "lootStat.crit.name": [
+    "Шанс крита",
+    "Critical chance"
+  ],
+  "lootStat.critMult.name": [
+    "Критический урон",
+    "Critical damage"
+  ],
+  "lootStat.leech.name": [
+    "Вампиризм",
+    "Life steal"
+  ],
+  "lootStat.hpPct.name": [
+    "Макс. HP",
+    "Max HP"
+  ],
+  "lootStat.mpPct.name": [
+    "Макс. MP",
+    "Max MP"
+  ],
+  "lootStat.accuracy.name": [
+    "Точность",
+    "Accuracy"
+  ],
+  "lootStat.evasion.name": [
+    "Уклонение",
+    "Evasion"
+  ],
+  "lootStat.attackSpeed.name": [
+    "Скорость атаки",
+    "Attack speed"
+  ],
+  "lootStat.castSpeed.name": [
+    "Скорость чар",
+    "Cast speed"
+  ],
+  "lootStat.petPct.name": [
+    "Урон питомцев",
+    "Pet damage"
+  ],
+  "lootStat.regen.name": [
+    "Восстановление MP",
+    "MP regeneration"
+  ],
+  "lootStat.heal.name": [
+    "Лечение навыками",
+    "Skill healing"
+  ],
+  "fateEffect.lowHpLeech.name": [
+    "Вампиризм при HP героя ниже 35%; ограничение лечения от фактического урона",
+    "Life steal below 35% hero HP; healing capped by actual damage"
+  ],
+  "fateEffect.burnDamage.name": [
+    "Урон героя по горящей цели",
+    "Hero damage against burning targets"
+  ],
+  "fateEffect.frostDamage.name": [
+    "Урон героя по замедленной цели",
+    "Hero damage against slowed targets"
+  ],
+  "fateEffect.lowMpDamage.name": [
+    "Урон навыков героя при MP ниже 35%",
+    "Hero skill damage below 35% MP"
+  ],
+  "fateEffect.bleedDamage.name": [
+    "Урон героя по кровоточащей цели",
+    "Hero damage against bleeding targets"
+  ],
+  "fateEffect.interruptDamage.name": [
+    "Урон следующего собственного атакующего навыка после успешного прерывания тяжёлой атаки",
+    "Damage of the next offensive hero skill after successfully interrupting a heavy attack"
+  ],
+  "fateEffect.executeDamage.name": [
+    "Урон героя по цели ниже 30% HP",
+    "Hero damage against targets below 30% HP"
+  ],
+  "fateEffect.petSkillDamage.name": [
+    "Урон активного навыка питомца",
+    "Pet active skill damage"
+  ],
+  "fateEffect.lowHpDamage.name": [
+    "Урон героя при HP ниже 35%",
+    "Hero damage below 35% HP"
+  ],
+  "fateEffect.bossSkillDamage.name": [
+    "Урон навыков героя боссу",
+    "Hero skill damage against bosses"
+  ],
+  "fateEffect.longFightDamage.name": [
+    "Урон героя после 20 секунд боя",
+    "Hero damage after 20 seconds of combat"
+  ],
+  "fateEffect.highMpDamage.name": [
+    "Урон навыков героя при MP выше 80%",
+    "Hero skill damage above 80% MP"
+  ],
+  "fateEffect.lowHpGuard.name": [
+    "Снижение входящего урона при HP ниже 35%",
+    "Incoming damage reduction below 35% HP"
+  ],
+  "fateEffect.healReceived.name": [
+    "Полученное героем активное лечение от навыков и зелья, кроме Поглощения, без перелечения",
+    "Active healing received by the hero from skills and potions, excluding Absorption and overhealing"
+  ],
+  "fateEffect.shieldReceived.name": [
+    "Размер нового щита, без умножения существующего",
+    "Size of a new shield; existing shields are not multiplied"
+  ],
+  "fateEffect.lowMpRegen.name": [
+    "Восстановление MP при MP ниже 35%",
+    "MP regeneration below 35% MP"
+  ],
+  "fateEffect.emergencyWard.name": [
+    "Щит от максимального HP при первом пересечении 25% HP за бой",
+    "Shield based on maximum HP when first crossing below 25% HP per battle"
+  ],
+  "fateEffect.magicGuard.name": [
+    "Снижение входящего магического урона",
+    "Incoming magical damage reduction"
+  ],
+  "fateEffect.telegraphGuard.name": [
+    "Снижение урона подготовленной атаки",
+    "Telegraphed attack damage reduction"
+  ],
+  "fateEffect.longFightGuard.name": [
+    "Снижение входящего урона после 20 секунд боя",
+    "Incoming damage reduction after 20 seconds of combat"
+  ],
+  "fateEffect.bossGuard.name": [
+    "Снижение входящего урона босса",
+    "Incoming boss damage reduction"
+  ],
+  "fateEffect.highHpDamage.name": [
+    "Урон героя при HP выше 80%",
+    "Hero damage above 80% HP"
+  ],
+  "fateEffect.evadeDamage.name": [
+    "Урон следующего собственного попадания после уклонения",
+    "Damage of the next hero hit after evasion"
+  ],
+  "fateEffect.seriesEcho.name": [
+    "Каждый третий успешный обычный удар героя усилен, без дополнительного срабатывания навыков",
+    "Every third successful hero basic attack is empowered, without additional skill triggers"
+  ],
+  "fateEffect.dualPetDamage.name": [
+    "Урон второго призванного питомца при двух активных призывах",
+    "Damage of the second summoned pet when two are active"
+  ],
+  "fateEffect.petHighHpDamage.name": [
+    "Урон экипированного активного питомца при HP героя выше 80%",
+    "Equipped active pet damage above 80% hero HP"
+  ],
+  "fateEffect.petFrostDamage.name": [
+    "Урон питомца по замедленной морозом цели",
+    "Pet damage against frost-slowed targets"
+  ],
+  "fateEffect.petHeal.name": [
+    "Размер лечения, совершённого экипированным питомцем",
+    "Healing from the equipped pet"
+  ],
+  "fateEffect.petBleedDamage.name": [
+    "Урон питомца по кровоточащей цели",
+    "Pet damage against bleeding targets"
+  ],
+  "fateEffect.petExecute.name": [
+    "Урон питомца по цели ниже 30% HP",
+    "Pet damage against targets below 30% HP"
+  ],
+  "fateEffect.petWeakDamage.name": [
+    "Урон питомца по ослабленной цели",
+    "Pet damage against weakened targets"
+  ],
+  "fateEffect.petBurnDamage.name": [
+    "Урон питомца по горящей цели",
+    "Pet damage against burning targets"
+  ],
+  "fateEffect.petTelegraphDamage.name": [
+    "Урон питомца при подготовке атаки противником",
+    "Pet damage while the enemy prepares an attack"
+  ],
+  "fateEffect.petBossDamage.name": [
+    "Урон питомца боссу",
+    "Pet damage against bosses"
+  ],
+  "fateEffect.petLongFightDamage.name": [
+    "Урон питомца после 20 секунд боя",
+    "Pet damage after 20 seconds of combat"
+  ],
+  "fateEffect.petShield.name": [
+    "Размер нового щита от экипированного питомца",
+    "Size of a new shield from the equipped pet"
+  ],
+  "fateEffect.petLowHpGuard.name": [
+    "Снижение урона герою при HP ниже 35%, пока питомец активен",
+    "Hero damage reduction below 35% HP while the pet is active"
+  ],
+  "fateEffect.petMagicGuard.name": [
+    "Снижение магического урона герою, пока питомец активен",
+    "Hero magical damage reduction while the pet is active"
+  ],
+  "fateEffect.petTelegraphGuard.name": [
+    "Снижение подготовленного удара герою, пока питомец активен",
+    "Hero telegraphed attack damage reduction while the pet is active"
+  ],
+  "fateEffect.petBossGuard.name": [
+    "Снижение урона босса герою, пока питомец активен",
+    "Hero boss damage reduction while the pet is active"
+  ],
+  "fateEffect.petLongFightGuard.name": [
+    "Снижение урона герою после 20 секунд, пока питомец активен",
+    "Hero damage reduction after 20 seconds while the pet is active"
+  ],
+  "fateEffect.petDualDamage.name": [
+    "Урон экипированного питомца при двух активных призывах",
+    "Equipped pet damage while two summons are active"
+  ],
+  "encounter.goblin.name": [
+    "Сокровищный гоблин",
+    "Treasure Goblin"
+  ],
+  "encounter.mimic.name": [
+    "Мимик",
+    "Mimic"
+  ],
+  "encounter.golden.name": [
+    "Золотой монстр",
+    "Golden Monster"
+  ],
+  "encounter.awakened.name": [
+    "Пробуждённый зверь",
+    "Awakened Beast"
+  ],
+  "encounter.rift.name": [
+    "Пространственный разлом",
+    "Spatial Rift"
+  ],
+  "encounter.keeper.name": [
+    "Древний хранитель",
+    "Ancient Keeper"
+  ],
+  "encounter.elite.name": [
+    "Редкий противник",
+    "Rare Enemy"
+  ],
+  "encounter.chest.name": [
+    "Забытая сокровищница",
+    "Forgotten Vault"
+  ],
+  "encounter.shrine.name": [
+    "Тайное святилище",
+    "Secret Shrine"
+  ],
+  "slot.weapon.name": [
+    "Оружие",
+    "Weapon"
+  ],
+  "slot.armor.name": [
+    "Броня",
+    "Armor"
+  ],
+  "slot.head.name": [
+    "Голова",
+    "Head"
+  ],
+  "slot.feet.name": [
+    "Обувь",
+    "Footwear"
+  ],
+  "slot.ring.name": [
+    "Кольцо",
+    "Ring"
+  ],
+  "slot.belt.name": [
+    "Пояс",
+    "Belt"
+  ],
+  "fate.ui.echo": [
+    "Каждый третий успешный обычный удар героя: +{pct}% урона до защиты. Без дополнительной атаки.",
+    "Every third successful hero basic attack: +{pct}% damage before defense. No additional attack."
+  ],
+  "affix.plain.name": [
+    "Обычный",
+    "Common"
+  ],
+  "affix.fierce.name": [
+    "Яростный",
+    "Fierce"
+  ],
+  "affix.sturdy.name": [
+    "Прочный",
+    "Sturdy"
+  ],
+  "affix.vital.name": [
+    "Живучий",
+    "Vital"
+  ],
+  "rarity.0.name": [
+    "Обычный",
+    "Common"
+  ],
+  "rarity.1.name": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "rarity.2.name": [
+    "Редкий",
+    "Rare"
+  ],
+  "rarity.3.name": [
+    "Эпический",
+    "Epic"
+  ],
+  "rarity.4.name": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "rarity.5.name": [
+    "Мифический",
+    "Mythic"
+  ],
+  "fate.ui.shield": [
+    "Добавляемая прочность щита +{pct}%. Предмет сам щит не создаёт.",
+    "Additional shield strength +{pct}%. The item does not create a shield on its own."
+  ],
+  "gear.ui.signature": [
+    "основа",
+    "base"
+  ],
+  "gear.ui.max": [
+    "Макс. для вещи: ",
+    "Item maximum: "
+  ],
+  "guide.ui.aria": [
+    "Справка: {name}",
+    "Help: {name}"
   ]
 };
   const languages=['ru','en'];
