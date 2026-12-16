@@ -12126,6 +12126,710 @@
   "guide.ui.aria": [
     "Справка: {name}",
     "Help: {name}"
+  ],
+  "ui.fragment.0": [
+    "Ауры",
+    "Auras"
+  ],
+  "ui.fragment.1": [
+    "Пыль стихий: ",
+    "Elemental dust: "
+  ],
+  "ui.fragment.2": [
+    " · дубликаты автоматически превращаются в пыль.",
+    " · duplicates are automatically converted to dust."
+  ],
+  "ui.fragment.3": [
+    "Редкая или выше гарантирована к ",
+    "Rare or higher guaranteed by "
+  ],
+  "ui.fragment.4": [
+    "Активная аура: ",
+    "Active aura: "
+  ],
+  "ui.fragment.5": [
+    "Открыто ",
+    "Unlocked "
+  ],
+  "ui.fragment.6": [
+    "Атака ",
+    "Attack "
+  ],
+  "ui.fragment.7": [
+    " с",
+    " s"
+  ],
+  "ui.fragment.8": [
+    "Тяжёлая атака · ",
+    "Heavy attack · "
+  ],
+  "ui.fragment.9": [
+    "Опыт ",
+    "EXP "
+  ],
+  "ui.fragment.10": [
+    "Выносл. ",
+    "Stamina "
+  ],
+  "ui.fragment.11": [
+    "Ур. ",
+    "Lv. "
+  ],
+  "ui.fragment.12": [
+    "Карты боссов",
+    "Boss cards"
+  ],
+  "ui.fragment.13": [
+    "Коллекция ",
+    "Collection "
+  ],
+  "ui.fragment.14": [
+    " комплектов собрано",
+    " sets completed"
+  ],
+  "ui.fragment.15": [
+    " карт",
+    " cards"
+  ],
+  "ui.fragment.16": [
+    " Один раз за бой, не при приручении.",
+    " Once per battle, except taming."
+  ],
+  "ui.fragment.17": [
+    "Копий ",
+    "Copies "
+  ],
+  "ui.fragment.18": [
+    "Максимальный ранг. Лишние копии продаются за ",
+    "Maximum rank. Extra copies sell for "
+  ],
+  "ui.fragment.19": [
+    " золота.",
+    " gold."
+  ],
+  "ui.fragment.20": [
+    "Гарантия: ",
+    "Guarantee: "
+  ],
+  "ui.fragment.21": [
+    "Выполни «",
+    "Complete “"
+  ],
+  "ui.fragment.22": [
+    "Завершённые · ",
+    "Completed · "
+  ],
+  "ui.fragment.23": [
+    "Комната ",
+    "Room "
+  ],
+  "ui.fragment.24": [
+    "Бонусы доступны с ",
+    "Bonuses unlock at level "
+  ],
+  "ui.fragment.25": [
+    "-го уровня.",
+    "."
+  ],
+  "ui.fragment.26": [
+    "Возможные источники: ",
+    "Possible sources: "
+  ],
+  "ui.fragment.27": [
+    "Пыль небес: ",
+    "Celestial dust: "
+  ],
+  "ui.fragment.28": [
+    "/24 · повторные крылья разбираются автоматически",
+    "/24 · duplicate wings are automatically salvaged"
+  ],
+  "ui.fragment.29": [
+    "Дубликаты разобраны · +",
+    "Duplicates salvaged · +"
+  ],
+  "ui.fragment.30": [
+    " пыли небес",
+    " celestial dust"
+  ],
+  "ui.fragment.31": [
+    "Добыча из сундуков · ",
+    "Chest loot · "
+  ],
+  "ui.fragment.32": [
+    "Если не выпала редкость «",
+    "If no “"
+  ],
+  "ui.fragment.33": [
+    "Найдено ",
+    "Found "
+  ],
+  "ui.fragment.34": [
+    "Добыча в резерве · ",
+    "Reserved loot · "
+  ],
+  "ui.fragment.35": [
+    "Следующее качество с ",
+    "Next quality at "
+  ],
+  "ui.fragment.36": [
+    "Качество · ",
+    "Quality · "
+  ],
+  "ui.fragment.37": [
+    "П",
+    "P"
+  ],
+  "ui.fragment.38": [
+    " шт.",
+    " pcs"
+  ],
+  "ui.fragment.39": [
+    "Уровень ",
+    "Level "
+  ],
+  "ui.fragment.40": [
+    "Суммарное единство пояса · ",
+    "Total belt unity · "
+  ],
+  "ui.fragment.41": [
+    " слотов. Активный питомец не включён в эти суммы.",
+    " slots. The active pet is excluded from these totals."
+  ],
+  "ui.fragment.42": [
+    "Пояс: ",
+    "Belt: "
+  ],
+  "ui.fragment.43": [
+    "Герой: ",
+    "Hero: "
+  ],
+  "ui.fragment.44": [
+    " · АТК +15%",
+    " · ATK +15%"
+  ],
+  "ui.fragment.45": [
+    "Мировой канал · ",
+    "World channel · "
+  ],
+  "ui.fragment.46": [
+    "Ступень ",
+    "Tier "
+  ],
+  "ui.fragment.47": [
+    " из 5",
+    " of 5"
+  ],
+  "ui.fragment.48": [
+    "Пройдено ",
+    "Cleared "
+  ],
+  "ui.fragment.49": [
+    " ур. 135–150",
+    " Lv. 135–150"
+  ],
+  "ui.fragment.50": [
+    "Победы ",
+    "Victories "
+  ],
+  "ui.fragment.51": [
+    " Древние кубы",
+    " Ancient cubes"
+  ],
+  "ui.fragment.52": [
+    " Золото · JP",
+    " Gold · JP"
+  ],
+  "ui.fragment.53": [
+    " этаж",
+    " floor"
+  ],
+  "ui.fragment.54": [
+    "Модификатор · ",
+    "Modifier · "
+  ],
+  "ui.fragment.55": [
+    "До трёх каждого вида на владельца.",
+    "Up to three of each type per owner."
+  ],
+  "ui.fragment.56": [
+    "Вид: ",
+    "Species: "
+  ],
+  "ui.fragment.57": [
+    "Другие классы · ",
+    "Other classes · "
+  ],
+  "ui.fragment.58": [
+    "Камни · ",
+    "Stones · "
+  ],
+  "ui.fragment.59": [
+    "Синтез: 3× ",
+    "Synthesis: 3× "
+  ],
+  "ui.fragment.60": [
+    "Синтез с уровня ",
+    "Synthesis from level "
+  ],
+  "ui.fragment.61": [
+    " золота",
+    " gold"
+  ],
+  "ui.fragment.62": [
+    "Только одинаковые группа кузницы и слот, цель +0. Группа этого предмета: ",
+    "Requires the same forge group and slot, target +0. This item's group: "
+  ],
+  "ui.fragment.63": [
+    ". Донор остаётся, но становится +0. Избранные, надетые и именные доноры запрещены. Без риска поломки.",
+    ". The donor remains but becomes +0. Favorite, equipped and named donors are excluded. No breakage risk."
+  ],
+  "ui.fragment.64": [
+    "В сумке: ",
+    "In bag: "
+  ],
+  "ui.fragment.65": [
+    " в сумке",
+    " in bag"
+  ],
+  "ui.fragment.66": [
+    "Группа кузницы ",
+    "Forge group "
+  ],
+  "ui.fragment.67": [
+    "Улучшение ",
+    "Upgrade "
+  ],
+  "ui.fragment.68": [
+    "Заточка +",
+    "Enchant +"
+  ],
+  "ui.fragment.69": [
+    "До ограничения: ",
+    "Until cap: "
+  ],
+  "ui.fragment.70": [
+    "Пробуждение · ",
+    "Awakening · "
+  ],
+  "ui.fragment.71": [
+    "Новый: ",
+    "New: "
+  ],
+  "ui.fragment.72": [
+    "Золото: ",
+    "Gold: "
+  ],
+  "ui.fragment.73": [
+    " свойств",
+    " affixes"
+  ],
+  "ui.fragment.74": [
+    "Оплачено ",
+    "Paid "
+  ],
+  "ui.fragment.75": [
+    " золота. Выбор сохраняется после перезагрузки.",
+    " gold. The selection persists after reload."
+  ],
+  "ui.fragment.76": [
+    "Закреплено: ",
+    "Locked: "
+  ],
+  "ui.fragment.77": [
+    " · фиксированный эффект",
+    " · fixed effect"
+  ],
+  "ui.fragment.78": [
+    "Сейчас: ",
+    "Current: "
+  ],
+  "ui.fragment.79": [
+    "После замены: ",
+    "After replacement: "
+  ],
+  "ui.fragment.80": [
+    "Перековка · ",
+    "Reforge · "
+  ],
+  "ui.fragment.81": [
+    " ур.",
+    " Lv."
+  ],
+  "ui.fragment.82": [
+    "Подземелья · ",
+    "Dungeons · "
+  ],
+  "ui.fragment.83": [
+    " доступно",
+    " available"
+  ],
+  "ui.fragment.84": [
+    "Открыть карту мира · ",
+    "Open world map · "
+  ],
+  "ui.fragment.85": [
+    "Элитный: ",
+    "Elite: "
+  ],
+  "ui.fragment.86": [
+    ". При успехе: ",
+    ". On success: "
+  ],
+  "ui.fragment.87": [
+    "Попадание автоатак: ",
+    "Basic attack hit chance: "
+  ],
+  "ui.fragment.88": [
+    "Экип. ",
+    "Gear "
+  ],
+  "ui.fragment.89": [
+    "Приручение: ",
+    "Taming: "
+  ],
+  "ui.fragment.90": [
+    "Карта босса: ",
+    "Boss card: "
+  ],
+  "ui.fragment.91": [
+    "Карта мира › ",
+    "World map › "
+  ],
+  "ui.fragment.92": [
+    "Только снятые HP. Периодический урон входит в урон навыков. Точность и криты учитывают прямые атаки всей группы. Лечение включает регенерацию.",
+    "Only actual HP removed. Damage over time is counted as skill damage. Accuracy and critical hits include all direct party attacks. Healing includes regeneration."
+  ],
+  "ui.fragment.93": [
+    " видов в коллекции",
+    " species in collection"
+  ],
+  "ui.fragment.94": [
+    "Карт: ",
+    "Cards: "
+  ],
+  "ui.fragment.95": [
+    " видов",
+    " species"
+  ],
+  "ui.fragment.96": [
+    "В коллекции ",
+    "Collected "
+  ],
+  "ui.fragment.97": [
+    " · без обучения, заточки и экипировки. Учитывает постоянные усиления твоего героя, без временных боевых эффектов.",
+    " · no training, enchantment or equipment. Includes your hero's permanent bonuses, excluding temporary combat effects."
+  ],
+  "ui.fragment.98": [
+    " Без боевых эффектов и условных бонусов.",
+    " Excludes combat effects and conditional bonuses."
+  ],
+  "ui.fragment.99": [
+    "Выбрано ",
+    "Selected "
+  ],
+  "ui.fragment.100": [
+    "/2 · при выборе третьего заменяется первый",
+    "/2 · selecting a third replaces the first"
+  ],
+  "ui.fragment.101": [
+    "Выбери два ",
+    "Choose two "
+  ],
+  "ui.fragment.102": [
+    "Пустые карты волка · ",
+    "Empty wolf cards · "
+  ],
+  "ui.fragment.103": [
+    "Мастерство ",
+    "Mastery "
+  ],
+  "ui.fragment.104": [
+    "Зеркальные карты: ",
+    "Mirror cards: "
+  ],
+  "ui.fragment.105": [
+    " · защита карты при неудаче после победы.",
+    " · card protection on failure after victory."
+  ],
+  "ui.fragment.106": [
+    "Вид · ",
+    "Species · "
+  ],
+  "ui.fragment.107": [
+    " · Качество ",
+    " · Quality "
+  ],
+  "ui.fragment.108": [
+    "Э",
+    "E"
+  ],
+  "ui.fragment.109": [
+    "С ур. ",
+    "From Lv. "
+  ],
+  "ui.fragment.110": [
+    " — дополнительные JP.",
+    " — extra JP."
+  ],
+  "ui.fragment.111": [
+    "Эволюция ",
+    "Evolution "
+  ],
+  "ui.fragment.112": [
+    "Донор ",
+    "Donor "
+  ],
+  "ui.fragment.113": [
+    "Зачарование +",
+    "Enchant +"
+  ],
+  "ui.fragment.114": [
+    "Шанс ",
+    "Chance "
+  ],
+  "ui.fragment.115": [
+    ". Донор расходуется при успехе и при незащищённой неудаче. Только резервные незачарованные существа без экипировки.",
+    ". The donor is consumed on success and unprotected failure. Only unenchanted reserve creatures without equipment qualify."
+  ],
+  "ui.fragment.116": [
+    " · Только у призванного существа. Защита хозяина до 6%, урон спутника до 12%.",
+    " · Active creatures only. Owner defense up to 6%, companion damage up to 12%."
+  ],
+  "ui.fragment.117": [
+    "Редкая находка: ",
+    "Rare find: "
+  ],
+  "ui.fragment.118": [
+    "Модификаторы (",
+    "Modifiers ("
+  ],
+  "ui.fragment.119": [
+    "Активность откроется на ",
+    "Activity unlocks at level "
+  ],
+  "ui.fragment.120": [
+    " уровне.",
+    "."
+  ],
+  "ui.fragment.121": [
+    "Свойства камня (",
+    "Stone modifiers ("
+  ],
+  "ui.fragment.122": [
+    " комнат",
+    " rooms"
+  ],
+  "ui.fragment.123": [
+    " побед",
+    " victories"
+  ],
+  "ui.fragment.124": [
+    " · получено за сеанс (до перезапуска)",
+    " · earned this session (until restart)"
+  ],
+  "ui.fragment.125": [
+    "Арена ",
+    "Arena "
+  ],
+  "ui.fragment.126": [
+    "Ранг ",
+    "Rank "
+  ],
+  "ui.fragment.127": [
+    "Бонус качества: ",
+    "Quality bonus: "
+  ],
+  "ui.fragment.128": [
+    "Камни душ · ",
+    "Soul stones · "
+  ],
+  "ui.fragment.129": [
+    " · сравнение ступени, не итоговой силы",
+    " · tier comparison, not final power"
+  ],
+  "ui.fragment.130": [
+    "Камни ",
+    "Stones "
+  ],
+  "ui.fragment.131": [
+    "Основные параметры · ",
+    "Core stats · "
+  ],
+  "ui.fragment.132": [
+    "Выбрано: ",
+    "Selected: "
+  ],
+  "ui.fragment.133": [
+    "R — ступень по уровню; ▲/▼ — выше/ниже надетой (не итоговая сила). Цвет — редкость, ★ — защита, С — доп. свойство, ",
+    "R — level tier; ▲/▼ — higher/lower than equipped (not final power). Color — rarity, ★ — protection, C — extra affix, "
+  ],
+  "ui.fragment.134": [
+    " — уникальный эффект.",
+    " — unique effect."
+  ],
+  "ui.fragment.135": [
+    " вещ.",
+    " items"
+  ],
+  "ui.fragment.136": [
+    "Глава ",
+    "Chapter "
+  ],
+  "ui.fragment.137": [
+    "Твои знакомства · ",
+    "Your contacts · "
+  ],
+  "ui.fragment.138": [
+    "Разговор о ",
+    "Conversation about "
+  ],
+  "ui.fragment.139": [
+    " встреч",
+    " encounters"
+  ],
+  "ui.fragment.140": [
+    "Виртуальные игроки помнят общие разговоры, споры и приключения. Здесь показаны 20 последних связей из ",
+    "Virtual players remember conversations, disagreements and adventures. Showing 20 recent connections out of "
+  ],
+  "ui.fragment.141": [
+    ". Отношения влияют на общение, но не на бой и награды.",
+    ". Relationships affect conversations, but not combat or rewards."
+  ],
+  "ui.fragment.142": [
+    " сделок",
+    " trades"
+  ],
+  "ui.fragment.143": [
+    "Моё место: #",
+    "My place: #"
+  ],
+  "ui.fragment.144": [
+    " участников",
+    " participants"
+  ],
+  "ui.fragment.145": [
+    "Рейтинг: ",
+    "Rating: "
+  ],
+  "ui.fragment.146": [
+    " оч.",
+    " pts"
+  ],
+  "ui.fragment.147": [
+    "Дуэли · ",
+    "Duels · "
+  ],
+  "ui.fragment.148": [
+    "Арена",
+    "Arena"
+  ],
+  "ui.fragment.149": [
+    "Ты ",
+    "You "
+  ],
+  "ui.fragment.150": [
+    "Враг ",
+    "Enemy "
+  ],
+  "ui.fragment.151": [
+    "Постоянные соперники · ",
+    "Recurring opponents · "
+  ],
+  "ui.fragment.152": [
+    " · по числу встреч",
+    " · by number of encounters"
+  ],
+  "ui.fragment.153": [
+    " боёв",
+    " battles"
+  ],
+  "ui.fragment.154": [
+    " всего",
+    " total"
+  ],
+  "ui.fragment.155": [
+    " Путь легенды",
+    " Legend's Path"
+  ],
+  "ui.fragment.156": [
+    "Свободно ",
+    "Free "
+  ],
+  "ui.fragment.157": [
+    " JP · +1 очко каждые 5 ур. после 50",
+    " JP · +1 point every 5 levels after 50"
+  ],
+  "ui.fragment.158": [
+    "До общего лимита: +",
+    "Until global cap: +"
+  ],
+  "ui.fragment.159": [
+    "Нет товаров до ур. ",
+    "No goods below Lv. "
+  ],
+  "ui.fragment.160": [
+    "с",
+    "s"
+  ],
+  "ui.fragment.161": [
+    "Пропуск активен: ",
+    "Pass active: "
+  ],
+  "ui.fragment.162": [
+    "Обмен энергии душ",
+    "Exchange soul energy"
+  ],
+  "ui.fragment.163": [
+    "Товар для союзников · ",
+    "Ally goods · "
+  ],
+  "ui.fragment.164": [
+    "Причина остановки: ",
+    "Stop reason: "
+  ],
+  "ui.fragment.165": [
+    "Автоохота",
+    "Auto-hunt"
+  ],
+  "ui.fragment.166": [
+    "Добыча и статистика",
+    "Loot and statistics"
+  ],
+  "ui.fragment.167": [
+    "С момента обновления · побед ",
+    "Since update · victories "
+  ],
+  "ui.fragment.168": [
+    "Отсутствие ",
+    "Away for "
+  ],
+  "ui.fragment.169": [
+    "Заданий готово: ",
+    "Quests ready: "
+  ],
+  "ui.fragment.170": [
+    "Рынок: ",
+    "Market: "
+  ],
+  "ui.fragment.171": [
+    "Побед: ",
+    "Victories: "
+  ],
+  "ui.fragment.172": [
+    "Подземелий: ",
+    "Dungeons: "
+  ],
+  "ui.fragment.173": [
+    "HP и MP между боями не восстанавливаются автоматически. При выходе или поражении забег теряется, добыча остаётся.",
+    "HP and MP do not regenerate automatically between battles. Leaving or defeat ends the run; collected loot is kept."
+  ],
+  "ui.fragment.174": [
+    "Каталог ",
+    "Catalog "
+  ],
+  "ui.fragment.175": [
+    " существ. Победы над обычными врагами ранее отдельно не учитывались; для боссов показываем подтверждённый статус.",
+    " creatures. Normal enemy victories were not tracked separately before; confirmed status is shown for bosses."
   ]
 };
   const languages=['ru','en'];

@@ -32,7 +32,7 @@ function worldQuestDetail(id){
  const q=G.quests[id],a=s.questState[id],busy=!G.City.idle(s)||cityPending,ready=G.City.ready(s,id);
  return '<div class="city-quest-detail"><h3>'+esc(displayName('quest',id))+'</h3><small>'+esc(displayName('city',q.city)+' · '+worldQuestStatus(id,q))+'</small><p>'+esc(LosI18n.language==='ru'&&q.type==='kill'&&q.desc.startsWith('Победи 5:')?'Цель: '+q.desc.slice(9).trim()+' · побед: '+q.need:LosI18n.t('quest.'+id+'.desc'))+'</p>'+
  (a?.status==='active'?bar(a.progress,q.need,'mp'):'')+
- (!a&&q.prev?'<small>Выполни «'+esc(displayName('quest',q.prev))+'».</small>':'')+
+ (!a&&q.prev?'<small>'+LosI18n.t('ui.fragment.21')+''+esc(displayName('quest',q.prev))+'».</small>':'')+
  '<div class="city-rewards">'+[['gold',q.gold,'золота'],['skillCubes',q.jp,'JP'],['stamina',q.xp,'опыта']].filter(([,n])=>n).map(([k,n,l])=>'<span>'+resourceArt(k,'mini')+infoNum(n)+' '+l+'</span>').join('')+cityPrize(q.reward)+'</div>'+
  (q.reward==='choice'&&ready?cityChoose('cityClaim:'+id,busy):ready?btn('Забрать награду','cityClaim:'+id,busy,'primary full'):'')+'</div>';
 }
@@ -52,7 +52,7 @@ function cityQuests(i,ready){
  '<div class="city-filters">'+citySelect('city-scope','Области заданий',cityScope,[['local','Этот город'],['all','Все открытые города']])+
  citySelect('city-filter','Статус заданий',cityFilter,[['open','В работе'],['all','С будущими'],['ready','Готовые']])+'</div>'+
  (cityFilter==='ready'?(!ready.length?'<small>'+uiLabel("Готовых заданий пока нет.")+'</small>':''):(cityQuestRows(pending)||'<small>'+uiLabel("Текущих заданий нет.")+'</small>')+
- (done.length?'<details data-city-detail="quests-done"><summary>Завершённые · '+done.length+'</summary>'+cityQuestRows(done)+'</details>':''))+'</section>';
+ (done.length?'<details data-city-detail="quests-done"><summary>'+LosI18n.t('ui.fragment.22')+''+done.length+'</summary>'+cityQuestRows(done)+'</details>':''))+'</section>';
 }
 function cityReputation(i,rank){
  const busy=!G.City.idle(s)||cityPending;
