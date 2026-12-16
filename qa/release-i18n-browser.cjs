@@ -58,6 +58,9 @@ fs.mkdirSync(out,{recursive:true});
    const skillDetail=await page.evaluate(()=>skillInfoView('legend_beast_1'));
    assert(skillDetail.includes(expected==='ru'?'Длительность связи':'Bond duration'));
    assert(skillDetail.includes(expected==='ru'?'Урон питомца':'Pet damage'));
+   assert.equal(await page.evaluate(()=>uiLabel('Купить · 100')),expected==='ru'?'Купить · 100':'Buy · 100');
+   assert.equal(await page.evaluate(()=>petIndividualText('wolf')),expected==='ru'?'Наносит удар и вызывает кровотечение на 4 с.':'Strike and inflict bleeding for 4s.');
+   assert.equal(await page.evaluate(()=>LosI18n.t('quest.q1.desc')),expected==='ru'?'Победи 3 пещерных крыс.':'Defeat 3 cave rats.');
    checks.push({entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }

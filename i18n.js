@@ -6126,6 +6126,4130 @@
   "skill.ui.auto": [
     "Автонавыки · {n}",
     "Auto skills · {n}"
+  ],
+  "quest.q1.desc": [
+    "Победи 3 пещерных крыс.",
+    "Defeat 3 cave rats."
+  ],
+  "quest.q2.desc": [
+    "Победи 3 серых волков.",
+    "Defeat 3 gray wolves."
+  ],
+  "quest.q3.desc": [
+    "Одолей Лесного стража.",
+    "Defeat Forest Guardian."
+  ],
+  "quest.q4.desc": [
+    "Пройди подземелье старых корней.",
+    "Clear Dungeon of Old Roots."
+  ],
+  "quest.q5.desc": [
+    "Победи 4 скелетов-разведчиков.",
+    "Defeat 4 skeleton scouts."
+  ],
+  "quest.q6.desc": [
+    "Пройди Глубокий склеп.",
+    "Clear Deep Crypt."
+  ],
+  "quest.q7.desc": [
+    "Пройди Скрытый склеп.",
+    "Clear Hidden Crypt."
+  ],
+  "quest.q8.desc": [
+    "Одолей Дракона пепла.",
+    "Defeat Ash Dragon."
+  ],
+  "quest.q9.desc": [
+    "Пройди Храм пепла.",
+    "Clear Ash Temple."
+  ],
+  "quest.q10.desc": [
+    "Пройди Скрытое святилище.",
+    "Clear Hidden Sanctuary."
+  ],
+  "quest.mistHunt.desc": [
+    "Победи 5: Туманный хищник",
+    "Defeat 5: Mist Stalker."
+  ],
+  "quest.mistClear.desc": [
+    "Пройди Затонувшая крепость",
+    "Clear Sunken Fortress."
+  ],
+  "quest.ironHunt.desc": [
+    "Победи 5: Железный зверь",
+    "Defeat 5: Iron Beast."
+  ],
+  "quest.ironClear.desc": [
+    "Пройди Рунная шахта",
+    "Clear Rune Mine."
+  ],
+  "quest.frostHunt.desc": [
+    "Победи 5: Морозный волк",
+    "Defeat 5: Frost Wolf."
+  ],
+  "quest.frostClear.desc": [
+    "Пройди Ледяная обитель",
+    "Clear Ice Sanctuary."
+  ],
+  "quest.starHunt.desc": [
+    "Победи 5: Пожиратель света",
+    "Defeat 5: Light Eater."
+  ],
+  "quest.starClear.desc": [
+    "Пройди Чертог Архонта",
+    "Clear Archon's Hall."
+  ],
+  "quest.sunlandHunt.desc": [
+    "Победи 5: Грифон рассвета",
+    "Defeat 5: Dawn Griffin."
+  ],
+  "quest.sunlandClear.desc": [
+    "Пройди Золотой храм",
+    "Clear Golden Temple."
+  ],
+  "quest.glassHunt.desc": [
+    "Победи 5: Рунный титан",
+    "Defeat 5: Rune Titan."
+  ],
+  "quest.glassClear.desc": [
+    "Пройди Хрустальный лабиринт",
+    "Clear Crystal Labyrinth."
+  ],
+  "quest.moonlandHunt.desc": [
+    "Победи 5: Лунный зверь",
+    "Defeat 5: Moon Beast."
+  ],
+  "quest.moonlandClear.desc": [
+    "Пройди Затонувшая луна",
+    "Clear Sunken Moon."
+  ],
+  "quest.celestialHunt.desc": [
+    "Победи 5: Серафим",
+    "Defeat 5: Seraph."
+  ],
+  "quest.celestialClear.desc": [
+    "Пройди Врата небес",
+    "Clear Heaven's Gate."
+  ],
+  "quest.abysslandHunt.desc": [
+    "Победи 5: Цербер бездны",
+    "Defeat 5: Abyss Cerberus."
+  ],
+  "quest.abysslandClear.desc": [
+    "Пройди Чертог глубин",
+    "Clear Hall of the Depths."
+  ],
+  "quest.voidlandHunt.desc": [
+    "Победи 5: Древний вирм",
+    "Defeat 5: Ancient Wyrm."
+  ],
+  "quest.voidlandClear.desc": [
+    "Пройди Печать пустоты",
+    "Clear Seal of the Void."
+  ],
+  "quest.eternalHunt.desc": [
+    "Победи 5: Вечный рыцарь",
+    "Defeat 5: Eternal Knight."
+  ],
+  "quest.eternalClear.desc": [
+    "Пройди Престол вечности",
+    "Clear Throne of Eternity."
+  ],
+  "quest.endgameVoid.desc": [
+    "Пройди Скрытую печать пустоты.",
+    "Clear Hidden Seal of the Void."
+  ],
+  "quest.endgameEternal.desc": [
+    "Пройди Испытание вечности.",
+    "Clear the Trial of Eternity."
+  ],
+  "quest.city-route-0.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-0.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-craft-0.desc": [
+    "Вставь самоцвет в экипировку.",
+    "Socket a soul stone into equipment."
+  ],
+  "quest.city-route-1.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-1.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-1.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-1.desc": [
+    "Дважды успешно улучши экипировку.",
+    "Successfully upgrade equipment twice."
+  ],
+  "quest.city-route-2.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-2.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-craft-2.desc": [
+    "Получи ценную добычу в регионе.",
+    "Obtain valuable loot in the region."
+  ],
+  "quest.city-route-3.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-3.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-3.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-3.desc": [
+    "Приручи существо в регионе.",
+    "Tame a creature in the region."
+  ],
+  "quest.city-route-4.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-4.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-4.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-4.desc": [
+    "Вставь два самоцвета в экипировку.",
+    "Socket two soul stones into equipment."
+  ],
+  "quest.city-route-5.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-5.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-5.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-5.desc": [
+    "Повысь уровень питомца дважды.",
+    "Level up a pet twice."
+  ],
+  "quest.city-route-6.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-6.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-6.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-6.desc": [
+    "Получи ценную добычу дважды.",
+    "Obtain valuable loot twice."
+  ],
+  "quest.city-route-7.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-7.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-7.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-7.desc": [
+    "Трижды успешно улучши экипировку.",
+    "Successfully upgrade equipment three times."
+  ],
+  "quest.city-route-8.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-8.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-8.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-8.desc": [
+    "Вставь три самоцвета в экипировку.",
+    "Socket three soul stones into equipment."
+  ],
+  "quest.city-route-9.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-9.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-9.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-9.desc": [
+    "Доведи питомца до следующей стадии эволюции.",
+    "Evolve a pet to its next stage."
+  ],
+  "quest.city-route-10.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-10.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-10.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-10.desc": [
+    "Получи ценную добычу дважды.",
+    "Obtain valuable loot twice."
+  ],
+  "quest.city-route-11.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-11.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-11.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-11.desc": [
+    "Победи двух элитных противников региона.",
+    "Defeat two elite enemies in the region."
+  ],
+  "quest.city-route-12.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-12.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-12.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-12.desc": [
+    "Получи ценную добычу трижды.",
+    "Obtain valuable loot three times."
+  ],
+  "quest.city-route-13.desc": [
+    "Победи обычных противников в этой области.",
+    "Defeat regular enemies in this region."
+  ],
+  "quest.city-trial-13.desc": [
+    "Победи элитных противников в этой области.",
+    "Defeat elite enemies in this region."
+  ],
+  "quest.city-boss-13.desc": [
+    "Победи регионального босса.",
+    "Defeat the regional boss."
+  ],
+  "quest.city-craft-13.desc": [
+    "Пройди Испытание вечности.",
+    "Clear the Trial of Eternity."
+  ],
+  "petSkill.wolf.name": [
+    "Кровавый укус",
+    "Blood Bite"
+  ],
+  "petSkill.wolf.auto": [
+    "Наносит удар и вызывает кровотечение на 4 с.",
+    "Strike and inflict bleeding for 4s."
+  ],
+  "petSkill.wolf.manual": [
+    "Наносит удар и вызывает кровотечение на 4 с.",
+    "Strike and inflict bleeding for 4s."
+  ],
+  "petSkill.skel.name": [
+    "Костяной заслон",
+    "Bone Guard"
+  ],
+  "petSkill.skel.auto": [
+    "Создаёт щит на 5 с, когда здоровье героя ниже 70%.",
+    "Create a shield for 5s when the hero is below 70% HP."
+  ],
+  "petSkill.skel.manual": [
+    "Создаёт щит на 5 с.",
+    "Create a shield for 5s."
+  ],
+  "petSkill.fairy.name": [
+    "Лунное исцеление",
+    "Moon Healing"
+  ],
+  "petSkill.fairy.auto": [
+    "Восстанавливает здоровье героя, если оно ниже 70%.",
+    "Heal the hero when below 70% HP."
+  ],
+  "petSkill.fairy.manual": [
+    "Восстанавливает здоровье героя.",
+    "Heal the hero."
+  ],
+  "petSkill.mistlynx.name": [
+    "Засада",
+    "Ambush"
+  ],
+  "petSkill.mistlynx.auto": [
+    "Удар и кровотечение на 4 с. На 4 с повышает шанс попадания героя: например, 90% → 98%, не выше 100% и общего лимита точности.",
+    "Strike and inflict bleeding for 4s. Increases hero hit chance for 4s (e.g. 90% → 98%), within the 100% and accuracy caps."
+  ],
+  "petSkill.mistlynx.manual": [
+    "Удар и кровотечение на 4 с. На 4 с повышает шанс попадания героя: например, 90% → 98%, не выше 100% и общего лимита точности. Не сокращает действующее кровотечение.",
+    "Strike and inflict bleeding for 4s. Increases hero hit chance for 4s (e.g. 90% → 98%), within the 100% and accuracy caps. Does not shorten existing bleeding."
+  ],
+  "petSkill.ironboar.name": [
+    "Железный покров",
+    "Iron Shroud"
+  ],
+  "petSkill.ironboar.auto": [
+    "При здоровье ниже 70% создаёт щит на 5 с. Резерв в 10% прочности щита поглощает до 35% оставшегося урона обычных врагов.",
+    "Below 70% HP, creates a shield for 5s. A reserve equal to 10% of shield strength absorbs up to 35% of remaining damage from regular enemies."
+  ],
+  "petSkill.ironboar.manual": [
+    "Создаёт щит на 5 с. Резерв в 10% прочности щита поглощает до 35% оставшегося урона обычных врагов. Не действует вместе с ослаблением врага.",
+    "Creates a shield for 5s. A reserve equal to 10% of shield strength absorbs up to 35% of remaining damage from regular enemies. Does not work with enemy weaken."
+  ],
+  "petSkill.iceowl.name": [
+    "Морозный покров",
+    "Frost Shroud"
+  ],
+  "petSkill.iceowl.auto": [
+    "При здоровье ниже 70% лечит героя и замедляет обычные атаки врага на 15% на 3 с.",
+    "Below 70% HP, heals the hero and slows enemy basic attacks by 15% for 3s."
+  ],
+  "petSkill.iceowl.manual": [
+    "Лечит героя и замедляет обычные атаки врага на 15% на 3 с. Не влияет на тяжёлые атаки босса и не складывается с ослаблением.",
+    "Heals the hero and slows enemy basic attacks by 15% for 3s. Does not affect boss heavy attacks or stack with weaken."
+  ],
+  "petSkill.starbat.name": [
+    "Звёздный импульс",
+    "Star Pulse"
+  ],
+  "petSkill.starbat.auto": [
+    "Удар и кровотечение на 4 с. На 4 с: магам увеличивает бонус скорости колдовства (например, +10% → +18%), остальным — шанс попадания (например, 90% → 94%). Действуют общие пределы.",
+    "Strike and inflict bleeding for 4s. For 4s: boosts mage cast speed (e.g. +10% → +18%) or other classes' hit chance (e.g. 90% → 94%). Shared caps apply."
+  ],
+  "petSkill.starbat.manual": [
+    "Удар и кровотечение на 4 с. На 4 с: магам увеличивает бонус скорости колдовства (например, +10% → +18%), остальным — шанс попадания (например, 90% → 94%). Действуют общие пределы.",
+    "Strike and inflict bleeding for 4s. For 4s: boosts mage cast speed (e.g. +10% → +18%) or other classes' hit chance (e.g. 90% → 94%). Shared caps apply."
+  ],
+  "petSkill.griffin.name": [
+    "Пикирование",
+    "Dive"
+  ],
+  "petSkill.griffin.auto": [
+    "Наносит удар и вызывает кровотечение на 4 с.",
+    "Strike and inflict bleeding for 4s."
+  ],
+  "petSkill.griffin.manual": [
+    "Мощный мгновенный удар вместо собственного кровотечения. Не сбрасывает кровотечение героя.",
+    "Powerful instant strike instead of its own bleeding. Does not reset hero bleeding."
+  ],
+  "petSkill.titan.name": [
+    "Рунный барьер",
+    "Rune Barrier"
+  ],
+  "petSkill.titan.auto": [
+    "При здоровье ниже 70% создаёт щит на 5 с.",
+    "Create a shield for 5s when the hero is below 70% HP."
+  ],
+  "petSkill.titan.manual": [
+    "Создаёт щит на 5 с. Если босс готовит тяжёлую атаку, щит на 10% прочнее. Не прерывает атаку.",
+    "Create a shield for 5s. If a boss is preparing a heavy attack, shield strength increases by 10%. Does not interrupt the attack."
+  ],
+  "petSkill.seraph.name": [
+    "Благословение",
+    "Blessing"
+  ],
+  "petSkill.seraph.auto": [
+    "Восстанавливает здоровье героя, если оно ниже 70%.",
+    "Heal the hero when below 70% HP."
+  ],
+  "petSkill.seraph.manual": [
+    "Лечит героя. Если босс готовит тяжёлую атаку, остаток лечения сохраняется на 3,25 с и может восстановить здоровье после удара.",
+    "Heal the hero. If a boss is preparing a heavy attack, unused healing is stored for 3.25s and may restore HP after the hit."
+  ],
+  "petSkill.cerberus.name": [
+    "Тройной укус",
+    "Triple Bite"
+  ],
+  "petSkill.cerberus.auto": [
+    "Наносит удар и вызывает кровотечение на 4 с.",
+    "Strike and inflict bleeding for 4s."
+  ],
+  "petSkill.cerberus.manual": [
+    "Три попадания за 0,5 с (50/30/20% урона), один критический бросок на серию. Кровотечение на 2 с; не сокращает действующее.",
+    "Three hits over 0.5s (50/30/20% damage), one crit roll for the series. Bleeding for 2s; does not shorten existing bleeding."
+  ],
+  "petSkill.wyrm.name": [
+    "Дыхание древних",
+    "Ancient Breath"
+  ],
+  "petSkill.wyrm.auto": [
+    "Наносит удар и вызывает кровотечение на 4 с.",
+    "Strike and inflict bleeding for 4s."
+  ],
+  "petSkill.wyrm.manual": [
+    "Мощный одиночный удар вместо собственного кровотечения. Перезарядка 9 с.",
+    "Powerful single strike instead of its own bleeding. 9s cooldown."
+  ],
+  "petSkill.barkheart.name": [
+    "Живые корни",
+    "Living Roots"
+  ],
+  "petSkill.barkheart.auto": [
+    "Щит 13% HP на 5 с, лечение 4% HP. Авто при HP ниже 70%.",
+    "Shield for 13% HP for 5s, heal 4% HP. Auto-casts below 70% HP."
+  ],
+  "petSkill.barkheart.manual": [
+    "Щит 13% HP на 5 с, лечение 4% HP.",
+    "Shield for 13% HP for 5s, heal 4% HP."
+  ],
+  "petSkill.geode.name": [
+    "Осколочный щит",
+    "Shard Shield"
+  ],
+  "petSkill.geode.auto": [
+    "Щит 12% HP на 5 с и магический удар 65%. Авто при HP ниже 70%.",
+    "Shield for 12% HP for 5s and a 65% magic strike. Auto-casts below 70% HP."
+  ],
+  "petSkill.geode.manual": [
+    "Щит 12% HP на 5 с и магический удар 65%.",
+    "Shield for 12% HP for 5s and a 65% magic strike."
+  ],
+  "petSkill.cinderwing.name": [
+    "Пепельный шквал",
+    "Ash Barrage"
+  ],
+  "petSkill.cinderwing.auto": [
+    "Магический удар 115%, при HP цели выше 70% — 145%.",
+    "115% magic strike, or 145% if target HP is above 70%."
+  ],
+  "petSkill.cinderwing.manual": [
+    "Магический удар 115%, при HP цели выше 70% — 145%.",
+    "115% magic strike, or 145% if target HP is above 70%."
+  ],
+  "petSkill.mirehex.name": [
+    "Топкая мгла",
+    "Bog Mist"
+  ],
+  "petSkill.mirehex.auto": [
+    "Лечение 11% HP и слабость врага на 2 с. Авто при HP ниже 70%.",
+    "Heal 11% HP and weaken the enemy for 2s. Auto-casts below 70% HP."
+  ],
+  "petSkill.mirehex.manual": [
+    "Лечение 11% HP и слабость врага на 2 с.",
+    "Heal 11% HP and weaken the enemy for 2s."
+  ],
+  "petSkill.glyph.name": [
+    "Рунный ток",
+    "Rune Current"
+  ],
+  "petSkill.glyph.auto": [
+    "Магический удар 95% и восстановление 5% MP.",
+    "95% magic strike and restore 5% MP."
+  ],
+  "petSkill.glyph.manual": [
+    "Магический удар 95% и восстановление 5% MP.",
+    "95% magic strike and restore 5% MP."
+  ],
+  "petSkill.rimefang.name": [
+    "Ледяная хватка",
+    "Frost Grip"
+  ],
+  "petSkill.rimefang.auto": [
+    "Удар 90% и замедление обычных атак на 15% на 3 с без слабости.",
+    "90% strike and slow basic attacks by 15% for 3s without weaken."
+  ],
+  "petSkill.rimefang.manual": [
+    "Удар 90% и замедление обычных атак на 15% на 3 с без слабости.",
+    "90% strike and slow basic attacks by 15% for 3s without weaken."
+  ],
+  "petSkill.starweaver.name": [
+    "Созвездие",
+    "Constellation"
+  ],
+  "petSkill.starweaver.auto": [
+    "Лечение 10% HP, на 5 с магу +8 к скорости чтения, другим +4 к точности. Авто при HP ниже 70%.",
+    "Heal 10% HP; for 5s, +8 cast speed for mages or +4 accuracy for others. Auto-casts below 70% HP."
+  ],
+  "petSkill.starweaver.manual": [
+    "Лечение 10% HP, на 5 с магу +8 к скорости чтения, другим +4 к точности.",
+    "Heal 10% HP; for 5s, +8 cast speed for mages or +4 accuracy for others."
+  ],
+  "petSkill.dawnblade.name": [
+    "Солнечный бастион",
+    "Solar Bastion"
+  ],
+  "petSkill.dawnblade.auto": [
+    "Щит 14% HP на 5 с и +8 к точности на 4 с. Авто при HP ниже 70%.",
+    "Shield for 14% HP for 5s and +8 accuracy for 4s. Auto-casts below 70% HP."
+  ],
+  "petSkill.dawnblade.manual": [
+    "Щит 14% HP на 5 с и +8 к точности на 4 с.",
+    "Shield for 14% HP for 5s and +8 accuracy for 4s."
+  ],
+  "petSkill.mirage.name": [
+    "Песчаная завеса",
+    "Sand Veil"
+  ],
+  "petSkill.mirage.auto": [
+    "Магический удар 80% и слабость на 1,75 с.",
+    "80% magic strike and weaken for 1.75s."
+  ],
+  "petSkill.mirage.manual": [
+    "Магический удар 80% и слабость на 1,75 с.",
+    "80% magic strike and weaken for 1.75s."
+  ],
+  "petSkill.nightclaw.name": [
+    "Ночная охота",
+    "Night Hunt"
+  ],
+  "petSkill.nightclaw.auto": [
+    "Удар 90%, при HP цели ниже 35% — 155%.",
+    "90% strike, or 155% below 35% target HP."
+  ],
+  "petSkill.nightclaw.manual": [
+    "Удар 90%, при HP цели ниже 35% — 155%.",
+    "90% strike, or 155% below 35% target HP."
+  ],
+  "petSkill.lunaria.name": [
+    "Прилив",
+    "Tide"
+  ],
+  "petSkill.lunaria.auto": [
+    "Лечение 13% HP и восстановление 4% MP. Авто при HP ниже 70%.",
+    "Heal 13% HP and restore 4% MP. Auto-casts below 70% HP."
+  ],
+  "petSkill.lunaria.manual": [
+    "Лечение 13% HP и восстановление 4% MP.",
+    "Heal 13% HP and restore 4% MP."
+  ],
+  "petSkill.skyward.name": [
+    "Небесный свод",
+    "Heavenly Vault"
+  ],
+  "petSkill.skyward.auto": [
+    "Щит 10% HP на 6 с и замедление обычных атак на 15% на 4 с без слабости. Авто при HP ниже 70%.",
+    "Shield for 10% HP for 6s and slow basic attacks by 15% for 4s without weaken. Auto-casts below 70% HP."
+  ],
+  "petSkill.skyward.manual": [
+    "Щит 10% HP на 6 с и замедление обычных атак на 15% на 4 с без слабости.",
+    "Shield for 10% HP for 6s and slow basic attacks by 15% for 4s without weaken."
+  ],
+  "petSkill.reaver.name": [
+    "Жатва",
+    "Harvest"
+  ],
+  "petSkill.reaver.auto": [
+    "Магический удар 95% и лечение 5% HP, при HP ниже 35% — 8%.",
+    "95% magic strike and heal 5% HP, or 8% when below 35% HP."
+  ],
+  "petSkill.reaver.manual": [
+    "Магический удар 95% и лечение 5% HP, при HP ниже 35% — 8%.",
+    "95% magic strike and heal 5% HP, or 8% when below 35% HP."
+  ],
+  "petSkill.foresight.name": [
+    "Предвидение",
+    "Foresight"
+  ],
+  "petSkill.foresight.auto": [
+    "Лечение 9% HP и щит 7% HP на 4 с. Авто при HP ниже 70%.",
+    "Heal 9% HP and shield for 7% HP for 4s. Auto-casts below 70% HP."
+  ],
+  "petSkill.foresight.manual": [
+    "Лечение 9% HP и щит 7% HP на 4 с.",
+    "Heal 9% HP and shield for 7% HP for 4s."
+  ],
+  "petSkill.oathkeeper.name": [
+    "Несломленная клятва",
+    "Unbroken Oath"
+  ],
+  "petSkill.oathkeeper.auto": [
+    "Щит 12% HP на 5 с, при HP ниже 40% — 20%. Слабость на 1 с. Авто при HP ниже 70%.",
+    "Shield for 12% HP for 5s, or 20% below 40% HP. Weaken for 1s. Auto-casts below 70% HP."
+  ],
+  "petSkill.oathkeeper.manual": [
+    "Щит 12% HP на 5 с, при HP ниже 40% — 20%. Слабость на 1 с.",
+    "Shield for 12% HP for 5s, or 20% below 40% HP. Weaken for 1s."
+  ],
+  "petSkill.dusk.name": [
+    "Закат эпохи",
+    "End of Ages"
+  ],
+  "petSkill.dusk.auto": [
+    "Удар 100%, с 12-й секунды — 138% магией.",
+    "100% strike, changing to 138% magic damage from second 12."
+  ],
+  "petSkill.dusk.manual": [
+    "Удар 100%, с 12-й секунды — 138% магией.",
+    "100% strike, changing to 138% magic damage from second 12."
+  ],
+  "petMeta.wolf.tier": [
+    "Обычный",
+    "Common"
+  ],
+  "petMeta.skel.tier": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "petMeta.fairy.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.mistlynx.tier": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "petMeta.ironboar.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.iceowl.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.starbat.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.griffin.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.titan.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.seraph.tier": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "petMeta.cerberus.tier": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "petMeta.wyrm.tier": [
+    "Мифический",
+    "Mythic"
+  ],
+  "petMeta.barkheart.tier": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "petMeta.barkheart.role": [
+    "Защитник",
+    "Defender"
+  ],
+  "petMeta.barkheart.instinct": [
+    "Кора · +9% урона под щитом",
+    "Bark · +9% damage while shielded"
+  ],
+  "petMeta.geode.tier": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "petMeta.geode.role": [
+    "Страж-маг",
+    "Guardian Mage"
+  ],
+  "petMeta.geode.instinct": [
+    "Грань · +7% урона при HP ниже 70%",
+    "Facet · +7% damage below 70% HP"
+  ],
+  "petMeta.cinderwing.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.cinderwing.role": [
+    "Штурмовик",
+    "Assault"
+  ],
+  "petMeta.cinderwing.instinct": [
+    "Уголь · +7% урона кровоточащей цели",
+    "Ember · +7% damage to bleeding targets"
+  ],
+  "petMeta.mirehex.tier": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "petMeta.mirehex.role": [
+    "Целительница",
+    "Healer"
+  ],
+  "petMeta.mirehex.instinct": [
+    "Трясина · +10% урона ослабленной цели",
+    "Quagmire · +10% damage to weakened targets"
+  ],
+  "petMeta.glyph.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.glyph.role": [
+    "Боевой маг",
+    "Battle Mage"
+  ],
+  "petMeta.glyph.instinct": [
+    "Резонанс · +6% урона при MP ниже 50%",
+    "Resonance · +6% damage below 50% MP"
+  ],
+  "petMeta.rimefang.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.rimefang.role": [
+    "Контроль",
+    "Control"
+  ],
+  "petMeta.rimefang.instinct": [
+    "Наст · +9% урона при морозе",
+    "Crust · +9% damage while frosted"
+  ],
+  "petMeta.starweaver.tier": [
+    "Редкий",
+    "Rare"
+  ],
+  "petMeta.starweaver.role": [
+    "Маг поддержки",
+    "Support Mage"
+  ],
+  "petMeta.starweaver.instinct": [
+    "Орбита · +8% урона во время чтения заклинаний",
+    "Orbit · +8% damage while casting"
+  ],
+  "petMeta.dawnblade.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.dawnblade.role": [
+    "Паладин",
+    "Paladin"
+  ],
+  "petMeta.dawnblade.instinct": [
+    "Свет · +6% урона при HP выше 80%",
+    "Light · +6% damage above 80% HP"
+  ],
+  "petMeta.mirage.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.mirage.role": [
+    "Маг проклятий",
+    "Curse Mage"
+  ],
+  "petMeta.mirage.instinct": [
+    "Мираж · +5% урона боссам",
+    "Mirage · +5% damage to bosses"
+  ],
+  "petMeta.nightclaw.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.nightclaw.role": [
+    "Охотник",
+    "Hunter"
+  ],
+  "petMeta.nightclaw.instinct": [
+    "След · +6% урона при HP цели ниже половины",
+    "Trail · +6% damage below half target HP"
+  ],
+  "petMeta.lunaria.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.lunaria.role": [
+    "Целительница",
+    "Healer"
+  ],
+  "petMeta.lunaria.instinct": [
+    "Отлив · +8% урона при HP ниже 40%",
+    "Ebb · +8% damage below 40% HP"
+  ],
+  "petMeta.skyward.tier": [
+    "Исключительный",
+    "Exceptional"
+  ],
+  "petMeta.skyward.role": [
+    "Телохранитель",
+    "Bodyguard"
+  ],
+  "petMeta.skyward.instinct": [
+    "Высота · +9% урона при подготовке атаки врага",
+    "Altitude · +9% damage while enemy prepares an attack"
+  ],
+  "petMeta.reaver.tier": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "petMeta.reaver.role": [
+    "Вампир",
+    "Vampire"
+  ],
+  "petMeta.reaver.instinct": [
+    "Голод · +5% урона при HP ниже половины",
+    "Hunger · +5% damage below half HP"
+  ],
+  "petMeta.foresight.tier": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "petMeta.foresight.role": [
+    "Оракул",
+    "Oracle"
+  ],
+  "petMeta.foresight.instinct": [
+    "Знамение · +7% урона при MP выше 75%",
+    "Omen · +7% damage above 75% MP"
+  ],
+  "petMeta.oathkeeper.tier": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "petMeta.oathkeeper.role": [
+    "Страж",
+    "Guardian"
+  ],
+  "petMeta.oathkeeper.instinct": [
+    "Клятва · +6% урона с 12-й секунды боя",
+    "Oath · +6% damage from second 12 of battle"
+  ],
+  "petMeta.dusk.tier": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "petMeta.dusk.role": [
+    "Дуэлянт",
+    "Duelist"
+  ],
+  "petMeta.dusk.instinct": [
+    "Сумерки · +5% урона с 20-й секунды боя",
+    "Twilight · +5% damage from second 20 of battle"
+  ],
+  "petTalent.bite0.name": [
+    "Крепкие клыки I",
+    "Strong Fangs I"
+  ],
+  "petTalent.bite0.desc": [
+    "Урон питомца до защиты цели",
+    "Pet damage before target mitigation"
+  ],
+  "petTalent.bite1.name": [
+    "Крепкие клыки II",
+    "Strong Fangs II"
+  ],
+  "petTalent.bite1.desc": [
+    "Урон питомца до защиты цели",
+    "Pet damage before target mitigation"
+  ],
+  "petTalent.bite2.name": [
+    "Крепкие клыки III",
+    "Strong Fangs III"
+  ],
+  "petTalent.bite2.desc": [
+    "Урон питомца до защиты цели",
+    "Pet damage before target mitigation"
+  ],
+  "petTalent.bite3.name": [
+    "Крепкие клыки IV",
+    "Strong Fangs IV"
+  ],
+  "petTalent.bite3.desc": [
+    "Урон питомца до защиты цели",
+    "Pet damage before target mitigation"
+  ],
+  "petTalent.boss0.name": [
+    "Враг исполинов I",
+    "Giant Slayer I"
+  ],
+  "petTalent.boss0.desc": [
+    "Урон питомца до защиты босса",
+    "Pet damage before boss mitigation"
+  ],
+  "petTalent.boss1.name": [
+    "Враг исполинов II",
+    "Giant Slayer II"
+  ],
+  "petTalent.boss1.desc": [
+    "Урон питомца до защиты босса",
+    "Pet damage before boss mitigation"
+  ],
+  "petTalent.boss2.name": [
+    "Враг исполинов III",
+    "Giant Slayer III"
+  ],
+  "petTalent.boss2.desc": [
+    "Урон питомца до защиты босса",
+    "Pet damage before boss mitigation"
+  ],
+  "petTalent.boss3.name": [
+    "Враг исполинов IV",
+    "Giant Slayer IV"
+  ],
+  "petTalent.boss3.desc": [
+    "Урон питомца до защиты босса",
+    "Pet damage before boss mitigation"
+  ],
+  "petTalent.finish0.name": [
+    "Верный прыжок I",
+    "True Leap I"
+  ],
+  "petTalent.finish0.desc": [
+    "Урон питомца до защиты цели с 30% здоровья или меньше",
+    "Pet damage before mitigation against targets at 30% HP or less"
+  ],
+  "petTalent.finish1.name": [
+    "Верный прыжок II",
+    "True Leap II"
+  ],
+  "petTalent.finish1.desc": [
+    "Урон питомца до защиты цели с 30% здоровья или меньше",
+    "Pet damage before mitigation against targets at 30% HP or less"
+  ],
+  "petTalent.finish2.name": [
+    "Верный прыжок III",
+    "True Leap III"
+  ],
+  "petTalent.finish2.desc": [
+    "Урон питомца до защиты цели с 30% здоровья или меньше",
+    "Pet damage before mitigation against targets at 30% HP or less"
+  ],
+  "petTalent.finish3.name": [
+    "Верный прыжок IV",
+    "True Leap IV"
+  ],
+  "petTalent.finish3.desc": [
+    "Урон питомца до защиты цели с 30% здоровья или меньше",
+    "Pet damage before mitigation against targets at 30% HP or less"
+  ],
+  "petTalent.pair0.name": [
+    "Вместе в бою I",
+    "Together in Battle I"
+  ],
+  "petTalent.pair0.desc": [
+    "Урон питомца до защиты цели в паре",
+    "Pet damage before mitigation while paired"
+  ],
+  "petTalent.pair1.name": [
+    "Вместе в бою II",
+    "Together in Battle II"
+  ],
+  "petTalent.pair1.desc": [
+    "Урон питомца до защиты цели в паре",
+    "Pet damage before mitigation while paired"
+  ],
+  "petTalent.pair2.name": [
+    "Вместе в бою III",
+    "Together in Battle III"
+  ],
+  "petTalent.pair2.desc": [
+    "Урон питомца до защиты цели в паре",
+    "Pet damage before mitigation while paired"
+  ],
+  "petTalent.pair3.name": [
+    "Вместе в бою IV",
+    "Together in Battle IV"
+  ],
+  "petTalent.pair3.desc": [
+    "Урон питомца до защиты цели в паре",
+    "Pet damage before mitigation while paired"
+  ],
+  "petTalent.crit0.name": [
+    "Острые когти I",
+    "Sharp Claws I"
+  ],
+  "petTalent.crit0.desc": [
+    "Добавочный урон критического попадания",
+    "Additional critical hit damage"
+  ],
+  "petTalent.crit1.name": [
+    "Острые когти II",
+    "Sharp Claws II"
+  ],
+  "petTalent.crit1.desc": [
+    "Добавочный урон критического попадания",
+    "Additional critical hit damage"
+  ],
+  "petTalent.crit2.name": [
+    "Острые когти III",
+    "Sharp Claws III"
+  ],
+  "petTalent.crit2.desc": [
+    "Добавочный урон критического попадания",
+    "Additional critical hit damage"
+  ],
+  "petTalent.crit3.name": [
+    "Острые когти IV",
+    "Sharp Claws IV"
+  ],
+  "petTalent.crit3.desc": [
+    "Добавочный урон критического попадания",
+    "Additional critical hit damage"
+  ],
+  "petTalent.heal0.name": [
+    "Лечебный след I",
+    "Healing Trail I"
+  ],
+  "petTalent.heal0.desc": [
+    "Доля нанесённого питомцем урона возвращается герою здоровьем раз в 5 с",
+    "A share of pet damage restores hero HP every 5s"
+  ],
+  "petTalent.heal1.name": [
+    "Лечебный след II",
+    "Healing Trail II"
+  ],
+  "petTalent.heal1.desc": [
+    "Доля нанесённого питомцем урона возвращается герою здоровьем раз в 5 с",
+    "A share of pet damage restores hero HP every 5s"
+  ],
+  "petTalent.heal2.name": [
+    "Лечебный след III",
+    "Healing Trail III"
+  ],
+  "petTalent.heal2.desc": [
+    "Доля нанесённого питомцем урона возвращается герою здоровьем раз в 5 с",
+    "A share of pet damage restores hero HP every 5s"
+  ],
+  "petTalent.heal3.name": [
+    "Лечебный след IV",
+    "Healing Trail IV"
+  ],
+  "petTalent.heal3.desc": [
+    "Доля нанесённого питомцем урона возвращается герою здоровьем раз в 5 с",
+    "A share of pet damage restores hero HP every 5s"
+  ],
+  "petTalent.ward0.name": [
+    "Прикрытие I",
+    "Cover I"
+  ],
+  "petTalent.ward0.desc": [
+    "Снижение обычного урона герою после щитов",
+    "Reduces basic damage to hero after shields"
+  ],
+  "petTalent.ward1.name": [
+    "Прикрытие II",
+    "Cover II"
+  ],
+  "petTalent.ward1.desc": [
+    "Снижение обычного урона герою после щитов",
+    "Reduces basic damage to hero after shields"
+  ],
+  "petTalent.ward2.name": [
+    "Прикрытие III",
+    "Cover III"
+  ],
+  "petTalent.ward2.desc": [
+    "Снижение обычного урона герою после щитов",
+    "Reduces basic damage to hero after shields"
+  ],
+  "petTalent.ward3.name": [
+    "Прикрытие IV",
+    "Cover IV"
+  ],
+  "petTalent.ward3.desc": [
+    "Снижение обычного урона герою после щитов",
+    "Reduces basic damage to hero after shields"
+  ],
+  "petTalent.find0.name": [
+    "Чутьё на редкости I",
+    "Treasure Sense I"
+  ],
+  "petTalent.find0.desc": [
+    "Относительный прирост шанса новой редкой добычи",
+    "Relative increase to the chance of new rare loot"
+  ],
+  "petTalent.find1.name": [
+    "Чутьё на редкости II",
+    "Treasure Sense II"
+  ],
+  "petTalent.find1.desc": [
+    "Относительный прирост шанса новой редкой добычи",
+    "Relative increase to the chance of new rare loot"
+  ],
+  "petTalent.find2.name": [
+    "Чутьё на редкости III",
+    "Treasure Sense III"
+  ],
+  "petTalent.find2.desc": [
+    "Относительный прирост шанса новой редкой добычи",
+    "Relative increase to the chance of new rare loot"
+  ],
+  "petTalent.find3.name": [
+    "Чутьё на редкости IV",
+    "Treasure Sense IV"
+  ],
+  "petTalent.find3.desc": [
+    "Относительный прирост шанса новой редкой добычи",
+    "Relative increase to the chance of new rare loot"
+  ],
+  "petTalent.follow0.name": [
+    "Второй выпад I",
+    "Second Lunge I"
+  ],
+  "petTalent.follow0.desc": [
+    "Добавочный урон от попадания питомца раз в 5 с",
+    "Additional damage from pet hit every 5s"
+  ],
+  "petTalent.follow1.name": [
+    "Второй выпад II",
+    "Second Lunge II"
+  ],
+  "petTalent.follow1.desc": [
+    "Добавочный урон от попадания питомца раз в 5 с",
+    "Additional damage from pet hit every 5s"
+  ],
+  "petTalent.follow2.name": [
+    "Второй выпад III",
+    "Second Lunge III"
+  ],
+  "petTalent.follow2.desc": [
+    "Добавочный урон от попадания питомца раз в 5 с",
+    "Additional damage from pet hit every 5s"
+  ],
+  "petTalent.follow3.name": [
+    "Второй выпад IV",
+    "Second Lunge IV"
+  ],
+  "petTalent.follow3.desc": [
+    "Добавочный урон от попадания питомца раз в 5 с",
+    "Additional damage from pet hit every 5s"
+  ],
+  "petTalent.weaken0.name": [
+    "Сбивающий удар I",
+    "Disrupting Strike I"
+  ],
+  "petTalent.weaken0.desc": [
+    "Замедление следующей атаки противника в секундах раз в 8 с",
+    "Delays the enemy's next attack in seconds every 8s"
+  ],
+  "petTalent.weaken1.name": [
+    "Сбивающий удар II",
+    "Disrupting Strike II"
+  ],
+  "petTalent.weaken1.desc": [
+    "Замедление следующей атаки противника в секундах раз в 8 с",
+    "Delays the enemy's next attack in seconds every 8s"
+  ],
+  "petTalent.weaken2.name": [
+    "Сбивающий удар III",
+    "Disrupting Strike III"
+  ],
+  "petTalent.weaken2.desc": [
+    "Замедление следующей атаки противника в секундах раз в 8 с",
+    "Delays the enemy's next attack in seconds every 8s"
+  ],
+  "petTalent.weaken3.name": [
+    "Сбивающий удар IV",
+    "Disrupting Strike IV"
+  ],
+  "petTalent.weaken3.desc": [
+    "Замедление следующей атаки противника в секундах раз в 8 с",
+    "Delays the enemy's next attack in seconds every 8s"
+  ],
+  "talent.tal_chaos_1.name": [
+    "Сила распада",
+    "Power of Decay"
+  ],
+  "talent.tal_chaos_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.chaos.0.name": [
+    "Разрушение",
+    "Destruction"
+  ],
+  "talent.tal_chaos_2.name": [
+    "Глубина разлома",
+    "Depth of the Rift"
+  ],
+  "talent.tal_chaos_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_chaos_3.name": [
+    "Грань гибели",
+    "Edge of Ruin"
+  ],
+  "talent.tal_chaos_3.label": [
+    "Прямой урон новых навыков при HP врага ≤ 40%",
+    "Direct advanced skill damage at enemy HP ≤ 40%"
+  ],
+  "talent.tal_chaos_4.name": [
+    "Эхо коллапса",
+    "Echo of Collapse"
+  ],
+  "talent.tal_chaos_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_chaos_5.name": [
+    "Крепость пустоты",
+    "Fortress of the Void"
+  ],
+  "talent.tal_chaos_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.chaos.1.name": [
+    "Устойчивость хаоса",
+    "Chaos Resilience"
+  ],
+  "talent.tal_chaos_6.name": [
+    "Поглощение хаоса",
+    "Chaos Absorption"
+  ],
+  "talent.tal_chaos_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_chaos_7.name": [
+    "Кожа бездны",
+    "Abyssal Skin"
+  ],
+  "talent.tal_chaos_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_chaos_8.name": [
+    "Покров разлома",
+    "Rift Shroud"
+  ],
+  "talent.tal_chaos_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_chaos_9.name": [
+    "Запас хаоса",
+    "Chaos Reserve"
+  ],
+  "talent.tal_chaos_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.chaos.2.name": [
+    "Повеление бездной",
+    "Abyssal Mastery"
+  ],
+  "talent.tal_chaos_10.name": [
+    "Экономия рун",
+    "Rune Economy"
+  ],
+  "talent.tal_chaos_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_chaos_11.name": [
+    "Стабилизация",
+    "Stabilization"
+  ],
+  "talent.tal_chaos_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_chaos_12.name": [
+    "Владыка нестабильности",
+    "Lord of Instability"
+  ],
+  "talent.tal_chaos_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_oracle_1.name": [
+    "Свет пророчества",
+    "Light of Prophecy"
+  ],
+  "talent.tal_oracle_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.oracle.0.name": [
+    "Возмездие",
+    "Retribution"
+  ],
+  "talent.tal_oracle_2.name": [
+    "Сила видения",
+    "Power of Vision"
+  ],
+  "talent.tal_oracle_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_oracle_3.name": [
+    "Благословение",
+    "Blessing"
+  ],
+  "talent.tal_oracle_3.label": [
+    "Лечение и щиты новых навыков",
+    "Advanced skill healing and shields"
+  ],
+  "talent.tal_oracle_4.name": [
+    "Вспышка знания",
+    "Flash of Knowledge"
+  ],
+  "talent.tal_oracle_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_oracle_5.name": [
+    "Жизненный источник",
+    "Life Source"
+  ],
+  "talent.tal_oracle_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.oracle.1.name": [
+    "Покровительство",
+    "Protection"
+  ],
+  "talent.tal_oracle_6.name": [
+    "Чистый свет",
+    "Pure Light"
+  ],
+  "talent.tal_oracle_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_oracle_7.name": [
+    "Оберег судьбы",
+    "Ward of Fate"
+  ],
+  "talent.tal_oracle_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_oracle_8.name": [
+    "Небесный щит",
+    "Celestial Shield"
+  ],
+  "talent.tal_oracle_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_oracle_9.name": [
+    "Вечная мана",
+    "Eternal Mana"
+  ],
+  "talent.tal_oracle_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.oracle.2.name": [
+    "Предвидение",
+    "Foresight"
+  ],
+  "talent.tal_oracle_10.name": [
+    "Мудрость оракула",
+    "Oracle's Wisdom"
+  ],
+  "talent.tal_oracle_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_oracle_11.name": [
+    "Ясность мысли",
+    "Clarity of Thought"
+  ],
+  "talent.tal_oracle_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_oracle_12.name": [
+    "Глас судьбы",
+    "Voice of Fate"
+  ],
+  "talent.tal_oracle_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_pyro_1.name": [
+    "Искра",
+    "Spark"
+  ],
+  "talent.tal_pyro_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.pyro.0.name": [
+    "Пламя",
+    "Flame"
+  ],
+  "talent.tal_pyro_2.name": [
+    "Сила пожара",
+    "Wildfire"
+  ],
+  "talent.tal_pyro_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_pyro_3.name": [
+    "Пепельная рана",
+    "Ashen Wound"
+  ],
+  "talent.tal_pyro_3.label": [
+    "Урон нового горения и кровотечения",
+    "Advanced burn and bleed damage"
+  ],
+  "talent.tal_pyro_4.name": [
+    "Солнечная вспышка",
+    "Solar Flash"
+  ],
+  "talent.tal_pyro_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_pyro_5.name": [
+    "Сердце печи",
+    "Furnace Heart"
+  ],
+  "talent.tal_pyro_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.pyro.1.name": [
+    "Жаростойкость",
+    "Heat Resistance"
+  ],
+  "talent.tal_pyro_6.name": [
+    "Тёплый пепел",
+    "Warm Ash"
+  ],
+  "talent.tal_pyro_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_pyro_7.name": [
+    "Огнеупорность",
+    "Fireproof"
+  ],
+  "talent.tal_pyro_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_pyro_8.name": [
+    "Пламенный покров",
+    "Flame Shroud"
+  ],
+  "talent.tal_pyro_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_pyro_9.name": [
+    "Жар маны",
+    "Mana Heat"
+  ],
+  "talent.tal_pyro_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.pyro.2.name": [
+    "Горнило",
+    "Crucible"
+  ],
+  "talent.tal_pyro_10.name": [
+    "Искусство пламени",
+    "Art of Flame"
+  ],
+  "talent.tal_pyro_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_pyro_11.name": [
+    "Раздувание углей",
+    "Stoke the Embers"
+  ],
+  "talent.tal_pyro_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_pyro_12.name": [
+    "Вечный огонь",
+    "Eternal Fire"
+  ],
+  "talent.tal_pyro_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_frostseer_1.name": [
+    "Осколок льда",
+    "Ice Shard"
+  ],
+  "talent.tal_frostseer_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.frostseer.0.name": [
+    "Мороз",
+    "Frost"
+  ],
+  "talent.tal_frostseer_2.name": [
+    "Ледяной удар",
+    "Ice Strike"
+  ],
+  "talent.tal_frostseer_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_frostseer_3.name": [
+    "Холодный приговор",
+    "Cold Verdict"
+  ],
+  "talent.tal_frostseer_3.label": [
+    "Прямой урон новых навыков при HP врага ≤ 40%",
+    "Direct advanced skill damage at enemy HP ≤ 40%"
+  ],
+  "talent.tal_frostseer_4.name": [
+    "Разлом ледника",
+    "Glacial Rift"
+  ],
+  "talent.tal_frostseer_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_frostseer_5.name": [
+    "Сердце зимы",
+    "Heart of Winter"
+  ],
+  "talent.tal_frostseer_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.frostseer.1.name": [
+    "Ледяная защита",
+    "Ice Guard"
+  ],
+  "talent.tal_frostseer_6.name": [
+    "Ледяное восстановление",
+    "Frost Recovery"
+  ],
+  "talent.tal_frostseer_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_frostseer_7.name": [
+    "Морозная броня",
+    "Frost Armor"
+  ],
+  "talent.tal_frostseer_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_frostseer_8.name": [
+    "Стена льда",
+    "Wall of Ice"
+  ],
+  "talent.tal_frostseer_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_frostseer_9.name": [
+    "Глубины холода",
+    "Depths of Cold"
+  ],
+  "talent.tal_frostseer_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.frostseer.2.name": [
+    "Зимняя воля",
+    "Winter Will"
+  ],
+  "talent.tal_frostseer_10.name": [
+    "Чистый иней",
+    "Pure Frost"
+  ],
+  "talent.tal_frostseer_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_frostseer_11.name": [
+    "Зимний ритм",
+    "Winter Rhythm"
+  ],
+  "talent.tal_frostseer_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_frostseer_12.name": [
+    "Вечная мерзлота",
+    "Permafrost"
+  ],
+  "talent.tal_frostseer_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_bloodsage_1.name": [
+    "Кровавая сила",
+    "Blood Power"
+  ],
+  "talent.tal_bloodsage_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.bloodsage.0.name": [
+    "Кровавая жатва",
+    "Blood Harvest"
+  ],
+  "talent.tal_bloodsage_2.name": [
+    "Алый разряд",
+    "Scarlet Discharge"
+  ],
+  "talent.tal_bloodsage_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_bloodsage_3.name": [
+    "Долгая рана",
+    "Lingering Wound"
+  ],
+  "talent.tal_bloodsage_3.label": [
+    "Урон нового горения и кровотечения",
+    "Advanced burn and bleed damage"
+  ],
+  "talent.tal_bloodsage_4.name": [
+    "Кровавый экстаз",
+    "Blood Ecstasy"
+  ],
+  "talent.tal_bloodsage_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_bloodsage_5.name": [
+    "Жизнь в крови",
+    "Life in Blood"
+  ],
+  "talent.tal_bloodsage_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.bloodsage.1.name": [
+    "Живучесть",
+    "Vitality"
+  ],
+  "talent.tal_bloodsage_6.name": [
+    "Вампирический дар",
+    "Vampiric Gift"
+  ],
+  "talent.tal_bloodsage_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_bloodsage_7.name": [
+    "Плоть мудреца",
+    "Sage's Flesh"
+  ],
+  "talent.tal_bloodsage_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_bloodsage_8.name": [
+    "Кровяная печать",
+    "Blood Seal"
+  ],
+  "talent.tal_bloodsage_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_bloodsage_9.name": [
+    "Резерв крови",
+    "Blood Reserve"
+  ],
+  "talent.tal_bloodsage_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.bloodsage.2.name": [
+    "Алый ритуал",
+    "Scarlet Ritual"
+  ],
+  "talent.tal_bloodsage_10.name": [
+    "Цена ритуала",
+    "Ritual Price"
+  ],
+  "talent.tal_bloodsage_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_bloodsage_11.name": [
+    "Пульс",
+    "Pulse"
+  ],
+  "talent.tal_bloodsage_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_bloodsage_12.name": [
+    "Алый завет",
+    "Scarlet Covenant"
+  ],
+  "talent.tal_bloodsage_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_guardian_1.name": [
+    "Сила щита",
+    "Shield Power"
+  ],
+  "talent.tal_guardian_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.guardian.0.name": [
+    "Контратака",
+    "Counterattack"
+  ],
+  "talent.tal_guardian_2.name": [
+    "Боевой ответ",
+    "Combat Response"
+  ],
+  "talent.tal_guardian_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_guardian_3.name": [
+    "Кара поверженных",
+    "Punish the Fallen"
+  ],
+  "talent.tal_guardian_3.label": [
+    "Прямой урон новых навыков при HP врага ≤ 40%",
+    "Direct advanced skill damage at enemy HP ≤ 40%"
+  ],
+  "talent.tal_guardian_4.name": [
+    "Неотвратимость",
+    "Inevitability"
+  ],
+  "talent.tal_guardian_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_guardian_5.name": [
+    "Стальная воля",
+    "Steel Will"
+  ],
+  "talent.tal_guardian_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.guardian.1.name": [
+    "Бастион",
+    "Bastion"
+  ],
+  "talent.tal_guardian_6.name": [
+    "Второй рубеж",
+    "Second Line"
+  ],
+  "talent.tal_guardian_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_guardian_7.name": [
+    "Несокрушимая сталь",
+    "Unbreakable Steel"
+  ],
+  "talent.tal_guardian_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_guardian_8.name": [
+    "Крепость",
+    "Fortress"
+  ],
+  "talent.tal_guardian_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_guardian_9.name": [
+    "Резерв защитника",
+    "Defender's Reserve"
+  ],
+  "talent.tal_guardian_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.guardian.2.name": [
+    "Дисциплина",
+    "Discipline"
+  ],
+  "talent.tal_guardian_10.name": [
+    "Отточенный приём",
+    "Honed Technique"
+  ],
+  "talent.tal_guardian_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_guardian_11.name": [
+    "Боевая выдержка",
+    "Combat Composure"
+  ],
+  "talent.tal_guardian_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_guardian_12.name": [
+    "Ветеран",
+    "Veteran"
+  ],
+  "talent.tal_guardian_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_ravager_1.name": [
+    "Мощь удара",
+    "Striking Power"
+  ],
+  "talent.tal_ravager_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.ravager.0.name": [
+    "Разрушение",
+    "Destruction"
+  ],
+  "talent.tal_ravager_2.name": [
+    "Ломатель",
+    "Breaker"
+  ],
+  "talent.tal_ravager_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_ravager_3.name": [
+    "Добивающий натиск",
+    "Finishing Assault"
+  ],
+  "talent.tal_ravager_3.label": [
+    "Прямой урон новых навыков при HP врага ≤ 40%",
+    "Direct advanced skill damage at enemy HP ≤ 40%"
+  ],
+  "talent.tal_ravager_4.name": [
+    "Взрыв ярости",
+    "Rage Burst"
+  ],
+  "talent.tal_ravager_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_ravager_5.name": [
+    "Грубая сила",
+    "Brute Force"
+  ],
+  "talent.tal_ravager_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.ravager.1.name": [
+    "Выносливость",
+    "Endurance"
+  ],
+  "talent.tal_ravager_6.name": [
+    "Жажда жизни",
+    "Lust for Life"
+  ],
+  "talent.tal_ravager_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_ravager_7.name": [
+    "Закалка",
+    "Hardening"
+  ],
+  "talent.tal_ravager_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_ravager_8.name": [
+    "Костяной заслон",
+    "Bone Guard"
+  ],
+  "talent.tal_ravager_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_ravager_9.name": [
+    "Боевой запас",
+    "Combat Reserve"
+  ],
+  "talent.tal_ravager_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.ravager.2.name": [
+    "Ярость",
+    "Rage"
+  ],
+  "talent.tal_ravager_10.name": [
+    "Экономный удар",
+    "Efficient Strike"
+  ],
+  "talent.tal_ravager_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_ravager_11.name": [
+    "Неукротимость",
+    "Indomitable"
+  ],
+  "talent.tal_ravager_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_ravager_12.name": [
+    "Безудержная ярость",
+    "Unbridled Rage"
+  ],
+  "talent.tal_ravager_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_assassin_1.name": [
+    "Острый клинок",
+    "Sharp Blade"
+  ],
+  "talent.tal_assassin_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.assassin.0.name": [
+    "Убийство",
+    "Assassination"
+  ],
+  "talent.tal_assassin_2.name": [
+    "Тайный удар",
+    "Secret Strike"
+  ],
+  "talent.tal_assassin_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_assassin_3.name": [
+    "Ядовитая сталь",
+    "Poisoned Steel"
+  ],
+  "talent.tal_assassin_3.label": [
+    "Урон нового горения и кровотечения",
+    "Advanced burn and bleed damage"
+  ],
+  "talent.tal_assassin_4.name": [
+    "Смертный час",
+    "Mortal Hour"
+  ],
+  "talent.tal_assassin_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_assassin_5.name": [
+    "Тело тени",
+    "Shadow Body"
+  ],
+  "talent.tal_assassin_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.assassin.1.name": [
+    "Тень",
+    "Shadow"
+  ],
+  "talent.tal_assassin_6.name": [
+    "Теневая живучесть",
+    "Shadow Vitality"
+  ],
+  "talent.tal_assassin_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_assassin_7.name": [
+    "Ускользание",
+    "Evasion"
+  ],
+  "talent.tal_assassin_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_assassin_8.name": [
+    "Плащ ночи",
+    "Cloak of Night"
+  ],
+  "talent.tal_assassin_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_assassin_9.name": [
+    "Тайный резерв",
+    "Hidden Reserve"
+  ],
+  "talent.tal_assassin_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.assassin.2.name": [
+    "Метка смерти",
+    "Death Mark"
+  ],
+  "talent.tal_assassin_10.name": [
+    "Лёгкость клинка",
+    "Light Blade"
+  ],
+  "talent.tal_assassin_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_assassin_11.name": [
+    "Охота в тени",
+    "Shadow Hunt"
+  ],
+  "talent.tal_assassin_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_assassin_12.name": [
+    "Безмолвная казнь",
+    "Silent Execution"
+  ],
+  "talent.tal_assassin_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_templar_1.name": [
+    "Меч света",
+    "Sword of Light"
+  ],
+  "talent.tal_templar_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.templar.0.name": [
+    "Правосудие",
+    "Justice"
+  ],
+  "talent.tal_templar_2.name": [
+    "Священный удар",
+    "Sacred Strike"
+  ],
+  "talent.tal_templar_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_templar_3.name": [
+    "Приговор",
+    "Verdict"
+  ],
+  "talent.tal_templar_3.label": [
+    "Прямой урон новых навыков при HP врага ≤ 40%",
+    "Direct advanced skill damage at enemy HP ≤ 40%"
+  ],
+  "talent.tal_templar_4.name": [
+    "Свет суда",
+    "Light of Judgment"
+  ],
+  "talent.tal_templar_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_templar_5.name": [
+    "Обет стойкости",
+    "Oath of Endurance"
+  ],
+  "talent.tal_templar_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.templar.1.name": [
+    "Священная броня",
+    "Sacred Armor"
+  ],
+  "talent.tal_templar_6.name": [
+    "Благодать",
+    "Grace"
+  ],
+  "talent.tal_templar_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_templar_7.name": [
+    "Броня веры",
+    "Armor of Faith"
+  ],
+  "talent.tal_templar_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_templar_8.name": [
+    "Святой барьер",
+    "Holy Barrier"
+  ],
+  "talent.tal_templar_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_templar_9.name": [
+    "Источник веры",
+    "Wellspring of Faith"
+  ],
+  "talent.tal_templar_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.templar.2.name": [
+    "Воздаяние",
+    "Retribution"
+  ],
+  "talent.tal_templar_10.name": [
+    "Чистый обряд",
+    "Pure Rite"
+  ],
+  "talent.tal_templar_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_templar_11.name": [
+    "Верность обету",
+    "Oathkeeper"
+  ],
+  "talent.tal_templar_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_templar_12.name": [
+    "Высшее воздаяние",
+    "Supreme Retribution"
+  ],
+  "talent.tal_templar_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_ranger_1.name": [
+    "Меткий выстрел",
+    "Accurate Shot"
+  ],
+  "talent.tal_ranger_1.label": [
+    "Атака",
+    "Attack"
+  ],
+  "talentBranch.ranger.0.name": [
+    "Охота",
+    "Hunt"
+  ],
+  "talent.tal_ranger_2.name": [
+    "Сила стрелы",
+    "Arrow Power"
+  ],
+  "talent.tal_ranger_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_ranger_3.name": [
+    "Глубокая рана",
+    "Deep Wound"
+  ],
+  "talent.tal_ranger_3.label": [
+    "Урон нового горения и кровотечения",
+    "Advanced burn and bleed damage"
+  ],
+  "talent.tal_ranger_4.name": [
+    "Звериный приговор",
+    "Beast Verdict"
+  ],
+  "talent.tal_ranger_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_ranger_5.name": [
+    "Жизнь следопыта",
+    "Ranger's Life"
+  ],
+  "talent.tal_ranger_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.ranger.1.name": [
+    "Выживание",
+    "Survival"
+  ],
+  "talent.tal_ranger_6.name": [
+    "Лесное лечение",
+    "Forest Healing"
+  ],
+  "talent.tal_ranger_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_ranger_7.name": [
+    "Походная закалка",
+    "Trail Hardening"
+  ],
+  "talent.tal_ranger_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_ranger_8.name": [
+    "Укрытие",
+    "Shelter"
+  ],
+  "talent.tal_ranger_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_ranger_9.name": [
+    "Запас охотника",
+    "Hunter's Reserve"
+  ],
+  "talent.tal_ranger_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.ranger.2.name": [
+    "След добычи",
+    "Trail of Prey"
+  ],
+  "talent.tal_ranger_10.name": [
+    "Лёгкое натяжение",
+    "Light Draw"
+  ],
+  "talent.tal_ranger_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_ranger_11.name": [
+    "Чтение следов",
+    "Track Reading"
+  ],
+  "talent.tal_ranger_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_ranger_12.name": [
+    "Неотступная охота",
+    "Relentless Hunt"
+  ],
+  "talent.tal_ranger_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_beast_1.name": [
+    "Мощь зверя",
+    "Beast Power"
+  ],
+  "talent.tal_beast_1.label": [
+    "Атака питомца",
+    "Pet attack"
+  ],
+  "talentBranch.beast.0.name": [
+    "Клыки",
+    "Fangs"
+  ],
+  "talent.tal_beast_2.name": [
+    "Зов охоты",
+    "Call of the Hunt"
+  ],
+  "talent.tal_beast_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_beast_3.name": [
+    "Хищный бросок",
+    "Predatory Leap"
+  ],
+  "talent.tal_beast_3.label": [
+    "Прямой урон новых навыков питомца",
+    "Direct advanced pet skill damage"
+  ],
+  "talent.tal_beast_4.name": [
+    "Свирепость",
+    "Ferocity"
+  ],
+  "talent.tal_beast_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_beast_5.name": [
+    "Жизнь вожака",
+    "Leader's Life"
+  ],
+  "talent.tal_beast_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.beast.1.name": [
+    "Защита стаи",
+    "Pack Guard"
+  ],
+  "talent.tal_beast_6.name": [
+    "Звериная живучесть",
+    "Beast Vitality"
+  ],
+  "talent.tal_beast_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_beast_7.name": [
+    "Шкура вепря",
+    "Boar Hide"
+  ],
+  "talent.tal_beast_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_beast_8.name": [
+    "Защита вожака",
+    "Leader's Guard"
+  ],
+  "talent.tal_beast_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_beast_9.name": [
+    "Дух стаи",
+    "Pack Spirit"
+  ],
+  "talent.tal_beast_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.beast.2.name": [
+    "Инстинкт",
+    "Instinct"
+  ],
+  "talent.tal_beast_10.name": [
+    "Послушание",
+    "Obedience"
+  ],
+  "talent.tal_beast_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_beast_11.name": [
+    "Ритм охоты",
+    "Hunt Rhythm"
+  ],
+  "talent.tal_beast_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_beast_12.name": [
+    "Первобытный инстинкт",
+    "Primal Instinct"
+  ],
+  "talent.tal_beast_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_spirit_1.name": [
+    "Сила призыва",
+    "Summoning Power"
+  ],
+  "talent.tal_spirit_1.label": [
+    "Атака питомца",
+    "Pet attack"
+  ],
+  "talentBranch.spirit.0.name": [
+    "Сила духов",
+    "Spirit Power"
+  ],
+  "talent.tal_spirit_2.name": [
+    "Эхо духов",
+    "Spirit Echo"
+  ],
+  "talent.tal_spirit_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_spirit_3.name": [
+    "Милость духов",
+    "Spirit Mercy"
+  ],
+  "talent.tal_spirit_3.label": [
+    "Лечение и щиты новых навыков",
+    "Advanced skill healing and shields"
+  ],
+  "talent.tal_spirit_4.name": [
+    "Сияние",
+    "Radiance"
+  ],
+  "talent.tal_spirit_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_spirit_5.name": [
+    "Духовная жизнь",
+    "Spirit Life"
+  ],
+  "talent.tal_spirit_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.spirit.1.name": [
+    "Хранение",
+    "Protection"
+  ],
+  "talent.tal_spirit_6.name": [
+    "Тихое исцеление",
+    "Quiet Healing"
+  ],
+  "talent.tal_spirit_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_spirit_7.name": [
+    "Духовный оберег",
+    "Spirit Ward"
+  ],
+  "talent.tal_spirit_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_spirit_8.name": [
+    "Незримая стена",
+    "Invisible Wall"
+  ],
+  "talent.tal_spirit_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_spirit_9.name": [
+    "Душевный резерв",
+    "Soul Reserve"
+  ],
+  "talent.tal_spirit_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.spirit.2.name": [
+    "Свет духа",
+    "Spirit Light"
+  ],
+  "talent.tal_spirit_10.name": [
+    "Спокойствие",
+    "Serenity"
+  ],
+  "talent.tal_spirit_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_spirit_11.name": [
+    "Созвучие",
+    "Harmony"
+  ],
+  "talent.tal_spirit_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_spirit_12.name": [
+    "Хранитель света",
+    "Keeper of Light"
+  ],
+  "talent.tal_spirit_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_dragonmaster_1.name": [
+    "Коготь дракона",
+    "Dragon Claw"
+  ],
+  "talent.tal_dragonmaster_1.label": [
+    "Атака питомца",
+    "Pet attack"
+  ],
+  "talentBranch.dragonmaster.0.name": [
+    "Драконья мощь",
+    "Dragon Might"
+  ],
+  "talent.tal_dragonmaster_2.name": [
+    "Древняя мощь",
+    "Ancient Power"
+  ],
+  "talent.tal_dragonmaster_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_dragonmaster_3.name": [
+    "Дыхание пламени",
+    "Flame Breath"
+  ],
+  "talent.tal_dragonmaster_3.label": [
+    "Урон нового горения и кровотечения",
+    "Advanced burn and bleed damage"
+  ],
+  "talent.tal_dragonmaster_4.name": [
+    "Воля древних",
+    "Ancient Will"
+  ],
+  "talent.tal_dragonmaster_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_dragonmaster_5.name": [
+    "Драконье сердце",
+    "Dragon Heart"
+  ],
+  "talent.tal_dragonmaster_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.dragonmaster.1.name": [
+    "Чешуя",
+    "Scales"
+  ],
+  "talent.tal_dragonmaster_6.name": [
+    "Живучая чешуя",
+    "Resilient Scales"
+  ],
+  "talent.tal_dragonmaster_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_dragonmaster_7.name": [
+    "Панцирь",
+    "Carapace"
+  ],
+  "talent.tal_dragonmaster_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_dragonmaster_8.name": [
+    "Крыло-защитник",
+    "Guardian Wing"
+  ],
+  "talent.tal_dragonmaster_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_dragonmaster_9.name": [
+    "Драконья мана",
+    "Dragon Mana"
+  ],
+  "talent.tal_dragonmaster_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.dragonmaster.2.name": [
+    "Пламя дракона",
+    "Dragon Flame"
+  ],
+  "talent.tal_dragonmaster_10.name": [
+    "Узы дракона",
+    "Dragon Bond"
+  ],
+  "talent.tal_dragonmaster_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_dragonmaster_11.name": [
+    "Ритм крыльев",
+    "Wing Rhythm"
+  ],
+  "talent.tal_dragonmaster_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_dragonmaster_12.name": [
+    "Наследие вирма",
+    "Wyrm Legacy"
+  ],
+  "talent.tal_dragonmaster_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_wardenpet_1.name": [
+    "Удар вожака",
+    "Leader's Strike"
+  ],
+  "talent.tal_wardenpet_1.label": [
+    "Атака питомца",
+    "Pet attack"
+  ],
+  "talentBranch.wardenpet.0.name": [
+    "Сила стаи",
+    "Pack Power"
+  ],
+  "talent.tal_wardenpet_2.name": [
+    "Сила единства",
+    "Power of Unity"
+  ],
+  "talent.tal_wardenpet_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_wardenpet_3.name": [
+    "Общая помощь",
+    "Shared Aid"
+  ],
+  "talent.tal_wardenpet_3.label": [
+    "Лечение и щиты новых навыков",
+    "Advanced skill healing and shields"
+  ],
+  "talent.tal_wardenpet_4.name": [
+    "Зов стаи",
+    "Call of the Pack"
+  ],
+  "talent.tal_wardenpet_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_wardenpet_5.name": [
+    "Жизнь вожака",
+    "Leader's Life"
+  ],
+  "talent.tal_wardenpet_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.wardenpet.1.name": [
+    "Оплот",
+    "Bastion"
+  ],
+  "talent.tal_wardenpet_6.name": [
+    "Уход за стаей",
+    "Pack Care"
+  ],
+  "talent.tal_wardenpet_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_wardenpet_7.name": [
+    "Оплот стаи",
+    "Pack Bastion"
+  ],
+  "talent.tal_wardenpet_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_wardenpet_8.name": [
+    "Круг защиты",
+    "Circle of Guard"
+  ],
+  "talent.tal_wardenpet_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_wardenpet_9.name": [
+    "Резерв вожака",
+    "Leader's Reserve"
+  ],
+  "talent.tal_wardenpet_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.wardenpet.2.name": [
+    "Сплочённость",
+    "Unity"
+  ],
+  "talent.tal_wardenpet_10.name": [
+    "Согласие",
+    "Accord"
+  ],
+  "talent.tal_wardenpet_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_wardenpet_11.name": [
+    "Ритм стаи",
+    "Pack Rhythm"
+  ],
+  "talent.tal_wardenpet_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_wardenpet_12.name": [
+    "Нерушимый круг",
+    "Unbroken Circle"
+  ],
+  "talent.tal_wardenpet_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "talent.tal_soulbinder_1.name": [
+    "Сила душ",
+    "Soul Power"
+  ],
+  "talent.tal_soulbinder_1.label": [
+    "Атака питомца",
+    "Pet attack"
+  ],
+  "talentBranch.soulbinder.0.name": [
+    "Слияние",
+    "Fusion"
+  ],
+  "talent.tal_soulbinder_2.name": [
+    "Сплетение душ",
+    "Soul Weave"
+  ],
+  "talent.tal_soulbinder_2.label": [
+    "Прямой урон новых навыков",
+    "Direct damage of advanced skills"
+  ],
+  "talent.tal_soulbinder_3.name": [
+    "Совместный удар",
+    "Joint Strike"
+  ],
+  "talent.tal_soulbinder_3.label": [
+    "Прямой урон новых навыков питомца",
+    "Direct advanced pet skill damage"
+  ],
+  "talent.tal_soulbinder_4.name": [
+    "Триединая сила",
+    "Triune Power"
+  ],
+  "talent.tal_soulbinder_4.label": [
+    "Дополнительный бонус новых навыков при полных зарядах",
+    "Additional advanced skill bonus at full charges"
+  ],
+  "talent.tal_soulbinder_5.name": [
+    "Сердце связи",
+    "Heart of the Bond"
+  ],
+  "talent.tal_soulbinder_5.label": [
+    "Максимальное HP",
+    "Maximum HP"
+  ],
+  "talentBranch.soulbinder.1.name": [
+    "Нерушимая связь",
+    "Unbroken Bond"
+  ],
+  "talent.tal_soulbinder_6.name": [
+    "Обмен жизнью",
+    "Life Exchange"
+  ],
+  "talent.tal_soulbinder_6.label": [
+    "Собственное лечение",
+    "Self-healing"
+  ],
+  "talent.tal_soulbinder_7.name": [
+    "Защита душ",
+    "Soul Guard"
+  ],
+  "talent.tal_soulbinder_7.label": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "talent.tal_soulbinder_8.name": [
+    "Завеса связи",
+    "Bond Veil"
+  ],
+  "talent.tal_soulbinder_8.label": [
+    "Щиты и защита стаи новых навыков",
+    "Advanced skill shields and pack guard"
+  ],
+  "talent.tal_soulbinder_9.name": [
+    "Резерв душ",
+    "Soul Reserve"
+  ],
+  "talent.tal_soulbinder_9.label": [
+    "Максимальное MP",
+    "Maximum MP"
+  ],
+  "talentBranch.soulbinder.2.name": [
+    "Резонанс",
+    "Resonance"
+  ],
+  "talent.tal_soulbinder_10.name": [
+    "Экономия резонанса",
+    "Resonance Economy"
+  ],
+  "talent.tal_soulbinder_10.label": [
+    "Снижение расхода MP новых навыков",
+    "Advanced skill MP cost reduction"
+  ],
+  "talent.tal_soulbinder_11.name": [
+    "Согласование",
+    "Attunement"
+  ],
+  "talent.tal_soulbinder_11.label": [
+    "Сокращение восстановления классового ресурса",
+    "Class resource recovery time reduction"
+  ],
+  "talent.tal_soulbinder_12.name": [
+    "Вечный резонанс",
+    "Eternal Resonance"
+  ],
+  "talent.tal_soulbinder_12.label": [
+    "Сила эффекта классового ресурса",
+    "Class resource effect strength"
+  ],
+  "pm.path_mage_reservoir.name": [
+    "Резерв маны",
+    "Mana Reserve"
+  ],
+  "pm.path_mage_focus.name": [
+    "Концентрация",
+    "Concentration"
+  ],
+  "pm.path_warrior_constitution.name": [
+    "Закалка",
+    "Hardening"
+  ],
+  "pm.path_warrior_precision.name": [
+    "Владение оружием",
+    "Weapon Proficiency"
+  ],
+  "pm.path_summoner_bond.name": [
+    "Связь с питомцем",
+    "Pet Bond"
+  ],
+  "pm.path_summoner_vitality.name": [
+    "Стойкость призывателя",
+    "Summoner's Resilience"
+  ],
+  "pm.spec_chaos.name": [
+    "Сила хаоса",
+    "Chaos Power"
+  ],
+  "pm.spec_oracle.name": [
+    "Источник маны",
+    "Mana Source"
+  ],
+  "pm.spec_pyro.name": [
+    "Пламенный ритм",
+    "Flame Rhythm"
+  ],
+  "pm.spec_frostseer.name": [
+    "Ледяное спокойствие",
+    "Icy Calm"
+  ],
+  "pm.spec_bloodsage.name": [
+    "Крепость крови",
+    "Blood Fortress"
+  ],
+  "pm.spec_guardian.name": [
+    "Несокрушимость",
+    "Invincibility"
+  ],
+  "pm.spec_ravager.name": [
+    "Боевой ритм",
+    "Combat Rhythm"
+  ],
+  "pm.spec_assassin.name": [
+    "Точный клинок",
+    "Precise Blade"
+  ],
+  "pm.spec_templar.name": [
+    "Священная броня",
+    "Sacred Armor"
+  ],
+  "pm.spec_ranger.name": [
+    "Безошибочный выстрел",
+    "Flawless Shot"
+  ],
+  "pm.spec_beast.name": [
+    "Звериная мощь",
+    "Beast Power"
+  ],
+  "pm.spec_spirit.name": [
+    "Живая душа",
+    "Living Soul"
+  ],
+  "pm.spec_dragonmaster.name": [
+    "Драконья связь",
+    "Dragon Bond"
+  ],
+  "pm.spec_wardenpet.name": [
+    "Защита стаи",
+    "Pack Guard"
+  ],
+  "pm.spec_soulbinder.name": [
+    "Резерв душ",
+    "Soul Reserve"
+  ],
+  "pm.legend_chaos.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_oracle.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_pyro.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_frostseer.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_bloodsage.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_guardian.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_ravager.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_assassin.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_templar.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_ranger.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_beast.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_spirit.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_dragonmaster.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_wardenpet.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "pm.legend_soulbinder.name": [
+    "Мастерство специализации",
+    "Specialization Mastery"
+  ],
+  "growth.race_shadow_0.name": [
+    "Темная концентрация",
+    "Dark Focus"
+  ],
+  "growth.race_shadow_1.name": [
+    "Поток бездны",
+    "Abyssal Flow"
+  ],
+  "growth.race_shadow_2.name": [
+    "Кровавый обмен",
+    "Blood Exchange"
+  ],
+  "growth.race_shadow_3.name": [
+    "Сумеречный рефлекс",
+    "Twilight Reflex"
+  ],
+  "growth.race_dawn_0.name": [
+    "Светлая кровь",
+    "Bright Blood"
+  ],
+  "growth.race_dawn_1.name": [
+    "Источник света",
+    "Source of Light"
+  ],
+  "growth.race_dawn_2.name": [
+    "Священная стойкость",
+    "Sacred Resilience"
+  ],
+  "growth.race_dawn_3.name": [
+    "Внутреннее сияние",
+    "Inner Radiance"
+  ],
+  "growth.race_wild_0.name": [
+    "Проворство",
+    "Agility"
+  ],
+  "growth.race_wild_1.name": [
+    "Живительная роса",
+    "Life Dew"
+  ],
+  "growth.race_wild_2.name": [
+    "Дыхание леса",
+    "Forest Breath"
+  ],
+  "growth.race_wild_3.name": [
+    "Единение",
+    "Unity"
+  ],
+  "growth.path_mage_0.name": [
+    "Восстановление маны",
+    "Mana Recovery"
+  ],
+  "growth.path_mage_1.name": [
+    "Быстрое колдовство",
+    "Quick Casting"
+  ],
+  "growth.path_mage_2.name": [
+    "Магическое проникновение",
+    "Magic Penetration"
+  ],
+  "growth.path_warrior_0.name": [
+    "Боевой темп",
+    "Combat Rhythm"
+  ],
+  "growth.path_warrior_1.name": [
+    "Выносливость",
+    "Endurance"
+  ],
+  "growth.path_warrior_2.name": [
+    "Мастерство оружия",
+    "Weapon Mastery"
+  ],
+  "growth.path_summoner_0.name": [
+    "Общий ритм",
+    "Shared Rhythm"
+  ],
+  "growth.path_summoner_1.name": [
+    "Связь жизни",
+    "Life Bond"
+  ],
+  "growth.path_summoner_2.name": [
+    "Поток единства",
+    "Unity Flow"
+  ],
+  "growth.spec_chaos_0.name": [
+    "Разрушение защиты",
+    "Break Defense"
+  ],
+  "growth.spec_oracle_0.name": [
+    "Вечный источник",
+    "Eternal Source"
+  ],
+  "growth.spec_pyro_0.name": [
+    "Огненный ритм",
+    "Fire Rhythm"
+  ],
+  "growth.spec_frostseer_0.name": [
+    "Ледяная концентрация",
+    "Frost Focus"
+  ],
+  "growth.spec_bloodsage_0.name": [
+    "Кровавый круг",
+    "Blood Circle"
+  ],
+  "growth.spec_guardian_0.name": [
+    "Каменная кровь",
+    "Stone Blood"
+  ],
+  "growth.spec_ravager_0.name": [
+    "Бешеный темп",
+    "Frenzied Tempo"
+  ],
+  "growth.spec_assassin_0.name": [
+    "Танец клинков",
+    "Blade Dance"
+  ],
+  "growth.spec_templar_0.name": [
+    "Светлая стойкость",
+    "Light's Resilience"
+  ],
+  "growth.spec_ranger_0.name": [
+    "Быстрая тетива",
+    "Quick Draw"
+  ],
+  "growth.spec_beast_0.name": [
+    "Ритм охоты",
+    "Hunt Rhythm"
+  ],
+  "growth.spec_spirit_0.name": [
+    "Исцеляющая связь",
+    "Healing Bond"
+  ],
+  "growth.spec_dragonmaster_0.name": [
+    "Дыхание дракона",
+    "Dragon Breath"
+  ],
+  "growth.spec_wardenpet_0.name": [
+    "Жизнь стаи",
+    "Pack Life"
+  ],
+  "growth.spec_soulbinder_0.name": [
+    "Поток душ",
+    "Soul Flow"
+  ],
+  "ui.label.0": [
+    "DPS · Отчёт",
+    "DPS · Report"
+  ],
+  "ui.label.1": [
+    "Авто · ",
+    "Auto · "
+  ],
+  "ui.label.2": [
+    "Автобой: ",
+    "Auto battle: "
+  ],
+  "ui.label.3": [
+    "Автонавыки · ",
+    "Auto skills · "
+  ],
+  "ui.label.4": [
+    "Автоохота",
+    "Auto hunt"
+  ],
+  "ui.label.5": [
+    "Ауры арены · ",
+    "Arena auras · "
+  ],
+  "ui.label.6": [
+    "Бестиарий",
+    "Bestiary"
+  ],
+  "ui.label.7": [
+    "Биржа",
+    "Exchange"
+  ],
+  "ui.label.8": [
+    "В бой ›",
+    "To battle ›"
+  ],
+  "ui.label.9": [
+    "Вещи",
+    "Gear"
+  ],
+  "ui.label.10": [
+    "Виды",
+    "Species"
+  ],
+  "ui.label.11": [
+    "Войти",
+    "Enter"
+  ],
+  "ui.label.12": [
+    "Восстановить · 1 порошок",
+    "Repair · 1 powder"
+  ],
+  "ui.label.13": [
+    "Все 12 комплектов",
+    "All 12 sets"
+  ],
+  "ui.label.14": [
+    "Все комплекты",
+    "All sets"
+  ],
+  "ui.label.15": [
+    "Вставить",
+    "Socket"
+  ],
+  "ui.label.16": [
+    "Вся игровая справка",
+    "Game guide"
+  ],
+  "ui.label.17": [
+    "Выбрать",
+    "Select"
+  ],
+  "ui.label.18": [
+    "Выбрать для охоты",
+    "Select for hunting"
+  ],
+  "ui.label.19": [
+    "Выбрать обычные",
+    "Select common"
+  ],
+  "ui.label.20": [
+    "Где искать",
+    "Where to find"
+  ],
+  "ui.label.21": [
+    "Герой ›",
+    "Hero ›"
+  ],
+  "ui.label.22": [
+    "Далее",
+    "Next"
+  ],
+  "ui.label.23": [
+    "Дерево талантов",
+    "Talent tree"
+  ],
+  "ui.label.24": [
+    "Древний куб + защита",
+    "Ancient cube + protection"
+  ],
+  "ui.label.25": [
+    "Древний куб · ",
+    "Ancient cube · "
+  ],
+  "ui.label.26": [
+    "Журнал",
+    "Journal"
+  ],
+  "ui.label.27": [
+    "Журнал боя",
+    "Combat log"
+  ],
+  "ui.label.28": [
+    "Журнал событий",
+    "Event log"
+  ],
+  "ui.label.29": [
+    "Забрать",
+    "Claim"
+  ],
+  "ui.label.30": [
+    "Забрать 1",
+    "Claim 1"
+  ],
+  "ui.label.31": [
+    "Забрать 10",
+    "Claim 10"
+  ],
+  "ui.label.32": [
+    "Забрать все награды",
+    "Claim all rewards"
+  ],
+  "ui.label.33": [
+    "Забрать награду",
+    "Claim reward"
+  ],
+  "ui.label.34": [
+    "Закрыть",
+    "Close"
+  ],
+  "ui.label.35": [
+    "Закрыть ×",
+    "Close ×"
+  ],
+  "ui.label.36": [
+    "Зачаровать",
+    "Enchant"
+  ],
+  "ui.label.37": [
+    "Зеркало · ",
+    "Mirror · "
+  ],
+  "ui.label.38": [
+    "Знакомства · ",
+    "Contacts · "
+  ],
+  "ui.label.39": [
+    "Избранное",
+    "Favorites"
+  ],
+  "ui.label.40": [
+    "Извлечь",
+    "Remove"
+  ],
+  "ui.label.41": [
+    "Истории · ",
+    "Stories · "
+  ],
+  "ui.label.42": [
+    "Источники бонусов",
+    "Bonus sources"
+  ],
+  "ui.label.43": [
+    "К арене",
+    "To arena"
+  ],
+  "ui.label.44": [
+    "К вещам",
+    "To gear"
+  ],
+  "ui.label.45": [
+    "К герою",
+    "To hero"
+  ],
+  "ui.label.46": [
+    "К заданиям",
+    "To quests"
+  ],
+  "ui.label.47": [
+    "К книге",
+    "To book"
+  ],
+  "ui.label.48": [
+    "К моему месту",
+    "To my rank"
+  ],
+  "ui.label.49": [
+    "К охоте",
+    "To hunting"
+  ],
+  "ui.label.50": [
+    "К подземелью",
+    "To dungeon"
+  ],
+  "ui.label.51": [
+    "К разломам",
+    "To rifts"
+  ],
+  "ui.label.52": [
+    "Как работает пояс?",
+    "How does the belt work?"
+  ],
+  "ui.label.53": [
+    "Карта",
+    "Map"
+  ],
+  "ui.label.54": [
+    "Карта мира",
+    "World map"
+  ],
+  "ui.label.55": [
+    "Карты",
+    "Cards"
+  ],
+  "ui.label.56": [
+    "Книга · ",
+    "Book · "
+  ],
+  "ui.label.57": [
+    "Книга призывателя",
+    "Summoner's book"
+  ],
+  "ui.label.58": [
+    "Комплекты ",
+    "Sets "
+  ],
+  "ui.label.59": [
+    "Комплекты и именные свойства",
+    "Sets and named effects"
+  ],
+  "ui.label.60": [
+    "Кузница",
+    "Forge"
+  ],
+  "ui.label.61": [
+    "Купить · ",
+    "Buy · "
+  ],
+  "ui.label.62": [
+    "Купить за ",
+    "Buy for "
+  ],
+  "ui.label.63": [
+    "Материалы",
+    "Materials"
+  ],
+  "ui.label.64": [
+    "Мировой чат",
+    "World chat"
+  ],
+  "ui.label.65": [
+    "Мои карты",
+    "My cards"
+  ],
+  "ui.label.66": [
+    "Мои места · ",
+    "My ranks · "
+  ],
+  "ui.label.67": [
+    "Мои питомцы",
+    "My pets"
+  ],
+  "ui.label.68": [
+    "На охоту",
+    "Hunt"
+  ],
+  "ui.label.69": [
+    "На склад",
+    "To storage"
+  ],
+  "ui.label.70": [
+    "Назад",
+    "Back"
+  ],
+  "ui.label.71": [
+    "Начать офлайн-охоту",
+    "Start offline hunt"
+  ],
+  "ui.label.72": [
+    "Обменять",
+    "Exchange"
+  ],
+  "ui.label.73": [
+    "Обменять ",
+    "Exchange "
+  ],
+  "ui.label.74": [
+    "Обменять на зачарованный сундук · 24 пыли",
+    "Exchange for enchanted chest · 24 dust"
+  ],
+  "ui.label.75": [
+    "Объединить",
+    "Combine"
+  ],
+  "ui.label.76": [
+    "Оставить прежнее",
+    "Keep original"
+  ],
+  "ui.label.77": [
+    "Остановить офлайн-охоту",
+    "Stop offline hunt"
+  ],
+  "ui.label.78": [
+    "Открыть",
+    "Open"
+  ],
+  "ui.label.79": [
+    "Открыть ×",
+    "Open ×"
+  ],
+  "ui.label.80": [
+    "Открыть разлом",
+    "Open rift"
+  ],
+  "ui.label.81": [
+    "Открыть сравнение",
+    "Open comparison"
+  ],
+  "ui.label.82": [
+    "Открыть сундук",
+    "Open chest"
+  ],
+  "ui.label.83": [
+    "Отпустить",
+    "Release"
+  ],
+  "ui.label.84": [
+    "Отступить",
+    "Retreat"
+  ],
+  "ui.label.85": [
+    "Офлайн: ",
+    "Offline: "
+  ],
+  "ui.label.86": [
+    "Перенести",
+    "Transfer"
+  ],
+  "ui.label.87": [
+    "Питомцы: ",
+    "Pets: "
+  ],
+  "ui.label.88": [
+    "Повтор",
+    "Repeat"
+  ],
+  "ui.label.89": [
+    "Повтор: ",
+    "Repeat: "
+  ],
+  "ui.label.90": [
+    "Повысить качество",
+    "Improve quality"
+  ],
+  "ui.label.91": [
+    "Подробнее о механике",
+    "About this mechanic"
+  ],
+  "ui.label.92": [
+    "Подтвердить перековку",
+    "Confirm reforging"
+  ],
+  "ui.label.93": [
+    "Покинуть",
+    "Leave"
+  ],
+  "ui.label.94": [
+    "Покинуть разлом",
+    "Leave rift"
+  ],
+  "ui.label.95": [
+    "Положить 1",
+    "Deposit 1"
+  ],
+  "ui.label.96": [
+    "Положить 10",
+    "Deposit 10"
+  ],
+  "ui.label.97": [
+    "Последние сделки",
+    "Recent trades"
+  ],
+  "ui.label.98": [
+    "Последний бой · DPS ",
+    "Last fight · DPS "
+  ],
+  "ui.label.99": [
+    "Пояс",
+    "Belt"
+  ],
+  "ui.label.100": [
+    "Пояс ",
+    "Belt "
+  ],
+  "ui.label.101": [
+    "Пояс питомцев",
+    "Pet belt"
+  ],
+  "ui.label.102": [
+    "Предложения",
+    "Offers"
+  ],
+  "ui.label.103": [
+    "Принять",
+    "Accept"
+  ],
+  "ui.label.104": [
+    "Принять снова",
+    "Accept again"
+  ],
+  "ui.label.105": [
+    "Приручить",
+    "Tame"
+  ],
+  "ui.label.106": [
+    "Пробуждение",
+    "Awakening"
+  ],
+  "ui.label.107": [
+    "Продать · ",
+    "Sell · "
+  ],
+  "ui.label.108": [
+    "Продать за ",
+    "Sell for "
+  ],
+  "ui.label.109": [
+    "Продолжить",
+    "Continue"
+  ],
+  "ui.label.110": [
+    "Пропустить",
+    "Skip"
+  ],
+  "ui.label.111": [
+    "Разломы",
+    "Rifts"
+  ],
+  "ui.label.112": [
+    "Разобрать",
+    "Salvage"
+  ],
+  "ui.label.113": [
+    "С защитой",
+    "With protection"
+  ],
+  "ui.label.114": [
+    "С защитой · 1 порошок",
+    "Protected · 1 powder"
+  ],
+  "ui.label.115": [
+    "Сброс",
+    "Reset"
+  ],
+  "ui.label.116": [
+    "Сброс талантов · вернуть ",
+    "Reset talents · refund "
+  ],
+  "ui.label.117": [
+    "Сбросить",
+    "Reset"
+  ],
+  "ui.label.118": [
+    "Сбросить серию",
+    "Reset series"
+  ],
+  "ui.label.119": [
+    "Сведения",
+    "Details"
+  ],
+  "ui.label.120": [
+    "Сведения о боссе",
+    "Boss details"
+  ],
+  "ui.label.121": [
+    "Снять",
+    "Unequip"
+  ],
+  "ui.label.122": [
+    "Снять ауру",
+    "Unequip aura"
+  ],
+  "ui.label.123": [
+    "Снять выбор",
+    "Clear selection"
+  ],
+  "ui.label.124": [
+    "Создать",
+    "Create"
+  ],
+  "ui.label.125": [
+    "Сравнение · ",
+    "Comparison · "
+  ],
+  "ui.label.126": [
+    "Сравнение моих питомцев",
+    "Compare my pets"
+  ],
+  "ui.label.127": [
+    "Сразиться",
+    "Fight"
+  ],
+  "ui.label.128": [
+    "Статистика боя",
+    "Combat statistics"
+  ],
+  "ui.label.129": [
+    "Строка ",
+    "Line "
+  ],
+  "ui.label.130": [
+    "Сумка ↓",
+    "Bag ↓"
+  ],
+  "ui.label.131": [
+    "Топ",
+    "Top"
+  ],
+  "ui.label.132": [
+    "Торговец",
+    "Merchant"
+  ],
+  "ui.label.133": [
+    "Улучшить · ",
+    "Upgrade · "
+  ],
+  "ui.label.134": [
+    "Улучшить до ",
+    "Upgrade to "
+  ],
+  "ui.label.135": [
+    "Что значат параметры?",
+    "What do the stats mean?"
+  ],
+  "ui.label.136": [
+    "Эволюционировать",
+    "Evolve"
+  ],
+  "ui.label.137": [
+    "Эволюция / заточка",
+    "Evolution / enhancement"
+  ],
+  "ui.label.138": [
+    "Эхо",
+    "Echo"
+  ],
+  "ui.label.139": [
+    "‹ Назад",
+    "‹ Back"
+  ],
+  "ui.label.140": [
+    "‹ Предмет",
+    "‹ Item"
+  ],
+  "ui.label.141": [
+    "EXP / JP / золото",
+    "EXP / JP / gold"
+  ],
+  "ui.label.142": [
+    "Активный бонус карты",
+    "Active card bonus"
+  ],
+  "ui.label.143": [
+    "Атака вида",
+    "Species attack"
+  ],
+  "ui.label.144": [
+    "Атака питомца до защиты и крита",
+    "Pet attack before mitigation and crit"
+  ],
+  "ui.label.145": [
+    "Атака с усилением героя",
+    "Attack with hero bonus"
+  ],
+  "ui.label.146": [
+    "Аукцион NPC",
+    "NPC auction"
+  ],
+  "ui.label.147": [
+    "Базовая атака",
+    "Base attack"
+  ],
+  "ui.label.148": [
+    "Базовая атака питомца",
+    "Base pet attack"
+  ],
+  "ui.label.149": [
+    "Бонус · ",
+    "Bonus · "
+  ],
+  "ui.label.150": [
+    "Броня при призыве",
+    "Armor when summoned"
+  ],
+  "ui.label.151": [
+    "В поясе (60%)",
+    "In belt (60%)"
+  ],
+  "ui.label.152": [
+    "В сумке",
+    "In bag"
+  ],
+  "ui.label.153": [
+    "Единство · ",
+    "Unity · "
+  ],
+  "ui.label.154": [
+    "Единство в поясе",
+    "Belt unity"
+  ],
+  "ui.label.155": [
+    "Единство при призыве",
+    "Summoned unity"
+  ],
+  "ui.label.156": [
+    "Золото",
+    "Gold"
+  ],
+  "ui.label.157": [
+    "Интервал",
+    "Interval"
+  ],
+  "ui.label.158": [
+    "Интервал обычных атак",
+    "Basic attack interval"
+  ],
+  "ui.label.159": [
+    "Камень души",
+    "Soul stone"
+  ],
+  "ui.label.160": [
+    "Карта босса",
+    "Boss card"
+  ],
+  "ui.label.161": [
+    "Ключ за прохождение",
+    "Key on clear"
+  ],
+  "ui.label.162": [
+    "Ключ: ",
+    "Key: "
+  ],
+  "ui.label.163": [
+    "Комнат",
+    "Rooms"
+  ],
+  "ui.label.164": [
+    "Кристаллы",
+    "Crystals"
+  ],
+  "ui.label.165": [
+    "Куб атаки",
+    "Attack cube"
+  ],
+  "ui.label.166": [
+    "Куб защиты / зелье",
+    "Defense cube / potion"
+  ],
+  "ui.label.167": [
+    "Куб навыков / карта навыка",
+    "Skill cube / skill card"
+  ],
+  "ui.label.168": [
+    "Множитель силы навыка",
+    "Skill power multiplier"
+  ],
+  "ui.label.169": [
+    "Навык",
+    "Skill"
+  ],
+  "ui.label.170": [
+    "Опыт",
+    "Experience"
+  ],
+  "ui.label.171": [
+    "Опыт до следующего уровня",
+    "XP until next level"
+  ],
+  "ui.label.172": [
+    "Оружие / броня",
+    "Weapon / armor"
+  ],
+  "ui.label.173": [
+    "Осталось у торговца",
+    "Merchant stock"
+  ],
+  "ui.label.174": [
+    "Перезарядка",
+    "Cooldown"
+  ],
+  "ui.label.175": [
+    "Постоянный бонус карты",
+    "Permanent card bonus"
+  ],
+  "ui.label.176": [
+    "Предел стадии / героя",
+    "Stage / hero level cap"
+  ],
+  "ui.label.177": [
+    "Призван (100%)",
+    "Summoned (100%)"
+  ],
+  "ui.label.178": [
+    "Приручение · базовое",
+    "Taming · base"
+  ],
+  "ui.label.179": [
+    "Приручение после победы",
+    "Taming after victory"
+  ],
+  "ui.label.180": [
+    "Пройдено",
+    "Cleared"
+  ],
+  "ui.label.181": [
+    "Пустая карта питомца",
+    "Empty pet card"
+  ],
+  "ui.label.182": [
+    "С твоим мастерством ",
+    "With your mastery "
+  ],
+  "ui.label.183": [
+    "Сила / навык / единство",
+    "Power / skill / unity"
+  ],
+  "ui.label.184": [
+    "Следующая эволюция",
+    "Next evolution"
+  ],
+  "ui.label.185": [
+    "Следующий постоянный бонус",
+    "Next permanent bonus"
+  ],
+  "ui.label.186": [
+    "Условия покупки",
+    "Purchase requirements"
+  ],
+  "ui.label.187": [
+    "Шанс выпадения",
+    "Drop chance"
+  ],
+  "ui.label.188": [
+    "Шанс карты за победу",
+    "Card drop chance per victory"
+  ],
+  "ui.label.189": [
+    "Экипировка",
+    "Equipment"
+  ],
+  "ui.label.190": [
+    "Атака",
+    "Attack"
+  ],
+  "ui.label.191": [
+    "Защита",
+    "Defense"
+  ],
+  "ui.label.192": [
+    "Лечение",
+    "Healing"
+  ],
+  "ui.label.193": [
+    "Обычный",
+    "Common"
+  ],
+  "ui.label.194": [
+    "Одарённый",
+    "Gifted"
+  ],
+  "ui.label.195": [
+    "Пробуждённый",
+    "Awakened"
+  ],
+  "ui.label.196": [
+    "Совершенный",
+    "Perfect"
+  ],
+  "ui.label.197": [
+    "Предыдущая страница",
+    "Previous page"
+  ],
+  "ui.label.198": [
+    "Следующая страница",
+    "Next page"
+  ],
+  "ui.label.199": [
+    "Бонус точности",
+    "Accuracy bonus"
+  ],
+  "ui.label.200": [
+    "Макс. HP",
+    "Max HP"
+  ],
+  "ui.label.201": [
+    "Макс. MP",
+    "Max MP"
+  ],
+  "ui.label.202": [
+    "Урон питомца",
+    "Pet damage"
+  ],
+  "ui.label.203": [
+    "Точность",
+    "Accuracy"
+  ],
+  "ui.label.204": [
+    "Скорость колдовства",
+    "Cast speed"
+  ],
+  "ui.label.205": [
+    "Скорость атаки",
+    "Attack speed"
+  ],
+  "ui.label.206": [
+    "Сопротивление",
+    "Resistance"
+  ],
+  "ui.label.207": [
+    "Восстановление HP",
+    "HP regeneration"
+  ],
+  "ui.label.208": [
+    "Восстановление MP",
+    "MP regeneration"
+  ],
+  "ui.label.209": [
+    "Снижение обычного урона",
+    "Basic damage reduction"
+  ],
+  "ui.label.210": [
+    "Вампиризм",
+    "Life steal"
+  ],
+  "ui.label.211": [
+    "Усиление лечения",
+    "Healing boost"
+  ],
+  "ui.label.212": [
+    "Магическое проникновение",
+    "Magic penetration"
+  ],
+  "ui.label.213": [
+    "Прямой урон",
+    "Direct damage"
+  ],
+  "ui.label.214": [
+    "Авто: ",
+    "Auto: "
+  ],
+  "ui.label.215": [
+    "Ручной: ",
+    "Manual: "
+  ],
+  "ui.label.216": [
+    "Базовый эффект (авто): ",
+    "Base effect (auto): "
+  ],
+  "ui.label.217": [
+    "Инстинкт",
+    "Instinct"
+  ],
+  "ui.label.218": [
+    "Пассивный",
+    "Passive"
+  ],
+  "ui.label.219": [
+    "Только в основном призыве.",
+    "Primary summon only."
+  ],
+  "ui.label.220": [
+    "Цель: ",
+    "Target: "
+  ],
+  "ui.label.221": [
+    " · побед: ",
+    " · victories: "
+  ],
+  "ui.label.222": [
+    "Вид",
+    "Species"
+  ],
+  "ui.label.223": [
+    "Качество",
+    "Quality"
+  ],
+  "ui.label.224": [
+    "На складе",
+    "In storage"
+  ],
+  "ui.label.225": [
+    "Пояс и резерв не атакуют. Значения урона до защиты врага и крита.",
+    "Belt and reserve pets do not attack. Damage shown before enemy mitigation and crit."
+  ],
+  "pet.ui.cd": [
+    "{n} с",
+    "{n}s"
+  ],
+  "pet.ui.autoCd": [
+    "{n} с (авто)",
+    "{n}s (auto)"
+  ],
+  "pet.ui.manualCd": [
+    "{n} с (ручной)",
+    "{n}s (manual)"
+  ],
+  "pet.ui.strike": [
+    "Удар {n} до защиты и крита; кровотечение 4 с, {dot} урона за каждую секунду кровотечения.",
+    "Strike for {n} before mitigation and crit; bleed for 4s, {dot} damage each second."
+  ],
+  "pet.ui.shield": [
+    "Щит до {n} ед. прочности на 5 с. Обновляет, но не суммирует щит.",
+    "Shield up to {n} strength for 5s. Refreshes, but does not stack."
+  ],
+  "pet.ui.heal": [
+    "Лечит до {n} здоровья, не выше максимума.",
+    "Heals up to {n} HP, capped by maximum HP."
+  ],
+  "ui.label.226": [
+    "HP от максимума в секунду",
+    "Max HP per second"
+  ],
+  "ui.label.227": [
+    "MP от максимума в секунду",
+    "Max MP per second"
+  ],
+  "ui.label.228": [
+    "HP от максимума в секунду с питомцем",
+    "Max HP per second with pet"
+  ],
+  "ui.label.229": [
+    "Возврат здоровья за прямые попадания героя",
+    "Healing from hero direct hits"
+  ],
+  "ui.label.230": [
+    "Защита от обычных ударов",
+    "Basic hit guard"
+  ],
+  "ui.label.231": [
+    "Сила собственного лечения",
+    "Self-healing power"
+  ],
+  "ui.label.232": [
+    "Сила питомца",
+    "Pet power"
+  ],
+  "ui.label.233": [
+    "Игнорирование сопротивления",
+    "Resistance penetration"
+  ],
+  "ui.label.234": [
+    "Сила прямых атак героя",
+    "Hero direct attack power"
+  ],
+  "ui.label.235": [
+    "Улучшить ",
+    "Upgrade "
   ]
 };
   const languages=['ru','en'];

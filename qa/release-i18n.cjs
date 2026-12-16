@@ -54,6 +54,10 @@ for(const race of Object.keys(G.races)){
   }
  }
 }
+for(const [kind,catalog,fields] of [['quest',G.quests,['desc']],['petSkill',G.individualPetSkills,['name','auto','manual']],['petMeta',G.petMeta,['tier','role','instinct']],['petTalent',G.Echo.talents,['name','desc']],['talent',G.Talent.catalog,['name','label']],['pm',G.PM.catalog,['name']],['growth',G.growthCatalog,['name']]])for(const [id,a] of Object.entries(catalog))for(const f of fields)if(a[f])assert.equal(dictionaries.ru[kind+'.'+id+'.'+f],a[f],kind+'/'+id+'/'+f);
+for(const [spec,nodes] of Object.entries(G.Talent.bySpec))for(const d of nodes.filter(x=>x.tier===0))assert.equal(dictionaries.ru['talentBranch.'+spec+'.'+d.branch+'.name'],d.branchName);
+const generalKeys=JSON.parse(fs.readFileSync('src/ui/session.js','utf8').match(/const uiLabelKeys=Object.freeze\(([^\n]+)\);/)[1]);
+for(const [label,key] of Object.entries(generalKeys))assert.equal(dictionaries.ru[key],label,key);
 assert.equal(dictionaries.en['gear.twig.name'],"Apprentice's Staff");
 assert.equal(dictionaries.en['enemy.rat.name'],'Cave Rat');
 assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");
