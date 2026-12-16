@@ -12830,12 +12830,677 @@
   "ui.fragment.175": [
     " существ. Победы над обычными врагами ранее отдельно не учитывались; для боссов показываем подтверждённый статус.",
     " creatures. Normal enemy victories were not tracked separately before; confirmed status is shown for bosses."
+  ],
+  "message.0": [
+    "Сохранение недоступно. Обнови страницу.",
+    "Saving is unavailable. Reload the page."
+  ],
+  "message.1": [
+    "Покупка или продажа недоступна.",
+    "Buying or selling is unavailable."
+  ],
+  "message.2": [
+    "Не удалось сохранить сделку. Изменения отменены.",
+    "Could not save the transaction. Changes were undone."
+  ],
+  "message.3": [
+    "Офлайн-охота остановлена",
+    "Offline hunt stopped"
+  ],
+  "message.4": [
+    "Не удалось сохранить остановку. Не закрывай игру.",
+    "Could not save the stop. Do not close the game."
+  ],
+  "message.5": [
+    "Свойство пробуждено",
+    "Affix awakened"
+  ],
+  "message.6": [
+    "Пробуждение недоступно",
+    "Awakening unavailable"
+  ],
+  "message.7": [
+    "Проверь здоровье, добычу и условия входа",
+    "Check your health, loot and entry requirements"
+  ],
+  "message.8": [
+    "Встреча принята",
+    "Encounter accepted"
+  ],
+  "message.9": [
+    "Встреча пропущена",
+    "Encounter skipped"
+  ],
+  "message.10": [
+    "Освободи ячейку инвентаря.",
+    "Free a bag slot."
+  ],
+  "message.11": [
+    "Продано предметов: ",
+    "Items sold: "
+  ],
+  "message.12": [
+    "Разобрано предметов: ",
+    "Items salvaged: "
+  ],
+  "message.13": [
+    "Предложение изменилось. Проверь цену.",
+    "The offer changed. Check the price."
+  ],
+  "message.14": [
+    "Товар куплен",
+    "Item purchased"
+  ],
+  "message.15": [
+    "Лот выставлен",
+    "Listing created"
+  ],
+  "message.16": [
+    "Лот возвращён",
+    "Listing returned"
+  ],
+  "message.17": [
+    "Выручка получена",
+    "Revenue collected"
+  ],
+  "message.18": [
+    "Ресурсы перемещены",
+    "Resources moved"
+  ],
+  "message.19": [
+    "Обмен выполнен",
+    "Exchange completed"
+  ],
+  "message.20": [
+    "Герой восстановлен",
+    "Hero restored"
+  ],
+  "message.21": [
+    "Выбранная карта или приручение недоступны.",
+    "The selected card or taming is unavailable."
+  ],
+  "message.22": [
+    "Контракт принят",
+    "Contract accepted"
+  ],
+  "message.23": [
+    "Награда получена",
+    "Reward claimed"
+  ],
+  "message.24": [
+    "Оплата получена",
+    "Payment received"
+  ],
+  "message.25": [
+    "Покупка совершена",
+    "Purchase completed"
+  ],
+  "message.26": [
+    "Покупка недоступна.",
+    "Purchase unavailable."
+  ],
+  "message.27": [
+    "Предмет продан",
+    "Item sold"
+  ],
+  "message.28": [
+    "Предмет разобран",
+    "Item salvaged"
+  ],
+  "message.29": [
+    "Свойство изменено",
+    "Affix changed"
+  ],
+  "message.30": [
+    "Заточка перенесена",
+    "Enchantment transferred"
+  ],
+  "message.31": [
+    "Камень создан",
+    "Stone created"
+  ],
+  "message.32": [
+    "Камни обменяны",
+    "Stones exchanged"
+  ],
+  "message.33": [
+    "Предмет улучшен",
+    "Item upgraded"
+  ],
+  "message.34": [
+    "Предмет восстановлен",
+    "Item repaired"
+  ],
+  "message.35": [
+    "Камень установлен",
+    "Stone socketed"
+  ],
+  "message.36": [
+    "Уровень профессии повышен",
+    "Profession level increased"
+  ],
+  "message.37": [
+    "Пассивный навык улучшен",
+    "Passive skill improved"
+  ],
+  "message.38": [
+    "Талант улучшен",
+    "Talent improved"
+  ],
+  "message.39": [
+    "Таланты сброшены",
+    "Talents reset"
+  ],
+  "message.40": [
+    "Навык улучшен",
+    "Skill upgraded"
+  ],
+  "message.41": [
+    "Сначала заверши бой или останови офлайн-охоту.",
+    "Finish the battle or stop offline hunting first."
+  ],
+  "message.42": [
+    "Аура изменена",
+    "Aura changed"
+  ],
+  "message.43": [
+    "Получен сундук стихий",
+    "Elemental chest obtained"
+  ],
+  "message.44": [
+    "Защита питомца изменена",
+    "Pet protection changed"
+  ],
+  "message.45": [
+    "Питомец отпущен",
+    "Pet released"
+  ],
+  "message.46": [
+    "Профиль обновлён в другом окне. Открой игру заново.",
+    "Profile updated in another window. Reopen the game."
+  ],
+  "message.47": [
+    "Изменение не сохранено. Ресурсы возвращены.",
+    "Change could not be saved. Resources returned."
+  ],
+  "message.48": [
+    "Не удалось подтвердить сохранение.",
+    "Could not verify the save."
+  ],
+  "message.49": [
+    "Награда недоступна. Проверь условия и место в сумке.",
+    "Reward unavailable. Check requirements and bag space."
+  ],
+  "message.50": [
+    "Сохранение занято. Повтори попытку.",
+    "Save is busy. Try again."
+  ],
+  "message.51": [
+    "Не удалось сохранить. Золото и свойства не изменены.",
+    "Could not save. Gold and affixes are unchanged."
+  ],
+  "message.52": [
+    "Результат сохранён",
+    "Result saved"
+  ],
+  "message.53": [
+    "Сохранение разлома недоступно. Обнови страницу.",
+    "Rift save unavailable. Reload the page."
+  ],
+  "message.54": [
+    "Не удалось проверить сохранение. Освободи место и открой игру снова.",
+    "Could not verify the save. Free some space and reopen the game."
+  ],
+  "message.55": [
+    "Не удалось сохранить чат.",
+    "Could not save chat."
+  ],
+  "message.56": [
+    "Сохранение недоступно.",
+    "Saving unavailable."
+  ],
+  "message.57": [
+    "Не удалось сохранить поединок.",
+    "Could not save the duel."
+  ],
+  "message.58": [
+    "Получено наград: ",
+    "Rewards claimed: "
+  ],
+  "message.59": [
+    "Титул изменён",
+    "Title changed"
+  ],
+  "log.0": [
+    "Инвентарь заполнен: добыча продана.",
+    "Bag full: loot sold."
+  ],
+  "log.1": [
+    "Ценная добыча сохранена отдельно. Освободи место в сумке.",
+    "Valuable loot reserved. Free space in your bag."
+  ],
+  "log.2": [
+    "Неудача. Предмет сохранён.",
+    "Failure. Item preserved."
+  ],
+  "log.3": [
+    "Объединение карт не удалось.",
+    "Card combination failed."
+  ],
+  "log.4": [
+    "Тяжёлая атака прервана!",
+    "Heavy attack interrupted!"
+  ],
+  "log.5": [
+    "Боевой разгон",
+    "Combat momentum"
+  ],
+  "log.6": [
+    "Неудача. Донор сохранён.",
+    "Failure. Donor preserved."
+  ],
+  "log.7": [
+    "Неудача. Донор израсходован.",
+    "Failure. Donor consumed."
+  ],
+  "log.8": [
+    "Дубликат карты максимального ранга продан.",
+    "Maximum-rank card duplicate sold."
+  ],
+  "log.9": [
+    "Ты отступил в лагерь.",
+    "You retreated to camp."
+  ],
+  "log.10": [
+    "Комната очищена. Можно перейти дальше.",
+    "Room cleared. You can proceed."
+  ],
+  "log.11": [
+    "Найден ключ скрытого подземелья.",
+    "Hidden dungeon key found."
+  ],
+  "log.12": [
+    "Промах героя",
+    "Hero missed"
+  ],
+  "log.13": [
+    "Уклонение от атаки",
+    "Attack evaded"
+  ],
+  "log.14": [
+    "Вторая жизнь: реликвия спасла от смертельного удара",
+    "Second life: a relic prevented a fatal blow"
+  ],
+  "log.15": [
+    "Сокровищница добавлена к итоговой добыче",
+    "Treasure vault added to final loot"
+  ],
+  "log.16": [
+    "Из разлома выходит второй противник",
+    "A second enemy emerges from the rift"
+  ],
+  "log.17": [
+    "Добыча: зелье",
+    "Loot: potion"
+  ],
+  "log.18": [
+    "Добыча: куб заточки",
+    "Loot: enchantment cube"
+  ],
+  "log.19": [
+    "Получены кристаллы",
+    "Crystals received"
+  ],
+  "log.20": [
+    "Приручение не удалось. Карта сохранена.",
+    "Taming failed. Card preserved."
+  ],
+  "log.21": [
+    "Приручение не удалось. Карта израсходована.",
+    "Taming failed. Card consumed."
+  ],
+  "log.22": [
+    "Добыча: куб защиты",
+    "Loot: armor cube"
+  ],
+  "log.23": [
+    "Добыча: куб навыков",
+    "Loot: skill cube"
+  ],
+  "log.24": [
+    "Усилитель добычи: дополнительный куб атаки",
+    "Loot booster: additional attack cube"
+  ],
+  "log.25": [
+    "Редкая добыча: бонус золота и куб навыков",
+    "Rare loot: bonus gold and skill cube"
+  ],
+  "log.26": [
+    "Босс готовит тяжёлую атаку!",
+    "Boss is preparing a heavy attack!"
+  ],
+  "log.27": [
+    "Забери ценную добычу",
+    "Claim valuable loot"
+  ],
+  "log.28": [
+    "Низкое здоровье",
+    "Low health"
+  ],
+  "log.29": [
+    "Мало маны",
+    "Low mana"
+  ],
+  "log.30": [
+    "Зелья закончились",
+    "Out of potions"
+  ],
+  "log.31": [
+    "Инвентарь заполнен",
+    "Bag full"
+  ],
+  "log.32": [
+    "Обнаружена случайная встреча",
+    "Random encounter found"
+  ],
+  "log.33": [
+    "Не удалось начать бой",
+    "Could not start battle"
+  ],
+  "log.34": [
+    "Поражение",
+    "Defeat"
+  ],
+  "log.35": [
+    "Добыча получена: ",
+    "Loot claimed: "
+  ],
+  "log.36": [
+    "Предмет повреждён: ",
+    "Item damaged: "
+  ],
+  "log.37": [
+    "Карта ",
+    "Card "
+  ],
+  "log.38": [
+    "Уровень профессии: ",
+    "Profession level: "
+  ],
+  "log.39": [
+    "Новая профессия: ",
+    "New profession: "
+  ],
+  "log.40": [
+    "Специализация: ",
+    "Specialization: "
+  ],
+  "log.41": [
+    "Питомец отпущен: ",
+    "Pet released: "
+  ],
+  "log.42": [
+    "Зачарование питомца: ",
+    "Pet enchantment: "
+  ],
+  "log.43": [
+    "Получен титул: ",
+    "Title obtained: "
+  ],
+  "log.44": [
+    "Задание выполнено: ",
+    "Quest completed: "
+  ],
+  "log.45": [
+    "Награда за задание: ",
+    "Quest reward: "
+  ],
+  "log.46": [
+    "Добыча: ",
+    "Loot: "
+  ],
+  "log.47": [
+    "Дубликат: ",
+    "Duplicate: "
+  ],
+  "log.48": [
+    "Карта босса: ",
+    "Boss card: "
+  ],
+  "log.49": [
+    "Вход: ",
+    "Entered: "
+  ],
+  "log.50": [
+    "Подземелье пройдено: ",
+    "Dungeon cleared: "
+  ],
+  "log.51": [
+    "Автоохота остановлена: ",
+    "Auto-hunt stopped: "
+  ],
+  "log.52": [
+    "Фильтр добычи: продано ",
+    "Loot filter: sold "
+  ],
+  "log.53": [
+    "Добыча: камень разлома «",
+    "Loot: rift stone “"
+  ],
+  "log.54": [
+    "Открыт разлом «",
+    "Rift opened: “"
+  ],
+  "log.55": [
+    "Порча разлома: ",
+    "Rift corruption: "
+  ],
+  "log.56": [
+    "Спутники · ",
+    "Companions · "
+  ],
+  "log.57": [
+    "Разлом закрыт: ",
+    "Rift closed: "
+  ],
+  "log.58": [
+    "Новый уровень: ",
+    "New level: "
+  ],
+  "log.59": [
+    "Случайная встреча: ",
+    "Random encounter: "
+  ],
+  "log.60": [
+    "Редкий противник: ",
+    "Rare enemy: "
+  ],
+  "log.61": [
+    "Приручение: ",
+    "Taming: "
+  ],
+  "log.62": [
+    "Бой: ",
+    "Battle: "
+  ],
+  "log.63": [
+    "Пустая карта: ",
+    "Empty card: "
+  ],
+  "log.64": [
+    "Приручение успешно: ",
+    "Tamed: "
+  ],
+  "log.65": [
+    "Карта навыка: ",
+    "Skill card: "
+  ],
+  "log.66": [
+    "Критический удар: ",
+    "Critical hit: "
+  ],
+  "log.67": [
+    "Тяжёлая атака: ",
+    "Heavy attack: "
+  ],
+  "log.68": [
+    "Подготовка: ",
+    "Casting: "
+  ],
+  "log.69": [
+    "Тройной укус ",
+    "Triple bite "
+  ],
+  "log.70": [
+    "Аукцион: продано ",
+    "Auction: sold "
+  ],
+  "log.71": [
+    "Засада",
+    "Ambush"
+  ],
+  "log.72": [
+    "Железный покров",
+    "Iron veil"
+  ],
+  "log.73": [
+    "Морозный покров",
+    "Frost veil"
+  ],
+  "log.74": [
+    "Звёздный импульс",
+    "Star pulse"
+  ],
+  "log.75": [
+    "Пикирование",
+    "Dive"
+  ],
+  "log.76": [
+    "Рунный барьер",
+    "Rune barrier"
+  ],
+  "log.77": [
+    "Благословение",
+    "Blessing"
+  ],
+  "log.78": [
+    "Дыхание древних",
+    "Breath of the ancients"
+  ],
+  "log.template.victory": [
+    "Победа: +{xp} EXP, +{jp} JP, +{gold} золота",
+    "Victory: +{xp} EXP, +{jp} JP, +{gold} gold"
+  ],
+  "log.template.defeat": [
+    "Поражение. Возвращение в лагерь. Потеря: {gold} золота.",
+    "Defeat. Returned to camp. Lost {gold} gold."
+  ],
+  "log.template.petLevel": [
+    "{name}: уровень {level}",
+    "{name}: level {level}"
+  ],
+  "log.template.petEvolution": [
+    "{name}: эволюция {stage}, бонус JP +{jp}",
+    "{name}: evolution {stage}, bonus JP +{jp}"
+  ],
+  "log.template.damage": [
+    "{name}: {damage} урона",
+    "{name}: {damage} damage"
+  ],
+  "log.template.auction": [
+    "Аукцион: продано {name} за {gold} золота после налога.",
+    "Auction: sold {name} for {gold} gold after tax."
+  ],
+  "log.template.duplicate": [
+    "{name} · дубликат разобран: +{n} пыли",
+    "{name} · duplicate salvaged: +{n} dust"
+  ],
+  "log.template.soldDuplicate": [
+    "{name} · дубликат продан: +{n} золота",
+    "{name} · duplicate sold: +{n} gold"
+  ],
+  "log.template.reward": [
+    "{name}: награда получена",
+    "{name}: reward claimed"
+  ],
+  "log.template.escaped": [
+    "{name} скрылся",
+    "{name} escaped"
+  ],
+  "log.template.riftResult": [
+    "{status} в разломе",
+    "{status} in rift"
+  ],
+  "log.template.phase": [
+    "{name}: фаза {n}",
+    "{name}: phase {n}"
+  ],
+  "log.template.rank": [
+    "{name} · ранг {n}",
+    "{name} · rank {n}"
+  ],
+  "log.extra.0": [
+    "Выбери доступного обычного противника",
+    "Choose an available normal enemy"
+  ],
+  "log.extra.1": [
+    "Сначала выйди из подземелья",
+    "Leave the dungeon first"
+  ],
+  "log.extra.2": [
+    "Сначала заверши текущий бой",
+    "Finish the current battle first"
+  ],
+  "log.extra.3": [
+    "Восстанови здоровье",
+    "Restore your health"
+  ],
+  "log.extra.4": [
+    "Получены кристаллы шопа",
+    "Shop crystals received"
   ]
 };
   const languages=['ru','en'];
   const normalize=value=>{const code=String(value||'').trim().toLowerCase().split(/[-_]/)[0];return languages.includes(code)?code:null;};
   const dictionaries=Object.freeze(Object.fromEntries(languages.map((lang,i)=>[lang,Object.freeze(Object.fromEntries(Object.entries(PAIRS).map(([key,row])=>[key,row[i]])))])));
   const placeholders=text=>[...text.matchAll(/\{([a-zA-Z][\w]*)\}/g)].map(m=>m[1]).sort();
+  // Render saved Russian system messages without changing saves or combat rules.
+  const messageKeys=new Map([["Сохранение недоступно. Обнови страницу.","message.0"],["Покупка или продажа недоступна.","message.1"],["Не удалось сохранить сделку. Изменения отменены.","message.2"],["Офлайн-охота остановлена","message.3"],["Не удалось сохранить остановку. Не закрывай игру.","message.4"],["Свойство пробуждено","message.5"],["Пробуждение недоступно","message.6"],["Проверь здоровье, добычу и условия входа","message.7"],["Встреча принята","message.8"],["Встреча пропущена","message.9"],["Освободи ячейку инвентаря.","message.10"],["Предложение изменилось. Проверь цену.","message.13"],["Товар куплен","message.14"],["Лот выставлен","message.15"],["Лот возвращён","message.16"],["Выручка получена","message.17"],["Ресурсы перемещены","message.18"],["Обмен выполнен","message.19"],["Герой восстановлен","message.20"],["Выбранная карта или приручение недоступны.","message.21"],["Контракт принят","message.22"],["Награда получена","message.23"],["Оплата получена","message.24"],["Покупка совершена","message.25"],["Покупка недоступна.","message.26"],["Предмет продан","message.27"],["Предмет разобран","message.28"],["Свойство изменено","message.29"],["Заточка перенесена","message.30"],["Камень создан","message.31"],["Камни обменяны","message.32"],["Предмет улучшен","message.33"],["Предмет восстановлен","message.34"],["Камень установлен","message.35"],["Уровень профессии повышен","message.36"],["Пассивный навык улучшен","message.37"],["Талант улучшен","message.38"],["Таланты сброшены","message.39"],["Навык улучшен","message.40"],["Сначала заверши бой или останови офлайн-охоту.","message.41"],["Аура изменена","message.42"],["Получен сундук стихий","message.43"],["Защита питомца изменена","message.44"],["Питомец отпущен","message.45"],["Профиль обновлён в другом окне. Открой игру заново.","message.46"],["Изменение не сохранено. Ресурсы возвращены.","message.47"],["Не удалось подтвердить сохранение.","message.48"],["Награда недоступна. Проверь условия и место в сумке.","message.49"],["Сохранение занято. Повтори попытку.","message.50"],["Не удалось сохранить. Золото и свойства не изменены.","message.51"],["Результат сохранён","message.52"],["Сохранение разлома недоступно. Обнови страницу.","message.53"],["Не удалось проверить сохранение. Освободи место и открой игру снова.","message.54"],["Не удалось сохранить чат.","message.55"],["Сохранение недоступно.","message.56"],["Не удалось сохранить поединок.","message.57"],["Титул изменён","message.59"],["Инвентарь заполнен: добыча продана.","log.0"],["Ценная добыча сохранена отдельно. Освободи место в сумке.","log.1"],["Неудача. Предмет сохранён.","log.2"],["Объединение карт не удалось.","log.3"],["Тяжёлая атака прервана!","log.4"],["Боевой разгон","log.5"],["Неудача. Донор сохранён.","log.6"],["Неудача. Донор израсходован.","log.7"],["Дубликат карты максимального ранга продан.","log.8"],["Ты отступил в лагерь.","log.9"],["Комната очищена. Можно перейти дальше.","log.10"],["Найден ключ скрытого подземелья.","log.11"],["Промах героя","log.12"],["Уклонение от атаки","log.13"],["Вторая жизнь: реликвия спасла от смертельного удара","log.14"],["Сокровищница добавлена к итоговой добыче","log.15"],["Из разлома выходит второй противник","log.16"],["Добыча: зелье","log.17"],["Добыча: куб заточки","log.18"],["Получены кристаллы","log.19"],["Приручение не удалось. Карта сохранена.","log.20"],["Приручение не удалось. Карта израсходована.","log.21"],["Добыча: куб защиты","log.22"],["Добыча: куб навыков","log.23"],["Усилитель добычи: дополнительный куб атаки","log.24"],["Редкая добыча: бонус золота и куб навыков","log.25"],["Босс готовит тяжёлую атаку!","log.26"],["Забери ценную добычу","log.27"],["Низкое здоровье","log.28"],["Мало маны","log.29"],["Зелья закончились","log.30"],["Инвентарь заполнен","log.31"],["Обнаружена случайная встреча","log.32"],["Не удалось начать бой","log.33"],["Поражение","log.34"],["Засада","log.71"],["Железный покров","log.72"],["Морозный покров","log.73"],["Звёздный импульс","log.74"],["Пикирование","log.75"],["Рунный барьер","log.76"],["Благословение","log.77"],["Дыхание древних","log.78"],["Выбери доступного обычного противника","log.extra.0"],["Сначала выйди из подземелья","log.extra.1"],["Сначала заверши текущий бой","log.extra.2"],["Восстанови здоровье","log.extra.3"],["Получены кристаллы шопа","log.extra.4"]]);
+  const messagePrefixes=[["Добыча: камень разлома «","log.53"],["Автоохота остановлена: ","log.51"],["Фильтр добычи: продано ","log.52"],["Разобрано предметов: ","message.12"],["Зачарование питомца: ","log.42"],["Подземелье пройдено: ","log.50"],["Награда за задание: ","log.45"],["Приручение успешно: ","log.64"],["Продано предметов: ","message.11"],["Предмет повреждён: ","log.36"],["Уровень профессии: ","log.38"],["Задание выполнено: ","log.44"],["Случайная встреча: ","log.59"],["Редкий противник: ","log.60"],["Критический удар: ","log.66"],["Получено наград: ","message.58"],["Добыча получена: ","log.35"],["Новая профессия: ","log.39"],["Питомец отпущен: ","log.41"],["Аукцион: продано ","log.70"],["Специализация: ","log.40"],["Получен титул: ","log.43"],["Открыт разлом «","log.54"],["Порча разлома: ","log.55"],["Разлом закрыт: ","log.57"],["Новый уровень: ","log.58"],["Тяжёлая атака: ","log.67"],["Пустая карта: ","log.63"],["Карта навыка: ","log.65"],["Карта босса: ","log.48"],["Тройной укус ","log.69"],["Приручение: ","log.61"],["Подготовка: ","log.68"],["Спутники · ","log.56"],["Дубликат: ","log.47"],["Добыча: ","log.46"],["Карта ","log.37"],["Вход: ","log.49"],["Бой: ","log.62"]];
+  const messageNames=new Map(Object.entries(PAIRS).filter(([key])=>/\.(?:name)$/.test(key)).map(([key,[ru,en]])=>[ru,en]));
+  function translateMessage(value,locale,t){
+    if(locale==='ru'||typeof value!=='string')return value;
+    const name=value=>{
+      if(messageNames.has(value))return messageNames.get(value);
+      if(messageKeys.has(value))return t(messageKeys.get(value));
+      const n=value.match(/^(.*?)(\s+\+\d+|[!».])$/);
+      return n&&messageNames.has(n[1])?messageNames.get(n[1])+n[2].replace('»','”'):value;
+    };
+    const exact=messageKeys.get(value);if(exact)return t(exact);
+    let m;
+    if((m=value.match(/^Победа: \+(\d+) EXP, \+(\d+) JP, \+(\d+) золота$/)))return t('log.template.victory',{xp:m[1],jp:m[2],gold:m[3]});
+    if((m=value.match(/^Поражение\. Возвращение в лагерь\. Потеря: (\d+) золота\.$/)))return t('log.template.defeat',{gold:m[1]});
+    if((m=value.match(/^(.*): уровень (\d+)$/)))return t('log.template.petLevel',{name:name(m[1]),level:m[2]});
+    if((m=value.match(/^(.*): эволюция (\d+), бонус JP \+(\d+)$/)))return t('log.template.petEvolution',{name:name(m[1]),stage:m[2],jp:m[3]});
+    if((m=value.match(/^Аукцион: продано (.*) за (\d+) золота после налога\.$/)))return t('log.template.auction',{name:name(m[1]),gold:m[2]});
+    if((m=value.match(/^(.*) · дубликат разобран: \+(\d+) пыли$/)))return t('log.template.duplicate',{name:name(m[1]),n:m[2]});
+    if((m=value.match(/^(.*) · дубликат продан: \+(\d+) золота$/)))return t('log.template.soldDuplicate',{name:name(m[1]),n:m[2]});
+    if((m=value.match(/^(.*): награда получена$/)))return t('log.template.reward',{name:name(m[1])});
+    if((m=value.match(/^(.*) скрылся$/)))return t('log.template.escaped',{name:name(m[1])});
+    if((m=value.match(/^(.*) в разломе$/)))return t('log.template.riftResult',{status:name(m[1])});
+    if((m=value.match(/^(.*): фаза (\d+)$/)))return t('log.template.phase',{name:name(m[1]),n:m[2]});
+    if((m=value.match(/^(.*) · ранг (\d+)$/)))return t('log.template.rank',{name:name(m[1]),n:m[2]});
+    for(const [prefix,key] of messagePrefixes)if(value.startsWith(prefix)){
+      let rest=value.slice(prefix.length);
+      const n=rest.match(/^([\d.]+) урона$/);if(n)rest=n[1]+' damage';
+      const r=rest.match(/^(.*) · ранг (\d+)$/);if(r)rest=t('log.template.rank',{name:name(r[1]),n:r[2]});
+      else rest=name(rest);
+      if(prefix.endsWith('«'))rest=rest.replace(/»$/,'”');
+      return t(key)+rest;
+    }
+    if((m=value.match(/^(.*?)\s*:\s*(\d+) урона$/)))return t('log.template.damage',{name:name(m[1]),damage:m[2]});
+    return name(value);
+  }
   function create({storage,systemLanguage,platformLanguage,document:doc}={}){
     let explicit=null;
     try{explicit=normalize(storage?.getItem(KEY));}catch{}
@@ -12885,6 +13550,7 @@
     });
     applyDocument();
     return Object.freeze({get language(){return language;},setLanguage,applyPlatformLanguage,t,control,applyDocument,
+      message:value=>translateMessage(value,language,t),
       formatNumber:(value,options)=>new Intl.NumberFormat(language,options).format(value),
       pluralCategory:(value,options)=>new Intl.PluralRules(language,options).select(value),
       subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);}});
