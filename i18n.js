@@ -16779,6 +16779,794 @@
   "chat.style.smile": [
     " :)",
     " :)"
+  ],
+  "chat.voice.hello.0": [
+    "ку :)",
+    "hey :)"
+  ],
+  "chat.voice.hello.1": [
+    "о, привет",
+    "oh, hi"
+  ],
+  "chat.voice.hello.2": [
+    "привееет",
+    "heyyy"
+  ],
+  "chat.voice.hello.3": [
+    "хай, как оно?",
+    "hey, how's it going?"
+  ],
+  "chat.voice.hello.4": [
+    "здорово",
+    "hey there"
+  ],
+  "chat.voice.hello.5": [
+    "йо, давно тут?",
+    "yo, been here long?"
+  ],
+  "chat.voice.hello.6": [
+    "привет народ",
+    "hi everyone"
+  ],
+  "chat.voice.hello.7": [
+    "о какие люди",
+    "look who's here"
+  ],
+  "chat.voice.hello.8": [
+    "ку, чего фармишь?",
+    "hey, what are you farming?"
+  ],
+  "chat.voice.hello.9": [
+    "салют)",
+    "hey!)"
+  ],
+  "chat.voice.hunt.0": [
+    "я бы на твоём месте смотрел сколько зелий уходит за бой",
+    "I'd check how many potions you use per fight"
+  ],
+  "chat.voice.hunt.1": [
+    "фарм фарму рознь, на слабых иногда выгоднее",
+    "some farming spots are better than others, weaker enemies can pay off"
+  ],
+  "chat.voice.hunt.2": [
+    "у меня правило: если долго ковыряю моба, значит пора менять цель",
+    "if a mob takes ages to kill, I pick a different target"
+  ],
+  "chat.voice.hunt.3": [
+    "а на ком сейчас фармишь?",
+    "what are you farming now?"
+  ],
+  "chat.voice.hunt.4": [
+    "если нужен именно дроп, тут уж терпение",
+    "if you're after a specific drop, it takes patience"
+  ],
+  "chat.voice.hunt.5": [
+    "вечно так: нужное не падает, мусора полная сумка",
+    "always the way: bags full of junk and still no drop"
+  ],
+  "chat.voice.hunt.6": [
+    "на авто удобнее, но за хп всё равно следи",
+    "auto is easier, but watch your HP"
+  ],
+  "chat.voice.hunt.7": [
+    "попробуй соседнюю область, если открыта",
+    "try the next area if it's unlocked"
+  ],
+  "chat.voice.hunt.8": [
+    "сравни время боя, не только exp",
+    "compare fight times as well as EXP"
+  ],
+  "chat.voice.hunt.9": [
+    "мне бы сейчас тоже выбраться на фарм",
+    "I could do with some farming too"
+  ],
+  "chat.voice.dungeon.0": [
+    "данжи люблю, но боссов иногда терпеть не могу))",
+    "I love dungeons, but some bosses drive me mad))"
+  ],
+  "chat.voice.dungeon.1": [
+    "а на каком боссе застрял?",
+    "which boss are you stuck on?"
+  ],
+  "chat.voice.dungeon.2": [
+    "я бы сначала посмотрел запас зелий и защиту",
+    "I'd check potions and defense first"
+  ],
+  "chat.voice.dungeon.3": [
+    "главное не прожать всё в начале боя",
+    "don't spend everything at the start of the fight"
+  ],
+  "chat.voice.dungeon.4": [
+    "если тяжело, лучше ещё подкачаться",
+    "if it's tough, level up a bit more"
+  ],
+  "chat.voice.dungeon.5": [
+    "с боссами у меня обычно отдельный билд",
+    "I usually have a separate boss build"
+  ],
+  "chat.voice.dungeon.6": [
+    "там важнее выжить, чем красиво ударить",
+    "staying alive beats landing one flashy hit"
+  ],
+  "chat.voice.dungeon.7": [
+    "а ты один с петом идёшь?",
+    "are you going in with just your pet?"
+  ],
+  "chat.voice.dungeon.8": [
+    "удачи, потом расскажи чем закончилось",
+    "good luck, let me know how it went"
+  ],
+  "chat.voice.dungeon.9": [
+    "если несколько попыток подряд не идут, меняй тактику",
+    "if a few tries in a row fail, change tactics"
+  ],
+  "chat.voice.market.0": [
+    "аук сегодня отдельный вид спорта",
+    "auction's a sport of its own today"
+  ],
+  "chat.voice.market.1": [
+    "главное не покупать первую попавшуюся вещь",
+    "don't buy the first thing you see"
+  ],
+  "chat.voice.market.2": [
+    "сначала сравни статы, рамка сама по себе не помогает",
+    "compare stats first, the border won't help"
+  ],
+  "chat.voice.market.3": [
+    "ты продаёшь или ищешь что-то?",
+    "are you selling or looking for something?"
+  ],
+  "chat.voice.market.4": [
+    "я за то чтобы часть голды оставлять про запас",
+    "I like to keep some gold in reserve"
+  ],
+  "chat.voice.market.5": [
+    "ну тут цена решает, смотри предложения",
+    "price matters here, check the listings"
+  ],
+  "chat.voice.market.6": [
+    "не торопись, хороший лот иногда надо поискать",
+    "take your time, a good deal can take a while to find"
+  ],
+  "chat.voice.market.7": [
+    "всё бы ничего, только золото не бесконечное",
+    "that's fine, but gold doesn't grow on trees"
+  ],
+  "chat.voice.market.8": [
+    "я тоже люблю полистать аук без покупок",
+    "I like browsing the auction without buying too"
+  ],
+  "chat.voice.market.9": [
+    "лучше брать то, что реально усилит билд",
+    "buy what actually helps your build"
+  ],
+  "chat.voice.training.0": [
+    "смотря какая профа у тебя",
+    "depends on your profession"
+  ],
+  "chat.voice.training.1": [
+    "я бы начал с основных навыков",
+    "I'd start with the core skills"
+  ],
+  "chat.voice.training.2": [
+    "на бумаге любой билд имба, в бою всё видно",
+    "every build looks OP on paper, combat tells the real story"
+  ],
+  "chat.voice.training.3": [
+    "урон или выживаемость проседают?",
+    "are you short on damage or survivability?"
+  ],
+  "chat.voice.training.4": [
+    "попробуй сравнить пару боёв после изменения",
+    "compare a couple of fights after the change"
+  ],
+  "chat.voice.training.5": [
+    "главное не качать всё подряд",
+    "don't level everything at once"
+  ],
+  "chat.voice.training.6": [
+    "читай эффект, не только цифру урона",
+    "read the effect, not just the damage number"
+  ],
+  "chat.voice.training.7": [
+    "у каждой профы свой прикол",
+    "each profession has its own quirks"
+  ],
+  "chat.voice.training.8": [
+    "если не знаешь что брать, сначала разберись с основой",
+    "if you're unsure what to pick, learn the basics first"
+  ],
+  "chat.voice.training.9": [
+    "потом отпишись какой билд собрал",
+    "let me know what build you end up with"
+  ],
+  "chat.voice.pets.0": [
+    "о, тема петов моя любимая",
+    "oh, pets are my favorite topic"
+  ],
+  "chat.voice.pets.1": [
+    "а кто у тебя сейчас в основе?",
+    "which one do you main?"
+  ],
+  "chat.voice.pets.2": [
+    "если хочешь танковать, смотри защитные умения",
+    "if you want to tank, look at defensive skills"
+  ],
+  "chat.voice.pets.3": [
+    "я бы сначала сравнил способности, а не только редкость",
+    "I'd compare abilities as well as rarity"
+  ],
+  "chat.voice.pets.4": [
+    "пет для урона и пет для выживания — две разные истории",
+    "a damage pet and a survival pet are different stories"
+  ],
+  "chat.voice.pets.5": [
+    "коллекция петов это вообще отдельная игра))",
+    "collecting pets is a whole game on its own))"
+  ],
+  "chat.voice.pets.6": [
+    "если плохо держишь босса, присмотрись к поддержке",
+    "if you're struggling to survive the boss, try support"
+  ],
+  "chat.voice.pets.7": [
+    "прокачивай того, кого реально используешь",
+    "raise the pet you actually use"
+  ],
+  "chat.voice.pets.8": [
+    "вечно хочется ещё одного пета, понимаю",
+    "I get it, there's always room for one more pet"
+  ],
+  "chat.voice.pets.9": [
+    "какого хочешь приручить?",
+    "which one do you want to tame?"
+  ],
+  "chat.voice.rest.0": [
+    "чилл тоже часть игры",
+    "chilling is part of the game too"
+  ],
+  "chat.voice.rest.1": [
+    "я тоже иногда просто чат листаю",
+    "sometimes I just scroll through chat too"
+  ],
+  "chat.voice.rest.2": [
+    "чай и без всякого фарма — идеально",
+    "tea and no farming, perfect"
+  ],
+  "chat.voice.rest.3": [
+    "бывает, зашёл и завис в городе",
+    "sometimes I log in and never leave town"
+  ],
+  "chat.voice.rest.4": [
+    "не обязательно каждый день бить рекорды",
+    "you don't have to break records every day"
+  ],
+  "chat.voice.rest.5": [
+    "ну и правильно, отдыхай",
+    "fair enough, enjoy the break"
+  ],
+  "chat.voice.rest.6": [
+    "тут главное не забыть потом закрыть игру))",
+    "just remember to close the game later))"
+  ],
+  "chat.voice.rest.7": [
+    "до связи)",
+    "catch you later)"
+  ],
+  "chat.voice.rest.8": [
+    "вот это я понимаю, спокойный вечер",
+    "now that's a quiet evening"
+  ],
+  "chat.voice.rest.9": [
+    "афк тоже уважаю",
+    "I respect a good AFK break"
+  ],
+  "chat.voice.help.0": [
+    "а что именно не получается?",
+    "what exactly isn't working?"
+  ],
+  "chat.voice.help.1": [
+    "хм, тут надо чуть больше подробностей",
+    "hmm, need a few more details"
+  ],
+  "chat.voice.help.2": [
+    "погоди, на каком ты уровне?",
+    "hang on, what level are you?"
+  ],
+  "chat.voice.help.3": [
+    "сначала глянь описание в меню, вдруг там ответ",
+    "check the description in the menu first, it might explain it"
+  ],
+  "chat.voice.help.4": [
+    "не уверен, лучше проверить в игре",
+    "I'm not sure, best check in-game"
+  ],
+  "chat.voice.help.5": [
+    "расскажи подробнее, попробуем разобраться",
+    "tell me more and we'll figure it out"
+  ],
+  "chat.voice.help.6": [
+    "бывает, я тоже сначала путался",
+    "happens, I got confused at first too"
+  ],
+  "chat.voice.help.7": [
+    "это зависит от твоей сборки",
+    "depends on your build"
+  ],
+  "chat.voice.help.8": [
+    "не хочу наврать, давай уточним",
+    "I don't want to guess, let's make sure"
+  ],
+  "chat.voice.help.9": [
+    "в чате обычно у всех свой ответ)",
+    "everyone in chat has their own answer)"
+  ],
+  "chat.voice.rivalry.0": [
+    "ну не всё так однозначно))",
+    "it's not that simple))"
+  ],
+  "chat.voice.rivalry.1": [
+    "сравни бои, тогда и видно будет",
+    "compare the fights and see"
+  ],
+  "chat.voice.rivalry.2": [
+    "на арене у каждого своя тактика",
+    "everyone has their own arena tactics"
+  ],
+  "chat.voice.rivalry.3": [
+    "имба до первого нормального соперника",
+    "OP until you meet a decent opponent"
+  ],
+  "chat.voice.rivalry.4": [
+    "я бы не спорил без результатов",
+    "I wouldn't argue without results"
+  ],
+  "chat.voice.rivalry.5": [
+    "у нас разные билды, это норм",
+    "we run different builds, that's fine"
+  ],
+  "chat.voice.rivalry.6": [
+    "посмотрим кто кого на арене",
+    "we'll see who wins in the arena"
+  ],
+  "chat.voice.rivalry.7": [
+    "не всё решает голый урон",
+    "raw damage isn't everything"
+  ],
+  "chat.voice.rivalry.8": [
+    "давай без войны проф :)",
+    "let's skip the class war :)"
+  ],
+  "chat.voice.rivalry.9": [
+    "хорошо что есть из чего выбирать",
+    "it's good to have choices"
+  ],
+  "chat.social.thanks.0": [
+    "да не за что)",
+    "no problem)"
+  ],
+  "chat.social.thanks.1": [
+    "пожалуйста",
+    "you're welcome"
+  ],
+  "chat.social.thanks.2": [
+    "ага, обращайся",
+    "sure, ask anytime"
+  ],
+  "chat.social.thanks.3": [
+    "нзч",
+    "np"
+  ],
+  "chat.social.thanks.4": [
+    "всегда пожалуйста",
+    "anytime"
+  ],
+  "chat.social.thanks.5": [
+    "да ладно, мелочи",
+    "ah, it was nothing"
+  ],
+  "chat.social.thanks.6": [
+    "удачи тебе",
+    "good luck"
+  ],
+  "chat.social.thanks.7": [
+    "👌",
+    "👌"
+  ],
+  "chat.social.thanks.8": [
+    "если что, спрашивай",
+    "ask if you need anything"
+  ],
+  "chat.social.thanks.9": [
+    "не вопрос",
+    "no worries"
+  ],
+  "chat.social.hostile.0": [
+    "давай без этого",
+    "let's not do that"
+  ],
+  "chat.social.hostile.1": [
+    "мы ж про игру говорим",
+    "we're just talking about the game"
+  ],
+  "chat.social.hostile.2": [
+    "не, ругаться не хочу",
+    "nah, I don't want to argue"
+  ],
+  "chat.social.hostile.3": [
+    "спокойнее, всё норм",
+    "take it easy, we're fine"
+  ],
+  "chat.social.hostile.4": [
+    "лучше билд обсудим",
+    "let's talk builds instead"
+  ],
+  "chat.social.hostile.5": [
+    "мимо, без переходов на личности",
+    "leave the personal remarks out"
+  ],
+  "chat.social.bye.0": [
+    "давай, до встречи",
+    "alright, see you"
+  ],
+  "chat.social.bye.1": [
+    "поки)",
+    "bye)"
+  ],
+  "chat.social.bye.2": [
+    "удачи",
+    "good luck"
+  ],
+  "chat.social.bye.3": [
+    "до связи",
+    "catch you later"
+  ],
+  "chat.social.bye.4": [
+    "хорошего отдыха",
+    "enjoy the break"
+  ],
+  "chat.social.bye.5": [
+    "бб",
+    "cya"
+  ],
+  "chat.social.bye.6": [
+    "увидимся в чате",
+    "see you in chat"
+  ],
+  "chat.social.laugh.0": [
+    "ахах",
+    "haha"
+  ],
+  "chat.social.laugh.1": [
+    "в голос xD",
+    "lol xD"
+  ],
+  "chat.social.laugh.2": [
+    "ну это классика",
+    "classic"
+  ],
+  "chat.social.laugh.3": [
+    "хах, знакомо",
+    "haha, been there"
+  ],
+  "chat.social.laugh.4": [
+    "вот это поворот))",
+    "didn't see that coming))"
+  ],
+  "chat.social.laugh.5": [
+    "сильно",
+    "that's good"
+  ],
+  "chat.social.laugh.6": [
+    "орнул немного",
+    "that got me"
+  ],
+  "chat.social.laugh.7": [
+    "да уж :D",
+    "yeah :D"
+  ],
+  "chat.social.story.0": [
+    "давай, интересно",
+    "go on, I'm listening"
+  ],
+  "chat.social.story.1": [
+    "и чем закончилось?",
+    "how did it end?"
+  ],
+  "chat.social.story.2": [
+    "о, рассказывай",
+    "oh, tell me"
+  ],
+  "chat.social.story.3": [
+    "погоди, это как вышло?",
+    "wait, how'd that happen?"
+  ],
+  "chat.social.story.4": [
+    "вот это история",
+    "that's a story alright"
+  ],
+  "chat.social.story.5": [
+    "ну и денёк у тебя",
+    "what a day you're having"
+  ],
+  "chat.social.story.6": [
+    "слушаю)",
+    "I'm listening)"
+  ],
+  "chat.social.story.7": [
+    "ничего себе",
+    "wow"
+  ],
+  "chat.social.unknown.0": [
+    "не совсем понял, о чём ты",
+    "not sure what you mean"
+  ],
+  "chat.social.unknown.1": [
+    "эм, уточни?",
+    "uh, could you clarify?"
+  ],
+  "chat.social.unknown.2": [
+    "а про что именно?",
+    "which part do you mean?"
+  ],
+  "chat.social.unknown.3": [
+    "я тут не эксперт",
+    "I'm no expert"
+  ],
+  "chat.social.unknown.4": [
+    "хм, можно подробнее?",
+    "hmm, can you say more?"
+  ],
+  "chat.social.unknown.5": [
+    "не хочу наврать",
+    "I don't want to guess"
+  ],
+  "chat.social.unknown.6": [
+    "поясни плиз",
+    "explain a bit more pls"
+  ],
+  "chat.social.unknown.7": [
+    "я немного потерял нить)",
+    "I lost the thread there)"
+  ],
+  "chat.activity.0": [
+    "на охоте сейчас",
+    "out hunting right now"
+  ],
+  "chat.activity.1": [
+    "пока в подземельях",
+    "in the dungeons for now"
+  ],
+  "chat.activity.2": [
+    "на ауке сижу",
+    "browsing the auction"
+  ],
+  "chat.activity.3": [
+    "навыки смотрю",
+    "looking through skills"
+  ],
+  "chat.activity.4": [
+    "в городе отдыхаю",
+    "resting in town"
+  ],
+  "chat.activity.5": [
+    "сейчас не в бою, читаю чат",
+    "between fights, reading chat"
+  ],
+  "chat.activity.6": [
+    "пока просто в чате",
+    "just hanging out in chat"
+  ],
+  "chat.prefix.voice.0": [
+    "о, знакомые лица! ",
+    "oh, familiar faces! "
+  ],
+  "chat.prefix.voice.1": [
+    "снова привет) ",
+    "hey again) "
+  ],
+  "chat.prefix.voice.2": [
+    "о, давно не виделись. ",
+    "oh, long time no see. "
+  ],
+  "chat.prefix.revisit.0": [
+    "кстати, мы уже говорили о разговоре в городе. ",
+    "by the way, we've talked about our chat in town. "
+  ],
+  "chat.ui.topic.0": [
+    "разговоре в городе",
+    "our chat in town"
+  ],
+  "chat.prefix.revisit.1": [
+    "кстати, мы уже говорили о охоте. ",
+    "by the way, we've talked about hunting. "
+  ],
+  "chat.ui.topic.1": [
+    "охоте",
+    "hunting"
+  ],
+  "chat.prefix.revisit.2": [
+    "кстати, мы уже говорили о подземельях. ",
+    "by the way, we've talked about dungeons. "
+  ],
+  "chat.ui.topic.2": [
+    "подземельях",
+    "dungeons"
+  ],
+  "chat.prefix.revisit.3": [
+    "кстати, мы уже говорили о торговле. ",
+    "by the way, we've talked about trading. "
+  ],
+  "chat.ui.topic.3": [
+    "торговле",
+    "trading"
+  ],
+  "chat.prefix.revisit.4": [
+    "кстати, мы уже говорили о навыках. ",
+    "by the way, we've talked about skills. "
+  ],
+  "chat.ui.topic.4": [
+    "навыках",
+    "skills"
+  ],
+  "chat.prefix.revisit.5": [
+    "кстати, мы уже говорили о питомцах. ",
+    "by the way, we've talked about pets. "
+  ],
+  "chat.ui.topic.5": [
+    "питомцах",
+    "pets"
+  ],
+  "chat.prefix.revisit.6": [
+    "кстати, мы уже говорили о отдыхе. ",
+    "by the way, we've talked about taking a break. "
+  ],
+  "chat.ui.topic.6": [
+    "отдыхе",
+    "taking a break"
+  ],
+  "chat.prefix.revisit.7": [
+    "кстати, мы уже говорили о советах. ",
+    "by the way, we've talked about tips. "
+  ],
+  "chat.ui.topic.7": [
+    "советах",
+    "tips"
+  ],
+  "chat.prefix.revisit.8": [
+    "кстати, мы уже говорили о соперничестве. ",
+    "by the way, we've talked about rivalry. "
+  ],
+  "chat.ui.topic.8": [
+    "соперничестве",
+    "rivalry"
+  ],
+  "chat.ui.relationship.0": [
+    "Друзья",
+    "Friends"
+  ],
+  "chat.ui.relationship.1": [
+    "Соперники",
+    "Rivals"
+  ],
+  "chat.ui.relationship.2": [
+    "Разногласия",
+    "Disagreement"
+  ],
+  "chat.ui.relationship.3": [
+    "Знакомые",
+    "Acquaintances"
+  ],
+  "chat.ui.relationship.4": [
+    "Нейтрально",
+    "Neutral"
+  ],
+  "chat.ui.talk": [
+    "Разговор о {topic}",
+    "Conversation about {topic}"
+  ],
+  "chat.ui.conflict": [
+    "Спор о {topic}",
+    "Debate about {topic}"
+  ],
+  "chat.ui.story": [
+    "Общее приключение: {topic}",
+    "Shared adventure: {topic}"
+  ],
+  "chat.ui.cooldown": [
+    "Введите сообщение или подождите 15 секунд.",
+    "Enter a message or wait 15 seconds."
+  ],
+  "chat.ui.contacts": [
+    "Знакомства · {count}",
+    "Contacts · {count}"
+  ],
+  "chat.ui.stories": [
+    "Истории · {count}",
+    "Stories · {count}"
+  ],
+  "chat.ui.otherContacts": [
+    "{count} встреч",
+    "{count} encounters"
+  ],
+  "chat.reaction.level.0": [
+    "{hero}, новый уровень — {detail}! Хороший рубеж.",
+    "{hero}, you've reached level {detail}! Well done."
+  ],
+  "chat.reaction.level.1": [
+    "Гц, {hero}! Уже {detail}.",
+    "Congrats, {hero}! Already level {detail}."
+  ],
+  "chat.reaction.loot.0": [
+    "Ого, {hero}, добыча — {detail}! Вот это находка.",
+    "Whoa, {hero}, you got {detail}! What a find."
+  ],
+  "chat.reaction.loot.1": [
+    "{hero}, поздравляю с находкой: {detail}!",
+    "{hero}, congratulations on finding {detail}!"
+  ],
+  "chat.reaction.tame.0": [
+    "Гц, {hero}! Приручение удалось: {detail}.",
+    "Congrats, {hero}! You tamed {detail}."
+  ],
+  "chat.reaction.tame.1": [
+    "Вот это новость: {hero} теперь с питомцем {detail}!",
+    "Big news: {hero} now has a pet, {detail}!"
+  ],
+  "chat.reaction.tameFail.0": [
+    "{hero}, жаль, что приручение не удалось ({detail}). Не унывай.",
+    "{hero}, sorry the taming failed ({detail}). Keep at it."
+  ],
+  "chat.reaction.tameFail.1": [
+    "Эх, {hero}, не вышло приручить {detail}. Бывает.",
+    "Tough luck, {hero}. You couldn't tame {detail} this time."
+  ],
+  "chat.reaction.enchant.0": [
+    "Гц, {hero}, заточка удалась: {detail}!",
+    "Congrats, {hero}! You enchanted {detail}!"
+  ],
+  "chat.reaction.enchant.1": [
+    "{hero}, хорошее усиление — {detail}!",
+    "{hero}, nice upgrade on {detail}!"
+  ],
+  "chat.reaction.enchantFail.0": [
+    "Эх, {hero}, заточка не удалась: {detail}.",
+    "Ah, {hero}, enchanting failed: {detail}."
+  ],
+  "chat.reaction.enchantFail.1": [
+    "{hero}, сочувствую неудаче с заточкой ({detail}).",
+    "{hero}, tough luck with the enchantment ({detail})."
+  ],
+  "chat.reaction.win.0": [
+    "{hero}, с победой! {detail}.",
+    "{hero}, congratulations on the win! {detail}."
+  ],
+  "chat.reaction.win.1": [
+    "Гц, {hero}! Победа: {detail}.",
+    "Congrats, {hero}! Victory: {detail}."
+  ],
+  "chat.reaction.loss.0": [
+    "{hero}, неудачный бой ({detail}). Отдохни и попробуй позже.",
+    "{hero}, that was a rough fight ({detail}). Rest and try again later."
+  ],
+  "chat.reaction.loss.1": [
+    "Не унывай, {hero}. Поражение — {detail}. Бывает.",
+    "Chin up, {hero}. You lost to {detail}. It happens."
+  ],
+  "chat.detail.card": [
+    "карта {name}",
+    "{name} card"
+  ],
+  "chat.detail.rift": [
+    "камень разлома «{name}»",
+    "“{name}” rift stone"
+  ],
+  "chat.detail.tailSaved": [
+    "сохранён",
+    "preserved"
+  ],
+  "chat.detail.tailBroken": [
+    "повреждён",
+    "damaged"
   ]
 };
   const languages=['ru','en'];
@@ -16824,16 +17612,59 @@
   }
   // Match known virtual dialogue in existing saves without rewriting chat history.
   const chatLineKeys=new Map(Object.entries(PAIRS)
-    .filter(([key])=>/^chat\.(?:ambient\.|reply\.|script\.|notice\.|followup\.|story\.\d+\.line\.)/.test(key))
+    .filter(([key])=>/^chat\.(?:ambient\.|reply\.|script\.|notice\.|followup\.|voice\.|social\.|activity\.|story\.\d+\.line\.)/.test(key))
     .map(([key,[ru]])=>[ru,key]));
   const chatStyles=Object.entries(PAIRS).filter(([key])=>key.startsWith('chat.style.'));
   const chatPrefixes=Object.entries(PAIRS).filter(([key])=>key.startsWith('chat.prefix.'));
+  // Match localized text at display time so older saves keep their original chat rows.
+  const chatLabels=new Map(Object.entries(PAIRS)
+    .filter(([key])=>/^chat\.ui\.(?:topic|relationship)\./.test(key))
+    .map(([key,[ru]])=>[ru,key]));
+  const escapeRegex=text=>text.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&');
+  const reactionPatterns=Object.entries(PAIRS)
+    .filter(([key])=>key.startsWith('chat.reaction.'))
+    .map(([key,[ru]])=>{
+      const pattern=ru.split(/(\{hero\}|\{detail\})/).map(part=>{
+        if(part==='{hero}')return '(?<hero>.+?)';
+        if(part==='{detail}')return '(?<detail>.+?)';
+        return escapeRegex(part);
+      }).join('');
+      return [key,new RegExp('^'+pattern+'$','u')];
+    });
+  const detailLabels=new Map([
+    ['сохранён','chat.detail.tailSaved'],
+    ['повреждён','chat.detail.tailBroken'],
+    ...Object.entries(PAIRS).filter(([key])=>/^rarity\.\d+\.name$/.test(key))
+      .map(([key,[ru]])=>[ru,key])
+  ]);
+  function translateReactionDetail(detail,key,t){
+    if(key.startsWith('chat.reaction.level.'))return detail.replace(/^(\d+) уровень$/u,'$1');
+    const card=detail.match(/^карта (.+)$/u);
+    if(card)return t('chat.detail.card',{name:translateMessage(card[1],'en',t)});
+    const stone=detail.match(/^камень разлома «(.+)»$/u);
+    if(stone)return t('chat.detail.rift',{name:translateMessage(stone[1],'en',t)});
+    const annotated=detail.match(/^(.+) \(([^()]+)\)$/u);
+    if(annotated&&detailLabels.has(annotated[2])){
+      return translateMessage(annotated[1],'en',t)+' ('+t(detailLabels.get(annotated[2]))+')';
+    }
+    return translateMessage(detail,'en',t);
+  }
+  function translateChatReaction(value,t){
+    for(const [key,pattern] of reactionPatterns){
+      const match=pattern.exec(value);
+      if(!match)continue;
+      const {hero,detail}=match.groups;
+      return t(key,{hero,detail:translateReactionDetail(detail,key,t)});
+    }
+    return value;
+  }
   function translateChatLine(value,language,t){
     if(language==='ru'||typeof value!=='string')return value;
     const known=value=>chatLineKeys.get(value);
     const translateCore=line=>{
       const direct=known(line);
       if(direct)return t(direct);
+      if(line.endsWith('.')&&known(line.slice(0,-1)))return t(known(line.slice(0,-1)))+'.';
       for(const [suffixKey,[suffix]] of chatStyles){
         if(!line.endsWith(suffix))continue;
         const base=known(line.slice(0,-suffix.length));
@@ -16852,7 +17683,7 @@
       const translated=translateCore(rest);
       if(translated!==undefined)return leading+translated;
     }
-    return value;
+    return translateChatReaction(value,t);
   }
   function create({storage,systemLanguage,platformLanguage,document:doc}={}){
     let explicit=null;
@@ -16905,6 +17736,7 @@
     return Object.freeze({get language(){return language;},setLanguage,applyPlatformLanguage,t,control,applyDocument,
       message:value=>translateMessage(value,language,t),
       chatLine:value=>translateChatLine(value,language,t),
+      chatLabel:value=>chatLabels.has(value)?t(chatLabels.get(value)):value,
       formatNumber:(value,options)=>new Intl.NumberFormat(language,options).format(value),
       pluralCategory:(value,options)=>new Intl.PluralRules(language,options).select(value),
       subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);}});

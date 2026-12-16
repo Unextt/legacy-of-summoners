@@ -26,6 +26,7 @@ const b=create({systemLanguage:'fr',platformLanguage:'en-GB'});assert.equal(b.la
 assert.equal(create({systemLanguage:'fr'}).language,'ru');assert.equal(normalize('EN_us'),'en');
 const unavailable=create({storage:{getItem(){throw Error('denied')},setItem(){throw Error('quota')}},systemLanguage:'en'});assert.equal(unavailable.setLanguage('ru'),'ru');
 const html=fs.readFileSync('summoners-v010c-demo.html','utf8'),kernel=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+assert(html.includes('<script>'+fs.readFileSync('i18n.js','utf8')+'\n'), 'Standalone game contains a stale locale dictionary');
 assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'56880d125805ba94a2c835a678fb59209c9c26d689cc23d17ec4808c5aed405c','Localization must not change the rules after the approved V1.0 loot correction');
 // Stable-ID dictionaries must cover every named entity and every racial variant.
 const G=new Function(kernel+'\nreturn Game')();
@@ -65,6 +66,16 @@ for(const [id,a] of Object.entries(G.WorldChat.help)){assert.equal(dictionaries.
 for(const [kind,catalog] of Object.entries({lootStat:Object.fromEntries(Object.entries(G.Loot32.stats).map(([k,v])=>[k,v.name])),fateEffect:G.FateEffects,encounter:G.encounterNames,slot:G.slots,affix:Object.fromEntries(Object.entries(G.affixes).map(([k,v])=>[k,v.name]))}))for(const [id,name] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],name);
 G.rarityNames.forEach((name,id)=>assert.equal(dictionaries.ru['rarity.'+id+'.name'],name));
 const messages=create({systemLanguage:'en'});for(const [ru,en] of Object.entries({"Победа: +123 EXP, +12 JP, +43 золота":"Victory: +123 EXP, +12 JP, +43 gold","Предмет повреждён: Посох ученика":"Item damaged: Apprentice's Staff","Поражение. Возвращение в лагерь. Потеря: 15 золота.":"Defeat. Returned to camp. Lost 15 gold.","Автоохота остановлена: Мало маны":"Auto-hunt stopped: Low mana","Продано предметов: 5":"Items sold: 5","Босс готовит тяжёлую атаку!":"Boss is preparing a heavy attack!","Получены кристаллы шопа":"Shop crystals received","Неизвестный текст":"Неизвестный текст"})){assert.equal(messages.message(ru),en);}messages.setLanguage('ru');for(const ru of Object.keys({"Победа: +123 EXP, +12 JP, +43 золота":"Victory: +123 EXP, +12 JP, +43 gold","Предмет повреждён: Посох ученика":"Item damaged: Apprentice's Staff","Поражение. Возвращение в лагерь. Потеря: 15 золота.":"Defeat. Returned to camp. Lost 15 gold.","Автоохота остановлена: Мало маны":"Auto-hunt stopped: Low mana","Продано предметов: 5":"Items sold: 5","Босс готовит тяжёлую атаку!":"Boss is preparing a heavy attack!","Получены кристаллы шопа":"Shop crystals received","Неизвестный текст":"Неизвестный текст"}))assert.equal(messages.message(ru),ru);
+
+const chatEn=create({systemLanguage:'en'});
+const voiceLine=dictionaries.ru['chat.voice.hunt.0'];
+assert.equal(chatEn.chatLine('Хм. '+voiceLine+'.'),'Hmm. '+dictionaries.en['chat.voice.hunt.0']+'.');
+assert.equal(chatEn.chatLine('Александр, новый уровень — 30 уровень! Хороший рубеж.'),'Александр, you\'ve reached level 30! Well done.');
+const originalPet=dictionaries.ru['pet.wolf.name'],englishPet=dictionaries.en['pet.wolf.name'];
+assert.equal(chatEn.chatLine('Вот это новость: Александр теперь с питомцем '+originalPet+'!'),'Big news: Александр now has a pet, '+englishPet+'!');
+assert.equal(chatEn.chatLabel('Друзья'),'Friends');
+assert.equal(chatEn.chatLine('Произвольная строка'),'Произвольная строка');
+
 const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
 assert(rows.some(x=>x.path==='i18n.js'),'Offline dictionary not cached');
 console.log(JSON.stringify({stage:'RELEASE.1.2',keys:keys.length,localeStorage:'isolated',kernel:'gameplay correction baseline',languages,complete:false}));

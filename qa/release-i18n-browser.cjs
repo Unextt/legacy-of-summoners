@@ -26,7 +26,12 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.locator('#create input[name=name]').inputValue(),'QA Origin');
    assert(await page.locator('#create input[value=wild]').isChecked());
    await page.locator('#create button.primary').click();
-   await page.locator('[data-act="tab:settings"]').click();
+   try{
+    await page.locator('[data-act="tab:settings"]').click({timeout:8000});
+   }catch(error){
+    assert.deepEqual(errors,[],'Game failed before rendering navigation');
+    throw error;
+   }
    for(const width of [320,393,430]){
     await page.setViewportSize({width,height:852});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);
@@ -61,7 +66,22 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.evaluate(()=>uiLabel('Купить · 100')),expected==='ru'?'Купить · 100':'Buy · 100');
    assert.equal(await page.evaluate(()=>petIndividualText('wolf')),expected==='ru'?'Наносит удар и вызывает кровотечение на 4 с.':'Strike and inflict bleeding for 4s.');
    assert.equal(await page.evaluate(()=>LosI18n.t('quest.q1.desc')),expected==='ru'?'Победи 3 пещерных крыс.':'Defeat 3 cave rats.');
-   checks.push({entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   const chat=await page.evaluate(()=>{
+    const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
+    s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
+    act('infoOpen:worldchat');
+    const read=()=>[...document.querySelectorAll('.world-chat-line p')].map(node=>node.textContent);
+    const before=read();
+    LosI18n.setLanguage(LosI18n.language==='ru'?'en':'ru');
+    const after=read();
+    return {before,after,original};
+   });
+   assert.equal(chat.before.length,2);
+   assert.equal(chat.after.length,2);
+   const translated="Александр, you've reached level 30! Well done.";
+   assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
+   assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
+   checks.push({chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   assert.deepEqual(errors,[]);
