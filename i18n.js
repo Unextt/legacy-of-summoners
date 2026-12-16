@@ -13555,7 +13555,647 @@
     "Зачаровать за {gold} золота? Донор исчезнет при любом исходе. Шанс {chance}%.",
     "Enchant for {gold} gold? The donor disappears regardless of outcome. Success chance: {chance}%."
   ],
-  "confirm.releasePet": ["Отпустить {name} (ур. {level}) навсегда? Уровень, развитие и зачарование будут потеряны. Предметы спутника вернутся в сумку спутников.","Permanently release {name} (Lv. {level})? Its level, training and enchantment will be lost. Companion equipment will return to the companion bag."]
+  "confirm.releasePet": ["Отпустить {name} (ур. {level}) навсегда? Уровень, развитие и зачарование будут потеряны. Предметы спутника вернутся в сумку спутников.","Permanently release {name} (Lv. {level})? Its level, training and enchantment will be lost. Companion equipment will return to the companion bag."],
+  "chat.story.0.title": [
+    "Упрямый вирм",
+    "The Stubborn Wyrm"
+  ],
+  "chat.story.0.line.0": [
+    "Сегодня начинаю охоту за картой вирма. Если пропаду — ищите меня среди монстров.",
+    "I'm hunting for a wyrm card today. If I disappear, look for me among the monsters."
+  ],
+  "chat.story.0.line.1": [
+    "Запомнил. Давай только без обещаний продать всю экипировку ради приручения.",
+    "Got it. Just don't promise to sell all your gear for a taming attempt."
+  ],
+  "chat.story.0.line.2": [
+    "Первый отчёт: нужной карты нет, зато сумка забита до отказа.",
+    "First report: no card, but my bag is bursting at the seams."
+  ],
+  "chat.story.0.line.3": [
+    "Сделай передышку. Вчера у тебя и так был марафон.",
+    "Take a break. Yesterday was already a marathon for you."
+  ],
+  "chat.story.0.line.4": [
+    "Карта наконец-то появилась. Я теперь боюсь нажимать приручение.",
+    "The card finally dropped. Now I'm scared to hit Tame."
+  ],
+  "chat.story.0.line.5": [
+    "Не спеши. Подготовься, а там как повезёт.",
+    "No rush. Get ready, and see how it goes."
+  ],
+  "chat.story.0.line.6": [
+    "Не получилось с первого раза. Зато понял, что не стоит ставить всё на одну попытку.",
+    "Didn't work on the first try. At least I learned not to stake everything on one attempt."
+  ],
+  "chat.story.0.line.7": [
+    "Вот это правильный вывод. Вирм никуда не денется, продолжишь в другой день.",
+    "That's the lesson. The wyrm isn't going anywhere. Try again another day."
+  ],
+  "chat.story.1.title": [
+    "Долгий путь к реваншу",
+    "The Long Road to a Rematch"
+  ],
+  "chat.story.1.line.0": [
+    "Проиграл на арене. Хочу сегодня разобраться, где ошибся.",
+    "I lost in the arena. I want to figure out where I went wrong today."
+  ],
+  "chat.story.1.line.1": [
+    "Сначала посмотри историю боя. Реванш на эмоциях редко помогает.",
+    "Look at the battle log first. An angry rematch seldom helps."
+  ],
+  "chat.story.1.line.2": [
+    "Разобрался: слишком рано рассчитывал на победу, а защита провалилась.",
+    "I've figured it out. I counted on winning too soon, and my defense fell apart."
+  ],
+  "chat.story.1.line.3": [
+    "Попробуй другую тактику, потом сравним результаты.",
+    "Try a different tactic and we'll compare the results."
+  ],
+  "chat.story.1.line.4": [
+    "Проверил новую тактику. Пока результат нестабильный, но бой уже выглядит иначе.",
+    "I tried the new tactic. Results are mixed, but the fights already feel different."
+  ],
+  "chat.story.1.line.5": [
+    "Значит, есть прогресс. Не суди о сборке по одной победе.",
+    "That's progress. Don't judge a build by a single win."
+  ],
+  "chat.story.1.line.6": [
+    "Реванш состоялся! На этот раз получилось выстоять до конца.",
+    "I got my rematch! This time I held out to the end."
+  ],
+  "chat.story.1.line.7": [
+    "Поздравляю. Теперь у тебя есть опыт, а не только красивый счёт.",
+    "Congratulations. You've gained experience as well as a better score."
+  ],
+  "chat.story.2.title": [
+    "Сундук с сюрпризом",
+    "A Chest with a Surprise"
+  ],
+  "chat.story.2.line.0": [
+    "Собираю добычу на маленький праздник. Хочу сегодня открыть сундук и отдохнуть.",
+    "I'm gathering loot for a little celebration. I'd like to open a chest and unwind today."
+  ],
+  "chat.story.2.line.1": [
+    "Договорились, только не трать на праздник запас на экипировку.",
+    "Deal. Just leave your gear fund alone."
+  ],
+  "chat.story.2.line.2": [
+    "Пока собирал ресурсы, отвлёкся на охоту и чуть не забыл про сундук.",
+    "I got sidetracked hunting for resources and almost forgot the chest."
+  ],
+  "chat.story.2.line.3": [
+    "Вот почему у меня всегда записан список целей на вечер.",
+    "That's why I always write down my goals for the evening."
+  ],
+  "chat.story.2.line.4": [
+    "Всё готово. Никаких обещаний легендарного дропа, просто любопытно.",
+    "All set. I'm not expecting a legendary drop. I'm just curious."
+  ],
+  "chat.story.2.line.5": [
+    "Так даже интереснее. Расскажешь, что получилось?",
+    "That's what makes it fun. Will you tell me what you got?"
+  ],
+  "chat.story.2.line.6": [
+    "Обычная добыча, ничего легендарного. Зато хватило на полезное улучшение.",
+    "Regular loot, nothing legendary. It paid for a useful upgrade, though."
+  ],
+  "chat.story.2.line.7": [
+    "Считай, праздник состоялся: ожидания не разорились, герой стал сильнее.",
+    "I'd call that a celebration. You stayed within budget and your hero got stronger."
+  ],
+  "chat.story.3.title": [
+    "Цена терпения",
+    "The Price of Patience"
+  ],
+  "chat.story.3.line.0": [
+    "Выставил накопленную добычу на продажу. Попробую сегодня не обновлять рынок каждые пять секунд.",
+    "I've listed the loot I've been saving. I'll try not to refresh the market every five seconds."
+  ],
+  "chat.story.3.line.1": [
+    "Пять секунд? Ты не торговец, ты смотритель аукциона.",
+    "Five seconds? You're practically the auctioneer."
+  ],
+  "chat.story.3.line.2": [
+    "Продаж пока мало. Уже хотел изменить план, но решил проверить спрос.",
+    "Sales are slow. I nearly changed plans, but I decided to watch demand first."
+  ],
+  "chat.story.3.line.3": [
+    "Не торопись. Важнее понять цену и не мешать себе фармить.",
+    "Take your time. Learn what it's worth and get back to farming."
+  ],
+  "chat.story.3.line.4": [
+    "Часть добычи ушла. Остальное пока оставлю, не хочу продавать всё подряд.",
+    "Some loot sold. I'll hold on to the rest for now. I don't want to sell everything."
+  ],
+  "chat.story.3.line.5": [
+    "Хороший подход. Рынок не обязан слушаться твоих ожиданий.",
+    "Good call. The market doesn't owe you the prices you expect."
+  ],
+  "chat.story.3.line.6": [
+    "Подвёл итог дня: заработал на нужное улучшение и сохранил резерв.",
+    "End of day: I earned enough for the upgrade and kept my reserve."
+  ],
+  "chat.story.3.line.7": [
+    "Отлично. Сегодня ты победил самого опасного торгового противника — собственную спешку.",
+    "Well done. You beat the toughest opponent on the market: your own impatience."
+  ],
+  "chat.story.4.title": [
+    "Босс, который не сдавался",
+    "The Boss That Wouldn't Quit"
+  ],
+  "chat.story.4.line.0": [
+    "Нашёл противника, который оказался крепче моего оптимизма. Попробую победить его сегодня.",
+    "Found an enemy tougher than my optimism. I'm going to try to beat it today."
+  ],
+  "chat.story.4.line.1": [
+    "Проверь снаряжение и напарника. Самоуверенность здоровье не восстанавливает.",
+    "Check your gear and your companion. Confidence doesn't restore health."
+  ],
+  "chat.story.4.line.2": [
+    "Первый заход неудачный. Зато теперь знаю, в какой момент начинаются проблемы.",
+    "First run failed. At least I know where things start to go wrong."
+  ],
+  "chat.story.4.line.3": [
+    "Тогда меняй подход, а не просто повторяй тот же бой.",
+    "Change your approach before you repeat the same fight."
+  ],
+  "chat.story.4.line.4": [
+    "Подготовил навыки и попробовал выживать дольше. Уже близко к победе.",
+    "I adjusted my skills and tried to survive longer. I'm already close to winning."
+  ],
+  "chat.story.4.line.5": [
+    "Не забудь отдохнуть перед следующей попыткой, ошибки от спешки тоже считаются.",
+    "Take a break before the next try. Rushing can cost you the fight too."
+  ],
+  "chat.story.4.line.6": [
+    "Наконец справился! Добыча скромная, но победа стоила усилий.",
+    "Finally got it! The loot was modest, but the win was worth it."
+  ],
+  "chat.story.4.line.7": [
+    "Вот ради таких моментов и хочется возвращаться в подземелья.",
+    "That's the kind of fight that keeps me coming back to dungeons."
+  ],
+  "chat.story.5.title": [
+    "Новый мастер",
+    "A New Master"
+  ],
+  "chat.story.5.line.0": [
+    "Взялся разобрать свою профессию как следует. Не хочу больше выбирать навыки наугад.",
+    "I'm finally learning my profession properly. I'm tired of picking skills at random."
+  ],
+  "chat.story.5.line.1": [
+    "Начни с того, какие способности помогают именно в твоих обычных боях.",
+    "Start with the abilities that help in the fights you do most often."
+  ],
+  "chat.story.5.line.2": [
+    "Составил список полезных навыков. Оказалось, я раньше недооценивал несколько из них.",
+    "I made a list of useful skills. Turns out I'd overlooked a few."
+  ],
+  "chat.story.5.line.3": [
+    "Отлично. Теперь проверяй изменения по одному, так проще понять эффект.",
+    "Great. Try one change at a time so you can see what it does."
+  ],
+  "chat.story.5.line.4": [
+    "На тренировке новая комбинация показала себя лучше, хотя не во всех ситуациях.",
+    "The new combination worked better in training, though it still has weak spots."
+  ],
+  "chat.story.5.line.5": [
+    "Это нормально. Универсального ответа на каждого противника нет.",
+    "That's normal. No tactic works against every opponent."
+  ],
+  "chat.story.5.line.6": [
+    "Оставил две разные тактики и теперь понимаю, когда какую выбирать.",
+    "I've kept two tactics and know when to use each one now."
+  ],
+  "chat.story.5.line.7": [
+    "Поздравляю с маленьким открытием. Мастерство начинается с таких наблюдений.",
+    "Nice discovery. That's how you get to know your profession."
+  ],
+  "chat.story.6.title": [
+    "Подарок новичку",
+    "A Gift for a Newcomer"
+  ],
+  "chat.story.6.line.0": [
+    "Вспоминаю свои первые уровни. Кажется, я тогда путался буквально во всех меню.",
+    "I remember my first few levels. I think I got lost in every single menu."
+  ],
+  "chat.story.6.line.1": [
+    "Ты ещё спрашивал, зачем вообще сравнивать характеристики предметов.",
+    "You even asked why anyone would compare item stats."
+  ],
+  "chat.story.6.line.2": [
+    "Решил собрать несколько простых советов для новичков. Без огромной энциклопедии.",
+    "I'm putting together a few simple tips for newcomers. Nothing encyclopedic."
+  ],
+  "chat.story.6.line.3": [
+    "Начни с экипировки и питомца, а остальное добавляй постепенно.",
+    "Start with gear and a pet, then add the rest gradually."
+  ],
+  "chat.story.6.line.4": [
+    "Черновик готов. Главное — объяснить, что не надо покупать всё подряд.",
+    "The draft is ready. The main thing is telling people they don't need to buy everything."
+  ],
+  "chat.story.6.line.5": [
+    "И что поражение от сильного противника не означает плохую профессию.",
+    "And losing to a strong opponent doesn't mean they picked the wrong profession."
+  ],
+  "chat.story.6.line.6": [
+    "Закончил заметки. Сам вспомнил пару полезных вещей, пока писал.",
+    "Finished the notes. I remembered a couple of useful things while writing them."
+  ],
+  "chat.story.6.line.7": [
+    "Так всегда бывает: когда объясняешь другому, начинаешь лучше понимать сам.",
+    "That's how it goes. Explaining something to someone else helps you understand it better."
+  ],
+  "chat.story.7.title": [
+    "Вечер без гонки",
+    "An Evening at Your Own Pace"
+  ],
+  "chat.story.7.line.0": [
+    "Сегодня эксперимент: играю спокойно, никаких планов по рекордам.",
+    "Today's experiment: take it easy and forget about setting records."
+  ],
+  "chat.story.7.line.1": [
+    "Поддерживаю. Иногда мир интереснее, если не смотреть на счётчики.",
+    "I'm with you. Sometimes the world's more interesting when you stop watching the numbers."
+  ],
+  "chat.story.7.line.2": [
+    "Первый час прошёл неожиданно приятно. Зашёл в старую область и вспомнил начало приключений.",
+    "The first hour was surprisingly nice. I revisited an old area and remembered my first adventures."
+  ],
+  "chat.story.7.line.3": [
+    "Вот видишь. Даже знакомые места иногда дают повод улыбнуться.",
+    "See? Even familiar places can give you a reason to smile."
+  ],
+  "chat.story.7.line.4": [
+    "Потом всё-таки захотелось проверить экипировку, но без бесконечных сравнений.",
+    "I did end up checking my gear, but I skipped the endless comparisons."
+  ],
+  "chat.story.7.line.5": [
+    "Главное, что ты сам выбираешь темп, а не список дел.",
+    "What matters is that you set the pace yourself."
+  ],
+  "chat.story.7.line.6": [
+    "Ухожу отдыхать с хорошим настроением. Сегодня не было рекордов, зато было удовольствие.",
+    "I'm logging off in a good mood. No records today, just a good time."
+  ],
+  "chat.story.7.line.7": [
+    "Хороший вечер. Увидимся в мире, когда захочется вернуться.",
+    "Sounds like a good evening. See you in the world whenever you feel like coming back."
+  ],
+  "chat.story.completed": [
+    "Завершена",
+    "Complete"
+  ],
+  "chat.story.chapter": [
+    "Глава {chapter} из {total}",
+    "Chapter {chapter} of {total}"
+  ],
+  "chat.ambient.hello.0": [
+    "Всем доброго вечера!",
+    "Good evening, everyone!"
+  ],
+  "chat.ambient.hello.1": [
+    "Привет всем, кто сейчас в мире.",
+    "Hello to everyone in the world right now."
+  ],
+  "chat.ambient.hello.2": [
+    "Сегодня снова в строю.",
+    "Back in action today."
+  ],
+  "chat.ambient.hello.3": [
+    "Удачной охоты всем!",
+    "Happy hunting, everyone!"
+  ],
+  "chat.ambient.hello.4": [
+    "Наконец-то нашлось время поиграть.",
+    "I finally found time to play."
+  ],
+  "chat.ambient.hello.5": [
+    "Кто тоже сегодня ненадолго?",
+    "Anyone else only on for a bit today?"
+  ],
+  "chat.ambient.hunt.0": [
+    "Пойду ещё немного поохочусь.",
+    "I'm going to hunt a little longer."
+  ],
+  "chat.ambient.hunt.1": [
+    "На охоте сегодня не скучно.",
+    "Hunting's lively today."
+  ],
+  "chat.ambient.hunt.2": [
+    "Проверяю новый маршрут охоты.",
+    "I'm testing a new hunting route."
+  ],
+  "chat.ambient.hunt.3": [
+    "Ещё несколько боёв и передышка.",
+    "A few more battles, then a break."
+  ],
+  "chat.ambient.hunt.4": [
+    "Люблю охоту без спешки.",
+    "I like taking my time on a hunt."
+  ],
+  "chat.ambient.hunt.5": [
+    "Сначала охота, потом отдых.",
+    "Hunt first, rest later."
+  ],
+  "chat.ambient.dungeon.0": [
+    "Продолжаю исследовать подземелья.",
+    "I'm still exploring the dungeons."
+  ],
+  "chat.ambient.dungeon.1": [
+    "В подземельях важнее не спешить.",
+    "It pays to take your time in a dungeon."
+  ],
+  "chat.ambient.dungeon.2": [
+    "Перед следующим заходом проверю снаряжение.",
+    "I'll check my gear before the next run."
+  ],
+  "chat.ambient.dungeon.3": [
+    "Интересно, что ждёт за следующим поворотом.",
+    "I wonder what's around the next corner."
+  ],
+  "chat.ambient.dungeon.4": [
+    "Подземелья — моё любимое занятие.",
+    "Dungeons are my favorite part."
+  ],
+  "chat.ambient.dungeon.5": [
+    "Надо подготовиться к следующему боссу.",
+    "I need to get ready for the next boss."
+  ],
+  "chat.ambient.market.0": [
+    "Загляну на рынок, присматриваю экипировку.",
+    "I'll check the market for gear."
+  ],
+  "chat.ambient.market.1": [
+    "Сравниваю предложения на аукционе.",
+    "I'm comparing auction listings."
+  ],
+  "chat.ambient.market.2": [
+    "Пока придержу свои ресурсы.",
+    "I'll hold on to my resources for now."
+  ],
+  "chat.ambient.market.3": [
+    "Сначала проверю цены, потом решу.",
+    "I'll check prices before deciding."
+  ],
+  "chat.ambient.market.4": [
+    "На рынке тоже нужно терпение.",
+    "Trading takes patience too."
+  ],
+  "chat.ambient.market.5": [
+    "Смотрю, что пригодится для улучшений.",
+    "I'm looking for materials for upgrades."
+  ],
+  "chat.ambient.training.0": [
+    "Сегодня уделю время тренировкам.",
+    "I'll spend some time training today."
+  ],
+  "chat.ambient.training.1": [
+    "Хочу разобраться с новой комбинацией навыков.",
+    "I want to work out a new skill combination."
+  ],
+  "chat.ambient.training.2": [
+    "Постепенно улучшаю свою сборку.",
+    "I'm improving my build bit by bit."
+  ],
+  "chat.ambient.training.3": [
+    "Тренировки полезнее, чем кажется.",
+    "Training helps more than you'd think."
+  ],
+  "chat.ambient.training.4": [
+    "Проверяю, какой навык развивать дальше.",
+    "I'm deciding which skill to level next."
+  ],
+  "chat.ambient.training.5": [
+    "Сначала мастерство, потом сложные противники.",
+    "Master the basics before taking on tougher enemies."
+  ],
+  "chat.ambient.pets.0": [
+    "Люблю развивать питомцев.",
+    "I love raising pets."
+  ],
+  "chat.ambient.pets.1": [
+    "Думаю, кого из питомцев тренировать дальше.",
+    "I'm deciding which pet to train next."
+  ],
+  "chat.ambient.pets.2": [
+    "Хороший питомец меняет стиль игры.",
+    "A good pet changes how you play."
+  ],
+  "chat.ambient.pets.3": [
+    "Не забывайте про пояс питомцев.",
+    "Don't forget about the pet belt."
+  ],
+  "chat.ambient.pets.4": [
+    "Коллекция питомцев — отдельное приключение.",
+    "Collecting pets is an adventure of its own."
+  ],
+  "chat.ambient.pets.5": [
+    "С питомцем на охоте веселее.",
+    "Hunting is more fun with a pet."
+  ],
+  "chat.ambient.rest.0": [
+    "Устрою небольшую передышку.",
+    "I'll take a quick break."
+  ],
+  "chat.ambient.rest.1": [
+    "Пока отдохну в городе.",
+    "I'll rest in town for a bit."
+  ],
+  "chat.ambient.rest.2": [
+    "Не обязательно всё делать за один заход.",
+    "You don't have to do everything in one session."
+  ],
+  "chat.ambient.rest.3": [
+    "Сегодня играю в спокойном темпе.",
+    "I'm taking it easy today."
+  ],
+  "chat.ambient.rest.4": [
+    "Немного передохну и продолжу.",
+    "I'll rest a bit, then keep going."
+  ],
+  "chat.ambient.rest.5": [
+    "Всем хорошего отдыха!",
+    "Enjoy your break, everyone!"
+  ],
+  "chat.ambient.help.0": [
+    "Если сложно, попробуй улучшить экипировку и навыки.",
+    "If you're struggling, try improving your gear and skills."
+  ],
+  "chat.ambient.help.1": [
+    "Стоит проверить требования к уровню и профессии.",
+    "Check the level and profession requirements."
+  ],
+  "chat.ambient.help.2": [
+    "Не забывай про зелья и питомцев.",
+    "Don't forget your potions and pets."
+  ],
+  "chat.ambient.help.3": [
+    "Лучше подготовиться, чем торопиться.",
+    "It pays to prepare before rushing in."
+  ],
+  "chat.ambient.help.4": [
+    "Сравнивай характеристики, а не только редкость.",
+    "Compare the stats as well as the rarity."
+  ],
+  "chat.ambient.help.5": [
+    "Можно начать с более лёгкой охоты.",
+    "You can start with an easier hunt."
+  ],
+  "chat.reply.hello.0": [
+    "Привет! Удачных приключений.",
+    "Hi! Good luck on your adventures."
+  ],
+  "chat.reply.hello.1": [
+    "Рад видеть тебя в мире.",
+    "Good to see you in the world."
+  ],
+  "chat.reply.hello.2": [
+    "И тебе хорошей игры!",
+    "Have a good game too!"
+  ],
+  "chat.reply.hunt.0": [
+    "Да, охота — хороший способ развиваться.",
+    "Yeah, hunting's a good way to progress."
+  ],
+  "chat.reply.hunt.1": [
+    "Попробуй подобрать противника под свою экипировку.",
+    "Try picking an enemy that suits your gear."
+  ],
+  "chat.reply.hunt.2": [
+    "Я тоже сейчас занимаюсь охотой.",
+    "I'm out hunting right now too."
+  ],
+  "chat.reply.dungeon.0": [
+    "Для подземелья лучше подготовиться заранее.",
+    "It's worth preparing before entering a dungeon."
+  ],
+  "chat.reply.dungeon.1": [
+    "Сложные боссы требуют терпения.",
+    "Tough bosses take patience."
+  ],
+  "chat.reply.dungeon.2": [
+    "Интересно, как пройдёт следующий заход.",
+    "I wonder how the next run will go."
+  ],
+  "chat.reply.market.0": [
+    "Сравни цены перед покупкой.",
+    "Compare prices before you buy."
+  ],
+  "chat.reply.market.1": [
+    "Я бы не спешил тратить все ресурсы.",
+    "I wouldn't rush to spend all your resources."
+  ],
+  "chat.reply.market.2": [
+    "Рынок стоит проверять время от времени.",
+    "It's worth checking the market now and then."
+  ],
+  "chat.reply.training.0": [
+    "Мне тоже нравится постепенно улучшать навыки.",
+    "I like improving my skills bit by bit too."
+  ],
+  "chat.reply.training.1": [
+    "Попробуй развивать то, что подходит твоей профессии.",
+    "Try developing skills that fit your profession."
+  ],
+  "chat.reply.training.2": [
+    "Хорошая сборка важнее спешки.",
+    "Take your time and put together a good build."
+  ],
+  "chat.reply.pets.0": [
+    "Питомцы — моя любимая часть игры.",
+    "Pets are my favorite part of the game."
+  ],
+  "chat.reply.pets.1": [
+    "Попробуй сравнить способности питомцев.",
+    "Try comparing your pets' abilities."
+  ],
+  "chat.reply.pets.2": [
+    "Развивать питомца всегда интересно.",
+    "Raising a pet is always fun."
+  ],
+  "chat.reply.rest.0": [
+    "Иногда передышка не помешает.",
+    "A little break won't hurt."
+  ],
+  "chat.reply.rest.1": [
+    "Согласен, можно играть в своём темпе.",
+    "Agreed, you can go at your own pace."
+  ],
+  "chat.reply.rest.2": [
+    "Увидимся в мире!",
+    "See you in the world!"
+  ],
+  "chat.reply.help.0": [
+    "Попробуй посмотреть игровую справку.",
+    "Try checking the in-game guide."
+  ],
+  "chat.reply.help.1": [
+    "Лучше начать с характеристик и экипировки.",
+    "Start with your stats and gear."
+  ],
+  "chat.reply.help.2": [
+    "Если не получается, выбери противника попроще.",
+    "If you're having trouble, choose an easier enemy."
+  ],
+  "chat.reply.other.0": [
+    "Не обязательно соглашаться, у каждого своя сборка.",
+    "We don't have to agree. Everyone has their own build."
+  ],
+  "chat.reply.other.1": [
+    "Давай сравним результаты, а не будем спорить.",
+    "Let's compare results."
+  ],
+  "chat.reply.other.2": [
+    "У каждого подхода есть преимущества.",
+    "Each approach has its strengths."
+  ],
+  "chat.style.0": [
+    " Надо стать сильнее.",
+    " I need to get stronger."
+  ],
+  "chat.style.1": [
+    " Интересно.",
+    " Interesting."
+  ],
+  "chat.style.2": [
+    " Без лишних затрат.",
+    " No need to overspend."
+  ],
+  "chat.style.3": [
+    " Всему своё время.",
+    " All in good time."
+  ],
+  "chat.style.4": [
+    " Вперёд!",
+    " Let's go!"
+  ],
+  "chat.ui.enabled": [
+    "включён",
+    "on"
+  ],
+  "chat.ui.disabled": [
+    "выключен",
+    "off"
+  ],
+  "chat.ui.history": [
+    "История мирового чата",
+    "World chat history"
+  ],
+  "chat.ui.placeholder": [
+    "Написать в мировой чат",
+    "Write in world chat"
+  ],
+  "chat.ui.message": [
+    "Сообщение",
+    "Message"
+  ],
+  "chat.ui.send": [
+    "Отправить сообщение",
+    "Send message"
+  ]
 };
   const languages=['ru','en'];
   const normalize=value=>{const code=String(value||'').trim().toLowerCase().split(/[-_]/)[0];return languages.includes(code)?code:null;};
@@ -13597,6 +14237,22 @@
     }
     if((m=value.match(/^(.*?)\s*:\s*(\d+) урона$/)))return t('log.template.damage',{name:name(m[1]),damage:m[2]});
     return name(value);
+  }
+  // Match known virtual dialogue in existing saves without rewriting chat history.
+  const chatLineKeys=new Map(Object.entries(PAIRS)
+    .filter(([key])=>/^chat\.(?:ambient\.|reply\.|story\.\d+\.line\.)/.test(key))
+    .map(([key,[ru]])=>[ru,key]));
+  const chatStyles=Object.entries(PAIRS).filter(([key])=>key.startsWith('chat.style.'));
+  function translateChatLine(value,language,t){
+    if(language==='ru'||typeof value!=='string')return value;
+    const direct=chatLineKeys.get(value);
+    if(direct)return t(direct);
+    for(const [suffixKey,[suffix]] of chatStyles){
+      if(!value.endsWith(suffix))continue;
+      const base=chatLineKeys.get(value.slice(0,-suffix.length));
+      if(base)return t(base)+t(suffixKey);
+    }
+    return value;
   }
   function create({storage,systemLanguage,platformLanguage,document:doc}={}){
     let explicit=null;
@@ -13648,6 +14304,7 @@
     applyDocument();
     return Object.freeze({get language(){return language;},setLanguage,applyPlatformLanguage,t,control,applyDocument,
       message:value=>translateMessage(value,language,t),
+      chatLine:value=>translateChatLine(value,language,t),
       formatNumber:(value,options)=>new Intl.NumberFormat(language,options).format(value),
       pluralCategory:(value,options)=>new Intl.PluralRules(language,options).select(value),
       subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);}});

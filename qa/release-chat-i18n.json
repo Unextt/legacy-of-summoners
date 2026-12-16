@@ -1,0 +1,14 @@
+{
+  "base": "54902e9c904788ff730f034be6b22741c91a10d2",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "saved story and virtual chat rendering in RU/EN": "PASS",
+    "virtual style suffix and language cache invalidation": "PASS",
+    "hero text preserved": "PASS",
+    "kernel byte identity": "PASS",
+    "browser": "not run"
+  },
+  "keys": 3549,
+  "cache": "82fa78d3b6a62a59"
+}
