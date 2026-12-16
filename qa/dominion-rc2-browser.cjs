@@ -17,11 +17,12 @@ async function check(p,w,label,shot){
  const result=await p.evaluate(()=>{
   const root=document.querySelector('.dominion-ui'),rect=root.getBoundingClientRect();
   const overlap=[...root.querySelectorAll('.dom-lord')].filter(e=>e.querySelector('.dom-boss-art').getBoundingClientRect().bottom>e.querySelector('b').getBoundingClientRect().top+1).map(e=>e.textContent);
+  const frameIssues=[...root.querySelectorAll('.dom-equip-art')].flatMap(frame=>{const im=frame.querySelector('img');if(!im)return ['missing img'];const f=frame.getBoundingClientRect(),r=im.getBoundingClientRect(),style=getComputedStyle(frame),inside=r.left>=f.left+2&&r.top>=f.top+2&&r.right<=f.right-2&&r.bottom<=f.bottom-2;return inside&&(!frame.classList.contains('dom-framed')||(style.backgroundImage.includes('collection-frames/item-')&&style.backgroundSize==='contain'&&getComputedStyle(im).backgroundImage==='none'))?[]:[{frame:frame.className,inside,background:style.backgroundImage,geometry:[f.width,f.height,r.width,r.height]}]});
   const bad=[...root.querySelectorAll('button,.dom-name,.dom-info,.dom-nav-label,.dom-status,.dom-milestone,.dom-stock')].filter(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.className,e.scrollWidth,e.clientWidth]);
-  return {width:innerWidth,scroll:document.documentElement.scrollWidth,right:rect.right,bad,overlap,broken:[...root.querySelectorAll('img')].filter(im=>!im.naturalWidth).map(im=>im.src),missing:[...root.querySelectorAll('img')].filter(im=>im.src.startsWith('data:')&&im.closest('.dom-boss-art,.dom-land-art,.dom-depth')).map(im=>im.className)};
+  return {width:innerWidth,scroll:document.documentElement.scrollWidth,right:rect.right,bad,overlap,frameIssues,broken:[...root.querySelectorAll('img')].filter(im=>!im.naturalWidth).map(im=>im.src),missing:[...root.querySelectorAll('img')].filter(im=>im.src.startsWith('data:')&&im.closest('.dom-boss-art,.dom-land-art,.dom-depth')).map(im=>im.className)};
  });
  assert(result.scroll<=w+1&&result.right<=w+1,JSON.stringify({label,w,result}));
- assert.deepEqual(result.bad,[],JSON.stringify({label,w,result}));assert.deepEqual(result.overlap,[],JSON.stringify({label,w,result}));
+ assert.deepEqual(result.bad,[],JSON.stringify({label,w,result}));assert.deepEqual(result.overlap,[],JSON.stringify({label,w,result}));assert.deepEqual(result.frameIssues,[],JSON.stringify({label,w,result}));
  assert.deepEqual(result.broken,[],JSON.stringify({label,w,result}));assert.deepEqual(result.missing,[],JSON.stringify({label,w,result}));
  // Scroll to the bottom and ensure the last control/content is above the persistent navigation.
  const bottom=await p.evaluate(()=>{window.scrollTo(0,document.documentElement.scrollHeight);const r=document.querySelector('.dominion-ui').getBoundingClientRect(),nav=document.querySelector('#nav').getBoundingClientRect();return {bottom:r.bottom,nav:nav.top}});
@@ -43,9 +44,15 @@ async function check(p,w,label,shot){
     s.ancient=20;s.auto=false;s.hp=G.maxHp(s);
     if(s.activePet){s.companions??=G.Companions.blank();for(const slot of Object.keys(G.Companions.slots)){const k=Object.values(G.Companions.models).find(x=>x.slot===slot&&x.level<=s.lv)?.id;if(k){s.companions.bag[k]=1;G.Companions.change(s,s.activePet,slot,k)}}}
     const first=G.Dominion.slots(s)[0];if(first)s.dominion.marks[first]='strike';
-    if(!save())throw Error('fixture save');render();act('tab:hunt');act('world:dominion');domTier=2;render();
+    if(!save())throw Error('fixture save');render();act('tab:hunt');
    },profile());
    const shot=w===393;
+   const entry=p.locator('[data-act="world:dominion"]');assert.equal(await entry.count(),1);assert(await entry.isVisible());
+   await p.locator('.dom-entry-art').evaluate(im=>im.decode());
+   const entryGeometry=await p.evaluate(()=>{window.scrollTo(0,0);const e=document.querySelector('.dom-entry').getBoundingClientRect(),tabs=document.querySelector('.world-section-tabs').getBoundingClientRect(),nav=document.querySelector('#nav').getBoundingClientRect();return e.top>=tabs.bottom-1&&e.bottom<nav.top&&e.right<=innerWidth});
+   assert(entryGeometry,'Entry below World tabs and visible above nav at '+w);
+   if(shot)await p.screenshot({path:out+'/00-entry.png',animations:'disabled'});
+   await click(p,'world:dominion');await p.evaluate(()=>{domTier=2;render()});
    await check(p,w,'01-hub',shot);
    await click(p,'domPage:0');assert.equal(await ui(p).locator('.dom-land').count(),14);assert.equal(await ui(p).locator('.dom-land.is-locked').count(),9);
    await check(p,w,'02-lands',shot);
@@ -79,6 +86,6 @@ async function check(p,w,label,shot){
    assert.equal(await p.evaluate(()=>s.ancient),initial.cubes-5);
    assert.deepEqual(errors,[]);await c.close();
   }
-  console.log('PASS',engine,'7 screens x 3 widths; 7 themes; locked/available/completed state; explicit spend + journal reload');
+  console.log('PASS',engine,'8 real screens x 3 widths; 7 themes; complete item art/frames; locked/available/completed state; explicit spend + journal reload');
  }finally{await b.close();l.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

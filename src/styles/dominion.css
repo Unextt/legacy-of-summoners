@@ -100,8 +100,10 @@
 #app .dominion-ui .dom-equipment>small{grid-column:1/-1}
 #app .dominion-ui .dom-equip{display:grid;justify-items:center;gap:3px;padding:4px;min-width:0;text-align:center;background:var(--dom-bg)}
 #app .dominion-ui .dom-equip.is-done{border-color:var(--green,#789e83)}
-#app .dominion-ui .dom-equip-art{width:54px;height:54px;display:grid;place-items:center;overflow:hidden}
-#app .dominion-ui .dom-equip-art img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:0}
+#app .dominion-ui .dom-equip-art{position:relative;display:block;width:60px;height:60px;min-width:0;min-height:0;overflow:visible}
+#app .dominion-ui .dom-equip-art.dom-framed{background:var(--item-frame) center/contain no-repeat}
+#app .dominion-ui .dom-equip-art>img{position:absolute!important;inset:5px!important;width:calc(100% - 10px)!important;height:calc(100% - 10px)!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center;box-sizing:border-box;display:block;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important}
+#app .dominion-ui .dom-equip-art:not(.dom-framed)>img{inset:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}
 #app .dominion-ui .dom-equip b{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
 #app .dominion-ui .dom-equip small{font-size:10px;color:var(--dom-muted)}
 #app .dominion-ui .dom-equip.is-done small{color:var(--green,#9ac3a1)}
@@ -112,4 +114,11 @@
 #app .dominion-ui .dom-option .art{width:32px;height:32px;object-fit:contain;flex:none}
 #app .dominion-ui .dom-option>span{display:grid;gap:2px;min-width:0}
 #app .dominion-ui .dom-option b{font-size:13px}
-@media(max-width:350px){#app .dominion-ui{padding:6px;gap:5px}#app .dominion-ui .dom-land{grid-template-columns:56px minmax(0,1fr);gap:5px}#app .dominion-ui .dom-hub .dom-nav-tile{grid-template-rows:66px auto}#app .dominion-ui .dom-nav-label{padding:5px}#app .dominion-ui .dom-nav-label b{font-size:13px}#app .dominion-ui .dom-nav-compact .dom-nav-label b{font-size:9px}#app .dominion-ui .dom-lord{grid-template-rows:64px auto auto}#app .dominion-ui .dom-lord .dom-boss-art{height:64px}#app .dominion-ui .dom-equip-art{width:46px;height:46px}}
+@media(max-width:350px){#app .dominion-ui{padding:6px;gap:5px}#app .dominion-ui .dom-land{grid-template-columns:56px minmax(0,1fr);gap:5px}#app .dominion-ui .dom-hub .dom-nav-tile{grid-template-rows:66px auto}#app .dominion-ui .dom-nav-label{padding:5px}#app .dominion-ui .dom-nav-label b{font-size:13px}#app .dominion-ui .dom-nav-compact .dom-nav-label b{font-size:9px}#app .dominion-ui .dom-lord{grid-template-rows:64px auto auto}#app .dominion-ui .dom-lord .dom-boss-art{height:64px}#app .dominion-ui .dom-equip-art{width:52px;height:52px}}
+/* Entry stays beneath the existing World section tabs. */
+#app .dom-entry{display:grid;grid-template-columns:52px minmax(0,1fr) 22px;gap:8px;align-items:center;text-align:left;min-height:57px;padding:4px 8px 4px 4px;border:1px solid var(--theme-accent,#b99760);border-radius:8px;background:var(--theme-panel,#2b2720);color:var(--theme-text,#f0e5d4);box-shadow:none}
+#app .dom-entry .dom-entry-art{display:block;width:52px;height:44px;object-fit:cover;border-radius:4px}
+#app .dom-entry>span{display:grid;min-width:0;gap:2px}
+#app .dom-entry b{font-size:14px;color:var(--theme-accent,#e2bf83);line-height:1.2}
+#app .dom-entry small{font-size:11px;color:var(--theme-muted,#c5bdaf);line-height:1.2;overflow-wrap:anywhere}
+#app .dom-entry i{font:24px/1 Georgia,serif;text-align:center;color:var(--theme-accent,#e2bf83)}
