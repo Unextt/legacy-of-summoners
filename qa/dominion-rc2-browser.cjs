@@ -40,7 +40,7 @@ async function check(p,w,label,shot){
     s.dominion.lands.fill(1);s.dominion.lands.fill(2,0,4);s.dominion.lords.fill(1);s.dominion.lords[0]=2;s.dominion.floor=32;
     if(!s.aura.owned.includes('abyss'))s.aura.owned.push('abyss');
     s.ancient=20;s.auto=false;s.hp=G.maxHp(s);
-    if(s.activePet){for(const slot of Object.keys(G.Companions.slots)){const k=Object.values(G.Companions.models).find(x=>x.slot===slot&&x.level<=s.lv)?.id;if(k){s.companions.bag[k]=1;G.Companions.change(s,s.activePet,slot,k)}}}
+    if(s.activePet){s.companions??=G.Companions.blank();for(const slot of Object.keys(G.Companions.slots)){const k=Object.values(G.Companions.models).find(x=>x.slot===slot&&x.level<=s.lv)?.id;if(k){s.companions.bag[k]=1;G.Companions.change(s,s.activePet,slot,k)}}}
     const first=G.Dominion.slots(s)[0];if(first)s.dominion.marks[first]='strike';
     if(!save())throw Error('fixture save');render();act('tab:hunt');act('world:dominion');domTier=2;render();
    },profile());

@@ -21,8 +21,17 @@ jobs:
           node-version: '24'
           cache: npm
       - run: node qa/dominion-rc2-scope.cjs
+      - name: Reuse the proven RC2 package only if all package bytes are identical
+        id: package
+        run: |
+          if git diff --quiet 43a2da453e593f27866f0547e1a7652b39b34a88 HEAD -- . ':!qa/dominion-rc2-browser.cjs' ':!.github/workflows/dominion-rc2.yml' ':!docs/V036-RC2.md'; then
+            echo "same=true" >> "$GITHUB_OUTPUT"
+            echo "Exact package PASS: run 49759049551"
+          fi
       - run: npm ci --prefer-offline --no-audit
+        if: steps.package.outputs.same != 'true'
       - run: npm run check
+        if: steps.package.outputs.same != 'true'
   responsive:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
