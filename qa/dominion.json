@@ -1,1 +1,15 @@
-{"base":"29848cf1e75bd03646440421f81c1712420a9e09","checks":806,"environment":"V8 flattened kernel","fights":"200 forced victories with reload, not balance testing","ui":"4 markup smoke tests, no browser","pending":["browser","offline","balance"]}
+{
+  "base": "29848cf1e75bd03646440421f81c1712420a9e09",
+  "prior": "aa39d99e4d818d11a03564df55e9a20f5a0af344",
+  "environment": "V8 generated kernel",
+  "forcedVictories": 200,
+  "checks": 806,
+  "extra": "journal resume, malformed fight/auto rejection, first clear targeted gear, elite gating and drop",
+  "balance": "15 specs × fixed scenarios; recorded in QA workflow, final browser and native ESM checks pending",
+  "pending": [
+    "source CI",
+    "browser CI",
+    "cold offline CI",
+    "physical iPhone"
+  ]
+}

@@ -1,0 +1,72 @@
+name: V0.36 endgame targeted
+on:
+  push:
+    branches: [dev/v036-lords-of-eternity]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dominion-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npm run check
+      - run: node qa/dominion.mjs
+      - run: node qa/dominion-balance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominion-balance
+          path: qa-output/dominion/
+          retention-days: 14
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+      - name: Prepare browser
+        run: |
+          engine=${{ matrix.engine }}
+          if [ "${{ steps.browser.outputs.cache-hit }}" = true ] && node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            echo "Validated cached $engine"
+          else
+            if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
+          fi
+      - run: node qa/dominion-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominion-${{ matrix.engine }}
+          path: qa-output/dominion/
+          retention-days: 14

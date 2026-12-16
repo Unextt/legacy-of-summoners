@@ -2,7 +2,7 @@
 let domPage=0,domTier=1;
 function dominionView(){
  const D=G.Dominion,d=D.get(s),t=domTier;
- let out='<section class="panel"><h2>Владыки Вечности</h2><small>Победы сохраняются. При закрытии игры незавершённый бой прерывается.</small>';
+ let out='<section class="panel"><h2>Владыки Вечности</h2><small>Бои и победы сохраняются. Вне игры испытания не продолжаются.</small>';
  if(!D.open(s))return out+'Достигни 150 уровня и пройди «Испытание вечности».</section>';
  out+='<div class="grid">'+['Земли','Пантеон','Бездна','Пробуждение'].map((n,i)=>btn(n,'domPage:'+i,false,i===domPage?'selected':'')).join('')+'</div>';
  if(domPage<2){
@@ -11,7 +11,7 @@ function dominionView(){
  if(s.auto||s.offlineTarget)out+='<p>Останови автоматическую охоту.</p>';
  out+=(domPage?D.names:G.zones.map(z=>z.name)).map((n,i)=>{
  const m=domPage?'lord':'land',done=(domPage?d.lords:d.lands)[i]>=t;
- return '<p>'+btn((done?'✓ ':'')+(i+1)+'. '+n,'domFight:'+m+':'+i+':'+t,!D.allowed(s,m,i,t),'full')+'<small>'+D.traits[domPage?i:(i+t-1)%6]+' · '+(domPage?'Древние кубы +'+2*t:D.labels[i%6]+' +'+t)+'</small></p>';
+ return '<p>'+btn((done?'✓ ':'')+(i+1)+'. '+n,'domFight:'+m+':'+i+':'+t,!D.allowed(s,m,i,t),'full')+'<small>'+D.traits[domPage?i:(i+t-1)%6]+' · '+(domPage?'Древние кубы +'+2*t:D.labels[i%6]+' +'+t+' · '+D.lootNames[i%6])+'</small>'+(!domPage&&done?btn('Охота на элиту','domFight:elite:'+i+':'+t,!D.allowed(s,'elite',i,t),'full'):'')+'</p>';
  }).join('');
  }else if(domPage===2){
  const i=d.floor+1;
