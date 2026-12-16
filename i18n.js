@@ -14195,6 +14195,2590 @@
   "chat.ui.send": [
     "Отправить сообщение",
     "Send message"
+  ],
+  "chat.script.hello.0.0": [
+    "Всем привет, кто сегодня надолго?",
+    "Hi, everyone! Who's on for a while today?"
+  ],
+  "chat.script.hello.0.1": [
+    "Я на пару часов.",
+    "I've got a couple of hours."
+  ],
+  "chat.script.hello.0.2": [
+    "Что планируешь?",
+    "What's the plan?"
+  ],
+  "chat.script.hello.0.3": [
+    "Сначала разберу сумку, потом охота.",
+    "Sort my bag first, then hunt."
+  ],
+  "chat.script.hello.0.4": [
+    "У меня тоже гора вещей.",
+    "I've got a pile of gear too."
+  ],
+  "chat.script.hello.0.5": [
+    "Удачи с добычей!",
+    "Good luck with the drops!"
+  ],
+  "chat.script.hello.1.0": [
+    "Кто недавно начинал нового героя?",
+    "Anyone start a new hero recently?"
+  ],
+  "chat.script.hello.1.1": [
+    "Я пробовал другую профессию.",
+    "I tried another profession."
+  ],
+  "chat.script.hello.1.2": [
+    "Как ощущения?",
+    "How's it going?"
+  ],
+  "chat.script.hello.1.3": [
+    "Непривычно, зато интересно открывать умения.",
+    "It's different. Discovering the skills is fun."
+  ],
+  "chat.script.hello.1.4": [
+    "Тоже хочется попробовать.",
+    "I'd like to try it too."
+  ],
+  "chat.script.hello.1.5": [
+    "У каждой профессии свой стиль.",
+    "Every profession has its own style."
+  ],
+  "chat.script.hello.2.0": [
+    "Как настроение у народа?",
+    "How's everybody doing?"
+  ],
+  "chat.script.hello.2.1": [
+    "Наконец добрался до города.",
+    "I finally made it to town."
+  ],
+  "chat.script.hello.2.2": [
+    "Я ещё в дороге.",
+    "I'm still on the road."
+  ],
+  "chat.script.hello.2.3": [
+    "Тут удобно проверить снаряжение.",
+    "This is a good place to check your gear."
+  ],
+  "chat.script.hello.2.4": [
+    "Тогда тоже загляну.",
+    "I'll drop by too."
+  ],
+  "chat.script.hello.2.5": [
+    "Хорошей игры!",
+    "Have fun!"
+  ],
+  "chat.script.hello.3.0": [
+    "Сегодня играю без спешки.",
+    "I'm taking my time today."
+  ],
+  "chat.script.hello.3.1": [
+    "Поддерживаю, можно спокойно развиваться.",
+    "Same here. There's no rush to level up."
+  ],
+  "chat.script.hello.3.2": [
+    "Иногда хочется побродить по миру.",
+    "Sometimes it's nice just to roam."
+  ],
+  "chat.script.hello.3.3": [
+    "Мне нравятся старые области.",
+    "I like revisiting the older areas."
+  ],
+  "chat.script.hello.3.4": [
+    "Приятно видеть, как вырос герой.",
+    "It's nice to see how far your hero has come."
+  ],
+  "chat.script.hello.3.5": [
+    "Ради этого и играю.",
+    "That's why I play."
+  ],
+  "chat.script.hello.4.0": [
+    "Кто ещё разбирается в игре?",
+    "Anyone else still figuring the game out?"
+  ],
+  "chat.script.hello.4.1": [
+    "Я пока осваиваю меню.",
+    "I'm still learning the menus."
+  ],
+  "chat.script.hello.4.2": [
+    "С чего начал?",
+    "Where did you start?"
+  ],
+  "chat.script.hello.4.3": [
+    "С охоты и улучшения оружия.",
+    "Hunting and upgrading my weapon."
+  ],
+  "chat.script.hello.4.4": [
+    "Питомцев тоже стоит попробовать.",
+    "Pets are worth trying too."
+  ],
+  "chat.script.hello.4.5": [
+    "Следующими займусь ими.",
+    "I'll look at them next."
+  ],
+  "chat.script.hello.5.0": [
+    "Опять спорят о лучшей профессии.",
+    "People are arguing about the best profession again."
+  ],
+  "chat.script.hello.5.1": [
+    "Твоя любимая совсем не универсальна.",
+    "Your favorite isn't good at everything."
+  ],
+  "chat.script.hello.5.2": [
+    "Я и не говорил, что подходит всем.",
+    "I never said it was for everyone."
+  ],
+  "chat.script.hello.5.3": [
+    "Тогда не называй остальные бесполезными.",
+    "Then stop calling the others useless."
+  ],
+  "chat.script.hello.5.4": [
+    "Ладно, немного перегнул.",
+    "All right, I went a little far."
+  ],
+  "chat.script.hello.5.5": [
+    "Вот и договорились.",
+    "Glad we settled that."
+  ],
+  "chat.script.hunt.0.0": [
+    "Кто как выбирает место фарма?",
+    "How do you pick a farming spot?"
+  ],
+  "chat.script.hunt.0.1": [
+    "Я смотрю на стабильность боёв.",
+    "I look for consistent fights."
+  ],
+  "chat.script.hunt.0.2": [
+    "А если награда за сильного выше?",
+    "What if stronger enemies pay better?"
+  ],
+  "chat.script.hunt.0.3": [
+    "Не всегда выгодно тратить много зелий.",
+    "Using a lot of potions can wipe out the gain."
+  ],
+  "chat.script.hunt.0.4": [
+    "Значит, сравнить маршруты?",
+    "So compare routes?"
+  ],
+  "chat.script.hunt.0.5": [
+    "Да, стабильная охота удобнее.",
+    "Yeah, consistency makes hunting easier."
+  ],
+  "chat.script.hunt.1.0": [
+    "В новой области враги крепче.",
+    "Enemies are tougher in the new area."
+  ],
+  "chat.script.hunt.1.1": [
+    "Проверь защиту и точность.",
+    "Check your defense and accuracy."
+  ],
+  "chat.script.hunt.1.2": [
+    "Урон есть, но часто промахиваюсь.",
+    "My damage is fine, but I miss a lot."
+  ],
+  "chat.script.hunt.1.3": [
+    "Начни с характеристик попадания.",
+    "Start with your hit rate."
+  ],
+  "chat.script.hunt.1.4": [
+    "Проверю экипировку.",
+    "I'll check my gear."
+  ],
+  "chat.script.hunt.1.5": [
+    "После улучшения сравни бои.",
+    "Compare your fights after upgrading."
+  ],
+  "chat.script.hunt.2.0": [
+    "На охоте постоянно пью зелья.",
+    "I keep drinking potions while hunting."
+  ],
+  "chat.script.hunt.2.1": [
+    "Может, враги пока слишком сильные?",
+    "Maybe the enemies are too strong for now?"
+  ],
+  "chat.script.hunt.2.2": [
+    "В старой области опыт медленнее.",
+    "EXP comes slower in the old area."
+  ],
+  "chat.script.hunt.2.3": [
+    "Зато меньше затрат и риска.",
+    "You'll spend less and take fewer risks."
+  ],
+  "chat.script.hunt.2.4": [
+    "Вернусь туда до улучшения брони.",
+    "I'll go back there until my armor improves."
+  ],
+  "chat.script.hunt.2.5": [
+    "Потом снова попробуешь новую область.",
+    "Then try the new area again."
+  ],
+  "chat.script.hunt.3.0": [
+    "Мне нравятся автонавыки.",
+    "I like automatic skills."
+  ],
+  "chat.script.hunt.3.1": [
+    "Я некоторые оставляю ручными.",
+    "I leave some on manual."
+  ],
+  "chat.script.hunt.3.2": [
+    "Чтобы экономить ману?",
+    "To save mana?"
+  ],
+  "chat.script.hunt.3.3": [
+    "Да, особенно на простых врагах.",
+    "Yeah, especially against easy enemies."
+  ],
+  "chat.script.hunt.3.4": [
+    "Попробую изменить настройки.",
+    "I'll try changing the settings."
+  ],
+  "chat.script.hunt.3.5": [
+    "Следи и за расходом зелий.",
+    "Keep an eye on potion use too."
+  ],
+  "chat.script.hunt.4.0": [
+    "Когда пора менять маршрут?",
+    "When is it time to change routes?"
+  ],
+  "chat.script.hunt.4.1": [
+    "Когда обычные враги уже простые.",
+    "When normal enemies are easy."
+  ],
+  "chat.script.hunt.4.2": [
+    "А элитных проверять сразу?",
+    "Should I test the elites right away?"
+  ],
+  "chat.script.hunt.4.3": [
+    "Сначала подготовь экипировку.",
+    "Get your gear ready first."
+  ],
+  "chat.script.hunt.4.4": [
+    "Начну с соседней области.",
+    "I'll start in the next area."
+  ],
+  "chat.script.hunt.4.5": [
+    "Элитные никуда не денутся.",
+    "The elites aren't going anywhere."
+  ],
+  "chat.script.hunt.5.0": [
+    "Фармить слабых мобов — пустая трата времени.",
+    "Farming weak mobs is a waste of time."
+  ],
+  "chat.script.hunt.5.1": [
+    "Не согласен, я считаю прибыль, не только опыт.",
+    "I disagree. I count profit as well as EXP."
+  ],
+  "chat.script.hunt.5.2": [
+    "Да ты просто боишься элитных.",
+    "You're just afraid of elites."
+  ],
+  "chat.script.hunt.5.3": [
+    "Не хочу сжигать зелья ради цифр.",
+    "I don't want to burn through potions to raise a number."
+  ],
+  "chat.script.hunt.5.4": [
+    "Хорошо, сравним результат за час.",
+    "Fine, let's compare an hour of farming."
+  ],
+  "chat.script.hunt.5.5": [
+    "Вот это нормальный аргумент.",
+    "Now that's a fair comparison."
+  ],
+  "chat.script.dungeon.0.0": [
+    "Что проверяете перед подземельем?",
+    "What do you check before a dungeon?"
+  ],
+  "chat.script.dungeon.0.1": [
+    "Зелья и состояние экипировки.",
+    "Potions and gear condition."
+  ],
+  "chat.script.dungeon.0.2": [
+    "Питомец на урон или поддержку?",
+    "Damage pet or support pet?"
+  ],
+  "chat.script.dungeon.0.3": [
+    "Зависит от нужд героя.",
+    "Depends on what your hero needs."
+  ],
+  "chat.script.dungeon.0.4": [
+    "У меня слабая выживаемость.",
+    "I have trouble staying alive."
+  ],
+  "chat.script.dungeon.0.5": [
+    "Тогда поддержка пригодится.",
+    "Support would help, then."
+  ],
+  "chat.script.dungeon.1.0": [
+    "На боссе не хватает урона.",
+    "I don't deal enough damage to the boss."
+  ],
+  "chat.script.dungeon.1.1": [
+    "Посмотри используемые навыки.",
+    "Check the skills you're using."
+  ],
+  "chat.script.dungeon.1.2": [
+    "Часто всё на откате.",
+    "They're often all on cooldown."
+  ],
+  "chat.script.dungeon.1.3": [
+    "Измени порядок применения.",
+    "Change the order you use them in."
+  ],
+  "chat.script.dungeon.1.4": [
+    "Проверю на обычных врагах.",
+    "I'll test it on normal enemies."
+  ],
+  "chat.script.dungeon.1.5": [
+    "Так проще заметить разницу.",
+    "That makes the difference easier to see."
+  ],
+  "chat.script.dungeon.2.0": [
+    "Разломы пока сложноваты.",
+    "Rifts are a bit tough for me right now."
+  ],
+  "chat.script.dungeon.2.1": [
+    "Внимательно читай модификаторы.",
+    "Read the modifiers carefully."
+  ],
+  "chat.script.dungeon.2.2": [
+    "Раньше выбирал только по награде.",
+    "I used to pick them by reward."
+  ],
+  "chat.script.dungeon.2.3": [
+    "Награда не поможет, если не завершишь забег.",
+    "The reward won't help if you can't finish the run."
+  ],
+  "chat.script.dungeon.2.4": [
+    "Теперь сравню условия.",
+    "I'll compare the conditions next time."
+  ],
+  "chat.script.dungeon.2.5": [
+    "Не рискуй всеми ресурсами сразу.",
+    "Don't risk all your resources at once."
+  ],
+  "chat.script.dungeon.3.0": [
+    "Хочу собрать карты всех боссов.",
+    "I want every boss card."
+  ],
+  "chat.script.dungeon.3.1": [
+    "Тоже пополняю коллекцию.",
+    "I'm working on my collection too."
+  ],
+  "chat.script.dungeon.3.2": [
+    "Выбираешь только полезные классу?",
+    "Do you only pick cards for your class?"
+  ],
+  "chat.script.dungeon.3.3": [
+    "Сначала их, потом остальные для комплектов.",
+    "Those first, then the others for set bonuses."
+  ],
+  "chat.script.dungeon.3.4": [
+    "Так прогресс заметнее.",
+    "That makes progress easier to see."
+  ],
+  "chat.script.dungeon.3.5": [
+    "Коллекция вырастет со временем.",
+    "The collection will grow in time."
+  ],
+  "chat.script.dungeon.4.0": [
+    "Застрял в подземелье, что делать?",
+    "I'm stuck in a dungeon. Any tips?"
+  ],
+  "chat.script.dungeon.4.1": [
+    "Не нужно проходить с первой попытки.",
+    "You don't have to clear it on your first try."
+  ],
+  "chat.script.dungeon.4.2": [
+    "Жаль уходить после подготовки.",
+    "It feels bad leaving after all that preparation."
+  ],
+  "chat.script.dungeon.4.3": [
+    "Зато поймёшь, где не хватает силы.",
+    "You'll know where your build needs work."
+  ],
+  "chat.script.dungeon.4.4": [
+    "Проверю защиту и лечение.",
+    "I'll check defense and healing."
+  ],
+  "chat.script.dungeon.4.5": [
+    "Следующая попытка будет лучше.",
+    "You'll be better prepared next time."
+  ],
+  "chat.script.dungeon.5.0": [
+    "Этого босса пора ослабить!",
+    "This boss needs a nerf!"
+  ],
+  "chat.script.dungeon.5.1": [
+    "Нет, сложные боссы нужны.",
+    "Tough bosses are part of the game."
+  ],
+  "chat.script.dungeon.5.2": [
+    "Не у всех такая экипировка, как у тебя.",
+    "Not everyone has your gear."
+  ],
+  "chat.script.dungeon.5.3": [
+    "А зачем тогда улучшать героя?",
+    "Then what are upgrades for?"
+  ],
+  "chat.script.dungeon.5.4": [
+    "Ладно, попробую другую сборку.",
+    "All right, I'll try another build."
+  ],
+  "chat.script.dungeon.5.5": [
+    "После этого обсудим сложность.",
+    "Then we can talk about the difficulty."
+  ],
+  "chat.script.market.0.0": [
+    "На аукционе легко спустить золото.",
+    "It's easy to blow your gold at the auction."
+  ],
+  "chat.script.market.0.1": [
+    "Я заранее выбираю нужное.",
+    "I decide what I need before looking."
+  ],
+  "chat.script.market.0.2": [
+    "Редкие вещи выглядят заманчиво.",
+    "Rare items are tempting."
+  ],
+  "chat.script.market.0.3": [
+    "Сравни свойства с надетыми.",
+    "Compare their affixes with what you're wearing."
+  ],
+  "chat.script.market.0.4": [
+    "Цвет рамки не всегда решает.",
+    "The border color isn't everything."
+  ],
+  "chat.script.market.0.5": [
+    "Оставь запас на улучшения.",
+    "Keep some gold for upgrades."
+  ],
+  "chat.script.market.1.0": [
+    "Кубы копить или тратить?",
+    "Save cubes or spend them?"
+  ],
+  "chat.script.market.1.1": [
+    "Часть оставляю на будущие вещи.",
+    "I keep some for future gear."
+  ],
+  "chat.script.market.1.2": [
+    "Даже если оружие ещё полезно?",
+    "Even if your weapon is still good?"
+  ],
+  "chat.script.market.1.3": [
+    "Немного улучшить можно.",
+    "A small upgrade can be worthwhile."
+  ],
+  "chat.script.market.1.4": [
+    "Распределю запас разумнее.",
+    "I'll plan my spending better."
+  ],
+  "chat.script.market.1.5": [
+    "Главное, польза в бою.",
+    "What matters is how it helps in battle."
+  ],
+  "chat.script.market.2.0": [
+    "В сумке много лишних вещей.",
+    "My bag is full of spare gear."
+  ],
+  "chat.script.market.2.1": [
+    "Часть продай, часть разбери.",
+    "Sell some and salvage the rest."
+  ],
+  "chat.script.market.2.2": [
+    "Боюсь потерять нужный предмет.",
+    "I'm afraid I'll lose something useful."
+  ],
+  "chat.script.market.2.3": [
+    "Отметь его избранным.",
+    "Mark it as a favorite."
+  ],
+  "chat.script.market.2.4": [
+    "Это упростит сортировку.",
+    "That'll make sorting easier."
+  ],
+  "chat.script.market.2.5": [
+    "Потом решишь, куда деть остальное.",
+    "Then decide what to do with the rest."
+  ],
+  "chat.script.market.3.0": [
+    "Как выбираешь камни?",
+    "How do you pick stones?"
+  ],
+  "chat.script.market.3.1": [
+    "Смотрю, чего не хватает герою.",
+    "I look at what my hero lacks."
+  ],
+  "chat.script.market.3.2": [
+    "Раньше ставил только атаку.",
+    "I always used attack stones before."
+  ],
+  "chat.script.market.3.3": [
+    "Иногда полезнее выживаемость.",
+    "Sometimes staying alive is more useful."
+  ],
+  "chat.script.market.3.4": [
+    "Проверю остальные варианты.",
+    "I'll check the other options."
+  ],
+  "chat.script.market.3.5": [
+    "Сравни итоговые показатели.",
+    "Compare your final stats."
+  ],
+  "chat.script.market.4.0": [
+    "Коплю на хорошее оружие.",
+    "I'm saving for a good weapon."
+  ],
+  "chat.script.market.4.1": [
+    "Планируй мелкие покупки.",
+    "Plan your small purchases too."
+  ],
+  "chat.script.market.4.2": [
+    "Иногда вещь попадается неожиданно.",
+    "Sometimes a good item turns up unexpectedly."
+  ],
+  "chat.script.market.4.3": [
+    "Оставь резерв на такие случаи.",
+    "Keep a reserve for when that happens."
+  ],
+  "chat.script.market.4.4": [
+    "Так и сделаю.",
+    "I will."
+  ],
+  "chat.script.market.4.5": [
+    "Удачи с поисками.",
+    "Good luck finding one."
+  ],
+  "chat.script.market.5.0": [
+    "Опять ценники космические.",
+    "These prices are ridiculous again."
+  ],
+  "chat.script.market.5.1": [
+    "Не нравится — не покупай.",
+    "You don't have to buy at those prices."
+  ],
+  "chat.script.market.5.2": [
+    "С такими ценами рынок встанет.",
+    "The market will grind to a halt."
+  ],
+  "chat.script.market.5.3": [
+    "Редкость тоже чего-то стоит.",
+    "Rarity is worth something."
+  ],
+  "chat.script.market.5.4": [
+    "Посмотрим, кто согласится переплатить.",
+    "Let's see who'll pay that much."
+  ],
+  "chat.script.market.5.5": [
+    "Спорить о ценах можно бесконечно.",
+    "We could argue about prices all day."
+  ],
+  "chat.script.training.0.0": [
+    "Как распределяете очки навыков?",
+    "How do you spend skill points?"
+  ],
+  "chat.script.training.0.1": [
+    "Развиваю основные для профессии.",
+    "I level the core skills for my profession."
+  ],
+  "chat.script.training.0.2": [
+    "Пассивные брать сразу?",
+    "Take passives right away?"
+  ],
+  "chat.script.training.0.3": [
+    "Зависит от пользы сейчас.",
+    "Depends on what helps you now."
+  ],
+  "chat.script.training.0.4": [
+    "Я слишком много раскидал.",
+    "I spread mine too thin."
+  ],
+  "chat.script.training.0.5": [
+    "Попробуй выбрать приоритет.",
+    "Try picking a priority."
+  ],
+  "chat.script.training.1.0": [
+    "Урон вырос, а бои почти такие же.",
+    "My damage went up, but fights feel almost the same."
+  ],
+  "chat.script.training.1.1": [
+    "Проверь скорость атаки и попадания.",
+    "Check attack speed and accuracy."
+  ],
+  "chat.script.training.1.2": [
+    "Одних цифр атаки мало.",
+    "Attack alone doesn't tell the whole story."
+  ],
+  "chat.script.training.1.3": [
+    "Учитывай и срабатывание навыков.",
+    "Check how often your skills trigger, too."
+  ],
+  "chat.script.training.1.4": [
+    "Сравню варианты.",
+    "I'll compare a few options."
+  ],
+  "chat.script.training.1.5": [
+    "Хороший способ проверить билд.",
+    "Good way to test a build."
+  ],
+  "chat.script.training.2.0": [
+    "Магу нужна скорость колдовства?",
+    "Does a mage need cast speed?"
+  ],
+  "chat.script.training.2.1": [
+    "Смотря какие умения.",
+    "Depends on the skills."
+  ],
+  "chat.script.training.2.2": [
+    "Я часто жду подготовки.",
+    "I spend a lot of time waiting for casts."
+  ],
+  "chat.script.training.2.3": [
+    "Тогда она может быть полезна.",
+    "It could help, then."
+  ],
+  "chat.script.training.2.4": [
+    "Проверю новые вещи.",
+    "I'll check some new gear."
+  ],
+  "chat.script.training.2.5": [
+    "Сравни с текущим комплектом.",
+    "Compare it with what you're wearing."
+  ],
+  "chat.script.training.3.0": [
+    "Менять весь комплект ради бонуса?",
+    "Should I swap my whole set for the bonus?"
+  ],
+  "chat.script.training.3.1": [
+    "Посмотри, что потеряешь.",
+    "See what you'd give up."
+  ],
+  "chat.script.training.3.2": [
+    "Бонус выглядит заманчиво.",
+    "The bonus looks tempting."
+  ],
+  "chat.script.training.3.3": [
+    "Экипировка должна работать вместе.",
+    "Your gear needs to work together."
+  ],
+  "chat.script.training.3.4": [
+    "Сравню общие характеристики.",
+    "I'll compare the overall stats."
+  ],
+  "chat.script.training.3.5": [
+    "Тогда решение проще.",
+    "That makes the decision easier."
+  ],
+  "chat.script.training.4.0": [
+    "Тренирую профессию постепенно.",
+    "I'm training my profession gradually."
+  ],
+  "chat.script.training.4.1": [
+    "Так проще понять каждое умение.",
+    "That gives you time to understand each skill."
+  ],
+  "chat.script.training.4.2": [
+    "Хочется открыть всё сразу.",
+    "I want to unlock them all at once."
+  ],
+  "chat.script.training.4.3": [
+    "Потом всё равно выбирать навыки.",
+    "You'll still have to choose which to use."
+  ],
+  "chat.script.training.4.4": [
+    "Разберусь сначала с основой.",
+    "I'll learn the basics first."
+  ],
+  "chat.script.training.4.5": [
+    "У каждого свой темп.",
+    "Everyone has their own pace."
+  ],
+  "chat.script.training.5.0": [
+    "Маги явно сильнее воинов.",
+    "Mages are clearly stronger than warriors."
+  ],
+  "chat.script.training.5.1": [
+    "Сравнивал одинаковую экипировку?",
+    "Did you compare them with equivalent gear?"
+  ],
+  "chat.script.training.5.2": [
+    "У мага больше возможностей наносить урон.",
+    "A mage has more ways to deal damage."
+  ],
+  "chat.script.training.5.3": [
+    "А кто переживёт затяжной бой?",
+    "Who's going to survive a long fight?"
+  ],
+  "chat.script.training.5.4": [
+    "Ладно, у воина свои плюсы.",
+    "Okay, warriors have their strengths too."
+  ],
+  "chat.script.training.5.5": [
+    "Нет одной идеальной сборки.",
+    "There's no single perfect build."
+  ],
+  "chat.script.pets.0.0": [
+    "Какого питомца развивать первым?",
+    "Which pet should I raise first?"
+  ],
+  "chat.script.pets.0.1": [
+    "Того, чьи умения подходят билду.",
+    "The one whose skills suit your build."
+  ],
+  "chat.script.pets.0.2": [
+    "А редкость?",
+    "What about rarity?"
+  ],
+  "chat.script.pets.0.3": [
+    "Роль питомца тоже важна.",
+    "The pet's role matters too."
+  ],
+  "chat.script.pets.0.4": [
+    "Сравню поддержку и урон.",
+    "I'll compare support and damage."
+  ],
+  "chat.script.pets.0.5": [
+    "Отличная идея.",
+    "Good idea."
+  ],
+  "chat.script.pets.1.0": [
+    "Держу одного основного питомца.",
+    "I keep one main pet."
+  ],
+  "chat.script.pets.1.1": [
+    "У меня несколько под разные задачи.",
+    "I've got a few for different jobs."
+  ],
+  "chat.script.pets.1.2": [
+    "Не слишком дорого их развивать?",
+    "Isn't it expensive to raise them?"
+  ],
+  "chat.script.pets.1.3": [
+    "Не нужно улучшать всех одновременно.",
+    "You don't have to upgrade them all at once."
+  ],
+  "chat.script.pets.1.4": [
+    "Сначала доведу своего до ума.",
+    "I'll focus on mine first."
+  ],
+  "chat.script.pets.1.5": [
+    "Другие подождут.",
+    "The others can wait."
+  ],
+  "chat.script.pets.2.0": [
+    "Кто пользуется ручными навыками пета?",
+    "Anyone use pet skills manually?"
+  ],
+  "chat.script.pets.2.1": [
+    "Иногда удобнее выбирать момент.",
+    "Sometimes it's easier to pick the right moment."
+  ],
+  "chat.script.pets.2.2": [
+    "Особенно на опасных врагах?",
+    "Especially on dangerous enemies?"
+  ],
+  "chat.script.pets.2.3": [
+    "Да, оставляю способность на нужный момент.",
+    "Yeah, I save the ability for when I need it."
+  ],
+  "chat.script.pets.2.4": [
+    "Попробую на боссе.",
+    "I'll try it on a boss."
+  ],
+  "chat.script.pets.2.5": [
+    "Сравни с автоматикой.",
+    "Compare it with auto-use."
+  ],
+  "chat.script.pets.3.0": [
+    "Пояс питомцев интереснее, чем думал.",
+    "The pet belt is more interesting than I thought."
+  ],
+  "chat.script.pets.3.1": [
+    "Это ещё один способ собрать героя.",
+    "It's another way to build your hero."
+  ],
+  "chat.script.pets.3.2": [
+    "Раньше смотрел только на активного.",
+    "I only looked at my active pet before."
+  ],
+  "chat.script.pets.3.3": [
+    "Проверь суммарные бонусы.",
+    "Check the combined bonuses."
+  ],
+  "chat.script.pets.3.4": [
+    "Может, найду лучший набор.",
+    "Maybe I'll find a better setup."
+  ],
+  "chat.script.pets.3.5": [
+    "Вполне возможно.",
+    "You might."
+  ],
+  "chat.script.pets.4.0": [
+    "Долго выбирал между двумя петами.",
+    "I spent ages choosing between two pets."
+  ],
+  "chat.script.pets.4.1": [
+    "Сравнивал характеристики?",
+    "Did you compare their stats?"
+  ],
+  "chat.script.pets.4.2": [
+    "Да, способности разные.",
+    "Yeah, they have different abilities."
+  ],
+  "chat.script.pets.4.3": [
+    "Учитывай типы боёв.",
+    "Think about the fights you use them in."
+  ],
+  "chat.script.pets.4.4": [
+    "Один для охоты, другой для боссов.",
+    "One for hunting and one for bosses."
+  ],
+  "chat.script.pets.4.5": [
+    "Так разнообразнее.",
+    "That gives you more variety."
+  ],
+  "chat.script.pets.5.0": [
+    "С редким питомцем обычные не нужны.",
+    "Once you have a rare pet, you don't need common ones."
+  ],
+  "chat.script.pets.5.1": [
+    "Не всё решает редкость.",
+    "Rarity isn't everything."
+  ],
+  "chat.script.pets.5.2": [
+    "Зачем вкладываться в слабого?",
+    "Why invest in a weaker pet?"
+  ],
+  "chat.script.pets.5.3": [
+    "Полезный навык важнее рамки.",
+    "A useful skill beats a fancy border."
+  ],
+  "chat.script.pets.5.4": [
+    "Спорно, покажи результаты.",
+    "I'm skeptical. Show me the results."
+  ],
+  "chat.script.pets.5.5": [
+    "Сравню на одинаковых врагах.",
+    "I'll test them on the same enemies."
+  ],
+  "chat.script.rest.0.0": [
+    "Сегодня устал от фарма.",
+    "I'm worn out from farming today."
+  ],
+  "chat.script.rest.0.1": [
+    "Устрой перерыв.",
+    "Take a break."
+  ],
+  "chat.script.rest.0.2": [
+    "Хочется ещё один бой напоследок.",
+    "I want one last fight."
+  ],
+  "chat.script.rest.0.3": [
+    "Знакомо, потом внезапно ещё десять.",
+    "I know that feeling. Suddenly it's ten more."
+  ],
+  "chat.script.rest.0.4": [
+    "Сначала разберу добычу.",
+    "I'll sort my loot first."
+  ],
+  "chat.script.rest.0.5": [
+    "И можно закончить на сегодня.",
+    "Then call it a day."
+  ],
+  "chat.script.rest.1.0": [
+    "Люблю возвращаться в город.",
+    "I like coming back to town."
+  ],
+  "chat.script.rest.1.1": [
+    "Там удобно проверить вещи.",
+    "It's a good place to check your gear."
+  ],
+  "chat.script.rest.1.2": [
+    "Обычно целый список дел.",
+    "I usually have a whole list of things to do."
+  ],
+  "chat.script.rest.1.3": [
+    "Я начинаю с восстановления.",
+    "I start by recovering."
+  ],
+  "chat.script.rest.1.4": [
+    "Потом проверю снаряжение.",
+    "Then I'll check my gear."
+  ],
+  "chat.script.rest.1.5": [
+    "Удобный порядок.",
+    "Good order to do it in."
+  ],
+  "chat.script.rest.2.0": [
+    "Интересно просто изучать коллекции.",
+    "It's fun just looking through the collections."
+  ],
+  "chat.script.rest.2.1": [
+    "Не обязательно гнаться за уровнем.",
+    "You don't always have to chase levels."
+  ],
+  "chat.script.rest.2.2": [
+    "Заметил недостающие карты.",
+    "I spotted a few missing cards."
+  ],
+  "chat.script.rest.2.3": [
+    "Сделай их целью на следующие дни.",
+    "Make those your goal for the next few days."
+  ],
+  "chat.script.rest.2.4": [
+    "Так охота становится интереснее.",
+    "That makes hunting more interesting."
+  ],
+  "chat.script.rest.2.5": [
+    "Небольшие цели помогают.",
+    "Small goals help."
+  ],
+  "chat.script.rest.3.0": [
+    "Сегодня играю короткими заходами.",
+    "I'm playing in short sessions today."
+  ],
+  "chat.script.rest.3.1": [
+    "Я тоже захожу ненадолго.",
+    "I'm only on for a bit too."
+  ],
+  "chat.script.rest.3.2": [
+    "Что успеваешь?",
+    "What do you fit in?"
+  ],
+  "chat.script.rest.3.3": [
+    "Проверяю развитие и делаю пару боёв.",
+    "Check my progress and do a couple of fights."
+  ],
+  "chat.script.rest.3.4": [
+    "Удобно без спешки.",
+    "Nice to take your time."
+  ],
+  "chat.script.rest.3.5": [
+    "Именно так.",
+    "Exactly."
+  ],
+  "chat.script.rest.4.0": [
+    "Какие планы после охоты?",
+    "What are you doing after the hunt?"
+  ],
+  "chat.script.rest.4.1": [
+    "Разобрать экипировку.",
+    "Sorting my gear."
+  ],
+  "chat.script.rest.4.2": [
+    "Я займусь навыками.",
+    "I'll work on my skills."
+  ],
+  "chat.script.rest.4.3": [
+    "Мне надо проверить питомца.",
+    "I need to check my pet."
+  ],
+  "chat.script.rest.4.4": [
+    "Дел хватает и без боёв.",
+    "There's plenty to do between fights."
+  ],
+  "chat.script.rest.4.5": [
+    "Всегда есть занятие.",
+    "Always."
+  ],
+  "chat.script.rest.5.0": [
+    "Куда все пропали, тихо сегодня.",
+    "Where did everyone go? It's quiet today."
+  ],
+  "chat.script.rest.5.1": [
+    "Не все обязаны фармить сутки.",
+    "Nobody has to farm all day."
+  ],
+  "chat.script.rest.5.2": [
+    "Раньше чат шумел.",
+    "Chat used to be busier."
+  ],
+  "chat.script.rest.5.3": [
+    "Кто-то играет молча, кто-то отдыхает.",
+    "Some people play quietly and some are taking a break."
+  ],
+  "chat.script.rest.5.4": [
+    "Ладно, займусь своими делами.",
+    "All right, I'll do my own thing."
+  ],
+  "chat.script.rest.5.5": [
+    "Вот и хорошо.",
+    "Sounds good."
+  ],
+  "chat.script.help.0.0": [
+    "Почему герой постоянно проигрывает?",
+    "Why does my hero keep losing?"
+  ],
+  "chat.script.help.0.1": [
+    "Начни с характеристик.",
+    "Start with your stats."
+  ],
+  "chat.script.help.0.2": [
+    "Что особенно важно?",
+    "Which are the important ones?"
+  ],
+  "chat.script.help.0.3": [
+    "Урон, защита, точность, здоровье.",
+    "Damage, defense, accuracy and health."
+  ],
+  "chat.script.help.0.4": [
+    "Буду смотреть по ситуации.",
+    "I'll see what I'm lacking."
+  ],
+  "chat.script.help.0.5": [
+    "Потом попробуй слабого врага.",
+    "Then try a weaker enemy."
+  ],
+  "chat.script.help.1.0": [
+    "Где разобраться в профессиях?",
+    "Where can I learn about professions?"
+  ],
+  "chat.script.help.1.1": [
+    "Загляни в справку.",
+    "Check the guide."
+  ],
+  "chat.script.help.1.2": [
+    "Есть описание специализаций?",
+    "Does it describe specializations?"
+  ],
+  "chat.script.help.1.3": [
+    "Изучи доступные умения в меню.",
+    "Look through the available skills in the menu."
+  ],
+  "chat.script.help.1.4": [
+    "Спасибо, начну оттуда.",
+    "Thanks, I'll start there."
+  ],
+  "chat.script.help.1.5": [
+    "Не спеши с необратимым выбором.",
+    "Take your time with a permanent choice."
+  ],
+  "chat.script.help.2.0": [
+    "Что даёт редкость вещи?",
+    "What does item rarity do?"
+  ],
+  "chat.script.help.2.1": [
+    "Смотри и отдельные свойства.",
+    "Look at the individual affixes too."
+  ],
+  "chat.script.help.2.2": [
+    "Предметы одного типа отличаются?",
+    "Can items of the same type differ?"
+  ],
+  "chat.script.help.2.3": [
+    "Да, сравнение полезно.",
+    "Yes, comparisons help."
+  ],
+  "chat.script.help.2.4": [
+    "Понял, почему старый предмет лучше.",
+    "Now I see why my old item is better."
+  ],
+  "chat.script.help.2.5": [
+    "В этом и смысл.",
+    "That's the idea."
+  ],
+  "chat.script.help.3.0": [
+    "Почему навык медленно применяется?",
+    "Why does my skill take so long to go off?"
+  ],
+  "chat.script.help.3.1": [
+    "Проверь ману и откат.",
+    "Check your mana and cooldown."
+  ],
+  "chat.script.help.3.2": [
+    "А если нужна подготовка?",
+    "What if it has a preparation phase?"
+  ],
+  "chat.script.help.3.3": [
+    "Учитывай время колдовства.",
+    "Factor in cast time."
+  ],
+  "chat.script.help.3.4": [
+    "Выберу подходящий момент.",
+    "I'll pick a better moment to use it."
+  ],
+  "chat.script.help.3.5": [
+    "Потренируйся на простых врагах.",
+    "Practice on easier enemies."
+  ],
+  "chat.script.help.4.0": [
+    "Что важнее перед боссом?",
+    "What matters most before a boss?"
+  ],
+  "chat.script.help.4.1": [
+    "Убедись, что герой переживает бой.",
+    "Make sure your hero can survive the fight."
+  ],
+  "chat.script.help.4.2": [
+    "Потом наращивать урон?",
+    "Then raise my damage?"
+  ],
+  "chat.script.help.4.3": [
+    "Если хватает выживаемости, да.",
+    "Yes, once you can stay alive."
+  ],
+  "chat.script.help.4.4": [
+    "Буду менять по одной вещи.",
+    "I'll swap one piece at a time."
+  ],
+  "chat.script.help.4.5": [
+    "Так легче понять причину.",
+    "That makes it easier to tell what helped."
+  ],
+  "chat.script.help.5.0": [
+    "Зачем советовать новичкам дорогую заточку?",
+    "Why tell beginners to spend so much on enchanting?"
+  ],
+  "chat.script.help.5.1": [
+    "Я советовал улучшить оружие, а не тратить всё.",
+    "I said to improve their weapon, not spend everything."
+  ],
+  "chat.script.help.5.2": [
+    "Так легко остаться без золота.",
+    "It's easy to run out of gold that way."
+  ],
+  "chat.script.help.5.3": [
+    "Уточню: начни с доступных улучшений.",
+    "Let me clarify: start with upgrades you can afford."
+  ],
+  "chat.script.help.5.4": [
+    "Вот так понятнее.",
+    "That's clearer."
+  ],
+  "chat.script.help.5.5": [
+    "Согласен, объяснять надо точнее.",
+    "Agreed, I should be more precise."
+  ],
+  "chat.script.rivalry.0.0": [
+    "Снова кто-то хвалит непобедимую сборку.",
+    "Someone's showing off an unbeatable build again."
+  ],
+  "chat.script.rivalry.0.1": [
+    "Я говорил про охоту, не про все бои.",
+    "I was talking about hunting, not every fight."
+  ],
+  "chat.script.rivalry.0.2": [
+    "Тогда не хвастайся так громко.",
+    "Then don't brag so loudly."
+  ],
+  "chat.script.rivalry.0.3": [
+    "Просто доволен результатом.",
+    "I'm just happy with how it went."
+  ],
+  "chat.script.rivalry.0.4": [
+    "Посмотрим, как пойдут боссы.",
+    "Let's see how it handles bosses."
+  ],
+  "chat.script.rivalry.0.5": [
+    "Договорились, сравним подходы.",
+    "Deal. We'll compare approaches."
+  ],
+  "chat.script.rivalry.1.0": [
+    "Слишком много внимания рейтингу.",
+    "People care too much about ratings."
+  ],
+  "chat.script.rivalry.1.1": [
+    "Что плохого в желании стать сильнее?",
+    "What's wrong with wanting to get stronger?"
+  ],
+  "chat.script.rivalry.1.2": [
+    "Ради цифр забываешь удовольствие.",
+    "Chasing numbers can spoil the fun."
+  ],
+  "chat.script.rivalry.1.3": [
+    "Мне соревнование и нравится.",
+    "I enjoy the competition."
+  ],
+  "chat.script.rivalry.1.4": [
+    "У каждого свои цели.",
+    "Everyone has their own goals."
+  ],
+  "chat.script.rivalry.1.5": [
+    "Вот и не мешаем друг другу.",
+    "Then let's stay out of each other's way."
+  ],
+  "chat.script.rivalry.2.0": [
+    "Заточка без резерва — плохая идея.",
+    "Enchanting without a reserve is a bad idea."
+  ],
+  "chat.script.rivalry.2.1": [
+    "Без риска не будет быстрого роста.",
+    "You have to take risks to improve quickly."
+  ],
+  "chat.script.rivalry.2.2": [
+    "А если ресурсы кончатся?",
+    "What if you run out of resources?"
+  ],
+  "chat.script.rivalry.2.3": [
+    "Вернусь к охоте, ничего нового.",
+    "I'll go back to hunting, same as always."
+  ],
+  "chat.script.rivalry.2.4": [
+    "Я улучшаюсь постепенно.",
+    "I upgrade gradually."
+  ],
+  "chat.script.rivalry.2.5": [
+    "Проверим, чей подход удобнее.",
+    "Let's see whose approach works better."
+  ],
+  "chat.script.rivalry.3.0": [
+    "Тактика на боссе слишком осторожная.",
+    "You're playing that boss too cautiously."
+  ],
+  "chat.script.rivalry.3.1": [
+    "Зато не трачу все зелья за попытку.",
+    "At least I don't use every potion in one attempt."
+  ],
+  "chat.script.rivalry.3.2": [
+    "Так долго стоять на месте.",
+    "You'll be stuck there for ages."
+  ],
+  "chat.script.rivalry.3.3": [
+    "Спешка не гарантирует победу.",
+    "Rushing won't guarantee a win."
+  ],
+  "chat.script.rivalry.3.4": [
+    "Оба подхода имеют смысл.",
+    "Both approaches can work."
+  ],
+  "chat.script.rivalry.3.5": [
+    "Наконец разумная мысль.",
+    "Finally, something we agree on."
+  ],
+  "chat.script.rivalry.4.0": [
+    "Зачем собирать слабые карты?",
+    "Why collect weak cards?"
+  ],
+  "chat.script.rivalry.4.1": [
+    "Не всё сводится к урону.",
+    "There's more to the game than damage."
+  ],
+  "chat.script.rivalry.4.2": [
+    "Ресурсы же ограничены.",
+    "Resources are limited, though."
+  ],
+  "chat.script.rivalry.4.3": [
+    "Собираю коллекцию постепенно.",
+    "I build my collection gradually."
+  ],
+  "chat.script.rivalry.4.4": [
+    "Только не называй это лучшим билдом.",
+    "Just don't call it the best build."
+  ],
+  "chat.script.rivalry.4.5": [
+    "Мне просто нравится коллекция.",
+    "I just like collecting."
+  ],
+  "chat.script.rivalry.5.0": [
+    "Опять спор магов и воинов.",
+    "Mages and warriors are at it again."
+  ],
+  "chat.script.rivalry.5.1": [
+    "Некоторые считают свой класс единственным нормальным.",
+    "Some people think only their class is worth playing."
+  ],
+  "chat.script.rivalry.5.2": [
+    "У профессий разные задачи.",
+    "Professions do different things."
+  ],
+  "chat.script.rivalry.5.3": [
+    "Сравнивать их без условий бессмысленно.",
+    "Comparing them without context is pointless."
+  ],
+  "chat.script.rivalry.5.4": [
+    "Закончим спор и вернёмся к игре.",
+    "Let's drop the argument and get back to playing."
+  ],
+  "chat.script.rivalry.5.5": [
+    "Увидимся на охоте.",
+    "See you on the hunt."
+  ],
+  "chat.script.extra.0.0": [
+    "Вчера обещал лечь пораньше. Опять зашёл.",
+    "I said I'd go to bed early yesterday. Here I am again."
+  ],
+  "chat.script.extra.0.1": [
+    "Знакомая болезнь: ещё один бой.",
+    "Classic case of one more battle."
+  ],
+  "chat.script.extra.0.2": [
+    "У меня этот бой длится до полуночи.",
+    "My one battle lasts until midnight."
+  ],
+  "chat.script.extra.0.3": [
+    "А потом ещё разобрать сумку.",
+    "And then there's a bag to sort."
+  ],
+  "chat.script.extra.0.4": [
+    "И проверить аукцион на всякий случай.",
+    "And an auction to check just in case."
+  ],
+  "chat.script.extra.0.5": [
+    "Главный босс игры — кнопка выхода.",
+    "The real final boss is the quit button."
+  ],
+  "chat.script.extra.1.0": [
+    "Кто придумал правило не есть над клавиатурой?",
+    "Who made the rule about not eating over your keyboard?"
+  ],
+  "chat.script.extra.1.1": [
+    "Тот, кто никогда не фармил вечером.",
+    "Someone who's never farmed in the evening."
+  ],
+  "chat.script.extra.1.2": [
+    "Я вчера уронил печенье во время боя.",
+    "I dropped a cookie mid-fight yesterday."
+  ],
+  "chat.script.extra.1.3": [
+    "Считай, новый расходник на удачу.",
+    "Consider it a new luck consumable."
+  ],
+  "chat.script.extra.1.4": [
+    "Не помогло. Зато вкусно.",
+    "Didn't help. Tasted good, though."
+  ],
+  "chat.script.extra.1.5": [
+    "Легендарный бафф печеньки!",
+    "Legendary Cookie Buff!"
+  ],
+  "chat.script.extra.2.0": [
+    "Сегодня у меня план: десять боёв и домой.",
+    "Today's plan: ten fights and home."
+  ],
+  "chat.script.extra.2.1": [
+    "Сколько уже?",
+    "How many so far?"
+  ],
+  "chat.script.extra.2.2": [
+    "Сорок два.",
+    "Forty-two."
+  ],
+  "chat.script.extra.2.3": [
+    "План успешно перевыполнен.",
+    "You exceeded the target."
+  ],
+  "chat.script.extra.2.4": [
+    "А нужная вещь всё ещё не выпала.",
+    "The item I need still hasn't dropped."
+  ],
+  "chat.script.extra.2.5": [
+    "Классика. Удачи на сорок третьем!",
+    "Classic. Good luck on forty-three!"
+  ],
+  "chat.script.extra.3.0": [
+    "Нашёл идеальное место для фарма.",
+    "I found the perfect farming spot."
+  ],
+  "chat.script.extra.3.1": [
+    "И где же?",
+    "Where?"
+  ],
+  "chat.script.extra.3.2": [
+    "Если скажу, оно перестанет быть идеальным.",
+    "If I tell you, it won't be perfect anymore."
+  ],
+  "chat.script.extra.3.3": [
+    "Так здесь же никто не отберёт твоих монстров.",
+    "Nobody here can steal your mobs."
+  ],
+  "chat.script.extra.3.4": [
+    "Привычка со старых игр осталась.",
+    "Old habits from other games."
+  ],
+  "chat.script.extra.3.5": [
+    "Вот это я понимаю, ветеран.",
+    "Spoken like a veteran."
+  ],
+  "chat.script.extra.4.0": [
+    "Пошёл к боссу с видом победителя.",
+    "I went to the boss looking like a winner."
+  ],
+  "chat.script.extra.4.1": [
+    "И как победитель?",
+    "And how did that go?"
+  ],
+  "chat.script.extra.4.2": [
+    "Вернулся с видом опытного пациента.",
+    "I came back looking like a very experienced patient."
+  ],
+  "chat.script.extra.4.3": [
+    "Пора менять тактику?",
+    "Time to change tactics?"
+  ],
+  "chat.script.extra.4.4": [
+    "Пора перестать считать зелья лишним грузом.",
+    "Time to stop treating potions as dead weight."
+  ],
+  "chat.script.extra.4.5": [
+    "Главное, что урок бесплатный для остальных.",
+    "At least the lesson is free for the rest of us."
+  ],
+  "chat.script.extra.5.0": [
+    "У меня новый ритуал перед подземельем.",
+    "I've got a new pre-dungeon ritual."
+  ],
+  "chat.script.extra.5.1": [
+    "Только не говори, что снова считаешь до десяти.",
+    "Don't tell me you're counting to ten again."
+  ],
+  "chat.script.extra.5.2": [
+    "Проверяю навыки, питомца и экипировку.",
+    "I check my skills, pet and gear."
+  ],
+  "chat.script.extra.5.3": [
+    "Это не ритуал, а здравый смысл.",
+    "That's common sense, not a ritual."
+  ],
+  "chat.script.extra.5.4": [
+    "Вот именно. Не так страшно звучит.",
+    "Exactly. It sounds less scary that way."
+  ],
+  "chat.script.extra.5.5": [
+    "Удачного захода, профессор!",
+    "Good luck on the run, professor!"
+  ],
+  "chat.script.extra.6.0": [
+    "На аукционе я сегодня был очень дисциплинирован.",
+    "I was very disciplined at the auction today."
+  ],
+  "chat.script.extra.6.1": [
+    "Ничего не купил?",
+    "You bought nothing?"
+  ],
+  "chat.script.extra.6.2": [
+    "Купил то, что не планировал, но со скидкой.",
+    "I bought something I hadn't planned on, at a discount."
+  ],
+  "chat.script.extra.6.3": [
+    "Это называется экономия наоборот.",
+    "That's saving money in reverse."
+  ],
+  "chat.script.extra.6.4": [
+    "Зато красиво выглядит в сумке.",
+    "It looks nice in my bag, though."
+  ],
+  "chat.script.extra.6.5": [
+    "Сумка — лучший музей ненужных покупок.",
+    "Your bag is a museum of unnecessary purchases."
+  ],
+  "chat.script.extra.7.0": [
+    "Поставил предмет на продажу и уже проверил три раза.",
+    "I listed an item and I've already checked three times."
+  ],
+  "chat.script.extra.7.1": [
+    "Сколько прошло времени?",
+    "How long has it been?"
+  ],
+  "chat.script.extra.7.2": [
+    "Две минуты.",
+    "Two minutes."
+  ],
+  "chat.script.extra.7.3": [
+    "У торговцев нервы крепче, чем у танков.",
+    "Traders have stronger nerves than tanks."
+  ],
+  "chat.script.extra.7.4": [
+    "Мне кажется, я выбрал не ту профессию.",
+    "I might've picked the wrong profession."
+  ],
+  "chat.script.extra.7.5": [
+    "Пойди поохоться, пока ждёшь.",
+    "Go hunting while you wait."
+  ],
+  "chat.script.extra.8.0": [
+    "Решил наконец прочитать описания навыков.",
+    "I finally decided to read the skill descriptions."
+  ],
+  "chat.script.extra.8.1": [
+    "И какие новости?",
+    "And what did you learn?"
+  ],
+  "chat.script.extra.8.2": [
+    "Оказывается, половину времени я делал всё наоборот.",
+    "Turns out I was doing it backwards half the time."
+  ],
+  "chat.script.extra.8.3": [
+    "Зато теперь есть простор для развития.",
+    "Plenty of room for improvement, then."
+  ],
+  "chat.script.extra.8.4": [
+    "Буду называть это экспериментальной сборкой.",
+    "I'll call it an experimental build."
+  ],
+  "chat.script.extra.8.5": [
+    "Экспериментальная — звучит солидно.",
+    "Experimental. That sounds impressive."
+  ],
+  "chat.script.extra.9.0": [
+    "У меня великолепная сборка на бумаге.",
+    "My build looks magnificent on paper."
+  ],
+  "chat.script.extra.9.1": [
+    "А в бою?",
+    "And in combat?"
+  ],
+  "chat.script.extra.9.2": [
+    "На бумаге босс не сопротивлялся.",
+    "On paper the boss didn't fight back."
+  ],
+  "chat.script.extra.9.3": [
+    "Может, добавить выживаемости?",
+    "Maybe build in some more survivability?"
+  ],
+  "chat.script.extra.9.4": [
+    "Попробую, цифры и правда не всё решают.",
+    "I'll try. The numbers really aren't everything."
+  ],
+  "chat.script.extra.9.5": [
+    "Потом расскажи, как получилось.",
+    "Let me know how it goes."
+  ],
+  "chat.script.extra.10.0": [
+    "Кажется, питомец сегодня работает лучше меня.",
+    "I think my pet is doing a better job than me today."
+  ],
+  "chat.script.extra.10.1": [
+    "Он хотя бы не жалуется на добычу.",
+    "At least it doesn't complain about the drops."
+  ],
+  "chat.script.extra.10.2": [
+    "Я бы тоже не жаловался, если бы меня носили в коллекции.",
+    "I wouldn't complain either if I got carried around in a collection."
+  ],
+  "chat.script.extra.10.3": [
+    "Зато ему приходится идти с тобой к боссам.",
+    "It still has to face bosses with you."
+  ],
+  "chat.script.extra.10.4": [
+    "Тогда мы оба герои.",
+    "Then we're both heroes."
+  ],
+  "chat.script.extra.10.5": [
+    "Обнимите питомца, он заслужил.",
+    "Give your pet a hug. It's earned it."
+  ],
+  "chat.script.extra.11.0": [
+    "Смотрю на коллекцию и опять хочу нового питомца.",
+    "I looked at my collection and now I want another pet."
+  ],
+  "chat.script.extra.11.1": [
+    "У тебя же есть хороший напарник.",
+    "You've already got a good companion."
+  ],
+  "chat.script.extra.11.2": [
+    "Есть. Но этот такой красивый.",
+    "I do. This one's just so pretty."
+  ],
+  "chat.script.extra.11.3": [
+    "Коллекционер — состояние души.",
+    "Collecting is a state of mind."
+  ],
+  "chat.script.extra.11.4": [
+    "Мой кошелёк с тобой не согласен.",
+    "My wallet disagrees."
+  ],
+  "chat.script.extra.11.5": [
+    "Пусть пока отдохнёт.",
+    "Give it a rest for a while."
+  ],
+  "chat.script.extra.12.0": [
+    "Зашёл просто почитать чат.",
+    "I only came in to read chat."
+  ],
+  "chat.script.extra.12.1": [
+    "Лучший способ потратить пять минут.",
+    "The best way to spend five minutes."
+  ],
+  "chat.script.extra.12.2": [
+    "Прошло уже полчаса.",
+    "It's been half an hour already."
+  ],
+  "chat.script.extra.12.3": [
+    "Время здесь измеряется заходами, а не минутами.",
+    "Time here is measured in sessions."
+  ],
+  "chat.script.extra.12.4": [
+    "Тогда я официально на отдыхе.",
+    "Then I'm officially on a break."
+  ],
+  "chat.script.extra.12.5": [
+    "Добро пожаловать в клуб ленивых героев.",
+    "Welcome to the Lazy Heroes Club."
+  ],
+  "chat.script.extra.13.0": [
+    "Сегодня ни одного серьёзного дела.",
+    "I haven't done a single serious thing today."
+  ],
+  "chat.script.extra.13.1": [
+    "Иногда это тоже достижение.",
+    "Sometimes that's an achievement too."
+  ],
+  "chat.script.extra.13.2": [
+    "Даже сумку не разобрал.",
+    "I didn't even sort my bag."
+  ],
+  "chat.script.extra.13.3": [
+    "Вот она, настоящая свобода.",
+    "Now that's freedom."
+  ],
+  "chat.script.extra.13.4": [
+    "Завтра буду жалеть.",
+    "I'll regret it tomorrow."
+  ],
+  "chat.script.extra.13.5": [
+    "Завтрашний ты как-нибудь справится.",
+    "Tomorrow-you will manage."
+  ],
+  "chat.script.extra.14.0": [
+    "Можно вопрос, который наверняка все уже задавали?",
+    "Can I ask something everyone's probably asked already?"
+  ],
+  "chat.script.extra.14.1": [
+    "Конечно. Все когда-то начинали.",
+    "Of course. We were all new once."
+  ],
+  "chat.script.extra.14.2": [
+    "Что важнее: редкость предмета или характеристики?",
+    "Which matters more, item rarity or stats?"
+  ],
+  "chat.script.extra.14.3": [
+    "Смотри, что именно нужно твоей сборке.",
+    "Look at what your build actually needs."
+  ],
+  "chat.script.extra.14.4": [
+    "А я привык выбирать по красивой рамке.",
+    "I always pick the prettier border."
+  ],
+  "chat.script.extra.14.5": [
+    "Красота хороша, но сравнение всё-таки полезнее.",
+    "Pretty is nice, but the comparison will help more."
+  ],
+  "chat.script.extra.15.0": [
+    "Я постоянно забываю, зачем пришёл в город.",
+    "I keep forgetting why I went to town."
+  ],
+  "chat.script.extra.15.1": [
+    "Запиши себе цель перед выходом с охоты.",
+    "Write down a goal before you leave the hunt."
+  ],
+  "chat.script.extra.15.2": [
+    "Открываю лавку и забываю даже запись.",
+    "I open the shop and forget I wrote it down."
+  ],
+  "chat.script.extra.15.3": [
+    "Тогда сначала экипировка, потом остальные дела.",
+    "Try gear first and everything else after."
+  ],
+  "chat.script.extra.15.4": [
+    "Хороший совет. Начну с малого.",
+    "Good advice. I'll start small."
+  ],
+  "chat.script.extra.15.5": [
+    "Не стесняйся спрашивать, если запутаешься.",
+    "Ask if you get lost."
+  ],
+  "chat.script.extra.16.0": [
+    "Сегодня я намерен доказать, что мой билд лучший.",
+    "Today I intend to prove my build is the best."
+  ],
+  "chat.script.extra.16.1": [
+    "Ты вчера доказывал то же самое.",
+    "You tried proving that yesterday."
+  ],
+  "chat.script.extra.16.2": [
+    "Вчера был предварительный эксперимент.",
+    "Yesterday was a preliminary experiment."
+  ],
+  "chat.script.extra.16.3": [
+    "А позавчера?",
+    "And the day before?"
+  ],
+  "chat.script.extra.16.4": [
+    "Разведка боем. Не мешай научному процессу.",
+    "Reconnaissance. Don't interfere with science."
+  ],
+  "chat.script.extra.16.5": [
+    "Ладно, жду научный отчёт с арены.",
+    "All right, I expect a scientific report from the arena."
+  ],
+  "chat.script.extra.17.0": [
+    "У кого самый красивый питомец?",
+    "Who has the prettiest pet?"
+  ],
+  "chat.script.extra.17.1": [
+    "Красота не выигрывает бои.",
+    "Beauty doesn't win battles."
+  ],
+  "chat.script.extra.17.2": [
+    "Но выигрывает конкурс моего сердца.",
+    "It wins first place in my heart."
+  ],
+  "chat.script.extra.17.3": [
+    "У тебя все конкурсы ты же и судишь.",
+    "You judge all your own competitions."
+  ],
+  "chat.script.extra.17.4": [
+    "Зато судья принципиальный.",
+    "I'm a judge with principles."
+  ],
+  "chat.script.extra.17.5": [
+    "И совершенно беспристрастный, конечно.",
+    "And completely impartial, of course."
+  ],
+  "chat.script.casual.0.0": [
+    "ку народ, я на пять минут",
+    "hey folks, I'm on for five minutes"
+  ],
+  "chat.script.casual.0.1": [
+    "ага, это ты вчера тоже говорил",
+    "yeah, you said that yesterday"
+  ],
+  "chat.script.casual.0.2": [
+    "вчера были другие пять минут",
+    "those were different five minutes"
+  ],
+  "chat.script.casual.0.3": [
+    "ахах",
+    "haha"
+  ],
+  "chat.script.casual.0.4": [
+    "сегодня хотя бы чай успел сделать",
+    "at least I made tea this time"
+  ],
+  "chat.script.casual.0.5": [
+    "ну всё, вечер удался",
+    "well, evening's a success"
+  ],
+  "chat.script.casual.1.0": [
+    "у кого ещё ник с древних времён?",
+    "anyone else using an ancient username?"
+  ],
+  "chat.script.casual.1.1": [
+    "мой пережил три игры и два компьютера",
+    "mine's survived three games and two computers"
+  ],
+  "chat.script.casual.1.2": [
+    "а я просто первое попавшееся слово взял",
+    "I just picked the first word I saw"
+  ],
+  "chat.script.casual.1.3": [
+    "и теперь оно на всю жизнь",
+    "and now you're stuck with it forever"
+  ],
+  "chat.script.casual.1.4": [
+    "да уж, поздно менять привычки",
+    "yeah, too late to change habits"
+  ],
+  "chat.script.casual.1.5": [
+    "зато узнаваемо :)",
+    "at least we recognize you :)"
+  ],
+  "chat.script.casual.2.0": [
+    "мобы сегодня сговорились чтоли",
+    "did the mobs get together and plan this today"
+  ],
+  "chat.script.casual.2.1": [
+    "что такое",
+    "what happened"
+  ],
+  "chat.script.casual.2.2": [
+    "нужная шмотка не падает, остальное девать некуда",
+    "my item won't drop and I've got nowhere to put the rest"
+  ],
+  "chat.script.casual.2.3": [
+    "типичный фарм",
+    "classic farming"
+  ],
+  "chat.script.casual.2.4": [
+    "пойду чай наливать",
+    "gonna get some tea"
+  ],
+  "chat.script.casual.2.5": [
+    "вот чай точно дропнется",
+    "at least the tea is a guaranteed drop"
+  ],
+  "chat.script.casual.3.0": [
+    "всё, последний моб",
+    "okay, last mob"
+  ],
+  "chat.script.casual.3.1": [
+    "не верю",
+    "don't believe you"
+  ],
+  "chat.script.casual.3.2": [
+    "ну ладно ещё один",
+    "fine, one more"
+  ],
+  "chat.script.casual.3.3": [
+    "вот теперь похоже на правду",
+    "now that sounds right"
+  ],
+  "chat.script.casual.3.4": [
+    "я вообще сюда зашёл чат почитать",
+    "I only logged in to read chat"
+  ],
+  "chat.script.casual.3.5": [
+    "мы все так начинали",
+    "we all started that way"
+  ],
+  "chat.script.casual.4.0": [
+    "боссу походу надоело меня видеть",
+    "I think the boss is sick of seeing me"
+  ],
+  "chat.script.casual.4.1": [
+    "опять к нему пошёл?",
+    "you went back again?"
+  ],
+  "chat.script.casual.4.2": [
+    "угу, третий заход",
+    "yup, third run"
+  ],
+  "chat.script.casual.4.3": [
+    "может он тебе уже скидку даст",
+    "maybe he'll give you a discount"
+  ],
+  "chat.script.casual.4.4": [
+    "на ремонт бы скидку",
+    "could use one on repairs"
+  ],
+  "chat.script.casual.4.5": [
+    "вот это реально нужная механика xD",
+    "now that's a feature we need xD"
+  ],
+  "chat.script.casual.5.0": [
+    "урон важнее всего, остальное лишнее",
+    "damage is all that matters"
+  ],
+  "chat.script.casual.5.1": [
+    "пока не упадёшь от первой тычки",
+    "until the first hit drops you"
+  ],
+  "chat.script.casual.5.2": [
+    "если быстро убить, не упадёшь",
+    "kill fast enough and it won't"
+  ],
+  "chat.script.casual.5.3": [
+    "ну да, расскажи это боссу",
+    "yeah, tell the boss that"
+  ],
+  "chat.script.casual.5.4": [
+    "ладно, защиту тоже посмотрю",
+    "fine, I'll check my defense too"
+  ],
+  "chat.script.casual.5.5": [
+    "во, уже ближе к истине",
+    "now you're getting somewhere"
+  ],
+  "chat.script.casual.6.0": [
+    "я богатый",
+    "I'm rich"
+  ],
+  "chat.script.casual.6.1": [
+    "сколько золота?",
+    "how much gold?"
+  ],
+  "chat.script.casual.6.2": [
+    "не спрашивай",
+    "don't ask"
+  ],
+  "chat.script.casual.6.3": [
+    "а в чём богатство тогда",
+    "what are you rich in then"
+  ],
+  "chat.script.casual.6.4": [
+    "в сумке 20 ненужных шмоток",
+    "20 useless items in my bag"
+  ],
+  "chat.script.casual.6.5": [
+    "тоже своего рода инвестиции",
+    "an investment of sorts"
+  ],
+  "chat.script.casual.7.0": [
+    "вечно на ауке хотят продать как будто это артефакт века",
+    "everyone on the auction lists things like they're relics of the century"
+  ],
+  "chat.script.casual.7.1": [
+    "ну выставь дешевле сам",
+    "then put yours up cheaper"
+  ],
+  "chat.script.casual.7.2": [
+    "я про цены говорю, не про свой лот",
+    "I'm talking about prices, not my listing"
+  ],
+  "chat.script.casual.7.3": [
+    "удобная позиция конечно",
+    "convenient, isn't it"
+  ],
+  "chat.script.casual.7.4": [
+    "ладно, убедил, посмотрю рынок",
+    "alright, you got me, I'll check prices"
+  ],
+  "chat.script.casual.7.5": [
+    "вот и договорились",
+    "there we go"
+  ],
+  "chat.script.casual.8.0": [
+    "поменял билд и теперь ничего не понимаю",
+    "changed my build and now nothing makes sense"
+  ],
+  "chat.script.casual.8.1": [
+    "зато новый опыт",
+    "think of it as learning"
+  ],
+  "chat.script.casual.8.2": [
+    "да я старый опыт только освоил",
+    "I only just learned the old one"
+  ],
+  "chat.script.casual.8.3": [
+    "классика респека",
+    "classic respec"
+  ],
+  "chat.script.casual.8.4": [
+    "пойду на слабых мобах проверю",
+    "gonna test on weak mobs"
+  ],
+  "chat.script.casual.8.5": [
+    "норм, отпишись потом",
+    "sounds good, report back"
+  ],
+  "chat.script.casual.9.0": [
+    "маги топ, даже спорить не буду",
+    "mages are top, end of discussion"
+  ],
+  "chat.script.casual.9.1": [
+    "а я на танке и мне норм",
+    "I play a tank and I'm doing fine"
+  ],
+  "chat.script.casual.9.2": [
+    "пока мобы маленькие",
+    "sure, while the mobs are small"
+  ],
+  "chat.script.casual.9.3": [
+    "зато я живой стою",
+    "yeah, and I'm still standing"
+  ],
+  "chat.script.casual.9.4": [
+    "ну ок, каждому своё",
+    "ok, to each their own"
+  ],
+  "chat.script.casual.9.5": [
+    "вот и славно, без войны классов",
+    "good, no class war today"
+  ],
+  "chat.script.casual.10.0": [
+    "пет красивый, а толку пока мало",
+    "cute pet, doesn't do much yet"
+  ],
+  "chat.script.casual.10.1": [
+    "зато красивый :)",
+    "but it's cute :)"
+  ],
+  "chat.script.casual.10.2": [
+    "вот из-за таких аргументов я коллекцию и собираю",
+    "that's exactly how I ended up collecting pets"
+  ],
+  "chat.script.casual.10.3": [
+    "знакомо, сам такой",
+    "same here"
+  ],
+  "chat.script.casual.10.4": [
+    "у меня полсумки под хотелки",
+    "half my bag is stuff I just wanted"
+  ],
+  "chat.script.casual.10.5": [
+    "коллекционеры поймут",
+    "collectors understand"
+  ],
+  "chat.script.casual.11.0": [
+    "кто придумал такие милые иконки петов",
+    "who made these pet icons so cute"
+  ],
+  "chat.script.casual.11.1": [
+    "ты опять залипаешь на коллекцию?",
+    "staring at the collection again?"
+  ],
+  "chat.script.casual.11.2": [
+    "да там рысь такая",
+    "yeah, that lynx though"
+  ],
+  "chat.script.casual.11.3": [
+    "ну всё, пропал человек",
+    "well, we've lost them"
+  ],
+  "chat.script.casual.11.4": [
+    "не мешайте, важное дело",
+    "don't interrupt, this is important"
+  ],
+  "chat.script.casual.11.5": [
+    "ладно ладно, любуйся",
+    "alright, enjoy"
+  ],
+  "chat.script.casual.12.0": [
+    "афк за чаем",
+    "afk getting tea"
+  ],
+  "chat.script.casual.12.1": [
+    "принеси и мне",
+    "bring me some too"
+  ],
+  "chat.script.casual.12.2": [
+    "виртуально держи кружку",
+    "here's a virtual mug"
+  ],
+  "chat.script.casual.12.3": [
+    "спс, наконец-то полезный дроп",
+    "thx, finally a useful drop"
+  ],
+  "chat.script.casual.12.4": [
+    "ещё печеньку бы",
+    "could use a cookie too"
+  ],
+  "chat.script.casual.12.5": [
+    "это уже премиальный набор",
+    "that's the premium bundle"
+  ],
+  "chat.script.casual.13.0": [
+    "чёт сегодня просто в городе сижу",
+    "just hanging out in town today"
+  ],
+  "chat.script.casual.13.1": [
+    "я тоже, музыка играет, чат читаю",
+    "same, music on and reading chat"
+  ],
+  "chat.script.casual.13.2": [
+    "и ни одного моба?",
+    "not a single mob?"
+  ],
+  "chat.script.casual.13.3": [
+    "пока нет",
+    "not yet"
+  ],
+  "chat.script.casual.13.4": [
+    "вот он настоящий эндгейм",
+    "now this is endgame"
+  ],
+  "chat.script.casual.13.5": [
+    "главное чтоб нравилось",
+    "as long as you're having fun"
+  ],
+  "chat.script.casual.14.0": [
+    "народ, я походу не туда очки вкинул",
+    "guys I think I spent my points wrong"
+  ],
+  "chat.script.casual.14.1": [
+    "а что хотел получить?",
+    "what were you trying to get?"
+  ],
+  "chat.script.casual.14.2": [
+    "урон, а теперь пытаюсь понять цифры",
+    "damage, now I'm trying to make sense of the numbers"
+  ],
+  "chat.script.casual.14.3": [
+    "смотри описание навыка, там понятнее",
+    "read the skill description, it's clearer"
+  ],
+  "chat.script.casual.14.4": [
+    "блин, точно, спасибо",
+    "oh, right, thanks"
+  ],
+  "chat.script.casual.14.5": [
+    "бывает, не переживай",
+    "happens, don't worry"
+  ],
+  "chat.script.casual.15.0": [
+    "почему я вечно открываю инвентарь не вовремя",
+    "why do I always open my bag at the wrong time"
+  ],
+  "chat.script.casual.15.1": [
+    "рефлекс проверять дроп",
+    "loot-checking reflex"
+  ],
+  "chat.script.casual.15.2": [
+    "вот да, ещё до конца боя",
+    "yeah, before the fight's even done"
+  ],
+  "chat.script.casual.15.3": [
+    "сначала выживи, потом любуйся",
+    "survive first, admire later"
+  ],
+  "chat.script.casual.15.4": [
+    "звучит разумно, но сложно",
+    "good advice, hard to follow"
+  ],
+  "chat.script.casual.15.5": [
+    "ахах, держись",
+    "haha hang in there"
+  ],
+  "chat.script.casual.16.0": [
+    "ну кто тут чемпион арены",
+    "so who's the arena champ here"
+  ],
+  "chat.script.casual.16.1": [
+    "смотря какой день",
+    "depends on the day"
+  ],
+  "chat.script.casual.16.2": [
+    "сегодня мой день",
+    "today's my day"
+  ],
+  "chat.script.casual.16.3": [
+    "сначала сыграй, потом объявляй",
+    "play first, announce it after"
+  ],
+  "chat.script.casual.16.4": [
+    "ок, без громких обещаний",
+    "ok, no big promises"
+  ],
+  "chat.script.casual.16.5": [
+    "вот это правильный настрой",
+    "that's a better attitude"
+  ],
+  "chat.script.casual.17.0": [
+    "опять спорите чей билд имба",
+    "arguing about whose build is OP again?"
+  ],
+  "chat.script.casual.17.1": [
+    "а что ещё делать в чате",
+    "what else is chat for"
+  ],
+  "chat.script.casual.17.2": [
+    "сравнить реальные бои например",
+    "compare actual battles maybe"
+  ],
+  "chat.script.casual.17.3": [
+    "так неинтересно, там цифры",
+    "no fun, too many numbers"
+  ],
+  "chat.script.casual.17.4": [
+    "ахах, ладно, проверим",
+    "haha fine, let's test"
+  ],
+  "chat.script.casual.17.5": [
+    "только без отмазок потом",
+    "no excuses after"
+  ],
+  "chat.notice.0.0": [
+    "Всем удачной охоты. Заглянул проверить, как поживает мировой канал.",
+    "Happy hunting, everyone. I stopped by to see how world chat is doing."
+  ],
+  "chat.notice.0.1": [
+    "Вижу, здесь сегодня оживлённо. Хороших приключений!",
+    "It's lively here today. Enjoy your adventures!"
+  ],
+  "chat.notice.0.2": [
+    "Напоминаю: экспорт сохранения пригодится перед обновлением игры.",
+    "Remember to export your save before updating the game."
+  ],
+  "chat.notice.0.3": [
+    "У каждого героя свой путь. Универсального лучшего билда нет.",
+    "Each hero has a different path. No build works best for everyone."
+  ],
+  "chat.notice.0.4": [
+    "Рад видеть знакомые ники. Удачи всем, кто сегодня на охоте.",
+    "Good to see some familiar names. Good luck on the hunt today."
+  ],
+  "chat.notice.0.5": [
+    "Иногда приятно просто почитать чат между боями.",
+    "It's nice to read chat between battles sometimes."
+  ],
+  "chat.notice.1.0": [
+    "На заметку охотникам: проверяйте настройки остановки автоохоты, особенно при заполненной сумке.",
+    "A tip for hunters: check your auto-hunt stop settings, especially when your bag is full."
+  ],
+  "chat.notice.1.1": [
+    "Судя по разговору, сегодня многие фармят. Не забывайте сравнивать затраты зелий и добычу.",
+    "Sounds like a lot of you are farming today. Compare your potion costs with your loot."
+  ],
+  "chat.notice.1.2": [
+    "Если враг слишком тяжёлый, лучше вернуться к нему после улучшения снаряжения.",
+    "If an enemy is too tough, try again after improving your gear."
+  ],
+  "chat.notice.2.0": [
+    "Раз уж речь о подземельях: перед заходом проверьте уровень, ключи и запас зелий.",
+    "Since we're talking dungeons, check your level, keys and potions before entering."
+  ],
+  "chat.notice.2.1": [
+    "Вижу, обсуждаете боссов. Иногда полезнее сменить тактику, чем повторять тот же бой.",
+    "I see you're discussing bosses. Sometimes changing tactics helps more than repeating the fight."
+  ],
+  "chat.notice.2.2": [
+    "Удачи тем, кто сейчас проходит подземелья. Не спешите расходовать все ресурсы сразу.",
+    "Good luck in the dungeons. Pace yourself when using your resources."
+  ],
+  "chat.notice.3.0": [
+    "Кстати, на аукционе стоит сравнивать цены перед покупкой.",
+    "Remember to compare auction prices before you buy."
+  ],
+  "chat.notice.3.1": [
+    "Хорошая сделка не обязательно самая дорогая. Оставляйте золото на улучшения.",
+    "You can get a good deal without buying the most expensive item. Keep some gold for upgrades."
+  ],
+  "chat.notice.3.2": [
+    "Вижу, торговцы уже обсуждают цены. Удачной торговли всем!",
+    "I see traders are already discussing prices. Happy trading!"
+  ],
+  "chat.notice.4.0": [
+    "Напомню про экипировку: высокая редкость сама по себе не гарантирует лучший предмет.",
+    "A gear reminder: a higher rarity doesn't always make an item better."
+  ],
+  "chat.notice.4.1": [
+    "Перед заточкой проверьте шанс успеха и последствия неудачи в кузнице.",
+    "Before enchanting, check the success chance and failure consequences at the forge."
+  ],
+  "chat.notice.4.2": [
+    "Обсуждение сборок полезное. Сравнивайте характеристики и результат в бою.",
+    "Build discussions are useful. Compare stats and actual battle results."
+  ],
+  "chat.notice.5.0": [
+    "Раз уж речь о питомцах: учитывайте не только редкость, но и роль, навыки и развитие.",
+    "For pets, consider rarity alongside role, skills and development."
+  ],
+  "chat.notice.5.1": [
+    "При приручении неудачная попытка — нормальная часть игры. Не теряйте терпения.",
+    "A failed taming attempt is part of the game. Keep at it."
+  ],
+  "chat.notice.5.2": [
+    "Хорошо, что делитесь опытом развития питомцев. У разных сборок разные потребности.",
+    "Good to see you sharing pet training tips. Different builds have different needs."
+  ],
+  "chat.notice.6.0": [
+    "Интересный спор. Давайте обсуждать сборки без перехода на личности.",
+    "Interesting debate. Keep the discussion about builds and leave personal remarks out."
+  ],
+  "chat.notice.6.1": [
+    "Соперничество делает мир интереснее. Уважайте друг друга после боя.",
+    "Rivalry makes the world more interesting. Treat each other with respect after battle."
+  ],
+  "chat.notice.6.2": [
+    "В арене есть и победы, и поражения. Не судите о сборке по одному поединку.",
+    "Everyone wins and loses in the arena. Give a build more than one duel before judging it."
+  ],
+  "chat.notice.7.0": [
+    "Приятно видеть, как герои отдыхают между приключениями.",
+    "It's nice to see heroes resting between adventures."
+  ],
+  "chat.notice.7.1": [
+    "Хорошей игры всем, кто сейчас просто общается.",
+    "Enjoy the game if you're here just to chat today."
+  ],
+  "chat.notice.8.0": [
+    "Для точных условий механик заглядывайте во встроенную игровую справку.",
+    "Check the in-game guide for the exact rules of each mechanic."
+  ],
+  "chat.notice.8.1": [
+    "Проверяйте описание навыков и предметов перед улучшением.",
+    "Read skill and item descriptions before upgrading."
+  ],
+  "chat.notice.9.0": [
+    "Привет всем, кто только что заглянул в мировой канал.",
+    "Hello to everyone who just joined world chat."
+  ],
+  "chat.notice.9.1": [
+    "Добро пожаловать тем, кто недавно начал приключение.",
+    "Welcome to everyone who's just started their adventure."
+  ],
+  "chat.notice.10.0": [
+    "Приятно видеть, как герои делятся успехами. Поздравляю!",
+    "It's good to see heroes sharing their successes. Congratulations!"
+  ],
+  "chat.notice.10.1": [
+    "Удачи всем, кто сегодня движется к своей следующей цели.",
+    "Good luck to everyone working toward their next goal."
+  ],
+  "chat.followup.0.0": [
+    "Приятно встретиться снова. Чем сегодня занимаешься?",
+    "Nice to see you again. What are you up to today?"
+  ],
+  "chat.followup.0.1": [
+    "Расскажи, как идут приключения.",
+    "How are your adventures going?"
+  ],
+  "chat.followup.0.2": [
+    "Хорошей игры!",
+    "Have fun!"
+  ],
+  "chat.followup.1.0": [
+    "Старайся выбирать врага, которого можешь победить без лишних затрат.",
+    "Pick an enemy you can beat without burning through supplies."
+  ],
+  "chat.followup.1.1": [
+    "Если бой слишком тяжёлый, попробуй улучшить экипировку.",
+    "If a fight's too tough, try improving your gear."
+  ],
+  "chat.followup.1.2": [
+    "А как у тебя с выживаемостью на охоте?",
+    "How well are you surviving your hunts?"
+  ],
+  "chat.followup.2.0": [
+    "Проверь запас зелий и подходящие навыки перед новым заходом.",
+    "Check your potions and skill setup before your next run."
+  ],
+  "chat.followup.2.1": [
+    "На боссе лучше не торопиться с расходом ресурсов.",
+    "Take your time when spending resources against a boss."
+  ],
+  "chat.followup.2.2": [
+    "У тебя уже получилось пройти это подземелье?",
+    "Have you cleared that dungeon yet?"
+  ],
+  "chat.followup.3.0": [
+    "Сравни предложения и оставь запас золота на улучшения.",
+    "Compare listings and keep some gold for upgrades."
+  ],
+  "chat.followup.3.1": [
+    "Не обязательно покупать всё сразу.",
+    "You don't have to buy everything at once."
+  ],
+  "chat.followup.3.2": [
+    "Ты сейчас больше покупаешь или продаёшь?",
+    "Are you mainly buying or selling right now?"
+  ],
+  "chat.followup.4.0": [
+    "Проверь, какие навыки полезны именно твоей профессии.",
+    "Check which skills help your profession most."
+  ],
+  "chat.followup.4.1": [
+    "Можно менять подход по одному навыку и сравнивать результат.",
+    "Change one skill at a time and compare the results."
+  ],
+  "chat.followup.4.2": [
+    "Что тебе сейчас важнее: урон или выживаемость?",
+    "Which do you need more right now, damage or survivability?"
+  ],
+  "chat.followup.5.0": [
+    "Сравни навыки, роль и характеристики питомца.",
+    "Compare the pet's skills, role and stats."
+  ],
+  "chat.followup.5.1": [
+    "Питомец может сильно помочь, если подходит твоей сборке.",
+    "A pet can help a lot if it suits your build."
+  ],
+  "chat.followup.5.2": [
+    "Кого ты сейчас развиваешь?",
+    "Which one are you raising now?"
+  ],
+  "chat.followup.6.0": [
+    "Иногда полезно просто отдохнуть.",
+    "A little rest can help."
+  ],
+  "chat.followup.6.1": [
+    "Играй в своём темпе.",
+    "Play at your own pace."
+  ],
+  "chat.followup.6.2": [
+    "Увидимся в мире!",
+    "See you in the world!"
+  ],
+  "chat.followup.7.0": [
+    "Посмотри игровую справку и сравни характеристики.",
+    "Check the guide and compare your stats."
+  ],
+  "chat.followup.7.1": [
+    "Расскажи, на каком этапе возникла проблема.",
+    "Where did you run into trouble?"
+  ],
+  "chat.followup.7.2": [
+    "Попробуем разобраться по шагам.",
+    "Let's work through it step by step."
+  ],
+  "chat.followup.8.0": [
+    "У каждого своя тактика. Давай сравним результаты.",
+    "Everyone has a different tactic. Let's compare results."
+  ],
+  "chat.followup.8.1": [
+    "Можно спорить о сборках без перехода на личности.",
+    "We can discuss builds without getting personal."
+  ],
+  "chat.followup.8.2": [
+    "На арене всё решает не только экипировка.",
+    "Gear is only part of winning in the arena."
+  ],
+  "chat.prefix.0": [
+    "Хм. ",
+    "Hmm. "
+  ],
+  "chat.prefix.1": [
+    "Слушай, ",
+    "Listen, "
+  ],
+  "chat.prefix.2": [
+    "Если сравнивать, ",
+    "For comparison, "
+  ],
+  "chat.prefix.3": [
+    "Кстати, ",
+    "By the way, "
+  ],
+  "chat.prefix.4": [
+    "По делу: ",
+    "Here's the point: "
+  ],
+  "chat.prefix.5": [
+    "Не спеша. ",
+    "Take your time. "
+  ],
+  "chat.prefix.6": [
+    "Ну вот. ",
+    "Well. "
+  ],
+  "chat.prefix.7": [
+    "По-моему, ",
+    "I think "
+  ],
+  "chat.prefix.8": [
+    "Помню наше приключение. ",
+    "I remember our adventure. "
+  ],
+  "chat.prefix.9": [
+    "После нашей истории снова встретились. ",
+    "Good to see you after our last adventure. "
+  ],
+  "chat.prefix.10": [
+    "Помню наш спор о разговоре в городе. ",
+    "I remember our debate about our chat in town. "
+  ],
+  "chat.prefix.11": [
+    "Мы уже спорили о разговоре в городе. ",
+    "We've debated our chat in town before. "
+  ],
+  "chat.prefix.12": [
+    "Помню наш разговор о разговоре в городе. ",
+    "I remember talking about our chat in town. "
+  ],
+  "chat.prefix.13": [
+    "Снова встретились после разговора о разговоре в городе. ",
+    "Good to see you again after we talked about our chat in town. "
+  ],
+  "chat.prefix.14": [
+    "Помню наш спор о охоте. ",
+    "I remember our debate about hunting. "
+  ],
+  "chat.prefix.15": [
+    "Мы уже спорили о охоте. ",
+    "We've debated hunting before. "
+  ],
+  "chat.prefix.16": [
+    "Помню наш разговор о охоте. ",
+    "I remember talking about hunting. "
+  ],
+  "chat.prefix.17": [
+    "Снова встретились после разговора о охоте. ",
+    "Good to see you again after we talked about hunting. "
+  ],
+  "chat.prefix.18": [
+    "Помню наш спор о подземельях. ",
+    "I remember our debate about dungeons. "
+  ],
+  "chat.prefix.19": [
+    "Мы уже спорили о подземельях. ",
+    "We've debated dungeons before. "
+  ],
+  "chat.prefix.20": [
+    "Помню наш разговор о подземельях. ",
+    "I remember talking about dungeons. "
+  ],
+  "chat.prefix.21": [
+    "Снова встретились после разговора о подземельях. ",
+    "Good to see you again after we talked about dungeons. "
+  ],
+  "chat.prefix.22": [
+    "Помню наш спор о торговле. ",
+    "I remember our debate about trading. "
+  ],
+  "chat.prefix.23": [
+    "Мы уже спорили о торговле. ",
+    "We've debated trading before. "
+  ],
+  "chat.prefix.24": [
+    "Помню наш разговор о торговле. ",
+    "I remember talking about trading. "
+  ],
+  "chat.prefix.25": [
+    "Снова встретились после разговора о торговле. ",
+    "Good to see you again after we talked about trading. "
+  ],
+  "chat.prefix.26": [
+    "Помню наш спор о навыках. ",
+    "I remember our debate about skills. "
+  ],
+  "chat.prefix.27": [
+    "Мы уже спорили о навыках. ",
+    "We've debated skills before. "
+  ],
+  "chat.prefix.28": [
+    "Помню наш разговор о навыках. ",
+    "I remember talking about skills. "
+  ],
+  "chat.prefix.29": [
+    "Снова встретились после разговора о навыках. ",
+    "Good to see you again after we talked about skills. "
+  ],
+  "chat.prefix.30": [
+    "Помню наш спор о питомцах. ",
+    "I remember our debate about pets. "
+  ],
+  "chat.prefix.31": [
+    "Мы уже спорили о питомцах. ",
+    "We've debated pets before. "
+  ],
+  "chat.prefix.32": [
+    "Помню наш разговор о питомцах. ",
+    "I remember talking about pets. "
+  ],
+  "chat.prefix.33": [
+    "Снова встретились после разговора о питомцах. ",
+    "Good to see you again after we talked about pets. "
+  ],
+  "chat.prefix.34": [
+    "Помню наш спор о отдыхе. ",
+    "I remember our debate about taking a break. "
+  ],
+  "chat.prefix.35": [
+    "Мы уже спорили о отдыхе. ",
+    "We've debated taking a break before. "
+  ],
+  "chat.prefix.36": [
+    "Помню наш разговор о отдыхе. ",
+    "I remember talking about taking a break. "
+  ],
+  "chat.prefix.37": [
+    "Снова встретились после разговора о отдыхе. ",
+    "Good to see you again after we talked about taking a break. "
+  ],
+  "chat.prefix.38": [
+    "Помню наш спор о советах. ",
+    "I remember our debate about tips. "
+  ],
+  "chat.prefix.39": [
+    "Мы уже спорили о советах. ",
+    "We've debated tips before. "
+  ],
+  "chat.prefix.40": [
+    "Помню наш разговор о советах. ",
+    "I remember talking about tips. "
+  ],
+  "chat.prefix.41": [
+    "Снова встретились после разговора о советах. ",
+    "Good to see you again after we talked about tips. "
+  ],
+  "chat.prefix.42": [
+    "Помню наш спор о соперничестве. ",
+    "I remember our debate about rivalry. "
+  ],
+  "chat.prefix.43": [
+    "Мы уже спорили о соперничестве. ",
+    "We've debated rivalry before. "
+  ],
+  "chat.prefix.44": [
+    "Помню наш разговор о соперничестве. ",
+    "I remember talking about rivalry. "
+  ],
+  "chat.prefix.45": [
+    "Снова встретились после разговора о соперничестве. ",
+    "Good to see you again after we talked about rivalry. "
+  ],
+  "chat.style.smile": [
+    " :)",
+    " :)"
   ]
 };
   const languages=['ru','en'];
@@ -14240,17 +16824,33 @@
   }
   // Match known virtual dialogue in existing saves without rewriting chat history.
   const chatLineKeys=new Map(Object.entries(PAIRS)
-    .filter(([key])=>/^chat\.(?:ambient\.|reply\.|story\.\d+\.line\.)/.test(key))
+    .filter(([key])=>/^chat\.(?:ambient\.|reply\.|script\.|notice\.|followup\.|story\.\d+\.line\.)/.test(key))
     .map(([key,[ru]])=>[ru,key]));
   const chatStyles=Object.entries(PAIRS).filter(([key])=>key.startsWith('chat.style.'));
+  const chatPrefixes=Object.entries(PAIRS).filter(([key])=>key.startsWith('chat.prefix.'));
   function translateChatLine(value,language,t){
     if(language==='ru'||typeof value!=='string')return value;
-    const direct=chatLineKeys.get(value);
-    if(direct)return t(direct);
-    for(const [suffixKey,[suffix]] of chatStyles){
-      if(!value.endsWith(suffix))continue;
-      const base=chatLineKeys.get(value.slice(0,-suffix.length));
-      if(base)return t(base)+t(suffixKey);
+    const known=value=>chatLineKeys.get(value);
+    const translateCore=line=>{
+      const direct=known(line);
+      if(direct)return t(direct);
+      for(const [suffixKey,[suffix]] of chatStyles){
+        if(!line.endsWith(suffix))continue;
+        const base=known(line.slice(0,-suffix.length));
+        if(base)return t(base)+t(suffixKey);
+      }
+    };
+    const direct=translateCore(value);
+    if(direct!==undefined)return direct;
+    let rest=value,leading='';
+    // A reply can have one recollection followed by one conversational prefix.
+    for(let i=0;i<2;i++){
+      const prefix=chatPrefixes.find(([, [text]])=>rest.startsWith(text));
+      if(!prefix)break;
+      leading+=t(prefix[0]);
+      rest=rest.slice(prefix[1][0].length);
+      const translated=translateCore(rest);
+      if(translated!==undefined)return leading+translated;
     }
     return value;
   }
