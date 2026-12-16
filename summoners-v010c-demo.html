@@ -27408,6 +27408,162 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "meter.ui.escaped": [
     "Противник скрылся",
     "Enemy escaped"
+  ],
+  "trade.ui.description.potions": [
+    "Восстанавливает {hp}% максимального HP. Откат 5 с; разломы могут менять лечение и откат.",
+    "Restores {hp}% of max HP. Cooldown: 5 s. Rifts can change healing and cooldown."
+  ],
+  "trade.ui.description.cubes": [
+    "Заточка оружия до +20. Расходуется вместе с золотом при попытке; шанс и риск поломки показаны в кузнице.",
+    "Enchants weapons up to +20. Each attempt spends a cube and gold. The forge shows the chance and risk of breakage."
+  ],
+  "trade.ui.description.armorCubes": [
+    "Заточка брони, шлема и обуви до +20 за куб и золото.",
+    "Enchants armor, helmets and footwear up to +20 using a cube and gold."
+  ],
+  "trade.ui.description.skillCubes": [
+    "Объединение двух свободных карт одного навыка и ранга. При неудаче обе карты и куб расходуются.",
+    "Combines two unequipped cards for the same skill and rank. Failure consumes both cards and the cube."
+  ],
+  "trade.ui.description.ancient": [
+    "Альтернатива обычному кубу при заточке. Повышает шанс успеха: например, 50% → 65%, максимум 100%.",
+    "Replaces an ordinary enchantment cube and improves the success chance, for example from 50% to 65%, capped at 100%."
+  ],
+  "trade.ui.description.powder": [
+    "Защищает экипировку от поломки при неудачной заточке; расходуется при попытке.",
+    "Protects equipment from breaking on a failed enchantment. Consumed on use."
+  ],
+  "trade.ui.description.restore": [
+    "Восстанавливает повреждённый предмет. Пока он сломан, его бонусы не действуют.",
+    "Repairs damaged equipment. Its bonuses are inactive while it is broken."
+  ],
+  "trade.ui.description.mirror": [
+    "При неудачном броске приручения после победы возвращает пустую карту. Не защищает при поражении.",
+    "Returns the empty card if taming fails after a victory. Offers no protection after defeat."
+  ],
+  "trade.ui.description.petPowder": [
+    "Защищает питомца-донора от потери при неудачном зачаровании питомца.",
+    "Prevents loss of the donor pet when a pet enchantment fails."
+  ],
+  "trade.ui.description.boost": [
+    "+50% EXP на 180 секунд активной игры.",
+    "+50% EXP for 180 seconds of active play."
+  ],
+  "trade.ui.description.stabilizer": [
+    "Не расходует выносливость при победах в течение {seconds} секунд активной игры.",
+    "Victories cost no stamina for {seconds} seconds of active play."
+  ],
+  "trade.ui.description.village": [
+    "Доступ в Скрытую деревню на {seconds} секунд активной игры. Вне боя выносливость восстанавливается в 4 раза быстрее.",
+    "Grants access to the Hidden Village for {seconds} seconds of active play. Stamina regenerates 4 times faster outside combat."
+  ],
+  "trade.ui.description.lootBoost": [
+    "35% шанс дополнительного куба атаки в течение {seconds} секунд активной игры.",
+    "35% chance of an additional attack cube for {seconds} seconds of active play."
+  ],
+  "trade.ui.premium.stabilizer": [
+    "Стабилизатор выносливости",
+    "Stamina Stabilizer"
+  ],
+  "trade.ui.premium.village": [
+    "Пропуск в Скрытую деревню",
+    "Hidden Village Pass"
+  ],
+  "trade.ui.premium.lootBoost": [
+    "Усилитель добычи",
+    "Loot Booster"
+  ],
+  "trade.ui.card": [
+    "Карта: {name}",
+    "Card: {name}"
+  ],
+  "trade.ui.level": [
+    "Требуется уровень {level}",
+    "Requires level {level}"
+  ],
+  "trade.ui.active": [
+    "Уже действует: {seconds} с",
+    "Already active: {seconds} s"
+  ],
+  "trade.ui.xp": [
+    "Усилитель опыта",
+    "EXP Booster"
+  ],
+  "trade.ui.description.tame": [
+    "Одна попытка приручения {name}. Карта расходуется при начале боя. После победы шанс приручения для твоего героя — {chance}.",
+    "One attempt to tame {name}. The card is consumed at the start of battle. Your chance to tame it after a victory is {chance}."
+  ],
+  "trade.ui.description.gear": [
+    "R{rank} · уровень {level} · {slot}. Базовые характеристики: {stats}. Покупается обычный экземпляр без заточки, дополнительных свойств и камней. Игра пытается надеть его после покупки.",
+    "R{rank} · level {level} · {slot}. Base stats: {stats}. A common item with no enchantment, extra affixes or stones. The game attempts to equip it on purchase."
+  ],
+  "trade.ui.description.stone": [
+    "{quality} качество. {low} на R1; {high} на R7. Вставляется в экипировку в кузнице. Можно обменивать на другие типы и синтезировать более высокое качество.",
+    "Quality: {quality}. R1: {low}. R7: {high}. Socket stones into equipment at the forge, exchange them for other types or combine them into higher-quality stones."
+  ],
+  "trade.ui.gold": [
+    "золота",
+    "gold"
+  ],
+  "trade.ui.crystals": [
+    "кристаллов",
+    "crystals"
+  ],
+  "trade.ui.market": [
+    "Живой аукцион",
+    "Live auction"
+  ],
+  "trade.ui.merchant": [
+    "Торговец",
+    "Merchant"
+  ],
+  "trade.ui.buy": [
+    "Купить за {price} {icon}",
+    "Buy for {price} {icon}"
+  ],
+  "trade.ui.petHunt": [
+    "Охота или аукцион",
+    "Hunting or auction"
+  ],
+  "trade.ui.petUnavailable": [
+    "Источник недоступен",
+    "Source unavailable"
+  ],
+  "trade.ui.petGate": [
+    "Ур. {level} · открыта область «{zone}»",
+    "Lv. {level} · unlock “{zone}”"
+  ],
+  "trade.ui.petBoss": [
+    " · победить {name}",
+    " · defeat {name}"
+  ],
+  "trade.ui.xpShort": [
+    "+50% EXP · 180 секунд активной игры",
+    "+50% EXP · 180 seconds of active play"
+  ],
+  "trade.ui.remaining": [
+    " · осталось {seconds}с",
+    " · {seconds} s left"
+  ],
+  "trade.ui.inStock": [
+    "В наличии: {count}",
+    "On hand: {count}"
+  ],
+  "trade.ui.oneTame": [
+    "Одна попытка приручения",
+    "One taming attempt"
+  ],
+  "trade.ui.short.stabilizer": [
+    "Не расходует выносливость",
+    "No stamina spent"
+  ],
+  "trade.ui.short.village": [
+    "Доступ к особой деревне",
+    "Access to the Hidden Village"
+  ],
+  "trade.ui.short.lootBoost": [
+    "35% шанс дополнительного куба атаки",
+    "35% chance of an extra attack cube"
   ]
 };
   const languages=['ru','en'];
@@ -27939,24 +28095,38 @@ function offlineReasonText(reason){
 function offlineHuntControl(id){const armed=!!(s.farm.offline&&G.farmActive(s)&&s.offlineTarget===id&&storeOk),reason=G.offlineHuntReason(s,id);return '<div class="offline-launch">'+(armed?'<div class="offline-state" role="status">'+uiLabel("✓ Офлайн-охота сохранена · до 2 ч")+'</div>'+btn('Остановить офлайн-охоту','offlineStop',false,'full'):btn('Начать офлайн-охоту','offlineStart:'+id,!!reason,'primary full')+(reason?'<small>'+esc(offlineReasonText(reason))+'</small>':'<small>'+uiLabel("После подтверждения игру можно закрыть.")+'</small>'))+'</div>';}
 function bar(v,max,c){return `<div class="bar"><div class="fill ${c}" style="width:${Math.max(0,Math.min(100,v/max*100))}%"></div></div>`}function btn(label,action,off=false,cls=''){label=uiLabel(label);const current=cls.includes('selected');const aria=action.startsWith('tab:')?` aria-current="${current?'page':'false'}"`:action==='regionToggle'?` aria-expanded="${regionOpen}"`:action==='petCatalog'?` aria-expanded="${petCatalogOpen}"`:(/^(era|world|shopPage|invpage|gearFilter|farmSet|petBookFilter|petBookMode|petBookPick|bossFilter|dungeonFilter):/.test(action)||['auto','petmode'].includes(action))?` aria-pressed="${current}"`:'';const labelAttr=['gearPage:prev','petBookPage:prev','bossPage:prev'].includes(action)?' aria-label="'+esc(uiLabel('Предыдущая страница'))+'"':['gearPage:next','petBookPage:next','bossPage:next'].includes(action)?' aria-label="'+esc(uiLabel('Следующая страница'))+'"':'';return `<button type="button" class="${cls}" data-act="${action}"${aria}${labelAttr} ${off?'disabled':''}>${label}</button>`}
 /* R121.1b: compact purchase preview; all existing offers and core rules retained. */
+function petOfferRequirement(id,offer){
+ const reason=offer.unlocked?offer.requirement:offer.reason;
+ if(LosI18n.language==='ru'||!reason)return reason;
+ if(reason==='Охота или аукцион')return LosI18n.t('trade.ui.petHunt');
+ const enemy=G.enemies.find(e=>e.id===G.petMeta[id].source);
+ if(!enemy)return LosI18n.t('trade.ui.petUnavailable');
+ return LosI18n.t('trade.ui.petGate',{level:enemy.lv,zone:displayName('zone',enemy.zone)})+(enemy.boss?LosI18n.t('trade.ui.petBoss',{name:displayName('enemy',enemy.id)}):'');
+}
 function tradeOffer(action){const [kind,...parts]=String(action||'').split(':'),k=parts.join(':'),busy=!!(s.fight||s.run);let name='',desc='',price=0,currency='gold',count=null,stock=null,pet=null,g=null,blocked=false,detail='',help=null;
 if(kind==='marketBuy'){if(!Object.hasOwn(G.tradeGoods,k))return null;const a=G.tradeGoods[k],q=G.marketQuote(s,k);name=displayGoods(k);price=q.price;stock=q.stock;count=G.goodsCount(s,k);pet=a.pet||null;detail=q.seller;blocked=!stock;}
 else if(kind==='buy'){
  if(k==='potion'){name=displayGoods('potions');price=15;count=s.potions;}
- else if(k.startsWith('card:')&&Object.hasOwn(G.pets,k.slice(5))){pet=k.slice(5);const a=G.petMeta[pet];name='Карта: '+displayName('pet',pet);price=a.price;count=s.cards[pet];const offer=G.petShopQuote(s,pet);blocked=!offer.unlocked;detail=blocked?offer.reason:offer.requirement;}
- else if(Object.hasOwn(G.gear,k)&&k!=='twig'&&!G.gear[k].dropOnly){g=G.gear[k];name=displayGearName(k);price=g.price;count=s.owned.filter(id=>G.gearModel(id)===k).length;blocked=s.lv<g.lv||s.owned.length>=G.ITEM_LIMIT;if(s.lv<g.lv)detail='Требуется уровень '+g.lv;else if(s.owned.length>=G.ITEM_LIMIT)detail='Инвентарь заполнен';}
- else if(Object.hasOwn(G.premium,k)){const a=G.premium[k];name=a.name;price=a.price;currency='crystals';blocked=!!s[k];if(blocked)detail='Уже действует: '+Math.ceil(s[k])+' с';}
- else if(k==='boost'){name='Усилитель опыта';price=5;currency='crystals';blocked=!!s.boost;if(blocked)detail='Уже действует: '+Math.ceil(s.boost)+' с';}
+ else if(k.startsWith('card:')&&Object.hasOwn(G.pets,k.slice(5))){pet=k.slice(5);const a=G.petMeta[pet];name=LosI18n.t('trade.ui.card',{name:displayName('pet',pet)});price=a.price;count=s.cards[pet];const offer=G.petShopQuote(s,pet);blocked=!offer.unlocked;detail=petOfferRequirement(pet,offer);}
+ else if(Object.hasOwn(G.gear,k)&&k!=='twig'&&!G.gear[k].dropOnly){g=G.gear[k];name=displayGearName(k);price=g.price;count=s.owned.filter(id=>G.gearModel(id)===k).length;blocked=s.lv<g.lv||s.owned.length>=G.ITEM_LIMIT;if(s.lv<g.lv)detail=LosI18n.t('trade.ui.level',{level:g.lv});else if(s.owned.length>=G.ITEM_LIMIT)detail=LosI18n.message('Инвентарь заполнен');}
+ else if(Object.hasOwn(G.premium,k)){const a=G.premium[k];name=LosI18n.t('trade.ui.premium.'+k);price=a.price;currency='crystals';blocked=!!s[k];if(blocked)detail=LosI18n.t('trade.ui.active',{seconds:Math.ceil(s[k])});}
+ else if(k==='boost'){name=LosI18n.t('trade.ui.xp');price=5;currency='crystals';blocked=!!s.boost;if(blocked)detail=LosI18n.t('trade.ui.active',{seconds:Math.ceil(s.boost)});}
  else if(k==='mirror'){name=displayGoods('mirror');price=4;currency='crystals';count=s.mirror;}
  else if(k==='petPowder'){name=displayGoods('petPowder');price=5;currency='crystals';count=s.petPowder;}
  else {const prices={cubes:45,armorCubes:45,skillCubes:65,ruby:80,sapphire:80,amber:80,ancient:4,powder:3,restore:5};if(!Object.hasOwn(prices,k))return null;name=displayMaterial(k);price=prices[k];currency=['ancient','powder','restore'].includes(k)?'crystals':'gold';count=s[k];}
 }else return null;
-if(pet){const p=G.pets[pet],m=G.petMeta[pet];desc='Одна попытка приручения '+p.name+'. Карта расходуется при начале боя. После победы шанс приручения для твоего героя — '+worldPercent(G.tamingChance(s,pet))+'.';help='taming';}
-else if(g){desc='R'+gearDisplayRank(g)+' · уровень '+g.lv+' · '+displayName('slot',g.slot)+'. Базовые характеристики: '+['atk','def','hp'].filter(t=>g[t]!==undefined).map(t=>infoStatNames[t]+' '+infoSigned(g[t])).join(' · ')+'. Покупается обычный экземпляр без заточки, дополнительных свойств и камней. Игра пытается надеть его после покупки.';help='forge';}
-else if(Object.hasOwn(G.stoneTypes,k)){const t=G.stoneTypes[k];desc=G.stoneQualityNames[t.quality]+' качество. '+stoneEffect(k,1)+' на R1; '+stoneEffect(k,7)+' на R7. Вставляется в экипировку в кузнице. Можно обменивать на другие типы и синтезировать более высокое качество.';help='stones';}
-else {const d={potions:['Восстанавливает '+infoNum(45+G.stoneBonus(s,'potion'))+'% максимального HP. Откат 5 с; разломы могут менять лечение и откат.','farm'],potion:['Восстанавливает '+infoNum(45+G.stoneBonus(s,'potion'))+'% максимального HP. Откат 5 с; разломы могут менять лечение и откат.','farm'],cubes:['Заточка оружия до +20. Расходуется вместе с золотом при попытке; шанс и риск поломки показаны в кузнице.','forge'],armorCubes:['Заточка брони, шлема и обуви до +20 за куб и золото.','forge'],skillCubes:['Объединение двух свободных карт одного навыка и ранга. При неудаче обе карты и куб расходуются.','cards'],ancient:['Альтернатива обычному кубу при заточке. Повышает шанс успеха: например, 50% → 65%, максимум 100%.','forge'],powder:['Защищает экипировку от поломки при неудачной заточке; расходуется при попытке.','forge'],restore:['Восстанавливает повреждённый предмет. Пока он сломан, его бонусы не действуют.','forge'],mirror:['При неудачном броске приручения после победы возвращает пустую карту. Не защищает при поражении.','taming'],petPowder:['Защищает питомца-донора от потери при неудачном зачаровании питомца.','pets'],boost:['+50% EXP на 180 секунд активной игры.','economy'],stabilizer:['Не расходует выносливость при победах в течение '+G.premium.stabilizer.duration+' секунд активной игры.','economy'],village:['Доступ в Скрытую деревню на '+G.premium.village.duration+' секунд активной игры. Вне боя выносливость восстанавливается в 4 раза быстрее.','economy'],lootBoost:['35% шанс дополнительного куба атаки в течение '+G.premium.lootBoost.duration+' секунд активной игры.','economy']};if(!Object.hasOwn(d,k))return null;[desc,help]=d[k];}
+if(pet){const p=G.pets[pet],m=G.petMeta[pet];desc=LosI18n.t('trade.ui.description.tame',{name:displayName('pet',pet),chance:worldPercent(G.tamingChance(s,pet))});help='taming';}
+else if(g){desc=LosI18n.t('trade.ui.description.gear',{rank:gearDisplayRank(g),level:g.lv,slot:displayName('slot',g.slot),stats:['atk','def','hp'].filter(t=>g[t]!==undefined).map(t=>uiLabel(infoStatNames[t])+' '+infoSigned(g[t])).join(' · ')});help='forge';}
+else if(Object.hasOwn(G.stoneTypes,k)){const t=G.stoneTypes[k];desc=LosI18n.t('trade.ui.description.stone',{quality:displayName('stoneQuality',t.quality),low:stoneEffect(k,1),high:stoneEffect(k,7)});help='stones';}
+else {
+ const d={potions:'farm',potion:'farm',cubes:'forge',armorCubes:'forge',skillCubes:'cards',ancient:'forge',powder:'forge',restore:'forge',mirror:'taming',petPowder:'pets',boost:'economy',stabilizer:'economy',village:'economy',lootBoost:'economy'};
+ if(!Object.hasOwn(d,k))return null;
+ const id=k==='potion'?'potions':k;
+ desc=LosI18n.t('trade.ui.description.'+id,{hp:infoNum(45+G.stoneBonus(s,'potion')),seconds:G.premium[id]?.duration});
+ help=d[k];
+}
 const unavailable=blocked||busy||s[currency]<price;return {name,desc,price,currency,count,stock,pet,g,k,kind,detail,help,blocked,unavailable,busy};}
-function tradeView(action){const q=tradeOffer(action);if(!q)return '';const a=q.currency==='gold'?'золота':'кристаллов',drop=q.pet&&q.kind==='buy'&&G.petMeta[q.pet].dropOnly,confirmAction=q.kind==='marketBuy'?action+':'+q.price+':'+G.marketQuote(s,q.k).cycle+':'+(G.marketQuote(s,q.k).sellerId||'legacy'):action;return '<div class="info-profile trade-profile"><div class="info-art">'+itemArt(action)+'</div><div><h3>'+esc(q.name)+'</h3><small>'+esc(q.kind==='marketBuy'?'Живой аукцион':'Торговец')+'</small></div></div><p class="trade-description">'+esc(q.desc)+'</p><div class="info-block">'+(q.count!==null?infoRow('В сумке',q.count):'')+(q.stock!==null?infoRow('Осталось у торговца',q.stock):'')+(q.detail?infoRow('Сведения',q.detail):'')+'</div>'+(!drop?'<div class="ui21-trade-quote" data-affordable="'+(s[q.currency]>=q.price)+'"><div><small>'+uiLabel("Цена")+'</small><b>'+q.price+' '+a+'</b></div><div><small>'+uiLabel("Твой баланс")+'</small><b>'+s[q.currency]+' '+a+'</b></div></div>':'')+(!drop?btn('Купить за '+q.price+' '+(q.currency==='gold'?'🪙':'◆'),confirmAction,q.unavailable,'primary full'):'<small>'+uiLabel("Этот товар нельзя купить.")+'</small>')+(q.busy?'<small>'+uiLabel("Покупка недоступна во время боя или подземелья.")+'</small>':!drop&&s[q.currency]<q.price?'<small>'+uiLabel("Недостаточно валюты.")+'</small>':'')+(['Покупка совершена','Товар куплен','Предложение изменилось. Проверь цену.','Покупка недоступна.'].includes(message)?'<small role="status" class="'+(message.startsWith('Покупка недоступна')||message.startsWith('Предложение')?'danger':'trade-success')+'">'+esc(LosI18n.message(message))+'</small>':'')+(q.help?btn('Подробнее о механике','infoOpen:help/'+q.help,false,'full trade-help'):'');}
+function tradeView(action){const q=tradeOffer(action);if(!q)return '';const a=q.currency==='gold'?LosI18n.t('trade.ui.gold'):LosI18n.t('trade.ui.crystals'),drop=q.pet&&q.kind==='buy'&&G.petMeta[q.pet].dropOnly,confirmAction=q.kind==='marketBuy'?action+':'+q.price+':'+G.marketQuote(s,q.k).cycle+':'+(G.marketQuote(s,q.k).sellerId||'legacy'):action;return '<div class="info-profile trade-profile"><div class="info-art">'+itemArt(action)+'</div><div><h3>'+esc(q.name)+'</h3><small>'+esc(q.kind==='marketBuy'?LosI18n.t('trade.ui.market'):LosI18n.t('trade.ui.merchant'))+'</small></div></div><p class="trade-description">'+esc(q.desc)+'</p><div class="info-block">'+(q.count!==null?infoRow('В сумке',q.count):'')+(q.stock!==null?infoRow('Осталось у торговца',q.stock):'')+(q.detail?infoRow('Сведения',q.detail):'')+'</div>'+(!drop?'<div class="ui21-trade-quote" data-affordable="'+(s[q.currency]>=q.price)+'"><div><small>'+uiLabel("Цена")+'</small><b>'+q.price+' '+a+'</b></div><div><small>'+uiLabel("Твой баланс")+'</small><b>'+s[q.currency]+' '+a+'</b></div></div>':'')+(!drop?btn(LosI18n.t('trade.ui.buy',{price:q.price,icon:q.currency==='gold'?'🪙':'◆'}),confirmAction,q.unavailable,'primary full'):'<small>'+uiLabel("Этот товар нельзя купить.")+'</small>')+(q.busy?'<small>'+uiLabel("Покупка недоступна во время боя или подземелья.")+'</small>':!drop&&s[q.currency]<q.price?'<small>'+uiLabel("Недостаточно валюты.")+'</small>':'')+(['Покупка совершена','Товар куплен','Предложение изменилось. Проверь цену.','Покупка недоступна.'].includes(message)?'<small role="status" class="'+(message.startsWith('Покупка недоступна')||message.startsWith('Предложение')?'danger':'trade-success')+'">'+esc(LosI18n.message(message))+'</small>':'')+(q.help?btn('Подробнее о механике','infoOpen:help/'+q.help,false,'full trade-help'):'');}
 function tradeRow(name,desc,action,label,off){return '<button type="button" class="trade-row" data-act="infoOpen:trade/'+esc(action)+'" aria-label="'+esc(name+' · Подробнее')+'">'+itemArt(action)+'<span class="trade-row-text"><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></span><span class="trade-row-price'+(off?' trade-unavailable':'')+'">'+esc(label)+'</span></button>';}
 
 function item(name,desc,action,label,off){if(action.startsWith('buy:')||action.startsWith('marketBuy:'))return tradeRow(name,desc,action,label,off);return `<div class="item row"><div><h3>${itemArt(action)} ${name}</h3><small>${desc}</small></div>${btn(label,action,off)}</div>`}const active=()=>s.pets[s.activePet];function statLine(label,value,v,max,color){return `<div class="stat-line"><div class="row"><small>${label}</small><b>${value}</b></div>${bar(v,max,color)}</div>`}
@@ -29378,12 +29548,12 @@ function skills(){
 function basicShop(){if(s.run)return `<div class="panel"><h2>${uiLabel("Магазин недоступен")}</h2><p>${uiLabel("Завершите или покиньте подземелье.")}</p>${btn('К подземелью','tab:hunt')}</div>`;
  const nav=eraTabs('goods',[['gear','Вещи'],['supply','Запасы'],['cards','Карты'],['premium','Кристаллы']]);
  const group=era().goods;
- if(group==='premium')return nav+`<div class="panel jump-target economy-panel" id="premiumShop"><header class="ui21-economy-cover"><h2>${uiLabel("За кристаллы")}</h2><small>${uiLabel("Только игровая валюта")}</small></header><details class="era-fold" data-ui-detail="gems"><summary>${uiLabel("Где взять кристаллы")}</summary><small>${uiLabel("Кристаллы за первые победы над боссами, подходящие по уровню повторные победы и каждую 10-ю победу над подходящим врагом (не ниже уровня героя более чем на 15).")} </small></details><div class="economy-goods">${item('Усилитель опыта','+50% EXP · 180 секунд активной игры'+(s.boost?' · осталось '+Math.ceil(s.boost)+'с':''),'buy:boost','5 ◆',!!s.fight||s.crystals<5||!!s.boost)}${item(displayGoods('mirror'),'В наличии: '+s.mirror,'buy:mirror','4 ◆',!!s.fight||s.crystals<4)}${item(displayGoods('petPowder'),'В наличии: '+s.petPowder,'buy:petPowder','5 ◆',!!s.fight||s.crystals<5)}${[['ancient',4],['powder',3],['restore',5]].map(([k,c])=>item(displayMaterial(k),'В наличии: '+s[k],'buy:'+k,c+' ◆',!!s.fight||s.crystals<c)).join('')}${Object.entries(G.premium).map(([k,a])=>item(a.name,({stabilizer:'Не расходует выносливость',village:'Доступ к особой деревне',lootBoost:'35% шанс дополнительного куба атаки'}[k])+' · '+a.duration+'с'+(s[k]>0?' · осталось '+Math.ceil(s[k])+'с':''),'buy:'+k,a.price+' ◆',!!s.fight||s.crystals<a.price||s[k]>0)).join('')}</div></div>`;
+ if(group==='premium')return nav+`<div class="panel jump-target economy-panel" id="premiumShop"><header class="ui21-economy-cover"><h2>${uiLabel("За кристаллы")}</h2><small>${uiLabel("Только игровая валюта")}</small></header><details class="era-fold" data-ui-detail="gems"><summary>${uiLabel("Где взять кристаллы")}</summary><small>${uiLabel("Кристаллы за первые победы над боссами, подходящие по уровню повторные победы и каждую 10-ю победу над подходящим врагом (не ниже уровня героя более чем на 15).")} </small></details><div class="economy-goods">${item(LosI18n.t('trade.ui.xp'),LosI18n.t('trade.ui.xpShort')+(s.boost?LosI18n.t('trade.ui.remaining',{seconds:Math.ceil(s.boost)}):''),'buy:boost','5 ◆',!!s.fight||s.crystals<5||!!s.boost)}${item(displayGoods('mirror'),LosI18n.t('trade.ui.inStock',{count:s.mirror}),'buy:mirror','4 ◆',!!s.fight||s.crystals<4)}${item(displayGoods('petPowder'),LosI18n.t('trade.ui.inStock',{count:s.petPowder}),'buy:petPowder','5 ◆',!!s.fight||s.crystals<5)}${[['ancient',4],['powder',3],['restore',5]].map(([k,c])=>item(displayMaterial(k),LosI18n.t('trade.ui.inStock',{count:s[k]}),'buy:'+k,c+' ◆',!!s.fight||s.crystals<c)).join('')}${Object.entries(G.premium).map(([k,a])=>item(LosI18n.t('trade.ui.premium.'+k),LosI18n.t('trade.ui.short.'+k)+' · '+a.duration+LosI18n.t('ui.fragment.7')+(s[k]>0?LosI18n.t('trade.ui.remaining',{seconds:Math.ceil(s[k])}):''),'buy:'+k,a.price+' ◆',!!s.fight||s.crystals<a.price||s[k]>0)).join('')}</div></div>`;
  const open=nav+'<div class="panel economy-panel" id="merchant">';
- if(group==='supply')return open+`<h3 class="economy-section-title">${uiLabel("Расходники")}</h3><div class="economy-goods">${item(displayGoods('potions'),'Восстанавливает '+infoNum(45+G.stoneBonus(s,'potion'))+'% HP','buy:potion','15 🪙',!!s.fight||s.gold<15)}</div><h3 class="economy-section-title">${uiLabel("Материалы")}</h3><div class="economy-goods">${[['cubes',45],['armorCubes',45],['skillCubes',65],['ruby',80],['sapphire',80],['amber',80]].map(([k,c])=>item(displayMaterial(k),'В наличии: '+s[k],'buy:'+k,c+' 🪙',!!s.fight||s.gold<c)).join('')}</div></div>`;
+ if(group==='supply')return open+`<h3 class="economy-section-title">${uiLabel("Расходники")}</h3><div class="economy-goods">${item(displayGoods('potions'),'Восстанавливает '+infoNum(45+G.stoneBonus(s,'potion'))+'% HP','buy:potion','15 🪙',!!s.fight||s.gold<15)}</div><h3 class="economy-section-title">${uiLabel("Материалы")}</h3><div class="economy-goods">${[['cubes',45],['armorCubes',45],['skillCubes',65],['ruby',80],['sapphire',80],['amber',80]].map(([k,c])=>item(displayMaterial(k),LosI18n.t('trade.ui.inStock',{count:s[k]}),'buy:'+k,c+' 🪙',!!s.fight||s.gold<c)).join('')}</div></div>`;
  if(group==='cards'){
   const cards=catalogModel('stockCards',petSpeciesOrder().filter(k=>G.petShopQuote(s,k).unlocked));
-  return open+`<h3 class="economy-section-title">${uiLabel("Карты существ")}</h3><div class="economy-goods" id="pet-merchant-goods">${cards.items.map(k=>item('Карта: '+displayName('pet',k),'Одна попытка приручения','buy:card:'+k,G.petShopQuote(s,k).price+' 🪙',!!s.fight||s.gold<G.petShopQuote(s,k).price)).join('')}</div>${catalogPager(cards)}<small>${uiLabel("Новые карты открываются по мере развития. Все виды и условия получения — в Книге призывателя.")}</small>`+btn('Книга призывателя','infoOpen:petbook',false,'full')+'</div>';
+  return open+`<h3 class="economy-section-title">${uiLabel("Карты существ")}</h3><div class="economy-goods" id="pet-merchant-goods">${cards.items.map(k=>item(LosI18n.t('trade.ui.card',{name:displayName('pet',k)}),LosI18n.t('trade.ui.oneTame'),'buy:card:'+k,G.petShopQuote(s,k).price+' 🪙',!!s.fight||s.gold<G.petShopQuote(s,k).price)).join('')}</div>${catalogPager(cards)}<small>${uiLabel("Новые карты открываются по мере развития. Все виды и условия получения — в Книге призывателя.")}</small>`+btn('Книга призывателя','infoOpen:petbook',false,'full')+'</div>';
  }
  const equipment=catalogModel('equipment',Object.entries(G.gear).filter(([k,g])=>k!=='twig'&&!g.dropOnly&&g.lv<=s.lv+10&&(!era().gearType||era().gearType==='all'||g.slot===era().gearType)));
  return open+`<div class="row era-stock"><h3>${uiLabel("Экипировка")}</h3>${eraSelect('gearType','Тип экипировки',{all:'Все типы',...G.slots})}</div><div class="economy-goods">${!equipment.total?'<small>'+LosI18n.t('ui.fragment.159')+''+(s.lv+10)+'</small>':''}${equipment.items.map(([k,g])=>item(displayGearName(k),'R'+gearDisplayRank(g)+' · ур. '+g.lv+' · '+displayName('slot',g.slot)+(g.profile?' · '+displayName('lootStat',g.profile)+' +'+infoNum(G.Loot32.signature(g))+G.Loot32.stats[g.profile].unit:''),'buy:'+k,g.price+' 🪙',!!s.fight||s.owned.length>=G.ITEM_LIMIT||s.gold<g.price||s.lv<g.lv)).join('')}</div>${catalogPager(equipment)}</div>`;

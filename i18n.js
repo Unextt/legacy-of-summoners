@@ -19851,6 +19851,162 @@
   "meter.ui.escaped": [
     "Противник скрылся",
     "Enemy escaped"
+  ],
+  "trade.ui.description.potions": [
+    "Восстанавливает {hp}% максимального HP. Откат 5 с; разломы могут менять лечение и откат.",
+    "Restores {hp}% of max HP. Cooldown: 5 s. Rifts can change healing and cooldown."
+  ],
+  "trade.ui.description.cubes": [
+    "Заточка оружия до +20. Расходуется вместе с золотом при попытке; шанс и риск поломки показаны в кузнице.",
+    "Enchants weapons up to +20. Each attempt spends a cube and gold. The forge shows the chance and risk of breakage."
+  ],
+  "trade.ui.description.armorCubes": [
+    "Заточка брони, шлема и обуви до +20 за куб и золото.",
+    "Enchants armor, helmets and footwear up to +20 using a cube and gold."
+  ],
+  "trade.ui.description.skillCubes": [
+    "Объединение двух свободных карт одного навыка и ранга. При неудаче обе карты и куб расходуются.",
+    "Combines two unequipped cards for the same skill and rank. Failure consumes both cards and the cube."
+  ],
+  "trade.ui.description.ancient": [
+    "Альтернатива обычному кубу при заточке. Повышает шанс успеха: например, 50% → 65%, максимум 100%.",
+    "Replaces an ordinary enchantment cube and improves the success chance, for example from 50% to 65%, capped at 100%."
+  ],
+  "trade.ui.description.powder": [
+    "Защищает экипировку от поломки при неудачной заточке; расходуется при попытке.",
+    "Protects equipment from breaking on a failed enchantment. Consumed on use."
+  ],
+  "trade.ui.description.restore": [
+    "Восстанавливает повреждённый предмет. Пока он сломан, его бонусы не действуют.",
+    "Repairs damaged equipment. Its bonuses are inactive while it is broken."
+  ],
+  "trade.ui.description.mirror": [
+    "При неудачном броске приручения после победы возвращает пустую карту. Не защищает при поражении.",
+    "Returns the empty card if taming fails after a victory. Offers no protection after defeat."
+  ],
+  "trade.ui.description.petPowder": [
+    "Защищает питомца-донора от потери при неудачном зачаровании питомца.",
+    "Prevents loss of the donor pet when a pet enchantment fails."
+  ],
+  "trade.ui.description.boost": [
+    "+50% EXP на 180 секунд активной игры.",
+    "+50% EXP for 180 seconds of active play."
+  ],
+  "trade.ui.description.stabilizer": [
+    "Не расходует выносливость при победах в течение {seconds} секунд активной игры.",
+    "Victories cost no stamina for {seconds} seconds of active play."
+  ],
+  "trade.ui.description.village": [
+    "Доступ в Скрытую деревню на {seconds} секунд активной игры. Вне боя выносливость восстанавливается в 4 раза быстрее.",
+    "Grants access to the Hidden Village for {seconds} seconds of active play. Stamina regenerates 4 times faster outside combat."
+  ],
+  "trade.ui.description.lootBoost": [
+    "35% шанс дополнительного куба атаки в течение {seconds} секунд активной игры.",
+    "35% chance of an additional attack cube for {seconds} seconds of active play."
+  ],
+  "trade.ui.premium.stabilizer": [
+    "Стабилизатор выносливости",
+    "Stamina Stabilizer"
+  ],
+  "trade.ui.premium.village": [
+    "Пропуск в Скрытую деревню",
+    "Hidden Village Pass"
+  ],
+  "trade.ui.premium.lootBoost": [
+    "Усилитель добычи",
+    "Loot Booster"
+  ],
+  "trade.ui.card": [
+    "Карта: {name}",
+    "Card: {name}"
+  ],
+  "trade.ui.level": [
+    "Требуется уровень {level}",
+    "Requires level {level}"
+  ],
+  "trade.ui.active": [
+    "Уже действует: {seconds} с",
+    "Already active: {seconds} s"
+  ],
+  "trade.ui.xp": [
+    "Усилитель опыта",
+    "EXP Booster"
+  ],
+  "trade.ui.description.tame": [
+    "Одна попытка приручения {name}. Карта расходуется при начале боя. После победы шанс приручения для твоего героя — {chance}.",
+    "One attempt to tame {name}. The card is consumed at the start of battle. Your chance to tame it after a victory is {chance}."
+  ],
+  "trade.ui.description.gear": [
+    "R{rank} · уровень {level} · {slot}. Базовые характеристики: {stats}. Покупается обычный экземпляр без заточки, дополнительных свойств и камней. Игра пытается надеть его после покупки.",
+    "R{rank} · level {level} · {slot}. Base stats: {stats}. A common item with no enchantment, extra affixes or stones. The game attempts to equip it on purchase."
+  ],
+  "trade.ui.description.stone": [
+    "{quality} качество. {low} на R1; {high} на R7. Вставляется в экипировку в кузнице. Можно обменивать на другие типы и синтезировать более высокое качество.",
+    "Quality: {quality}. R1: {low}. R7: {high}. Socket stones into equipment at the forge, exchange them for other types or combine them into higher-quality stones."
+  ],
+  "trade.ui.gold": [
+    "золота",
+    "gold"
+  ],
+  "trade.ui.crystals": [
+    "кристаллов",
+    "crystals"
+  ],
+  "trade.ui.market": [
+    "Живой аукцион",
+    "Live auction"
+  ],
+  "trade.ui.merchant": [
+    "Торговец",
+    "Merchant"
+  ],
+  "trade.ui.buy": [
+    "Купить за {price} {icon}",
+    "Buy for {price} {icon}"
+  ],
+  "trade.ui.petHunt": [
+    "Охота или аукцион",
+    "Hunting or auction"
+  ],
+  "trade.ui.petUnavailable": [
+    "Источник недоступен",
+    "Source unavailable"
+  ],
+  "trade.ui.petGate": [
+    "Ур. {level} · открыта область «{zone}»",
+    "Lv. {level} · unlock “{zone}”"
+  ],
+  "trade.ui.petBoss": [
+    " · победить {name}",
+    " · defeat {name}"
+  ],
+  "trade.ui.xpShort": [
+    "+50% EXP · 180 секунд активной игры",
+    "+50% EXP · 180 seconds of active play"
+  ],
+  "trade.ui.remaining": [
+    " · осталось {seconds}с",
+    " · {seconds} s left"
+  ],
+  "trade.ui.inStock": [
+    "В наличии: {count}",
+    "On hand: {count}"
+  ],
+  "trade.ui.oneTame": [
+    "Одна попытка приручения",
+    "One taming attempt"
+  ],
+  "trade.ui.short.stabilizer": [
+    "Не расходует выносливость",
+    "No stamina spent"
+  ],
+  "trade.ui.short.village": [
+    "Доступ к особой деревне",
+    "Access to the Hidden Village"
+  ],
+  "trade.ui.short.lootBoost": [
+    "35% шанс дополнительного куба атаки",
+    "35% chance of an extra attack cube"
   ]
 };
   const languages=['ru','en'];

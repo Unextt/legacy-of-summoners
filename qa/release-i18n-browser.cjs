@@ -127,6 +127,10 @@ fs.mkdirSync(out,{recursive:true});
    assert(offlineLocale.report.includes(expected==='ru'?'0ч 1м 0с':'0h 1m 0s'));
    assert(offlineLocale.farm.includes(expected==='ru'?'Автоматические навыки и зелья':'Automatic skills and potions'));
    assert(offlineLocale.meter.includes(expected==='ru'?'Средний DPS':'Average DPS'));
+   const shopLocale=await page.evaluate(()=>[tradeOffer('buy:boost'),tradeOffer('buy:potion'),tradeOffer('buy:card:wolf')]);
+   assert.equal(shopLocale[0].name,expected==='ru'?'Усилитель опыта':'EXP Booster');
+   assert(shopLocale[1].desc.includes(expected==='ru'?'Восстанавливает':'Restores'));
+   assert(shopLocale[2].desc.includes(expected==='ru'?'Серый волк':'Gray Wolf'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
