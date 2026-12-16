@@ -26,7 +26,7 @@ const b=create({systemLanguage:'fr',platformLanguage:'en-GB'});assert.equal(b.la
 assert.equal(create({systemLanguage:'fr'}).language,'ru');assert.equal(normalize('EN_us'),'en');
 const unavailable=create({storage:{getItem(){throw Error('denied')},setItem(){throw Error('quota')}},systemLanguage:'en'});assert.equal(unavailable.setLanguage('ru'),'ru');
 const html=fs.readFileSync('summoners-v010c-demo.html','utf8'),kernel=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'e6f3a4782d5388abe51e2aaf5c1a622e5133e59c2daec9cc2c06d0af4be0f50a','Localization must not change the rules after the approved R1.1 gameplay correction');
+assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'56880d125805ba94a2c835a678fb59209c9c26d689cc23d17ec4808c5aed405c','Localization must not change the rules after the approved V1.0 loot correction');
 // Stable-ID dictionaries must cover every named entity and every racial variant.
 const G=new Function(kernel+'\nreturn Game')();
 for(const [kind,catalog] of Object.entries({path:G.paths,spec:G.specs,skill:G.skills,pet:G.pets,zone:G.zones}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);

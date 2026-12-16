@@ -1,0 +1,625 @@
+{
+  "stage": "V1.0 loot audit",
+  "method": "actual battleGearReward, Rifts.gearReward and City.openParcel with seeded RNG; full live victory and offline hunt smoke; synthetic profiles, not fight-time simulation",
+  "rows": [
+    {
+      "level": 30,
+      "source": "normal",
+      "sourceLevel": 27,
+      "n": 100000,
+      "luck": 1,
+      "drops": 10132,
+      "rarity": [
+        4524,
+        3018,
+        1689,
+        783,
+        99,
+        19
+      ],
+      "unique": 50,
+      "models": 40
+    },
+    {
+      "level": 30,
+      "source": "elite",
+      "sourceLevel": 27,
+      "n": 25000,
+      "luck": 1,
+      "drops": 2744,
+      "rarity": [
+        1134,
+        737,
+        422,
+        175,
+        268,
+        8
+      ],
+      "unique": 254,
+      "models": 40
+    },
+    {
+      "level": 30,
+      "source": "boss",
+      "sourceLevel": 30,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10920,
+        7346,
+        4230,
+        1682,
+        735,
+        87
+      ],
+      "unique": 547,
+      "models": 46
+    },
+    {
+      "level": 30,
+      "source": "dungeon",
+      "sourceLevel": 30,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10951,
+        7224,
+        4103,
+        1711,
+        933,
+        78
+      ],
+      "unique": 748,
+      "models": 46
+    },
+    {
+      "level": 30,
+      "source": "rift",
+      "sourceLevel": 30,
+      "n": 25000,
+      "luck": 1,
+      "drops": 6879,
+      "rarity": [
+        3017,
+        2091,
+        1201,
+        506,
+        35,
+        29
+      ],
+      "unique": 0,
+      "models": 52
+    },
+    {
+      "level": 30,
+      "source": "equipment chest",
+      "sourceLevel": 30,
+      "n": 10000,
+      "luck": 1,
+      "drops": 10000,
+      "rarity": [
+        4464,
+        3040,
+        1689,
+        729,
+        55,
+        23
+      ],
+      "unique": 0,
+      "models": 26
+    },
+    {
+      "level": 60,
+      "source": "normal",
+      "sourceLevel": 57,
+      "n": 100000,
+      "luck": 1,
+      "drops": 10048,
+      "rarity": [
+        4499,
+        2973,
+        1681,
+        780,
+        82,
+        33
+      ],
+      "unique": 48,
+      "models": 39
+    },
+    {
+      "level": 60,
+      "source": "elite",
+      "sourceLevel": 57,
+      "n": 25000,
+      "luck": 1,
+      "drops": 2684,
+      "rarity": [
+        1081,
+        712,
+        415,
+        163,
+        300,
+        13
+      ],
+      "unique": 268,
+      "models": 39
+    },
+    {
+      "level": 60,
+      "source": "boss",
+      "sourceLevel": 50,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        11078,
+        7396,
+        4121,
+        1551,
+        738,
+        116
+      ],
+      "unique": 515,
+      "models": 46
+    },
+    {
+      "level": 60,
+      "source": "dungeon",
+      "sourceLevel": 50,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10951,
+        7346,
+        4045,
+        1573,
+        959,
+        126
+      ],
+      "unique": 735,
+      "models": 46
+    },
+    {
+      "level": 60,
+      "source": "rift",
+      "sourceLevel": 50,
+      "n": 25000,
+      "luck": 1,
+      "drops": 7515,
+      "rarity": [
+        3048,
+        1989,
+        1209,
+        447,
+        791,
+        31
+      ],
+      "unique": 740,
+      "models": 55
+    },
+    {
+      "level": 60,
+      "source": "equipment chest",
+      "sourceLevel": 58,
+      "n": 10000,
+      "luck": 1,
+      "drops": 10000,
+      "rarity": [
+        4537,
+        2990,
+        1690,
+        655,
+        88,
+        40
+      ],
+      "unique": 0,
+      "models": 35
+    },
+    {
+      "level": 90,
+      "source": "normal",
+      "sourceLevel": 87,
+      "n": 100000,
+      "luck": 1,
+      "drops": 10120,
+      "rarity": [
+        4510,
+        2999,
+        1729,
+        661,
+        188,
+        33
+      ],
+      "unique": 53,
+      "models": 46
+    },
+    {
+      "level": 90,
+      "source": "elite",
+      "sourceLevel": 87,
+      "n": 25000,
+      "luck": 1,
+      "drops": 2733,
+      "rarity": [
+        1128,
+        761,
+        394,
+        188,
+        240,
+        22
+      ],
+      "unique": 213,
+      "models": 46
+    },
+    {
+      "level": 90,
+      "source": "boss",
+      "sourceLevel": 90,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        11116,
+        7380,
+        4090,
+        1529,
+        706,
+        179
+      ],
+      "unique": 514,
+      "models": 56
+    },
+    {
+      "level": 90,
+      "source": "dungeon",
+      "sourceLevel": 90,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10784,
+        7357,
+        4077,
+        1634,
+        964,
+        184
+      ],
+      "unique": 760,
+      "models": 55
+    },
+    {
+      "level": 90,
+      "source": "rift",
+      "sourceLevel": 80,
+      "n": 25000,
+      "luck": 1,
+      "drops": 7316,
+      "rarity": [
+        2970,
+        2013,
+        1100,
+        416,
+        775,
+        42
+      ],
+      "unique": 719,
+      "models": 64
+    },
+    {
+      "level": 90,
+      "source": "equipment chest",
+      "sourceLevel": 90,
+      "n": 10000,
+      "luck": 1,
+      "drops": 10000,
+      "rarity": [
+        4506,
+        2971,
+        1718,
+        646,
+        95,
+        64
+      ],
+      "unique": 0,
+      "models": 26
+    },
+    {
+      "level": 120,
+      "source": "normal",
+      "sourceLevel": 110,
+      "n": 100000,
+      "luck": 1,
+      "drops": 10092,
+      "rarity": [
+        4418,
+        3068,
+        1747,
+        661,
+        170,
+        28
+      ],
+      "unique": 65,
+      "models": 46
+    },
+    {
+      "level": 120,
+      "source": "elite",
+      "sourceLevel": 110,
+      "n": 25000,
+      "luck": 1,
+      "drops": 2762,
+      "rarity": [
+        1132,
+        749,
+        437,
+        172,
+        258,
+        14
+      ],
+      "unique": 243,
+      "models": 46
+    },
+    {
+      "level": 120,
+      "source": "boss",
+      "sourceLevel": 120,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10997,
+        7319,
+        4257,
+        1541,
+        441,
+        445
+      ],
+      "unique": 504,
+      "models": 44
+    },
+    {
+      "level": 120,
+      "source": "dungeon",
+      "sourceLevel": 120,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10794,
+        7363,
+        4175,
+        1594,
+        396,
+        678
+      ],
+      "unique": 744,
+      "models": 45
+    },
+    {
+      "level": 120,
+      "source": "rift",
+      "sourceLevel": 110,
+      "n": 25000,
+      "luck": 1,
+      "drops": 7405,
+      "rarity": [
+        2845,
+        2033,
+        1192,
+        429,
+        863,
+        43
+      ],
+      "unique": 816,
+      "models": 56
+    },
+    {
+      "level": 120,
+      "source": "equipment chest",
+      "sourceLevel": 120,
+      "n": 10000,
+      "luck": 1,
+      "drops": 10000,
+      "rarity": [
+        4520,
+        3039,
+        1645,
+        666,
+        63,
+        67
+      ],
+      "unique": 0,
+      "models": 26
+    },
+    {
+      "level": 150,
+      "source": "normal",
+      "sourceLevel": 144,
+      "n": 100000,
+      "luck": 1,
+      "drops": 10059,
+      "rarity": [
+        4533,
+        2999,
+        1661,
+        645,
+        134,
+        87
+      ],
+      "unique": 50,
+      "models": 28
+    },
+    {
+      "level": 150,
+      "source": "elite",
+      "sourceLevel": 144,
+      "n": 25000,
+      "luck": 1,
+      "drops": 2729,
+      "rarity": [
+        1120,
+        753,
+        419,
+        171,
+        21,
+        245
+      ],
+      "unique": 229,
+      "models": 28
+    },
+    {
+      "level": 150,
+      "source": "boss",
+      "sourceLevel": 150,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        11069,
+        7279,
+        4151,
+        1639,
+        196,
+        666
+      ],
+      "unique": 484,
+      "models": 31
+    },
+    {
+      "level": 150,
+      "source": "dungeon",
+      "sourceLevel": 150,
+      "n": 25000,
+      "luck": 1,
+      "drops": 25000,
+      "rarity": [
+        10942,
+        7292,
+        4152,
+        1575,
+        189,
+        850
+      ],
+      "unique": 694,
+      "models": 28
+    },
+    {
+      "level": 150,
+      "source": "rift",
+      "sourceLevel": 150,
+      "n": 25000,
+      "luck": 1,
+      "drops": 7457,
+      "rarity": [
+        3057,
+        1987,
+        1119,
+        444,
+        60,
+        790
+      ],
+      "unique": 731,
+      "models": 46
+    },
+    {
+      "level": 150,
+      "source": "equipment chest",
+      "sourceLevel": 143,
+      "n": 10000,
+      "luck": 1,
+      "drops": 10000,
+      "rarity": [
+        4499,
+        3043,
+        1669,
+        638,
+        79,
+        72
+      ],
+      "unique": 0,
+      "models": 36
+    },
+    {
+      "level": 90,
+      "source": "normal",
+      "sourceLevel": 87,
+      "n": 100000,
+      "luck": 1,
+      "drops": 10120,
+      "rarity": [
+        4510,
+        2999,
+        1729,
+        661,
+        188,
+        33
+      ],
+      "unique": 53,
+      "models": 46
+    },
+    {
+      "level": 90,
+      "source": "normal",
+      "sourceLevel": 87,
+      "n": 100000,
+      "luck": 1.12,
+      "drops": 10120,
+      "rarity": [
+        4507,
+        2999,
+        1728,
+        649,
+        200,
+        37
+      ],
+      "unique": 57,
+      "models": 46
+    }
+  ],
+  "reachability": {
+    "regularHero": 385,
+    "starting": 1,
+    "legacyUnique": 3,
+    "fateHero": 72,
+    "fatePet": 36,
+    "allRegularGenerated": true
+  },
+  "collections": {
+    "wings": {
+      "lost": {
+        "mythicWeight": 0.01,
+        "pity": 12
+      },
+      "magic": {
+        "mythicWeight": 0.1,
+        "pity": 30
+      },
+      "ancient": {
+        "mythicWeight": 1,
+        "pity": 120
+      }
+    },
+    "aura": {
+      "mythicWeight": 0.05,
+      "pity": 40
+    },
+    "relicTierUnlock": [
+      8,
+      18,
+      35,
+      60,
+      95,
+      125
+    ]
+  },
+  "integration": {
+    "liveMythic": true,
+    "offlineUnique": true,
+    "saveReload": true,
+    "offlineKills": 8,
+    "fullInventoryMythic": true
+  }
+}

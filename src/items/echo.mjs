@@ -304,6 +304,7 @@ const Echo = (() => {
   function amount(s,event,data){return equippedEffects(s).reduce((sum,a)=>a.event===event&&matches(s,a.when,data)&&conditions(s,a,data)?sum+a.value:sum,0);}
   function proc(f,key,cooldown){const timers=f.echoTimers??={};if((timers[key]||0)>f.elapsed)return false;timers[key]=f.elapsed+cooldown;return true;}
   const talentValue=(s,id,k)=>s.echo?.quality[id]?.talents.map(n=>talents[n]).find(t=>t.group===k)?.value||0;
+  function lootBias(s,e,f){return 1+Math.min(12,amount(s,'loot',{enemy:e,fight:f})+talentValue(s,s.activePet,'find')+talentValue(s,secondaryPet(s),'find'))/100;}
   function raw(s,value,magic,id,e){
     if(!id){const n=amount(s,'out',{magic,enemy:e});return n?value*(1+Math.min(12,n)/100):value;}
     const f=s.fight;const n=amount(s,'pet',{enemy:e})+cachedStat(s,'pet')+talentValue(s,id,'bite')+(e.boss?talentValue(s,id,'boss'):0)+(secondaryPet(s)?talentValue(s,id,'pair'):0)+(f.hp/(f.maxHp||e.hp)<=.3?talentValue(s,id,'finish'):0);
@@ -347,7 +348,7 @@ const Echo = (() => {
   function reward(s,e,f,wasRun){
     if(e.lv<8||Math.abs(s.lv-e.lv)>14||f.tame)return;
     const d=s.echo,r=()=>random(s),source=f.echoMeeting?'rare':e.boss?'boss':f.elite?'elite':wasRun?'dungeon':'normal', rates=loot[source];
-    const bias=1+Math.min(12,amount(s,'loot',{enemy:e,fight:f})+talentValue(s,s.activePet,'find')+talentValue(s,secondaryPet(s),'find'))/100;
+    const bias=lootBias(s,e,f);
     if(r()<rates.relic*bias)dropRelic(s,e,source,undefined,f.echoMeeting||null);
     if(r()<rates.chest*bias){const [ancient,enchanted]=chestQuality[source],roll=r()*100;dropChest(s,e.lv>=85&&roll<ancient?'ancient':e.lv>=25&&roll<(e.lv>=85?ancient:0)+enchanted?'magic':'lost');}
     if(r()<rates.essence){d.essence++;d.received.essence++;}
@@ -420,6 +421,6 @@ const Echo = (() => {
       if(s.fight!==f)return;
     }
   }
-  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,reward,meeting,applyMeeting,special,support,petTick};
+  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,lootBias,reward,meeting,applyMeeting,special,support,petTick};
 })();
 export { Echo };

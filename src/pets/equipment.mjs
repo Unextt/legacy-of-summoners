@@ -30,10 +30,10 @@ const Companions=(()=>{
   }
   return true;
  }
- function grant(s,source,lv,event,seq,level=s.lv){
+ function grant(s,source,lv,event,seq,level=s.lv,luck=1){
   if(!Object.hasOwn(FateChances,source)||level>lv+14||!Number.isSafeInteger(seq)||seq<1)return null;
   const roll=salt=>fateEntropy(s,source,lv,event,seq,'comp-'+salt);
-  if(roll('chance')>=FateChances[source])return null;
+  if(roll('chance')>=FateChances[source]*Math.max(1,Math.min(1.12,luck)))return null;
   const item=fatePick(FateCatalog,source,lv,'pet',roll('item'));
   if(!item)return null;
   const c=s.companions??=blank();

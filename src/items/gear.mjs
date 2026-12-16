@@ -15,7 +15,15 @@ const rarityNames=['Обычный','Необычный','Редкий','Эпи�
 const rarityColors=['#a1a5ac','#62bb79','#65a5ef','#b785ec','#e7b34f','#f06d71'];
 const rarityValid=q=>Number.isInteger(q)&&q>=0&&q<=5;
 const rarityOf=(a,g)=>rarityValid(a?.rarity)?a.rarity:g?.dropOnly?4:a?.affix&&a.affix!=='plain'?1:0;
-function rollRarity(roll,e,g){let q=roll<.45?0:roll<.75?1:roll<.92?2:roll<.985?3:roll<.998?4:5;if(q===5&&!(e.boss&&e.lv>=120))q=4;if(q===4&&!(e.boss&&e.lv>=50||e.lv>=80))q=3;return Math.max(q,g.dropOnly?4:0);}
+// Equipment quality is conditional on an existing equipment drop. Move only the
+// upper tail; common/uncommon/rare and the number of drops are unchanged.
+function rollRarity(roll,e,g){
+ const lv=e.lv,rich=!!(e.boss||e.elite||['elite','boss','dungeon','rift','chest'].includes(e.kind)),luck=Math.max(1,Math.min(1.12,e.luck||1));
+ const upper=e.relevant===false?(lv>=80||e.boss&&lv>=50?.015:0):lv>=80||rich&&lv>=50?.015:rich&&lv>=15?.01:lv>=25?.005:0;
+ const mythic=lv<25||e.relevant===false?0:rich?(lv>=80?.007:lv>=50?.005:.003):(lv>=80?.003:lv>=50?.002:.0015);
+ const q=roll<.45?0:roll<.75?1:roll<.92?2:mythic>0&&roll>=1-mythic*luck?5:upper>0&&roll>=1-upper*luck?4:3;
+ return Math.max(q,g.dropOnly?4:0);
+}
 const rates=[0,.04,.08,.12,.17,.22],sales=[1,1.10,1.25,1.45,1.70,2];
 const pools={weapon:['atk','accuracy','attackSpeed','castSpeed'],ring:['atk','hp','accuracy','attackSpeed','castSpeed'],armor:['def','hp','evasion'],head:['def','hp','accuracy','castSpeed'],feet:['def','hp','evasion','attackSpeed'],belt:['def','hp','evasion','castSpeed']};
 const traitRates={accuracy:.4,evasion:.22,attackSpeed:.35,castSpeed:.45},traitCaps={accuracy:15,evasion:12,attackSpeed:15,castSpeed:20};

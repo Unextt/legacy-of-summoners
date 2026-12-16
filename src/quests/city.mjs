@@ -246,7 +246,7 @@ const City = (() => {
    const list=Object.keys(gear).filter(k=>k!=='twig'&&gear[k].lv>=Math.max(1,level-8)&&gear[k].lv<=Math.min(s.lv,level+8)&&!gear[k].dropOnly);
    if(!list.length)return false;
    const k=lootPoolPick(list,rng());
-   const id=grantGear(s,k,rng,true);
+   const id=grantGear(s,k,rng,true,{lv:Math.min(s.lv,level+8),kind:'chest',luck:Echo.lootBias(s,{lv:level})});
    if(!id)return false;
    setFavorite(s,id,true);
    lines.push(gear[k].name+' · '+rarityNames[rarityOf(s.items[id],gear[k])]);
