@@ -17567,6 +17567,42 @@
   "chat.detail.tailBroken": [
     "повреждён",
     "damaged"
+  ],
+  "pet.training.passive": [
+    "Пассивный",
+    "Passive"
+  ],
+  "pet.training.power": [
+    "Сила",
+    "Power"
+  ],
+  "pet.training.powerDesc": [
+    "Урон: +6% за ранги 1–5, +3% за последующие.",
+    "Damage: +6% per rank through rank 5, +3% per rank thereafter."
+  ],
+  "pet.training.unity": [
+    "Единство · {stat}",
+    "Unity · {stat}"
+  ],
+  "pet.training.unlock": [
+    "Откроется на уровне 3.",
+    "Unlocks at level 3."
+  ],
+  "pet.training.unityDesc": [
+    "При призыве +{summoned}, в поясе +{belt}. Действует постоянно.",
+    "Summoned +{summoned}, belt +{belt}. Always active."
+  ],
+  "pet.training.instinct": [
+    "Инстинкт",
+    "Instinct"
+  ],
+  "pet.training.autoHp": [
+    "Авто при HP < 70%",
+    "Auto at HP below 70%"
+  ],
+  "pet.training.skillScale": [
+    "+12% силы до 5 ранга, затем +6%",
+    "+12% power per rank through rank 5, then +6%"
   ]
 };
   const languages=['ru','en'];

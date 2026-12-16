@@ -1,0 +1,12 @@
+{
+  "base": "eb0aa681dcad47b3f7b0cbe2f244a24ebe701f47",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "training for all 28 species, four panels, two locales": "PASS",
+    "browser": "CI pending"
+  },
+  "keys": 4401,
+  "cache": "8d582344b27a3ba1",
+  "previousRun": 49874568140
+}

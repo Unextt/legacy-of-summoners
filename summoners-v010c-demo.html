@@ -25124,6 +25124,42 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "chat.detail.tailBroken": [
     "повреждён",
     "damaged"
+  ],
+  "pet.training.passive": [
+    "Пассивный",
+    "Passive"
+  ],
+  "pet.training.power": [
+    "Сила",
+    "Power"
+  ],
+  "pet.training.powerDesc": [
+    "Урон: +6% за ранги 1–5, +3% за последующие.",
+    "Damage: +6% per rank through rank 5, +3% per rank thereafter."
+  ],
+  "pet.training.unity": [
+    "Единство · {stat}",
+    "Unity · {stat}"
+  ],
+  "pet.training.unlock": [
+    "Откроется на уровне 3.",
+    "Unlocks at level 3."
+  ],
+  "pet.training.unityDesc": [
+    "При призыве +{summoned}, в поясе +{belt}. Действует постоянно.",
+    "Summoned +{summoned}, belt +{belt}. Always active."
+  ],
+  "pet.training.instinct": [
+    "Инстинкт",
+    "Instinct"
+  ],
+  "pet.training.autoHp": [
+    "Авто при HP < 70%",
+    "Auto at HP below 70%"
+  ],
+  "pet.training.skillScale": [
+    "+12% силы до 5 ранга, затем +6%",
+    "+12% power per rank through rank 5, then +6%"
   ]
 };
   const languages=['ru','en'];
@@ -26939,12 +26975,12 @@ function petTraining24(id,q){
  if(m.instinct)fields.push(['instinct','Инстинкт','pack']);
  const cap=G.petTrainCap(p),cost=k=>G.petTrainCost(p,k),ok=k=>G.petCanTrain(s,id,k);
  const a=q.skill,b=infoUnity(s,id,'belt'),live=infoUnity(s,id,'active');
- const text={skill:[displayName('petSkill',k)+' · '+petIndividualCdText(k),petIndividualText(k)],power:['Сила','Урон: +6% за ранги 1–5, +3% за последующие.'],unity:['Единство · '+p24Stats[b.stat],p.lv<3?'Откроется на уровне 3.':'При призыве +'+live.value+', в поясе +'+b.value+'. Действует постоянно.'],instinct:['Инстинкт',displayPetInstinct(k)+'. '+uiLabel('Только в основном призыве.')]}[a];
+ const text={skill:[displayName('petSkill',k)+' · '+petIndividualCdText(k),petIndividualText(k)],power:[LosI18n.t('pet.training.power'),LosI18n.t('pet.training.powerDesc')],unity:[LosI18n.t('pet.training.unity',{stat:uiLabel(p24Stats[b.stat])}),p.lv<3?LosI18n.t('pet.training.unlock'):LosI18n.t('pet.training.unityDesc',{summoned:live.value,belt:b.value})],instinct:m.instinct?[LosI18n.t('pet.training.instinct'),displayPetInstinct(k)+'. '+uiLabel('Только в основном призыве.')]:null}[a];
  const active=a==='skill',canTrain=a&&a!=='instinct';
- return `<section class="p24-learn" id="ui21PetTrain"><div class="p24-talents ${m.instinct?'p24-four':''}">${fields.map(([key,label,icon])=>btn(p24Icon(icon)+'<span>'+label+'<b>'+(key==='instinct'?'Пассивный':p.training[key]+'/'+cap+(ok(key)?' ↑':''))+'</b></span>','p24:skill:'+key,false,a===key?'selected':'')).join('')}</div>
- ${text?`<div class="p24-skill"><div><strong>${esc(text[0])}</strong>${eraFold('talent-'+id+'-'+a,'Эффект', '<small>'+esc(text[1])+'</small>')}</div>
+ return `<section class="p24-learn" id="ui21PetTrain"><div class="p24-talents ${m.instinct?'p24-four':''}">${fields.map(([key,label,icon])=>btn(p24Icon(icon)+'<span>'+uiLabel(label)+'<b>'+(key==='instinct'?LosI18n.t('pet.training.passive'):p.training[key]+'/'+cap+(ok(key)?' ↑':''))+'</b></span>','p24:skill:'+key,false,a===key?'selected':'')).join('')}</div>
+ ${text?`<div class="p24-skill"><div><strong>${esc(uiLabel(text[0]))}</strong>${eraFold('talent-'+id+'-'+a,'Эффект', '<small>'+esc(uiLabel(text[1]))+'</small>')}</div>
  ${canTrain?btn(p.training[a]===cap?'Макс.':a==='unity'&&p.lv<3?'Ур. 3':'↑ '+cost(a)+' JP','petTrain:'+id+':'+a,!ok(a),'primary'):''}</div>`:''}
- <div class="p24-mode"><b>${p.jp} JP · Э${p.stage}</b>${active?'<small>'+(m.source&&m.style!=='wolf'?'Авто при HP &lt; 70%':'+12% силы до 5 ранга, затем +6%')+'</small>':''}${btn(s.petMode==='auto'?'Навык · авто':'Навык · вручную','petmode',false,s.petMode==='auto'?'selected':'')}</div></section>`;
+ <div class="p24-mode"><b>${p.jp} JP · Э${p.stage}</b>${active?'<small>'+(m.source&&m.style!=='wolf'?esc(LosI18n.t('pet.training.autoHp')):LosI18n.t('pet.training.skillScale'))+'</small>':''}${btn(s.petMode==='auto'?'Навык · авто':'Навык · вручную','petmode',false,s.petMode==='auto'?'selected':'')}</div></section>`;
 }
 function pets(){
  const ids=Object.keys(s.pets),busy=!!s.fight,q=petPanel(),cost=30*(s.tamingRank+1),tot=infoBeltTotals(s);
