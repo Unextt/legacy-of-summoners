@@ -22,7 +22,7 @@ function cityPrism(t){
 }
 function cityPrize(k){return k?'<span class="city-prize">'+(Object.hasOwn(cityParcelIcons,k)?cityEmblem(cityParcelIcons[k],'city-icon-mini'):resourceArt(cityIcons[k],'mini'))+esc(cityChoiceName(k))+'</span>':'';}
 function cityChoose(action,disabled){
- return '<fieldset class="city-choice"><legend>Выбери одну награду</legend>'+G.City.choices.map(k=>btn(cityPrize(k),action+':'+k,disabled)).join('')+'</fieldset>';
+ return '<fieldset class="city-choice"><legend>'+uiLabel("Выбери одну награду")+'</legend>'+G.City.choices.map(k=>btn(cityPrize(k),action+':'+k,disabled)).join('')+'</fieldset>';
 }
 function worldQuestStatus(id,q){
  const a=s.questState[id];
@@ -45,22 +45,22 @@ function cityQuests(i,ready){
  const done=entries.filter(([id])=>s.questState[id]?.status==='claimed');
  const pending=entries.filter(([id])=>!G.City.ready(s,id)&&s.questState[id]?.status!=='claimed'&&(cityFilter!=='open'||s.questState[id]));
  const claimable=ready.some(id=>G.quests[id].reward!=='choice'),busy=!G.City.idle(s)||cityPending;
- return '<section class="city-section">'+(ready.length?'<div class="row"><h3>Готовы к сдаче</h3>'+cityBadge(ready.length)+'</div>'+
+ return '<section class="city-section">'+(ready.length?'<div class="row"><h3>'+uiLabel("Готовы к сдаче")+'</h3>'+cityBadge(ready.length)+'</div>'+
  btn('Забрать все награды','cityClaimAll',busy||!claimable,'primary full')+
- (busy?'<small>Останови охоту, чтобы забрать награды.</small>':!claimable?'<small>Открой задание и выбери награду.</small>':'')+
+ (busy?'<small>'+uiLabel("Останови охоту, чтобы забрать награды.")+'</small>':!claimable?'<small>'+uiLabel("Открой задание и выбери награду.")+'</small>':'')+
  cityQuestRows(readyEntries):'')+
  '<div class="city-filters">'+citySelect('city-scope','Области заданий',cityScope,[['local','Этот город'],['all','Все открытые города']])+
  citySelect('city-filter','Статус заданий',cityFilter,[['open','В работе'],['all','С будущими'],['ready','Готовые']])+'</div>'+
- (cityFilter==='ready'?(!ready.length?'<small>Готовых заданий пока нет.</small>':''):(cityQuestRows(pending)||'<small>Текущих заданий нет.</small>')+
+ (cityFilter==='ready'?(!ready.length?'<small>'+uiLabel("Готовых заданий пока нет.")+'</small>':''):(cityQuestRows(pending)||'<small>'+uiLabel("Текущих заданий нет.")+'</small>')+
  (done.length?'<details data-city-detail="quests-done"><summary>Завершённые · '+done.length+'</summary>'+cityQuestRows(done)+'</details>':''))+'</section>';
 }
 function cityReputation(i,rank){
  const busy=!G.City.idle(s)||cityPending;
- return '<section class="city-section"><div class="row"><h3>Награды за репутацию</h3>'+btn('Торговец','cityShop',rank<2)+'</div><small>Репутацию дают задания, первые победы над боссами, первые прохождения и первые сдачи каждого контракта.</small>'+
+ return '<section class="city-section"><div class="row"><h3>'+uiLabel("Награды за репутацию")+'</h3>'+btn('Торговец','cityShop',rank<2)+'</div><small>'+uiLabel("Репутацию дают задания, первые победы над боссами, первые прохождения и первые сдачи каждого контракта.")+'</small>'+
  G.City.ranks.slice(1).map((name,n)=>{
   const r=n+1,reward=G.City.rankReward(i,r),got=s.cityStory.ranks[i+':'+r],open=rank>=r;
   const action='cityRank:'+i+':'+r;
-  const merchant=r===2?'<small>У торговца откроется региональный товар.</small>':'';
+  const merchant=r===2?'<small>'+uiLabel("У торговца откроется региональный товар.")+'</small>':'';
   const description=r===3?'◆ '+esc(G.City.titles['region-'+i].name):cityPrize(reward);
   return '<article class="city-rank"><span class="city-rank-mark">'+cityEmblem(14+r)+cityRoman[r]+'</span><div><h3>'+esc(name)+'</h3><small>'+G.City.thresholds[r]+' репутации'+(got?' · Получено':open?' · Готово':'')+'</small><div>'+description+'</div>'+merchant+
   (open&&!got?(reward==='choice'?cityChoose(action,busy):btn('Забрать награду',action,busy)): '')+'</div></article>';
@@ -69,13 +69,13 @@ function cityReputation(i,rank){
 function cityTitles(){
  const active=G.City.active(s),busy=!G.City.idle(s)||cityPending;
  const list=Object.entries(G.City.titles).filter(([id,t])=>(cityTitleFilter==='all'||s.cityStory.titles.includes(id)===(cityTitleFilter==='owned'))&&(cityRarity==='all'||Number(cityRarity)===t.tier)&&(cityPurpose==='all'||Object.hasOwn(t.bonus,cityPurpose)));
- return '<section class="city-section"><div class="row"><h3>Коллекция титулов</h3><small>'+s.cityStory.titles.length+' / '+Object.keys(G.City.titles).length+'</small></div>'+
- (active?'<div class="city-title-current">'+cityBonusLine()+btn('Снять','cityTitle:clear',busy)+'</div>':'<small>Выбери один титул вне боя и автоохоты.</small>')+
+ return '<section class="city-section"><div class="row"><h3>'+uiLabel("Коллекция титулов")+'</h3><small>'+s.cityStory.titles.length+' / '+Object.keys(G.City.titles).length+'</small></div>'+
+ (active?'<div class="city-title-current">'+cityBonusLine()+btn('Снять','cityTitle:clear',busy)+'</div>':'<small>'+uiLabel("Выбери один титул вне боя и автоохоты.")+'</small>')+
  '<div class="city-filters">'+citySelect('city-owned','Доступность титула',cityTitleFilter,[['all','Все титулы'],['owned','Полученные'],['locked','Не полученные']])+
  citySelect('city-rarity','Редкость титула',cityRarity,[['all','Все редкости'],...G.rarityNames.map((name,i)=>[i,name])])+
  citySelect('city-purpose','Назначение титула',cityPurpose,[['all','Все бонусы'],...Object.entries(G.City.labels)])+'</div>'+
  (list.map(([id,t])=>'<article class="city-title" style="--city-title-color:'+G.rarityColors[t.tier]+'">'+cityPrism(t)+'<div><h3>'+esc(t.name)+'</h3><small>'+esc(G.rarityNames[t.tier])+' · '+esc(t.source)+'</small><b>'+esc(cityBonus(t))+'</b></div>'+
- (id===s.cityStory.active?'<small>Активен</small>':s.cityStory.titles.includes(id)?btn('Выбрать','cityTitle:'+id,busy):'')+'</article>').join('')||'<small>Нет титулов с такими фильтрами.</small>')+'</section>';
+ (id===s.cityStory.active?'<small>'+uiLabel("Активен")+'</small>':s.cityStory.titles.includes(id)?btn('Выбрать','cityTitle:'+id,busy):'')+'</article>').join('')||'<small>'+uiLabel("Нет титулов с такими фильтрами.")+'</small>')+'</section>';
 }
 function cityView(){
  const i=G.openZone(s,cityViewed??s.zone)?cityViewed??s.zone:s.zone,c=G.cities[i];
@@ -87,7 +87,7 @@ function cityView(){
  return '<section class="panel city-hub"><header class="city-header" style="--city-image:url('+image+');--city-color:'+REGION_COLORS[i]+'">'+worldLayer(image,.46)+cityEmblem(i,'city-heraldry')+'<div><h2>'+esc(displayName('city',i))+'</h2><small>'+esc(c.npc)+'</small></div>'+btn('Карта','infoOpen:worldmap',false,'city-atlas-open')+'</header>'+
  '<div class="city-controls">'+citySelect('city-viewed','Просматриваемый город',i,G.cities.flatMap((city,j)=>G.openZone(s,j)?[[j,displayName('city',j)]]:[]))+
  '<div class="city-standing"><b>'+cityEmblem(14+rank,'city-icon-mini')+esc(G.City.ranks[rank])+'</b><small>'+rep+(next?' / '+next:' · максимум')+'</small>'+bar(next?rep-floor:1,next?next-floor:1,'xp')+'</div></div>'+
- '<div class="ui21-world-summary ui21-city-summary" aria-label="Доступные действия"><span><b>'+tasks.length+'</b><small>Заданий к сдаче</small></span><span><b>'+rewards+'</b><small>Наград ранга</small></span><span><b>'+guildReady+'</b><small>Контрактов города</small></span></div>'+
+ '<div class="ui21-world-summary ui21-city-summary" aria-label="Доступные действия"><span><b>'+tasks.length+'</b><small>'+uiLabel("Заданий к сдаче")+'</small></span><span><b>'+rewards+'</b><small>'+uiLabel("Наград ранга")+'</small></span><span><b>'+guildReady+'</b><small>'+uiLabel("Контрактов города")+'</small></span></div>'+
  '<div class="city-tabs" role="group" aria-label="Разделы города">'+tabs+'</div>'+
  ({quests:()=>cityQuests(i,tasks),reputation:()=>cityReputation(i,rank),guild:()=>guildView(i),titles:cityTitles})[cityPage]()+'</section>';
 }
@@ -95,14 +95,14 @@ function cityParcelView(){
  const entries=Object.entries(s.cityStory.parcels),history=s.cityStory.history;
  if(!entries.length&&!cityResult&&!history.length)return '';
  const busy=!G.City.idle(s)||cityPending;
- return '<section class="echo-detail city-parcels"><h3>Городские награды</h3>'+
+ return '<section class="echo-detail city-parcels"><h3>'+uiLabel("Городские награды")+'</h3>'+
  (cityResult?'<div class="city-reveal" role="status"><b>'+esc(cityResult.name)+'</b><p>'+esc(cityResult.lines.join(' · '))+'</p>'+btn('Закрыть','cityResultClose')+'</div>':'')+
  entries.map(([key,n])=>{
   const p=G.City.parcelData(key);
   const detail={supplies:(3+Math.floor(p.i/4))+' зелий лечения',forge:'Кубы атаки и защиты, защитный порошок',stones:'Камни силы, защиты и жизни',pets:'Пустая карта существа этого региона',gear:'Один из подходящих предметов региона. Тип и свойства определяются при открытии.',study:(35+25*p.i)+' JP',boost:'Опыт героя +10% на 12 побед. Можно открыть после окончания действия прежнего свитка.',treasure:'Региональные припасы и дополнительный сундук или ларец'}[p.kind];
   return '<article class="city-parcel"><div>'+cityEmblem(cityParcelIcons[p.kind],'city-icon-mini')+' <b>'+esc(p.name)+' ×'+n+'</b><small>'+esc(detail)+'</small></div>'+btn('Открыть','cityParcel:'+key,busy||p.kind==='boost'&&s.cityStory.scroll>0||p.kind==='gear'&&s.owned.length>=G.ITEM_LIMIT)+'</article>';
  }).join('')+
- (history.length?'<details data-city-detail="reward-history"><summary>История ценных городских наград</summary>'+history.map(h=>'<p><b>'+esc(G.City.parcelData(h.key).name)+'</b><small>'+esc(h.lines.join(' · '))+'</small></p>').join('')+'</details>':'')+'</section>';
+ (history.length?'<details data-city-detail="reward-history"><summary>'+uiLabel("История ценных городских наград")+'</summary>'+history.map(h=>'<p><b>'+esc(G.City.parcelData(h.key).name)+'</b><small>'+esc(h.lines.join(' · '))+'</small></p>').join('')+'</details>':'')+'</section>';
 }
 function cityAtomic(change,onComplete){
  if(cityPending||!G.City.idle(s))return;

@@ -10250,6 +10250,1362 @@
   "ui.label.235": [
     "Улучшить ",
     "Upgrade "
+  ],
+  "ui.label.236": [
+    "Шансы и гарантия",
+    "Chances and guarantee"
+  ],
+  "ui.label.237": [
+    "Сундук выпадает за победы над подходящими по уровню врагами, элитой, боссами, в подземельях, редких событиях и разломах.",
+    "Chests drop from level-appropriate enemies, elites, bosses, dungeons, rare encounters and rifts."
+  ],
+  "ui.label.238": [
+    "Бой на паузе · время боя остановлено.",
+    "Battle paused · combat time stopped."
+  ],
+  "ui.label.239": [
+    "Питомцы",
+    "Pets"
+  ],
+  "ui.label.240": [
+    "Попадание",
+    "Hit"
+  ],
+  "ui.label.241": [
+    "Уклонение",
+    "Dodge"
+  ],
+  "ui.label.242": [
+    "Активная",
+    "Active"
+  ],
+  "ui.label.243": [
+    "Активный бонус",
+    "Active bonus"
+  ],
+  "ui.label.244": [
+    "Бонусы коллекции",
+    "Collection bonuses"
+  ],
+  "ui.label.245": [
+    "Нет карт в этой категории.",
+    "No cards in this category."
+  ],
+  "ui.label.246": [
+    "Постоянный бонус",
+    "Permanent bonus"
+  ],
+  "ui.label.247": [
+    "Развитие карты",
+    "Card progression"
+  ],
+  "ui.label.248": [
+    "Сначала получи карту. Для ранга V потребуется ещё 18 копий.",
+    "Obtain the card first. Rank V requires 18 additional copies."
+  ],
+  "ui.label.249": [
+    "Получение",
+    "Acquisition"
+  ],
+  "ui.label.250": [
+    "Гарантия отключена на максимальном ранге.",
+    "Guarantee is disabled at maximum rank."
+  ],
+  "ui.label.251": [
+    "Комплект",
+    "Set"
+  ],
+  "ui.label.252": [
+    "Выбери одну награду",
+    "Choose one reward"
+  ],
+  "ui.label.253": [
+    "Готовы к сдаче",
+    "Ready to claim"
+  ],
+  "ui.label.254": [
+    "Останови охоту, чтобы забрать награды.",
+    "Stop hunting to claim rewards."
+  ],
+  "ui.label.255": [
+    "Открой задание и выбери награду.",
+    "Open the quest and choose a reward."
+  ],
+  "ui.label.256": [
+    "Готовых заданий пока нет.",
+    "No quests ready to claim."
+  ],
+  "ui.label.257": [
+    "Текущих заданий нет.",
+    "No active quests."
+  ],
+  "ui.label.258": [
+    "Награды за репутацию",
+    "Reputation rewards"
+  ],
+  "ui.label.259": [
+    "Репутацию дают задания, первые победы над боссами, первые прохождения и первые сдачи каждого контракта.",
+    "Reputation comes from quests, first boss victories, first clears and first completion of each contract."
+  ],
+  "ui.label.260": [
+    "У торговца откроется региональный товар.",
+    "A regional item unlocks at the merchant."
+  ],
+  "ui.label.261": [
+    "Коллекция титулов",
+    "Title collection"
+  ],
+  "ui.label.262": [
+    "Выбери один титул вне боя и автоохоты.",
+    "Choose one title outside combat and auto hunting."
+  ],
+  "ui.label.263": [
+    "Активен",
+    "Active"
+  ],
+  "ui.label.264": [
+    "Нет титулов с такими фильтрами.",
+    "No titles match these filters."
+  ],
+  "ui.label.265": [
+    "Заданий к сдаче",
+    "Quests ready"
+  ],
+  "ui.label.266": [
+    "Наград ранга",
+    "Rank rewards"
+  ],
+  "ui.label.267": [
+    "Контрактов города",
+    "City contracts"
+  ],
+  "ui.label.268": [
+    "Городские награды",
+    "City rewards"
+  ],
+  "ui.label.269": [
+    "История ценных городских наград",
+    "Valuable city reward history"
+  ],
+  "ui.label.270": [
+    "Нет противников.",
+    "No enemies."
+  ],
+  "ui.label.271": [
+    "А",
+    "A"
+  ],
+  "ui.label.272": [
+    "Первым сработает верхний доступный навык. В Разломах действует этот профиль. У офлайн-охоты свой список. Для арены выбери PvP и включи авто.",
+    "The first available skill in the list triggers first. Rifts use this profile. Offline hunting has its own list. For the arena, select PvP and enable auto."
+  ],
+  "ui.label.273": [
+    "Общие ограничения эффектов",
+    "Shared effect limits"
+  ],
+  "ui.label.274": [
+    "Суммарные пределы: до +12% урона героя до защиты, до +16% урона питомца до защиты, до −12% входящего урона после щита. Добавочные попадания учитываются отдельно и повторно навыки не запускают.",
+    "Combined limits: up to +12% hero damage before mitigation, +16% pet damage before mitigation, and −12% incoming damage after shields. Extra hits are counted separately and cannot trigger skills again."
+  ],
+  "ui.label.275": [
+    "Сравнение с надетым",
+    "Compare with equipped"
+  ],
+  "ui.label.276": [
+    "Защищено",
+    "Protected"
+  ],
+  "ui.label.277": [
+    "Надето",
+    "Equipped"
+  ],
+  "ui.label.278": [
+    "Предметов нет.",
+    "No items."
+  ],
+  "ui.label.279": [
+    "Шансы крыльев",
+    "Wing drop chances"
+  ],
+  "ui.label.280": [
+    "История редкой добычи",
+    "Rare loot history"
+  ],
+  "ui.label.281": [
+    "Эхо древних",
+    "Echo of the Ancients"
+  ],
+  "ui.label.282": [
+    "Второй питомец",
+    "Second pet"
+  ],
+  "ui.label.283": [
+    "Особое умение · восстановление 18 с.",
+    "Special skill · 18s cooldown."
+  ],
+  "ui.label.284": [
+    "Качество определяет дополнительные навыки. Стадия эволюции и редкость вида учитываются отдельно.",
+    "Quality determines extra skills. Evolution stage and species rarity are separate."
+  ],
+  "ui.label.285": [
+    "Особая добыча",
+    "Special loot"
+  ],
+  "ui.label.286": [
+    "Карты повышенного качества",
+    "Higher-quality cards"
+  ],
+  "ui.label.287": [
+    "Качество карты можно выбрать перед приручением.",
+    "Card quality can be selected before taming."
+  ],
+  "ui.label.288": [
+    "Сохранение недоступно. Экспортируй прогресс.",
+    "Saving unavailable. Export your progress."
+  ],
+  "ui.label.289": [
+    "✓ Офлайн-охота сохранена · до 2 ч",
+    "✓ Offline hunt saved · up to 2h"
+  ],
+  "ui.label.290": [
+    "После подтверждения игру можно закрыть.",
+    "You can close the game after confirming."
+  ],
+  "ui.label.291": [
+    "Цена",
+    "Price"
+  ],
+  "ui.label.292": [
+    "Твой баланс",
+    "Your balance"
+  ],
+  "ui.label.293": [
+    "Этот товар нельзя купить.",
+    "This item cannot be purchased."
+  ],
+  "ui.label.294": [
+    "Покупка недоступна во время боя или подземелья.",
+    "Purchases are unavailable during combat or dungeons."
+  ],
+  "ui.label.295": [
+    "Недостаточно валюты.",
+    "Insufficient currency."
+  ],
+  "ui.label.296": [
+    "Засчитываются разные надетые исправные слоты одного семейства. Бонусы 2/4/6 складываются. Атака и HP до общих множителей; защита учитывается и в сопротивлении.",
+    "Different equipped, intact slots of the same family count. Bonuses at 2/4/6 stack. Attack and HP are before global multipliers; defense also contributes to resistance."
+  ],
+  "ui.label.297": [
+    "Нет надетых частей комплекта.",
+    "No equipped set pieces."
+  ],
+  "ui.label.298": [
+    "Только пока вещь надета и исправна.",
+    "Only while equipped and intact."
+  ],
+  "ui.label.299": [
+    "Комплекты и особые эффекты",
+    "Sets and special effects"
+  ],
+  "ui.label.300": [
+    "Вклад каждого источника рассчитан последовательно через игровые формулы. Множители и округления уже учтены; порядок показан ниже.",
+    "Each source's contribution is computed sequentially with the game formulas, including multipliers and rounding. Order shown below."
+  ],
+  "ui.label.301": [
+    "Питомец больше недоступен.",
+    "Pet no longer available."
+  ],
+  "ui.label.302": [
+    "Если поместить в пояс",
+    "If placed in belt"
+  ],
+  "ui.label.303": [
+    "Предпросмотр, не меняет роль. Для замены сначала освободи слот.",
+    "Preview only; role remains unchanged. Free a slot before replacing."
+  ],
+  "ui.label.304": [
+    "Пояс пока закрыт.",
+    "Belt is locked."
+  ],
+  "ui.label.305": [
+    "Развитие",
+    "Progression"
+  ],
+  "ui.label.306": [
+    "Единство",
+    "Unity"
+  ],
+  "ui.label.307": [
+    "Откроется на 3-м уровне.",
+    "Unlocks at level 3."
+  ],
+  "ui.label.308": [
+    "Боевые параметры при призыве",
+    "Combat stats when summoned"
+  ],
+  "ui.label.309": [
+    "Добровольный бой, обычная добыча и бонус.",
+    "Optional fight, normal loot and bonus."
+  ],
+  "ui.label.310": [
+    "500 виртуальных игроков · офлайн",
+    "500 virtual players · offline"
+  ],
+  "ui.label.311": [
+    "500 виртуальных персонажей + GM · офлайн",
+    "500 virtual characters + GM · offline"
+  ],
+  "ui.label.312": [
+    "Настройки чата и правила",
+    "Chat settings and rules"
+  ],
+  "ui.label.313": [
+    "Виртуальные собеседники. Сообщения остаются на устройстве. История до 144 сообщений. Для ответа нажми на ник или введи @ник. Диалог длится до 10 минут. ГМ иногда даёт советы.",
+    "Virtual conversation partners. Messages stay on your device. History up to 144 messages. Tap a nickname or type @name to reply. Conversations last up to 10 minutes. The GM sometimes gives advice."
+  ],
+  "ui.label.314": [
+    "@ник · интервал 15 секунд",
+    "@name · 15-second interval"
+  ],
+  "ui.label.315": [
+    "Чат выключен. Новые реплики не создаются.",
+    "Chat disabled. No new messages are generated."
+  ],
+  "ui.label.316": [
+    "Пока нет сообщений.",
+    "No messages yet."
+  ],
+  "ui.label.317": [
+    "Победи шесть Владык предыдущей ступени.",
+    "Defeat all six Lords of the previous tier."
+  ],
+  "ui.label.318": [
+    "По порядку",
+    "In order"
+  ],
+  "ui.label.319": [
+    "Модификатор боя",
+    "Battle modifier"
+  ],
+  "ui.label.320": [
+    "Добыча",
+    "Loot"
+  ],
+  "ui.label.321": [
+    "При первой победе — предмет; при повторной охоте возможна добыча этого слота.",
+    "First victory grants an item; repeat hunts may drop gear for this slot."
+  ],
+  "ui.label.322": [
+    "Коллекция Владык",
+    "Lords collection"
+  ],
+  "ui.label.323": [
+    "Особенность Владыки",
+    "Lord's trait"
+  ],
+  "ui.label.324": [
+    "Награды",
+    "Rewards"
+  ],
+  "ui.label.325": [
+    "Победи всех Владык первой ступени, чтобы открыть Бездну.",
+    "Defeat all first-tier Lords to unlock the Abyss."
+  ],
+  "ui.label.326": [
+    "Следующий этаж",
+    "Next floor"
+  ],
+  "ui.label.327": [
+    "Личный рекорд",
+    "Personal best"
+  ],
+  "ui.label.328": [
+    "Действует в этом бою. Награды за этажи: кристаллы, золото и JP.",
+    "Applies during this battle. Floor rewards: crystals, gold and JP."
+  ],
+  "ui.label.329": [
+    "Надень легендарную или мифическую вещь.",
+    "Equip a legendary or mythic item."
+  ],
+  "ui.label.330": [
+    "Нет экипированных предметов питомцев.",
+    "No equipped pet gear."
+  ],
+  "ui.label.331": [
+    "Древние кубы",
+    "Ancient cubes"
+  ],
+  "ui.label.332": [
+    "5 за свойство",
+    "5 per property"
+  ],
+  "ui.label.333": [
+    "Герой",
+    "Hero"
+  ],
+  "ui.label.334": [
+    "Как работает пробуждение",
+    "How awakening works"
+  ],
+  "ui.label.335": [
+    "Эффекты действуют в боях Вечности. До трёх каждого вида на владельца. Одинаковые предметы питомцев делят свойство. Защита питомца работает у основного спутника.",
+    "Effects apply in Eternity battles. Up to three of each type per owner. Identical pet items share the property. Pet protection works for the primary companion."
+  ],
+  "ui.label.336": [
+    "Не хватает древних кубов.",
+    "Not enough ancient cubes."
+  ],
+  "ui.label.337": [
+    "Стоимость: 5",
+    "Cost: 5"
+  ],
+  "ui.label.338": [
+    "Выбрать свойство",
+    "Choose property"
+  ],
+  "ui.label.339": [
+    "Достигни 150 уровня и пройди «Испытание вечности».",
+    "Reach level 150 and clear the Trial of Eternity."
+  ],
+  "ui.label.340": [
+    "Испытания продолжаются только в игре. Победы и бои сохраняются.",
+    "Trials continue only while playing. Victories and battles are saved."
+  ],
+  "ui.label.341": [
+    "Останови автоматическую охоту.",
+    "Stop auto hunting."
+  ],
+  "ui.label.342": [
+    "Владыки Вечности",
+    "Lords of Eternity"
+  ],
+  "ui.label.343": [
+    "Карты существ",
+    "Creature cards"
+  ],
+  "ui.label.344": [
+    "Нет пустых карт.",
+    "No empty cards."
+  ],
+  "ui.label.345": [
+    "Качество карты влияет на таланты. Редкость относится к виду.",
+    "Card quality affects talents. Rarity refers to the species."
+  ],
+  "ui.label.346": [
+    "Карты навыков",
+    "Skill cards"
+  ],
+  "ui.label.347": [
+    "В этой категории пока нет карт.",
+    "No cards in this category yet."
+  ],
+  "ui.label.348": [
+    "С",
+    "B"
+  ],
+  "ui.label.349": [
+    "Камни душ",
+    "Soul stones"
+  ],
+  "ui.label.350": [
+    "Шанс камня за победу — 12%. Все типы с ур. 10 врага; качества открываются по уровню врага.",
+    "Stone drop chance per victory — 12%. All types unlock at enemy level 10; qualities unlock by enemy level."
+  ],
+  "ui.label.351": [
+    "Перенос заточки на этот предмет",
+    "Transfer enhancement to this item"
+  ],
+  "ui.label.352": [
+    "Нет подходящего донора. Нужен запасной исправный предмет той же группы кузницы и слота с заточкой.",
+    "No suitable donor. Requires a spare intact enhanced item of the same forge group and slot."
+  ],
+  "ui.label.353": [
+    "Разбор экипировки",
+    "Salvage equipment"
+  ],
+  "ui.label.354": [
+    "Только обычные запасные предметы без заточки, камней, улучшений, свойств и защиты. Вещь уничтожается, золото не начисляется.",
+    "Only spare normal gear without enhancement, stones, upgrades, properties or protection. The item is destroyed and grants no gold."
+  ],
+  "ui.label.355": [
+    "Этот предмет защищён от разбора или не подходит.",
+    "This item is protected from salvage or unsuitable."
+  ],
+  "ui.label.356": [
+    "Предмет повреждён, бонусы не действуют.",
+    "Item damaged; bonuses do not apply."
+  ],
+  "ui.label.357": [
+    "Риск повреждения предмета",
+    "Risk of item damage"
+  ],
+  "ui.label.358": [
+    "Шанс заточки",
+    "Enhancement chance"
+  ],
+  "ui.label.359": [
+    "Стоимость",
+    "Cost"
+  ],
+  "ui.label.360": [
+    "Подробный расчёт",
+    "Detailed calculation"
+  ],
+  "ui.label.361": [
+    "Бонусы новых свойств и новых комплектов складываются до общего предела каждой характеристики.",
+    "Bonuses from new properties and sets stack up to each stat's shared cap."
+  ],
+  "ui.label.362": [
+    "Дополнительные свойства экипировки",
+    "Additional equipment properties"
+  ],
+  "ui.label.363": [
+    "Показан вклад до расовых и классовых множителей и общего округления.",
+    "Contribution before racial and class multipliers and overall rounding."
+  ],
+  "ui.label.364": [
+    "Боевые параметры",
+    "Combat stats"
+  ],
+  "ui.label.365": [
+    "Точность не повышает попадание выше 100%. Скорости не влияют на питомца и откат навыков.",
+    "Accuracy cannot increase hit chance above 100%. Speed does not affect pets or skill cooldowns."
+  ],
+  "ui.label.366": [
+    "Свойства",
+    "Properties"
+  ],
+  "ui.label.367": [
+    "Дополнительные свойства",
+    "Additional properties"
+  ],
+  "ui.label.368": [
+    "Нет дополнительных свойств",
+    "No additional properties"
+  ],
+  "ui.label.369": [
+    "Предмет повреждён: бонусы отключены.",
+    "Item damaged: bonuses disabled."
+  ],
+  "ui.label.370": [
+    "Влияние на героя",
+    "Effect on hero"
+  ],
+  "ui.label.371": [
+    "Этот предмет уже надет.",
+    "This item is already equipped."
+  ],
+  "ui.label.372": [
+    "Сравнение полного эффекта недоступно: предмет повреждён или не подходит по уровню.",
+    "Full comparison unavailable: item damaged or level requirement not met."
+  ],
+  "ui.label.373": [
+    "Если надеть · итог героя",
+    "If equipped · hero totals"
+  ],
+  "ui.label.374": [
+    "Характеристики героя не изменятся.",
+    "Hero stats will not change."
+  ],
+  "ui.label.375": [
+    "Итог с лимитами. Условные эффекты показаны отдельно.",
+    "Totals with caps. Conditional effects are shown separately."
+  ],
+  "ui.label.376": [
+    "Пробуждение открывается с заточки +10.",
+    "Awakening unlocks at enhancement +10."
+  ],
+  "ui.label.377": [
+    "Восстанови предмет.",
+    "Repair the item."
+  ],
+  "ui.label.378": [
+    "Выбрать нужное свойство",
+    "Choose a desired property"
+  ],
+  "ui.label.379": [
+    "Высокое качество, минимальное значение диапазона.",
+    "High quality, minimum roll in range."
+  ],
+  "ui.label.380": [
+    "◆ Уникальный эффект",
+    "◆ Unique effect"
+  ],
+  "ui.label.381": [
+    "Сравнение условных эффектов",
+    "Compare conditional effects"
+  ],
+  "ui.label.382": [
+    "Эти эффекты зависят от боя и не входят в постоянные характеристики.",
+    "These effects depend on combat and are excluded from permanent stats."
+  ],
+  "ui.label.383": [
+    "Предложение кузнеца",
+    "Forge offer"
+  ],
+  "ui.label.384": [
+    "Цена уже уплачена. Отказ сохранит старые свойства.",
+    "Cost already paid. Declining retains the old properties."
+  ],
+  "ui.label.385": [
+    "Сейчас",
+    "Current"
+  ],
+  "ui.label.386": [
+    "Сначала заверши пробуждение в кузнице.",
+    "Finish awakening at the forge first."
+  ],
+  "ui.label.387": [
+    "У предмета нет случайных свойств. Заточка и улучшение доступны отдельно.",
+    "This item has no random properties. Enhancement and upgrades are available separately."
+  ],
+  "ui.label.388": [
+    "Прежние свойства останутся до принятия нового набора.",
+    "Old properties remain until the new set is accepted."
+  ],
+  "ui.label.389": [
+    "Направление",
+    "Direction"
+  ],
+  "ui.label.390": [
+    "72% попыток направлены в выбранную группу, пока есть подходящие свойства.",
+    "72% of attempts target the selected group while eligible properties remain."
+  ],
+  "ui.label.391": [
+    "Оплата за попытку. Результат можно отклонить. Камни, заточка, пробуждение и особые эффекты сохраняются.",
+    "Pay per attempt. Result can be declined. Stones, enhancement, awakening and unique effects are preserved."
+  ],
+  "ui.label.392": [
+    "Сейчас недоступно. Проверь закрепления и направление.",
+    "Unavailable now. Check locks and direction."
+  ],
+  "ui.label.393": [
+    "открыто",
+    "unlocked"
+  ],
+  "ui.label.394": [
+    "● Герой · ✓ Босс · 🔒 Закрыто · от 180% — входы",
+    "● Hero · ✓ Boss · 🔒 Locked · zoom to 180%+ for entrances"
+  ],
+  "ui.label.395": [
+    "Охота",
+    "Hunt"
+  ],
+  "ui.label.396": [
+    "Монстры региона",
+    "Region monsters"
+  ],
+  "ui.label.397": [
+    "Город",
+    "City"
+  ],
+  "ui.label.398": [
+    "Сундуки · базовый шанс",
+    "Chests · base chance"
+  ],
+  "ui.label.399": [
+    "Нет пустых карт этого существа.",
+    "No empty cards for this creature."
+  ],
+  "ui.label.400": [
+    "Будет израсходована:",
+    "Will consume:"
+  ],
+  "ui.label.401": [
+    "АТК",
+    "ATK"
+  ],
+  "ui.label.402": [
+    "Ур.",
+    "Lv."
+  ],
+  "ui.label.403": [
+    "Добыча и шансы",
+    "Loot and chances"
+  ],
+  "ui.label.404": [
+    "В работе",
+    "In progress"
+  ],
+  "ui.label.405": [
+    "Задания откроются вместе с регионом.",
+    "Quests unlock with the region."
+  ],
+  "ui.label.406": [
+    "Выбери контракт. Награду можно забрать здесь после выполнения.",
+    "Choose a contract. Claim your reward here when it is complete."
+  ],
+  "ui.label.407": [
+    "Продано",
+    "Sold"
+  ],
+  "ui.label.408": [
+    "Заказы покупателей",
+    "Buyer orders"
+  ],
+  "ui.label.409": [
+    "Оплата сразу · 1 продажа на заказ за цикл",
+    "Instant payment · 1 sale per order per cycle"
+  ],
+  "ui.label.410": [
+    "Пока нет завершённых боёв.",
+    "No completed battles yet."
+  ],
+  "ui.label.411": [
+    "Завершённые автобои за сеанс с последнего сброса.",
+    "Auto-battles completed in this session since the last reset."
+  ],
+  "ui.label.412": [
+    "Источники урона",
+    "Damage sources"
+  ],
+  "ui.label.413": [
+    "Показаны только существа, которыми ты владеешь сейчас, а не история приручений.",
+    "Only creatures you currently own are shown, not your taming history."
+  ],
+  "ui.label.414": [
+    "В этой категории пока нет существ.",
+    "No creatures in this category yet."
+  ],
+  "ui.label.415": [
+    "Выбери два вида для равных условий. Для сравнения своих экземпляров открой характеристики питомца.",
+    "Choose two species to compare under equal conditions. To compare your own creatures, open pet stats."
+  ],
+  "ui.label.416": [
+    "Вид недоступен.",
+    "Species unavailable."
+  ],
+  "ui.label.417": [
+    "Получение карты",
+    "Obtaining the card"
+  ],
+  "ui.label.418": [
+    "Приручение требует победы над источником и пустую карту. Зеркало защищает карту при неудаче после победы.",
+    "Taming requires defeating the source and an empty card. A mirror protects the card if taming fails after victory."
+  ],
+  "ui.label.419": [
+    "Характеристики · расчётный образец",
+    "Stats · calculated example"
+  ],
+  "ui.label.420": [
+    "Это образец, не создаёт питомца и не тратит ресурсы.",
+    "This is an example; it creates no pet and consumes no resources."
+  ],
+  "ui.label.421": [
+    "Выбор участников",
+    "Select participants"
+  ],
+  "ui.label.422": [
+    "Нет приручённых питомцев.",
+    "No tamed pets."
+  ],
+  "ui.label.423": [
+    "Параметр",
+    "Stat"
+  ],
+  "ui.label.424": [
+    "*Расчётная обычная атака / интервал, без защиты, крита, навыка и времени боя. Фактический урон отличается.",
+    "*Estimated basic attack / interval, excluding defense, critical hits, skills and battle duration. Actual damage differs."
+  ],
+  "ui.label.425": [
+    "Каждый уровень добавляет 8% к базовой силе атаки, 6% к базовой силе навыка и 1 единицу к основе единства (5 здоровья, если единство повышает здоровье). Бонусы складываются с эволюцией и обучением.",
+    "Each level adds 8% to base attack power, 6% to base skill power and 1 to base unity (5 health if unity increases health). Bonuses stack with evolution and training."
+  ],
+  "ui.label.426": [
+    "Единство открывается на 3-м уровне питомца.",
+    "Unity unlocks at pet level 3."
+  ],
+  "ui.label.427": [
+    "Сила навыка — множитель его основной формулы; итог зависит от самого навыка. Зачарование не повышает здоровье или броню самого питомца напрямую.",
+    "Skill power multiplies its main formula; the result depends on the skill itself. Enchanting does not directly increase the pet's health or armor."
+  ],
+  "ui.label.428": [
+    "Первый спутник",
+    "First companion"
+  ],
+  "ui.label.429": [
+    "Приручение",
+    "Taming"
+  ],
+  "ui.label.430": [
+    "На охоте выбери монстра и нажми «Приручить» или «Зеркало».",
+    "Choose a monster in Hunt and tap Tame or Mirror."
+  ],
+  "ui.label.431": [
+    "Выберите второго питомца для сравнения",
+    "Select a second pet to compare"
+  ],
+  "ui.label.432": [
+    "Нет совпадений",
+    "No matches"
+  ],
+  "ui.label.433": [
+    "Максимальная эволюция.",
+    "Maximum evolution."
+  ],
+  "ui.label.434": [
+    "Экипировка существа",
+    "Creature equipment"
+  ],
+  "ui.label.435": [
+    "Нет подходящих доноров.",
+    "No suitable donors."
+  ],
+  "ui.label.436": [
+    "Призыв I",
+    "Summon I"
+  ],
+  "ui.label.437": [
+    "Призыв II",
+    "Summon II"
+  ],
+  "ui.label.438": [
+    "Добыча с элит, боссов, в подземельях и разломах.",
+    "Loot from elites, bosses, dungeons and rifts."
+  ],
+  "ui.label.439": [
+    "Улучшения",
+    "Upgrades"
+  ],
+  "ui.label.440": [
+    "Без модификаторов.",
+    "No modifiers."
+  ],
+  "ui.label.441": [
+    "Редкость",
+    "Rarity"
+  ],
+  "ui.label.442": [
+    "Все",
+    "All"
+  ],
+  "ui.label.443": [
+    "Сортировка",
+    "Sort"
+  ],
+  "ui.label.444": [
+    "По ступени",
+    "By tier"
+  ],
+  "ui.label.445": [
+    "По редкости",
+    "By rarity"
+  ],
+  "ui.label.446": [
+    "Высокая сложность. Проверь экипировку и запас зелий.",
+    "High difficulty. Check your equipment and potion supply."
+  ],
+  "ui.label.447": [
+    "Перековка",
+    "Reforge"
+  ],
+  "ui.label.448": [
+    "Разломы Вечности",
+    "Rifts of Eternity"
+  ],
+  "ui.label.449": [
+    "Испытания · хранители · камни разломов",
+    "Trials · guardians · rift stones"
+  ],
+  "ui.label.450": [
+    "Доступная ступень",
+    "Available tier"
+  ],
+  "ui.label.451": [
+    "Очередь",
+    "Queue"
+  ],
+  "ui.label.452": [
+    "Побед",
+    "Victories"
+  ],
+  "ui.label.453": [
+    "Освоение",
+    "Progress"
+  ],
+  "ui.label.454": [
+    "Первое прохождение ступени даёт древний куб и камень следующей ступени.",
+    "The first clear of a tier grants an ancient cube and a stone for the next tier."
+  ],
+  "ui.label.455": [
+    "Как работают разломы",
+    "How rifts work"
+  ],
+  "ui.label.456": [
+    "Камень расходуется при входе. Основные награды выдаются после победы над хранителем. Опасные свойства повышают бонус добычи. Перековка использует золото и кубы.",
+    "The stone is consumed on entry. Main rewards are granted after defeating the guardian. Dangerous modifiers increase loot bonuses. Reforging uses gold and cubes."
+  ],
+  "ui.label.457": [
+    "Автобой использует выбранные навыки и зелья. Офлайн — до 2 ч: текущий разлом и очередь до 3 камней.",
+    "Auto-battle uses selected skills and potions. Offline: up to 2 hours, current rift and a queue of up to 3 stones."
+  ],
+  "ui.label.458": [
+    "Между комнатами нет пассивного лечения. Можно использовать зелье и подготовить экипировку.",
+    "No passive healing between rooms. You can use a potion and prepare equipment."
+  ],
+  "ui.label.459": [
+    "Добыча эпохи · последний бой",
+    "Era loot · last battle"
+  ],
+  "ui.label.460": [
+    "Реликвии и сундуки автоматически поступают во вкладку «Вещи → Эхо древних».",
+    "Relics and chests automatically go to Items → Echo of the Ancients."
+  ],
+  "ui.label.461": [
+    "В последнем бою нет предметной добычи.",
+    "No item loot in the last battle."
+  ],
+  "ui.label.462": [
+    "Нет других предметов",
+    "No other items"
+  ],
+  "ui.label.463": [
+    "В этом бою нет обычной предметной добычи.",
+    "No normal item loot in this battle."
+  ],
+  "ui.label.464": [
+    "Победа!",
+    "Victory!"
+  ],
+  "ui.label.465": [
+    "Полученные награды",
+    "Rewards received"
+  ],
+  "ui.label.466": [
+    "Награды уже начислены. EXP — фактически зачисленный опыт.",
+    "Rewards have already been granted. EXP is the actual experience earned."
+  ],
+  "ui.label.467": [
+    "Расовые способности",
+    "Racial abilities"
+  ],
+  "ui.label.468": [
+    "Недостаточный уровень",
+    "Level too low"
+  ],
+  "ui.label.469": [
+    "Повреждён: бонусы не действуют.",
+    "Damaged: bonuses are inactive."
+  ],
+  "ui.label.470": [
+    "Защищён от продажи. Чтобы продать, сними защиту.",
+    "Protected from sale. Remove protection to sell."
+  ],
+  "ui.label.471": [
+    "Сравнить базу",
+    "Compare base stats"
+  ],
+  "ui.label.472": [
+    "Новый",
+    "New"
+  ],
+  "ui.label.473": [
+    "Разница",
+    "Difference"
+  ],
+  "ui.label.474": [
+    "База с улучшениями. Итог героя с лимитами ниже.",
+    "Base stats with upgrades. Final hero stats with caps are below."
+  ],
+  "ui.label.475": [
+    "Локальное сохранение недоступно. Экспортируй прогресс.",
+    "Local saving is unavailable. Export your progress."
+  ],
+  "ui.label.476": [
+    "Выбери ненужные вещи. Надетые, защищённые, улучшенные, повреждённые и особые вещи исключены.",
+    "Select unwanted items. Equipped, protected, upgraded, damaged and special items are excluded."
+  ],
+  "ui.label.477": [
+    "ЗАЩ",
+    "DEF"
+  ],
+  "ui.label.478": [
+    "Крит.",
+    "Crit."
+  ],
+  "ui.label.479": [
+    "Инвентарь",
+    "Inventory"
+  ],
+  "ui.label.480": [
+    "Все типы",
+    "All types"
+  ],
+  "ui.label.481": [
+    "Новые",
+    "New"
+  ],
+  "ui.label.482": [
+    "По рангу",
+    "By rank"
+  ],
+  "ui.label.483": [
+    "По уровню",
+    "By level"
+  ],
+  "ui.label.484": [
+    "По имени",
+    "By name"
+  ],
+  "ui.label.485": [
+    "Избранное хранится на этом устройстве отдельно от сохранения. Переход доступен только в открытые области.",
+    "Favorites are stored on this device separately from the save. Travel is available only to unlocked areas."
+  ],
+  "ui.label.486": [
+    "Пока пусто. Добавь область на карте мира.",
+    "Nothing here yet. Add an area on the world map."
+  ],
+  "ui.label.487": [
+    "Сюжетные истории виртуальных игроков. Новые эпизоды появляются постепенно; здесь можно перечитать последние четыре истории с начала. События не дают наград герою.",
+    "Stories of virtual players. New episodes appear gradually; reread the last four stories from the beginning here. Events grant no hero rewards."
+  ],
+  "ui.label.488": [
+    "Пока нет историй. Первые эпизоды появятся в мировом чате.",
+    "No stories yet. The first episodes will appear in world chat."
+  ],
+  "ui.label.489": [
+    "Последние 12 контактов. Отношения не влияют на награды.",
+    "Last 12 contacts. Relationships do not affect rewards."
+  ],
+  "ui.label.490": [
+    "Напиши в мировой чат, чтобы познакомиться.",
+    "Write in world chat to meet someone."
+  ],
+  "ui.label.491": [
+    "Пока нет знакомств. Они появятся после завершённых разговоров.",
+    "No acquaintances yet. They appear after completed conversations."
+  ],
+  "ui.label.492": [
+    "Биржа и рейтинги",
+    "Exchange and rankings"
+  ],
+  "ui.label.493": [
+    "Виртуальная экономика мира",
+    "Virtual world economy"
+  ],
+  "ui.label.494": [
+    "Симуляция торговли между виртуальными игроками. Цены биржи влияют на цену покупки героя с весом 25%. Ставки, сроки и комиссии продажи сохранены.",
+    "Simulated trading between virtual players. Exchange prices contribute 25% to the hero's purchase price. Bids, deadlines and sales fees are unchanged."
+  ],
+  "ui.label.495": [
+    "Сделок всего",
+    "Total trades"
+  ],
+  "ui.label.496": [
+    "Активных игроков",
+    "Active players"
+  ],
+  "ui.label.497": [
+    "Пока нет сделок. Биржа обновляется каждые 15 минут.",
+    "No trades yet. The exchange updates every 15 minutes."
+  ],
+  "ui.label.498": [
+    "500 виртуальных персонажей и твой герой. Индекс развития — условная оценка прогресса, не боевая мощь.",
+    "500 virtual characters and your hero. The progression index is an estimate of advancement, not combat power."
+  ],
+  "ui.label.499": [
+    "Авто",
+    "Auto"
+  ],
+  "ui.label.500": [
+    "Поединок",
+    "Duel"
+  ],
+  "ui.label.501": [
+    "Автоматические навыки героя",
+    "Automatic hero skills"
+  ],
+  "ui.label.502": [
+    "Обычные атаки",
+    "Basic attacks"
+  ],
+  "ui.label.503": [
+    "Рейтинговые поединки",
+    "Ranked duels"
+  ],
+  "ui.label.504": [
+    "Десять рангов · подбор по силе · реванши",
+    "Ten ranks · power-based matchmaking · rematches"
+  ],
+  "ui.label.505": [
+    "Соперники виртуальные. Дуэль проходит по раундам без расхода золота, предметов, HP и MP.",
+    "Opponents are virtual. Duels are turn-based and consume no gold, items, HP or MP."
+  ],
+  "ui.label.506": [
+    "Рейтинг",
+    "Rating"
+  ],
+  "ui.label.507": [
+    "Место",
+    "Place"
+  ],
+  "ui.label.508": [
+    "П / Пор / Н",
+    "W / L / D"
+  ],
+  "ui.label.509": [
+    "Проведи первую дуэль.",
+    "Complete your first duel."
+  ],
+  "ui.label.510": [
+    "Пока нет поединков.",
+    "No duels yet."
+  ],
+  "ui.label.511": [
+    "Выбери тактику: натиск — больше урона и риска; защита — меньше входящего и исходящего урона.",
+    "Choose tactics: assault means more damage and risk; defense reduces incoming and outgoing damage."
+  ],
+  "ui.label.512": [
+    "Один реванш подряд; затем выбери другого соперника. Награда — рейтинг и коллекционные ауры за новые ранги.",
+    "One consecutive rematch; then choose another opponent. Rewards: rating and collectible auras for new ranks."
+  ],
+  "ui.label.513": [
+    "Пока нет событий.",
+    "No events yet."
+  ],
+  "ui.label.514": [
+    "Таланты",
+    "Talents"
+  ],
+  "ui.label.515": [
+    "Всего 20 очков из 36 возможных рангов. Для следующего узла нужно 2 ранга предыдущего.",
+    "20 points across 36 possible ranks. The next node requires 2 ranks in the previous one."
+  ],
+  "ui.label.516": [
+    "Сброс вне боя возвращает вложенные JP и очки. Мастерство и навыки сохраняются.",
+    "Reset outside battle refunds invested JP and points. Mastery and skills are preserved."
+  ],
+  "ui.label.517": [
+    "Пассивные навыки",
+    "Passive skills"
+  ],
+  "ui.label.518": [
+    "Постоянные бонусы. Обучение вне боя и подземелья. Общие лимиты характеристик сохраняются.",
+    "Permanent bonuses. Train outside combat and dungeons. Global stat caps still apply."
+  ],
+  "ui.label.519": [
+    "Вклад в итог с учётом общих лимитов. Бонус питомца не относится к поясу.",
+    "Contribution to final stats, subject to global caps. The pet bonus excludes the belt."
+  ],
+  "ui.label.520": [
+    "Навыки профессии откроются после её выбора.",
+    "Profession skills unlock after choosing a profession."
+  ],
+  "ui.label.521": [
+    "Бонусы профессии",
+    "Profession bonuses"
+  ],
+  "ui.label.522": [
+    "Дополнительные уровни профессии перед сменой дают постоянные бонусы: +3 HP, +2 MP, +1 атака за уровень. После смены JLv начинается с 1.",
+    "Extra job levels before changing profession grant permanent bonuses: +3 HP, +2 MP, +1 attack per level. JLv restarts at 1 after changing."
+  ],
+  "ui.label.523": [
+    "Профессия",
+    "Profession"
+  ],
+  "ui.label.524": [
+    "Магазин недоступен",
+    "Shop unavailable"
+  ],
+  "ui.label.525": [
+    "Завершите или покиньте подземелье.",
+    "Complete or leave the dungeon."
+  ],
+  "ui.label.526": [
+    "За кристаллы",
+    "For crystals"
+  ],
+  "ui.label.527": [
+    "Только игровая валюта",
+    "In-game currency only"
+  ],
+  "ui.label.528": [
+    "Где взять кристаллы",
+    "Where to get crystals"
+  ],
+  "ui.label.529": [
+    "Кристаллы за первые победы над боссами, подходящие по уровню повторные победы и каждую 10-ю победу над подходящим врагом (не ниже уровня героя более чем на 15).",
+    "Crystals are awarded for first boss victories, repeat victories against level-appropriate bosses and every 10th victory against a suitable enemy (no more than 15 levels below the hero)."
+  ],
+  "ui.label.530": [
+    "Расходники",
+    "Consumables"
+  ],
+  "ui.label.531": [
+    "Новые карты открываются по мере развития. Все виды и условия получения — в Книге призывателя.",
+    "New cards unlock as you progress. See all species and how to obtain them in the Summoner's Book."
+  ],
+  "ui.label.532": [
+    "Мои лоты",
+    "My listings"
+  ],
+  "ui.label.533": [
+    "Выручка",
+    "Revenue"
+  ],
+  "ui.label.534": [
+    "Обновление",
+    "Refresh"
+  ],
+  "ui.label.535": [
+    "Нет активных лотов",
+    "No active listings"
+  ],
+  "ui.label.536": [
+    "Мои предложения",
+    "My offers"
+  ],
+  "ui.label.537": [
+    "До 8 лотов. Сбор при выставлении 5% (минимум 1), налог при продаже 5%, округление вверх. Низкая цена ускоряет продажу. Отмена возвращает товар, но не сбор.",
+    "Up to 8 listings. Listing fee 5% (minimum 1), sales tax 5%, rounded up. Lower prices sell faster. Cancellation returns the item but not the fee."
+  ],
+  "ui.label.538": [
+    "Нет товаров для продажи",
+    "No items to sell"
+  ],
+  "ui.label.539": [
+    "Выставить добычу",
+    "List loot"
+  ],
+  "ui.label.540": [
+    "Размещение 5% (мин. 1), налог 5%. Сбор не возвращается.",
+    "Listing fee 5% (min. 1), sales tax 5%. The fee is non-refundable."
+  ],
+  "ui.label.541": [
+    "Нет доступных лотов",
+    "No available listings"
+  ],
+  "ui.label.542": [
+    "Живой аукцион",
+    "Live auction"
+  ],
+  "ui.label.543": [
+    "Виртуальные продавцы · цены биржи",
+    "Virtual sellers · exchange prices"
+  ],
+  "ui.label.544": [
+    "Сумка",
+    "Bag"
+  ],
+  "ui.label.545": [
+    "Склад",
+    "Storage"
+  ],
+  "ui.label.546": [
+    "Нет ресурсов",
+    "No resources"
+  ],
+  "ui.label.547": [
+    "Занято",
+    "Occupied"
+  ],
+  "ui.label.548": [
+    "Свободно",
+    "Free"
+  ],
+  "ui.label.549": [
+    "Вместимость",
+    "Capacity"
+  ],
+  "ui.label.550": [
+    "Хранятся расходники, материалы и пустые карты. Склад не участвует в бою и кузнице.",
+    "Stores consumables, materials and empty cards. Storage is unavailable to combat and the forge."
+  ],
+  "ui.label.551": [
+    "Скрытая деревня",
+    "Hidden Village"
+  ],
+  "ui.label.552": [
+    "Пропуск на 30 минут активной игры. Восстановление выносливости вне боя в 4 раза быстрее.",
+    "Pass for 30 minutes of active play. Stamina regenerates 4 times faster outside combat."
+  ],
+  "ui.label.553": [
+    "Выбери обычного врага и нажми «Начать офлайн-охоту». Для разломов — отдельный режим.",
+    "Choose a normal enemy and tap Start offline hunt. Rifts have a separate mode."
+  ],
+  "ui.label.554": [
+    "Офлайн — до 2 ч, аукцион — до 24 ч. При возвращении обычная охота останавливается.",
+    "Offline: up to 2 hours; auction: up to 24 hours. Normal hunting stops on return."
+  ],
+  "ui.label.555": [
+    "Зелья при HP ниже",
+    "Use potions when HP is below"
+  ],
+  "ui.label.556": [
+    "Остановка при HP",
+    "Stop at HP"
+  ],
+  "ui.label.557": [
+    "Остановка при MP",
+    "Stop at MP"
+  ],
+  "ui.label.558": [
+    "Что продаёт фильтр",
+    "What the filter sells"
+  ],
+  "ui.label.559": [
+    "Фильтр продаёт только новые обычные вещи без свойств, строго ниже надетой вещи по группе кузницы и уровню. Старые вещи и реликвии не затрагиваются.",
+    "The filter only sells newly acquired common items without affixes, strictly below the equipped item in forge group and level. Old items and relics are unaffected."
+  ],
+  "ui.label.560": [
+    "Навыки по приоритету",
+    "Skill priority"
+  ],
+  "ui.label.561": [
+    "Порядок выбора задаёт приоритет. Лечение и защита учитывают HP; усиления не обновляются раньше срока.",
+    "Selection order sets priority. Healing and protection consider HP; buffs are not refreshed early."
+  ],
+  "ui.label.562": [
+    "Пока нет записанных находок.",
+    "No recorded finds yet."
+  ],
+  "ui.label.563": [
+    "Уведомления о победе",
+    "Victory notifications"
+  ],
+  "ui.label.564": [
+    "Ценные: редкие карты существ, карты боссов, сундуки, реликвии, улучшенные карты и камни разломов. При автоохоте — сводка, не всплывающие окна.",
+    "Valuables: rare creature cards, boss cards, chests, relics, upgraded cards and rift stones. Auto-hunting shows a summary instead of pop-ups."
+  ],
+  "ui.label.565": [
+    "Пока тебя не было",
+    "While you were away"
+  ],
+  "ui.label.566": [
+    "Нет предметной добычи.",
+    "No item loot."
+  ],
+  "ui.label.567": [
+    "Подземелья",
+    "Dungeons"
+  ],
+  "ui.label.568": [
+    "Доступно",
+    "Available"
+  ],
+  "ui.label.569": [
+    "Ключей всего",
+    "Total keys"
+  ],
+  "ui.label.570": [
+    "Нет подземелий в этом разделе. Выбери другую область или фильтр «Все».",
+    "No dungeons in this section. Choose another area or the All filter."
+  ],
+  "ui.label.571": [
+    "Награда за завершение",
+    "Completion reward"
+  ],
+  "ui.label.572": [
+    "Противники близкого уровня могут оставить реликвию, сундук с крыльями или искру пробуждения. Крылья находятся только в сундуках.",
+    "Level-appropriate opponents may drop a relic, a wing chest or an awakening spark. Wings are found only in chests."
+  ],
+  "ui.label.573": [
+    "Базовые награды",
+    "Base rewards"
+  ],
+  "ui.label.574": [
+    "Базовые значения до действующих усилителей, выносливости и поправки на уровень. Вероятности отдельных бросков, не суммируются.",
+    "Base values before active boosts, stamina and level adjustment. Individual roll probabilities do not add together."
   ]
 };
   const languages=['ru','en'];

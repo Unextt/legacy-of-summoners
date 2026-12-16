@@ -59,7 +59,7 @@ function eraHero(){
  return '<header class="era-hero"><div class="era-id"><div class="era-face">'+heroArt('portrait')+'</div><div><h1>'+esc(s.name)+'</h1><small>'+esc(G.profession(s))+'</small></div>'+heroLevelBadge(s.lv)+btn('Герой ›','infoOpen:hero')+'</div>'+
   (context?'<div class="era-metrics">'+context+'</div>':'')+
   (huntTab?'<div class="era-exp"><small>EXP '+(s.lv===G.MAX_LEVEL?'MAX':s.xp+' / '+G.need(s))+'</small>'+bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')+'<small>'+vitality+'</small></div>':'')+
-  (!storeOk?'<p class="danger">Сохранение недоступно. Экспортируй прогресс.</p>':'')+'</header>';
+  (!storeOk?'<p class="danger">'+uiLabel("Сохранение недоступно. Экспортируй прогресс.")+'</p>':'')+'</header>';
 }
 function eraActivity(){
  const q=petPanel(),roster=Object.keys(s.pets);
