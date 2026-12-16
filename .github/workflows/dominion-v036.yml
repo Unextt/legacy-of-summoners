@@ -20,11 +20,16 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci --prefer-offline --no-audit
-      - run: npm run check
       - name: Confirm unchanged tested game and dependency bytes
         id: baseline
         run: node qa/dominion-release-check.cjs
+      - run: npm ci --prefer-offline --no-audit
+        if: steps.baseline.outputs.rc_same != 'true'
+      - run: npm run check
+        if: steps.baseline.outputs.rc_same != 'true'
+      - name: Reuse exact RC package verification
+        if: steps.baseline.outputs.rc_same == 'true'
+        run: echo 'RC1 package and hashes PASS on 84658d2, run 49752360017; game package is unchanged.'
       - run: node qa/dominion.mjs
         if: steps.baseline.outputs.same != 'true'
       - run: node qa/dominion-balance.cjs

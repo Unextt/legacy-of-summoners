@@ -5,7 +5,7 @@ const base='29848cf1e75bd03646440421f81c1712420a9e09';
 const engine=process.argv[2]||'chromium',out='qa-output/dominion/'+engine;
 fs.mkdirSync(out,{recursive:true});
 const pause=()=>{localStorage.setItem('summoners-world-fx-v023','off');const timer=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a)};
-const status=(p,type='PWA_CACHE_STATUS')=>p.evaluate(async type=>{const r=await navigator.serviceWorker.ready;return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error(type)),120000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};r.active.postMessage({type},[channel.port2]);})},type);
+const status=(p,type='PWA_CACHE_STATUS',waiting=false)=>p.evaluate(async ({type,waiting})=>{const r=await navigator.serviceWorker.ready,w=waiting?r.waiting:r.active;if(!w)throw Error('Missing '+(waiting?'waiting':'active')+' worker');return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error(type)),120000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};w.postMessage({type},[channel.port2]);})},{type,waiting});
 (async()=>{
  const l=await host(true,base),b=await launch(engine);
  try{
@@ -16,7 +16,17 @@ const status=(p,type='PWA_CACHE_STATUS')=>p.evaluate(async type=>{const r=await 
   const before=await p.evaluate(hero=>{s=G.load(JSON.stringify(hero));s.clears.eternalTrial=1;s.auto=false;s.hp=G.maxHp(s);if(!save())throw Error('fixture save');render();return [s.name,s.lv,s.gold,s.weapon]},profile());
   l.old=false;await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update()});
   await p.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:150000});
-  await p.close();await l.cut();
+  const staged=await status(p,'PWA_CACHE_VERIFY',true);
+  assert(staged.complete);assert.equal(staged.version,'V0.36 RC1');
+  assert.equal((await status(p)).cache,old.cache,'old controller must remain while old game is open');
+  assert.equal(await p.evaluate(()=>caches.keys().then(keys=>keys.length)),2,'both verified caches must exist before activation');
+  console.log('Verified waiting worker',staged.version,staged.count,staged.cache);
+  // Let the browser finish the installed -> activated transition while the
+  // origin remains available and without any old controlled clients.
+  await p.goto('about:blank');await p.close();
+  assert.equal(c.pages().length,0);
+  await new Promise(r=>setTimeout(r,7000));
+  await l.cut();
   // Chromium can serve the previous controller on the first offline navigation
   // if the old client is still retiring. Never keep that client open during
   // activation: close it, leave zero pages, and retry a genuine offline launch.

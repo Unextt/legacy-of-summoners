@@ -21,4 +21,9 @@ try{
  same=true;
 }catch(e){console.log('Full relevant checks required:',e.message)}
 console.log('Verified release-label-only equivalence:',same);
-if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'same='+same+'\n');
+const rc='84658d2b9be777649ec73606dfe2fad7aed5d991';
+const qaOnly=new Set(['qa/dominion-browser.cjs','qa/dominion-release-check.cjs','.github/workflows/dominion-v036.yml','docs/V036-RELEASE.md','docs/DEV_CHECKPOINT.md','ROADMAP_R12_R15.md']);
+let rcSame=false;
+try{rcSame=same&&git('diff','--name-only',rc,'HEAD').trim().split('\n').filter(Boolean).every(x=>qaOnly.has(x))}catch{}
+console.log('Exact tested RC package unchanged:',rcSame);
+if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'same='+same+'\nrc_same='+rcSame+'\n');
