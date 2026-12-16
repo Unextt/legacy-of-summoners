@@ -66,6 +66,10 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.evaluate(()=>uiLabel('Купить · 100')),expected==='ru'?'Купить · 100':'Buy · 100');
    assert.equal(await page.evaluate(()=>petIndividualText('wolf')),expected==='ru'?'Наносит удар и вызывает кровотечение на 4 с.':'Strike and inflict bleeding for 4s.');
    assert.equal(await page.evaluate(()=>LosI18n.t('quest.q1.desc')),expected==='ru'?'Победи 3 пещерных крыс.':'Defeat 3 cave rats.');
+   await page.evaluate(()=>act('infoOpen:arena'));
+   assert((await page.locator('.arena-tier').innerText()).includes(expected==='ru'?'Серебро':'Silver'));
+   assert((await page.locator('[data-act="arenaTactic:balanced"]').innerText()).includes(expected==='ru'?'Баланс':'Balanced'));
+   await page.evaluate(()=>act('infoClose'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
@@ -81,7 +85,7 @@ fs.mkdirSync(out,{recursive:true});
    const translated="Александр, you've reached level 30! Well done.";
    assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
    assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
-   checks.push({chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   checks.push({arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   assert.deepEqual(errors,[]);

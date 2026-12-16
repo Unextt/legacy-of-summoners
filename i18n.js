@@ -17603,6 +17603,262 @@
   "pet.training.skillScale": [
     "+12% силы до 5 ранга, затем +6%",
     "+12% power per rank through rank 5, then +6%"
+  ],
+  "arena.ui.tactic.balanced": [
+    "Баланс",
+    "Balanced"
+  ],
+  "arena.ui.tactic.aggressive": [
+    "Натиск",
+    "Assault"
+  ],
+  "arena.ui.tactic.guard": [
+    "Защита",
+    "Defensive"
+  ],
+  "arena.ui.result.win": [
+    "Победа",
+    "Victory"
+  ],
+  "arena.ui.result.loss": [
+    "Поражение",
+    "Defeat"
+  ],
+  "arena.ui.result.draw": [
+    "Ничья",
+    "Draw"
+  ],
+  "arena.ui.kind.hit": [
+    "Удар",
+    "Hit"
+  ],
+  "arena.ui.kind.crit": [
+    "Крит",
+    "Critical hit"
+  ],
+  "arena.ui.kind.skill": [
+    "Навык",
+    "Skill"
+  ],
+  "arena.ui.kind.pet": [
+    "Питомец",
+    "Pet"
+  ],
+  "arena.ui.kind.heal": [
+    "Лечение",
+    "Healing"
+  ],
+  "arena.ui.kind.miss": [
+    "Промах",
+    "Miss"
+  ],
+  "arena.ui.kind.shield": [
+    "Щит",
+    "Shield"
+  ],
+  "arena.ui.kind.absorb": [
+    "Поглощение",
+    "Absorption"
+  ],
+  "arena.ui.kind.status": [
+    "Эффект",
+    "Effect"
+  ],
+  "arena.ui.kind.bleed": [
+    "Периодический урон",
+    "Damage over time"
+  ],
+  "arena.ui.tier.1": [
+    "Новобранец",
+    "Recruit"
+  ],
+  "arena.ui.tier.2": [
+    "Бронза",
+    "Bronze"
+  ],
+  "arena.ui.tier.3": [
+    "Серебро",
+    "Silver"
+  ],
+  "arena.ui.tier.4": [
+    "Золото",
+    "Gold"
+  ],
+  "arena.ui.tier.5": [
+    "Платина",
+    "Platinum"
+  ],
+  "arena.ui.tier.6": [
+    "Алмаз",
+    "Diamond"
+  ],
+  "arena.ui.tier.7": [
+    "Мастер",
+    "Master"
+  ],
+  "arena.ui.tier.8": [
+    "Грандмастер",
+    "Grandmaster"
+  ],
+  "arena.ui.tier.9": [
+    "Чемпион",
+    "Champion"
+  ],
+  "arena.ui.tier.10": [
+    "Легенда",
+    "Legend"
+  ],
+  "arena.ui.remaining": [
+    "Следующий бой через {seconds} с.",
+    "Next duel in {seconds} s."
+  ],
+  "arena.ui.busy": [
+    "Заверши текущий бой или восстановись.",
+    "Finish the current fight or recover first."
+  ],
+  "arena.ui.match": [
+    "Подбор по уровню, рейтингу и расчётной силе.",
+    "Matchmaking uses level, rating and estimated strength."
+  ],
+  "arena.ui.nextTier": [
+    "До следующего ранга: {points} оч.",
+    "Next rank in {points} pts."
+  ],
+  "arena.ui.maxTier": [
+    "Высший ранг",
+    "Highest rank"
+  ],
+  "arena.ui.final": [
+    "Итог · {result} · {delta} оч.",
+    "Result · {result} · {delta} pts"
+  ],
+  "arena.ui.round": [
+    "Раунд {current} / {total}",
+    "Round {current} / {total}"
+  ],
+  "arena.ui.start": [
+    "Начало дуэли",
+    "Duel starts"
+  ],
+  "arena.ui.self": [
+    "Ты",
+    "You"
+  ],
+  "arena.ui.opponent": [
+    "Соперник",
+    "Opponent"
+  ],
+  "arena.ui.matchSeconds": [
+    "{seconds} с расчётного боя",
+    "{seconds} s of simulated combat"
+  ],
+  "arena.ui.score": [
+    " · Счёт {wins}:{losses}",
+    " · Record {wins}:{losses}"
+  ],
+  "arena.ui.rivalRecord": [
+    "Победы {wins} · поражения {losses} · ничьи {draws}",
+    "Wins {wins} · losses {losses} · draws {draws}"
+  ],
+  "arena.ui.unavailable": [
+    "Поединок недоступен. Проверь соперника.",
+    "Duel unavailable. Check your opponent."
+  ],
+  "arena.ui.easier": [
+    "Легче",
+    "Easier"
+  ],
+  "arena.ui.equal": [
+    "Равный",
+    "Even match"
+  ],
+  "arena.ui.harder": [
+    "Сложнее",
+    "Harder"
+  ],
+  "arena.ui.rematch": [
+    "Реванш",
+    "Rematch"
+  ],
+  "arena.ui.miss": [
+    "Мимо",
+    "Miss"
+  ],
+  "arena.ui.shield": [
+    "Щит",
+    "Shield"
+  ],
+  "arena.ui.health": [
+    "Здоровье",
+    "Health"
+  ],
+  "arena.ui.mana": [
+    "Мана",
+    "Mana"
+  ],
+  "arena.ui.status.shield": [
+    "Щит",
+    "Shield"
+  ],
+  "arena.ui.status.weak": [
+    "Ослабление",
+    "Weakened"
+  ],
+  "arena.ui.status.stun": [
+    "Оглушение",
+    "Stunned"
+  ],
+  "arena.ui.status.slow": [
+    "Замедление",
+    "Slowed"
+  ],
+  "arena.ui.status.bleed": [
+    "Кровотечение",
+    "Bleeding"
+  ],
+  "arena.ui.status.burn": [
+    "Горение",
+    "Burning"
+  ],
+  "arena.ui.status.poison": [
+    "Яд",
+    "Poisoned"
+  ],
+  "arena.ui.status.bond": [
+    "Связь",
+    "Bond"
+  ],
+  "arena.ui.status.hot": [
+    "Лечение",
+    "Healing"
+  ],
+  "arena.ui.status.haste": [
+    "Ускорение",
+    "Haste"
+  ],
+  "arena.ui.status.accuracy": [
+    "Точность",
+    "Accuracy"
+  ],
+  "arena.ui.status.cast": [
+    "Колдовство",
+    "Casting"
+  ],
+  "arena.ui.status.mark": [
+    "Метка света",
+    "Mark of Light"
+  ],
+  "chat.social.arena.0": [
+    "На арене герой оказался сильнее. В следующий раз возьму реванш!",
+    "The hero was stronger in the arena. I'll get my rematch next time!"
+  ],
+  "chat.social.arena.1": [
+    "Победа на арене! Кто хочет проверить свою сборку?",
+    "Arena victory! Who wants to test their build?"
+  ],
+  "chat.social.arena.2": [
+    "На арене ничья. Вот это был напряжённый поединок!",
+    "A draw in the arena. That was a close duel!"
   ]
 };
   const languages=['ru','en'];
