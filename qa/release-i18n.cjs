@@ -40,6 +40,20 @@ for(const [id,name] of Object.entries(G.materials))assert.equal(dictionaries.ru[
 for(const [id,name] of G.stoneFamilies)assert.equal(dictionaries.ru['stoneFamily.'+id+'.name'],name,id);
 G.stoneQualityNames.forEach((name,i)=>assert.equal(dictionaries.ru['stoneQuality.'+i+'.name'],name));
 for(const [kind,catalog] of Object.entries({dungeon:G.dungeons,city:G.cities,rift:G.Rifts.themes,quest:G.quests}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);
+for(const [kind,catalog] of Object.entries({skill:G.skills,path:G.paths,spec:G.specs,identity:G.Legend.catalog}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.desc'],a.desc,kind+'/'+id);
+for(const [id,a] of Object.entries(G.Legend.catalog))assert.equal(dictionaries.ru['identity.'+id+'.name'],a.name,id);
+const effectKeys=JSON.parse(fs.readFileSync('src/ui/session.js','utf8').match(/const skillEffectKeys=Object.freeze\(([^\n]+)\);/)[1]);
+for(const [label,id] of Object.entries(effectKeys))assert.equal(dictionaries.ru['skill.effect.'+id],label,id);
+for(const race of Object.keys(G.races)){
+ const s=G.fresh('QA',race);for(const id of G.raceSlots)assert.equal(dictionaries.ru['racial.'+race+'.'+id+'.desc'],G.racialSkill(s,id).desc);
+ for(const spec of Object.keys(G.specs)){
+  const p=G.fresh('QA',race);Object.assign(p,{lv:150,spec,path:G.specs[spec].path});
+  for(const withPet of [false,true]){
+   if(withPet){const id=G.grantPet(p,'wolf');G.assignPet(p,id,'active');}
+   for(const id of Object.keys(G.skills))for(const r of G.skillPreview(p,id,1,1)?.rows||[])assert(Object.hasOwn(effectKeys,r.label),id+' / '+r.label);
+  }
+ }
+}
 assert.equal(dictionaries.en['gear.twig.name'],"Apprentice's Staff");
 assert.equal(dictionaries.en['enemy.rat.name'],'Cave Rat');
 assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");

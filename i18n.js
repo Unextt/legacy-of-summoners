@@ -5102,6 +5102,1030 @@
   "quest.city-craft-13.name": [
     "Поручение: Ирион",
     "Errand: Irion"
+  ],
+  "skill.bolt.desc": [
+    "Магический урон",
+    "Magic damage"
+  ],
+  "skill.drain.desc": [
+    "Урон и лечение",
+    "Damage and healing"
+  ],
+  "skill.curse.desc": [
+    "Ослабляет атаки врага на 6 сек.",
+    "Weakens enemy attacks for 6 sec."
+  ],
+  "skill.ward.desc": [
+    "Поглощает урон на 6 сек.",
+    "Absorbs damage for 6 sec."
+  ],
+  "skill.stun.desc": [
+    "Прерывает тяжёлую атаку и оглушает",
+    "Interrupts a heavy attack and stuns"
+  ],
+  "skill.arcane.desc": [
+    "Сильный магический удар",
+    "Powerful magic strike"
+  ],
+  "skill.cleave.desc": [
+    "Физический удар",
+    "Physical strike"
+  ],
+  "skill.bond.desc": [
+    "Усиливает атаки питомца на 8 сек.",
+    "Boosts pet attacks for 8 sec."
+  ],
+  "skill.calamity.desc": [
+    "Мощный магический удар",
+    "Powerful magic strike"
+  ],
+  "skill.renewal.desc": [
+    "Восстанавливает HP",
+    "Restores HP"
+  ],
+  "skill.bastion.desc": [
+    "Мощный защитный щит",
+    "Powerful protective shield"
+  ],
+  "skill.frenzy.desc": [
+    "Физический удар с повышенным множителем",
+    "Physical strike with an increased multiplier"
+  ],
+  "skill.huntcall.desc": [
+    "Удар питомца и усиление его атак",
+    "Pet strike and attack boost"
+  ],
+  "skill.spiritward.desc": [
+    "Лечение и щит при призванном питомце",
+    "Healing and shield with a summoned pet"
+  ],
+  "skill.sig_pyro.desc": [
+    "Магический удар",
+    "Magic strike"
+  ],
+  "skill.sig_frostseer.desc": [
+    "Урон и оглушение",
+    "Damage and stun"
+  ],
+  "skill.sig_bloodsage.desc": [
+    "Урон и лечение",
+    "Damage and healing"
+  ],
+  "skill.sig_assassin.desc": [
+    "Физический удар",
+    "Physical strike"
+  ],
+  "skill.sig_templar.desc": [
+    "Защитный щит",
+    "Protective shield"
+  ],
+  "skill.sig_ranger.desc": [
+    "Урон и кровотечение",
+    "Damage and bleeding"
+  ],
+  "skill.sig_dragonmaster.desc": [
+    "Мощная атака питомца",
+    "Powerful pet attack"
+  ],
+  "skill.sig_wardenpet.desc": [
+    "Восстанавливает HP",
+    "Restores HP"
+  ],
+  "skill.sig_soulbinder.desc": [
+    "Усиливает питомца",
+    "Strengthens the pet"
+  ],
+  "skill.astral.desc": [
+    "Высший навык профессии",
+    "Advanced profession skill"
+  ],
+  "skill.onslaught.desc": [
+    "Высший навык профессии",
+    "Advanced profession skill"
+  ],
+  "skill.pack.desc": [
+    "Высший навык профессии",
+    "Advanced profession skill"
+  ],
+  "skill.legend_chaos_1.desc": [
+    "магический удар, ослабление. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, weaken. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_chaos_2.desc": [
+    "магический удар, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, restore mana. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_chaos_3.desc": [
+    "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_oracle_1.desc": [
+    "щит, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
+    "shield, restore mana. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_oracle_2.desc": [
+    "магический удар, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, restore mana. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_oracle_3.desc": [
+    "исцеление, щит, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
+    "heal, shield, restore mana. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_pyro_1.desc": [
+    "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_pyro_2.desc": [
+    "магический удар, детонация горения. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, detonate burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_pyro_3.desc": [
+    "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_frostseer_1.desc": [
+    "магический удар, замедление. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, slow. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_frostseer_2.desc": [
+    "магический удар, прерывание тяжёлой атаки, замедление. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, interrupt heavy attack, slow. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_frostseer_3.desc": [
+    "магический удар, дополнительный урон по замедленной цели, замедление. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, bonus damage to slowed targets, slow. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_bloodsage_1.desc": [
+    "магический удар, вампиризм. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, life steal. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_bloodsage_2.desc": [
+    "расход части HP, магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
+    "spend part of HP, magic strike, burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_bloodsage_3.desc": [
+    "магический удар, вампиризм, исцеление. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, life steal, heal. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_guardian_1.desc": [
+    "физический удар, щит. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, shield. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_guardian_2.desc": [
+    "щит, ослабление. Эффект усиливается текущими классовыми зарядами.",
+    "shield, weaken. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_guardian_3.desc": [
+    "щит, физический удар, исцеление. Эффект усиливается текущими классовыми зарядами.",
+    "shield, physical strike, heal. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_ravager_1.desc": [
+    "физический удар, ускорение автоатаки героя. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, accelerate hero's next basic attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_ravager_2.desc": [
+    "расход части HP, физический удар, вампиризм. Эффект усиливается текущими классовыми зарядами.",
+    "spend part of HP, physical strike, life steal. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_ravager_3.desc": [
+    "физический удар, дополнительный урон по цели ниже 40% HP. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, bonus damage against targets below 40% HP. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_assassin_1.desc": [
+    "физический удар, ускорение автоатаки героя. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, accelerate hero's next basic attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_assassin_2.desc": [
+    "физический удар, кровотечение. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, bleeding. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_assassin_3.desc": [
+    "физический удар, дополнительный урон по цели ниже 40% HP. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, bonus damage against targets below 40% HP. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_templar_1.desc": [
+    "щит, исцеление. Эффект усиливается текущими классовыми зарядами.",
+    "shield, heal. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_templar_2.desc": [
+    "физический удар, дополнительный урон при наличии щита. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, bonus damage while shielded. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_templar_3.desc": [
+    "физический удар, щит, ослабление. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, shield, weaken. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_ranger_1.desc": [
+    "физический удар. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_ranger_2.desc": [
+    "физический удар, кровотечение, замедление. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, bleeding, slow. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_ranger_3.desc": [
+    "физический удар, кровотечение. Эффект усиливается текущими классовыми зарядами.",
+    "physical strike, bleeding. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_beast_1.desc": [
+    "усиление связи, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
+    "bond boost, accelerate pet's next attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_beast_2.desc": [
+    "удар питомца, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
+    "pet strike, accelerate pet's next attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_beast_3.desc": [
+    "удар питомца, усиление связи, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
+    "pet strike, bond boost, accelerate pet's next attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_spirit_1.desc": [
+    "исцеление, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
+    "heal, restore mana. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_spirit_2.desc": [
+    "щит, ослабление. Эффект усиливается текущими классовыми зарядами.",
+    "shield, weaken. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_spirit_3.desc": [
+    "исцеление, щит, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
+    "heal, shield, accelerate pet's next attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_dragonmaster_1.desc": [
+    "удар питомца, горение. Эффект усиливается текущими классовыми зарядами.",
+    "pet strike, burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_dragonmaster_2.desc": [
+    "удар питомца, горение. Эффект усиливается текущими классовыми зарядами.",
+    "pet strike, burn. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_dragonmaster_3.desc": [
+    "удар питомца, усиление связи, щит. Эффект усиливается текущими классовыми зарядами.",
+    "pet strike, bond boost, shield. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_wardenpet_1.desc": [
+    "удар питомца, защита стаи. Эффект усиливается текущими классовыми зарядами.",
+    "pet strike, pack guard. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_wardenpet_2.desc": [
+    "защита стаи, щит. Эффект усиливается текущими классовыми зарядами.",
+    "pack guard, shield. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_wardenpet_3.desc": [
+    "исцеление, защита стаи, удар питомца. Эффект усиливается текущими классовыми зарядами.",
+    "heal, pack guard, pet strike. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_soulbinder_1.desc": [
+    "усиление связи, восстановление маны, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
+    "bond boost, restore mana, accelerate pet's next attack. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_soulbinder_2.desc": [
+    "щит, защита стаи, исцеление. Эффект усиливается текущими классовыми зарядами.",
+    "shield, pack guard, heal. Scalable effects are boosted by class charges."
+  ],
+  "skill.legend_soulbinder_3.desc": [
+    "магический удар, удары призванных питомцев, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
+    "magic strike, summoned pet strikes, restore mana. Scalable effects are boosted by class charges."
+  ],
+  "racial.shadow.bolt.desc": [
+    "Магический урон",
+    "Magic damage"
+  ],
+  "racial.shadow.drain.desc": [
+    "Урон и лечение",
+    "Damage and healing"
+  ],
+  "racial.shadow.curse.desc": [
+    "Снижает урон врага и усиливает следующий прямой удар",
+    "Reduces enemy damage and boosts the next direct strike"
+  ],
+  "racial.shadow.ward.desc": [
+    "Поглощает урон",
+    "Absorbs damage"
+  ],
+  "racial.shadow.stun.desc": [
+    "Оглушает и прерывает тяжёлую атаку",
+    "Stuns and interrupts heavy attacks"
+  ],
+  "racial.dawn.bolt.desc": [
+    "Урон и ослабление следующей обычной атаки",
+    "Damage and weakens the next basic attack"
+  ],
+  "racial.dawn.drain.desc": [
+    "Магический удар и лечение героя",
+    "Magic strike and hero healing"
+  ],
+  "racial.dawn.curse.desc": [
+    "Снижает урон врага",
+    "Reduces enemy damage"
+  ],
+  "racial.dawn.ward.desc": [
+    "Усиленный щит",
+    "Enhanced shield"
+  ],
+  "racial.dawn.stun.desc": [
+    "Оглушает и ослабляет следующую обычную атаку",
+    "Stuns and weakens the next basic attack"
+  ],
+  "racial.wild.bolt.desc": [
+    "Физический урон",
+    "Physical damage"
+  ],
+  "racial.wild.drain.desc": [
+    "Физический удар, мгновенное и постепенное лечение",
+    "Physical strike, instant and gradual healing"
+  ],
+  "racial.wild.curse.desc": [
+    "Яд и снижение урона врага, пока действует яд",
+    "Poison and reduced enemy damage while poisoned"
+  ],
+  "racial.wild.ward.desc": [
+    "Щит и ускорение атак",
+    "Shield and accelerated attacks"
+  ],
+  "racial.wild.stun.desc": [
+    "Прерывание и замедление обычного врага",
+    "Interrupts and slows a regular enemy"
+  ],
+  "path.mage.desc": [
+    "Магическая атака и мана",
+    "Magic attack and mana"
+  ],
+  "path.warrior.desc": [
+    "Физическая атака и защита",
+    "Physical attack and defense"
+  ],
+  "path.summoner.desc": [
+    "Усиление питомца",
+    "Pet empowerment"
+  ],
+  "spec.chaos.desc": [
+    "Магическая атака +10%",
+    "Magic attack +10%"
+  ],
+  "spec.oracle.desc": [
+    "Мана +20%, сопротивление +4",
+    "Mana +20%, resistance +4"
+  ],
+  "spec.guardian.desc": [
+    "HP +15%, защита +4",
+    "HP +15%, defense +4"
+  ],
+  "spec.ravager.desc": [
+    "Повышает шанс крита (например, 10% → 18%, максимум базового шанса 35%), быстрее атаки",
+    "Increased critical chance (e.g. 10% → 18%, base chance capped at 35%) and faster attacks"
+  ],
+  "spec.beast.desc": [
+    "Урон питомца +25%",
+    "Pet damage +25%"
+  ],
+  "spec.spirit.desc": [
+    "HP +10%, лечение питомца усилено",
+    "HP +10%, enhanced pet healing"
+  ],
+  "spec.pyro.desc": [
+    "Особый навык: Метеор",
+    "Signature skill: Meteor"
+  ],
+  "spec.frostseer.desc": [
+    "Особый навык: Ледяная печать",
+    "Signature skill: Ice Seal"
+  ],
+  "spec.bloodsage.desc": [
+    "Особый навык: Кровавый вихрь",
+    "Signature skill: Blood Vortex"
+  ],
+  "spec.assassin.desc": [
+    "Особый навык: Точный разрез",
+    "Signature skill: Precision Cut"
+  ],
+  "spec.templar.desc": [
+    "Особый навык: Световая крепость",
+    "Signature skill: Fortress of Light"
+  ],
+  "spec.ranger.desc": [
+    "Особый навык: Залп",
+    "Signature skill: Volley"
+  ],
+  "spec.dragonmaster.desc": [
+    "Особый навык: Зов древних",
+    "Signature skill: Call of the Ancients"
+  ],
+  "spec.wardenpet.desc": [
+    "Особый навык: Общее дыхание",
+    "Signature skill: Shared Breath"
+  ],
+  "spec.soulbinder.desc": [
+    "Особый навык: Печать единства",
+    "Signature skill: Seal of Unity"
+  ],
+  "identity.chaos.name": [
+    "Нестабильность",
+    "Instability"
+  ],
+  "identity.chaos.desc": [
+    "Три магических попадания усиливают следующий магический удар на 12%.",
+    "Three magic hits boost the next magic strike by 12%."
+  ],
+  "identity.oracle.name": [
+    "Предвидение",
+    "Foresight"
+  ],
+  "identity.oracle.desc": [
+    "Три применения навыков возвращают 3% максимальной маны.",
+    "Three skill uses restore 3% of maximum mana."
+  ],
+  "identity.pyro.name": [
+    "Жар",
+    "Heat"
+  ],
+  "identity.pyro.desc": [
+    "Четыре магических попадания воспламеняют цель на два тика горения.",
+    "Four magic hits ignite the target for two burn ticks."
+  ],
+  "identity.frostseer.name": [
+    "Иней",
+    "Frost"
+  ],
+  "identity.frostseer.desc": [
+    "Три магических попадания замедляют врага на 3 с, босса — на 1 с.",
+    "Three magic hits slow the enemy for 3 sec., or a boss for 1 sec."
+  ],
+  "identity.bloodsage.name": [
+    "Кровавый долг",
+    "Blood Debt"
+  ],
+  "identity.bloodsage.desc": [
+    "Четыре попадания при HP ниже 75% восстанавливают до 3% максимального HP.",
+    "Four hits while below 75% HP restore up to 3% of maximum HP."
+  ],
+  "identity.guardian.name": [
+    "Контратака",
+    "Counterattack"
+  ],
+  "identity.guardian.desc": [
+    "Три заблокированных обычных удара усиливают следующую физическую атаку на 15%.",
+    "Three blocked basic hits boost the next physical attack by 15%."
+  ],
+  "identity.ravager.name": [
+    "Ярость",
+    "Rage"
+  ],
+  "identity.ravager.desc": [
+    "Три обычных удара, нанёсших герою урон, усиливают следующую физическую атаку на 12%.",
+    "Three basic hits that damage the hero boost the next physical attack by 12%."
+  ],
+  "identity.assassin.name": [
+    "Метка смерти",
+    "Death Mark"
+  ],
+  "identity.assassin.desc": [
+    "Два физических крита создают метку. Следующий физический удар по цели с HP не выше 40% усилен на 18%.",
+    "Two physical critical hits create a mark. The next physical hit against a target at or below 40% HP is boosted by 18%."
+  ],
+  "identity.templar.name": [
+    "Свет воздаяния",
+    "Retributive Light"
+  ],
+  "identity.templar.desc": [
+    "Три обычных удара, поглощённых щитом, восстанавливают щит до 5% максимального HP на 4 с.",
+    "Three basic hits absorbed by a shield restore a shield up to 5% of maximum HP for 4 sec."
+  ],
+  "identity.ranger.name": [
+    "След добычи",
+    "Trail of Prey"
+  ],
+  "identity.ranger.desc": [
+    "Четыре физических попадания вызывают кровотечение на 5 с, не сокращая уже действующее.",
+    "Four physical hits cause bleeding for 5 sec. without shortening existing bleeding."
+  ],
+  "identity.beast.name": [
+    "Инстинкт стаи",
+    "Pack Instinct"
+  ],
+  "identity.beast.desc": [
+    "Четыре попадания питомцев ускоряют ближайшую автоатаку основного питомца.",
+    "Four pet hits accelerate the primary pet's next basic attack."
+  ],
+  "identity.spirit.name": [
+    "Свет духа",
+    "Spirit Light"
+  ],
+  "identity.spirit.desc": [
+    "Три попадания питомцев исцеляют героя на 2% максимального HP и дают щит на 3% HP.",
+    "Three pet hits heal the hero for 2% of maximum HP and grant a shield equal to 3% of HP."
+  ],
+  "identity.dragonmaster.name": [
+    "Драконье пламя",
+    "Dragon Flame"
+  ],
+  "identity.dragonmaster.desc": [
+    "Три попадания питомцев под действием связи усиливают следующий удар питомца на 15%.",
+    "Three pet hits while bonded boost the next pet strike by 15%."
+  ],
+  "identity.wardenpet.name": [
+    "Сплочённость",
+    "Unity"
+  ],
+  "identity.wardenpet.desc": [
+    "Три обычных удара по хозяину с активным питомцем создают дополнительную защиту стаи на 5% максимального HP.",
+    "Three basic hits on the hero with an active pet grant extra pack guard equal to 5% of maximum HP."
+  ],
+  "identity.soulbinder.name": [
+    "Резонанс душ",
+    "Soul Resonance"
+  ],
+  "identity.soulbinder.desc": [
+    "Чередование попаданий героя и питомцев накапливает резонанс. Четыре заряда возвращают 2% маны с одним или 4% с двумя призванными питомцами.",
+    "Alternating hero and pet hits builds resonance. Four charges restore 2% mana with one pet or 4% with two summoned pets."
+  ],
+  "skill.effect.magicDamage": [
+    "Магический урон до защиты и крита",
+    "Magic damage before mitigation and crit"
+  ],
+  "skill.effect.physicalDamage": [
+    "Физический урон до защиты и крита",
+    "Physical damage before mitigation and crit"
+  ],
+  "skill.effect.actualLeech": [
+    "Лечение от фактического урона",
+    "Healing from actual damage"
+  ],
+  "skill.effect.baseHealCap": [
+    "Предел базового лечения",
+    "Base healing cap"
+  ],
+  "skill.effect.selfHeal": [
+    "Усиление собственного лечения",
+    "Self-healing boost"
+  ],
+  "skill.effect.enemyWeak": [
+    "Снижение урона врага",
+    "Enemy damage reduction"
+  ],
+  "skill.effect.duration": [
+    "Длительность",
+    "Duration"
+  ],
+  "skill.effect.nextDirect": [
+    "Следующий прямой удар героя: бонус",
+    "Next direct hero strike: bonus"
+  ],
+  "skill.effect.shieldUpTo": [
+    "Щит до",
+    "Shield up to"
+  ],
+  "skill.effect.strongerShieldDuration": [
+    "Длительность нового, более сильного щита",
+    "New stronger shield duration"
+  ],
+  "skill.effect.regularStun": [
+    "Оглушение обычной цели",
+    "Stun (regular target)"
+  ],
+  "skill.effect.bossStun": [
+    "Оглушение босса",
+    "Boss stun"
+  ],
+  "skill.effect.heavyInterrupt": [
+    "Прерывает тяжёлую атаку",
+    "Interrupts heavy attack"
+  ],
+  "skill.effect.resistPassive": [
+    "Добавка от сопротивления цели (пассив)",
+    "Bonus from target resistance (passive)"
+  ],
+  "skill.effect.petAttackBoost": [
+    "Усиление атак питомца",
+    "Pet attack boost"
+  ],
+  "skill.effect.resistDamage": [
+    "Дополнительный урон до защиты: доля сопротивления цели",
+    "Pre-mitigation bonus damage: share of target resistance"
+  ],
+  "skill.effect.healUpTo": [
+    "Лечение до",
+    "Healing up to"
+  ],
+  "skill.effect.shieldDuration": [
+    "Длительность щита",
+    "Shield duration"
+  ],
+  "skill.effect.stun": [
+    "Оглушение",
+    "Stun"
+  ],
+  "skill.effect.calculatedLeech": [
+    "Лечение от рассчитанного урона (до ограничения HP цели)",
+    "Healing from calculated damage (before target HP cap)"
+  ],
+  "skill.effect.bleed": [
+    "Кровотечение",
+    "Bleeding"
+  ],
+  "skill.effect.bleedTick": [
+    "Урон кровотечения за тик",
+    "Bleed damage per tick"
+  ],
+  "skill.effect.fullCharge": [
+    "При полном классовом ресурсе: усиление масштабируемых эффектов",
+    "Full class resource: scalable effect boost"
+  ],
+  "skill.effect.manaRestore": [
+    "Возврат MP",
+    "MP restored"
+  ],
+  "skill.effect.burnTick": [
+    "Горение за тик",
+    "Burn damage per tick"
+  ],
+  "skill.effect.igniteMax": [
+    "Макс. доп. урон детонации горения",
+    "Max bonus burn detonation damage"
+  ],
+  "skill.effect.regularSlow": [
+    "Замедление обычной цели",
+    "Slow (regular target)"
+  ],
+  "skill.effect.slowedDamage": [
+    "Доп. урон по замедленной цели",
+    "Bonus damage to slowed target"
+  ],
+  "skill.effect.lastHitHeal": [
+    "Лечение от последнего попадания",
+    "Healing from last hit"
+  ],
+  "skill.effect.healCap": [
+    "Предел лечения",
+    "Healing cap"
+  ],
+  "skill.effect.hpCost": [
+    "Расход HP",
+    "HP cost"
+  ],
+  "skill.effect.nextHeroAttack": [
+    "Ускоряет ближайшую автоатаку героя",
+    "Accelerates next hero basic attack"
+  ],
+  "skill.effect.execute": [
+    "Доп. урон при HP цели ≤ 40%",
+    "Bonus damage at target HP ≤ 40%"
+  ],
+  "skill.effect.shieldDamage": [
+    "Доп. урон при щите",
+    "Bonus damage while shielded"
+  ],
+  "skill.effect.petDamage": [
+    "Урон питомца",
+    "Pet damage"
+  ],
+  "skill.effect.bondDuration": [
+    "Длительность связи",
+    "Bond duration"
+  ],
+  "skill.effect.nextPetAttack": [
+    "До ближайшей атаки питомца (не более)",
+    "Time until next pet attack (max)"
+  ],
+  "skill.effect.packGuard": [
+    "Защита стаи",
+    "Pack guard"
+  ],
+  "skill.effect.guardDuration": [
+    "Длительность защиты",
+    "Guard duration"
+  ],
+  "skill.effect.manaRefundCap": [
+    "Возврат MP (не выше 50% расхода)",
+    "MP refund (up to 50% of cost)"
+  ],
+  "skill.effect.newStrongShield": [
+    "Новый усиленный щит",
+    "New enhanced shield"
+  ],
+  "skill.effect.preMitigationBonus": [
+    "Бонус урона до защиты цели",
+    "Pre-mitigation damage bonus"
+  ],
+  "skill.effect.bondedPetDamage": [
+    "Бонус к урону питомца до защиты цели при усилении",
+    "Pre-mitigation pet damage bonus while empowered"
+  ],
+  "skill.effect.ordinaryGuardReserve": [
+    "Запас защиты от обычных ударов",
+    "Guard reserve against basic hits"
+  ],
+  "skill.effect.oneHitAbsorb": [
+    "Поглощение одного обычного удара до",
+    "Absorption per basic hit up to"
+  ],
+  "skill.effect.guard": [
+    "Защита",
+    "Guard"
+  ],
+  "skill.effect.actualHealBonus": [
+    "Доп. лечение от фактически восстановленного HP",
+    "Bonus healing from HP actually restored"
+  ],
+  "skill.effect.tickCount": [
+    "Число тиков",
+    "Number of ticks"
+  ],
+  "skill.effect.extraSlowDuration": [
+    "Длительность дополнительного замедления",
+    "Additional slow duration"
+  ],
+  "skill.effect.actualDamageExtraHeal": [
+    "Доп. лечение от фактического урона",
+    "Bonus healing from actual damage"
+  ],
+  "skill.effect.extraHealCap": [
+    "Предел дополнительного лечения",
+    "Bonus healing cap"
+  ],
+  "skill.effect.lowHpDamage": [
+    "Бонус к урону до защиты цели, если у неё меньше 35% здоровья",
+    "Pre-mitigation damage bonus below 35% target HP"
+  ],
+  "skill.effect.bleedingDamage": [
+    "Бонус к урону до защиты кровоточащей цели",
+    "Pre-mitigation damage bonus against bleeding target"
+  ],
+  "skill.effect.petEmpowerDuration": [
+    "Усиление питомца после попадания",
+    "Pet empowerment after hit"
+  ],
+  "skill.effect.specialPetDamage": [
+    "Бонус к урону особой атаки питомца до защиты цели",
+    "Pre-mitigation pet special attack damage bonus"
+  ],
+  "skill.effect.replaceShield": [
+    "Новый щит, если сильнее текущего",
+    "New shield if stronger than current"
+  ],
+  "skill.effect.shield": [
+    "Щит",
+    "Shield"
+  ],
+  "skill.effect.healGuard": [
+    "Запас защиты после фактического лечения",
+    "Guard reserve after actual healing"
+  ],
+  "skill.effect.basicAbsorb": [
+    "Поглощение обычного удара до",
+    "Basic hit absorption up to"
+  ],
+  "skill.effect.nextPetDirect": [
+    "Бонус следующего прямого удара питомца",
+    "Next direct pet strike bonus"
+  ],
+  "skill.effect.thisHitHeal": [
+    "Лечение от фактического урона этого удара",
+    "Healing from this hit's actual damage"
+  ],
+  "skill.effect.echoWindow": [
+    "Окно эха",
+    "Echo window"
+  ],
+  "skill.effect.nextEnemyBasic": [
+    "Следующая обычная атака врага: снижение",
+    "Next enemy basic attack: reduction"
+  ],
+  "skill.effect.lightMark": [
+    "Метка света",
+    "Light mark"
+  ],
+  "skill.effect.healTick": [
+    "Дополнительное лечение за тик",
+    "Extra healing per tick"
+  ],
+  "skill.effect.secondTicks": [
+    "Число тиков (раз в секунду)",
+    "Ticks (one per second)"
+  ],
+  "skill.effect.poisonTick": [
+    "Урон яда за тик",
+    "Poison damage per tick"
+  ],
+  "skill.effect.poisonWeak": [
+    "Снижение урона врага во время яда без другого ослабления",
+    "Enemy damage reduction while poisoned without other weaken"
+  ],
+  "skill.effect.attackSpeedBonus": [
+    "Прибавка к бонусу скорости атаки (до общего лимита)",
+    "Attack speed bonus increase (up to shared cap)"
+  ],
+  "skill.effect.haste": [
+    "Ускорение",
+    "Haste"
+  ],
+  "skill.effect.postStun": [
+    "После оглушения",
+    "After stun"
+  ],
+  "skill.effect.requiresPet": [
+    "Требуется призванный питомец",
+    "Requires a summoned pet"
+  ],
+  "skill.effect.dealtDamageHeal": [
+    "Лечение от нанесённого урона",
+    "Healing from damage dealt"
+  ],
+  "skill.effect.finisherBonus": [
+    "Доп. бонус по цели ≤ 40% HP",
+    "Extra bonus at target HP ≤ 40%"
+  ],
+  "skill.ui.rank": [
+    "Ранг {rank}/{max}",
+    "Rank {rank}/{max}"
+  ],
+  "skill.ui.cd": [
+    "{n} с откат",
+    "{n}s cooldown"
+  ],
+  "skill.ui.cast": [
+    "~{n} с подготовка",
+    "~{n}s cast"
+  ],
+  "skill.ui.instant": [
+    "Мгновенно",
+    "Instant"
+  ],
+  "skill.ui.req": [
+    "Требования: ур. {lv}",
+    "Requirements: Lv. {lv}"
+  ],
+  "skill.ui.jobReq": [
+    " · уровень профессии {lv}",
+    " · Job level {lv}"
+  ],
+  "skill.ui.petReq": [
+    " · призванный питомец",
+    " · summoned pet"
+  ],
+  "skill.ui.calc": [
+    "Расчёт без временных усилений; лечение — до недостающего HP.",
+    "Calculated without temporary buffs; healing capped by missing HP."
+  ],
+  "skill.ui.preview": [
+    "Первый ранг (предпросмотр)",
+    "First rank (preview)"
+  ],
+  "skill.ui.effect": [
+    "Эффект текущего ранга",
+    "Current rank effects"
+  ],
+  "skill.ui.parameter": [
+    "Параметр",
+    "Effect"
+  ],
+  "skill.ui.current": [
+    "Сейчас",
+    "Current"
+  ],
+  "skill.ui.next": [
+    "След.",
+    "Next"
+  ],
+  "skill.ui.max": [
+    "Максимальный ранг",
+    "Maximum rank"
+  ],
+  "skill.ui.nextLv": [
+    "Следующий ранг на ур. {lv}",
+    "Next rank at Lv. {lv}"
+  ],
+  "skill.ui.upgrade": [
+    "Улучшить до {rank}",
+    "Upgrade to {rank}"
+  ],
+  "skill.ui.learn": [
+    "Изучить",
+    "Learn"
+  ],
+  "skill.ui.cards": [
+    "Карты навыка",
+    "Skill cards"
+  ],
+  "skill.ui.equipped": [
+    "· надета +{rank}",
+    "· equipped +{rank}"
+  ],
+  "skill.ui.notEquipped": [
+    "· не надета",
+    "· not equipped"
+  ],
+  "skill.ui.cardBonus": [
+    "Карта +1: −1 MP до талантов, +0,25 эффективного ранга.",
+    "Card +1: −1 MP before talents, +0.25 effective rank."
+  ],
+  "skill.ui.compare": [
+    "Без карты / с +{rank}",
+    "Without card / with +{rank}"
+  ],
+  "skill.ui.without": [
+    "Без",
+    "Without"
+  ],
+  "skill.ui.with": [
+    "С картой",
+    "With card"
+  ],
+  "skill.ui.mpCost": [
+    "Расход MP",
+    "MP cost"
+  ],
+  "skill.ui.remove": [
+    "Снять карту",
+    "Remove card"
+  ],
+  "skill.ui.equip": [
+    "Надеть +{rank}",
+    "Equip +{rank}"
+  ],
+  "skill.ui.combine": [
+    "Объединить · {chance}%",
+    "Combine · {chance}%"
+  ],
+  "skill.ui.combineRule": [
+    "Объединение: 2 свободные карты + 1 куб навыков. При неудаче обе карты расходуются.",
+    "Combine: 2 spare cards + 1 skill cube. On failure, both cards are consumed."
+  ],
+  "skill.ui.seconds": [
+    " с",
+    "s"
+  ],
+  "skill.ui.active": [
+    "Активные навыки",
+    "Active skills"
+  ],
+  "skill.ui.learned": [
+    "Изучено",
+    "Learned"
+  ],
+  "skill.ui.available": [
+    "Доступно",
+    "Available"
+  ],
+  "skill.ui.learnedGroup": [
+    "Изученные",
+    "Learned"
+  ],
+  "skill.ui.readyGroup": [
+    "Можно изучить",
+    "Ready to learn"
+  ],
+  "skill.ui.lockedGroup": [
+    "Закрытые навыки",
+    "Locked skills"
+  ],
+  "skill.ui.lockedRequirements": [
+    "Требования",
+    "Requirements"
+  ],
+  "skill.ui.skills": [
+    "Навыки",
+    "Skills"
+  ],
+  "skill.ui.job": [
+    "Профессия",
+    "Profession"
+  ],
+  "skill.ui.passive": [
+    "Пассивные",
+    "Passive"
+  ],
+  "skill.ui.cardTab": [
+    "Карты",
+    "Cards"
+  ],
+  "skill.ui.details": [
+    "Детали",
+    "Details"
+  ],
+  "skill.ui.free": [
+    "Свободных: {n}",
+    "Spare: {n}"
+  ],
+  "skill.ui.foreign": [
+    " · Чужая",
+    " · Other class"
+  ],
+  "skill.ui.cardRank": [
+    " · карта +{rank}",
+    " · card +{rank}"
+  ],
+  "skill.ui.level": [
+    " · ур. {lv}",
+    " · Lv. {lv}"
+  ],
+  "skill.ui.off": [
+    "выкл.",
+    "off"
+  ],
+  "skill.ui.auto": [
+    "Автонавыки · {n}",
+    "Auto skills · {n}"
   ]
 };
   const languages=['ru','en'];

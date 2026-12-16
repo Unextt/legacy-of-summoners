@@ -55,6 +55,9 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.evaluate(()=>displayGearName('twig')),expected==='ru'?'Посох ученика':"Apprentice's Staff");
    assert.deepEqual(await page.evaluate(()=>[displayName('echo','r0-0'),displayName('aura','light'),displayMaterial('ruby_q5'),displayGoods('potions')]),expected==='ru'?["Печать дозора","Божественный свет","Камень: Сила · Мифический","Зелье лечения"]:["Seal of the Watch","Divine Light","Stone: Strength · Mythic","Healing Potion"]);
    assert.deepEqual(await page.evaluate(()=>[displayName('city',0),displayName('dungeon','roots'),displayName('rift','forest'),displayName('quest','q1')]),expected==='ru'?["Приют Искателей","Подземелье старых корней","Проклятый лес","Первые шаги"]:["Seekers' Refuge","Dungeon of Old Roots","Cursed Forest","First Steps"]);
+   const skillDetail=await page.evaluate(()=>skillInfoView('legend_beast_1'));
+   assert(skillDetail.includes(expected==='ru'?'Длительность связи':'Bond duration'));
+   assert(skillDetail.includes(expected==='ru'?'Урон питомца':'Pet damage'));
    checks.push({entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }

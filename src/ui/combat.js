@@ -1,6 +1,6 @@
 
 function battleStatuses(){
- const f=s.fight,entries=[];const legend=G.Legend.info(s);if(legend)entries.push({id:'legend-resource',label:legend.name+' — '+legend.desc,icon:legend.icon,color:legend.color,value:legend.n+'/'+legend.max});
+ const f=s.fight,entries=[];const legend=G.Legend.info(s);if(legend)entries.push({id:'legend-resource',label:displayName('identity',s.spec)+' — '+LosI18n.t('identity.'+s.spec+'.desc'),icon:legend.icon,color:legend.color,value:legend.n+'/'+legend.max});
  for(const [id,seconds] of Object.entries(f.effects)){
   if(seconds>0&&Object.hasOwn(battleStatusIcons,id)){
    const [label,icon,color]=battleStatusIcons[id],time=G.ceilTime(seconds)+'с';
