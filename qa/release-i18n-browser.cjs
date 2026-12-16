@@ -84,6 +84,20 @@ fs.mkdirSync(out,{recursive:true});
    const forge=await page.evaluate(()=>invForgeBase(s.weapon));
    assert(forge.includes(expected==='ru'?'Материалы кузницы':'Forge materials'));
    assert(forge.includes(expected==='ru'?'Улучшить до':'Upgrade to'));
+   const combatLocale=await page.evaluate(()=>{
+    const previous=s,options=battleOptions;
+    try{
+     s=G.fresh('QA Combat','wild');
+     if(!G.start(s,'rat'))throw Error('Could not start QA battle');
+     s.fight.effects.stun=1.5;
+     battleOptions=s.fight;
+     s.skillCards.cleave[0]=1;
+     return {battle:compactCombat(),cards:skillCards()};
+    }finally{s=previous;battleOptions=options;}
+   });
+   assert(combatLocale.battle.includes(expected==='ru'?'Повтор: выкл.':'Repeat: off'));
+   assert(combatLocale.battle.includes(expected==='ru'?'Оглушение':'Stun'));
+   assert(combatLocale.cards.includes(expected==='ru'?'Кубы навыков:':'Skill cubes:'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];

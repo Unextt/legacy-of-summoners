@@ -18499,6 +18499,378 @@
   "forge.ui.def": [
     "ЗАЩ",
     "DEF"
+  ],
+  "battle.ui.dominion.0": [
+    "Лечение ослаблено на 45%",
+    "Healing reduced by 45%"
+  ],
+  "battle.ui.dominion.1": [
+    "Ниже 50% здоровья атакует вдвое чаще",
+    "Attacks twice as often below 50% health"
+  ],
+  "battle.ui.dominion.2": [
+    "Урон растёт каждые 8 с до +60%",
+    "Damage grows every 8 s, up to +60%"
+  ],
+  "battle.ui.dominion.3": [
+    "Каждые 16 с на 4 с снижает прямой урон на 70%",
+    "Reduces direct damage by 70% for 4 s every 16 s"
+  ],
+  "battle.ui.dominion.4": [
+    "Каждые 12 с продлевает активные перезарядки на 2 с",
+    "Extends active cooldowns by 2 s every 12 s"
+  ],
+  "battle.ui.dominion.5": [
+    "Каждые 6 с зверь наносит дополнительный удар",
+    "The beast strikes again every 6 s"
+  ],
+  "battle.ui.card.0": [
+    "Обычная",
+    "Normal"
+  ],
+  "battle.ui.card.1": [
+    "Одарённая",
+    "Gifted"
+  ],
+  "battle.ui.card.2": [
+    "Пробуждённая",
+    "Awakened"
+  ],
+  "battle.ui.card.3": [
+    "Совершенная",
+    "Perfect"
+  ],
+  "battle.ui.dominion": [
+    "Испытание Вечности",
+    "Trial of Eternity"
+  ],
+  "battle.ui.taming": [
+    "Приручение · {quality}",
+    "Taming · {quality}"
+  ],
+  "battle.ui.boss": [
+    "Босс",
+    "Boss"
+  ],
+  "battle.ui.fight": [
+    "Сражение",
+    "Battle"
+  ],
+  "battle.ui.autoProfile": [
+    "Авто · {profile}",
+    "Auto · {profile}"
+  ],
+  "battle.ui.paused": [
+    "Пауза · ",
+    "Paused · "
+  ],
+  "battle.ui.health": [
+    "Здоровье",
+    "Health"
+  ],
+  "battle.ui.mana": [
+    "Мана",
+    "Mana"
+  ],
+  "battle.ui.skills": [
+    "Навыки героя и питомцев",
+    "Hero and pet skills"
+  ],
+  "battle.ui.heroSkills": [
+    "Навыки героя",
+    "Hero skills"
+  ],
+  "battle.ui.petSkills": [
+    "Навыки питомцев",
+    "Pet skills"
+  ],
+  "battle.ui.potion": [
+    "Зелье · {count}",
+    "Potion · {count}"
+  ],
+  "battle.ui.repeatOn": [
+    "Повтор: вкл.",
+    "Repeat: on"
+  ],
+  "battle.ui.repeatOff": [
+    "Повтор: выкл.",
+    "Repeat: off"
+  ],
+  "battle.ui.fieldRepeatOn": [
+    "Повтор: ВКЛ",
+    "Repeat: ON"
+  ],
+  "battle.ui.fieldRepeatOff": [
+    "Повтор: ВЫКЛ",
+    "Repeat: OFF"
+  ],
+  "battle.ui.petsAuto": [
+    "Питомцы: авто",
+    "Pets: auto"
+  ],
+  "battle.ui.petsManual": [
+    "Питомцы: вручную",
+    "Pets: manual"
+  ],
+  "battle.ui.autoOn": [
+    "Авто · {profile} · вкл.",
+    "Auto · {profile} · on"
+  ],
+  "battle.ui.autoOff": [
+    "Авто · {profile} · выкл.",
+    "Auto · {profile} · off"
+  ],
+  "battle.ui.status.weak": [
+    "Слабость",
+    "Weakness"
+  ],
+  "battle.ui.status.stun": [
+    "Оглушение",
+    "Stun"
+  ],
+  "battle.ui.status.bleed": [
+    "Кровотечение",
+    "Bleeding"
+  ],
+  "battle.ui.status.ward": [
+    "Покров",
+    "Ward"
+  ],
+  "battle.ui.status.bond": [
+    "Усиление питомца",
+    "Pet boost"
+  ],
+  "battle.ui.status.r13Accuracy": [
+    "Точность",
+    "Accuracy"
+  ],
+  "battle.ui.status.r13Iron": [
+    "Защитный резерв",
+    "Guard reserve"
+  ],
+  "battle.ui.status.r13Frost": [
+    "Замедление",
+    "Slow"
+  ],
+  "battle.ui.status.r13Cast": [
+    "Звёздный импульс",
+    "Star Pulse"
+  ],
+  "battle.ui.status.r13Bless": [
+    "Резерв лечения",
+    "Healing reserve"
+  ],
+  "battle.ui.status.shield": [
+    "Щит",
+    "Shield"
+  ],
+  "battle.ui.interrupt": [
+    "Тяжёлая атака прервана",
+    "Heavy attack interrupted"
+  ],
+  "battle.ui.effects": [
+    "Активные эффекты, горизонтальная прокрутка",
+    "Active effects, scroll horizontally"
+  ],
+  "battle.ui.cardLabel": [
+    "Карта",
+    "Card"
+  ],
+  "battle.ui.cooldown": [
+    "откат {seconds} с",
+    "cooldown {seconds} s"
+  ],
+  "battle.ui.autoSelected": [
+    " · выбрано авто",
+    " · auto selected"
+  ],
+  "battle.ui.needsPet": [
+    "Нужен питомец",
+    "Pet required"
+  ],
+  "battle.ui.roomProgress": [
+    "Пройдено комнат: {done} из {total}",
+    "Rooms cleared: {done} of {total}"
+  ],
+  "battle.ui.status.racial-poison": [
+    "Ядовитые шипы: осталось тиков",
+    "Poison Thorns: ticks left"
+  ],
+  "battle.ui.status.racial-hot": [
+    "Дыхание природы: осталось тиков",
+    "Nature's Breath: ticks left"
+  ],
+  "battle.ui.status.racial-mark": [
+    "Метка света",
+    "Mark of Light"
+  ],
+  "battle.ui.status.racial-expose": [
+    "Уязвимость: следующий удар",
+    "Vulnerability: next hit"
+  ],
+  "battle.ui.status.racial-haste": [
+    "Звериные инстинкты",
+    "Beast Instincts"
+  ],
+  "battle.ui.status.racial-passive-haste": [
+    "Зов чащи",
+    "Call of the Wild"
+  ],
+  "battle.ui.status.racial-slow": [
+    "Оплетающие корни",
+    "Entangling Roots"
+  ],
+  "battle.ui.status.identity-burn": [
+    "Горение: осталось тиков",
+    "Burning: ticks left"
+  ],
+  "battle.ui.status.identity-slow": [
+    "Ледяная печать",
+    "Ice Seal"
+  ],
+  "battle.ui.status.hunt-ward": [
+    "Защита зверовода",
+    "Beastmaster's guard"
+  ],
+  "battle.ui.status.pack-ward": [
+    "Защита стаи",
+    "Pack guard"
+  ],
+  "battle.ui.status.soul-echo": [
+    "Эхо душ",
+    "Soul Echo"
+  ],
+  "battle.ui.status.burst": [
+    "Боевой разгон",
+    "Combat Surge"
+  ],
+  "battle.ui.profile.farm": [
+    "Фарм",
+    "Farming"
+  ],
+  "battle.ui.profile.boss": [
+    "Боссы",
+    "Bosses"
+  ],
+  "battle.ui.profile.survival": [
+    "Выживание",
+    "Survival"
+  ],
+  "battle.ui.profile.pvp": [
+    "PvP",
+    "PvP"
+  ],
+  "battle.ui.moveUp": [
+    "{name} выше",
+    "Move {name} up"
+  ],
+  "battle.ui.moveDown": [
+    "{name} ниже",
+    "Move {name} down"
+  ],
+  "battle.ui.petDamage": [
+    "{name} · урон {damage}",
+    "{name} · damage {damage}"
+  ],
+  "battle.ui.petAction": [
+    "Питомец {slot} · {name}",
+    "Pet {slot} · {name}"
+  ],
+  "battle.ui.thousand": [
+    "к",
+    "k"
+  ],
+  "battle.ui.specialAttack": [
+    "Сокрушительный выпад",
+    "Crushing Lunge"
+  ],
+  "battle.ui.specialHeal": [
+    "Дыхание жизни",
+    "Breath of Life"
+  ],
+  "battle.ui.specialGuard": [
+    "Щит стаи",
+    "Pack Shield"
+  ],
+  "battle.ui.supportAttack": [
+    "Удар поддержки",
+    "Support Strike"
+  ],
+  "battle.ui.supportHeal": [
+    "Лечение поддержки",
+    "Support Heal"
+  ],
+  "battle.ui.supportGuard": [
+    "Щит поддержки",
+    "Support Shield"
+  ],
+  "cards.ui.cubes": [
+    "Кубы навыков: {count}",
+    "Skill cubes: {count}"
+  ],
+  "cards.ui.all": [
+    "Все · {count}",
+    "All · {count}"
+  ],
+  "cards.ui.own": [
+    "Мои · {count}",
+    "Mine · {count}"
+  ],
+  "cards.ui.foreign": [
+    "Чужие · {count}",
+    "Other · {count}"
+  ],
+  "cards.ui.spec": [
+    "Моя специализация · {name}",
+    "My specialization · {name}"
+  ],
+  "cards.ui.path": [
+    "Моя профессия · {name}",
+    "My profession · {name}"
+  ],
+  "cards.ui.common": [
+    "Общие",
+    "Common"
+  ],
+  "cards.ui.empty": [
+    "Изученные без карт · {count}",
+    "Learned without cards · {count}"
+  ],
+  "cards.ui.details": [
+    "Подробнее: {name}",
+    "Details: {name}"
+  ],
+  "cards.ui.upgrade": [
+    "Улучшить {name} за {cost} JP",
+    "Upgrade {name} for {cost} JP"
+  ],
+  "cards.ui.learn": [
+    "Изучить {name} за {cost} JP",
+    "Learn {name} for {cost} JP"
+  ],
+  "cards.ui.giftedChance": [
+    " (1,5% стать одарённым)",
+    " (1.5% chance to become gifted)"
+  ],
+  "cards.ui.spentQuality": [
+    "Качество расходуемой карты",
+    "Quality of the card to consume"
+  ],
+  "cards.ui.riftCard": [
+    "Карта: {name} · {quality}",
+    "Card: {name} · {quality}"
+  ],
+  "cards.ui.itemType": [
+    "Тип предмета",
+    "Item type"
+  ],
+  "cards.ui.sort": [
+    "Сортировка",
+    "Sort order"
+  ],
+  "cards.ui.capacity": [
+    "Заполненность инвентаря",
+    "Inventory capacity"
   ]
 };
   const languages=['ru','en'];
