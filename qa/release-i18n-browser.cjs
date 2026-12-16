@@ -74,6 +74,13 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.locator('#info-title').innerText(),expected==='ru'?'Характеристики героя':'Hero stats');
    assert((await page.locator('.ui21-hero-dossier').innerText()).includes(expected==='ru'?'Основные характеристики':'Core stats'));
    await page.evaluate(()=>act('infoClose'));
+   const inventoryLocale=await page.evaluate(()=>({
+    empty:invCell(null,'weapon'),
+    stones:G.stoneFamilies.flatMap(([family])=>G.stoneRanks.map((rank,q)=>stoneEffect(G.stoneId(family,q),rank)))
+   }));
+   assert(inventoryLocale.empty.includes(expected==='ru'?'Оружие · пусто':'Weapon · empty'));
+   assert.equal(inventoryLocale.stones.length,60);
+   if(expected==='en')assert(inventoryLocale.stones.every(text=>!/[А-Яа-яЁё]/u.test(text)));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
@@ -89,7 +96,7 @@ fs.mkdirSync(out,{recursive:true});
    const translated="Александр, you've reached level 30! Well done.";
    assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
    assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
-   checks.push({heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   checks.push({inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   assert.deepEqual(errors,[]);

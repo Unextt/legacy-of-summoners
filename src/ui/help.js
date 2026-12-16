@@ -1,9 +1,9 @@
 
 const infoRoleNames={active:'Призван',belt:'В поясе',farm:'На ферме',reserve:'Резерв'};
-const infoNum=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const infoNum=n=>LosI18n.formatNumber(Number(n),{maximumFractionDigits:2});
 const infoSigned=n=>(n>0?'+':'')+infoNum(n);
 const percentPair=(a,b)=>infoNum(a)+'% → '+infoNum(b)+'%';
-const percentExample=(n,base=10)=>'Напр. '+percentPair(base,base+n)+' (без учёта общего лимита)';
+const percentExample=(n,base=10)=>LosI18n.t('stone.effect.percentExample',{example:percentPair(base,base+n)});
 function infoValues(x,mode=3){const t=G.stats(x,mode);return {atk:t.atk,def:t.def,hp:G.maxHp(x,mode),mp:G.maxMp(x),resist:t.resist};}
 function infoUnity(x,id,role){if(!x.pets[id])return {stat:null,value:0};const stat=G.petMeta[G.petSpecies(x,id)].unity;const z={...x,activePet:role==='active'?id:null,petBelt:role==='belt'?[id]:[]};return {stat,value:G.petBonus(z,stat)};}
 function infoBeltTotals(x){const z={...x,activePet:null};return Object.fromEntries(['atk','def','hp'].map(k=>[k,G.petBonus(z,k)]));}

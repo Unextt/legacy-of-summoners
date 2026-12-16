@@ -18095,6 +18095,162 @@
   "hero.belt.empty": [
     "Свободен",
     "Empty"
+  ],
+  "inventory.ui.empty": [
+    "Пустая ячейка",
+    "Empty slot"
+  ],
+  "inventory.ui.slotEmpty": [
+    "{slot} · пусто",
+    "{slot} · empty"
+  ],
+  "inventory.ui.rank": [
+    "{name} · ранг R{rank}",
+    "{name} · rank R{rank}"
+  ],
+  "inventory.ui.higher": [
+    " · выше надетого на {delta}",
+    " · {delta} ranks above equipped"
+  ],
+  "inventory.ui.lower": [
+    " · ниже надетого на {delta}",
+    " · {delta} ranks below equipped"
+  ],
+  "inventory.ui.worn": [
+    " · надето",
+    " · equipped"
+  ],
+  "inventory.ui.unique": [
+    " · уникальный предмет",
+    " · unique item"
+  ],
+  "inventory.ui.favorite": [
+    " · избранное",
+    " · favorite"
+  ],
+  "inventory.ui.affix": [
+    " · свойство {name}",
+    " · affix {name}"
+  ],
+  "inventory.ui.selected": [
+    " · выбрано",
+    " · selected"
+  ],
+  "inventory.ui.wornRank": [
+    " · надето R{rank}",
+    " · equipped R{rank}"
+  ],
+  "inventory.ui.sameRank": [
+    " · тот же ранг",
+    " · same rank"
+  ],
+  "inventory.ui.stoneLevel": [
+    " · от ур. {level}",
+    " · from Lv. {level}"
+  ],
+  "inventory.ui.property": [
+    "Свойство",
+    "Affix"
+  ],
+  "inventory.ui.extra": [
+    "Доп. свойство",
+    "Bonus affix"
+  ],
+  "inventory.ui.rarity": [
+    "Редкость",
+    "Rarity"
+  ],
+  "inventory.ui.socket": [
+    "Камень",
+    "Stone"
+  ],
+  "stone.effect.atk": [
+    "АТК",
+    "ATK"
+  ],
+  "stone.effect.def": [
+    "ЗАЩ и сопротивление",
+    "DEF and resistance"
+  ],
+  "stone.effect.hp": [
+    "HP",
+    "HP"
+  ],
+  "stone.effect.mp": [
+    "MP",
+    "MP"
+  ],
+  "stone.effect.potion": [
+    "лечение зельем",
+    "potion healing"
+  ],
+  "stone.effect.regen": [
+    "восстановление MP",
+    "MP regeneration"
+  ],
+  "stone.effect.crit": [
+    "шанс критического удара",
+    "critical chance"
+  ],
+  "stone.effect.pet": [
+    "сила питомца",
+    "pet power"
+  ],
+  "stone.effect.critMult": [
+    "урон критического удара",
+    "critical damage"
+  ],
+  "stone.effect.magic": [
+    "маг. урона до защиты",
+    "magic damage before defense"
+  ],
+  "stone.effect.critDetail": [
+    "Шанс критического удара +{value}% (прибавляется к текущему шансу)",
+    "Critical chance +{value}% (added to current chance)"
+  ],
+  "stone.effect.critMultDetail": [
+    "Урон критического удара +{value}% (прибавляется к множителю критического урона)",
+    "Critical damage +{value}% (added to the critical damage multiplier)"
+  ],
+  "stone.effect.example": [
+    "{stat}: {example} · отдельный камень",
+    "{stat}: {example} · one stone"
+  ],
+  "stone.effect.percentExample": [
+    "Напр. {example} (без учёта общего лимита)",
+    "Example: {example} (before the global cap)"
+  ],
+  "stone.ui.total": [
+    "Итоговый показатель: ",
+    "Final stat: "
+  ],
+  "stone.ui.bonus": [
+    "Суммарный бонус от камней: ",
+    "Total stone bonus: "
+  ],
+  "stone.ui.cap": [
+    " · предел бонуса камней ",
+    " · stone bonus cap "
+  ],
+  "stone.ui.noBenefit": [
+    " · дополнительного эффекта не будет",
+    " · no additional benefit"
+  ],
+  "stone.ui.clamped": [
+    " · часть эффекта ограничена",
+    " · part of the bonus is capped"
+  ],
+  "stone.ui.requirements": [
+    " · группа кузницы {rank} · от ур. {level}",
+    " · forge group {rank} · from Lv. {level}"
+  ],
+  "stone.ui.closeExchange": [
+    "Свернуть обмен",
+    "Hide exchange"
+  ],
+  "stone.ui.openExchange": [
+    "Обмен на этот тип",
+    "Exchange for this type"
   ]
 };
   const languages=['ru','en'];

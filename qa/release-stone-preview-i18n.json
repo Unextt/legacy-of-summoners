@@ -1,0 +1,13 @@
+{
+  "base": "db56d731388ec8d6e3b0a1674462f8e9a7ff238e",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "60 stone previews in both locales": "PASS",
+    "inventory cell rank label": "PASS",
+    "browser": "CI pending"
+  },
+  "keys": 4563,
+  "cache": "49d91e7a09154503",
+  "previousPassingRun": 49876223664
+}
