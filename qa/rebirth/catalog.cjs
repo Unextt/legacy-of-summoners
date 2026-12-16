@@ -38,10 +38,16 @@ for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
 // The read-only portal recognizes a numeric release and a separate subtitle.
 const launcher=fs.readFileSync('index.html','utf8');
-assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.34','Фундамент вечности']);
+const version=require('../../package.json').version.match(/^(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/);
+assert(version,'Version format');
+const release='V'+version[1]+'.'+version[2]+(version[3]==='0'?'':'.'+version[3]),build=release+(version[4]?' RC'+version[4]:'');
+const label=launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/);
+assert(label&&label[1]===release,'Portal release label must stay a static p');
+assert.equal(label[0].slice(3,-4),require('../../i18n.js').dictionaries.ru['app.patch']);
+assert.equal(fs.readFileSync('sw.js','utf8').match(/const VERSION = "([^"]+)";/)[1],build);
 const page=fs.readFileSync(GAME,'utf8');
 assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,Aura,WorldChat,WorldEconomy,'));
-assert(launcher.includes('V0.34 RC1')&&page.includes('V0.34 RC1'));
+assert(launcher.includes(build)&&page.includes(build));
 assert.equal(keys(G.Aura.catalog).length,22);
 for(const id of keys(G.Aura.catalog)){asset('assets/auras/'+id+'.png');asset('assets/auras/'+id+'-icon.png');}
 asset('assets/auras/manifest.json');

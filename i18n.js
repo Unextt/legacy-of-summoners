@@ -528,6 +528,10 @@
     function applyDocument(){
       if(!doc)return;
       doc.documentElement.lang=language;
+      // Keep the portal's static <p>release · subtitle</p> and <title> contract.
+      if(doc.getElementById('pwa-status')){
+        doc.title=t('app.title');const patch=doc.querySelector('main > p:first-of-type');if(patch)patch.textContent=t('app.patch');
+      }else if(doc.getElementById('app'))doc.title=t('app.gameTitle');
       for(const node of doc.querySelectorAll('[data-los-text]'))node.textContent=t(node.getAttribute('data-los-text'));
       for(const node of doc.querySelectorAll('[data-los-label]'))node.setAttribute('aria-label',t(node.getAttribute('data-los-label')));
       for(const node of doc.querySelectorAll('select[data-los-language]'))node.value=language;

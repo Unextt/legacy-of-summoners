@@ -1,18 +1,26 @@
 {
-  "stage": "R1.1 pre-CI",
+  "stage": "R1.1 portal compatibility",
   "baseline": "b772fd2df71d142252b7cde5baf3bfa406844943",
-  "check": "Isolated JavaScript (syntax, locale API, hash/bytes, no gameplay edits)",
-  "result": "PASS",
+  "tested": "de9c3cc7713f230763690cb831cc5331b20e7b5b",
+  "run": 49767846874,
+  "results": {
+    "chromium": "PASS",
+    "webkit": "PASS",
+    "locale": "PASS",
+    "check": "PASS",
+    "legend": "PASS",
+    "fast": "FAIL: stale V0.34 portal metadata assertion"
+  },
+  "fix": "Keep static <p> release marker and use package/SW version assertion; retest changed candidate",
   "keys": 126,
   "kernel": {
     "sha256": "939d2607d7463d0316362102b4f27fe4e4f59b4ed7c8da99dd830216f5bc039a",
     "bytes": 557257
   },
   "html": {
-    "sha256": "dd2b73d227e70580973a9fed21dc0f16804e3dc8f5305005ab00150c7fcf8ddc",
-    "bytes": 1666150
+    "sha256": "990c6d05c380dc4fd7f035f2234bb76e32826d62556d0fa9a17d013d80e9b6fa",
+    "bytes": 1666450
   },
-  "cache": "d82b373b4d6d62fa",
-  "entries": 1339,
-  "limitations": "Not a Node build or browser validation; CI pending."
+  "cache": "074013808c10368c",
+  "entries": 1339
 }
