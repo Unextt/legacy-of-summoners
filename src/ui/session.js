@@ -3,6 +3,8 @@ const G=Game,KEY='legacy-summoners-v014';let storageBytes=null;
 const journal=createJournal(G,KEY,()=>localStorage);
 // Stable IDs for display only: never translate the rules or serialized state.
 const displayName=(kind,id)=>LosI18n.t(kind+'.'+id+'.name');
+const displayEnemy=e=>displayName('enemy',e.id);
+const displayBattleEnemy=(e,dom)=>{if(!dom)return displayEnemy(e);if(LosI18n.language==='ru')return dom.name;if(dom.m==='lord')return displayName('enemy','lord'+dom.i);const key=dom.m==='deep'?(dom.i%10!==0&&dom.i%5===0?'deepElite':'deep'):dom.m==='elite'?'awakenedElite':'awakened';return LosI18n.t('enemy.'+key+'.name',{name:displayEnemy(e),floor:dom.i});};
 const displayProfession=x=>x.spec?displayName('spec',x.spec):x.path?displayName('path',x.path):displayName('profession','novice');
 const displaySkillName=(x,id)=>G.raceSlots.includes(id)?displayName('racial.'+x.race,id):displayName('skill',id);
 const displaySkillOwner=a=>a.spec?displayName('spec',a.spec):a.path?displayName('path',a.path):LosI18n.t('skill.owner.common');

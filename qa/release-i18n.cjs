@@ -31,6 +31,9 @@ assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'e6f3a4782
 const G=new Function(kernel+'\nreturn Game')();
 for(const [kind,catalog] of Object.entries({path:G.paths,spec:G.specs,skill:G.skills,pet:G.pets,zone:G.zones}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);
 for(const race of Object.keys(G.races)){const s=G.fresh('QA',race);for(const id of G.raceSlots)assert.equal(dictionaries.ru['racial.'+race+'.'+id+'.name'],G.racialSkill(s,id).name);}
+for(const e of G.enemies)assert.equal(dictionaries.ru['enemy.'+e.id+'.name'],e.name,e.id);
+for(const [i,name] of G.Dominion.names.entries())assert.equal(dictionaries.ru['enemy.lord'+i+'.name'],name);
+assert.equal(dictionaries.en['enemy.rat.name'],'Cave Rat');
 assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");
 const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
 assert(rows.some(x=>x.path==='i18n.js'),'Offline dictionary not cached');

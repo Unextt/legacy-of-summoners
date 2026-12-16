@@ -9,7 +9,7 @@ function pulseReport(){
  if(!d)return tabs+'<p>Пока нет завершённых боёв.</p>';
  const pct=(n,total)=>total?pulseFormat(100*n/total)+'%':'—';
  const stat=(key,value)=>'<div><small>'+esc(key)+'</small><b>'+esc(String(value))+'</b></div>';
- const title=series?'Автоохота · побед '+d.wins+' из '+d.battles:(d.id==='arena'?'Арена':G.enemies.find(e=>e.id===d.id)?.name||'Бой')+' · '+(d.result||'В бою');
+ const title=series?'Автоохота · побед '+d.wins+' из '+d.battles:(d.id==='arena'?'Арена':G.enemies.some(e=>e.id===d.id)?displayName('enemy',d.id):'Бой')+' · '+(d.result||'В бою');
  const rows=[['Герой',d.hero],['Питомец I',d.pet],['Питомец II',d.pet2]];
  const list=arr=>'<div class="pulse-ledger">'+arr.map(([k,n])=>'<div><span>'+esc(k)+'</span><b>'+pulseFormat(n)+'</b><small>'+pct(n,d.total)+'</small></div>').join('')+'</div>';
  let html=tabs+'<h3>'+esc(title)+'</h3><div class="pulse-grid">'+stat('Средний DPS',pulseFormat(d.dps))+stat('Время',pulseFormat(d.seconds)+' с')+stat('Урон',pulseFormat(d.total))+'</div>'+list(rows);

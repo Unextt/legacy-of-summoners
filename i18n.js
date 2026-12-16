@@ -1154,6 +1154,354 @@
   "zone.13.short": [
     "Престол",
     "Throne"
+  ],
+  "enemy.rat.name": [
+    "Пещерная крыса",
+    "Cave Rat"
+  ],
+  "enemy.wolf.name": [
+    "Серый волк",
+    "Gray Wolf"
+  ],
+  "enemy.guard.name": [
+    "Лесной страж",
+    "Forest Guardian"
+  ],
+  "enemy.skel.name": [
+    "Скелет-разведчик",
+    "Skeleton Scout"
+  ],
+  "enemy.shade.name": [
+    "Теневая фея",
+    "Shadow Fairy"
+  ],
+  "enemy.warden.name": [
+    "Хранитель склепа",
+    "Crypt Keeper"
+  ],
+  "enemy.golem.name": [
+    "Каменный голем",
+    "Stone Golem"
+  ],
+  "enemy.dragon.name": [
+    "Дракон пепла",
+    "Ash Dragon"
+  ],
+  "enemy.rootling.name": [
+    "Корневой ползун",
+    "Root Crawler"
+  ],
+  "enemy.rootking.name": [
+    "Сердце корней",
+    "Heart of Roots"
+  ],
+  "enemy.cryptguard.name": [
+    "Страж гробницы",
+    "Tomb Guardian"
+  ],
+  "enemy.cryptwraith.name": [
+    "Призрак склепа",
+    "Crypt Wraith"
+  ],
+  "enemy.cryptlord.name": [
+    "Владыка склепа",
+    "Crypt Lord"
+  ],
+  "enemy.ashguard.name": [
+    "Пепельный рыцарь",
+    "Ash Knight"
+  ],
+  "enemy.ashlord.name": [
+    "Владыка пепла",
+    "Lord of Ash"
+  ],
+  "enemy.nightguard.name": [
+    "Страж бездны",
+    "Abyss Guardian"
+  ],
+  "enemy.nightlord.name": [
+    "Безымянный король",
+    "Nameless King"
+  ],
+  "enemy.voidlord.name": [
+    "Вестник пустоты",
+    "Void Herald"
+  ],
+  "enemy.mistwolf.name": [
+    "Туманный хищник",
+    "Mist Stalker"
+  ],
+  "enemy.mistwitch.name": [
+    "Болотная ведьма",
+    "Marsh Witch"
+  ],
+  "enemy.mistking.name": [
+    "Князь тумана",
+    "Prince of Mist"
+  ],
+  "enemy.mistDungeonGuard.name": [
+    "Страж: Затонувшая крепость",
+    "Guard: Sunken Fortress"
+  ],
+  "enemy.mistDungeonBoss.name": [
+    "Хранитель: Затонувшая крепость",
+    "Keeper: Sunken Fortress"
+  ],
+  "enemy.ironbeast.name": [
+    "Железный зверь",
+    "Iron Beast"
+  ],
+  "enemy.ironmage.name": [
+    "Рунный колдун",
+    "Rune Warlock"
+  ],
+  "enemy.ironking.name": [
+    "Титан пустоши",
+    "Wasteland Titan"
+  ],
+  "enemy.ironDungeonGuard.name": [
+    "Страж: Рунная шахта",
+    "Guard: Rune Mine"
+  ],
+  "enemy.ironDungeonBoss.name": [
+    "Хранитель: Рунная шахта",
+    "Keeper: Rune Mine"
+  ],
+  "enemy.frostwolf.name": [
+    "Морозный волк",
+    "Frost Wolf"
+  ],
+  "enemy.frostmage.name": [
+    "Ледяной призрак",
+    "Ice Wraith"
+  ],
+  "enemy.frostking.name": [
+    "Владыка зимы",
+    "Lord of Winter"
+  ],
+  "enemy.frostDungeonGuard.name": [
+    "Страж: Ледяная обитель",
+    "Guard: Ice Sanctum"
+  ],
+  "enemy.frostDungeonBoss.name": [
+    "Хранитель: Ледяная обитель",
+    "Keeper: Ice Sanctum"
+  ],
+  "enemy.starbeast.name": [
+    "Пожиратель света",
+    "Light Eater"
+  ],
+  "enemy.starmage.name": [
+    "Проводник пустоты",
+    "Void Conduit"
+  ],
+  "enemy.starking.name": [
+    "Архонт звёзд",
+    "Star Archon"
+  ],
+  "enemy.starDungeonGuard.name": [
+    "Страж: Чертог Архонта",
+    "Guard: Archon's Hall"
+  ],
+  "enemy.starDungeonBoss.name": [
+    "Хранитель: Чертог Архонта",
+    "Keeper: Archon's Hall"
+  ],
+  "enemy.sungriffin.name": [
+    "Грифон рассвета",
+    "Dawn Griffin"
+  ],
+  "enemy.sunknight.name": [
+    "Солнечный рыцарь",
+    "Solar Knight"
+  ],
+  "enemy.sunking.name": [
+    "Владыка рассвета",
+    "Lord of Dawn"
+  ],
+  "enemy.sunlandDungeonGuard.name": [
+    "Страж: Золотой храм",
+    "Guard: Golden Temple"
+  ],
+  "enemy.sunlandDungeonBoss.name": [
+    "Хранитель: Золотой храм",
+    "Keeper: Golden Temple"
+  ],
+  "enemy.glassguard.name": [
+    "Рунный титан",
+    "Rune Titan"
+  ],
+  "enemy.glasswitch.name": [
+    "Песчаная ведьма",
+    "Sand Witch"
+  ],
+  "enemy.glassking.name": [
+    "Стеклянный император",
+    "Glass Emperor"
+  ],
+  "enemy.glassDungeonGuard.name": [
+    "Страж: Хрустальный лабиринт",
+    "Guard: Crystal Labyrinth"
+  ],
+  "enemy.glassDungeonBoss.name": [
+    "Хранитель: Хрустальный лабиринт",
+    "Keeper: Crystal Labyrinth"
+  ],
+  "enemy.moonbeast.name": [
+    "Лунный зверь",
+    "Moon Beast"
+  ],
+  "enemy.moonmage.name": [
+    "Лунная жрица",
+    "Moon Priestess"
+  ],
+  "enemy.moonking.name": [
+    "Король полнолуния",
+    "Full Moon King"
+  ],
+  "enemy.moonlandDungeonGuard.name": [
+    "Страж: Затонувшая луна",
+    "Guard: Sunken Moon"
+  ],
+  "enemy.moonlandDungeonBoss.name": [
+    "Хранитель: Затонувшая луна",
+    "Keeper: Sunken Moon"
+  ],
+  "enemy.celestialseraph.name": [
+    "Серафим",
+    "Seraph"
+  ],
+  "enemy.celestialguard.name": [
+    "Небесный страж",
+    "Celestial Guard"
+  ],
+  "enemy.celestialking.name": [
+    "Владыка небес",
+    "Lord of the Skies"
+  ],
+  "enemy.celestialDungeonGuard.name": [
+    "Страж: Врата небес",
+    "Guard: Heaven's Gate"
+  ],
+  "enemy.celestialDungeonBoss.name": [
+    "Хранитель: Врата небес",
+    "Keeper: Heaven's Gate"
+  ],
+  "enemy.abysshound.name": [
+    "Цербер бездны",
+    "Abyss Cerberus"
+  ],
+  "enemy.abysswitch.name": [
+    "Жнец бездны",
+    "Abyss Reaver"
+  ],
+  "enemy.abyssking.name": [
+    "Архонт бездны",
+    "Abyss Archon"
+  ],
+  "enemy.abysslandDungeonGuard.name": [
+    "Страж: Чертог глубин",
+    "Guard: Hall of Depths"
+  ],
+  "enemy.abysslandDungeonBoss.name": [
+    "Хранитель: Чертог глубин",
+    "Keeper: Hall of Depths"
+  ],
+  "enemy.voidwyrm.name": [
+    "Древний вирм",
+    "Ancient Wyrm"
+  ],
+  "enemy.voidseer.name": [
+    "Оракул пустоты",
+    "Void Oracle"
+  ],
+  "enemy.voidking.name": [
+    "Повелитель пустоты",
+    "Void Overlord"
+  ],
+  "enemy.voidlandDungeonGuard.name": [
+    "Страж: Печать пустоты",
+    "Guard: Void Seal"
+  ],
+  "enemy.voidlandDungeonBoss.name": [
+    "Хранитель: Печать пустоты",
+    "Keeper: Void Seal"
+  ],
+  "enemy.eternalknight.name": [
+    "Вечный рыцарь",
+    "Eternal Knight"
+  ],
+  "enemy.eternalshade.name": [
+    "Пожиратель эпох",
+    "Age Devourer"
+  ],
+  "enemy.eternalking.name": [
+    "Владыка вечности",
+    "Lord of Eternity"
+  ],
+  "enemy.eternalDungeonGuard.name": [
+    "Страж: Престол вечности",
+    "Guard: Eternal Throne"
+  ],
+  "enemy.eternalDungeonBoss.name": [
+    "Хранитель: Престол вечности",
+    "Keeper: Eternal Throne"
+  ],
+  "enemy.hiddenVoidGuard.name": [
+    "Страж: Скрытая печать пустоты",
+    "Guard: Hidden Void Seal"
+  ],
+  "enemy.hiddenVoidBoss.name": [
+    "Владыка: Скрытая печать пустоты",
+    "Lord: Hidden Void Seal"
+  ],
+  "enemy.eternalTrialGuard.name": [
+    "Страж: Испытание вечности",
+    "Guard: Trial of Eternity"
+  ],
+  "enemy.eternalTrialBoss.name": [
+    "Владыка: Испытание вечности",
+    "Lord: Trial of Eternity"
+  ],
+  "enemy.lord0.name": [
+    "Пожиратель душ",
+    "Soul Devourer"
+  ],
+  "enemy.lord1.name": [
+    "Владыка хаоса",
+    "Lord of Chaos"
+  ],
+  "enemy.lord2.name": [
+    "Король проклятых",
+    "King of the Damned"
+  ],
+  "enemy.lord3.name": [
+    "Хранитель бездны",
+    "Abyss Keeper"
+  ],
+  "enemy.lord4.name": [
+    "Повелитель времени",
+    "Time Overlord"
+  ],
+  "enemy.lord5.name": [
+    "Первородный призыватель",
+    "Primordial Summoner"
+  ],
+  "enemy.awakened.name": [
+    "Пробуждённый · {name}",
+    "Awakened · {name}"
+  ],
+  "enemy.awakenedElite.name": [
+    "Пробуждённая элита · {name}",
+    "Awakened Elite · {name}"
+  ],
+  "enemy.deep.name": [
+    "Бездна {floor} · {name}",
+    "Abyss {floor} · {name}"
+  ],
+  "enemy.deepElite.name": [
+    "Бездна {floor} · Элита · {name}",
+    "Abyss {floor} · Elite · {name}"
   ]
 };
   const languages=['ru','en'];

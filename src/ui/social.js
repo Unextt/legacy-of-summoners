@@ -136,7 +136,7 @@ function header(){return eraHero()}
 let mapSelected=null,enemySelected=null;
 const worldEnemies=i=>G.enemies.filter(e=>e.zone===i&&!e.dungeonOnly);
 const worldPercent=n=>Number((n*100).toFixed(2)).toLocaleString('ru-RU')+'%';
-function worldLock(x,i){const z=G.zones[i],why=[];if(x.lv<z.lv)why.push('Уровень '+z.lv);if(z.requires&&!x.bosses.includes(z.requires))why.push('Победить: '+G.enemies.find(e=>e.id===z.requires).name);return why;}
+function worldLock(x,i){const z=G.zones[i],why=[];if(x.lv<z.lv)why.push('Уровень '+z.lv);if(z.requires&&!x.bosses.includes(z.requires))why.push('Победить: '+displayName('enemy',z.requires));return why;}
 // R122.4e: UI-only pagination, state never saved.
 const catalogState=new WeakMap(),catalogSizes={equipment:8,marketBuy:8,stockCards:8,marketSell:5,warehouse:5,pets:9};
 function catalogModel(key,items){if(!Object.hasOwn(catalogSizes,key))throw Error('catalog');let state=catalogState.get(s);if(!state){state={};catalogState.set(s,state);}const size=catalogSizes[key],pages=Math.max(1,Math.ceil(items.length/size)),page=Math.min(pages-1,Math.max(0,state[key]||0));state[key]=page;return {key,items:items.slice(page*size,(page+1)*size),page,pages,total:items.length};}
