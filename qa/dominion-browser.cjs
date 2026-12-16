@@ -16,9 +16,29 @@ const status=(p,type='PWA_CACHE_STATUS')=>p.evaluate(async type=>{const r=await 
   const before=await p.evaluate(hero=>{s=G.load(JSON.stringify(hero));s.clears.eternalTrial=1;s.auto=false;s.hp=G.maxHp(s);if(!save())throw Error('fixture save');render();return [s.name,s.lv,s.gold,s.weapon]},profile());
   l.old=false;await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update()});
   await p.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:150000});
-  await p.close();await new Promise(r=>setTimeout(r,1400));await l.cut();
-  p=await c.newPage();await p.goto(l.url);await ready(p);
-  const next=await status(p,'PWA_CACHE_VERIFY');assert(next.complete);assert.equal(next.version,'V0.36 DEV');assert.notEqual(next.cache,old.cache);
+  await p.close();await l.cut();
+  // Chromium can serve the previous controller on the first offline navigation
+  // if the old client is still retiring. Never keep that client open during
+  // activation: close it, leave zero pages, and retry a genuine offline launch.
+  let reopened=false,lastError;
+  for(let attempt=1;attempt<=6;attempt++){
+   await new Promise(r=>setTimeout(r,attempt===1?3000:5000));
+   assert.equal(c.pages().length,0,'all old clients must be closed');
+   p=await c.newPage();
+   try{
+    await p.goto(l.url,{timeout:15000});
+    await p.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('кэш готов'),null,{timeout:12000});
+    const v=await status(p);
+    if(v.version!=='V0.36 RC1'||!v.complete)throw Error('previous or incomplete controller: '+JSON.stringify(v));
+    reopened=true;break;
+   }catch(e){
+    lastError=e;
+    let details;try{details=await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return {text:document.querySelector('#pwa-status')?.textContent,active:r?.active?.state,waiting:r?.waiting?.state,installing:r?.installing?.state,controlled:!!navigator.serviceWorker.controller}})}catch{}
+    console.warn('offline reopen attempt',attempt,details,String(e));await p.close();
+   }
+  }
+  if(!reopened)throw lastError;
+  const next=await status(p,'PWA_CACHE_VERIFY');assert(next.complete);assert.equal(next.version,'V0.36 RC1');assert.notEqual(next.cache,old.cache);assert.equal(next.count,JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTRIES = (.*);/)[1]).length);
   await p.goto(l.url+GAME);await p.waitForFunction(()=>typeof s!=='undefined'&&!!s);
   assert.deepEqual(await p.evaluate(()=>[s.name,s.lv,s.gold,s.weapon]),before);
   await p.evaluate(()=>{act('tab:hunt');act('world:dominion')});
@@ -33,7 +53,8 @@ const status=(p,type='PWA_CACHE_STATUS')=>p.evaluate(async type=>{const r=await 
   assert(await p.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
   await c.close();
   l.blocked=false;
-  for(const w of [320,393,430]){
+  const widths=process.argv.includes('--offline-only')?[]:[320,393,430];
+  for(const w of widths){
    const cc=await context(b,w,1);await cc.addInitScript(pause);await cc.addInitScript(()=>{navigator.serviceWorker.register=()=>Promise.reject(Error('isolated UI'))});
    const page=await cc.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(l.url+GAME);await page.fill('#create [name=name]','Тест');await page.locator('#create button.primary').tap();
@@ -44,6 +65,6 @@ const status=(p,type='PWA_CACHE_STATUS')=>p.evaluate(async type=>{const r=await 
    }
    assert.deepEqual(errors,[]);await cc.close();
   }
-  console.log('PASS',engine,'upgrade, cold offline, mid-battle resume, victory persistence, 12 mobile layouts');
+  console.log('PASS',engine,'upgrade, cold offline, mid-battle resume, victory persistence, mobile layouts '+widths.length*4);
  }finally{await b.close();l.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

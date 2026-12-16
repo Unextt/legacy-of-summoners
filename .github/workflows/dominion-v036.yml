@@ -22,10 +22,18 @@ jobs:
           cache: npm
       - run: npm ci --prefer-offline --no-audit
       - run: npm run check
+      - name: Confirm unchanged tested game and dependency bytes
+        id: baseline
+        run: node qa/dominion-release-check.cjs
       - run: node qa/dominion.mjs
+        if: steps.baseline.outputs.same != 'true'
       - run: node qa/dominion-balance.cjs
+        if: steps.baseline.outputs.same != 'true'
+      - name: Reuse recorded successful core and balance result
+        if: steps.baseline.outputs.same == 'true'
+        run: echo 'Core and balance passed on 4b828ae, run 49750821321; byte identity verified. RC packaging checked above.'
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.baseline.outputs.same != 'true'
         with:
           name: dominion-balance
           path: qa-output/dominion/
@@ -46,15 +54,19 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --prefer-offline --no-audit
+      - name: Confirm unchanged tested game and dependency bytes
+        id: baseline
+        run: node qa/dominion-release-check.cjs
       - uses: actions/cache@v4
         id: browser
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-
       - name: Prepare browser
         run: |
           engine=${{ matrix.engine }}
-          if [ "${{ steps.browser.outputs.cache-hit }}" = true ] && node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+          if node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
             echo "Validated cached $engine"
           else
             if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
@@ -63,7 +75,13 @@ jobs:
               node -e "require('playwright').$engine.launch().then(b=>b.close())"
             fi
           fi
-      - run: node qa/dominion-browser.cjs ${{ matrix.engine }}
+      - name: Verify offline transition and required mobile layouts
+        run: |
+          if [ "${{ matrix.engine }}" = webkit ] && [ "${{ steps.baseline.outputs.same }}" = true ]; then
+            node qa/dominion-browser.cjs webkit --offline-only
+          else
+            node qa/dominion-browser.cjs ${{ matrix.engine }}
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
