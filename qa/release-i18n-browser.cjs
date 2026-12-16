@@ -109,6 +109,24 @@ fs.mkdirSync(out,{recursive:true});
    assert(riftLocale.stock.includes(expected==='ru'?'Камни разломов':'Rift stones'));
    assert(riftLocale.card.includes(expected==='ru'?'Одарённая':'Gifted'));
    if(expected==='en')assert(!/[А-Яа-яЁё]/u.test(riftLocale.mods));
+   const offlineLocale=await page.evaluate(()=>{
+    const previous=s,storedReport=offlineReport,storedExpanded=offlineLootExpanded,storedTab=tab,storedWorld=worldPage,storedPulse=pulsePage;
+    try{
+     s=G.fresh('QA Offline','wild');tab='hunt';worldPage='field';
+     const now=4600000;
+     if(!G.startOfflineHunt(s,'rat').ok||!G.checkpoint(s,now))throw Error('Could not start QA offline hunt');
+     const revived=G.load(JSON.stringify(s));
+     offlineReport=G.settleOffline(revived,now+60000,()=>0.5);
+     if(!offlineReport?.simulated)throw Error('No simulated offline activity');
+     offlineLootExpanded=true;pulsePage='current';
+     return {report:reportView(),farm:farmView(),meter:pulseReport()};
+    }finally{
+     s=previous;offlineReport=storedReport;offlineLootExpanded=storedExpanded;tab=storedTab;worldPage=storedWorld;pulsePage=storedPulse;
+    }
+   });
+   assert(offlineLocale.report.includes(expected==='ru'?'0ч 1м 0с':'0h 1m 0s'));
+   assert(offlineLocale.farm.includes(expected==='ru'?'Автоматические навыки и зелья':'Automatic skills and potions'));
+   assert(offlineLocale.meter.includes(expected==='ru'?'Средний DPS':'Average DPS'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];

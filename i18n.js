@@ -19575,6 +19575,282 @@
   "loot.ui.win": [
     "Победа",
     "Victory"
+  ],
+  "offline.ui.riftSaved": [
+    "Прохождение разлома сохранено",
+    "Rift progress saved"
+  ],
+  "offline.ui.ended": [
+    "Охота завершилась",
+    "Hunt finished"
+  ],
+  "offline.ui.limit": [
+    "Лимит времени",
+    "Time limit reached"
+  ],
+  "offline.ui.target": [
+    "Цель недоступна",
+    "Target unavailable"
+  ],
+  "offline.ui.failed": [
+    "Не запущено: {reason}",
+    "Could not start: {reason}"
+  ],
+  "offline.ui.saveFailed": [
+    "Не удалось сохранить офлайн-охоту. Не закрывай игру.",
+    "Could not save the offline hunt. Keep the game open."
+  ],
+  "offline.ui.unconfirmed": [
+    "Не удалось подтвердить сохранение. Не закрывай игру.",
+    "Could not verify the save. Keep the game open."
+  ],
+  "offline.ui.saved": [
+    "Офлайн-охота сохранена. Можно закрыть игру.",
+    "Offline hunt saved. You can close the game."
+  ],
+  "offline.ui.automatic": [
+    "Автоматические навыки и зелья",
+    "Automatic skills and potions"
+  ],
+  "offline.ui.farm": [
+    "Офлайн-охота и ферма",
+    "Offline hunting and farm"
+  ],
+  "offline.ui.noPotions": [
+    "Стоп без зелий",
+    "Stop when out of potions"
+  ],
+  "offline.ui.full": [
+    "Стоп при полной сумке",
+    "Stop when the bag is full"
+  ],
+  "offline.ui.sell": [
+    "Продавать слабую добычу",
+    "Sell weaker loot"
+  ],
+  "offline.ui.time": [
+    "{hours}ч {minutes}м {seconds}с",
+    "{hours}h {minutes}m {seconds}s"
+  ],
+  "offline.ui.huntDuration": [
+    " · Охота {time}",
+    " · Hunt {time}"
+  ],
+  "offline.ui.summary": [
+    "Результаты рынка, фермы и заданий",
+    "Market, farm and quest results"
+  ],
+  "offline.ui.historyCount": [
+    " · повторная охота {auto} (из них офлайн {offline})",
+    " · repeat hunts {auto} ({offline} offline)"
+  ],
+  "offline.ui.rare": [
+    "Ценные",
+    "Valuable"
+  ],
+  "offline.ui.noPopup": [
+    "Без панели",
+    "No panel"
+  ],
+  "offline.ui.hideHistory": [
+    "Свернуть историю",
+    "Hide history"
+  ],
+  "offline.ui.history": [
+    "История находок · {count}/50",
+    "Loot history · {count}/50"
+  ],
+  "offline.ui.collapse": [
+    "Свернуть · {count} поз.",
+    "Collapse · {count} items"
+  ],
+  "offline.ui.rewards": [
+    "Все награды · {count} поз.",
+    "All rewards · {count} items"
+  ],
+  "offline.ui.mode.manual": [
+    "Ручной бой",
+    "Manual combat"
+  ],
+  "offline.ui.mode.auto": [
+    "Автоохота",
+    "Auto hunt"
+  ],
+  "offline.ui.mode.offline": [
+    "Офлайн",
+    "Offline"
+  ],
+  "offline.ui.levels": [
+    "Уровни",
+    "Levels"
+  ],
+  "offline.ui.crystals": [
+    "Кристаллы",
+    "Crystals"
+  ],
+  "offline.ui.souls": [
+    "Энергия душ",
+    "Soul energy"
+  ],
+  "offline.ui.potions": [
+    "Зелья",
+    "Potions"
+  ],
+  "offline.ui.cards": [
+    "Карты",
+    "Cards"
+  ],
+  "offline.ui.gear": [
+    "Предметы",
+    "Items"
+  ],
+  "offline.ui.sold": [
+    "Продано лотов",
+    "Listings sold"
+  ],
+  "offline.ui.revenue": [
+    "Выручка",
+    "Revenue"
+  ],
+  "offline.ui.farmLv": [
+    "Ферма · уровни",
+    "Farm · levels"
+  ],
+  "offline.ui.farmExp": [
+    "Ферма · EXP",
+    "Farm · EXP"
+  ],
+  "offline.ui.farmRest": [
+    "Ферма · отдых, мин",
+    "Farm · rest, min"
+  ],
+  "offline.ui.wins": [
+    "Победы",
+    "Wins"
+  ],
+  "offline.ui.gold": [
+    "Золото",
+    "Gold"
+  ],
+  "meter.ui.current": [
+    "Сейчас",
+    "Current"
+  ],
+  "meter.ui.last": [
+    "Последний",
+    "Last"
+  ],
+  "meter.ui.series": [
+    "Серия",
+    "Series"
+  ],
+  "meter.ui.seriesWins": [
+    "Автоохота · побед {wins} из {total}",
+    "Auto hunt · {wins} of {total} won"
+  ],
+  "meter.ui.inCombat": [
+    "В бою",
+    "In combat"
+  ],
+  "meter.ui.hero": [
+    "Герой",
+    "Hero"
+  ],
+  "meter.ui.pet1": [
+    "Питомец I",
+    "Pet I"
+  ],
+  "meter.ui.pet2": [
+    "Питомец II",
+    "Pet II"
+  ],
+  "meter.ui.reset": [
+    "Сбросить серию",
+    "Reset series"
+  ],
+  "meter.ui.specialSlot": [
+    "Особый навык · {slot}",
+    "Special skill · {slot}"
+  ],
+  "meter.ui.basic": [
+    "Обычные атаки",
+    "Basic attacks"
+  ],
+  "meter.ui.sinceResume": [
+    " Учёт с момента возврата.",
+    " Measured since returning."
+  ],
+  "meter.ui.dps": [
+    "Средний DPS",
+    "Average DPS"
+  ],
+  "meter.ui.time": [
+    "Время",
+    "Time"
+  ],
+  "meter.ui.damage": [
+    "Урон",
+    "Damage"
+  ],
+  "meter.ui.peak": [
+    "Пик за 3 с",
+    "3 s peak"
+  ],
+  "meter.ui.maxCrit": [
+    "Макс. крит",
+    "Max crit"
+  ],
+  "meter.ui.crits": [
+    "Криты",
+    "Critical hits"
+  ],
+  "meter.ui.hits": [
+    "Попадания",
+    "Hits"
+  ],
+  "meter.ui.miss": [
+    "Промахи",
+    "Misses"
+  ],
+  "meter.ui.received": [
+    "Входящий",
+    "Damage taken"
+  ],
+  "meter.ui.heal": [
+    "Лечение",
+    "Healing"
+  ],
+  "meter.ui.shields": [
+    "Щиты",
+    "Shields"
+  ],
+  "meter.ui.dot": [
+    "Периодич.",
+    "Damage over time"
+  ],
+  "meter.ui.source.petcast": [
+    "Питомец I · навык",
+    "Pet I · skill"
+  ],
+  "meter.ui.source.support": [
+    "Питомец II · поддержка",
+    "Pet II · support"
+  ],
+  "meter.ui.source.special": [
+    "Особые навыки питомцев",
+    "Special pet skills"
+  ],
+  "meter.ui.source.signature": [
+    "Карта босса",
+    "Boss card"
+  ],
+  "meter.ui.source.bleed": [
+    "Кровотечение",
+    "Bleeding"
+  ],
+  "meter.ui.escaped": [
+    "Противник скрылся",
+    "Enemy escaped"
   ]
 };
   const languages=['ru','en'];
