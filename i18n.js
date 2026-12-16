@@ -18871,6 +18871,710 @@
   "cards.ui.capacity": [
     "Заполненность инвентаря",
     "Inventory capacity"
+  ],
+  "rift.ui.mod.roots": [
+    "Живые корни",
+    "Living Roots"
+  ],
+  "rift.ui.modGroup.hp": [
+    "Запас жизни врагов {value}%",
+    "Enemy health +{value}%"
+  ],
+  "rift.ui.mod.vital": [
+    "Стойкая плоть",
+    "Resilient Flesh"
+  ],
+  "rift.ui.mod.ancient": [
+    "Древняя кровь",
+    "Ancient Blood"
+  ],
+  "rift.ui.mod.fang": [
+    "Острые клыки",
+    "Sharp Fangs"
+  ],
+  "rift.ui.modGroup.physical": [
+    "Физический урон врагов {value}%",
+    "Enemy physical damage +{value}%"
+  ],
+  "rift.ui.mod.steel": [
+    "Удары стали",
+    "Steel Strikes"
+  ],
+  "rift.ui.mod.crush": [
+    "Сокрушение",
+    "Crushing Force"
+  ],
+  "rift.ui.mod.runes": [
+    "Злые руны",
+    "Vile Runes"
+  ],
+  "rift.ui.modGroup.magic": [
+    "Магический урон врагов {value}%",
+    "Enemy magic damage +{value}%"
+  ],
+  "rift.ui.mod.storm": [
+    "Надвигающаяся гроза",
+    "Approaching Storm"
+  ],
+  "rift.ui.mod.void": [
+    "Сила пустоты",
+    "Void Power"
+  ],
+  "rift.ui.mod.shell": [
+    "Хитиновый панцирь",
+    "Chitin Shell"
+  ],
+  "rift.ui.modGroup.armor": [
+    "Физическая защита врагов {value}%",
+    "Enemy physical defense +{value}%"
+  ],
+  "rift.ui.mod.plate": [
+    "Панцирь из стали",
+    "Steel Plating"
+  ],
+  "rift.ui.mod.granite": [
+    "Гранитный доспех",
+    "Granite Armor"
+  ],
+  "rift.ui.mod.veil": [
+    "Пелена чар",
+    "Veil of Spells"
+  ],
+  "rift.ui.modGroup.resist": [
+    "Защита врагов от любой магии {value}%",
+    "Enemy magic resistance +{value}%"
+  ],
+  "rift.ui.mod.mirror": [
+    "Зеркальная завеса",
+    "Mirror Veil"
+  ],
+  "rift.ui.mod.seal": [
+    "Печать безмолвия",
+    "Seal of Silence"
+  ],
+  "rift.ui.mod.sight": [
+    "Острый взгляд",
+    "Keen Sight"
+  ],
+  "rift.ui.modGroup.accuracy": [
+    "Снижает шанс уклонения героя {value}%",
+    "Hero evasion reduced by {value}%"
+  ],
+  "rift.ui.mod.hunter": [
+    "Глаз охотника",
+    "Hunter's Eye"
+  ],
+  "rift.ui.mod.true": [
+    "Верный удар",
+    "True Strike"
+  ],
+  "rift.ui.mod.dust": [
+    "Облако пыли",
+    "Dust Cloud"
+  ],
+  "rift.ui.modGroup.evasion": [
+    "Снижает точность обычных атак героя {value}%",
+    "Hero basic attack accuracy reduced by {value}%"
+  ],
+  "rift.ui.mod.shade": [
+    "Неуловимая тень",
+    "Elusive Shadow"
+  ],
+  "rift.ui.mod.phantom": [
+    "Призрачная поступь",
+    "Phantom Step"
+  ],
+  "rift.ui.mod.rush": [
+    "Быстрые враги",
+    "Swift Enemies"
+  ],
+  "rift.ui.modGroup.haste": [
+    "Скорость обычных атак врагов {value}%",
+    "Enemy basic attack speed +{value}%"
+  ],
+  "rift.ui.mod.pursuit": [
+    "Без передышки",
+    "Relentless Pursuit"
+  ],
+  "rift.ui.mod.blitz": [
+    "Стремительный натиск",
+    "Blitz"
+  ],
+  "rift.ui.mod.whisper": [
+    "Быстрый шёпот",
+    "Quick Whisper"
+  ],
+  "rift.ui.modGroup.cast": [
+    "Скорость подготовки тяжёлых атак {value}%",
+    "Enemy heavy attack preparation speed +{value}%"
+  ],
+  "rift.ui.mod.omen": [
+    "Зловещий знак",
+    "Dark Omen"
+  ],
+  "rift.ui.mod.sudden": [
+    "Внезапное заклинание",
+    "Sudden Spell"
+  ],
+  "rift.ui.mod.blade": [
+    "Разящий клинок",
+    "Keen Blade"
+  ],
+  "rift.ui.modGroup.crit": [
+    "Шанс усиленного на 45% попадания врага {value}%",
+    "Enemies have a {value}% chance to hit for 45% more damage"
+  ],
+  "rift.ui.mod.edge": [
+    "Острая грань",
+    "Sharp Edge"
+  ],
+  "rift.ui.mod.ruthless": [
+    "Беспощадный удар",
+    "Merciless Strike"
+  ],
+  "rift.ui.mod.wither": [
+    "Увядание",
+    "Withering"
+  ],
+  "rift.ui.modGroup.heal": [
+    "Снижение боевого лечения {value}%",
+    "Combat healing reduced by {value}%"
+  ],
+  "rift.ui.mod.famine": [
+    "Голод земли",
+    "Famine"
+  ],
+  "rift.ui.mod.scar": [
+    "Незаживающие раны",
+    "Open Wounds"
+  ],
+  "rift.ui.mod.spore": [
+    "Ядовитые споры",
+    "Toxic Spores"
+  ],
+  "rift.ui.modGroup.poison": [
+    "Магический урон от порчи каждые 8 с, доля атаки врага {value}%",
+    "Blight deals magic damage every 8 s, equal to {value}% of enemy attack"
+  ],
+  "rift.ui.mod.blight": [
+    "Порча",
+    "Blight"
+  ],
+  "rift.ui.mod.rot": [
+    "Глубокая гниль",
+    "Deep Rot"
+  ],
+  "rift.ui.mod.pack": [
+    "Опасная стая",
+    "Dangerous Pack"
+  ],
+  "rift.ui.modGroup.elite": [
+    "Дополнительные здоровье и урон элитных врагов {value}%",
+    "Elite enemy health and damage +{value}%"
+  ],
+  "rift.ui.mod.champions": [
+    "Матёрые враги",
+    "Hardened Enemies"
+  ],
+  "rift.ui.mod.vanguard": [
+    "Авангард разлома",
+    "Rift Vanguard"
+  ],
+  "rift.ui.mod.throne": [
+    "Воля трона",
+    "Will of the Throne"
+  ],
+  "rift.ui.modGroup.boss": [
+    "Дополнительная сила фаз босса {value}%",
+    "Boss phase power +{value}%"
+  ],
+  "rift.ui.mod.rage": [
+    "Ярость хранителя",
+    "Guardian's Fury"
+  ],
+  "rift.ui.mod.crown": [
+    "Треснувшая корона",
+    "Cracked Crown"
+  ],
+  "rift.ui.mod.guarded": [
+    "Подкрепление",
+    "Reinforcements"
+  ],
+  "rift.ui.modGroup.adds": [
+    "Дополнительные встречи с врагами {value}",
+    "Extra enemy encounters: {value}"
+  ],
+  "rift.ui.mod.siege": [
+    "Двойной дозор",
+    "Double Watch"
+  ],
+  "rift.ui.mod.risk": [
+    "Опасный обет",
+    "Risky Oath"
+  ],
+  "rift.ui.modGroup.event": [
+    "Усиление врага в испытании и на проклятом алтаре {value}%",
+    "Trial and cursed altar enemy strength +{value}%"
+  ],
+  "rift.ui.mod.price": [
+    "Цена сокровищ",
+    "Price of Treasure"
+  ],
+  "rift.ui.mod.thirst": [
+    "Иссохший источник",
+    "Dry Spring"
+  ],
+  "rift.ui.modGroup.mana": [
+    "Снижение восстановления маны в бою {value}%",
+    "Combat mana regeneration reduced by {value}%"
+  ],
+  "rift.ui.mod.drought": [
+    "Засуха маны",
+    "Mana Drought"
+  ],
+  "rift.ui.mod.rime": [
+    "Ледяная броня",
+    "Ice Armor"
+  ],
+  "rift.ui.modGroup.frost": [
+    "Снижение урона ледяных навыков {value}%",
+    "Frost skill damage reduced by {value}%"
+  ],
+  "rift.ui.mod.glacier": [
+    "Ледник",
+    "Glacier"
+  ],
+  "rift.ui.mod.ash": [
+    "Стена пепла",
+    "Ash Wall"
+  ],
+  "rift.ui.modGroup.fire": [
+    "Снижение урона огненных навыков {value}%",
+    "Fire skill damage reduced by {value}%"
+  ],
+  "rift.ui.mod.ember": [
+    "Печь разлома",
+    "Rift Furnace"
+  ],
+  "rift.ui.mod.glass": [
+    "Хрупкие склянки",
+    "Fragile Vials"
+  ],
+  "rift.ui.modGroup.potion": [
+    "Перезарядка зелий дольше на {value} с",
+    "Potion cooldown increased by {value} s"
+  ],
+  "rift.ui.mod.slowBrew": [
+    "Густой настой",
+    "Thick Brew"
+  ],
+  "rift.ui.phase.venom": [
+    "Заражение",
+    "Infection"
+  ],
+  "rift.ui.phase.curse": [
+    "Проклятие",
+    "Curse"
+  ],
+  "rift.ui.phase.barrier": [
+    "Барьер",
+    "Barrier"
+  ],
+  "rift.ui.phase.fury": [
+    "Ярость",
+    "Fury"
+  ],
+  "rift.ui.room.normal": [
+    "Схватка",
+    "Skirmish"
+  ],
+  "rift.ui.room.elite": [
+    "Элитный дозор",
+    "Elite patrol"
+  ],
+  "rift.ui.room.cache": [
+    "Сокровищница",
+    "Treasure vault"
+  ],
+  "rift.ui.room.altar": [
+    "Проклятый алтарь",
+    "Cursed altar"
+  ],
+  "rift.ui.room.trial": [
+    "Испытание",
+    "Trial"
+  ],
+  "rift.ui.room.boss": [
+    "Хранитель разлома",
+    "Rift Guardian"
+  ],
+  "rift.ui.stock": [
+    "Камни разломов",
+    "Rift stones"
+  ],
+  "rift.ui.storage": [
+    "Камни разломов на складе",
+    "Stored rift stones"
+  ],
+  "rift.ui.empty": [
+    "Здесь пока пусто.",
+    "Nothing here yet."
+  ],
+  "rift.ui.sources": [
+    "Камни выпадают в охоте, подземельях, событиях и разломах.",
+    "Find stones while hunting, in dungeons, during events and in rifts."
+  ],
+  "rift.ui.sell": [
+    "Продать за {gold}",
+    "Sell for {gold}"
+  ],
+  "rift.ui.tierDetail": [
+    " · уровень {level} · добыча +{bonus}%",
+    " · level {level} · loot +{bonus}%"
+  ],
+  "rift.ui.lootBonus": [
+    " · добыча +{bonus}%",
+    " · loot +{bonus}%"
+  ],
+  "rift.ui.price": [
+    "{gold} золота · {material} ×{count}",
+    "{gold} gold · {material} ×{count}"
+  ],
+  "rift.ui.confirm": [
+    "Подтвердить перековку",
+    "Confirm reforge"
+  ],
+  "rift.ui.enter": [
+    "Открыть разлом",
+    "Open rift"
+  ],
+  "rift.ui.toRifts": [
+    "К разломам",
+    "To rifts"
+  ],
+  "rift.ui.queue": [
+    "В очередь",
+    "Add to queue"
+  ],
+  "rift.ui.unqueue": [
+    "Убрать из очереди",
+    "Remove from queue"
+  ],
+  "rift.ui.autoOn": [
+    "Автобой: вкл.",
+    "Auto battle: on"
+  ],
+  "rift.ui.autoOff": [
+    "Автобой: выкл.",
+    "Auto battle: off"
+  ],
+  "rift.ui.offlineOn": [
+    "Офлайн: вкл.",
+    "Offline: on"
+  ],
+  "rift.ui.offlineOff": [
+    "Офлайн: выкл.",
+    "Offline: off"
+  ],
+  "rift.ui.progress": [
+    "Прогресс разломов",
+    "Rift progress"
+  ],
+  "rift.ui.record": [
+    "{wins} побед · {losses} незавершённых · рекордная ступень {tier}",
+    "{wins} wins · {losses} unfinished · best tier {tier}"
+  ],
+  "rift.ui.roomsDone": [
+    "Пройдено этапов",
+    "Stages cleared"
+  ],
+  "rift.ui.shield": [
+    " · щит {hp}",
+    " · shield {hp}"
+  ],
+  "rift.ui.reroll": [
+    "Сменить свойства",
+    "Reroll modifiers"
+  ],
+  "rift.ui.rarity": [
+    "Повысить редкость",
+    "Increase rarity"
+  ],
+  "rift.ui.up": [
+    "Усложнить",
+    "Raise tier"
+  ],
+  "rift.ui.down": [
+    "Облегчить",
+    "Lower tier"
+  ],
+  "rift.ui.cache": [
+    "Добавляет часть добычи к награде за закрытие разлома.",
+    "Adds loot to the reward for closing the rift."
+  ],
+  "rift.ui.altar": [
+    "Хранитель алтаря повышает итоговую награду. Можно пройти мимо.",
+    "The altar guardian raises the final reward. You can skip it."
+  ],
+  "rift.ui.trial": [
+    "Дополнительный бой увеличит награду и шанс нового камня.",
+    "An extra fight boosts the reward and the chance to find a new stone."
+  ],
+  "rift.ui.accept": [
+    "Принять бой",
+    "Accept fight"
+  ],
+  "rift.ui.guardian": [
+    "Войти к хранителю",
+    "Face the guardian"
+  ],
+  "rift.ui.exit": [
+    "Покинуть разлом",
+    "Leave the rift"
+  ],
+  "rift.ui.wins": [
+    " · {wins} побед в бою · ",
+    " · {wins} fights won · "
+  ],
+  "rift.ui.nextStone": [
+    "Камень следующей ступени",
+    "Next-tier stone"
+  ],
+  "rift.ui.newStone": [
+    "Новый камень разлома",
+    "New rift stone"
+  ],
+  "rift.ui.requiresPrevious": [
+    "Нужен уровень {level} и предыдущая ступень освоения",
+    "Requires level {level} and completion of the previous tier"
+  ],
+  "rift.ui.requiresLevel": [
+    "Разломы открываются на {level} уровне",
+    "Rifts unlock at level {level}"
+  ],
+  "rift.ui.mustCarry": [
+    "Камень должен лежать в сумке",
+    "The stone must be in your bag"
+  ],
+  "rift.ui.finishRun": [
+    "Сначала завершите текущую вылазку",
+    "Finish the current run first"
+  ],
+  "rift.ui.claimLoot": [
+    "Сначала заберите добычу из резерва",
+    "Claim reserved loot first"
+  ],
+  "rift.ui.healCamp": [
+    "Восстановите здоровье в лагере",
+    "Recover health at camp"
+  ],
+  "bossCard.guard.name": [
+    "Карта лесного стража",
+    "Forest Guardian card"
+  ],
+  "bossCard.warden.name": [
+    "Карта хранителя склепа",
+    "Crypt Keeper card"
+  ],
+  "bossCard.dragon.name": [
+    "Карта дракона пепла",
+    "Ash Dragon card"
+  ],
+  "bossCard.rootking.name": [
+    "Карта сердца корней",
+    "Heart of Roots card"
+  ],
+  "bossCard.cryptlord.name": [
+    "Карта владыки склепа",
+    "Crypt Lord card"
+  ],
+  "bossCard.ashlord.name": [
+    "Карта владыки пепла",
+    "Lord of Ash card"
+  ],
+  "bossCard.nightlord.name": [
+    "Карта безымянного короля",
+    "Nameless King card"
+  ],
+  "bossCard.voidlord.name": [
+    "Карта вестника пустоты",
+    "Void Herald card"
+  ],
+  "bossCard.mistking.name": [
+    "Карта: Князь тумана",
+    "Prince of Mist card"
+  ],
+  "bossCard.mistDungeonBoss.name": [
+    "Карта: Хранитель: Затонувшая крепость",
+    "Keeper: Sunken Fortress card"
+  ],
+  "bossCard.ironking.name": [
+    "Карта: Титан пустоши",
+    "Wasteland Titan card"
+  ],
+  "bossCard.ironDungeonBoss.name": [
+    "Карта: Хранитель: Рунная шахта",
+    "Keeper: Rune Mine card"
+  ],
+  "bossCard.frostking.name": [
+    "Карта: Владыка зимы",
+    "Lord of Winter card"
+  ],
+  "bossCard.frostDungeonBoss.name": [
+    "Карта: Хранитель: Ледяная обитель",
+    "Keeper: Ice Sanctum card"
+  ],
+  "bossCard.starking.name": [
+    "Карта: Архонт звёзд",
+    "Star Archon card"
+  ],
+  "bossCard.starDungeonBoss.name": [
+    "Карта: Хранитель: Чертог Архонта",
+    "Keeper: Archon's Hall card"
+  ],
+  "bossCard.sunking.name": [
+    "Карта: Владыка рассвета",
+    "Lord of Dawn card"
+  ],
+  "bossCard.sunlandDungeonBoss.name": [
+    "Карта: Хранитель: Золотой храм",
+    "Keeper: Golden Temple card"
+  ],
+  "bossCard.glassking.name": [
+    "Карта: Стеклянный император",
+    "Glass Emperor card"
+  ],
+  "bossCard.glassDungeonBoss.name": [
+    "Карта: Хранитель: Хрустальный лабиринт",
+    "Keeper: Crystal Labyrinth card"
+  ],
+  "bossCard.moonking.name": [
+    "Карта: Король полнолуния",
+    "Full Moon King card"
+  ],
+  "bossCard.moonlandDungeonBoss.name": [
+    "Карта: Хранитель: Затонувшая луна",
+    "Keeper: Sunken Moon card"
+  ],
+  "bossCard.celestialking.name": [
+    "Карта: Владыка небес",
+    "Lord of the Skies card"
+  ],
+  "bossCard.celestialDungeonBoss.name": [
+    "Карта: Хранитель: Врата небес",
+    "Keeper: Heaven's Gate card"
+  ],
+  "bossCard.abyssking.name": [
+    "Карта: Архонт бездны",
+    "Abyss Archon card"
+  ],
+  "bossCard.abysslandDungeonBoss.name": [
+    "Карта: Хранитель: Чертог глубин",
+    "Keeper: Hall of Depths card"
+  ],
+  "bossCard.voidking.name": [
+    "Карта: Повелитель пустоты",
+    "Void Overlord card"
+  ],
+  "bossCard.voidlandDungeonBoss.name": [
+    "Карта: Хранитель: Печать пустоты",
+    "Keeper: Void Seal card"
+  ],
+  "bossCard.eternalking.name": [
+    "Карта: Владыка вечности",
+    "Lord of Eternity card"
+  ],
+  "bossCard.eternalDungeonBoss.name": [
+    "Карта: Хранитель: Престол вечности",
+    "Keeper: Eternal Throne card"
+  ],
+  "bossCard.hiddenVoidBoss.name": [
+    "Карта: Владыка: Скрытая печать пустоты",
+    "Lord: Hidden Void Seal card"
+  ],
+  "bossCard.eternalTrialBoss.name": [
+    "Карта: Владыка: Испытание вечности",
+    "Lord: Trial of Eternity card"
+  ],
+  "loot.ui.skill": [
+    "Карта навыка: {name}",
+    "Skill card: {name}"
+  ],
+  "loot.ui.pet": [
+    "{name} · приручён",
+    "{name} · tamed"
+  ],
+  "loot.ui.companion": [
+    " · Спутник",
+    " · Companion"
+  ],
+  "loot.ui.key": [
+    "Ключ скрытого подземелья",
+    "Hidden dungeon key"
+  ],
+  "loot.ui.spark": [
+    "Искра пробуждения",
+    "Awakening Spark"
+  ],
+  "loot.ui.stone": [
+    "Камень разлома: {name} · {rarity} · ступень {tier}",
+    "Rift stone: {name} · {rarity} · tier {tier}"
+  ],
+  "loot.ui.duplicate": [
+    "Дубликат продан",
+    "Duplicate sold"
+  ],
+  "loot.ui.filtered": [
+    "Продано фильтром",
+    "Sold by loot filter"
+  ],
+  "loot.ui.dismantled": [
+    "Дубликат разобран в пыль",
+    "Duplicate dismantled into dust"
+  ],
+  "loot.ui.full": [
+    "Продано: сумка заполнена",
+    "Sold: bag full"
+  ],
+  "loot.ui.returned": [
+    "Карта возвращена",
+    "Card returned"
+  ],
+  "loot.ui.reserved": [
+    "Сохранено в резерве",
+    "Held in reserve"
+  ],
+  "loot.ui.autoLoot": [
+    "Добыча автоохоты",
+    "Auto-hunt loot"
+  ],
+  "loot.ui.autoSummary": [
+    "Итоги автоохоты",
+    "Auto-hunt summary"
+  ],
+  "loot.ui.collapse": [
+    "Свернуть добычу",
+    "Collapse loot"
+  ],
+  "loot.ui.expand": [
+    "Вся добыча сеанса",
+    "All session loot"
+  ],
+  "loot.ui.winLoot": [
+    "Награды за победу",
+    "Victory rewards"
+  ],
+  "loot.ui.cleared": [
+    " · Подземелье пройдено",
+    " · Dungeon cleared"
+  ],
+  "loot.ui.retreat": [
+    "Отступление",
+    "Retreat"
+  ],
+  "loot.ui.win": [
+    "Победа",
+    "Victory"
   ]
 };
   const languages=['ru','en'];

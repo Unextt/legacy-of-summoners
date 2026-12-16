@@ -98,6 +98,17 @@ fs.mkdirSync(out,{recursive:true});
    assert(combatLocale.battle.includes(expected==='ru'?'Повтор: выкл.':'Repeat: off'));
    assert(combatLocale.battle.includes(expected==='ru'?'Оглушение':'Stun'));
    assert(combatLocale.cards.includes(expected==='ru'?'Кубы навыков:':'Skill cubes:'));
+   const riftLocale=await page.evaluate(()=>{
+    const previous=s;
+    try{
+     s=G.fresh('QA Rift','wild');s.lv=90;
+     const stone=G.Rifts.offer(s,'boss',90,true);stone.rarity=5;
+     return {stock:riftStock(),mods:riftModifiers(stone),card:lootItem({type:'echoCard',id:'wolf~1',count:1,status:'pending'})};
+    }finally{s=previous;}
+   });
+   assert(riftLocale.stock.includes(expected==='ru'?'Камни разломов':'Rift stones'));
+   assert(riftLocale.card.includes(expected==='ru'?'Одарённая':'Gifted'));
+   if(expected==='en')assert(!/[А-Яа-яЁё]/u.test(riftLocale.mods));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
