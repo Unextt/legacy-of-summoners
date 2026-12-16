@@ -107,14 +107,14 @@ function petTraining24(id,q){
  const art=m.art||({wolf:'huntcall',skel:'ward',fairy:'renewal',mistlynx:'sig_assassin',ironboar:'bastion',iceowl:'sig_frostseer',starbat:'astral',griffin:'onslaught',titan:'spiritward',seraph:'sig_templar',cerberus:'frenzy',wyrm:'sig_dragonmaster'})[k];
  const fields=[['skill','Активный',art],['power','Сила','power'],['unity','Единство','unity']];
  if(m.instinct)fields.push(['instinct','Инстинкт','pack']);
- const cost=k=>G.petTrainCost(p,k),ok=k=>!s.fight&&p.training[k]<5&&p.jp>=cost(k)&&(k!=='unity'||p.lv>=3);
+ const cap=G.petTrainCap(p),cost=k=>G.petTrainCost(p,k),ok=k=>G.petCanTrain(s,id,k);
  const a=q.skill,b=infoUnity(s,id,'belt'),live=infoUnity(s,id,'active');
- const text={skill:[r.skill+' · '+petIndividualCdText(k),petIndividualText(k)],power:['Сила','+6% базового урона за ранг. Действует постоянно.'],unity:['Единство · '+p24Stats[b.stat],p.lv<3?'Откроется на уровне 3.':'При призыве +'+live.value+', в поясе +'+b.value+'. Действует постоянно.'],instinct:['Инстинкт',m.instinct+'. Только в основном призыве.']}[a];
+ const text={skill:[r.skill+' · '+petIndividualCdText(k),petIndividualText(k)],power:['Сила','Урон: +6% за ранги 1–5, +3% за последующие.'],unity:['Единство · '+p24Stats[b.stat],p.lv<3?'Откроется на уровне 3.':'При призыве +'+live.value+', в поясе +'+b.value+'. Действует постоянно.'],instinct:['Инстинкт',m.instinct+'. Только в основном призыве.']}[a];
  const active=a==='skill',canTrain=a&&a!=='instinct';
- return `<section class="p24-learn" id="ui21PetTrain"><div class="p24-talents ${m.instinct?'p24-four':''}">${fields.map(([key,label,icon])=>btn(p24Icon(icon)+'<span>'+label+'<b>'+(key==='instinct'?'Пассивный':p.training[key]+'/5'+(ok(key)?' ↑':''))+'</b></span>','p24:skill:'+key,false,a===key?'selected':'')).join('')}</div>
+ return `<section class="p24-learn" id="ui21PetTrain"><div class="p24-talents ${m.instinct?'p24-four':''}">${fields.map(([key,label,icon])=>btn(p24Icon(icon)+'<span>'+label+'<b>'+(key==='instinct'?'Пассивный':p.training[key]+'/'+cap+(ok(key)?' ↑':''))+'</b></span>','p24:skill:'+key,false,a===key?'selected':'')).join('')}</div>
  ${text?`<div class="p24-skill"><div><strong>${esc(text[0])}</strong>${eraFold('talent-'+id+'-'+a,'Эффект', '<small>'+esc(text[1])+'</small>')}</div>
- ${canTrain?btn(p.training[a]===5?'Макс.':a==='unity'&&p.lv<3?'Ур. 3':'↑ '+cost(a)+' JP','petTrain:'+id+':'+a,!ok(a),'primary'):''}</div>`:''}
- <div class="p24-mode"><b>${p.jp} JP</b>${active?'<small>'+(m.source&&m.style!=='wolf'?'Авто при HP &lt; 70%':'+12% силы за ранг')+'</small>':''}${btn(s.petMode==='auto'?'Навык · авто':'Навык · вручную','petmode',false,s.petMode==='auto'?'selected':'')}</div></section>`;
+ ${canTrain?btn(p.training[a]===cap?'Макс.':a==='unity'&&p.lv<3?'Ур. 3':'↑ '+cost(a)+' JP','petTrain:'+id+':'+a,!ok(a),'primary'):''}</div>`:''}
+ <div class="p24-mode"><b>${p.jp} JP · Э${p.stage}</b>${active?'<small>'+(m.source&&m.style!=='wolf'?'Авто при HP &lt; 70%':'+12% силы до 5 ранга, затем +6%')+'</small>':''}${btn(s.petMode==='auto'?'Навык · авто':'Навык · вручную','petmode',false,s.petMode==='auto'?'selected':'')}</div></section>`;
 }
 function pets(){
  const ids=Object.keys(s.pets),busy=!!s.fight,q=petPanel(),cost=30*(s.tamingRank+1),tot=infoBeltTotals(s);

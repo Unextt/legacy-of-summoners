@@ -74,7 +74,7 @@ function eraAlerts(tab){
  if(tab==='hunt')return cityReadyQuests().length>0;
  if(tab==='inventory')return Object.values(s.echo.chests).some(n=>n>0)||s.aura.chests>0;
  if(tab==='shop')return s.marketIncome>0;
- if(tab==='skills')return !s.fight&&Object.keys(G.skills).some(k=>s.skill[k]<5&&s.jp>=20*(s.skill[k]+1)&&G.canLearn(s,k));
+ if(tab==='skills')return Object.keys(G.skills).some(k=>G.skillCanTrain(s,k));
  return false;
 }
 function eraMenuArt(key){

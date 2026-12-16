@@ -8,7 +8,7 @@ import { races, paths, jobCap, pathLevel, specLevel, skills, skillMaxRank, skill
 import { growthValid } from '../skills/racial.mjs';
 import { AW2 } from '../crafting/awakening.mjs';
 import { PET_LIMIT, companions } from '../data/companions.mjs';
-import { newPet, petStageCap, beltSlots } from '../pets/companions.mjs';
+import { newPet, petStageCap, petTrainCap, beltSlots } from '../pets/companions.mjs';
 import { keyDefaults, bossCards, quests, dungeons } from '../data/regions.mjs';
 import { City } from '../quests/city.mjs';
 import { BossCollection } from '../loot/boss.mjs';
@@ -35,7 +35,7 @@ function load(raw,validate=null){
 for(const k of Object.keys(pets))if(!Number.isSafeInteger(base.cards[k])||base.cards[k]<0)return null;
 if(x.version<5){base.petSeq=1;base.petBelt=[];base.petFarm=null;base.petPowder=0;base.mirror=0;base.tamingRank=0;for(const [id,p] of Object.entries(base.pets)){if(!Object.hasOwn(pets,id)||!p||!Number.isInteger(p.lv)||p.lv<1||p.lv>15||!Number.isFinite(p.xp)||p.xp<0)return null;const n=newPet(id,p.lv,p.xp);n.legacyProgress=true;n.stage=p.lv>12?3:p.lv>6?2:1;base.pets[id]=n;}}
 const nonneg=(v,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
-for(const [id,p] of Object.entries(base.pets)){if(!p||!Object.hasOwn(pets,p.species)||!(id===p.species||new RegExp('^'+p.species+'_[1-9][0-9]*$').test(id))||!nonneg(p.lv,MAX_LEVEL)||p.lv<1||!Number.isFinite(p.xp)||p.xp<0||!nonneg(p.jp)||!nonneg(p.stage,3)||p.stage<1||p.lv>petStageCap(p)||p.stage===2&&p.lv<(p.legacyProgress?5:50)||p.stage===3&&p.lv<(p.legacyProgress?10:100)||!nonneg(p.over,p.legacyProgress?3:25)||!nonneg(p.plus,5)||!p.training||!['power','skill','unity'].every(k=>nonneg(p.training[k],5))||!p.gear||!['weapon','armor'].every(k=>nonneg(p.gear[k],5))||p.favorite!==undefined&&p.favorite!==true)return null;}
+for(const [id,p] of Object.entries(base.pets)){if(!p||!Object.hasOwn(pets,p.species)||!(id===p.species||new RegExp('^'+p.species+'_[1-9][0-9]*$').test(id))||!nonneg(p.lv,MAX_LEVEL)||p.lv<1||!Number.isFinite(p.xp)||p.xp<0||!nonneg(p.jp)||!nonneg(p.stage,3)||p.stage<1||p.lv>petStageCap(p)||p.stage===2&&p.lv<(p.legacyProgress?5:50)||p.stage===3&&p.lv<(p.legacyProgress?10:100)||!nonneg(p.over,p.legacyProgress?3:25)||!nonneg(p.plus,5)||!p.training||!['power','skill','unity'].every(k=>nonneg(p.training[k],petTrainCap(p)))||!p.gear||!['weapon','armor'].every(k=>nonneg(p.gear[k],5))||p.favorite!==undefined&&p.favorite!==true)return null;}
 if(!nonneg(base.petSeq)||base.petSeq<1||!nonneg(base.petPowder)||!nonneg(base.mirror)||!nonneg(base.tamingRank,5)||!Array.isArray(base.petBelt)||base.petBelt.length>beltSlots(base))return null;
 if(x.companions!==undefined){if(!Companions.valid(base,x.companions))return null;base.companions=x.companions;}
 const roles=[base.activePet,base.petFarm,...base.petBelt].filter(k=>k!==null);if(roles.some(k=>!Object.hasOwn(base.pets,k))||new Set(roles).size!==roles.length||base.petBelt.includes(null))return null;

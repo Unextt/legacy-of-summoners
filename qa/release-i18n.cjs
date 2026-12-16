@@ -26,7 +26,7 @@ const b=create({systemLanguage:'fr',platformLanguage:'en-GB'});assert.equal(b.la
 assert.equal(create({systemLanguage:'fr'}).language,'ru');assert.equal(normalize('EN_us'),'en');
 const unavailable=create({storage:{getItem(){throw Error('denied')},setItem(){throw Error('quota')}},systemLanguage:'en'});assert.equal(unavailable.setLanguage('ru'),'ru');
 const html=fs.readFileSync('summoners-v010c-demo.html','utf8'),kernel=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'939d2607d7463d0316362102b4f27fe4e4f59b4ed7c8da99dd830216f5bc039a','R1.1 must not change the V0.36 RC2 rules');
+assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'e6f3a4782d5388abe51e2aaf5c1a622e5133e59c2daec9cc2c06d0af4be0f50a','Localization must not change the rules after the approved R1.1 gameplay correction');
 const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
 assert(rows.some(x=>x.path==='i18n.js'),'Offline dictionary not cached');
-console.log(JSON.stringify({stage:'RELEASE.1.1',keys:keys.length,localeStorage:'isolated',kernel:'unchanged',languages,complete:false}));
+console.log(JSON.stringify({stage:'RELEASE.1.1',keys:keys.length,localeStorage:'isolated',kernel:'gameplay correction baseline',languages,complete:false}));

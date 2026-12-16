@@ -373,6 +373,7 @@ const Rifts = (() => {
     loot.xp=xpTotal(s)-before;
     s.cubes+=loot.cubes;s.armorCubes+=loot.armorCubes;
     petGain(s,s.activePet,Math.floor(petXp*.72));
+    petGain(s,Echo.secondaryPet(s),Math.floor(petXp*.72));
     if(s.petFarm)petGain(s,s.petFarm,Math.floor(petXp*.28));
     if(rng()<.25*factor){s.skillCubes++;loot.skillCubes=1;}
     if(x.tier>=3&&rng()<.12*factor){s.powder++;loot.powder=1;}

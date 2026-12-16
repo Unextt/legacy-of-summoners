@@ -46,7 +46,7 @@ assert(label&&label[1]===release,'Portal release label must stay a static p');
 assert.equal(label[0].slice(3,-4),require('../../i18n.js').dictionaries.ru['app.patch']);
 assert.equal(fs.readFileSync('sw.js','utf8').match(/const VERSION = "([^"]+)";/)[1],build);
 const page=fs.readFileSync(GAME,'utf8');
-assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,Aura,WorldChat,WorldEconomy,'));
+assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,Dominion,Aura,WorldChat,WorldEconomy,'));
 assert(launcher.includes(build)&&page.includes(build));
 assert.equal(keys(G.Aura.catalog).length,22);
 for(const id of keys(G.Aura.catalog)){asset('assets/auras/'+id+'.png');asset('assets/auras/'+id+'-icon.png');}

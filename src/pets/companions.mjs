@@ -29,17 +29,21 @@ function releasePet(s,id){
  note(s,'Питомец отпущен: '+name);return true;
 }
 function evolvePet(s,id){const p=s.pets[id];if(s.fight||!p||p.stage>=3||p.lv<petEvolveLevel(p))return false;let extra=Math.max(0,p.lv-petEvolveLevel(p));p.over+=extra;p.jp+=extra;p.stage++;City.event(s,'evolve',s.zone);City.scan(s);note(s,`${petDef(s,id).name}: эволюция ${p.stage}, бонус JP +${extra}`);return true;}
+const petTrainCap=p=>[0,6,8,11][p.stage||1];
 const petTrainCost=(p,k)=>1+(p.training[k]||0);
-function trainPet(s,id,k){const p=s.pets[id];if(s.fight||!p||!Object.hasOwn(p.training,k)||p.training[k]>=5||k==='unity'&&p.lv<3||p.jp<petTrainCost(p,k))return false;p.jp-=petTrainCost(p,k);p.training[k]++;return true;}
+const petCanTrain=(s,id,k)=>{const p=s.pets[id];return !!(!s.fight&&p&&Object.hasOwn(p.training,k)&&p.training[k]<petTrainCap(p)&&(k!=='unity'||p.lv>=3)&&p.jp>=petTrainCost(p,k));};
+function trainPet(s,id,k){const p=s.pets[id];if(!petCanTrain(s,id,k))return false;p.jp-=petTrainCost(p,k);p.training[k]++;return true;}
 const petEnchantChance=p=>[.9,.75,.55,.4,.25][p.plus]||0;
 function enchantPet(s,id,other,rng=Math.random,protect=false){const p=s.pets[id],q=s.pets[other];if(s.fight||!p||!q||id===other||petSpecies(s,id)!==petSpecies(s,other)||p.plus>=5||q.plus!==0||q.favorite===true||s.companions?.worn[other]||q.gear.weapon||q.gear.armor||s.echo?.quality[other]||s.echo?.second===other||petRole(s,other)!=='reserve'||s.gold<100*(p.plus+1)||protect&&s.petPowder<1)return false;s.gold-=100*(p.plus+1);if(protect)s.petPowder--;if(rng()<petEnchantChance(p)){delete s.pets[other];p.plus++;note(s,`Зачарование питомца: +${p.plus}`);}else{if(!protect)delete s.pets[other];note(s,protect?'Неудача. Донор сохранён.':'Неудача. Донор израсходован.');}return true;}
 const petGearCost=(p,k)=>120*(p.gear[k]+1);
 function improvePetGear(s,id,k){const p=s.pets[id];if(s.fight||!p||!Object.hasOwn(p.gear,k)||p.gear[k]>=5||s.gold<petGearCost(p,k))return false;s.gold-=petGearCost(p,k);p.gear[k]++;return true;}
-const petStrength=p=>(1+.12*((p.stage||1)-1)+.08*(p.plus||0)+.06*(p.training?.power||0));
-const petSkillPower=p=>1+.12*(p.training?.skill||0)+.08*((p.stage||1)-1)+.06*(p.plus||0);
+// Advanced ranks have half the per-rank damage gain; retain the old rank 1–5 curve.
+const petTrainingPower=r=>Math.min(5,r)+Math.max(0,r-5)*.5;
+const petStrength=p=>(1+.12*((p.stage||1)-1)+.08*(p.plus||0)+.06*petTrainingPower(p.training?.power||0));
+const petSkillPower=p=>1+.12*petTrainingPower(p.training?.skill||0)+.08*((p.stage||1)-1)+.06*(p.plus||0);
 const petAttack=(s,id,lvFactor=2)=>{const p=s.pets[id];return p?(petDef(s,id).atk*(p.lv>=50?1.3:1)+p.lv*lvFactor+3*(p.gear?.weapon||0))*petStrength(p):0;};
 // Unity applies to active pet, belt adds a smaller bonus; roles are exclusive.
 function petBonus(s,stat){let sum=0;for(const [id,mult] of [[s.activePet,1],...(s.petBelt||[]).map(id=>[id,.6])]){const p=s.pets[id],m=petMeta[petSpecies(s,id)];if(p&&m?.unity===stat&&p.lv>=3){const v=(1+Math.floor(p.lv/3)+(p.training?.unity||0)+(p.plus||0));sum+=Math.floor(v*mult*(stat==='hp'?5:1));}}return sum;}
 function tamingChance(s,k){return Math.min(1,pets[k].chance*(1+.04*s.tamingRank));}
 function trainTaming(s){const c=30*(s.tamingRank+1);if(s.fight||s.tamingRank>=5||s.jp<c)return false;s.jp-=c;s.tamingRank++;return true;}
-export { petSpecies, petBonus, petNeed, petGain, petRole, petAttack, tamingChance, petDef, petSkillPower, newPet, grantPet, assignPet, setPetFavorite, releasePet, petStageCap, beltSlots, petEvolveLevel, evolvePet, petTrainCost, trainPet, petEnchantChance, enchantPet, petGearCost, improvePetGear, trainTaming };
+export { petSpecies, petBonus, petNeed, petGain, petRole, petAttack, tamingChance, petDef, petSkillPower, newPet, grantPet, assignPet, setPetFavorite, releasePet, petStageCap, beltSlots, petEvolveLevel, evolvePet, petTrainCap, petCanTrain, petTrainCost, trainPet, petEnchantChance, enchantPet, petGearCost, improvePetGear, trainTaming };
