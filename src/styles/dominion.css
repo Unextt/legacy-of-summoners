@@ -54,6 +54,7 @@
 #app .dominion-ui .dom-reward .art,#app .dominion-ui .dom-info .art-mini{width:18px;height:18px;object-fit:contain;flex:none;vertical-align:middle}
 #app .dominion-ui .dom-lords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #app .dominion-ui .dom-lord{display:grid;grid-template-rows:78px auto auto;gap:4px;align-items:center;text-align:center;padding:5px;background:var(--dom-bg)}
+#app .dominion-ui .dom-lord .dom-boss-art{height:78px;width:100%;min-height:0;align-self:stretch}
 #app .dominion-ui .dom-lord b{font-size:12px;color:var(--dom-text);line-height:1.2}
 #app .dominion-ui .dom-boss-art{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;background:radial-gradient(ellipse at center,var(--dom-panel),var(--dom-bg) 85%);border-radius:4px}
 #app .dominion-ui .dom-boss-art img{height:100%;width:100%;max-height:100px;max-width:100%;object-fit:contain;border:0;border-radius:0;margin:0}
@@ -111,4 +112,4 @@
 #app .dominion-ui .dom-option .art{width:32px;height:32px;object-fit:contain;flex:none}
 #app .dominion-ui .dom-option>span{display:grid;gap:2px;min-width:0}
 #app .dominion-ui .dom-option b{font-size:13px}
-@media(max-width:350px){#app .dominion-ui{padding:6px;gap:5px}#app .dominion-ui .dom-land{grid-template-columns:56px minmax(0,1fr);gap:5px}#app .dominion-ui .dom-hub .dom-nav-tile{grid-template-rows:66px auto}#app .dominion-ui .dom-nav-label{padding:5px}#app .dominion-ui .dom-nav-label b{font-size:13px}#app .dominion-ui .dom-nav-compact .dom-nav-label b{font-size:9px}#app .dominion-ui .dom-lord{grid-template-rows:64px auto auto}#app .dominion-ui .dom-equip-art{width:46px;height:46px}}
+@media(max-width:350px){#app .dominion-ui{padding:6px;gap:5px}#app .dominion-ui .dom-land{grid-template-columns:56px minmax(0,1fr);gap:5px}#app .dominion-ui .dom-hub .dom-nav-tile{grid-template-rows:66px auto}#app .dominion-ui .dom-nav-label{padding:5px}#app .dominion-ui .dom-nav-label b{font-size:13px}#app .dominion-ui .dom-nav-compact .dom-nav-label b{font-size:9px}#app .dominion-ui .dom-lord{grid-template-rows:64px auto auto}#app .dominion-ui .dom-lord .dom-boss-art{height:64px}#app .dominion-ui .dom-equip-art{width:46px;height:46px}}

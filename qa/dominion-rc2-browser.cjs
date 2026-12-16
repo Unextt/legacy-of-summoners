@@ -16,11 +16,12 @@ async function check(p,w,label,shot){
  await p.waitForTimeout(100);
  const result=await p.evaluate(()=>{
   const root=document.querySelector('.dominion-ui'),rect=root.getBoundingClientRect();
+  const overlap=[...root.querySelectorAll('.dom-lord')].filter(e=>e.querySelector('.dom-boss-art').getBoundingClientRect().bottom>e.querySelector('b').getBoundingClientRect().top+1).map(e=>e.textContent);
   const bad=[...root.querySelectorAll('button,.dom-name,.dom-info,.dom-nav-label,.dom-status,.dom-milestone,.dom-stock')].filter(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.className,e.scrollWidth,e.clientWidth]);
-  return {width:innerWidth,scroll:document.documentElement.scrollWidth,right:rect.right,bad,broken:[...root.querySelectorAll('img')].filter(im=>!im.naturalWidth).map(im=>im.src),missing:[...root.querySelectorAll('img')].filter(im=>im.src.startsWith('data:')&&im.closest('.dom-boss-art,.dom-land-art,.dom-depth')).map(im=>im.className)};
+  return {width:innerWidth,scroll:document.documentElement.scrollWidth,right:rect.right,bad,overlap,broken:[...root.querySelectorAll('img')].filter(im=>!im.naturalWidth).map(im=>im.src),missing:[...root.querySelectorAll('img')].filter(im=>im.src.startsWith('data:')&&im.closest('.dom-boss-art,.dom-land-art,.dom-depth')).map(im=>im.className)};
  });
  assert(result.scroll<=w+1&&result.right<=w+1,JSON.stringify({label,w,result}));
- assert.deepEqual(result.bad,[],JSON.stringify({label,w,result}));
+ assert.deepEqual(result.bad,[],JSON.stringify({label,w,result}));assert.deepEqual(result.overlap,[],JSON.stringify({label,w,result}));
  assert.deepEqual(result.broken,[],JSON.stringify({label,w,result}));assert.deepEqual(result.missing,[],JSON.stringify({label,w,result}));
  // Scroll to the bottom and ensure the last control/content is above the persistent navigation.
  const bottom=await p.evaluate(()=>{window.scrollTo(0,document.documentElement.scrollHeight);const r=document.querySelector('.dominion-ui').getBoundingClientRect(),nav=document.querySelector('#nav').getBoundingClientRect();return {bottom:r.bottom,nav:nav.top}});
@@ -54,7 +55,7 @@ async function check(p,w,label,shot){
    await click(p,'domDetail:lord:1');await check(p,w,'04-lord-detail',shot);
    assert(await ui(p).locator('[data-act="domFight:lord:1:2"]').isEnabled());
    await click(p,'domBack');await click(p,'domDetail:lord:5');assert(await ui(p).locator('[data-act="domFight:lord:5:2"]').isDisabled());await click(p,'domBack');
-   await click(p,'domPage:2');await check(p,w,'05-abyss',shot);assert.equal(await ui(p).locator('.dom-depth strong').textContent(),'33');assert.equal(await ui(p).locator('.dom-milestone.is-done').count(),1);
+   await click(p,'domPage:2');await check(p,w,'05-abyss',shot);assert.equal(await ui(p).locator('.dom-depth strong').textContent(),'33');assert.equal(await ui(p).locator('.dom-milestone.is-done').count(),1);assert.equal(await ui(p).locator('.dom-progress').getAttribute('aria-valuenow'),'64');
    await click(p,'domPage:3');await check(p,w,'06-awakening',shot);
    const initial=await p.evaluate(()=>({cubes:s.ancient,slots:G.Dominion.slots(s),marks:{...G.Dominion.get(s).marks}}));assert(initial.slots.length>=2);
    await click(p,'domDetail:item:0');assert(await ui(p).locator('[data-act="domConfirm"]').isDisabled());await click(p,'domPick:guard');assert(await ui(p).locator('[data-act="domConfirm"]').isEnabled());
