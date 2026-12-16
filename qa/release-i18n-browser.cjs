@@ -70,6 +70,10 @@ fs.mkdirSync(out,{recursive:true});
    assert((await page.locator('.arena-tier').innerText()).includes(expected==='ru'?'Серебро':'Silver'));
    assert((await page.locator('[data-act="arenaTactic:balanced"]').innerText()).includes(expected==='ru'?'Баланс':'Balanced'));
    await page.evaluate(()=>act('infoClose'));
+   await page.evaluate(()=>act('infoOpen:hero'));
+   assert.equal(await page.locator('#info-title').innerText(),expected==='ru'?'Характеристики героя':'Hero stats');
+   assert((await page.locator('.ui21-hero-dossier').innerText()).includes(expected==='ru'?'Основные характеристики':'Core stats'));
+   await page.evaluate(()=>act('infoClose'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
@@ -85,7 +89,7 @@ fs.mkdirSync(out,{recursive:true});
    const translated="Александр, you've reached level 30! Well done.";
    assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
    assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
-   checks.push({arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   checks.push({heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   assert.deepEqual(errors,[]);

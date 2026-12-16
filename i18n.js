@@ -17859,6 +17859,242 @@
   "chat.social.arena.2": [
     "На арене ничья. Вот это был напряжённый поединок!",
     "A draw in the arena. That was a close duel!"
+  ],
+  "modal.title.aura": [
+    "Коллекция аур",
+    "Aura collection"
+  ],
+  "modal.title.meter": [
+    "Статистика боя",
+    "Combat statistics"
+  ],
+  "modal.title.eventlog": [
+    "Журнал событий",
+    "Event log"
+  ],
+  "modal.title.arena": [
+    "Арена",
+    "Arena"
+  ],
+  "modal.title.worldmarket": [
+    "Биржа мира",
+    "World exchange"
+  ],
+  "modal.title.worldrank": [
+    "Рейтинги мира",
+    "World rankings"
+  ],
+  "modal.title.worldchat": [
+    "Мировой чат",
+    "World chat"
+  ],
+  "modal.title.worldstories": [
+    "Истории игроков",
+    "Player stories"
+  ],
+  "modal.title.worldrelations": [
+    "Знакомства и соперники",
+    "Contacts and rivals"
+  ],
+  "modal.title.hero": [
+    "Характеристики героя",
+    "Hero stats"
+  ],
+  "modal.title.sources": [
+    "Источники бонусов",
+    "Stat sources"
+  ],
+  "modal.title.belt": [
+    "Пояс питомцев",
+    "Pet belt"
+  ],
+  "modal.title.pet": [
+    "Характеристики питомца",
+    "Pet stats"
+  ],
+  "modal.title.guild": [
+    "Контракты гильдии",
+    "Guild contracts"
+  ],
+  "modal.title.petbook": [
+    "Книга призывателя",
+    "Summoner's Book"
+  ],
+  "modal.title.petkind": [
+    "Сведения о существе",
+    "Creature details"
+  ],
+  "modal.title.petcompare": [
+    "Сравнение питомцев",
+    "Compare pets"
+  ],
+  "modal.title.sets": [
+    "Комплекты и свойства",
+    "Sets and affixes"
+  ],
+  "modal.title.setCatalog": [
+    "Каталог комплектов",
+    "Set catalog"
+  ],
+  "modal.title.skill": [
+    "Навык и карты",
+    "Skill and cards"
+  ],
+  "modal.title.autoskills": [
+    "Автонавыки",
+    "Auto skills"
+  ],
+  "modal.title.worldmap": [
+    "Карта мира",
+    "World map"
+  ],
+  "modal.title.trade": [
+    "Описание товара",
+    "Item details"
+  ],
+  "modal.title.favzones": [
+    "Избранные области",
+    "Favorite areas"
+  ],
+  "modal.title.bestiary": [
+    "Бестиарий",
+    "Bestiary"
+  ],
+  "modal.title.monster": [
+    "Противник",
+    "Enemy"
+  ],
+  "modal.title.quest": [
+    "Задание",
+    "Quest"
+  ],
+  "modal.title.dungeon": [
+    "Подземелье",
+    "Dungeon"
+  ],
+  "modal.title.bosscard": [
+    "Карта босса",
+    "Boss card"
+  ],
+  "modal.title.bosssets": [
+    "Коллекционные комплекты",
+    "Collection sets"
+  ],
+  "modal.title.guide": [
+    "Игровая справка",
+    "Game guide"
+  ],
+  "modal.group.combat": [
+    "Герой и бой",
+    "Hero and combat"
+  ],
+  "modal.group.pets": [
+    "Питомцы",
+    "Pets"
+  ],
+  "modal.group.gear": [
+    "Экипировка",
+    "Equipment"
+  ],
+  "modal.group.economy": [
+    "Экономика и сохранения",
+    "Economy and saves"
+  ],
+  "modal.close": [
+    "Закрыть справку",
+    "Close dialog"
+  ],
+  "hero.stat.overview": [
+    "Основные характеристики",
+    "Core stats"
+  ],
+  "hero.stat.combat": [
+    "Боевые характеристики",
+    "Combat stats"
+  ],
+  "hero.stat.recovery": [
+    "Восстановление",
+    "Recovery"
+  ],
+  "hero.stat.atk": [
+    "Атака",
+    "Attack"
+  ],
+  "hero.stat.def": [
+    "Защита",
+    "Defense"
+  ],
+  "hero.stat.resist": [
+    "Сопротивление",
+    "Resistance"
+  ],
+  "hero.stat.crit": [
+    "Крит",
+    "Crit. chance"
+  ],
+  "hero.stat.critMult": [
+    "Крит. множитель",
+    "Crit. multiplier"
+  ],
+  "hero.stat.interval": [
+    "Интервал атаки",
+    "Attack interval"
+  ],
+  "hero.stat.accuracy": [
+    "Бонус точности",
+    "Accuracy bonus"
+  ],
+  "hero.stat.evasion": [
+    "Уклонение",
+    "Evasion"
+  ],
+  "hero.stat.attackSpeed": [
+    "Скорость атаки",
+    "Attack speed"
+  ],
+  "hero.stat.cast": [
+    "Скорость колдовства",
+    "Cast speed"
+  ],
+  "hero.stat.potion": [
+    "Лечение зельем",
+    "Potion healing"
+  ],
+  "hero.stat.regenHp": [
+    "Регенерация HP в бою",
+    "Combat HP regeneration"
+  ],
+  "hero.stat.regenMp": [
+    "Регенерация MP в бою",
+    "Combat MP regeneration"
+  ],
+  "hero.stat.hpRate": [
+    " HP/с",
+    " HP/s"
+  ],
+  "hero.stat.mpRate": [
+    " MP/с",
+    " MP/s"
+  ],
+  "hero.stat.over": [
+    " · Овербридинг +",
+    " · Overbreeding +"
+  ],
+  "hero.stat.stoneBonus": [
+    "Камни: сила питомца +{pet}%, маг. урон +{magic}%; крит учитывается в итоговых параметрах.",
+    "Stones: pet power +{pet}%, magic damage +{magic}%. The totals above include critical bonuses."
+  ],
+  "hero.belt.slot": [
+    "Слот {number}",
+    "Slot {number}"
+  ],
+  "hero.belt.from": [
+    "С уровня героя {level}",
+    "From hero level {level}"
+  ],
+  "hero.belt.empty": [
+    "Свободен",
+    "Empty"
   ]
 };
   const languages=['ru','en'];
