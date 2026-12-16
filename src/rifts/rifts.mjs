@@ -278,7 +278,7 @@ const Rifts = (() => {
     const run=s.run;
     return ()=>{run.rng=(run.rng+0x9e3779b9)>>>0;return mix(run.rng)/4294967296;};
   }
-  const heal = (s,n)=>n*(1-(rules(s)?.aff.heal||0)/100);
+  const heal = (s,n)=>n*(s.fight?.dom?.trait===0?.55:1)*(1-(rules(s)?.aff.heal||0)/100);
   function hit(s,raw,magic,rng,ordinary){
     const q=rules(s),f=s.fight;
     if(!q)return raw;

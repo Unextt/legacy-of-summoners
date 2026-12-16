@@ -24,10 +24,75 @@ import { Echo } from '../items/echo.mjs';
 import { Rifts } from '../rifts/rifts.mjs';
 import { openZone, note, heroReaction, gain, encounterQuote, maybeEncounter } from '../core/profile.mjs';
 import { meterStart, meterSync, meterEvent, meterFinish } from '../combat/meter.mjs';
+import { equipped } from '../data/equipment.mjs';
 // rules
 
+// V0.36. Encounters are single fights. Only victories persist.
+const Dominion=(()=>{
+ const names=['Пожиратель душ','Владыка хаоса','Король проклятых','Хранитель бездны','Повелитель времени','Первородный призыватель'];
+ const traits=['Лечение ослаблено на 45%','Ниже 50% здоровья атакует вдвое чаще','Урон растёт каждые 8 с до +60%','Каждые 16 с на 4 с снижает прямой урон на 70%','Каждые 12 с продлевает активные перезарядки на 2 с','Каждые 6 с зверь наносит дополнительный удар'];
+ const tiers=['Пробуждение','Осквернение','Катастрофа','Забвение','Вечность'];
+ const drops=['cubes','armorCubes','skillCubes','powder','crystals','ancient'];
+ const labels=['Кубы оружия','Кубы брони','Кубы навыков','Порошок','Кристаллы','Древние кубы'];
+ const blank=()=>({lands:Array(14).fill(0),lords:Array(6).fill(0),floor:0,marks:{}});
+ const get=s=>s.dominion||blank();
+ const open=s=>s.lv===150&&!!s.clears.eternalTrial;
+ const slots=s=>[...equipped(s).filter(k=>s.items[k]?.rarity>=4&&!s.items[k].broken),...new Set(Object.values(s.companions?.worn||{}).flatMap(x=>Object.values(x)))];
+ function restore(s,x){
+  if(x===undefined)return true;
+  const list=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=5);
+  if(!x||!list(x.lands,14)||!list(x.lords,6)||!Number.isSafeInteger(x.floor)||x.floor<0||!x.marks||typeof x.marks!=='object'||Array.isArray(x.marks))return false;
+  const marks={};
+  for(const [k,v] of Object.entries(x.marks)){
+   if(!['strike','guard'].includes(v))return false;
+   if(Object.hasOwn(s.items,k)||Object.hasOwn(s.companions?.bag||{},k))marks[k]=v;
+  }
+  s.dominion={lands:x.lands,lords:x.lords,floor:x.floor,marks};return true;
+ }
+ function allowed(s,m,i,t){
+  const d=get(s);
+  if(!open(s)||s.fight||s.run||s.auto||s.offlineTarget||!Number.isInteger(i)||!Number.isInteger(t)||t<1||t>5)return false;
+  if(m==='land')return i>=0&&i<14&&d.lands[i]>=t-1&&(!i||d.lands[i-1]>=t)&&(! (t>1)||d.lords.every(v=>v>=t-1));
+  if(m==='lord')return i>=0&&i<6&&d.lands[[1,3,5,7,10,13][i]]>=t;
+  return m==='deep'&&i===d.floor+1&&t===1&&d.lords.every(v=>v>=1);
+ }
+ function enter(s,m,i,t){
+  if(!allowed(s,m,i,t))return false;
+  const deep=m==='deep',lord=m==='lord',z=deep?(i-1)%14:lord?[2,5,8,11,12,13][i]:i;
+  const boss=!deep||i%10===0,elite=deep&&!boss&&i%5===0;
+  const e=enemies.find(a=>a.zone===z&&!a.dungeonOnly&&!!a.boss===boss);
+  if(!e)return false;
+  const zone=s.zone; if(!beginFight(s,e.id,false,false,undefined,true))return false;s.zone=zone;
+  const f=s.fight,scale=deep?1+i*.035:1+(t-1)*.32;
+  const trait=lord?i:deep?Math.floor((i-1)/5)%6:(i+t-1)%6;
+  f.dom={m,i,t,trait,name:lord?names[i]:deep?'Бездна '+i+' · '+(elite?'Элита · ':'')+e.name:'Пробуждённый · '+e.name,
+   atk:Math.round((lord?1820:deep&&!boss?950:1420)*Math.sqrt(scale)*(elite?1.45:1)*(lord?1+i*.035:1))};
+  f.hp=f.maxHp=Math.round((lord?420000:deep?(boss?365000:elite?205000:105000):265000+i*7000)*scale*(lord?1+i*.1:1));
+  return true;
+ }
+ function awaken(s,k,v){
+  if(!open(s)||s.fight||s.run||s.auto||s.ancient<5||!slots(s).includes(k)||!['strike','guard'].includes(v)||get(s).marks[k]===v)return false;
+  (s.dominion??=blank()).marks[k]=v;s.ancient-=5;return true;
+ }
+ function power(s,v,id){
+  if(!s.dominion)return 0;
+  const keys=id?Object.values(s.companions?.worn[id]||{}):equipped(s).filter(k=>!s.items[k]?.broken);
+  return Math.min(3,keys.filter(k=>s.dominion.marks[k]===v).length);
+ }
+ function award(s,x){
+  const d=s.dominion??=blank(),deep=x.m==='deep',lord=x.m==='lord';
+  if(deep)d.floor=x.i;else {const a=lord?d.lords:d.lands;a[x.i]=Math.max(a[x.i],x.t);}
+  const key=lord?'ancient':deep?'crystals':drops[x.i%6],n=lord?2*x.t:deep?x.i%10?1:10:x.t;
+  s[key]+=n;
+  const aura=deep&&({25:'abyss',50:'death',100:'fracture'})[x.i];
+  if(aura&&!s.aura.owned.includes(aura))s.aura.owned.push(aura);
+  note(s,x.name+' · '+labels[drops.indexOf(key)]+' +'+n+(aura?' · '+Aura.catalog[aura].name:''));
+ }
+ return {get,open,restore,names,traits,tiers,labels,allowed,enter,award,slots,awaken,power};
+})();
+
 function start(s,id,tame=false,mirror=false,cardRank=undefined){if(s.run||enemies.find(e=>e.id===id)?.dungeonOnly)return false;return beginFight(s,id,tame,mirror,cardRank);}
-function beginFight(s,id,tame=false,mirror=false,cardRank=undefined){if(s.pendingLoot||s.echo.reserve)return false;const e=enemies.find(x=>x.id===id);if(!e||(!s.run&&!openZone(s,e.zone))||s.fight||s.hp<=0||(tame&&(!e.pet||!s.cards[e.pet]||Object.keys(s.pets).length>=PET_LIMIT||mirror&&s.mirror<1)))return false;const echoTameRank=tame?Echo.nextCard(s,e.pet,cardRank):0;if(echoTameRank<0)return false;if(tame){s.cards[e.pet]--;if(mirror)s.mirror--;}if(!s.run)s.zone=e.zone;s.fight={id,hp:e.hp,elapsed:0,...(echoTameRank?{echoTameRank}:{}),cd:Object.fromEntries(Object.keys(skills).map(k=>[k,0])),tame,mirror:!!(tame&&mirror),heroNext:1,enemyNext:enemyRules[id][0],petNext:1,petCd:0,casting:null,effects:{weak:0,stun:0,bleed:0,ward:0,bond:0},shield:0,bleedNext:1,bossNext:7,telegraph:0,potionCd:0};note(s,`${tame?'Приручение':'Бой'}: ${e.name}`);BossSignature.start(s);meterStart(s);return true;}
+function beginFight(s,id,tame=false,mirror=false,cardRank=undefined,dominion=false){if(s.pendingLoot||s.echo.reserve)return false;const e=enemies.find(x=>x.id===id);if(!e||(!dominion&&!s.run&&!openZone(s,e.zone))||s.fight||s.hp<=0||(tame&&(!e.pet||!s.cards[e.pet]||Object.keys(s.pets).length>=PET_LIMIT||mirror&&s.mirror<1)))return false;const echoTameRank=tame?Echo.nextCard(s,e.pet,cardRank):0;if(echoTameRank<0)return false;if(tame){s.cards[e.pet]--;if(mirror)s.mirror--;}if(!s.run)s.zone=e.zone;s.fight={id,hp:e.hp,elapsed:0,...(echoTameRank?{echoTameRank}:{}),cd:Object.fromEntries(Object.keys(skills).map(k=>[k,0])),tame,mirror:!!(tame&&mirror),heroNext:1,enemyNext:enemyRules[id][0],petNext:1,petCd:0,casting:null,effects:{weak:0,stun:0,bleed:0,ward:0,bond:0},shield:0,bleedNext:1,bossNext:7,telegraph:0,potionCd:0};note(s,`${tame?'Приручение':'Бой'}: ${e.name}`);BossSignature.start(s);meterStart(s);return true;}
 const rewardReports=new WeakMap();
 const rewardMetaDefault=()=>({notify:'all',wins:0,autoWins:0,offlineWins:0,values:{xp:0,jp:0,gold:0,crystals:0,souls:0,levels:0},history:[]});
 function rewardMetaLoad(raw){const d=rewardMetaDefault();if(!raw||typeof raw!=='object')return d;const nn=n=>Number.isSafeInteger(n)&&n>=0?n:0;d.notify=['all','rare','off'].includes(raw.notify)?raw.notify:'all';for(const k of ['wins','autoWins','offlineWins'])d[k]=nn(raw[k]);d.autoWins=Math.min(d.wins,d.autoWins);d.offlineWins=Math.min(d.autoWins,d.offlineWins);for(const k of Object.keys(d.values))d.values[k]=nn(raw.values?.[k]);const catalog={resource:{potions:1,mirror:1,petPowder:1,...materials},card:pets,skill:skills,boss:bossCards,pet:pets,companion:Companions.models,gear,key:keyDefaults(),chest:Echo.chest,auraChest:{elemental:1},echoItem:Echo.catalog,echoEssence:{essence:1},echoCard:Object.fromEntries(Object.keys(pets).flatMap(id=>[1,2,3].map(q=>[id+'~'+q,1]))),riftStone:Object.fromEntries(Object.keys(Rifts.themes).flatMap(id=>Array.from({length:8},(_,t)=>Array.from({length:6},(_,r)=>[id+'~'+t+'~'+r,1])).flat()))};if(Array.isArray(raw.history))for(const h of raw.history.slice(0,50)){if(!h||!enemies.some(e=>e.id===h.enemy)||!Array.isArray(h.items))continue;const items=h.items.slice(0,32).filter(x=>x&&typeof x.type==='string'&&typeof x.id==='string'&&Object.hasOwn(catalog,x.type)&&Object.hasOwn(catalog[x.type],x.id)&&['kept','sold','full','returned','pending','dismantled'].includes(x.status)&&nn(x.count)>0).map(x=>({type:x.type,id:x.id,count:x.count,status:x.status,...(x.type==='gear'&&rarityValid(x.rarity)?{rarity:x.rarity}:{})}));if(items.length)d.history.push({enemy:h.enemy,mode:['manual','auto','offline'].includes(h.mode)?h.mode:'manual',items});}return d;}
@@ -84,7 +149,8 @@ function reactToReward(s,last,before,e){
  else if(e.boss||last.elite||s.kills%25===0)heroReaction(s,'win',e.name);
 }
 const CITY_POTION_DROP=.12;
-function win(s,rng=Math.random){const f=s.fight,e=enemies.find(x=>x.id===f.id);
+function win(s,rng=Math.random){
+if(s.fight?.dom){const x=s.fight.dom;meterFinish(s,'Победа');vfxEvent(s,s.fight,'result',{clip:'win'});s.fight=null;s.auto=false;Dominion.award(s,x);return;}const f=s.fight,e=enemies.find(x=>x.id===f.id);
 if(Rifts.active(s)){meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});Rifts.victory(s);return;}
 const meeting=Echo.meetings[f.echoMeeting];
 if(meeting?.waves&&f.echoWave<meeting.waves){f.echoWave++;f.hp=f.maxHp;f.enemyNext=enemyRules[e.id][0];note(s,'Из разлома выходит второй противник');return;}
@@ -116,8 +182,16 @@ if(id&&id===s.activePet){
  if(m?.when?.(s,f,enemy))raw*=1+m.bonus/100;
 }
 raw*=own?City.factor(s,magic?'magic':'physical')*(enemy.boss?City.factor(s,'boss'):1)*(s.run?City.factor(s,'dungeon'):1):City.factor(s,'pet');
+if(f.dom){
+ raw*=1+.04*Dominion.power(s,'strike',id);
+ if(f.dom.trait===3&&f.elapsed>=16&&f.elapsed%16<4)raw*=.3;
+}
 raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id);raw=FateCombat.raw(s,f,enemy,raw,own,id,skillId||meterStart(s)?.context?.skillId,ordinary);const {n,crit}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const before=f.hp;f.hp=Math.max(0,f.hp-n);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;return n+extra+signature;}
-function damageHero(s,raw,magic=false,ordinary=false,skillId=null,heavy=false){const f=s.fight;const z=f.racial;let factor=f.effects.weak>0?1-(z?.weakPct||.28):1;if(ordinary&&z?.mark>0){factor*=1-z.markPct;z.mark=0;z.markPct=0;}if(s.race==='wild'&&z?.poison>0&&f.effects.weak<=0)factor*=0.72;const effective=raw*factor;const late=(Rifts.rules(s)?.lv??enemies.find(e=>e.id===f.id).lv)>=16;let dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(effective)-(magic?magicResistance(s):def(s)));if(ordinary&&passiveEnabled()&&s.race==='dawn'&&s.hp/maxHp(s)<=.40&&raceState(f).passiveCd<=0){dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(dmg*(1-(RACE_CANDIDATE==='C'?.10:.08))));raceState(f).passiveCd=12;}if(ordinary)dmg=growthGuard(s,dmg,late?Math.ceil(effective*.12):1);dmg=FateCombat.guard(s,f,enemies.find(e=>e.id===f.id),dmg,magic,heavy);const report=meterSync(s).data;let blocked=0;if(ordinary&&f.huntWardLeft>0){const absorbed=Math.min(f.huntWard||0,Math.floor(dmg*.25));f.huntWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}if(ordinary&&f.packWardLeft>0){const absorbed=Math.min(f.packWard||0,Math.floor(dmg*.12));f.packWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}const beforeHp=s.hp;if(f.shield>0){const absorbed=Math.min(dmg,f.shield);f.shield-=absorbed;dmg-=absorbed;blocked+=absorbed;}if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);const fateWard=FateCombat.ward(s,f,beforeHp);if(fateWard)vfxEvent(s,f,'shield',{source:'hero',target:'hero',amount:fateWard});Legend.guard(s,dmg,ordinary,blocked);report.received+=beforeHp-s.hp;report.absorbed+=blocked;if(blocked)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:blocked});if(beforeHp>s.hp)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:beforeHp-s.hp,skillId,magic,crit:false});return dmg;}
+function damageHero(s,raw,magic=false,ordinary=false,skillId=null,heavy=false){const f=s.fight;if(f.dom){
+ raw*=1-.03*Dominion.power(s,'guard')-.02*Dominion.power(s,'guard',s.activePet);
+ if(f.dom.trait===2)raw*=1+Math.min(.6,.1*Math.floor(f.elapsed/8));
+}
+const z=f.racial;let factor=f.effects.weak>0?1-(z?.weakPct||.28):1;if(ordinary&&z?.mark>0){factor*=1-z.markPct;z.mark=0;z.markPct=0;}if(s.race==='wild'&&z?.poison>0&&f.effects.weak<=0)factor*=0.72;const effective=raw*factor;const late=(Rifts.rules(s)?.lv??enemies.find(e=>e.id===f.id).lv)>=16;let dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(effective)-(magic?magicResistance(s):def(s)));if(ordinary&&passiveEnabled()&&s.race==='dawn'&&s.hp/maxHp(s)<=.40&&raceState(f).passiveCd<=0){dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(dmg*(1-(RACE_CANDIDATE==='C'?.10:.08))));raceState(f).passiveCd=12;}if(ordinary)dmg=growthGuard(s,dmg,late?Math.ceil(effective*.12):1);dmg=FateCombat.guard(s,f,enemies.find(e=>e.id===f.id),dmg,magic,heavy);const report=meterSync(s).data;let blocked=0;if(ordinary&&f.huntWardLeft>0){const absorbed=Math.min(f.huntWard||0,Math.floor(dmg*.25));f.huntWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}if(ordinary&&f.packWardLeft>0){const absorbed=Math.min(f.packWard||0,Math.floor(dmg*.12));f.packWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}const beforeHp=s.hp;if(f.shield>0){const absorbed=Math.min(dmg,f.shield);f.shield-=absorbed;dmg-=absorbed;blocked+=absorbed;}if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);const fateWard=FateCombat.ward(s,f,beforeHp);if(fateWard)vfxEvent(s,f,'shield',{source:'hero',target:'hero',amount:fateWard});Legend.guard(s,dmg,ordinary,blocked);report.received+=beforeHp-s.hp;report.absorbed+=blocked;if(blocked)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:blocked});if(beforeHp>s.hp)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:beforeHp-s.hp,skillId,magic,crit:false});return dmg;}
 function defeat(s){meterFinish(s,'Поражение');vfxEvent(s,s.fight,'result',{clip:'loss'});if(Rifts.active(s)){Rifts.lose(s,'Поражение');return;}const opponent=enemies.find(e=>e.id===s.fight?.id);if(s.farm.enabled&&s.auto)s.farmReason='Поражение';s.run=null;s.auto=false;s.fight=null;s.hp=1;let loss=Math.floor(s.gold*.05);s.gold-=loss;note(s,`Поражение. Возвращение в лагерь. Потеря: ${loss} золота.`);if(opponent)heroReaction(s,'loss',opponent.name);}
 function resolve(s,k,rng){const f=s.fight,a=skills[k];if(Rifts.active(s))f.riftSkill=k;const pet=!a.legend&&(['huntcall'].includes(k)||a.effect==='petstrike');return vfxAction(s,f,{source:pet?'pet':'hero',skillId:k,speciesId:pet?petSpecies(s,s.activePet):null},()=>{identityBefore(s,k);const result=pet?growthAsPet(s,()=>resolveCore(s,k,rng)):resolveCore(s,k,rng);identityAfter(s,f,k);if(s.fight===f)Legend.skill(s,k);if(f.riftSkill)delete f.riftSkill;return result;},()=>true);}
 // LEGEND.3: ordered operations use the existing combat/reward pipeline.
@@ -202,7 +276,12 @@ switch(petMeta[petSpecies(s,s.activePet)]?.style||petSpecies(s,s.activePet)){cas
 function step(s,rng,dt){if(s.fight)meterStart(s);Rifts.tick(s,dt);rng=Rifts.random(s,rng);economyTick(s,dt);if(s.boost>0)s.boost=Math.max(0,s.boost-dt);if(!s.fight){if(s.run)return;const hpCap=maxHp(s);s.hp=Math.min(hpCap,s.hp+Math.ceil(hpCap*.06)*dt);const mpCap=maxMp(s);s.mp=Math.min(mpCap,s.mp+Math.max(4,Math.ceil(mpCap*.04))*dt*(1+stoneBonus(s,'regen')/100));return;}
 if(Rifts.active(s)){const f0=s.fight;Rifts.automation(s,rng);if(s.fight!==f0)return;}
 if(farmActive(s)){const f0=s.fight;autoActions(s,rng);if(s.fight!==f0)return;}if(combatAutoActive(s)){const f0=s.fight;combatAutoCast(s,rng);if(s.fight!==f0)return;}
-const f=s.fight,e=enemies.find(x=>x.id===f.id),r=enemyRules[e.id];f.elapsed+=dt;s.echo.time+=dt;const rift=Rifts.rules(s);if(rift&&Rifts.pressure(s,dt,rng))return;const manaFactor=1-(rift?.aff.mana||0)/100;const meeting=Echo.meetings[f.echoMeeting];if(meeting?.escape&&f.elapsed>=meeting.escape){meterFinish(s,'Противник скрылся');s.fight=null;note(s,meeting.name+' скрылся');return;}for(const k of Object.keys(f.cd))f.cd[k]=Math.max(0,f.cd[k]-dt);f.petCd=Math.max(0,f.petCd-dt);f.potionCd=Math.max(0,f.potionCd-dt);for(const k of Object.keys(f.effects))f.effects[k]=Math.max(0,f.effects[k]-dt);if(!f.effects.ward)f.shield=0;const fateManaBefore=s.mp;if(growthRegen()){const rates=growthRegenRates(s);if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,rates.hp*dt));s.mp=Math.min(maxMp(s),s.mp+rates.mp*dt*manaFactor);}else s.mp=Math.min(maxMp(s),s.mp+dt*(1+stoneBonus(s,'regen')/100)*manaFactor);
+const f=s.fight,baseEnemy=enemies.find(x=>x.id===f.id),e=f.dom?{...baseEnemy,lv:150,hp:f.maxHp,atk:f.dom.atk}:baseEnemy,r=enemyRules[e.id];f.elapsed+=dt;
+if(f.dom){
+ const pulse=n=>Math.floor(f.elapsed/n)>Math.floor((f.elapsed-dt)/n);
+ if(f.dom.trait===4&&pulse(12))for(const k of Object.keys(f.cd))if(f.cd[k]>0)f.cd[k]+=2;
+ if(f.dom.trait===5&&pulse(6)){damageHero(s,e.atk*.85);if(s.hp<=0){defeat(s);return;}}
+}s.echo.time+=dt;const rift=Rifts.rules(s);if(rift&&Rifts.pressure(s,dt,rng))return;const manaFactor=1-(rift?.aff.mana||0)/100;const meeting=Echo.meetings[f.echoMeeting];if(meeting?.escape&&f.elapsed>=meeting.escape){meterFinish(s,'Противник скрылся');s.fight=null;note(s,meeting.name+' скрылся');return;}for(const k of Object.keys(f.cd))f.cd[k]=Math.max(0,f.cd[k]-dt);f.petCd=Math.max(0,f.petCd-dt);f.potionCd=Math.max(0,f.potionCd-dt);for(const k of Object.keys(f.effects))f.effects[k]=Math.max(0,f.effects[k]-dt);if(!f.effects.ward)f.shield=0;const fateManaBefore=s.mp;if(growthRegen()){const rates=growthRegenRates(s);if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,rates.hp*dt));s.mp=Math.min(maxMp(s),s.mp+rates.mp*dt*manaFactor);}else s.mp=Math.min(maxMp(s),s.mp+dt*(1+stoneBonus(s,'regen')/100)*manaFactor);
 FateCombat.mana(s,fateManaBefore);
 BossSignature.tick(s,e);
 if(f.casting){f.casting.left-=dt;if(f.casting.left<=0){const k=f.casting.key;f.casting=null;resolve(s,k,rng);if(s.fight!==f)return;}}
@@ -213,7 +292,7 @@ if(f.r13Bite?.length){f.r13BiteNext-=dt;while(f.r13Bite.length&&f.r13BiteNext<=1
 if(f.effects.r13Bless>0&&f.r13BlessBudget>0){f.r13BlessNext-=dt;if(f.r13BlessNext<=0){f.r13BlessNext=1;const heal=Math.min(f.r13BlessBudget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget-=heal;if(heal>0)vfxEvent(s,f,'heal',{source:'pet',speciesId:'seraph',skillId:'petcast',target:'hero',amount:heal});}}
 burstTick(f,dt);racialTick(s,dt,rng);if(s.fight!==f)return;identityTick(s,f,dt,rng);if(s.fight!==f)return;if(f.effects.stun>0)return;
 if(e.boss||meeting?.heavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*1.9,true,false,null,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s);return;}}}else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
-f.enemyNext-=dt*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.hp<=0)defeat(s);}}
+f.enemyNext-=dt*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
 function cast(s,k,rng=Math.random){rng=Rifts.random(s,rng);const f=s.fight,a=racialSkill(s,k),lv=s.skill[k];if(!f||!a||!lv||!canLearn(s,k)||((a.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!s.pets[s.activePet])||!ready(f,k)||s.mp<skillMp(s,k))return false;s.mp-=skillMp(s,k);f.cd[k]=a.cd;Echo.cooldown(s,k);if(a.cast){const plan=speedPlan(a.cast,combatTraits(s).castSpeed,f.castCredit||0);f.castCredit=plan.credit;f.casting={key:k,left:plan.time};note(s,`Подготовка: ${a.name}`);vfxEvent(s,f,'castStart',{source:'hero',skillId:k,target:'hero'});}else resolve(s,k,rng);return true;}
 function learn(s,k){if(!skillCanTrain(s,k))return false;s.jp-=skillLearnCost(s,k);s.skill[k]++;return true;}
@@ -233,4 +312,4 @@ function petShopQuote(s,id){
 function buy(s,k){if(s.fight||s.run)return false;if(Object.hasOwn(premium,k)){const a=premium[k];if(s[k]>0||s.crystals<a.price)return false;s.crystals-=a.price;s[k]=a.duration;return true;}if(k==='potion'){if(s.gold<15)return false;s.gold-=15;s.potions++;return true;}if(k==='boost'){if(s.crystals<5||s.boost)return false;s.crystals-=5;s.boost=180;return true;}if(k.startsWith('card:')){let p=k.slice(5);const q=petShopQuote(s,p);if(!q.unlocked||s.gold<q.price)return false;s.gold-=q.price;s.cards[p]++;return true;}const market={armorCubes:[45,'gold'],cubes:[45,'gold'],skillCubes:[65,'gold'],ruby:[80,'gold'],sapphire:[80,'gold'],amber:[80,'gold'],ancient:[4,'crystals'],powder:[3,'crystals'],restore:[5,'crystals'],mirror:[4,'crystals'],petPowder:[5,'crystals']};if(Object.hasOwn(market,k)){const [price,cur]=market[k];if(s[cur]<price)return false;s[cur]-=price;s[k]++;return true;}let g=Object.hasOwn(gear,k)?gear[k]:null;if(!g||g.dropOnly||s.lv<g.lv||s.owned.length>=ITEM_LIMIT||s.gold<g.price)return false;const id=grantGear(s,k);if(!id)return false;s.gold-=g.price;equip(s,id);return true;}
 function equip(s,k){if(s.fight||!s.owned.includes(k)||!gearFor(k)||s.lv<gearFor(k).lv||s.items[k].broken)return false;const slot=gearFor(k).slot;if(slot==='weapon')s.weapon=k;else if(slot==='armor')s.armor=k;else s.extraGear[slot]=k;syncUp(s);return true;}
 function upgrade(s,rng=Math.random){return enchant(s,s.weapon,rng);}
-export { damageEnemy, win, vfxEvent, rollEnemyDamage, beginFight, damageHero, offlineRewardStates, cast, potion, start, tick, step, petShopQuote, rewardMetaDefault, rewardMetaLoad, CITY_POTION_DROP, vfxObserve, vfxDrain, rewardReport, clearRewardReport, isValuableReward, petCast, learn, buy, equip, upgrade };
+export { Dominion, damageEnemy, win, vfxEvent, rollEnemyDamage, beginFight, damageHero, offlineRewardStates, cast, potion, start, tick, step, petShopQuote, rewardMetaDefault, rewardMetaLoad, CITY_POTION_DROP, vfxObserve, vfxDrain, rewardReport, clearRewardReport, isValuableReward, petCast, learn, buy, equip, upgrade };

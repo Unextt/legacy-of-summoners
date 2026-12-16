@@ -1,5 +1,30 @@
 
-function hunt(){return `${!s.fight&&!s.run?worldShortcuts():''}${!s.fight&&!inCity()?encounterView()+rewardView()+(G.battleReport(s).last?btn('Последний бой · DPS '+pulseFormat(G.battleReport(s).last.dps),'infoOpen:meter',false,'full pulse-last'):''):''}${s.fight?compactCombat():s.run?runView():`<div class="panel grid section-tabs world-section-tabs">${[['field','Охота'],['city','Города'+cityBadge(cityReadyQuests().length)],['dungeon','Подземелья'],['boss','Карты боссов'],['rifts','Разломы']].map(([id,n])=>btn(n,'world:'+id,false,worldPage===id?'selected':'')).join('')}</div>${({field,city:cityView,dungeon:dungeonView,boss:bossCardView,rifts:riftPageView}[worldPage]||field)()}`}${s.fight&&G.rewardReport(s)?.last.mode==='auto'?rewardView():''}${s.fight||(!s.run&&worldPage==='dungeon')?'':`<div class="era-tools">${btn('Журнал событий','infoOpen:eventlog')}${btn('Статистика боя','infoOpen:meter')}</div>`}`}
+let domPage=0,domTier=1;
+function dominionView(){
+ const D=G.Dominion,d=D.get(s),t=domTier;
+ let out='<section class="panel"><h2>Владыки Вечности</h2><small>Победы сохраняются. При закрытии игры незавершённый бой прерывается.</small>';
+ if(!D.open(s))return out+'Достигни 150 уровня и пройди «Испытание вечности».</section>';
+ out+='<div class="grid">'+['Земли','Пантеон','Бездна','Пробуждение'].map((n,i)=>btn(n,'domPage:'+i,false,i===domPage?'selected':'')).join('')+'</div>';
+ if(domPage<2){
+ out+='<div style="display:flex;align-items:center;justify-content:space-between">'+btn('‹','domTier:'+(t-1),t===1)+'<b>'+t+' · '+D.tiers[t-1]+'</b>'+btn('›','domTier:'+(t+1),t===5)+'</div>';
+ out+=domPage?'Владыки открываются после регионов 2, 4, 6, 8, 11 и 14.':'Побеждай по порядку. Следующая ступень откроется после шести Владык.';
+ if(s.auto||s.offlineTarget)out+='<p>Останови автоматическую охоту.</p>';
+ out+=(domPage?D.names:G.zones.map(z=>z.name)).map((n,i)=>{
+ const m=domPage?'lord':'land',done=(domPage?d.lords:d.lands)[i]>=t;
+ return '<p>'+btn((done?'✓ ':'')+(i+1)+'. '+n,'domFight:'+m+':'+i+':'+t,!D.allowed(s,m,i,t),'full')+'<small>'+D.traits[domPage?i:(i+t-1)%6]+' · '+(domPage?'Древние кубы +'+2*t:D.labels[i%6]+' +'+t)+'</small></p>';
+ }).join('');
+ }else if(domPage===2){
+ const i=d.floor+1;
+ out+='<h3>Рекорд · '+d.floor+'</h3><p>'+(d.floor>=100?'Покоритель Бездны':d.floor>=50?'Страж глубин':d.floor>=25?'Искатель бездны':'Ауры и звания на этажах 25, 50 и 100')+'</p>';
+ out+=d.lords.every(v=>v)?btn('Этаж '+i+(i%10===0?' · Босс':i%5===0?' · Элита':''),'domFight:deep:'+i+':1',!D.allowed(s,'deep',i,1),'full')+'<p>'+D.traits[Math.floor((i-1)/5)%6]+'</p>':'Победи всех Владык первой ступени.';
+ }else{
+ out+='<p>Древние кубы · '+s.ancient+'<br>Выбор или замена свойства стоит 5 кубов. Эффекты действуют в боях Вечности. До трёх каждого вида на владельца. Одинаковые предметы питомцев делят свойство. Защита питомца работает у основного спутника.</p>';
+ const list=D.slots(s);
+ out+=list.map((k,i)=>{const pet=!s.items[k];return '<h3>'+esc((pet?G.Companions.models[k]:G.gearFor(k))?.name||k)+'</h3><div class="grid">'+['strike','guard'].map((v,j)=>btn((d.marks[k]===v?'✓ ':'')+(j?'Защита '+(pet?2:3)+'%':(pet?'Урон питомца':'Урон героя')+' +4%'),'domMark:'+i+':'+v,d.marks[k]===v||s.ancient<5)).join('')+'</div>'}).join('')||'Надень легендарную или мифическую вещь либо экипируй питомца.';
+ }
+ return out+'</section>';
+}
+function hunt(){return `${!s.fight&&!s.run?worldShortcuts():''}${!s.fight&&!inCity()?encounterView()+rewardView()+(G.battleReport(s).last?btn('Последний бой · DPS '+pulseFormat(G.battleReport(s).last.dps),'infoOpen:meter',false,'full pulse-last'):''):''}${s.fight?compactCombat():s.run?runView():`<div class="panel grid section-tabs world-section-tabs">${[['field','Охота'],['city','Города'+cityBadge(cityReadyQuests().length)],['dungeon','Подземелья'],['boss','Карты боссов'],['rifts','Разломы']].map(([id,n])=>btn(n,'world:'+id,false,worldPage===id?'selected':'')).join('')}</div>${s.lv===150?btn("Владыки Вечности","world:dominion",false,"full"):""}${({dominion:dominionView,field,city:cityView,dungeon:dungeonView,boss:bossCardView,rifts:riftPageView}[worldPage]||field)()}`}${s.fight&&G.rewardReport(s)?.last.mode==='auto'?rewardView():''}${s.fight||(!s.run&&worldPage==='dungeon')?'':`<div class="era-tools">${btn('Журнал событий','infoOpen:eventlog')}${btn('Статистика боя','infoOpen:meter')}</div>`}`}
 function petCardBag(){const rows=petSpeciesOrder().flatMap(k=>G.Echo.cardCounts(s,k).map((count,q)=>({k,count,q})).filter(a=>a.count>0));return '<section class="panel petcard-bag"><h2>Карты существ</h2><div class="petcard-bag-grid">'+rows.map(({k,count,q})=>'<div class="petcard-bag-cell" data-rarity="'+petTierRank(k)+'" data-card-quality="'+q+'">'+qualityCardArt(k,q,'portrait')+'<b>'+esc(G.pets[k].name)+'</b><small class="card-quality-label">'+cardQualityNames[q]+' · '+count+' шт.</small><small>Вид: '+esc(G.petMeta[k].tier)+'</small></div>').join('')+'</div>'+(!rows.length?'<p class="muted">Нет пустых карт.</p>':'')+'<small>Качество карты влияет на таланты. Редкость относится к виду.</small></section>';}
 // LEGEND.6: ownership is determined by class, not whether the skill is unlocked.
 function skillCardOwner(a,G){return a.spec?(G.specs[a.spec]?.name||a.spec):a.path?(G.paths[a.path]?.name||a.path):'Общие';}
