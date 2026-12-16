@@ -3490,6 +3490,1090 @@
   "companion.fate_pet_amulet_12.name": [
     "Амулет неразлучных звёзд",
     "Amulet of Inseparable Stars"
+  ],
+  "echo.r0-0.name": [
+    "Печать дозора",
+    "Seal of the Watch"
+  ],
+  "echo.r0-1.name": [
+    "Осколок дозора",
+    "Shard of the Watch"
+  ],
+  "echo.r0-2.name": [
+    "Талисман дозора",
+    "Talisman of the Watch"
+  ],
+  "echo.r0-3.name": [
+    "Сфера дозора",
+    "Orb of the Watch"
+  ],
+  "echo.r0-4.name": [
+    "Перо дозора",
+    "Feather of the Watch"
+  ],
+  "echo.r0-5.name": [
+    "Камень дозора",
+    "Stone of the Watch"
+  ],
+  "echo.r0-6.name": [
+    "Клык дозора",
+    "Fang of the Watch"
+  ],
+  "echo.r0-7.name": [
+    "Сигил дозора",
+    "Sigil of the Watch"
+  ],
+  "echo.r0-8.name": [
+    "Знак дозора",
+    "Mark of the Watch"
+  ],
+  "echo.r0-9.name": [
+    "Сердце дозора",
+    "Heart of the Watch"
+  ],
+  "echo.w0-0.name": [
+    "Льняные крылья Стража",
+    "Linen Wings of the Guardian"
+  ],
+  "echo.w0-1.name": [
+    "Льняные крылья Странника",
+    "Linen Wings of the Wanderer"
+  ],
+  "echo.w0-2.name": [
+    "Льняные крылья Грозы",
+    "Linen Wings of the Storm"
+  ],
+  "echo.w0-3.name": [
+    "Льняные крылья Зари",
+    "Linen Wings of Dawn"
+  ],
+  "echo.w0-4.name": [
+    "Льняные крылья Охотника",
+    "Linen Wings of the Hunter"
+  ],
+  "echo.w0-5.name": [
+    "Льняные крылья Целителя",
+    "Linen Wings of the Healer"
+  ],
+  "echo.w0-6.name": [
+    "Льняные крылья Сумерек",
+    "Linen Wings of Twilight"
+  ],
+  "echo.w0-7.name": [
+    "Льняные крылья Призывателя",
+    "Linen Wings of the Summoner"
+  ],
+  "echo.r1-0.name": [
+    "Печать тумана",
+    "Seal of Mist"
+  ],
+  "echo.r1-1.name": [
+    "Осколок тумана",
+    "Shard of Mist"
+  ],
+  "echo.r1-2.name": [
+    "Талисман тумана",
+    "Talisman of Mist"
+  ],
+  "echo.r1-3.name": [
+    "Сфера тумана",
+    "Orb of Mist"
+  ],
+  "echo.r1-4.name": [
+    "Перо тумана",
+    "Feather of Mist"
+  ],
+  "echo.r1-5.name": [
+    "Камень тумана",
+    "Stone of Mist"
+  ],
+  "echo.r1-6.name": [
+    "Клык тумана",
+    "Fang of Mist"
+  ],
+  "echo.r1-7.name": [
+    "Сигил тумана",
+    "Sigil of Mist"
+  ],
+  "echo.r1-8.name": [
+    "Знак тумана",
+    "Mark of Mist"
+  ],
+  "echo.r1-9.name": [
+    "Сердце тумана",
+    "Heart of Mist"
+  ],
+  "echo.w1-0.name": [
+    "Туманные крылья Стража",
+    "Misty Wings of the Guardian"
+  ],
+  "echo.w1-1.name": [
+    "Туманные крылья Странника",
+    "Misty Wings of the Wanderer"
+  ],
+  "echo.w1-2.name": [
+    "Туманные крылья Грозы",
+    "Misty Wings of the Storm"
+  ],
+  "echo.w1-3.name": [
+    "Туманные крылья Зари",
+    "Misty Wings of Dawn"
+  ],
+  "echo.w1-4.name": [
+    "Туманные крылья Охотника",
+    "Misty Wings of the Hunter"
+  ],
+  "echo.w1-5.name": [
+    "Туманные крылья Целителя",
+    "Misty Wings of the Healer"
+  ],
+  "echo.w1-6.name": [
+    "Туманные крылья Сумерек",
+    "Misty Wings of Twilight"
+  ],
+  "echo.w1-7.name": [
+    "Туманные крылья Призывателя",
+    "Misty Wings of the Summoner"
+  ],
+  "echo.r2-0.name": [
+    "Печать созвездия",
+    "Seal of the Constellation"
+  ],
+  "echo.r2-1.name": [
+    "Осколок созвездия",
+    "Shard of the Constellation"
+  ],
+  "echo.r2-2.name": [
+    "Талисман созвездия",
+    "Talisman of the Constellation"
+  ],
+  "echo.r2-3.name": [
+    "Сфера созвездия",
+    "Orb of the Constellation"
+  ],
+  "echo.r2-4.name": [
+    "Перо созвездия",
+    "Feather of the Constellation"
+  ],
+  "echo.r2-5.name": [
+    "Камень созвездия",
+    "Stone of the Constellation"
+  ],
+  "echo.r2-6.name": [
+    "Клык созвездия",
+    "Fang of the Constellation"
+  ],
+  "echo.r2-7.name": [
+    "Сигил созвездия",
+    "Sigil of the Constellation"
+  ],
+  "echo.r2-8.name": [
+    "Знак созвездия",
+    "Mark of the Constellation"
+  ],
+  "echo.r2-9.name": [
+    "Сердце созвездия",
+    "Heart of the Constellation"
+  ],
+  "echo.w2-0.name": [
+    "Лазурные крылья Стража",
+    "Azure Wings of the Guardian"
+  ],
+  "echo.w2-1.name": [
+    "Лазурные крылья Странника",
+    "Azure Wings of the Wanderer"
+  ],
+  "echo.w2-2.name": [
+    "Лазурные крылья Грозы",
+    "Azure Wings of the Storm"
+  ],
+  "echo.w2-3.name": [
+    "Лазурные крылья Зари",
+    "Azure Wings of Dawn"
+  ],
+  "echo.w2-4.name": [
+    "Лазурные крылья Охотника",
+    "Azure Wings of the Hunter"
+  ],
+  "echo.w2-5.name": [
+    "Лазурные крылья Целителя",
+    "Azure Wings of the Healer"
+  ],
+  "echo.w2-6.name": [
+    "Лазурные крылья Сумерек",
+    "Azure Wings of Twilight"
+  ],
+  "echo.w2-7.name": [
+    "Лазурные крылья Призывателя",
+    "Azure Wings of the Summoner"
+  ],
+  "echo.r3-0.name": [
+    "Печать пепла",
+    "Seal of Ash"
+  ],
+  "echo.r3-1.name": [
+    "Осколок пепла",
+    "Shard of Ash"
+  ],
+  "echo.r3-2.name": [
+    "Талисман пепла",
+    "Talisman of Ash"
+  ],
+  "echo.r3-3.name": [
+    "Сфера пепла",
+    "Orb of Ash"
+  ],
+  "echo.r3-4.name": [
+    "Перо пепла",
+    "Feather of Ash"
+  ],
+  "echo.r3-5.name": [
+    "Камень пепла",
+    "Stone of Ash"
+  ],
+  "echo.r3-6.name": [
+    "Клык пепла",
+    "Fang of Ash"
+  ],
+  "echo.r3-7.name": [
+    "Сигил пепла",
+    "Sigil of Ash"
+  ],
+  "echo.r3-8.name": [
+    "Знак пепла",
+    "Mark of Ash"
+  ],
+  "echo.r3-9.name": [
+    "Сердце пепла",
+    "Heart of Ash"
+  ],
+  "echo.w3-0.name": [
+    "Аметистовые крылья Стража",
+    "Amethyst Wings of the Guardian"
+  ],
+  "echo.w3-1.name": [
+    "Аметистовые крылья Странника",
+    "Amethyst Wings of the Wanderer"
+  ],
+  "echo.w3-2.name": [
+    "Аметистовые крылья Грозы",
+    "Amethyst Wings of the Storm"
+  ],
+  "echo.w3-3.name": [
+    "Аметистовые крылья Зари",
+    "Amethyst Wings of Dawn"
+  ],
+  "echo.w3-4.name": [
+    "Аметистовые крылья Охотника",
+    "Amethyst Wings of the Hunter"
+  ],
+  "echo.w3-5.name": [
+    "Аметистовые крылья Целителя",
+    "Amethyst Wings of the Healer"
+  ],
+  "echo.w3-6.name": [
+    "Аметистовые крылья Сумерек",
+    "Amethyst Wings of Twilight"
+  ],
+  "echo.w3-7.name": [
+    "Аметистовые крылья Призывателя",
+    "Amethyst Wings of the Summoner"
+  ],
+  "echo.r4-0.name": [
+    "Печать бури",
+    "Seal of the Storm"
+  ],
+  "echo.r4-1.name": [
+    "Осколок бури",
+    "Shard of the Storm"
+  ],
+  "echo.r4-2.name": [
+    "Талисман бури",
+    "Talisman of the Storm"
+  ],
+  "echo.r4-3.name": [
+    "Сфера бури",
+    "Orb of the Storm"
+  ],
+  "echo.r4-4.name": [
+    "Перо бури",
+    "Feather of the Storm"
+  ],
+  "echo.r4-5.name": [
+    "Камень бури",
+    "Stone of the Storm"
+  ],
+  "echo.r4-6.name": [
+    "Клык бури",
+    "Fang of the Storm"
+  ],
+  "echo.r4-7.name": [
+    "Сигил бури",
+    "Sigil of the Storm"
+  ],
+  "echo.r4-8.name": [
+    "Знак бури",
+    "Mark of the Storm"
+  ],
+  "echo.r4-9.name": [
+    "Сердце бури",
+    "Heart of the Storm"
+  ],
+  "echo.w4-0.name": [
+    "Золотые крылья Стража",
+    "Golden Wings of the Guardian"
+  ],
+  "echo.w4-1.name": [
+    "Золотые крылья Странника",
+    "Golden Wings of the Wanderer"
+  ],
+  "echo.w4-2.name": [
+    "Золотые крылья Грозы",
+    "Golden Wings of the Storm"
+  ],
+  "echo.w4-3.name": [
+    "Золотые крылья Зари",
+    "Golden Wings of Dawn"
+  ],
+  "echo.w4-4.name": [
+    "Золотые крылья Охотника",
+    "Golden Wings of the Hunter"
+  ],
+  "echo.w4-5.name": [
+    "Золотые крылья Целителя",
+    "Golden Wings of the Healer"
+  ],
+  "echo.w4-6.name": [
+    "Золотые крылья Сумерек",
+    "Golden Wings of Twilight"
+  ],
+  "echo.w4-7.name": [
+    "Золотые крылья Призывателя",
+    "Golden Wings of the Summoner"
+  ],
+  "echo.r5-0.name": [
+    "Печать рассвета",
+    "Seal of Dawn"
+  ],
+  "echo.r5-1.name": [
+    "Осколок рассвета",
+    "Shard of Dawn"
+  ],
+  "echo.r5-2.name": [
+    "Талисман рассвета",
+    "Talisman of Dawn"
+  ],
+  "echo.r5-3.name": [
+    "Сфера рассвета",
+    "Orb of Dawn"
+  ],
+  "echo.r5-4.name": [
+    "Перо рассвета",
+    "Feather of Dawn"
+  ],
+  "echo.r5-5.name": [
+    "Камень рассвета",
+    "Stone of Dawn"
+  ],
+  "echo.r5-6.name": [
+    "Клык рассвета",
+    "Fang of Dawn"
+  ],
+  "echo.r5-7.name": [
+    "Сигил рассвета",
+    "Sigil of Dawn"
+  ],
+  "echo.r5-8.name": [
+    "Знак рассвета",
+    "Mark of Dawn"
+  ],
+  "echo.r5-9.name": [
+    "Сердце рассвета",
+    "Heart of Dawn"
+  ],
+  "echo.w5-0.name": [
+    "Звёздные крылья Стража",
+    "Starborn Wings of the Guardian"
+  ],
+  "echo.w5-1.name": [
+    "Звёздные крылья Странника",
+    "Starborn Wings of the Wanderer"
+  ],
+  "echo.w5-2.name": [
+    "Звёздные крылья Грозы",
+    "Starborn Wings of the Storm"
+  ],
+  "echo.w5-3.name": [
+    "Звёздные крылья Зари",
+    "Starborn Wings of Dawn"
+  ],
+  "echo.w5-4.name": [
+    "Звёздные крылья Охотника",
+    "Starborn Wings of the Hunter"
+  ],
+  "echo.w5-5.name": [
+    "Звёздные крылья Целителя",
+    "Starborn Wings of the Healer"
+  ],
+  "echo.w5-6.name": [
+    "Звёздные крылья Сумерек",
+    "Starborn Wings of Twilight"
+  ],
+  "echo.w5-7.name": [
+    "Звёздные крылья Призывателя",
+    "Starborn Wings of the Summoner"
+  ],
+  "echo.riftSeal.name": [
+    "Печать расколотого щита",
+    "Seal of the Shattered Shield"
+  ],
+  "echo.riftHeart.name": [
+    "Сердце разлома",
+    "Heart of the Rift"
+  ],
+  "echo.riftHourglass.name": [
+    "Часы Вечности",
+    "Hourglass of Eternity"
+  ],
+  "aura.light.name": [
+    "Божественный свет",
+    "Divine Light"
+  ],
+  "aura.nature.name": [
+    "Древняя природа",
+    "Ancient Nature"
+  ],
+  "aura.frost.name": [
+    "Ледяное величие",
+    "Frost Majesty"
+  ],
+  "aura.blood.name": [
+    "Кровавая луна",
+    "Blood Moon"
+  ],
+  "aura.storm.name": [
+    "Сердце бури",
+    "Heart of the Storm"
+  ],
+  "aura.souls.name": [
+    "Парад душ",
+    "Parade of Souls"
+  ],
+  "aura.fire.name": [
+    "Пламя преисподней",
+    "Infernal Flame"
+  ],
+  "aura.abyss.name": [
+    "Бездна",
+    "Abyss"
+  ],
+  "aura.death.name": [
+    "Владыка смерти",
+    "Lord of Death"
+  ],
+  "aura.dragon.name": [
+    "Дыхание дракона",
+    "Dragon's Breath"
+  ],
+  "aura.astral.name": [
+    "Астральная вечность",
+    "Astral Eternity"
+  ],
+  "aura.fracture.name": [
+    "Разлом реальности",
+    "Reality Rift"
+  ],
+  "aura.arena1.name": [
+    "Искра новобранца",
+    "Recruit's Spark"
+  ],
+  "aura.arena2.name": [
+    "Бронзовый страж",
+    "Bronze Guardian"
+  ],
+  "aura.arena3.name": [
+    "Серебряный клинок",
+    "Silver Blade"
+  ],
+  "aura.arena4.name": [
+    "Золотой триумф",
+    "Golden Triumph"
+  ],
+  "aura.arena5.name": [
+    "Платиновый ореол",
+    "Platinum Halo"
+  ],
+  "aura.arena6.name": [
+    "Алмазная буря",
+    "Diamond Storm"
+  ],
+  "aura.arena7.name": [
+    "Клинки мастера",
+    "Master's Blades"
+  ],
+  "aura.arena8.name": [
+    "Венец грандмастера",
+    "Grandmaster's Circlet"
+  ],
+  "aura.arena9.name": [
+    "Пламя чемпиона",
+    "Champion's Flame"
+  ],
+  "aura.arena10.name": [
+    "Сияние легенды",
+    "Legend's Radiance"
+  ],
+  "set.silver.name": [
+    "Серебряный комплект",
+    "Silver Set"
+  ],
+  "set.rune.name": [
+    "Рунный комплект",
+    "Rune Set"
+  ],
+  "set.frost.name": [
+    "Северный комплект",
+    "Northern Set"
+  ],
+  "set.ember.name": [
+    "Огненный комплект",
+    "Flame Set"
+  ],
+  "set.obsidian.name": [
+    "Обсидиановый комплект",
+    "Obsidian Set"
+  ],
+  "set.storm.name": [
+    "Грозовой комплект",
+    "Storm Set"
+  ],
+  "set.moon.name": [
+    "Лунный комплект",
+    "Lunar Set"
+  ],
+  "set.ancient.name": [
+    "Древний комплект",
+    "Ancient Set"
+  ],
+  "set.sun.name": [
+    "Солнечный комплект",
+    "Solar Set"
+  ],
+  "set.abyss.name": [
+    "Бездонный комплект",
+    "Abyssal Set"
+  ],
+  "set.void.name": [
+    "Пустотный комплект",
+    "Void Set"
+  ],
+  "set.celestial.name": [
+    "Небесный комплект",
+    "Celestial Set"
+  ],
+  "set.hunter.name": [
+    "Кровавый охотник",
+    "Blood Hunter"
+  ],
+  "set.bastion.name": [
+    "Несокрушимый",
+    "Unbreakable"
+  ],
+  "set.moonlit.name": [
+    "Пожиратель душ",
+    "Soul Devourer"
+  ],
+  "set.packlord.name": [
+    "Владыка зверей",
+    "Beastlord"
+  ],
+  "set.veil.name": [
+    "Танцующий с тенью",
+    "Shadow Dancer"
+  ],
+  "set.reaper.name": [
+    "Вестник смерти",
+    "Herald of Death"
+  ],
+  "named.relic.name": [
+    "Пепельная печать",
+    "Ashen Seal"
+  ],
+  "named.eternal_relic.name": [
+    "Эхо Вечности",
+    "Echo of Eternity"
+  ],
+  "named.rift_watch_belt.name": [
+    "Последний дозор",
+    "Last Watch"
+  ],
+  "chest.lost.name": [
+    "Потерянный сундук",
+    "Lost Chest"
+  ],
+  "chest.magic.name": [
+    "Зачарованный сундук",
+    "Enchanted Chest"
+  ],
+  "chest.ancient.name": [
+    "Древний сундук",
+    "Ancient Chest"
+  ],
+  "auraChest.elemental.name": [
+    "Сундук стихий",
+    "Elemental Chest"
+  ],
+  "stoneFamily.ruby.name": [
+    "Сила",
+    "Strength"
+  ],
+  "stoneFamily.sapphire.name": [
+    "Защита",
+    "Defense"
+  ],
+  "stoneFamily.amber.name": [
+    "Жизнь",
+    "Life"
+  ],
+  "stoneFamily.healstone.name": [
+    "Исцеление",
+    "Healing"
+  ],
+  "stoneFamily.wingstone.name": [
+    "Поток",
+    "Flow"
+  ],
+  "stoneFamily.manastone.name": [
+    "Мана",
+    "Mana"
+  ],
+  "stoneFamily.aimstone.name": [
+    "Критический шанс",
+    "Critical Chance"
+  ],
+  "stoneFamily.pawstone.name": [
+    "Связь",
+    "Bond"
+  ],
+  "stoneFamily.luckstone.name": [
+    "Удача",
+    "Luck"
+  ],
+  "stoneFamily.flamestone.name": [
+    "Пламя",
+    "Flame"
+  ],
+  "stoneQuality.0.name": [
+    "Обычный",
+    "Common"
+  ],
+  "stoneQuality.1.name": [
+    "Необычный",
+    "Uncommon"
+  ],
+  "stoneQuality.2.name": [
+    "Редкий",
+    "Rare"
+  ],
+  "stoneQuality.3.name": [
+    "Эпический",
+    "Epic"
+  ],
+  "stoneQuality.4.name": [
+    "Легендарный",
+    "Legendary"
+  ],
+  "stoneQuality.5.name": [
+    "Мифический",
+    "Mythic"
+  ],
+  "material.cubes.name": [
+    "Куб атаки",
+    "Attack Cube"
+  ],
+  "material.armorCubes.name": [
+    "Куб защиты",
+    "Defense Cube"
+  ],
+  "material.ancient.name": [
+    "Древний куб",
+    "Ancient Cube"
+  ],
+  "material.powder.name": [
+    "Защитный порошок",
+    "Protection Powder"
+  ],
+  "material.restore.name": [
+    "Порошок восстановления",
+    "Restoration Powder"
+  ],
+  "material.skillCubes.name": [
+    "Куб навыков",
+    "Skill Cube"
+  ],
+  "material.ruby.name": [
+    "Камень силы",
+    "Stone of Strength"
+  ],
+  "material.sapphire.name": [
+    "Камень защиты",
+    "Stone of Defense"
+  ],
+  "material.amber.name": [
+    "Камень жизни",
+    "Stone of Life"
+  ],
+  "material.healstone.name": [
+    "Камень: Исцеление · Обычный",
+    "Stone: Healing · Common"
+  ],
+  "material.wingstone.name": [
+    "Камень: Поток · Обычный",
+    "Stone: Flow · Common"
+  ],
+  "material.manastone.name": [
+    "Камень: Мана · Обычный",
+    "Stone: Mana · Common"
+  ],
+  "material.aimstone.name": [
+    "Камень: Критический шанс · Обычный",
+    "Stone: Critical Chance · Common"
+  ],
+  "material.pawstone.name": [
+    "Камень: Связь · Обычный",
+    "Stone: Bond · Common"
+  ],
+  "material.luckstone.name": [
+    "Камень: Удача · Обычный",
+    "Stone: Luck · Common"
+  ],
+  "material.flamestone.name": [
+    "Камень: Пламя · Обычный",
+    "Stone: Flame · Common"
+  ],
+  "material.ruby_q1.name": [
+    "Камень: Сила · Необычный",
+    "Stone: Strength · Uncommon"
+  ],
+  "material.sapphire_q1.name": [
+    "Камень: Защита · Необычный",
+    "Stone: Defense · Uncommon"
+  ],
+  "material.amber_q1.name": [
+    "Камень: Жизнь · Необычный",
+    "Stone: Life · Uncommon"
+  ],
+  "material.healstone_q1.name": [
+    "Камень: Исцеление · Необычный",
+    "Stone: Healing · Uncommon"
+  ],
+  "material.wingstone_q1.name": [
+    "Камень: Поток · Необычный",
+    "Stone: Flow · Uncommon"
+  ],
+  "material.manastone_q1.name": [
+    "Камень: Мана · Необычный",
+    "Stone: Mana · Uncommon"
+  ],
+  "material.aimstone_q1.name": [
+    "Камень: Критический шанс · Необычный",
+    "Stone: Critical Chance · Uncommon"
+  ],
+  "material.pawstone_q1.name": [
+    "Камень: Связь · Необычный",
+    "Stone: Bond · Uncommon"
+  ],
+  "material.luckstone_q1.name": [
+    "Камень: Удача · Необычный",
+    "Stone: Luck · Uncommon"
+  ],
+  "material.flamestone_q1.name": [
+    "Камень: Пламя · Необычный",
+    "Stone: Flame · Uncommon"
+  ],
+  "material.ruby_q2.name": [
+    "Камень: Сила · Редкий",
+    "Stone: Strength · Rare"
+  ],
+  "material.sapphire_q2.name": [
+    "Камень: Защита · Редкий",
+    "Stone: Defense · Rare"
+  ],
+  "material.amber_q2.name": [
+    "Камень: Жизнь · Редкий",
+    "Stone: Life · Rare"
+  ],
+  "material.healstone_q2.name": [
+    "Камень: Исцеление · Редкий",
+    "Stone: Healing · Rare"
+  ],
+  "material.wingstone_q2.name": [
+    "Камень: Поток · Редкий",
+    "Stone: Flow · Rare"
+  ],
+  "material.manastone_q2.name": [
+    "Камень: Мана · Редкий",
+    "Stone: Mana · Rare"
+  ],
+  "material.aimstone_q2.name": [
+    "Камень: Критический шанс · Редкий",
+    "Stone: Critical Chance · Rare"
+  ],
+  "material.pawstone_q2.name": [
+    "Камень: Связь · Редкий",
+    "Stone: Bond · Rare"
+  ],
+  "material.luckstone_q2.name": [
+    "Камень: Удача · Редкий",
+    "Stone: Luck · Rare"
+  ],
+  "material.flamestone_q2.name": [
+    "Камень: Пламя · Редкий",
+    "Stone: Flame · Rare"
+  ],
+  "material.ruby_q3.name": [
+    "Камень: Сила · Эпический",
+    "Stone: Strength · Epic"
+  ],
+  "material.sapphire_q3.name": [
+    "Камень: Защита · Эпический",
+    "Stone: Defense · Epic"
+  ],
+  "material.amber_q3.name": [
+    "Камень: Жизнь · Эпический",
+    "Stone: Life · Epic"
+  ],
+  "material.healstone_q3.name": [
+    "Камень: Исцеление · Эпический",
+    "Stone: Healing · Epic"
+  ],
+  "material.wingstone_q3.name": [
+    "Камень: Поток · Эпический",
+    "Stone: Flow · Epic"
+  ],
+  "material.manastone_q3.name": [
+    "Камень: Мана · Эпический",
+    "Stone: Mana · Epic"
+  ],
+  "material.aimstone_q3.name": [
+    "Камень: Критический шанс · Эпический",
+    "Stone: Critical Chance · Epic"
+  ],
+  "material.pawstone_q3.name": [
+    "Камень: Связь · Эпический",
+    "Stone: Bond · Epic"
+  ],
+  "material.luckstone_q3.name": [
+    "Камень: Удача · Эпический",
+    "Stone: Luck · Epic"
+  ],
+  "material.flamestone_q3.name": [
+    "Камень: Пламя · Эпический",
+    "Stone: Flame · Epic"
+  ],
+  "material.ruby_q4.name": [
+    "Камень: Сила · Легендарный",
+    "Stone: Strength · Legendary"
+  ],
+  "material.sapphire_q4.name": [
+    "Камень: Защита · Легендарный",
+    "Stone: Defense · Legendary"
+  ],
+  "material.amber_q4.name": [
+    "Камень: Жизнь · Легендарный",
+    "Stone: Life · Legendary"
+  ],
+  "material.healstone_q4.name": [
+    "Камень: Исцеление · Легендарный",
+    "Stone: Healing · Legendary"
+  ],
+  "material.wingstone_q4.name": [
+    "Камень: Поток · Легендарный",
+    "Stone: Flow · Legendary"
+  ],
+  "material.manastone_q4.name": [
+    "Камень: Мана · Легендарный",
+    "Stone: Mana · Legendary"
+  ],
+  "material.aimstone_q4.name": [
+    "Камень: Критический шанс · Легендарный",
+    "Stone: Critical Chance · Legendary"
+  ],
+  "material.pawstone_q4.name": [
+    "Камень: Связь · Легендарный",
+    "Stone: Bond · Legendary"
+  ],
+  "material.luckstone_q4.name": [
+    "Камень: Удача · Легендарный",
+    "Stone: Luck · Legendary"
+  ],
+  "material.flamestone_q4.name": [
+    "Камень: Пламя · Легендарный",
+    "Stone: Flame · Legendary"
+  ],
+  "material.ruby_q5.name": [
+    "Камень: Сила · Мифический",
+    "Stone: Strength · Mythic"
+  ],
+  "material.sapphire_q5.name": [
+    "Камень: Защита · Мифический",
+    "Stone: Defense · Mythic"
+  ],
+  "material.amber_q5.name": [
+    "Камень: Жизнь · Мифический",
+    "Stone: Life · Mythic"
+  ],
+  "material.healstone_q5.name": [
+    "Камень: Исцеление · Мифический",
+    "Stone: Healing · Mythic"
+  ],
+  "material.wingstone_q5.name": [
+    "Камень: Поток · Мифический",
+    "Stone: Flow · Mythic"
+  ],
+  "material.manastone_q5.name": [
+    "Камень: Мана · Мифический",
+    "Stone: Mana · Mythic"
+  ],
+  "material.aimstone_q5.name": [
+    "Камень: Критический шанс · Мифический",
+    "Stone: Critical Chance · Mythic"
+  ],
+  "material.pawstone_q5.name": [
+    "Камень: Связь · Мифический",
+    "Stone: Bond · Mythic"
+  ],
+  "material.luckstone_q5.name": [
+    "Камень: Удача · Мифический",
+    "Stone: Luck · Mythic"
+  ],
+  "material.flamestone_q5.name": [
+    "Камень: Пламя · Мифический",
+    "Stone: Flame · Mythic"
+  ],
+  "goods.potions.name": [
+    "Зелье лечения",
+    "Healing Potion"
+  ],
+  "goods.cubes.name": [
+    "Куб атаки",
+    "Attack Cube"
+  ],
+  "goods.armorCubes.name": [
+    "Куб защиты",
+    "Defense Cube"
+  ],
+  "goods.skillCubes.name": [
+    "Куб навыков",
+    "Skill Cube"
+  ],
+  "goods.ruby.name": [
+    "Камень силы",
+    "Stone of Strength"
+  ],
+  "goods.sapphire.name": [
+    "Камень защиты",
+    "Stone of Defense"
+  ],
+  "goods.amber.name": [
+    "Камень жизни",
+    "Stone of Life"
+  ],
+  "goods.cardWolf.name": [
+    "Карта волка",
+    "Card: Gray Wolf"
+  ],
+  "goods.cardSkel.name": [
+    "Карта скелета",
+    "Card: Skeleton"
+  ],
+  "goods.cardFairy.name": [
+    "Карта феи",
+    "Card: Shadow Fairy"
+  ],
+  "goods.summon_barkheart.name": [
+    "Карта · Страж корней",
+    "Card: Root Guardian"
+  ],
+  "goods.summon_geode.name": [
+    "Карта · Кристальный голем",
+    "Card: Crystal Golem"
+  ],
+  "goods.summon_cinderwing.name": [
+    "Карта · Крыло пепла",
+    "Card: Ashwing"
+  ],
+  "goods.summon_mirehex.name": [
+    "Карта · Болотная ведунья",
+    "Card: Marsh Witch"
+  ],
+  "goods.summon_glyph.name": [
+    "Карта · Рунописец",
+    "Card: Runescribe"
+  ],
+  "goods.summon_rimefang.name": [
+    "Карта · Снежный клык",
+    "Card: Frostfang"
+  ],
+  "goods.summon_starweaver.name": [
+    "Карта · Ткач звёзд",
+    "Card: Starweaver"
+  ],
+  "goods.summon_dawnblade.name": [
+    "Карта · Клинок рассвета",
+    "Card: Dawnblade"
+  ],
+  "goods.summon_mirage.name": [
+    "Карта · Дева миражей",
+    "Card: Mirage Maiden"
+  ],
+  "goods.summon_nightclaw.name": [
+    "Карта · Лунный ловчий",
+    "Card: Moon Hunter"
+  ],
+  "goods.summon_lunaria.name": [
+    "Карта · Жрица прилива",
+    "Card: Tide Priestess"
+  ],
+  "goods.summon_skyward.name": [
+    "Карта · Хранитель зенита",
+    "Card: Zenith Guardian"
+  ],
+  "goods.summon_reaver.name": [
+    "Карта · Жнец глубин",
+    "Card: Deep Reaver"
+  ],
+  "goods.summon_foresight.name": [
+    "Карта · Провидец пустоты",
+    "Card: Void Seer"
+  ],
+  "goods.summon_oathkeeper.name": [
+    "Карта · Рыцарь клятвы",
+    "Card: Oath Knight"
+  ],
+  "goods.summon_dusk.name": [
+    "Карта · Тень эпох",
+    "Card: Shadow of Ages"
+  ],
+  "goods.ancient.name": [
+    "Древний куб",
+    "Ancient Cube"
+  ],
+  "goods.powder.name": [
+    "Защитный порошок",
+    "Protection Powder"
+  ],
+  "goods.restore.name": [
+    "Порошок восстановления",
+    "Restoration Powder"
+  ],
+  "goods.mirror.name": [
+    "Зеркальная карта",
+    "Mirror Card"
+  ],
+  "goods.petPowder.name": [
+    "Порошок существ",
+    "Creature Powder"
   ]
 };
   const languages=['ru','en'];

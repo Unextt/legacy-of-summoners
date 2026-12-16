@@ -35,6 +35,10 @@ for(const e of G.enemies)assert.equal(dictionaries.ru['enemy.'+e.id+'.name'],e.n
 for(const [i,name] of G.Dominion.names.entries())assert.equal(dictionaries.ru['enemy.lord'+i+'.name'],name);
 for(const [id,g] of Object.entries(G.gear))assert.equal(dictionaries.ru['gear.'+id+'.name'],g.name,id);
 for(const [id,g] of Object.entries(G.Companions.models))assert.equal(dictionaries.ru['companion.'+id+'.name'],g.name,id);
+for(const [kind,catalog] of Object.entries({echo:G.Echo.catalog,aura:G.Aura.catalog,set:G.setCatalog,named:G.namedCatalog,chest:G.Echo.chest,auraChest:{elemental:G.Aura.chest},goods:G.storageGoods}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);
+for(const [id,name] of Object.entries(G.materials))assert.equal(dictionaries.ru['material.'+id+'.name'],name,id);
+for(const [id,name] of G.stoneFamilies)assert.equal(dictionaries.ru['stoneFamily.'+id+'.name'],name,id);
+G.stoneQualityNames.forEach((name,i)=>assert.equal(dictionaries.ru['stoneQuality.'+i+'.name'],name));
 assert.equal(dictionaries.en['gear.twig.name'],"Apprentice's Staff");
 assert.equal(dictionaries.en['enemy.rat.name'],'Cave Rat');
 assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");

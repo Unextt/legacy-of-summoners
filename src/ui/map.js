@@ -50,8 +50,8 @@ function worldChestOdds(heroLevel,e,source=e.boss?'boss':e.dungeonOnly?'dungeon'
 }
 function worldChestLoot(e){
  const odds=worldChestOdds(s.lv,e),eligible=e.lv>=8&&Math.abs(s.lv-e.lv)<=14;
- const names=Object.entries(odds).map(([k,n])=>'<span>'+echoArt(k,'chest')+' '+esc(G.Echo.chest[k].name.split(' ')[0])+' '+worldPercent(n)+'</span>').join('');
- return '<div class="world-tame world-chest-loot"><small><b>Сундуки · базовый шанс</b></small><div class="world-loot">'+names+'</div><small>'+(eligible?'При текущем уровне героя, без бонусов.':'Недоступно: враг с 8 ур., разница уровней не более 14.')+'</small>'+(!e.boss&&!e.dungeonOnly&&eligible?'<small>Элитный: '+Object.entries(worldChestOdds(s.lv,e,'elite')).map(([k,n])=>esc(G.Echo.chest[k].name.split(' ')[0])+' '+worldPercent(n)).join(' · ')+'</small>':'')+'</div>';
+ const names=Object.entries(odds).map(([k,n])=>'<span>'+echoArt(k,'chest')+' '+esc(displayName('chest',k).split(' ')[0])+' '+worldPercent(n)+'</span>').join('');
+ return '<div class="world-tame world-chest-loot"><small><b>Сундуки · базовый шанс</b></small><div class="world-loot">'+names+'</div><small>'+(eligible?'При текущем уровне героя, без бонусов.':'Недоступно: враг с 8 ур., разница уровней не более 14.')+'</small>'+(!e.boss&&!e.dungeonOnly&&eligible?'<small>Элитный: '+Object.entries(worldChestOdds(s.lv,e,'elite')).map(([k,n])=>esc(displayName('chest',k).split(' ')[0])+' '+worldPercent(n)).join(' · ')+'</small>':'')+'</div>';
 }
 // Quality selection is per profile/species, transient; the action also carries the explicit grade.
 const tameSelections=new WeakMap();

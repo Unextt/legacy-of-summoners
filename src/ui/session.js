@@ -3,6 +3,8 @@ const G=Game,KEY='legacy-summoners-v014';let storageBytes=null;
 const journal=createJournal(G,KEY,()=>localStorage);
 // Stable IDs for display only: never translate the rules or serialized state.
 const displayName=(kind,id)=>LosI18n.t(kind+'.'+id+'.name');
+const displayMaterial=id=>Object.hasOwn(G.materials,id)?displayName('material',id):Object.hasOwn(G.storageGoods,id)?displayName('goods',id):id;
+const displayGoods=id=>displayName('goods',id);
 const displayGearName=id=>displayName('gear',G.gearModel(id));
 const displayCompanionGearName=id=>displayName('companion',id);
 const displayEnemy=e=>displayName('enemy',e.id);

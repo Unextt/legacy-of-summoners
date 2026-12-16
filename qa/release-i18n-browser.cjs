@@ -53,6 +53,7 @@ fs.mkdirSync(out,{recursive:true});
    assert((await page.locator('#app').innerText()).includes(expected==='ru'?'Пещерная крыса':'Cave Rat'));
    await page.evaluate(()=>{tab='inventory';inventoryPage='gear';render();});
    assert.equal(await page.evaluate(()=>displayGearName('twig')),expected==='ru'?'Посох ученика':"Apprentice's Staff");
+   assert.deepEqual(await page.evaluate(()=>[displayName('echo','r0-0'),displayName('aura','light'),displayMaterial('ruby_q5'),displayGoods('potions')]),expected==='ru'?["Печать дозора","Божественный свет","Камень: Сила · Мифический","Зелье лечения"]:["Seal of the Watch","Divine Light","Stone: Strength · Mythic","Healing Potion"]);
    checks.push({entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
