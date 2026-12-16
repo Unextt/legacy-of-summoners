@@ -4574,6 +4574,534 @@
   "goods.petPowder.name": [
     "Порошок существ",
     "Creature Powder"
+  ],
+  "dungeon.roots.name": [
+    "Подземелье старых корней",
+    "Dungeon of Old Roots"
+  ],
+  "dungeon.crypt.name": [
+    "Глубокий склеп",
+    "Deep Crypt"
+  ],
+  "dungeon.ash.name": [
+    "Храм пепла",
+    "Ash Temple"
+  ],
+  "dungeon.hiddenCrypt.name": [
+    "Скрытый склеп",
+    "Hidden Crypt"
+  ],
+  "dungeon.hiddenAsh.name": [
+    "Скрытое святилище",
+    "Hidden Sanctuary"
+  ],
+  "dungeon.mistDungeon.name": [
+    "Затонувшая крепость",
+    "Sunken Fortress"
+  ],
+  "dungeon.ironDungeon.name": [
+    "Рунная шахта",
+    "Rune Mine"
+  ],
+  "dungeon.frostDungeon.name": [
+    "Ледяная обитель",
+    "Ice Sanctuary"
+  ],
+  "dungeon.starDungeon.name": [
+    "Чертог Архонта",
+    "Archon's Hall"
+  ],
+  "dungeon.sunlandDungeon.name": [
+    "Золотой храм",
+    "Golden Temple"
+  ],
+  "dungeon.glassDungeon.name": [
+    "Хрустальный лабиринт",
+    "Crystal Labyrinth"
+  ],
+  "dungeon.moonlandDungeon.name": [
+    "Затонувшая луна",
+    "Sunken Moon"
+  ],
+  "dungeon.celestialDungeon.name": [
+    "Врата небес",
+    "Heaven's Gate"
+  ],
+  "dungeon.abysslandDungeon.name": [
+    "Чертог глубин",
+    "Hall of the Depths"
+  ],
+  "dungeon.voidlandDungeon.name": [
+    "Печать пустоты",
+    "Seal of the Void"
+  ],
+  "dungeon.eternalDungeon.name": [
+    "Престол вечности",
+    "Throne of Eternity"
+  ],
+  "dungeon.hiddenVoid.name": [
+    "Скрытая печать пустоты",
+    "Hidden Seal of the Void"
+  ],
+  "dungeon.eternalTrial.name": [
+    "Испытание вечности",
+    "Trial of Eternity"
+  ],
+  "city.0.name": [
+    "Приют Искателей",
+    "Seekers' Refuge"
+  ],
+  "city.1.name": [
+    "Крепость Ворон",
+    "Raven Fortress"
+  ],
+  "city.2.name": [
+    "Пепельная цитадель",
+    "Ashen Citadel"
+  ],
+  "city.3.name": [
+    "Гавань Туманов",
+    "Mist Harbor"
+  ],
+  "city.4.name": [
+    "Железный бастион",
+    "Iron Bastion"
+  ],
+  "city.5.name": [
+    "Северный дозор",
+    "Northern Watch"
+  ],
+  "city.6.name": [
+    "Последний маяк",
+    "Last Beacon"
+  ],
+  "city.7.name": [
+    "Солнечный форт",
+    "Sun Fort"
+  ],
+  "city.8.name": [
+    "Оазис стекла",
+    "Glass Oasis"
+  ],
+  "city.9.name": [
+    "Лунный дозор",
+    "Moon Watch"
+  ],
+  "city.10.name": [
+    "Небесная гавань",
+    "Sky Harbor"
+  ],
+  "city.11.name": [
+    "Форт бездны",
+    "Abyss Fort"
+  ],
+  "city.12.name": [
+    "Последний оплот",
+    "Last Stronghold"
+  ],
+  "city.13.name": [
+    "Вечная цитадель",
+    "Eternal Citadel"
+  ],
+  "rift.forest.name": [
+    "Проклятый лес",
+    "Cursed Forest"
+  ],
+  "rift.crypt.name": [
+    "Затерянные катакомбы",
+    "Lost Catacombs"
+  ],
+  "rift.ice.name": [
+    "Ледяная бездна",
+    "Frozen Abyss"
+  ],
+  "rift.fire.name": [
+    "Огненные недра",
+    "Fiery Depths"
+  ],
+  "rift.ruins.name": [
+    "Древние руины",
+    "Ancient Ruins"
+  ],
+  "rift.sunken.name": [
+    "Затонувшее святилище",
+    "Sunken Sanctuary"
+  ],
+  "rift.swamp.name": [
+    "Ядовитые болота",
+    "Venomous Marshes"
+  ],
+  "rift.titans.name": [
+    "Пустоши титанов",
+    "Titan Wastes"
+  ],
+  "rift.necro.name": [
+    "Некрополь забвения",
+    "Necropolis of Oblivion"
+  ],
+  "rift.sky.name": [
+    "Небесная цитадель",
+    "Sky Citadel"
+  ],
+  "rift.chaos.name": [
+    "Владения хаоса",
+    "Domain of Chaos"
+  ],
+  "rift.eternity.name": [
+    "Разлом Вечности",
+    "Rift of Eternity"
+  ],
+  "quest.q1.name": [
+    "Первые шаги",
+    "First Steps"
+  ],
+  "quest.q2.name": [
+    "Зов леса",
+    "Call of the Forest"
+  ],
+  "quest.q3.name": [
+    "Печать леса",
+    "Seal of the Forest"
+  ],
+  "quest.q4.name": [
+    "Под старыми корнями",
+    "Beneath the Old Roots"
+  ],
+  "quest.q5.name": [
+    "Беспокойные мертвецы",
+    "Restless Dead"
+  ],
+  "quest.q6.name": [
+    "Глубокий склеп",
+    "Deep Crypt"
+  ],
+  "quest.q7.name": [
+    "За тайной дверью",
+    "Beyond the Secret Door"
+  ],
+  "quest.q8.name": [
+    "Пепельная печать",
+    "Ashen Seal"
+  ],
+  "quest.q9.name": [
+    "Древний храм",
+    "Ancient Temple"
+  ],
+  "quest.q10.name": [
+    "По ту сторону",
+    "The Other Side"
+  ],
+  "quest.mistHunt.name": [
+    "Разведка: Туманные земли",
+    "Scout: Mistlands"
+  ],
+  "quest.mistClear.name": [
+    "Печать: Затонувшая крепость",
+    "Seal: Sunken Fortress"
+  ],
+  "quest.ironHunt.name": [
+    "Разведка: Железные пустоши",
+    "Scout: Iron Wastes"
+  ],
+  "quest.ironClear.name": [
+    "Печать: Рунная шахта",
+    "Seal: Rune Mine"
+  ],
+  "quest.frostHunt.name": [
+    "Разведка: Северный предел",
+    "Scout: Northern Reach"
+  ],
+  "quest.frostClear.name": [
+    "Печать: Ледяная обитель",
+    "Seal: Ice Sanctuary"
+  ],
+  "quest.starHunt.name": [
+    "Разведка: Край угасших звёзд",
+    "Scout: Land of Fading Stars"
+  ],
+  "quest.starClear.name": [
+    "Печать: Чертог Архонта",
+    "Seal: Archon's Hall"
+  ],
+  "quest.sunlandHunt.name": [
+    "Разведка: Земли рассвета",
+    "Scout: Dawnlands"
+  ],
+  "quest.sunlandClear.name": [
+    "Печать: Золотой храм",
+    "Seal: Golden Temple"
+  ],
+  "quest.glassHunt.name": [
+    "Разведка: Стеклянная пустыня",
+    "Scout: Glass Desert"
+  ],
+  "quest.glassClear.name": [
+    "Печать: Хрустальный лабиринт",
+    "Seal: Crystal Labyrinth"
+  ],
+  "quest.moonlandHunt.name": [
+    "Разведка: Лунные топи",
+    "Scout: Moon Marshes"
+  ],
+  "quest.moonlandClear.name": [
+    "Печать: Затонувшая луна",
+    "Seal: Sunken Moon"
+  ],
+  "quest.celestialHunt.name": [
+    "Разведка: Небесный разлом",
+    "Scout: Sky Rift"
+  ],
+  "quest.celestialClear.name": [
+    "Печать: Врата небес",
+    "Seal: Heaven's Gate"
+  ],
+  "quest.abysslandHunt.name": [
+    "Разведка: Бездонный каньон",
+    "Scout: Bottomless Canyon"
+  ],
+  "quest.abysslandClear.name": [
+    "Печать: Чертог глубин",
+    "Seal: Hall of the Depths"
+  ],
+  "quest.voidlandHunt.name": [
+    "Разведка: Предел пустоты",
+    "Scout: Void's Edge"
+  ],
+  "quest.voidlandClear.name": [
+    "Печать: Печать пустоты",
+    "Seal: Seal of the Void"
+  ],
+  "quest.eternalHunt.name": [
+    "Разведка: Вечный престол",
+    "Scout: Eternal Throne"
+  ],
+  "quest.eternalClear.name": [
+    "Печать: Престол вечности",
+    "Seal: Throne of Eternity"
+  ],
+  "quest.endgameVoid.name": [
+    "Скрытая печать",
+    "Hidden Seal"
+  ],
+  "quest.endgameEternal.name": [
+    "Наследие вечности",
+    "Legacy of Eternity"
+  ],
+  "quest.city-route-0.name": [
+    "За пределами приюта",
+    "Beyond the Refuge"
+  ],
+  "quest.city-trial-0.name": [
+    "Подготовка искателя",
+    "Seeker's Preparation"
+  ],
+  "quest.city-craft-0.name": [
+    "Поручение: Элира",
+    "Errand: Elira"
+  ],
+  "quest.city-route-1.name": [
+    "Ночной дозор крепости",
+    "Night Watch of the Fortress"
+  ],
+  "quest.city-trial-1.name": [
+    "Донесение хранителю",
+    "Report to the Keeper"
+  ],
+  "quest.city-boss-1.name": [
+    "Хранитель склепа",
+    "Crypt Keeper"
+  ],
+  "quest.city-craft-1.name": [
+    "Поручение: Бран",
+    "Errand: Bran"
+  ],
+  "quest.city-route-2.name": [
+    "Угли под пеплом",
+    "Embers Beneath the Ash"
+  ],
+  "quest.city-trial-2.name": [
+    "Клятва цитадели",
+    "Oath of the Citadel"
+  ],
+  "quest.city-craft-2.name": [
+    "Поручение: Сайра",
+    "Errand: Saira"
+  ],
+  "quest.city-route-3.name": [
+    "Берег в тумане",
+    "Shore in the Mist"
+  ],
+  "quest.city-trial-3.name": [
+    "Тропой приручителя",
+    "The Tamer's Path"
+  ],
+  "quest.city-boss-3.name": [
+    "Князь тумана",
+    "Prince of Mist"
+  ],
+  "quest.city-craft-3.name": [
+    "Поручение: Лира",
+    "Errand: Lyra"
+  ],
+  "quest.city-route-4.name": [
+    "Вдоль железной стены",
+    "Along the Iron Wall"
+  ],
+  "quest.city-trial-4.name": [
+    "Дело мастера",
+    "A Master's Task"
+  ],
+  "quest.city-boss-4.name": [
+    "Титан пустоши",
+    "Wasteland Titan"
+  ],
+  "quest.city-craft-4.name": [
+    "Поручение: Дорн",
+    "Errand: Dorn"
+  ],
+  "quest.city-route-5.name": [
+    "Следы на снегу",
+    "Tracks in the Snow"
+  ],
+  "quest.city-trial-5.name": [
+    "Зимняя вахта",
+    "Winter Watch"
+  ],
+  "quest.city-boss-5.name": [
+    "Владыка зимы",
+    "Lord of Winter"
+  ],
+  "quest.city-craft-5.name": [
+    "Поручение: Ингрид",
+    "Errand: Ingrid"
+  ],
+  "quest.city-route-6.name": [
+    "Свет последнего маяка",
+    "Light of the Last Beacon"
+  ],
+  "quest.city-trial-6.name": [
+    "Небесные знаки",
+    "Signs of Heaven"
+  ],
+  "quest.city-boss-6.name": [
+    "Архонт звёзд",
+    "Star Archon"
+  ],
+  "quest.city-craft-6.name": [
+    "Поручение: Эйдан",
+    "Errand: Aidan"
+  ],
+  "quest.city-route-7.name": [
+    "Полдень у форта",
+    "Noon at the Fort"
+  ],
+  "quest.city-trial-7.name": [
+    "Дозор рассвета",
+    "Dawn Watch"
+  ],
+  "quest.city-boss-7.name": [
+    "Владыка рассвета",
+    "Lord of Dawn"
+  ],
+  "quest.city-craft-7.name": [
+    "Поручение: Астра",
+    "Errand: Astra"
+  ],
+  "quest.city-route-8.name": [
+    "Осколки среди дюн",
+    "Shards Among the Dunes"
+  ],
+  "quest.city-trial-8.name": [
+    "Грани оазиса",
+    "Facets of the Oasis"
+  ],
+  "quest.city-boss-8.name": [
+    "Стеклянный император",
+    "Glass Emperor"
+  ],
+  "quest.city-craft-8.name": [
+    "Поручение: Салир",
+    "Errand: Salir"
+  ],
+  "quest.city-route-9.name": [
+    "Тени лунной тропы",
+    "Shadows of the Moonlit Trail"
+  ],
+  "quest.city-trial-9.name": [
+    "Тихий час дозора",
+    "Quiet Hour of the Watch"
+  ],
+  "quest.city-boss-9.name": [
+    "Король полнолуния",
+    "Full Moon King"
+  ],
+  "quest.city-craft-9.name": [
+    "Поручение: Луна",
+    "Errand: Luna"
+  ],
+  "quest.city-route-10.name": [
+    "Дорога над облаками",
+    "Road Above the Clouds"
+  ],
+  "quest.city-trial-10.name": [
+    "Путь ветров",
+    "Path of the Winds"
+  ],
+  "quest.city-boss-10.name": [
+    "Владыка небес",
+    "Lord of the Skies"
+  ],
+  "quest.city-craft-10.name": [
+    "Поручение: Аурел",
+    "Errand: Aurel"
+  ],
+  "quest.city-route-11.name": [
+    "На краю бездны",
+    "At the Edge of the Abyss"
+  ],
+  "quest.city-trial-11.name": [
+    "Замкнуть печать",
+    "Close the Seal"
+  ],
+  "quest.city-boss-11.name": [
+    "Архонт бездны",
+    "Abyss Archon"
+  ],
+  "quest.city-craft-11.name": [
+    "Поручение: Варн",
+    "Errand: Varn"
+  ],
+  "quest.city-route-12.name": [
+    "За Последним оплотом",
+    "Beyond the Last Stronghold"
+  ],
+  "quest.city-trial-12.name": [
+    "Знаки пустоты",
+    "Signs of the Void"
+  ],
+  "quest.city-boss-12.name": [
+    "Повелитель пустоты",
+    "Void Overlord"
+  ],
+  "quest.city-craft-12.name": [
+    "Поручение: Нокс",
+    "Errand: Nox"
+  ],
+  "quest.city-route-13.name": [
+    "У врат Вечности",
+    "At the Gates of Eternity"
+  ],
+  "quest.city-trial-13.name": [
+    "Испытание легенды",
+    "Trial of Legend"
+  ],
+  "quest.city-boss-13.name": [
+    "Владыка вечности",
+    "Lord of Eternity"
+  ],
+  "quest.city-craft-13.name": [
+    "Поручение: Ирион",
+    "Errand: Irion"
   ]
 };
   const languages=['ru','en'];

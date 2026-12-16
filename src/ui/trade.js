@@ -58,7 +58,7 @@ function villageView(){const busy=!!(s.fight||s.run);return `<div class="panel">
 function cityMerchantView(){
  const i=cityViewed??s.zone,offer=G.City.merchant(s,i);
  if(!offer)return '';
- return '<section class="panel city-merchant"><div><h3>'+esc(G.cities[i].name)+'</h3><small>Товар для союзников · '+resourceArt(offer.key,'mini')+esc(offer.name)+'</small></div>'+btn('Купить · '+offer.price+' золота','cityBuy:'+i,!G.City.idle(s)||s.gold<offer.price)+'</section>';
+ return '<section class="panel city-merchant"><div><h3>'+esc(displayName('city',i))+'</h3><small>Товар для союзников · '+resourceArt(offer.key,'mini')+esc(offer.name)+'</small></div>'+btn('Купить · '+offer.price+' золота','cityBuy:'+i,!G.City.idle(s)||s.gold<offer.price)+'</section>';
 }
 function ui21Wallet(){return '<div class="ui21-wallet" aria-label="Кошелёк">'+[['gold','Золото'],['crystals','Кристаллы'],['souls','Энергия душ']].map(([k,n])=>'<span aria-label="'+n+'">'+resourceArt(k,'mini')+'<b>'+s[k]+'</b></span>').join('')+'</div>';}
 function shop(){return `<div class="panel grid section-tabs world-section-tabs">${[['shop','Лавка'],['market','Аукцион'],['warehouse','Склад'],['village','Деревня']].map(([k,n])=>btn(n,'shopPage:'+k,false,shopPage===k?'selected':'')).join('')}</div>`+ui21Wallet()+(shopPage==='shop'?cityMerchantView():'')+({shop:basicShop,market:marketView,warehouse:warehouseView,village:villageView}[shopPage]||basicShop)();}

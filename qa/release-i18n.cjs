@@ -39,6 +39,7 @@ for(const [kind,catalog] of Object.entries({echo:G.Echo.catalog,aura:G.Aura.cata
 for(const [id,name] of Object.entries(G.materials))assert.equal(dictionaries.ru['material.'+id+'.name'],name,id);
 for(const [id,name] of G.stoneFamilies)assert.equal(dictionaries.ru['stoneFamily.'+id+'.name'],name,id);
 G.stoneQualityNames.forEach((name,i)=>assert.equal(dictionaries.ru['stoneQuality.'+i+'.name'],name));
+for(const [kind,catalog] of Object.entries({dungeon:G.dungeons,city:G.cities,rift:G.Rifts.themes,quest:G.quests}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);
 assert.equal(dictionaries.en['gear.twig.name'],"Apprentice's Staff");
 assert.equal(dictionaries.en['enemy.rat.name'],'Cave Rat');
 assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");

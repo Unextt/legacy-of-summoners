@@ -30,14 +30,14 @@ function worldQuestStatus(id,q){
 }
 function worldQuestDetail(id){
  const q=G.quests[id],a=s.questState[id],busy=!G.City.idle(s)||cityPending,ready=G.City.ready(s,id);
- return '<div class="city-quest-detail"><h3>'+esc(q.name)+'</h3><small>'+esc(G.cities[q.city].name+' · '+worldQuestStatus(id,q))+'</small><p>'+esc(q.type==='kill'&&q.desc.startsWith('Победи 5:')?'Цель: '+q.desc.slice(9).trim()+' · побед: '+q.need:q.desc)+'</p>'+
+ return '<div class="city-quest-detail"><h3>'+esc(displayName('quest',id))+'</h3><small>'+esc(displayName('city',q.city)+' · '+worldQuestStatus(id,q))+'</small><p>'+esc(q.type==='kill'&&q.desc.startsWith('Победи 5:')?'Цель: '+q.desc.slice(9).trim()+' · побед: '+q.need:q.desc)+'</p>'+
  (a?.status==='active'?bar(a.progress,q.need,'mp'):'')+
- (!a&&q.prev?'<small>Выполни «'+esc(G.quests[q.prev].name)+'».</small>':'')+
+ (!a&&q.prev?'<small>Выполни «'+esc(displayName('quest',q.prev))+'».</small>':'')+
  '<div class="city-rewards">'+[['gold',q.gold,'золота'],['skillCubes',q.jp,'JP'],['stamina',q.xp,'опыта']].filter(([,n])=>n).map(([k,n,l])=>'<span>'+resourceArt(k,'mini')+infoNum(n)+' '+l+'</span>').join('')+cityPrize(q.reward)+'</div>'+
  (q.reward==='choice'&&ready?cityChoose('cityClaim:'+id,busy):ready?btn('Забрать награду','cityClaim:'+id,busy,'primary full'):'')+'</div>';
 }
 function cityQuestRows(entries){
- return entries.map(([id,q])=>'<button type="button" class="world-list-row world-list-button city-task" data-act="infoOpen:quest/'+id+'"><span class="world-status '+(G.City.ready(s,id)?'world-ready':'')+'">'+(s.questState[id]?.status==='claimed'?'✓':G.City.ready(s,id)?'!':'·')+'</span><span class="world-list-text"><b>'+esc(q.name)+'</b><small>'+esc((cityScope==='all'?G.cities[q.city].name+' · ':'')+worldQuestStatus(id,q))+'</small></span><span class="world-chevron">›</span></button>').join('');
+ return entries.map(([id,q])=>'<button type="button" class="world-list-row world-list-button city-task" data-act="infoOpen:quest/'+id+'"><span class="world-status '+(G.City.ready(s,id)?'world-ready':'')+'">'+(s.questState[id]?.status==='claimed'?'✓':G.City.ready(s,id)?'!':'·')+'</span><span class="world-list-text"><b>'+esc(displayName('quest',id))+'</b><small>'+esc((cityScope==='all'?displayName('city',q.city)+' · ':'')+worldQuestStatus(id,q))+'</small></span><span class="world-chevron">›</span></button>').join('');
 }
 function cityQuests(i,ready){
  const entries=Object.entries(G.quests).filter(([,q])=>cityScope==='all'?G.openZone(s,q.city):q.city===i);
@@ -84,8 +84,8 @@ function cityView(){
  const guildReady=Object.entries(G.guildContracts).filter(([id,q])=>q.zone===i&&G.guildStatus(s,id).ready).length;
  const image=R10eAssets.cityPanorama(i)||R10eAssets.region(i);
  const tabs=Object.entries(cityTabs).map(([k,n])=>btn(n+cityBadge(({quests:tasks.length,reputation:rewards,guild:guildReady})[k]),'cityPage:'+k,false,cityPage===k?'selected':'')).join('');
- return '<section class="panel city-hub"><header class="city-header" style="--city-image:url('+image+');--city-color:'+REGION_COLORS[i]+'">'+worldLayer(image,.46)+cityEmblem(i,'city-heraldry')+'<div><h2>'+esc(c.name)+'</h2><small>'+esc(c.npc)+'</small></div>'+btn('Карта','infoOpen:worldmap',false,'city-atlas-open')+'</header>'+
- '<div class="city-controls">'+citySelect('city-viewed','Просматриваемый город',i,G.cities.flatMap((city,j)=>G.openZone(s,j)?[[j,city.name]]:[]))+
+ return '<section class="panel city-hub"><header class="city-header" style="--city-image:url('+image+');--city-color:'+REGION_COLORS[i]+'">'+worldLayer(image,.46)+cityEmblem(i,'city-heraldry')+'<div><h2>'+esc(displayName('city',i))+'</h2><small>'+esc(c.npc)+'</small></div>'+btn('Карта','infoOpen:worldmap',false,'city-atlas-open')+'</header>'+
+ '<div class="city-controls">'+citySelect('city-viewed','Просматриваемый город',i,G.cities.flatMap((city,j)=>G.openZone(s,j)?[[j,displayName('city',j)]]:[]))+
  '<div class="city-standing"><b>'+cityEmblem(14+rank,'city-icon-mini')+esc(G.City.ranks[rank])+'</b><small>'+rep+(next?' / '+next:' · максимум')+'</small>'+bar(next?rep-floor:1,next?next-floor:1,'xp')+'</div></div>'+
  '<div class="ui21-world-summary ui21-city-summary" aria-label="Доступные действия"><span><b>'+tasks.length+'</b><small>Заданий к сдаче</small></span><span><b>'+rewards+'</b><small>Наград ранга</small></span><span><b>'+guildReady+'</b><small>Контрактов города</small></span></div>'+
  '<div class="city-tabs" role="group" aria-label="Разделы города">'+tabs+'</div>'+
