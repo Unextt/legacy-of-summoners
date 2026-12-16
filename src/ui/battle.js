@@ -72,7 +72,7 @@ function echoAction(k,v,rest){
     if(k==='echoSpecial')G.Echo.special(s,v);else G.Echo.support(s,G.Echo.secondaryPet(s));save();
   }else{
     const E=G.Echo;
-    const apply={echoEquip:()=>E.equip(s,v),echoStore:()=>E.store(s,v),echoLock:()=>E.lock(s,v),echoDispose:()=>E.disposeQuote(s,v)&&confirm('Израсходовать предмет?')&&E.dispose(s,v),echoClaim:()=>E.claim(s),echoOpen:()=>rest.length===2&&E.open(s,rest[0],+rest[1]),echoRecycle:()=>E.recycle(s),echoSecond:()=>E.setSecond(s,v),echoPetImprove:()=>E.improvePet(s,v)}[k];
+    const apply={echoEquip:()=>E.equip(s,v),echoStore:()=>E.store(s,v),echoLock:()=>E.lock(s,v),echoDispose:()=>E.disposeQuote(s,v)&&confirm(LosI18n.t('confirm.dispose'))&&E.dispose(s,v),echoClaim:()=>E.claim(s),echoOpen:()=>rest.length===2&&E.open(s,rest[0],+rest[1]),echoRecycle:()=>E.recycle(s),echoSecond:()=>E.setSecond(s,v),echoPetImprove:()=>E.improvePet(s,v)}[k];
     if(apply)void echoTransaction(apply);
     return true;
   }

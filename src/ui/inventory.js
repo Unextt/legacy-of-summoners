@@ -137,7 +137,7 @@ function lootAct([op,arg]){
  if(op==='line'){const i=Number(arg);if(t.mode==='all')t.locks=t.locks.includes(i)?t.locks.filter(j=>j!==i):[...t.locks,i];else t.index=i;}
  if(op==='offer'){
   const args=[s,id,t.mode,t.index,t.locks,t.family],p=L.quote(...args);
-  if(!p||!confirm('Потратить '+p.gold+' золота и '+displayMaterial(p.mat)+' ×'+p.count+' за попытку? При отказе оплата не возвращается.'))return;
+  if(!p||!confirm(LosI18n.t('confirm.awaken',{gold:p.gold,material:displayMaterial(p.mat),count:p.count})))return;
   marketAtomic(()=>L.offer(...args),'Результат сохранён');
  }
  if(op==='take'||op==='keep'){marketAtomic(()=>L.decide(s,id,op==='take'),op==='take'?'Перековано':'Старые свойства сохранены');lootForgeState=null;}

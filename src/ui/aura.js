@@ -52,7 +52,7 @@ function petReleaseAction(k,id){
  if(!s||s.fight||s.run||!Object.hasOwn(s.pets,id)||tab!=='pets'&&infoStack.at(-1)!=='pet/'+id)return true;
  const p=s.pets[id];
  if(k==='petFavorite')marketAtomic(()=>G.setPetFavorite(s,id,!p.favorite),'Защита питомца изменена');
- if(k==='petRelease'&&!p.favorite&&confirm('Отпустить '+G.petDef(s,id).name+' (ур. '+p.lv+') навсегда? Уровень, развитие и зачарование будут потеряны. Предметы спутника вернутся в сумку спутников.')){
+ if(k==='petRelease'&&!p.favorite&&confirm(LosI18n.t('confirm.releasePet',{name:LosI18n.message(G.petDef(s,id).name),level:p.lv}))){
   if(marketAtomic(()=>G.releasePet(s,id),'Питомец отпущен')){if(infoStack.at(-1)==='pet/'+id)infoStack.pop();if(petSelected===id)petSelected=null;}
  }
  render();return true;

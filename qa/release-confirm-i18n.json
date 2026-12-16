@@ -1,0 +1,13 @@
+{
+  "base": "1ca126f633aaa546ec2bca99bd4961b339f7da0c",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "confirmation placeholders in RU and EN": "PASS",
+    "HTML and SW syntax": "PASS",
+    "kernel byte identity": "PASS",
+    "browser": "not run"
+  },
+  "keys": 3389,
+  "cache": "2533f514a98e34a6"
+}

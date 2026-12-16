@@ -100,7 +100,7 @@ function riftAction(k,v,rest){
     riftEnter:()=>riftTab&&rift.enter(s,id),
     riftQueue:()=>riftTab&&rift.toggleQueue(s,id),
     riftMove:()=>['bag','store'].includes(rest[1])&&rift.move(s,id,rest[1]==='store'),
-    riftSell:()=>{const x=rift.stone(s,id);return x&&confirm('Продать камень за '+rift.salePrice(x)+' золота?')&&rift.sell(s,id);},
+    riftSell:()=>{const x=rift.stone(s,id);return x&&confirm(LosI18n.t('confirm.sellRift',{gold:rift.salePrice(x)}))&&rift.sell(s,id);},
     riftForge:()=>rift.forge(s,id,rest[1]),
     riftMode:()=>{
       if(v==='auto'){state.auto=!state.auto;if(!state.auto)state.offline=false;return true;}
@@ -109,7 +109,7 @@ function riftAction(k,v,rest){
     },
     riftNext:()=>rift.begin(s),
     riftChoice:()=>rift.choose(s,v==='yes'),
-    riftQuit:()=>rift.active(s)&&confirm('Покинуть разлом? Потраченный камень и награда за прохождение будут потеряны.')&&G.retreat(s),
+    riftQuit:()=>rift.active(s)&&confirm(LosI18n.t('confirm.leaveRift'))&&G.retreat(s),
     riftDismiss:()=>{state.last=null;return true;}
   };
   if(k==='riftOpen'){tab='hunt';worldPage='rifts';riftPage=0;}

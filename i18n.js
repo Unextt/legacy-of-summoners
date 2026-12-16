@@ -13458,7 +13458,104 @@
   "log.extra.4": [
     "Получены кристаллы шопа",
     "Shop crystals received"
-  ]
+  ],
+  "confirm.bulkSell": [
+    "Продать {count} предметов за {gold} золота? Действие необратимо.",
+    "Sell {count} items for {gold} gold? This cannot be undone."
+  ],
+  "confirm.bulkSalvage": [
+    "Разобрать {count} предметов? Получишь: {loot}. Предметы исчезнут.",
+    "Salvage {count} items for {loot}? The items will be destroyed."
+  ],
+  "confirm.list": [
+    "Выставить «{item}» за {price} золота? Сбор сейчас {fee}, налог с продажи {tax}. При отмене сбор не вернётся.",
+    "List “{item}” for {price} gold? Listing fee: {fee}. Sales tax: {tax}. The fee is nonrefundable."
+  ],
+  "confirm.cancel": [
+    "Снять лот? Товар вернётся, сбор за размещение останется у аукциона.",
+    "Cancel the listing? The item will be returned. The listing fee is nonrefundable."
+  ],
+  "confirm.leaveDungeon": [
+    "Покинуть подземелье? Ключ и прогресс забега будут потеряны.",
+    "Leave the dungeon? The key and run progress will be lost."
+  ],
+  "confirm.sell": [
+    "Продать «{item}» за {gold} золота? Улучшения, камни и пробуждение будут потеряны.",
+    "Sell “{item}” for {gold} gold? Upgrades, stones and awakening will be lost."
+  ],
+  "confirm.salvage": [
+    "Разобрать {item}? Получишь {material} ×{count}. Предмет исчезнет.",
+    "Salvage {item} for {material} ×{count}? The item will be destroyed."
+  ],
+  "confirm.reforge": [
+    "Перековать за {gold} золота и 1 куб?",
+    "Reforge for {gold} gold and 1 cube?"
+  ],
+  "confirm.transfer": [
+    "Перенести +{rank} за {gold} золота? Донор станет +0. Его пробуждение останется на исходной вещи и станет неактивным.",
+    "Transfer +{rank} for {gold} gold? The donor resets to +0. Its awakening stays on the donor and becomes inactive."
+  ],
+  "confirm.craftStone": [
+    "Создать {stone} за 3× {base} и {gold} золота?",
+    "Create {stone} for 3× {base} and {gold} gold?"
+  ],
+  "confirm.exchangeStone": [
+    "Обменять 2× {from} на {to}?",
+    "Exchange 2× {from} for {to}?"
+  ],
+  "confirm.enchant": [
+    "Заточить «{item}» за {gold} золота и 1 куб? Шанс {chance}%. Без защиты предмет может сломаться.",
+    "Enchant “{item}” for {gold} gold and 1 cube? Success chance: {chance}%. The item may break without protection."
+  ],
+  "confirm.unsocket": [
+    "Извлечь {stone} за 15 золота? Камень будет уничтожен.",
+    "Remove {stone} for 15 gold? The stone will be destroyed."
+  ],
+  "confirm.evolve": [
+    "Эволюционировать сейчас? Поздняя эволюция даёт дополнительные JP.",
+    "Evolve now? Evolving later grants extra JP."
+  ],
+  "confirm.path": [
+    "Выбрать профессию {name}? В этой версии смена необратима.",
+    "Choose {name} as your profession? This choice is permanent in this version."
+  ],
+  "confirm.spec": [
+    "Выбрать специализацию {name}? В этой версии смена необратима.",
+    "Choose {name} as your specialization? This choice is permanent in this version."
+  ],
+  "confirm.talents": [
+    "Сбросить все таланты и вернуть {jp} JP?",
+    "Reset all talents and refund {jp} JP?"
+  ],
+  "confirm.reset": [
+    "Начать заново? Текущий прогресс будет удалён.",
+    "Start over? Your current progress will be deleted."
+  ],
+  "confirm.dispose": [
+    "Израсходовать предмет?",
+    "Consume this item?"
+  ],
+  "confirm.awaken": [
+    "Потратить {gold} золота и {material} ×{count} за попытку? При отказе оплата не возвращается.",
+    "Spend {gold} gold and {material} ×{count} for one attempt? Declining the result does not refund the cost."
+  ],
+  "confirm.sellRift": [
+    "Продать камень за {gold} золота?",
+    "Sell the rift stone for {gold} gold?"
+  ],
+  "confirm.leaveRift": [
+    "Покинуть разлом? Потраченный камень и награда за прохождение будут потеряны.",
+    "Leave the rift? The consumed stone and completion reward will be lost."
+  ],
+  "confirm.petEnchantProtected": [
+    "Зачаровать за {gold} золота и 1 порошок? При успехе донор исчезнет. Шанс {chance}%.",
+    "Enchant for {gold} gold and 1 powder? The donor disappears on success. Success chance: {chance}%."
+  ],
+  "confirm.petEnchant": [
+    "Зачаровать за {gold} золота? Донор исчезнет при любом исходе. Шанс {chance}%.",
+    "Enchant for {gold} gold? The donor disappears regardless of outcome. Success chance: {chance}%."
+  ],
+  "confirm.releasePet": ["Отпустить {name} (ур. {level}) навсегда? Уровень, развитие и зачарование будут потеряны. Предметы спутника вернутся в сумку спутников.","Permanently release {name} (Lv. {level})? Its level, training and enchantment will be lost. Companion equipment will return to the companion bag."]
 };
   const languages=['ru','en'];
   const normalize=value=>{const code=String(value||'').trim().toLowerCase().split(/[-_]/)[0];return languages.includes(code)?code:null;};
