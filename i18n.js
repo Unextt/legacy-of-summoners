@@ -18251,6 +18251,254 @@
   "stone.ui.openExchange": [
     "Обмен на этот тип",
     "Exchange for this type"
+  ],
+  "forge.ui.tabUpgrade": [
+    "Заточка",
+    "Enchant"
+  ],
+  "forge.ui.tabStone": [
+    "Камни",
+    "Stones"
+  ],
+  "forge.ui.tabReforge": [
+    "Перековка",
+    "Reforge"
+  ],
+  "forge.ui.tabTransfer": [
+    "Перенос",
+    "Transfer"
+  ],
+  "forge.ui.tabSalvage": [
+    "Разбор",
+    "Salvage"
+  ],
+  "forge.ui.transfer": [
+    " · перенос +{rank} · {gold} 🪙",
+    " · transfer +{rank} · {gold} 🪙"
+  ],
+  "forge.ui.stock": [
+    "Материалы кузницы",
+    "Forge materials"
+  ],
+  "forge.ui.atkCube": [
+    "Кубы атаки",
+    "Attack cubes"
+  ],
+  "forge.ui.defCube": [
+    "Кубы защиты",
+    "Defense cubes"
+  ],
+  "forge.ui.protect": [
+    "Защита",
+    "Protection"
+  ],
+  "forge.ui.restore": [
+    "Восстановление",
+    "Restoration"
+  ],
+  "forge.ui.repair": [
+    "Восстановить · 1 порошок",
+    "Repair · 1 powder"
+  ],
+  "forge.ui.grade": [
+    "Улучшить до {rank} · {gold} 🪙",
+    "Upgrade to {rank} · {gold} 🪙"
+  ],
+  "forge.ui.enchant": [
+    "Зачаровать",
+    "Enchant"
+  ],
+  "forge.ui.protected": [
+    "С защитой · 1 порошок",
+    "With protection · 1 powder"
+  ],
+  "forge.ui.ancient": [
+    "Древний куб · {chance}%",
+    "Ancient cube · {chance}%"
+  ],
+  "forge.ui.ancientProtected": [
+    "Древний куб + защита",
+    "Ancient cube + protection"
+  ],
+  "forge.ui.inactive": [
+    " · неактивно",
+    " · inactive"
+  ],
+  "forge.ui.openLine": [
+    "Свободная строка",
+    "Empty slot"
+  ],
+  "forge.ui.lineReq": [
+    "Требуется +{rank}",
+    "+{rank} required"
+  ],
+  "forge.ui.cost": [
+    "Стоимость {gold} золота",
+    "Cost: {gold} gold"
+  ],
+  "forge.ui.noRoll": [
+    "Переброс недоступен",
+    "Reroll unavailable"
+  ],
+  "forge.ui.unlock": [
+    "Открыть",
+    "Unlock"
+  ],
+  "forge.ui.reroll": [
+    "Перебросить",
+    "Reroll"
+  ],
+  "forge.ui.line": [
+    "Строка {n}",
+    "Slot {n}"
+  ],
+  "forge.ui.lock": [
+    "Закреплено · ",
+    "Locked · "
+  ],
+  "forge.ui.keep": [
+    "Оставить старые",
+    "Keep old affixes"
+  ],
+  "forge.ui.all": [
+    "Все",
+    "All"
+  ],
+  "forge.ui.swap": [
+    "Заменить",
+    "Replace"
+  ],
+  "forge.ui.value": [
+    "Значение",
+    "Value"
+  ],
+  "forge.ui.chooseLock": [
+    "Нажми на свойство для закрепления. До двух строк.",
+    "Select up to two affixes to lock."
+  ],
+  "forge.ui.chooseLine": [
+    "Выбери одну строку.",
+    "Select one affix."
+  ],
+  "forge.ui.offer": [
+    "Перековать · {gold} 🪙 · {material} ×{count}",
+    "Reforge · {gold} 🪙 · {material} ×{count}"
+  ],
+  "forge.ui.applied": [
+    "Перековано",
+    "Reforged"
+  ],
+  "forge.ui.unchanged": [
+    "Старые свойства сохранены",
+    "Original affixes kept"
+  ],
+  "forge.ui.any": [
+    "Любое",
+    "Any"
+  ],
+  "forge.ui.attack": [
+    "Атака",
+    "Attack"
+  ],
+  "forge.ui.defense": [
+    "Защита",
+    "Defense"
+  ],
+  "forge.ui.magic": [
+    "Магия",
+    "Magic"
+  ],
+  "forge.ui.pet": [
+    "Призыв",
+    "Summoning"
+  ],
+  "forge.aw.attackSpeed": [
+    "Скорость атаки",
+    "Attack speed"
+  ],
+  "forge.aw.castSpeed": [
+    "Скорость колдовства",
+    "Cast speed"
+  ],
+  "forge.aw.critDamage": [
+    "Крит. урон",
+    "Critical damage"
+  ],
+  "forge.aw.lifesteal": [
+    "Вампиризм",
+    "Life steal"
+  ],
+  "forge.aw.petPower": [
+    "Сила питомца",
+    "Pet power"
+  ],
+  "forge.aw.hpRegen": [
+    "Восстановление здоровья",
+    "Health regeneration"
+  ],
+  "forge.aw.mpRegen": [
+    "Восстановление маны",
+    "Mana regeneration"
+  ],
+  "forge.aw.guard": [
+    "Защита от обычных атак",
+    "Guard against basic attacks"
+  ],
+  "forge.aw.maxHp": [
+    "Макс. HP",
+    "Max HP"
+  ],
+  "forge.aw.maxMp": [
+    "Макс. MP",
+    "Max MP"
+  ],
+  "forge.aw.accuracy": [
+    "Точность",
+    "Accuracy"
+  ],
+  "forge.aw.resist": [
+    "Сопротивление",
+    "Resistance"
+  ],
+  "forge.aw.evasion": [
+    "Уклонение",
+    "Evasion"
+  ],
+  "forge.awQuality.0": [
+    "Обычное",
+    "Standard"
+  ],
+  "forge.awQuality.1": [
+    "Улучшенное",
+    "Improved"
+  ],
+  "forge.awQuality.2": [
+    "Высокое",
+    "High"
+  ],
+  "forge.awQuality.3": [
+    "Высшее",
+    "Superior"
+  ],
+  "forge.ui.rate": [
+    "/с",
+    "/s"
+  ],
+  "forge.ui.noLine": [
+    "Не открыто",
+    "Locked"
+  ],
+  "forge.ui.noBonuses": [
+    "Нет активных бонусов",
+    "No active bonuses"
+  ],
+  "forge.ui.atk": [
+    "АТК",
+    "ATK"
+  ],
+  "forge.ui.def": [
+    "ЗАЩ",
+    "DEF"
   ]
 };
   const languages=['ru','en'];

@@ -81,6 +81,9 @@ fs.mkdirSync(out,{recursive:true});
    assert(inventoryLocale.empty.includes(expected==='ru'?'Оружие · пусто':'Weapon · empty'));
    assert.equal(inventoryLocale.stones.length,60);
    if(expected==='en')assert(inventoryLocale.stones.every(text=>!/[А-Яа-яЁё]/u.test(text)));
+   const forge=await page.evaluate(()=>invForgeBase(s.weapon));
+   assert(forge.includes(expected==='ru'?'Материалы кузницы':'Forge materials'));
+   assert(forge.includes(expected==='ru'?'Улучшить до':'Upgrade to'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
