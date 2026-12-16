@@ -5,7 +5,7 @@ const base='29848cf1e75bd03646440421f81c1712420a9e09';
 const engine=process.argv[2]||'chromium',out='qa-output/dominion/'+engine;
 fs.mkdirSync(out,{recursive:true});
 const pause=()=>{localStorage.setItem('summoners-world-fx-v023','off');const timer=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:timer(cb,ms,...a)};
-const status=(p,type='PWA_CACHE_STATUS',waiting=false)=>p.evaluate(async ({type,waiting})=>{const r=await navigator.serviceWorker.ready,w=waiting?r.waiting:r.active;if(!w)throw Error('Missing '+(waiting?'waiting':'active')+' worker');return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error(type)),120000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};w.postMessage({type},[channel.port2]);})},{type,waiting});
+const status=(p,type='PWA_CACHE_STATUS',waiting=false)=>p.evaluate(async ({type,waiting})=>{const r=await navigator.serviceWorker.getRegistration(),w=waiting?r?.waiting:r?.active;if(!w)throw Error('Missing '+(waiting?'waiting':'active')+' worker');return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error(type)),120000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};w.postMessage({type},[channel.port2]);})},{type,waiting});
 (async()=>{
  const l=await host(true,base),b=await launch(engine);
  try{
@@ -14,8 +14,23 @@ const status=(p,type='PWA_CACHE_STATUS',waiting=false)=>p.evaluate(async ({type,
   const old=await status(p);assert.equal(old.version,'V0.35 RC1');assert(old.complete);
   await p.goto(l.url+GAME);await p.fill('#create [name=name]','Тест Вечности');await p.locator('#create button.primary').tap();
   const before=await p.evaluate(hero=>{s=G.load(JSON.stringify(hero));s.clears.eternalTrial=1;s.auto=false;s.hp=G.maxHp(s);if(!save())throw Error('fixture save');render();return [s.name,s.lv,s.gold,s.weapon]},profile());
-  l.old=false;await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update()});
-  await p.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:150000});
+  l.old=false;
+  // Do not pass an asynchronous predicate to waitForFunction here: the
+  // returned Promise can be treated as truthy before its value is resolved.
+  // Wait within one evaluation for the actual installed waiting worker.
+  const stage=await p.evaluate(async()=>{
+   const r=await navigator.serviceWorker.getRegistration();
+   await r.update();
+   const deadline=Date.now()+150000;
+   while(Date.now()<deadline){
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(reg?.waiting?.state==='installed')return {waiting:reg.waiting.state,active:reg.active?.state};
+    await new Promise(resolve=>setTimeout(resolve,100));
+   }
+   const reg=await navigator.serviceWorker.getRegistration();
+   throw Error('worker stage timeout '+JSON.stringify({waiting:reg?.waiting?.state,installing:reg?.installing?.state,active:reg?.active?.state,keys:await caches.keys()}));
+  });
+  assert.equal(stage.waiting,'installed');console.log('Installed waiting worker',stage);
   const staged=await status(p,'PWA_CACHE_VERIFY',true);
   assert(staged.complete);assert.equal(staged.version,'V0.36 RC1');
   assert.equal((await status(p)).cache,old.cache,'old controller must remain while old game is open');
