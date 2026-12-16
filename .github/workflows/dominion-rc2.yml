@@ -1,0 +1,63 @@
+name: V0.36 RC2 visual acceptance
+on:
+  push:
+    branches: [release/v036-rc2]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dominion-rc2-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: node qa/dominion-rc2-scope.cjs
+      - run: npm ci --prefer-offline --no-audit
+      - run: npm run check
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-
+      - name: Prepare cached browser
+        run: |
+          engine=${{ matrix.engine }}
+          if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
+          fi
+      - run: node qa/dominion-rc2-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v036-rc2-${{ matrix.engine }}
+          path: qa-output/dominion-rc2/${{ matrix.engine }}/
+          retention-days: 30

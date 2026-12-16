@@ -1,0 +1,114 @@
+/* DOMINION RC2 — scoped presentation; every illustration is already in the offline package. */
+#app .dominion-ui{--dom-bg:var(--theme-bg,#171713);--dom-panel:var(--theme-panel,#2b2720);--dom-line:var(--theme-line,#69553a);--dom-accent:var(--theme-accent,#e2bf83);--dom-text:var(--theme-text,#f0e5d4);--dom-muted:var(--theme-muted,#c5bdaf);color:var(--dom-text);border-color:var(--dom-line);padding:8px;display:grid;gap:7px;min-width:0}
+#app .dominion-ui :is(h2,h3,p,small){margin:0;line-height:1.3}
+#app .dominion-ui h2{color:var(--dom-accent);font-size:18px}
+#app .dominion-ui h3{color:var(--dom-accent);font-size:14px}
+#app .dominion-ui small{color:var(--dom-muted);font-size:11px}
+#app .dominion-ui button{border:1px solid var(--dom-line);background:var(--dom-panel);color:var(--dom-text);box-shadow:none;border-radius:6px;min-width:0;padding:5px 7px;min-height:44px;font-size:12px;line-height:1.25}
+#app .dominion-ui button.selected{border-color:var(--dom-accent);color:var(--dom-accent);box-shadow:inset 0 -2px var(--dom-accent)}
+#app .dominion-ui button:focus-visible{outline:2px solid var(--dom-accent);outline-offset:1px}
+#app .dominion-ui .dom-title{display:flex;align-items:center;gap:8px;min-height:30px}
+#app .dominion-ui .dom-title h2{flex:1}
+#app .dominion-ui .dom-arrow{width:44px;min-height:44px;padding:0;font:24px/1 Georgia,serif;flex:none}
+#app .dominion-ui .dom-nav{display:grid;gap:5px}
+#app .dominion-ui .dom-hub{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .dominion-ui .dom-nav-tile{position:relative;display:grid;overflow:hidden;padding:0;min-width:0;text-align:left;background:var(--dom-bg)}
+#app .dominion-ui .dom-hub .dom-nav-tile{grid-template-rows:80px auto}
+#app .dominion-ui .dom-nav-art{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--dom-bg);min-width:0}
+#app .dominion-ui .dom-nav-art img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;margin:0;border:0;border-radius:0}
+#app .dominion-ui .dom-hub .dom-nav-tile:is(:nth-child(2),:nth-child(4)) .dom-nav-art img{object-fit:contain;max-height:76px}
+#app .dominion-ui .dom-nav-label{display:grid;gap:3px;padding:7px 8px;min-width:0;align-content:start}
+#app .dominion-ui .dom-nav-label b{color:var(--dom-accent);overflow-wrap:anywhere;font-size:15px}
+#app .dominion-ui .dom-nav-progress{font-size:12px;color:var(--dom-text);font-weight:600}
+#app .dominion-ui .dom-footnote{font-size:10px;text-align:center;padding:3px 1px}
+#app .dominion-ui .dom-nav-compact{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app .dominion-ui .dom-nav-compact .dom-nav-tile{grid-template-rows:29px auto;min-height:50px;text-align:center}
+#app .dominion-ui .dom-nav-compact .dom-nav-art img{object-fit:cover}
+#app .dominion-ui .dom-nav-compact .dom-nav-tile:is(:nth-child(2),:nth-child(4)) .dom-nav-art img{object-fit:contain}
+#app .dominion-ui .dom-nav-compact .dom-nav-label{padding:3px 1px}
+#app .dominion-ui .dom-nav-compact .dom-nav-label b{font-size:10px;font-weight:600;line-height:1.15}
+#app .dominion-ui .dom-tier{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--dom-bg);border-radius:6px;border:1px solid var(--dom-line)}
+#app .dominion-ui .dom-tier>div{text-align:center;min-width:0;display:grid;gap:0}
+#app .dominion-ui .dom-tier b{color:var(--dom-accent);font-size:14px}
+#app .dominion-ui .dom-count{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--dom-muted)}
+#app .dominion-ui .dom-count b{color:var(--dom-accent)}
+#app .dominion-ui .dom-hint{padding:6px 8px;border-left:2px solid var(--dom-line);background:var(--dom-bg);font-size:12px;color:var(--dom-muted);border-radius:3px}
+#app .dominion-ui .dom-lands,#app .dominion-ui .dom-detail,#app .dominion-ui .dom-abyss{display:grid;gap:6px;min-width:0}
+#app .dominion-ui .dom-land{display:grid;grid-template-columns:76px minmax(0,1fr);gap:7px;padding:5px;border:1px solid var(--dom-line);border-radius:7px;background:var(--dom-bg);min-width:0}
+#app .dominion-ui .dom-land.is-ready,#app .dominion-ui .dom-lord.is-ready{border-color:var(--dom-accent)}
+#app .dominion-ui .dom-land-art{position:relative;min-width:0;min-height:76px;overflow:hidden;border-radius:4px;background:var(--dom-panel)}
+#app .dominion-ui .dom-land-art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+#app .dominion-ui .dom-land-art span{position:absolute;top:3px;left:3px;padding:1px 5px;background:#121212d9;color:#f0e5d4;border-radius:3px;font-size:11px}
+#app .dominion-ui .dom-land-main{min-width:0;display:grid;align-content:center;gap:3px}
+#app .dominion-ui .dom-name{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+#app .dominion-ui .dom-land-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:10px;color:var(--dom-muted)}
+#app .dominion-ui .dom-status{font-size:10px;line-height:1.2;font-weight:600;color:var(--dom-muted)}
+#app .dominion-ui .dom-status.is-ready{color:var(--dom-accent)}
+#app .dominion-ui .dom-status.is-done{color:var(--green,#9ac3a1)}
+#app .dominion-ui .dom-land-actions{display:flex;gap:4px;align-items:stretch}
+#app .dominion-ui .dom-land-actions .dom-button:not(.dom-help){flex:1;font-size:11px;padding:4px 2px}
+#app .dominion-ui .dom-help{flex:0 0 44px;width:44px;font-size:16px;padding:0}
+#app .dominion-ui .dom-primary{border-color:var(--dom-accent);color:var(--dom-accent);font-weight:600;background:linear-gradient(180deg,var(--dom-panel),var(--dom-bg))}
+#app .dominion-ui .dom-wide{width:100%;font-size:14px}
+#app .dominion-ui .dom-reward{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;color:var(--dom-accent);font-size:11px}
+#app .dominion-ui .dom-reward .art,#app .dominion-ui .dom-info .art-mini{width:18px;height:18px;object-fit:contain;flex:none;vertical-align:middle}
+#app .dominion-ui .dom-lords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#app .dominion-ui .dom-lord{display:grid;grid-template-rows:78px auto auto;gap:4px;align-items:center;text-align:center;padding:5px;background:var(--dom-bg)}
+#app .dominion-ui .dom-lord b{font-size:12px;color:var(--dom-text);line-height:1.2}
+#app .dominion-ui .dom-boss-art{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;background:radial-gradient(ellipse at center,var(--dom-panel),var(--dom-bg) 85%);border-radius:4px}
+#app .dominion-ui .dom-boss-art img{height:100%;width:100%;max-height:100px;max-width:100%;object-fit:contain;border:0;border-radius:0;margin:0}
+#app .dominion-ui .dom-lord.is-locked .dom-boss-art,#app .dominion-ui .dom-land.is-locked .dom-land-art{filter:grayscale(.8) brightness(.62)}
+#app .dominion-ui .dom-lord.is-done{border-color:var(--green,#789e83)}
+#app .dominion-ui .dom-lord-profile,#app .dominion-ui .dom-item-profile{padding:7px;display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;align-items:center;background:var(--dom-bg);border:1px solid var(--dom-line);border-radius:6px}
+#app .dominion-ui .dom-lord-profile .dom-boss-art{height:112px}
+#app .dominion-ui .dom-lord-profile h3,#app .dominion-ui .dom-item-profile h3{font-size:17px;margin:4px 0}
+#app .dominion-ui .dom-info{padding:8px;border:1px solid var(--dom-line);border-radius:6px;background:var(--dom-bg);font-size:12px;overflow-wrap:anywhere}
+#app .dominion-ui .dom-info>b{color:var(--dom-accent);display:block;margin-bottom:4px}
+#app .dominion-ui .dom-info p{margin:4px 0;line-height:1.35}
+#app .dominion-ui .dom-info summary{font-size:12px;color:var(--dom-accent);cursor:pointer;min-height:32px;display:list-item;align-content:center;padding:3px 0}
+#app .dominion-ui .dom-detail-hero{position:relative;overflow:hidden;min-height:128px;border-radius:6px;border:1px solid var(--dom-line);background:var(--dom-bg)}
+#app .dominion-ui .dom-detail-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#app .dominion-ui .dom-detail-hero>div{position:relative;padding:55px 11px 9px;background:linear-gradient(transparent,#10100fe8);color:#fff3dc}
+#app .dominion-ui .dom-detail-hero h3,#app .dominion-ui .dom-detail-hero small{color:#fff0d3}
+#app .dominion-ui .dom-depth{position:relative;min-height:166px;border-radius:7px;overflow:hidden;border:1px solid var(--dom-line);background:var(--dom-bg)}
+#app .dominion-ui .dom-depth-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#app .dominion-ui .dom-depth-overlay{position:relative;display:grid;justify-items:center;align-content:center;min-height:166px;gap:2px;padding:9px;color:#fff4e2;background:linear-gradient(180deg,#0b0c1166,#0b0c1180 55%,#0b0c11e8)}
+#app .dominion-ui .dom-depth-overlay small{color:#e2dbcf;font-size:12px}
+#app .dominion-ui .dom-depth-overlay strong{font:600 54px/1 Georgia,serif;color:#f2d69d;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px #000}
+#app .dominion-ui .dom-depth-overlay>span{font-size:12px}
+#app .dominion-ui .dom-record{display:flex;align-items:center;gap:6px;border-top:1px solid #e6d3af66;margin-top:3px;padding-top:5px;font-size:12px}
+#app .dominion-ui .dom-record b{font-size:17px}
+#app .dominion-ui .dom-progress-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--dom-muted)}
+#app .dominion-ui .dom-progress-label b{color:var(--dom-accent)}
+#app .dominion-ui .dom-progress{height:6px;background:var(--dom-bg);border-radius:5px;border:1px solid var(--dom-line);overflow:hidden}
+#app .dominion-ui .dom-progress span{display:block;height:100%;background:var(--dom-accent)}
+#app .dominion-ui .dom-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app .dominion-ui .dom-milestone{display:grid;justify-items:center;gap:2px;padding:5px 2px;border-radius:5px;border:1px solid var(--dom-line);background:var(--dom-bg);text-align:center;min-width:0}
+#app .dominion-ui .dom-milestone .aura-icon{width:32px;height:32px;object-fit:contain}
+#app .dominion-ui .dom-milestone b{font-size:11px;color:var(--dom-accent)}
+#app .dominion-ui .dom-milestone small{font-size:10px}
+#app .dominion-ui .dom-milestone.is-done{border-color:var(--green,#789e83)}
+#app .dominion-ui .dom-achievement{text-align:center;color:var(--dom-accent)}
+#app .dominion-ui .dom-stock{display:flex;align-items:center;gap:7px;border:1px solid var(--dom-line);background:var(--dom-bg);padding:6px 8px;border-radius:6px}
+#app .dominion-ui .dom-stock .art{width:34px;height:34px;object-fit:contain;flex:none}
+#app .dominion-ui .dom-stock>div{display:grid;gap:0;flex:1}
+#app .dominion-ui .dom-stock>div b{font-size:18px;color:var(--dom-accent);line-height:1.15}
+#app .dominion-ui .dom-stock>span{font-size:11px;color:var(--dom-muted)}
+#app .dominion-ui .dom-aw-group{display:grid;gap:4px}
+#app .dominion-ui .dom-equipment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app .dominion-ui .dom-equipment>small{grid-column:1/-1}
+#app .dominion-ui .dom-equip{display:grid;justify-items:center;gap:3px;padding:4px;min-width:0;text-align:center;background:var(--dom-bg)}
+#app .dominion-ui .dom-equip.is-done{border-color:var(--green,#789e83)}
+#app .dominion-ui .dom-equip-art{width:54px;height:54px;display:grid;place-items:center;overflow:hidden}
+#app .dominion-ui .dom-equip-art img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:0}
+#app .dominion-ui .dom-equip b{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+#app .dominion-ui .dom-equip small{font-size:10px;color:var(--dom-muted)}
+#app .dominion-ui .dom-equip.is-done small{color:var(--green,#9ac3a1)}
+#app .dominion-ui .dom-item-profile .dom-equip-art{width:88px;height:88px}
+#app .dominion-ui .dom-item-profile span{font-size:12px;color:var(--dom-muted)}
+#app .dominion-ui .dom-options{display:grid;gap:5px}
+#app .dominion-ui .dom-option{display:flex;align-items:center;text-align:left;gap:7px;min-height:48px}
+#app .dominion-ui .dom-option .art{width:32px;height:32px;object-fit:contain;flex:none}
+#app .dominion-ui .dom-option>span{display:grid;gap:2px;min-width:0}
+#app .dominion-ui .dom-option b{font-size:13px}
+@media(max-width:350px){#app .dominion-ui{padding:6px;gap:5px}#app .dominion-ui .dom-land{grid-template-columns:56px minmax(0,1fr);gap:5px}#app .dominion-ui .dom-hub .dom-nav-tile{grid-template-rows:66px auto}#app .dominion-ui .dom-nav-label{padding:5px}#app .dominion-ui .dom-nav-label b{font-size:13px}#app .dominion-ui .dom-nav-compact .dom-nav-label b{font-size:9px}#app .dominion-ui .dom-lord{grid-template-rows:64px auto auto}#app .dominion-ui .dom-equip-art{width:46px;height:46px}}
