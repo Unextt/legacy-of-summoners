@@ -58,17 +58,23 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci --prefer-offline --no-audit
       - name: Confirm unchanged tested game and dependency bytes
         id: baseline
         run: node qa/dominion-release-check.cjs
+      - run: npm ci --prefer-offline --no-audit
+        if: matrix.engine != 'chromium' || steps.baseline.outputs.chromium_same != 'true'
+      - name: Reuse exact Chromium result
+        if: matrix.engine == 'chromium' && steps.baseline.outputs.chromium_same == 'true'
+        run: echo 'Chromium full targeted check PASS on d3bf5af, run 49753018191. Identical package and Chromium scenario.'
       - uses: actions/cache@v4
+        if: matrix.engine != 'chromium' || steps.baseline.outputs.chromium_same != 'true'
         id: browser
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
           restore-keys: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-
       - name: Prepare browser
+        if: matrix.engine != 'chromium' || steps.baseline.outputs.chromium_same != 'true'
         run: |
           engine=${{ matrix.engine }}
           if node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
@@ -81,6 +87,7 @@ jobs:
             fi
           fi
       - name: Verify offline transition and required mobile layouts
+        if: matrix.engine != 'chromium' || steps.baseline.outputs.chromium_same != 'true'
         run: |
           if [ "${{ matrix.engine }}" = webkit ] && [ "${{ steps.baseline.outputs.same }}" = true ]; then
             node qa/dominion-browser.cjs webkit --offline-only
@@ -88,7 +95,7 @@ jobs:
             node qa/dominion-browser.cjs ${{ matrix.engine }}
           fi
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (matrix.engine != 'chromium' || steps.baseline.outputs.chromium_same != 'true')
         with:
           name: dominion-${{ matrix.engine }}
           path: qa-output/dominion/

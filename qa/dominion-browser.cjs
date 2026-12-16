@@ -38,9 +38,10 @@ const status=(p,type='PWA_CACHE_STATUS',waiting=false)=>p.evaluate(async ({type,
   console.log('Verified waiting worker',staged.version,staged.count,staged.cache);
   // Let the browser finish the installed -> activated transition while the
   // origin remains available and without any old controlled clients.
-  await p.goto('about:blank');await p.close();
+  if(engine==='chromium')await p.goto('about:blank');
+  await p.close();
   assert.equal(c.pages().length,0);
-  await new Promise(r=>setTimeout(r,7000));
+  await new Promise(r=>setTimeout(r,engine==='webkit'?1400:7000));
   await l.cut();
   // Chromium can serve the previous controller on the first offline navigation
   // if the old client is still retiring. Never keep that client open during

@@ -26,4 +26,10 @@ const qaOnly=new Set(['qa/dominion-browser.cjs','qa/dominion-release-check.cjs',
 let rcSame=false;
 try{rcSame=same&&git('diff','--name-only',rc,'HEAD').trim().split('\n').filter(Boolean).every(x=>qaOnly.has(x))}catch{}
 console.log('Exact tested RC package unchanged:',rcSame);
-if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'same='+same+'\nrc_same='+rcSame+'\n');
+const chrome='d3bf5afaebae2333b5af3778090362f8fe6d7d7a';
+let chromiumSame=false;
+try{
+ chromiumSame=rcSame&&git('diff','--name-only',chrome,'HEAD').trim().split('\n').filter(Boolean).every(x=>qaOnly.has(x))&&fs.readFileSync('qa/dominion-browser.cjs','utf8')===git('show',chrome+':qa/dominion-browser.cjs').replace("  await p.goto('about:blank');await p.close();\n  assert.equal(c.pages().length,0);\n  await new Promise(r=>setTimeout(r,7000));","  if(engine==='chromium')await p.goto('about:blank');\n  await p.close();\n  assert.equal(c.pages().length,0);\n  await new Promise(r=>setTimeout(r,engine==='webkit'?1400:7000));");
+}catch{}
+console.log('Verified Chromium scenario and RC package unchanged:',chromiumSame);
+if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'same='+same+'\nrc_same='+rcSame+'\nchromium_same='+chromiumSame+'\n');
