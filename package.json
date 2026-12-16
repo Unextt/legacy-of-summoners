@@ -9,12 +9,13 @@
     "playwright": "1.58.2"
   },
   "scripts": {
+    "i18n:audit": "node tools/i18n-audit.mjs",
     "qa:fast": "node qa/run.cjs FAST",
     "qa:targeted": "node qa/run.cjs TARGETED",
     "qa:full": "node qa/run.cjs FULL",
     "start": "python3 -m http.server 8025 --bind 127.0.0.1 --directory dist",
     "build": "node tools/aura-art.mjs && node tools/build.mjs && node qa/r14-cache.cjs --write && node tools/package.mjs",
-    "check": "node tools/aura-art.mjs --check && node tools/build.mjs --check && node --check pwa.js && node --check sw.js && node --check world-fx.js && npm run cache",
+    "check": "node tools/aura-art.mjs --check && node tools/build.mjs --check && node --check i18n.js && node --check pwa.js && node --check sw.js && node --check world-fx.js && npm run cache",
     "cache": "node qa/r14-cache.cjs",
     "test:rebirth": "node qa/rebirth/core.mjs",
     "test": "npm run test:pulse && node qa/v024-core.cjs && node qa/v018-rifts.cjs && node qa/v020-world-v1-fixture.cjs && node qa/v020-world.cjs && node qa/v020-economy.cjs && node qa/v020-chat.cjs",

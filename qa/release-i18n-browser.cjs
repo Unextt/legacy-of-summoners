@@ -1,0 +1,53 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {host,launch,GAME}=require('./rebirth/lab.cjs');
+const engine=process.argv[2]||'chromium',out='qa-output/release-i18n/'+engine;
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const lab=await host(),browser=await launch(engine);
+ const errors=[],checks=[];
+ try{
+  for(const locale of ['ru-RU','en-US']){
+   const expected=locale.slice(0,2);
+   const ctx=await browser.newContext({locale,viewport:{width:393,height:852},deviceScaleFactor:1,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+   await ctx.addInitScript(()=>{localStorage.setItem('summoners-world-fx-v023','off');const original=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:original(cb,ms,...a);});
+   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(lab.url);
+   await page.waitForFunction(()=>!!window.LosI18n);
+   assert.equal(await page.locator('html').getAttribute('lang'),expected);
+   assert.equal(await page.locator('main h1').innerText(),expected==='ru'?'Наследие призывателей':'Legacy of Summoners');
+   await page.locator('select[data-los-language]').selectOption(expected==='ru'?'en':'ru');
+   assert.equal(await page.locator('html').getAttribute('lang'),expected==='ru'?'en':'ru');
+   await page.locator('select[data-los-language]').selectOption(expected);
+   await page.goto(lab.url+GAME);
+   await page.locator('#create input[name=name]').fill('QA Origin');
+   await page.locator('#create .race-card[data-race=wild]').click();
+   await page.locator('select[data-los-language]').selectOption(expected==='ru'?'en':'ru');
+   assert.equal(await page.locator('#create input[name=name]').inputValue(),'QA Origin');
+   assert(await page.locator('#create input[value=wild]').isChecked());
+   await page.locator('#create button.primary').click();
+   await page.locator('[data-act="tab:settings"]').click();
+   for(const width of [320,393,430]){
+    await page.setViewportSize({width,height:852});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);
+    if(width===393)await page.screenshot({path:out+'/'+locale+'-settings.png'});
+   }
+   const state=await page.evaluate(()=>{
+    const key='legacy-summoners-v014',before=localStorage.getItem(key),live=JSON.stringify(s);
+    const select=document.querySelector('select[data-los-language]');select.value=LosI18n.language==='ru'?'en':'ru';
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    return {save:localStorage.getItem(key)===before,live:JSON.stringify(s)===live,language:LosI18n.language,nav:document.querySelector('[data-act="tab:hunt"]').textContent};
+   });
+   assert(state.save&&state.live,'locale change modified profile');assert.equal(state.language,expected);
+   assert(state.nav.includes(expected==='ru'?'Мир':'World'));
+   await page.reload();await page.waitForFunction(()=>!!window.LosI18n);
+   assert.equal(await page.locator('html').getAttribute('lang'),expected);
+   assert.equal(await page.evaluate(()=>s.name),'QA Origin');
+   checks.push({locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   await ctx.close();
+  }
+  assert.deepEqual(errors,[]);
+  fs.writeFileSync(out+'/report.json',JSON.stringify({engine,checks,errors,offline:false},null,2));
+  console.log('PASS i18n entry, preferences, save isolation and responsive settings',JSON.stringify(checks));
+ }finally{await browser.close();lab.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

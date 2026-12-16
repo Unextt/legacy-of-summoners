@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36 RC2</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title data-los-text="app.gameTitle">Наследие призывателей — V0.36 RC2</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
 :root{color-scheme:dark;--bg:#14171d;--panel:#20252d;--line:#434037;--gold:#dcc18c;--muted:#a5adb9;--green:#87bd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ede9e0;font:15px/1.45 system-ui,-apple-system,sans-serif}main{max-width:560px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 12px calc(88px + env(safe-area-inset-bottom))}h1,h2,h3,p{margin:0}h1{font:600 24px Georgia,serif;color:var(--gold)}h2{font:600 21px Georgia,serif;color:var(--gold);margin:0 0 12px}h3{font-size:15px}.muted,small{color:var(--muted)}small{font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stack{display:grid;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar{height:8px;background:#11151b;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;border-radius:10px}.hp{background:#bd5e65}.mp{background:#648ed1}.xp{background:#c3a771}.pet{background:#78ac91}.number{font-variant-numeric:tabular-nums}button,input{font:inherit}button{min-height:44px;background:#353a43;border:1px solid #67604e;color:#f2e7ce;border-radius:9px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button.primary{background:#6b5636;border-color:#b89a65}button.selected{border-color:var(--gold);color:var(--gold)}input{width:100%;background:#13171c;border:1px solid #62616a;border-radius:8px;padding:12px;color:white;font-size:16px}.enemy{width:100%;text-align:left;background:#272c34}.enemy span{display:block;color:var(--muted);font-size:12px}.big{font-size:42px;text-align:center;line-height:1.4}.center{text-align:center}.combat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.log{font-size:12px;max-height:154px;overflow:auto;color:#c6c7cb}.log div{padding:3px 0;border-bottom:1px solid #333842}nav{position:fixed;bottom:0;left:0;right:0;background:#1a1e25;border-top:1px solid #504b41;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px}nav button{font-size:11px;flex:1;max-width:91px;min-height:52px;padding:5px 2px;background:transparent;border-color:transparent}nav button b{display:block;font-size:19px}nav button.selected{background:#302e28}.tag{color:var(--gold);font-size:12px}.hero{padding:28px 14px;text-align:center}.hero p{margin:12px 0 20px}.currency{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 8px;color:var(--gold);font-size:13px}.toast{color:#d8b67e;font-size:12px}.item{padding:10px 0;border-bottom:1px solid #3b4048}.item:last-child{border:0}.full{width:100%}.danger{color:#e6a1a1}.battle-status{padding:9px;margin:6px 0;background:#171b22;border-radius:8px;color:#dfc899;font-size:13px}.danger-alert{background:#562c30;color:#ffd9c8;border:1px solid #c76a63}.effect-line{min-height:24px;color:#a6c5a9;font-size:12px;margin:5px 0}.pet-tools{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}button:focus-visible{outline:2px solid #ead3a2}@media(prefers-reduced-motion:no-preference){.fill{transition:width .15s}} .race-picker{border:1px solid var(--line);border-radius:8px;text-align:left;margin:12px 0;padding:8px}.race-choice{display:flex;align-items:center;gap:12px;padding:8px;min-height:44px}.race-choice input{width:20px;height:20px;flex-shrink:0;accent-color:#c3a771}.race-choice small{display:block}.race-choice b{font-size:14px}.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry p{margin:4px 0}.entry button{margin-top:5px;width:100%}
 /* R10a: mobile UI shell, no external assets */
 :root{--bg:#101319;--panel:#1b222b;--line:#36404a;--gold:#e5c992;--muted:#aeb8c7;--green:#92c7a6;--nav:#171d25;--surface:#242d38;--text:#f2eee6}
@@ -2050,7 +2050,12 @@ html[data-game-theme][data-game-theme] #app .game-theme-pref select:focus-visibl
 #app .dom-entry b{font-size:14px;color:var(--theme-accent,#e2bf83);line-height:1.2}
 #app .dom-entry small{font-size:11px;color:var(--theme-muted,#c5bdaf);line-height:1.2;overflow-wrap:anywhere}
 #app .dom-entry i{font:24px/1 Georgia,serif;text-align:center;color:var(--theme-accent,#e2bf83)}
-</style></head><body><span aria-hidden="true" class="world-layer" data-src="assets/r11art/menu.webp" data-align="0"></span><main id="app"></main><nav id="nav" aria-label="Основная навигация" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
+</style><style id="locale-style">/* Locale selector uses existing panel colors and keeps the mobile tap target. */
+.los-language-pref{margin:8px 0 12px;min-width:0}
+.los-language-pref .world-setting{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.los-language-pref select{font:inherit;min-height:44px;min-width:0;max-width:65%;padding:4px 8px}
+.los-language-pref>small{display:block;margin-top:4px;line-height:1.35}
+</style></head><body><span aria-hidden="true" class="world-layer" data-src="assets/r11art/menu.webp" data-align="0"></span><main id="app"></main><nav id="nav" aria-label="Основная навигация" data-los-label="nav.label" hidden></nav><script>/* Legacy of Summoners — deterministic, UI-independent game rules. */
 const Game = (() => {
 // Percentages, sources and tiers are candidates, not approved balance.
 const FateEffects=Object.freeze({
@@ -7512,7 +7517,578 @@ function pauseAudio(){
 }
 window.addEventListener('pagehide',pauseAudio);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio();else if(audioCtx)soundUnlock()});
-</script><script>// Validation and persistence are independent of browser globals. The backup has no
+</script><script>/* RELEASE.1 — shared, offline locale service. No game state or save keys. */
+(function(root){
+  'use strict';
+  const KEY='summoners-ui-language-v037';
+  const PAIRS={
+  "app.title": [
+    "Наследие призывателей",
+    "Legacy of Summoners"
+  ],
+  "app.gameTitle": [
+    "Наследие призывателей — V0.36 RC2",
+    "Legacy of Summoners — V0.36 RC2"
+  ],
+  "app.patch": [
+    "V0.36 · Владыки Вечности",
+    "V0.36 · Lords of Eternity"
+  ],
+  "app.candidate": [
+    "Кандидат для проверки · V0.36 RC2",
+    "Release candidate · V0.36 RC2"
+  ],
+  "app.era": [
+    "Новая эра",
+    "New Era"
+  ],
+  "language.label": [
+    "Язык",
+    "Language"
+  ],
+  "language.preview": [
+    "Английский перевод ещё не завершён.",
+    "English preview: some content is still in Russian."
+  ],
+  "entry.subtitle": [
+    "Выбери происхождение. Профессия откроется позже.",
+    "Choose your origin. Your class unlocks later."
+  ],
+  "entry.name": [
+    "Имя героя",
+    "Hero name"
+  ],
+  "entry.begin": [
+    "Начать путешествие",
+    "Begin your journey"
+  ],
+  "entry.race": [
+    "Происхождение героя",
+    "Hero origin"
+  ],
+  "race.shadow.name": [
+    "Ночные",
+    "Nightborn"
+  ],
+  "race.shadow.short": [
+    "Магия и мана",
+    "Magic and mana"
+  ],
+  "race.shadow.detail": [
+    "Мана +10%, сила атаки +4% до округления. Расовые умения наносят магический урон, похищают жизнь и ослабляют врага.",
+    "Mana +10%, attack power +4% before rounding. Racial skills deal magic damage, drain life and weaken enemies."
+  ],
+  "race.dawn.name": [
+    "Рождённые светом",
+    "Lightborn"
+  ],
+  "race.dawn.short": [
+    "Здоровье и защита",
+    "Health and defense"
+  ],
+  "race.dawn.detail": [
+    "Максимум HP +10%, физическая защита +1. Расовые умения лечат героя, ослабляют удары и создают усиленный щит.",
+    "Max HP +10%, physical defense +1. Racial skills heal your hero, weaken incoming attacks and grant a stronger shield."
+  ],
+  "race.wild.name": [
+    "Дети леса",
+    "Forestkin"
+  ],
+  "race.wild.short": [
+    "Атаки и питомцы",
+    "Attacks and pets"
+  ],
+  "race.wild.detail": [
+    "Базовый интервал обычных атак 1,125 вместо 1,25 сек. (кроме особых правил профессий), сила питомца +10%. Расовые умения дают яд, лечение и ускорение.",
+    "Base normal attack interval: 1.125 instead of 1.25 seconds (except for special class rules), pet power +10%. Racial skills grant poison, healing and haste."
+  ],
+  "nav.label": [
+    "Основная навигация",
+    "Main navigation"
+  ],
+  "nav.hunt": [
+    "Мир",
+    "World"
+  ],
+  "nav.inventory": [
+    "Вещи",
+    "Gear"
+  ],
+  "nav.pets": [
+    "Питомцы",
+    "Pets"
+  ],
+  "nav.skills": [
+    "Навыки",
+    "Skills"
+  ],
+  "nav.shop": [
+    "Лавка",
+    "Shop"
+  ],
+  "nav.settings": [
+    "Ещё",
+    "More"
+  ],
+  "common.back": [
+    "‹ Назад",
+    "‹ Back"
+  ],
+  "common.help": [
+    "Справка",
+    "Help"
+  ],
+  "common.on": [
+    "ВКЛ",
+    "ON"
+  ],
+  "common.off": [
+    "ВЫКЛ",
+    "OFF"
+  ],
+  "battle.paused": [
+    "Бой на паузе",
+    "Battle paused"
+  ],
+  "battle.running": [
+    "Бой продолжается",
+    "Battle in progress"
+  ],
+  "battle.run": [
+    "Забег в процессе",
+    "Run in progress"
+  ],
+  "battle.return": [
+    "К бою",
+    "Return to battle"
+  ],
+  "launch.enter": [
+    "Войти в игру",
+    "Play"
+  ],
+  "launch.help": [
+    "Установка и сохранения",
+    "Installation and saves"
+  ],
+  "launch.install": [
+    "При первом запуске подключитесь к интернету и дождитесь загрузки всех файлов. На iPhone добавьте эту страницу в Safari через «Поделиться» → «На экран Домой». Затем откройте приложение с экрана «Домой» при включённом интернете и дождитесь готовности кэша также в нём.",
+    "Connect to the internet on your first launch and wait for all files to download. On iPhone, use Safari: Share → Add to Home Screen. Open the installed app while online and wait for the offline cache to finish there too."
+  ],
+  "launch.backup": [
+    "Перед обновлением или переустановкой экспортируй сохранение из игры.",
+    "Export your game save before updating or reinstalling."
+  ],
+  "launch.credits": [
+    "Авторы и лицензии графики",
+    "Artwork credits and licenses"
+  ],
+  "launch.noscript": [
+    "Для игры необходим JavaScript.",
+    "JavaScript is required to play."
+  ],
+  "pwa.checking": [
+    "Проверяем офлайн-кэш…",
+    "Checking offline cache…"
+  ],
+  "pwa.retry": [
+    "Повторить загрузку / проверку",
+    "Retry download / check"
+  ],
+  "pwa.installing": [
+    "Загружаем файлы для офлайн-режима (около 86 МБ). Не закрывайте страницу.",
+    "Downloading files for offline play (about 86 MB). Keep this page open."
+  ],
+  "pwa.waiting": [
+    "Обновление готово. Закройте все открытые окна игры и откройте снова.",
+    "Update ready. Close all open game windows, then reopen the game."
+  ],
+  "pwa.notReady": [
+    "Офлайн-кэш пока не готов. Проверьте подключение.",
+    "Offline cache is not ready yet. Check your connection."
+  ],
+  "pwa.repair": [
+    "Проверяем и восстанавливаем файлы…",
+    "Checking and repairing files…"
+  ],
+  "pwa.ready": [
+    "Офлайн-кэш готов: {count}/{total} файлов. Можно играть без интернета.",
+    "Offline cache ready: {count}/{total} files. You can play without internet."
+  ],
+  "pwa.old": [
+    "Обновление ещё не активировано. Закройте все окна игры и откройте снова.",
+    "Update not active yet. Close all game windows, then reopen the game."
+  ],
+  "pwa.incomplete": [
+    "Офлайн-кэш неполный. Откройте страницу с интернетом и повторите проверку.",
+    "Offline cache is incomplete. Go online and retry the check."
+  ],
+  "pwa.checkFail": [
+    "Не удалось подтвердить офлайн-кэш. Проверьте подключение и повторите.",
+    "Could not verify offline cache. Check your connection and retry."
+  ],
+  "pwa.https": [
+    "Офлайн-установка недоступна: нужен HTTPS (для локального теста — localhost).",
+    "Offline installation unavailable: HTTPS is required (localhost works for testing)."
+  ],
+  "pwa.redundant": [
+    "Загрузка не завершена. Проверьте интернет и свободное место.",
+    "Download incomplete. Check your connection and free storage."
+  ],
+  "pwa.installFail": [
+    "Не удалось установить офлайн-кэш. Проверьте HTTPS и интернет.",
+    "Could not install offline cache. Check HTTPS and your connection."
+  ],
+  "settings.heading": [
+    "Игра и настройки",
+    "Game and settings"
+  ],
+  "settings.back": [
+    "‹ Ещё",
+    "‹ More"
+  ],
+  "settings.farm": [
+    "Автоохота",
+    "Auto hunt"
+  ],
+  "settings.save": [
+    "Сохранения",
+    "Saves"
+  ],
+  "settings.history": [
+    "Добыча",
+    "Loot"
+  ],
+  "settings.meter": [
+    "Статистика боя",
+    "Battle stats"
+  ],
+  "settings.display": [
+    "Графика",
+    "Graphics"
+  ],
+  "settings.log": [
+    "Журнал",
+    "Log"
+  ],
+  "settings.about": [
+    "Об игре",
+    "About"
+  ],
+  "settings.sound": [
+    "Звук: {state}",
+    "Sound: {state}"
+  ],
+  "settings.volume": [
+    "Громкость",
+    "Volume"
+  ],
+  "settings.effects": [
+    "Графика и эффекты",
+    "Graphics and effects"
+  ],
+  "settings.background": [
+    "Эффекты фона",
+    "Background effects"
+  ],
+  "settings.auto": [
+    "Автоматические",
+    "Automatic"
+  ],
+  "settings.high": [
+    "Высокие",
+    "High"
+  ],
+  "settings.medium": [
+    "Средние",
+    "Medium"
+  ],
+  "settings.low": [
+    "Низкие",
+    "Low"
+  ],
+  "settings.off": [
+    "Выключены",
+    "Off"
+  ],
+  "settings.battleFx": [
+    "Боевые эффекты: {state}",
+    "Battle effects: {state}"
+  ],
+  "settings.collectionFx": [
+    "Эффекты коллекций: {state}",
+    "Collection effects: {state}"
+  ],
+  "settings.theme": [
+    "Цветовая тема",
+    "Color theme"
+  ],
+  "settings.themeHint": [
+    "Оформление меняется сразу. Цвета редкости и боевых эффектов сохраняются.",
+    "Themes apply instantly. Rarity and battle effect colors stay the same."
+  ],
+  "theme.legacy": [
+    "Наследие",
+    "Legacy"
+  ],
+  "theme.abyss": [
+    "Бездна",
+    "Abyss"
+  ],
+  "theme.crimson": [
+    "Багровый закат",
+    "Crimson Sunset"
+  ],
+  "theme.emerald": [
+    "Изумрудный лес",
+    "Emerald Forest"
+  ],
+  "theme.frost": [
+    "Ледяная вечность",
+    "Frozen Eternity"
+  ],
+  "theme.obsidian": [
+    "Обсидиан",
+    "Obsidian"
+  ],
+  "theme.phoenix": [
+    "Пепел феникса",
+    "Phoenix Ash"
+  ],
+  "world.heading": [
+    "Живой мир",
+    "Living World"
+  ],
+  "world.simulated": [
+    "500 виртуальных игроков · локальная симуляция",
+    "500 simulated players · offline simulation"
+  ],
+  "world.chat": [
+    "Мировой чат",
+    "World chat"
+  ],
+  "world.arena": [
+    "Арена",
+    "Arena"
+  ],
+  "world.market": [
+    "Биржа мира",
+    "World market"
+  ],
+  "world.rank": [
+    "Рейтинги",
+    "Rankings"
+  ],
+  "world.relations": [
+    "Знакомства",
+    "Relationships"
+  ],
+  "world.stories": [
+    "Истории",
+    "Stories"
+  ],
+  "about.solo": [
+    "Новая эра · одиночная офлайн-RPG",
+    "New Era · single-player offline RPG"
+  ],
+  "about.simulated": [
+    "Чат, арена и торговля с виртуальными игроками работают на устройстве. Покупок за реальные деньги нет.",
+    "Chat, arena and trading with simulated players run on your device. There are no real-money purchases."
+  ],
+  "about.credits": [
+    "Звук по умолчанию выключен. Иконки: Font Awesome Free 5 (CC BY 4.0), адаптированы; дополнительные векторные символы и звуки — оригинальные.",
+    "Sound is off by default. Icons: Font Awesome Free 5 (CC BY 4.0), adapted; additional vector symbols and sounds are original."
+  ],
+  "about.license": [
+    "Лицензия",
+    "License"
+  ],
+  "save.heading": [
+    "Сохранение",
+    "Save"
+  ],
+  "save.summary": [
+    "Побед: {wins} · Боссов: {bosses}/{total}",
+    "Victories: {wins} · Bosses: {bosses}/{total}"
+  ],
+  "save.info": [
+    "Автосохранение после действий. Разлом сохраняется при перезапуске, обычный бой отменяется. Перед обновлением или переустановкой экспортируй сохранение. Импорт не начисляет прошлое отсутствие.",
+    "Progress saves after actions. Rifts persist after restart; regular battles are cancelled. Export your save before updating or reinstalling. Importing does not grant previous offline rewards."
+  ],
+  "save.export": [
+    "Экспорт",
+    "Export"
+  ],
+  "save.import": [
+    "Импорт",
+    "Import"
+  ],
+  "save.restart": [
+    "Начать заново",
+    "Start over"
+  ],
+  "save.deleteWarning": [
+    "Текущий герой будет удалён. Сначала экспортируй сохранение.",
+    "Your current hero will be deleted. Export your save first."
+  ],
+  "save.newGame": [
+    "Новая игра",
+    "New game"
+  ],
+  "migration.heading": [
+    "Перенос сохранения",
+    "Transfer a save"
+  ],
+  "migration.recover": [
+    "Восстановить проверенную копию",
+    "Restore verified backup"
+  ],
+  "migration.damaged": [
+    "Новый профиль не удалось прочитать. Не создавай героя поверх него; импортируй резервную копию.",
+    "Your current profile could not be read. Do not overwrite it; import a backup."
+  ],
+  "migration.detected": [
+    "{name} · ур. {level} · прежний профиль найден. Будет создана копия.",
+    "{name} · Lv. {level} · previous profile detected. A copy will be created."
+  ],
+  "migration.transfer": [
+    "Перенести профиль V0.13 / V0.13.1",
+    "Transfer V0.13 / V0.13.1 profile"
+  ],
+  "migration.noFile": [
+    "Можно импортировать ранее экспортированный файл.",
+    "You can import a previously exported save."
+  ],
+  "migration.importFile": [
+    "Импорт из файла",
+    "Import from file"
+  ],
+  "migration.invalid": [
+    "Файл несовместим или повреждён.",
+    "The file is incompatible or corrupted."
+  ],
+  "migration.active": [
+    "Сначала открой прежнюю версию, получи офлайн-награды и заверши бой или подземелье.",
+    "Open the previous version, claim offline rewards and finish any battle or dungeon first."
+  ],
+  "migration.unwrapped": [
+    "Для новых улучшений нужен файл экспорта новой версии.",
+    "New upgrades require a save exported by the newer version."
+  ],
+  "migration.exists": [
+    "Новый профиль уже существует. Используй явный импорт через настройки.",
+    "A new profile already exists. Import explicitly through settings."
+  ],
+  "migration.sourceChanged": [
+    "Старое сохранение изменилось. Повтори выбор.",
+    "The old save changed. Select it again."
+  ],
+  "migration.clock": [
+    "Проверь время устройства.",
+    "Check your device clock."
+  ],
+  "migration.storage": [
+    "Не удалось записать сохранение. Прежний профиль оставлен без изменений.",
+    "Could not write the save. Your previous profile is unchanged."
+  ],
+  "migration.failed": [
+    "Импорт не выполнен.",
+    "Import failed."
+  ],
+  "migration.confirmRecover": [
+    "Восстановить проверенную копию? Время после неё не будет засчитано повторно.",
+    "Restore the verified backup? Time after the backup will not be counted again."
+  ],
+  "migration.confirmCopy": [
+    "Создать отдельную копию старого профиля? Старая версия останется без изменений.",
+    "Create a separate copy of the old profile? The previous version will remain unchanged."
+  ],
+  "migration.confirmImport": [
+    "Импортировать профиль? Сохранения прежних версий остаются на устройстве. Если новый профиль уже есть, будет сохранена его резервная копия.",
+    "Import this profile? Older saves remain on the device. If a current profile exists, a backup will be kept."
+  ],
+  "migration.recoverFail": [
+    "Нет доступа к копии. Проверь место или импортируй файл.",
+    "Cannot access the backup. Check free space or import a file."
+  ],
+  "migration.success": [
+    "Сохранение перенесено. Исходная версия не изменена.",
+    "Save transferred. The original is unchanged."
+  ],
+  "migration.cancel": [
+    "Импорт отменён.",
+    "Import cancelled."
+  ],
+  "entry.existing": [
+    "Найдено существующее сохранение. Импортируй копию, не перезаписывай его.",
+    "An existing save was found. Import a copy instead of overwriting it."
+  ],
+  "entry.storage": [
+    "Хранилище недоступно.",
+    "Storage unavailable."
+  ]
+};
+  const languages=['ru','en'];
+  const normalize=value=>{const code=String(value||'').trim().toLowerCase().split(/[-_]/)[0];return languages.includes(code)?code:null;};
+  const dictionaries=Object.freeze(Object.fromEntries(languages.map((lang,i)=>[lang,Object.freeze(Object.fromEntries(Object.entries(PAIRS).map(([key,row])=>[key,row[i]])))])));
+  const placeholders=text=>[...text.matchAll(/\{([a-zA-Z][\w]*)\}/g)].map(m=>m[1]).sort();
+  function create({storage,systemLanguage,platformLanguage,document:doc}={}){
+    let explicit=null;
+    try{explicit=normalize(storage?.getItem(KEY));}catch{}
+    let language=explicit||normalize(platformLanguage)||normalize(systemLanguage)||'ru';
+    const listeners=new Set();
+    function t(key,values={}){
+      const template=dictionaries[language][key];
+      if(!Object.hasOwn(dictionaries[language],key))throw Error('Missing locale key: '+key);
+      return template.replace(/\{([a-zA-Z][\w]*)\}/g,(_,name)=>{
+        if(!Object.hasOwn(values,name))throw Error('Missing locale parameter: '+key+'.'+name);
+        return String(values[name]);
+      });
+    }
+    function applyDocument(){
+      if(!doc)return;
+      doc.documentElement.lang=language;
+      for(const node of doc.querySelectorAll('[data-los-text]'))node.textContent=t(node.getAttribute('data-los-text'));
+      for(const node of doc.querySelectorAll('[data-los-label]'))node.setAttribute('aria-label',t(node.getAttribute('data-los-label')));
+      for(const node of doc.querySelectorAll('select[data-los-language]'))node.value=language;
+      for(const node of doc.querySelectorAll('[data-los-preview]'))node.hidden=language==='ru';
+    }
+    function change(next){
+      const prior=language;
+      language=next;applyDocument();
+      if(prior!==next)for(const listener of listeners)listener(language,prior);
+      return language;
+    }
+    function setLanguage(value){
+      const next=normalize(value);if(!next)return language;
+      explicit=next;
+      try{storage?.setItem(KEY,next);}catch{}
+      return change(next);
+    }
+    function applyPlatformLanguage(value){
+      if(explicit)return language;
+      return change(normalize(value)||normalize(systemLanguage)||'ru');
+    }
+    function control(){
+      return '<div class="los-language-pref"><label class="world-setting"><span>'+t('language.label')+'</span><select data-los-language aria-label="'+t('language.label')+'"><option value="ru"'+(language==='ru'?' selected':'')+'>Русский</option><option value="en"'+(language==='en'?' selected':'')+'>English</option></select></label>'+(language==='en'?'<small>'+t('language.preview')+'</small>':'')+'</div>';
+    }
+    if(doc)doc.addEventListener('change',event=>{
+      if(event.target?.matches('select[data-los-language]'))event.target.value=setLanguage(event.target.value);
+    });
+    applyDocument();
+    return Object.freeze({get language(){return language;},setLanguage,applyPlatformLanguage,t,control,applyDocument,
+      formatNumber:(value,options)=>new Intl.NumberFormat(language,options).format(value),
+      pluralCategory:(value,options)=>new Intl.PluralRules(language,options).select(value),
+      subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);}});
+  }
+  const api=Object.freeze({KEY,languages:Object.freeze(languages),dictionaries,normalize,placeholders,create});
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  if(root.document){
+    let storage;try{storage=root.localStorage;}catch{}
+    root.LosI18n=create({storage,systemLanguage:root.navigator?.language,document:root.document});
+  }
+})(globalThis);
+
+// Validation and persistence are independent of browser globals. The backup has no
 // transaction of its own. Only explicit user recovery may promote it.
 function createJournal(game,key,storage){
   const backup=key+'-verified';
@@ -7714,23 +8290,23 @@ function commit(G,storage,raw,now,{replace=false,legacyCopy=false}={}){
 return {OLD,ORIGINAL,NEW,FORMAT,DEV,BACKUP,decode,commit};
 })();
 
-const migrationReasons={invalid:'Файл несовместим или повреждён.',active:'Сначала открой прежнюю версию, получи офлайн-награды и заверши бой или подземелье.',unwrapped:'Для новых улучшений нужен файл экспорта новой версии.',exists:'Новый профиль уже существует. Используй явный импорт через настройки.',sourceChanged:'Старое сохранение изменилось. Повтори выбор.',clock:'Проверь время устройства.',storage:'Не удалось записать сохранение. Прежний профиль оставлен без изменений.'};
-function migrationMessage(q){return migrationReasons[q.reason]||'Импорт не выполнен.';}
+const migrationReasons=new Set(['invalid','active','unwrapped','exists','sourceChanged','clock','storage']);
+function migrationMessage(q){return LosI18n.t('migration.'+(migrationReasons.has(q.reason)?q.reason:'failed'));}
 function legacyRaw(){try{
   const recent=localStorage.getItem(MIG.OLD),original=localStorage.getItem(MIG.ORIGINAL);
   return recent===null?original:JSON.stringify({format:'summoners-v0131-save',payload:JSON.parse(recent)});
 }catch{return null;}}
 function initialMigrationView(){const raw=legacyRaw(),q=raw===null?null:MIG.decode(G,raw);let damaged=false;try{damaged=localStorage.getItem(KEY)!==null&&!s;}catch{damaged=true;}
- return '<section class="panel"><h3>Перенос сохранения</h3>'+(!s&&journal.candidate()?btn('Восстановить проверенную копию','recoverVerified',false,'full'):'')+(damaged?'<p class="danger">Новый профиль не удалось прочитать. Не создавай героя поверх него; импортируй резервную копию.</p>':'')+(q?.ok?'<small>'+esc(q.state.name)+' · ур. '+q.state.lv+' · прежний профиль найден. Будет создана копия.</small>'+btn('Перенести профиль V0.13 / V0.13.1','migrateLegacy',damaged,'primary full'):q?'<small>'+esc(migrationMessage(q))+'</small>':'<small>Можно импортировать ранее экспортированный файл.</small>')+btn('Импорт из файла','importInitial',false,'full')+'<input id="file" type="file" accept="application/json,.json" hidden>'+(message?'<p class="danger">'+esc(message)+'</p>':'')+'</section>';}
+ return '<section class="panel"><h3>'+esc(LosI18n.t('migration.heading'))+'</h3>'+(!s&&journal.candidate()?btn(LosI18n.t('migration.recover'),'recoverVerified',false,'full'):'')+(damaged?'<p class="danger">'+esc(LosI18n.t('migration.damaged'))+'</p>':'')+(q?.ok?'<small>'+esc(LosI18n.t('migration.detected',{name:q.state.name,level:q.state.lv}))+'</small>'+btn(LosI18n.t('migration.transfer'),'migrateLegacy',damaged,'primary full'):q?'<small>'+esc(migrationMessage(q))+'</small>':'<small>'+esc(LosI18n.t('migration.noFile'))+'</small>')+btn(LosI18n.t('migration.importFile'),'importInitial',false,'full')+'<input id="file" type="file" accept="application/json,.json" hidden>'+(message?'<p class="danger">'+esc(message)+'</p>':'')+'</section>';}
 function recoverVerified(){
   try{
     const before=localStorage.getItem(KEY);
-    if(journal.read(before)||!confirm('Восстановить проверенную копию? Время после неё не будет засчитано повторно.'))return;
+    if(journal.read(before)||!confirm(LosI18n.t('migration.confirmRecover')))return;
     if(!journal.recover(before,Date.now()))throw Error('recovery');
     restoreOffline();render();
-  }catch{message='Нет доступа к копии. Проверь место или импортируй файл.';render()}
+  }catch{message=LosI18n.t('migration.recoverFail');render()}
 }
-function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy});if(!q.ok){message=migrationMessage(q);return false;}s=q.state;storageBytes=localStorage.getItem(KEY);storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';message='Сохранение перенесено. Исходная версия не изменена.';return true;}
+function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy});if(!q.ok){message=migrationMessage(q);return false;}s=q.state;storageBytes=localStorage.getItem(KEY);storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';message=LosI18n.t('migration.success');return true;}
 
 restoreOffline();
 
@@ -9207,7 +9783,7 @@ function gameThemeApply(id,persist=false){
  return gameThemeId;
 }
 function gameThemeView(){
- return '<div class="game-theme-pref"><label class="world-setting" for="game-theme-select">Цветовая тема<select id="game-theme-select">'+gameThemePalettes.map(row=>'<option value="'+row[0]+'"'+(row[0]===gameThemeId?' selected':'')+'>'+row[1]+'</option>').join('')+'</select></label><div class="game-theme-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><small>Оформление меняется сразу. Цвета редкости и боевых эффектов сохраняются.</small></div>';
+ return '<div class="game-theme-pref"><label class="world-setting" for="game-theme-select">'+esc(LosI18n.t('settings.theme'))+'<select id="game-theme-select">'+gameThemePalettes.map(row=>'<option value="'+row[0]+'"'+(row[0]===gameThemeId?' selected':'')+'>'+esc(LosI18n.t('theme.'+row[0]))+'</option>').join('')+'</select></label><div class="game-theme-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><small>'+esc(LosI18n.t('settings.themeHint'))+'</small></div>';
 }
 gameThemeApply(gameThemeId);
 document.addEventListener('change',event=>{
@@ -9281,16 +9857,16 @@ function shop(){return `<div class="panel grid section-tabs world-section-tabs">
 function farmView(){const f=s.farm,choice=(k,vals)=>`<div class="grid ui3-farm-choices" style="--farm-cols:${vals.length}">${vals.map(([v,n])=>btn(n,'farmSet:'+k+':'+v,false,f[k]===v?'selected':'')).join('')}</div>`,toggle=(k,n)=>btn(n+': '+(f[k]?'ВКЛ':'ВЫКЛ'),'farmSet:'+k+':'+(!f[k]),false,f[k]?'selected':'');return `<div class="panel stack jump-target ui3-farm" id="farmSettings"><h2>Автоохота${infoHelpButton("farm")}</h2><small>Выбери обычного врага и нажми «Начать офлайн-охоту». Для разломов — отдельный режим.</small><div class="ui3-farm-toggles">${toggle('enabled','Автоматические навыки и зелья')}${toggle('offline','Офлайн-охота и ферма')}</div><small>Офлайн — до 2 ч, аукцион — до 24 ч. При возвращении обычная охота останавливается.</small><h3>Зелья при HP ниже</h3>${choice('potionAt',[[0,'Выкл'],[30,'30%'],[45,'45%'],[60,'60%'],[75,'75%']])}<h3>Остановка при HP</h3>${choice('stopHp',[[10,'10%'],[25,'25%'],[40,'40%']])}<h3>Остановка при MP</h3>${choice('stopMp',[[0,'Выкл'],[10,'10%'],[25,'25%']])}<div class="ui3-farm-toggles">${toggle('stopNoPotions','Стоп без зелий')}${toggle('stopFull','Стоп при полной сумке')}${toggle('sellLower','Продавать слабую добычу')}</div><details class="ui3-farm-note" data-mastery-item="farm-sale-help"><summary>Что продаёт фильтр</summary><small>Фильтр продаёт только новые обычные вещи без свойств, строго ниже надетой вещи по группе кузницы и уровню. Старые вещи и реликвии не затрагиваются.</small></details><h3>Навыки по приоритету</h3><small>Порядок выбора задаёт приоритет. Лечение и защита учитывают HP; усиления не обновляются раньше срока.</small><div class="ui3-farm-skills">${Object.entries(G.skills).filter(([k])=>s.skill[k]&&G.canLearn(s,k)).map(([k,a])=>btn(skillArt(k)+' '+(f.skills.includes(k)?(f.skills.indexOf(k)+1)+'. ':'○ ')+G.racialSkill(s,k).name,'farmSet:skills:'+k,false,f.skills.includes(k)?'selected':'')).join('')}</div>${s.farmReason?`<p class="danger">Причина остановки: ${esc(s.farmReason)}</p>`:''}</div>`;}
 function historyView(){const m=s.rewardMeta;historyPage=Math.max(0,Math.min(historyPage,Math.ceil(m.history.length/5)-1));return `<section class="panel loot-panel" id="historyPanel"><h2>Добыча и статистика${infoHelpButton("loot")}</h2><small>С момента обновления · побед ${m.wins} · повторная охота ${m.autoWins} (из них офлайн ${m.offlineWins})</small>${lootTotals(m.values)}<h3>Уведомления о победе</h3><div class="grid">${[['all','Все'],['rare','Ценные'],['off','Без панели']].map(([k,n])=>btn(n,'lootNotify:'+k,false,m.notify===k?'selected':'')).join('')}</div><small>Ценные: редкие карты существ, карты боссов, сундуки, реликвии, улучшенные карты и камни разломов. При автоохоте — сводка, не всплывающие окна.</small>${btn(historyExpanded?'Свернуть историю':'История находок · '+m.history.length+'/50','lootHistory',false,'full')}${historyExpanded?m.history.slice(historyPage*5,historyPage*5+5).map(h=>`<div class="item"><h3>${esc(G.enemies.find(e=>e.id===h.enemy).name)}</h3><small>${({manual:'Ручной бой',auto:'Автоохота',offline:'Офлайн'})[h.mode]}</small><div class="loot-items">${h.items.map(lootItem).join('')}</div></div>`).join('')||'<small>Пока нет записанных находок.</small>':''}${historyExpanded&&m.history.length>5?`<div class="row pagination">${btn('‹','lootPage:prev',historyPage===0)}<small>${historyPage+1}/${Math.ceil(m.history.length/5)}</small>${btn('›','lootPage:next',(historyPage+1)*5>=m.history.length)}</div>`:''}</section>`;}
 function reportView(){const r=offlineReport;if(!hasOfflineActivity(r)||tab!=='hunt'||worldPage!=='field')return '';const time=n=>Math.floor(n/3600)+'ч '+Math.floor(n%3600/60)+'м '+Math.floor(n%60)+'с',signed=n=>(n>=0?'+':'')+n;const more=[['Уровни',r.levels],['Кристаллы',r.crystals],['Энергия душ',r.souls],['Зелья',r.potions],['Карты',r.cards],['Предметы',r.gear],['Продано лотов',r.sold],['Выручка',r.market],['Ферма · уровни',r.farmLevels],['Ферма · EXP',r.farmXpDelta>0?r.farmXpDelta:0],['Ферма · отдых, мин',r.farmMinutes]].filter(([,n])=>n);return '<section class="panel report-panel offline-report-compact"><div class="row"><h2>Пока тебя не было</h2>'+btn('×','offlineDismiss',false,'report-close')+'</div><small>Отсутствие '+time(r.elapsed)+' · Охота '+time(r.simulated)+'</small><small>'+esc(r.simulated>0?r.reason:'Результаты рынка, фермы и заданий')+'</small><div class="grid offline-reward-grid">'+[['Победы',r.kills],['Золото',signed(r.gold)],['EXP',signed(r.xp)],['JP',signed(r.jp)]].map(([label,v])=>'<span><small>'+label+'</small><b>'+esc(String(v))+'</b></span>').join('')+'</div>'+btn((offlineLootExpanded?'Свернуть':'Все награды')+' · '+(r.loot?.length||0)+' поз.','offlineLootToggle',false,'full')+echoOfflineReport(r)+(!r.simulated&&more.length?'<div class="grid offline-reward-grid">'+more.map(([label,n])=>'<span><small>'+label+'</small><b>'+esc(signed(n))+'</b></span>').join('')+'</div>':'')+(r.questsReady?.length?'<div class="row"><small>Заданий готово: '+r.questsReady.length+'</small>'+btn('К заданиям','cityPage:quests')+'</div>':'')+(offlineLootExpanded?'<small>Рынок: '+time(r.tradeSeconds)+'</small><div class="grid offline-reward-grid">'+(r.simulated?more:[]).map(([label,n])=>'<span><small>'+label+'</small><b>'+esc(signed(n))+'</b></span>').join('')+'</div>'+(r.loot?.length?'<div class="loot-items">'+r.loot.filter(x=>!detailedEchoRows([x]).length).map(lootItem).join('')+'</div>':'<small>Нет предметной добычи.</small>'):'')+'</section>';}
-function ui21SettingsWorld(){return '<section class="panel ui21-settings-world"><h2>Живой мир</h2><small>500 виртуальных игроков · локальная симуляция</small><div class="ui21-settings-world-grid">'+btn('Мировой чат','infoOpen:worldchat')+btn(arenaTierIcon(s.worldArena.rating)+'Арена '+s.worldArena.rating,'infoOpen:arena')+btn('Биржа мира','infoOpen:worldmarket')+btn('Рейтинги','infoOpen:worldrank')+btn('Знакомства','infoOpen:worldrelations')+btn('Истории','infoOpen:worldstories')+'</div></section>';}
+function ui21SettingsWorld(){return '<section class="panel ui21-settings-world"><h2>'+esc(LosI18n.t('world.heading'))+'</h2><small>'+esc(LosI18n.t('world.simulated'))+'</small><div class="ui21-settings-world-grid">'+btn(LosI18n.t('world.chat'),'infoOpen:worldchat')+btn(arenaTierIcon(s.worldArena.rating)+LosI18n.t('world.arena')+' '+s.worldArena.rating,'infoOpen:arena')+btn(LosI18n.t('world.market'),'infoOpen:worldmarket')+btn(LosI18n.t('world.rank'),'infoOpen:worldrank')+btn(LosI18n.t('world.relations'),'infoOpen:worldrelations')+btn(LosI18n.t('world.stories'),'infoOpen:worldstories')+'</div></section>';}
 function settings(){
  const page=era().more;
- const pages={farm:farmView,history:historyView,save:()=>`<div class="panel jump-target ui3-save-panel" id="savePanel"><h2>Сохранение${infoHelpButton("save")}</h2><p>Побед: ${s.kills} · Боссов: ${s.bosses.length}/${Object.keys(G.bossCards).length}</p><p><small>Автосохранение после действий. Разлом сохраняется при перезапуске, обычный бой отменяется. Перед обновлением или переустановкой экспортируй сохранение. Импорт не начисляет прошлое отсутствие.</small></p><div class="grid" style="margin-top:10px">${btn('Экспорт','export')}${btn('Импорт','import')}</div><input id="file" type="file" accept="application/json,.json" hidden><details class="era-fold" data-ui-detail="restart"><summary>Начать заново</summary><p class="danger">Текущий герой будет удалён. Сначала экспортируй сохранение.</p>${btn('Новая игра','reset',!!s.fight)}</details></div>`,
- display:()=>`<section class="panel ui3-display-panel" id="ui21Display"><h2>Графика и эффекты</h2>${gameThemeView()}<label class="world-setting">Эффекты фона<select id="world-quality"><option value="auto">Автоматические</option><option value="high">Высокие</option><option value="medium">Средние</option><option value="low">Низкие</option><option value="off">Выключены</option></select></label><div class="ui3-display-toggles">${btn('Боевые эффекты: '+(vfxEnabled?'ВКЛ':'ВЫКЛ'),'vfxToggle',false,'full')}${btn('Эффекты коллекций: '+(collectionFxEnabled?'ВКЛ':'ВЫКЛ'),'collectionFxToggle',false,'full')}</div></section>`,
- about:()=>`<section class="panel"><h2>${esc(document.title)}</h2><p>Новая эра · одиночная офлайн-RPG</p><p>Чат, арена и торговля с виртуальными игроками работают на устройстве. Покупок за реальные деньги нет.</p><p><small>Звук по умолчанию выключен. Иконки: Font Awesome Free 5 (CC BY 4.0), адаптированы; дополнительные векторные символы и звуки — оригинальные. <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener">Лицензия</a>.</small></p></section>`};
- if(pages[page])return '<div class="era-tools">'+btn('‹ Ещё','era:more:home')+btn('Справка','infoOpen:guide')+'</div>'+pages[page]();
- return ui21SettingsWorld()+`<section class="panel era-menu"><h2>Игра и настройки</h2><div class="era-menu-grid">
- ${[['Автоохота','era:more:farm'],['Сохранения','era:more:save'],['Добыча','era:more:history'],['Статистика боя','infoOpen:meter'],['Графика','era:more:display'],['Журнал','infoOpen:eventlog'],['Справка','infoOpen:guide'],['Об игре','era:more:about']].map(([n,k])=>btn(eraMenuArt(k)+n,k)).join('')}</div>
- <div class="era-audio">${btn('Звук: '+(soundOn?'ВКЛ':'ВЫКЛ'),'soundToggle')}<label class="world-setting">Громкость<input id="battle-volume" type="range" min="0" max="100" step="1" value="${soundVolume}"></label></div></section>`;
+ const pages={farm:farmView,history:historyView,save:()=>`<div class="panel jump-target ui3-save-panel" id="savePanel"><h2>${LosI18n.t('save.heading')}${infoHelpButton("save")}</h2><p>${LosI18n.t('save.summary',{wins:s.kills,bosses:s.bosses.length,total:Object.keys(G.bossCards).length})}</p><p><small>${LosI18n.t('save.info')}</small></p><div class="grid" style="margin-top:10px">${btn(LosI18n.t('save.export'),'export')}${btn(LosI18n.t('save.import'),'import')}</div><input id="file" type="file" accept="application/json,.json" hidden><details class="era-fold" data-ui-detail="restart"><summary>${LosI18n.t('save.restart')}</summary><p class="danger">${LosI18n.t('save.deleteWarning')}</p>${btn(LosI18n.t('save.newGame'),'reset',!!s.fight)}</details></div>`,
+ display:()=>`<section class="panel ui3-display-panel" id="ui21Display"><h2>${LosI18n.t('settings.effects')}</h2>${gameThemeView()}<label class="world-setting">${LosI18n.t('settings.background')}<select id="world-quality"><option value="auto">${LosI18n.t('settings.auto')}</option><option value="high">${LosI18n.t('settings.high')}</option><option value="medium">${LosI18n.t('settings.medium')}</option><option value="low">${LosI18n.t('settings.low')}</option><option value="off">${LosI18n.t('settings.off')}</option></select></label><div class="ui3-display-toggles">${btn(LosI18n.t('settings.battleFx',{state:LosI18n.t(vfxEnabled?'common.on':'common.off')}),'vfxToggle',false,'full')}${btn(LosI18n.t('settings.collectionFx',{state:LosI18n.t(collectionFxEnabled?'common.on':'common.off')}),'collectionFxToggle',false,'full')}</div></section>`,
+ about:()=>`<section class="panel"><h2>${esc(document.title)}</h2><p>${LosI18n.t('about.solo')}</p><p>${LosI18n.t('about.simulated')}</p><p><small>${LosI18n.t('about.credits')} <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener">${LosI18n.t('about.license')}</a>.</small></p></section>`};
+ if(pages[page])return '<div class="era-tools">'+btn(LosI18n.t('settings.back'),'era:more:home')+btn(LosI18n.t('common.help'),'infoOpen:guide')+'</div>'+pages[page]();
+ return ui21SettingsWorld()+`<section class="panel era-menu"><h2>${LosI18n.t('settings.heading')}</h2>${LosI18n.control()}<div class="era-menu-grid">
+ ${[[LosI18n.t('settings.farm'),'era:more:farm'],[LosI18n.t('settings.save'),'era:more:save'],[LosI18n.t('settings.history'),'era:more:history'],[LosI18n.t('settings.meter'),'infoOpen:meter'],[LosI18n.t('settings.display'),'era:more:display'],[LosI18n.t('settings.log'),'infoOpen:eventlog'],[LosI18n.t('common.help'),'infoOpen:guide'],[LosI18n.t('settings.about'),'era:more:about']].map(([n,k])=>btn(eraMenuArt(k)+n,k)).join('')}</div>
+ <div class="era-audio">${btn(LosI18n.t('settings.sound',{state:LosI18n.t(soundOn?'common.on':'common.off')}),'soundToggle')}<label class="world-setting">${LosI18n.t('settings.volume')}<input id="battle-volume" type="range" min="0" max="100" step="1" value="${soundVolume}"></label></div></section>`;
 }
 const UI12_NAV_ART=Object.freeze({"hunt":"warrior","pets":"summoner","skills":"mage"});
 function ui12NavIcon(id,fallback){if(id==='inventory'||id==='settings')return pngArt('assets/ui12/nav-'+id+'.webp',art(id==='inventory'?'backpack':'gear','#c8ad7b','mini'),'mini');return Object.hasOwn(UI12_NAV_ART,id)?classArt(UI12_NAV_ART[id],'mini'):fallback;}
@@ -9466,13 +10042,8 @@ window.addEventListener('scroll',vfxPosition,{passive:true});window.addEventList
 function pendingLootView(){const p=s.pendingLoot;if(!p)return s.echo.reserve?'<section class="panel loot-panel" role="status"><b>Добыча эпохи ждёт в резерве</b>'+btn('Открыть сумку','echoMode:relic')+'</section>':'';const g=G.gearFor(p.model),q=G.rarityOf(p.item,g);return `<section class="panel loot-panel" role="status"><h3>Ценная добыча в резерве</h3><div class="row">${gearArt(p.model,q)}<b style="color:${G.rarityColors[q]}">${esc(g.name)} · ${G.rarityNames[q]}</b></div>${lootProfile(g)}${lootLines(p.item,g,p.item.lines||[])}<small>Предмет сохранён. Освободи ячейку, чтобы забрать его. Новые бои приостановлены.</small><div class="grid">${btn('Инвентарь','tab:inventory')}${btn('Забрать','claimPending',!!s.fight||s.owned.length>=G.ITEM_LIMIT)}</div></section>`;}
 function raceSelectionIcon(k){const icons={shadow:['moon','#b7a1db'],dawn:['sun','#e2c17c'],wild:['leaf','#87b18c']};const [name,color]=icons[k];return pngArt('assets/ui12/race-'+k+'.webp',art(name,color,'portrait'),'portrait');}
 function raceSelectionView(){
- const descriptions={
-  shadow:{short:'Магия и мана',detail:'Мана +10%, сила атаки +4% до округления. Расовые умения наносят магический урон, похищают жизнь и ослабляют врага.'},
-  dawn:{short:'Здоровье и защита',detail:'Максимум HP +10%, физическая защита +1. Расовые умения лечат героя, ослабляют удары и создают усиленный щит.'},
-  wild:{short:'Атаки и питомцы',detail:'Базовый интервал обычных атак 1,125 вместо 1,25 сек. (кроме особых правил профессий), сила питомца +10%. Расовые умения дают яд, лечение и ускорение.'}
- };
  const entries=Object.entries(G.races);
- return '<fieldset class="race-picker"><legend>Происхождение героя</legend><div class="race-grid">'+entries.map(([k,a],i)=>'<label class="race-card" data-race="'+k+'"><input type="radio" name="race" value="'+k+'" '+(i===0?'checked':'')+' aria-describedby="race-detail-'+k+'"><span class="race-card-body"><span class="race-art">'+raceSelectionIcon(k)+'</span><b>'+esc(a.name)+'</b><small>'+esc(descriptions[k].short)+'</small><span class="race-select-mark" aria-hidden="true"></span></span></label>').join('')+'</div>'+entries.map(([k,a])=>'<div class="race-detail" data-race="'+k+'" id="race-detail-'+k+'"><b>'+esc(a.name)+'</b>'+esc(descriptions[k].detail)+'</div>').join('')+'</fieldset>';
+ return '<fieldset class="race-picker"><legend>'+esc(LosI18n.t('entry.race'))+'</legend><div class="race-grid">'+entries.map(([k,a],i)=>'<label class="race-card" data-race="'+k+'"><input type="radio" name="race" value="'+k+'" '+(i===0?'checked':'')+' aria-describedby="race-detail-'+k+'"><span class="race-card-body"><span class="race-art">'+raceSelectionIcon(k)+'</span><b>'+esc(LosI18n.t('race.'+k+'.name'))+'</b><small>'+esc(LosI18n.t('race.'+k+'.short'))+'</small><span class="race-select-mark" aria-hidden="true"></span></span></label>').join('')+'</div>'+entries.map(([k,a])=>'<div class="race-detail" data-race="'+k+'" id="race-detail-'+k+'"><b>'+esc(LosI18n.t('race.'+k+'.name'))+'</b>'+esc(LosI18n.t('race.'+k+'.detail'))+'</div>').join('')+'</fieldset>';
 }
 
 /* Read-only visual clock; no G.tick, save, RNG, action dispatch or full render. */
@@ -9527,8 +10098,17 @@ function smoothSync(now=performance.now()){
 }
 vfxMotion.addEventListener('change',()=>smoothSync());
 
-function render(){diagnostics?.paint();const section=!s?'entry':tab==='hunt'?(s.fight||s.run?'combat':worldPage):tab==='shop'?shopPage:tab;if(document.body.dataset.ui21Section!==section)document.body.dataset.ui21Section=section;document.body.classList.toggle('collection-fx-off',!collectionFxEnabled);if(battleOptions&&battleOptions!==s?.fight)battleOptions=null;document.body.classList.toggle('battle-stable',!!s&&!!s.fight&&tab==='hunt');document.body.classList.toggle('trade-compact',!!s&&tab==='shop'&&['shop','market','warehouse'].includes(shopPage)&&!s.fight&&!s.run&&storeOk);document.body.classList.toggle('inv-tab',!!s&&tab==='inventory');document.body.classList.toggle('inv-dialog-open',!!s&&tab==='inventory'&&inventoryPage==='gear'&&!!invSelected&&!!s.items[invSelected]);const delta=collectBattleVfx();runtime.observe(s,delta);document.body.classList.toggle('art-entry',!s);if(!s){idlePaint=null;smoothStop();infoStack=[];infoInert();nav.hidden=true;nav.style.display='none';app.innerHTML=`<div class="panel hero race-entry"><img class="menu-emblem" src="assets/r11art/menu-logo.webp" width="384" height="384" alt=""><h1>Наследие призывателей</h1><p>Выбери происхождение. Профессия откроется позже.</p><form id="create"><input maxlength="20" name="name" aria-label="Имя героя" placeholder="Имя героя" autocomplete="off">${raceSelectionView()}<button class="primary full" style="margin-top:12px">Начать путешествие</button></form><p><small>${document.title.split(" — ").at(-1)} · Новая эра</small></p></div>`+initialMigrationView();window.WorldFX?.sync();return;}if(nav.hidden)nav.hidden=false;if(nav.style.display!=='flex')nav.style.display='flex';paintScreen((s.fight&&tab==='hunt'?'':header())+(!(s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+ ((s.fight||s.run)&&tab!=='hunt'?`<div class="panel row battle-resume"><small>${battlePaused()?'Бой на паузе':s.fight?'Бой продолжается':'Забег в процессе'}</small>${btn('К бою','tab:hunt')}</div>`:'')+({hunt,inventory,pets,skills,shop,settings}[tab]())+((s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+(message?`<p class="toast">${esc(message)}</p>`:'')+infoSheet());const alertKey=s.fight||s.run?'':eraNavAlerts();
-if(nav.dataset.current!==tab||nav.dataset.alerts!==alertKey||!nav.firstChild){nav.dataset.current=tab;nav.dataset.alerts=alertKey;updateMarkup(nav,tabs.map(([id,i,n])=>btn('<b>'+ui12NavIcon(id,i)+'</b>'+n,'tab:'+id,false,(tab===id?'selected ':'')+(alertKey.includes(id)?'era-ready':''))).join(''));}const combat=app.querySelector('.echo-combat');if(combat){const available=Math.max(0,Math.floor(nav.getBoundingClientRect().top-combat.getBoundingClientRect().top-window.scrollY-53));const value=available+'px';if(app.style.getPropertyValue('--echo-battle-min')!==value)app.style.setProperty('--echo-battle-min',value);}infoInert();paintBattleVfx(delta);smoothSync();arenaReplayPaint();arenaReplaySync();window.WorldFX?.sync();}
+function render(){diagnostics?.paint();const section=!s?'entry':tab==='hunt'?(s.fight||s.run?'combat':worldPage):tab==='shop'?shopPage:tab;if(document.body.dataset.ui21Section!==section)document.body.dataset.ui21Section=section;document.body.classList.toggle('collection-fx-off',!collectionFxEnabled);if(battleOptions&&battleOptions!==s?.fight)battleOptions=null;document.body.classList.toggle('battle-stable',!!s&&!!s.fight&&tab==='hunt');document.body.classList.toggle('trade-compact',!!s&&tab==='shop'&&['shop','market','warehouse'].includes(shopPage)&&!s.fight&&!s.run&&storeOk);document.body.classList.toggle('inv-tab',!!s&&tab==='inventory');document.body.classList.toggle('inv-dialog-open',!!s&&tab==='inventory'&&inventoryPage==='gear'&&!!invSelected&&!!s.items[invSelected]);const delta=collectBattleVfx();runtime.observe(s,delta);document.body.classList.toggle('art-entry',!s);if(!s){idlePaint=null;smoothStop();infoStack=[];infoInert();nav.hidden=true;nav.style.display='none';app.innerHTML=`<div class="panel hero race-entry"><img class="menu-emblem" src="assets/r11art/menu-logo.webp" width="384" height="384" alt=""><h1>${LosI18n.t('app.title')}</h1><p>${LosI18n.t('entry.subtitle')}</p>${LosI18n.control()}<form id="create"><input maxlength="20" name="name" aria-label="${LosI18n.t('entry.name')}" placeholder="${LosI18n.t('entry.name')}" autocomplete="off">${raceSelectionView()}<button class="primary full" style="margin-top:12px">${LosI18n.t('entry.begin')}</button></form><p><small>${document.title.split(" — ").at(-1)} · ${LosI18n.t('app.era')}</small></p></div>`+initialMigrationView();window.WorldFX?.sync();return;}if(nav.hidden)nav.hidden=false;if(nav.style.display!=='flex')nav.style.display='flex';paintScreen((s.fight&&tab==='hunt'?'':header())+(!(s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+ ((s.fight||s.run)&&tab!=='hunt'?`<div class="panel row battle-resume"><small>${battlePaused()?LosI18n.t('battle.paused'):s.fight?LosI18n.t('battle.running'):LosI18n.t('battle.run')}</small>${btn(LosI18n.t('battle.return'),'tab:hunt')}</div>`:'')+({hunt,inventory,pets,skills,shop,settings}[tab]())+((s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+(message?`<p class="toast">${esc(message)}</p>`:'')+infoSheet());const alertKey=s.fight||s.run?'':eraNavAlerts();
+if(nav.dataset.locale!==LosI18n.language||nav.dataset.current!==tab||nav.dataset.alerts!==alertKey||!nav.firstChild){nav.dataset.locale=LosI18n.language;nav.dataset.current=tab;nav.dataset.alerts=alertKey;updateMarkup(nav,tabs.map(([id,i])=>btn('<b>'+ui12NavIcon(id,i)+'</b>'+esc(LosI18n.t('nav.'+id)),'tab:'+id,false,(tab===id?'selected ':'')+(alertKey.includes(id)?'era-ready':''))).join(''));}const combat=app.querySelector('.echo-combat');if(combat){const available=Math.max(0,Math.floor(nav.getBoundingClientRect().top-combat.getBoundingClientRect().top-window.scrollY-53));const value=available+'px';if(app.style.getPropertyValue('--echo-battle-min')!==value)app.style.setProperty('--echo-battle-min',value);}infoInert();paintBattleVfx(delta);smoothSync();arenaReplayPaint();arenaReplaySync();window.WorldFX?.sync();}
+/* Locale change is presentation-only; preserve the unfinished hero form. */
+LosI18n.subscribe(()=>{
+ const form=app.querySelector('#create');
+ const name=form?.elements.name?.value,race=form?.querySelector('input[name="race"]:checked')?.value;
+ render();
+ const next=app.querySelector('#create');
+ if(next&&name!==undefined){next.elements.name.value=name;for(const option of next.querySelectorAll('input[name="race"]'))option.checked=option.value===race;}
+});
+
 function marketAtomic(change,success){const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно. Обнови страницу.');if(!change()){message='Покупка или продажа недоступна.';return false;}if(!save())throw Error('Не удалось сохранить сделку. Изменения отменены.');message=success;return true;}catch(error){s=JSON.parse(before);message=error.message;return false;}}
 function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(k==='lootForge'){lootAct(rest);return;}if(k==='invOpen'||k==='invClose')lootForgeState=null;if(k==='era'){eraAction(...rest);return;}
 if(k==='pulsePage'&&infoStack.at(-1)==='meter'){
@@ -9586,7 +10166,7 @@ case 'petcast':G.petCast(s);break;case 'petmode':s.petMode=s.petMode==='auto'?'m
 // iOS can ignore viewport maximum-scale; suppress multi-touch zoom only in the game.
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
-document.addEventListener('keydown',e=>{if(!document.body.classList.contains('inv-dialog-open'))return;if(e.key==='Escape'){e.preventDefault();act('invClose');}else if(e.key==='Tab'){const q=[...document.querySelectorAll('.inv-sheet button:not(:disabled), .inv-sheet select:not(:disabled)')];if(q.length&&(e.shiftKey&&document.activeElement===q[0]||!e.shiftKey&&document.activeElement===q.at(-1))){e.preventDefault();(e.shiftKey?q.at(-1):q[0]).focus();}}});document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!s&&b?.dataset.act==='recoverVerified'){recoverVerified();return;}if(b&&!b.disabled&&b.dataset.act==='migrateLegacy'&&!s){const raw=legacyRaw();if(raw&&confirm('Создать отдельную копию старого профиля? Старая версия останется без изменений.'))applyMigration(raw,false,true);render();return;}if(b&&!b.disabled&&b.dataset.act==='importInitial'&&!s){picking=true;document.querySelector('#file').click();return;}if(b&&!b.disabled&&s){if(b.dataset.act==='soundToggle'){toggleSound();return;}if(b.dataset.act==='vfxToggle'){toggleVfx();return;}if(b.dataset.act==='collectionFxToggle'){toggleCollectionFx();return;}const combat=!!s.fight;act(b.dataset.act);if(!combat&&!s?.fight)sound('click')}});document.addEventListener('submit',e=>{if(e.target.id==='worldChatForm'){e.preventDefault();if(!s||infoStack.at(-1)!=='worldchat')return;const input=e.target.elements.chatMessage;const next=G.WorldChat.send(s.worldChat,s.livingWorld,Date.now(),input.value,s);if(!next){message='Введите сообщение или подождите 15 секунд.';render();return;}if(worldChatChange(next))input.value='';render();return;}if(e.target.id==='create'){e.preventDefault();try{if(localStorage.getItem(KEY)!==null){message='Найдено существующее сохранение. Импортируй копию, не перезаписывай его.';render();return;}}catch{message='Хранилище недоступно.';render();return;}const data=new FormData(e.target);s=G.fresh(data.get('name'),data.get('race'));tab='hunt';worldPage='field';save();render()}});document.addEventListener('cancel',e=>{if(e.target.id==='file')picking=false});document.addEventListener('change',async e=>{if(s&&e.target.matches('select[data-rift]')){act((e.target.dataset.rift==='filter'?'riftFilter:':'riftSort:')+e.target.value);return;}if(s&&e.target.matches('select[data-inv]')){act((e.target.dataset.inv==='slot'?'invSlot:':'invSort:')+e.target.value);return;}if(e.target.id==='file'&&e.target.files[0]){picking=false;const raw=await e.target.files[0].text(),q=MIG.decode(G,raw);if(!q.ok)message=migrationMessage(q);else if(confirm('Импортировать профиль? Сохранения прежних версий остаются на устройстве. Если новый профиль уже есть, будет сохранена его резервная копия.'))applyMigration(raw,true);else message='Импорт отменён.';render()}});let last=performance.now(),saveElapsed=0,carry=0;setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;if(s&&!document.hidden){if(battlePaused()||!storeOk&&(rift.active(s)||s.fight?.dom)){carry=0;}else{carry+=dt;while(carry>=.25){const before=s.kills,was=!!s.fight;
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('inv-dialog-open'))return;if(e.key==='Escape'){e.preventDefault();act('invClose');}else if(e.key==='Tab'){const q=[...document.querySelectorAll('.inv-sheet button:not(:disabled), .inv-sheet select:not(:disabled)')];if(q.length&&(e.shiftKey&&document.activeElement===q[0]||!e.shiftKey&&document.activeElement===q.at(-1))){e.preventDefault();(e.shiftKey?q.at(-1):q[0]).focus();}}});document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!s&&b?.dataset.act==='recoverVerified'){recoverVerified();return;}if(b&&!b.disabled&&b.dataset.act==='migrateLegacy'&&!s){const raw=legacyRaw();if(raw&&confirm(LosI18n.t('migration.confirmCopy')))applyMigration(raw,false,true);render();return;}if(b&&!b.disabled&&b.dataset.act==='importInitial'&&!s){picking=true;document.querySelector('#file').click();return;}if(b&&!b.disabled&&s){if(b.dataset.act==='soundToggle'){toggleSound();return;}if(b.dataset.act==='vfxToggle'){toggleVfx();return;}if(b.dataset.act==='collectionFxToggle'){toggleCollectionFx();return;}const combat=!!s.fight;act(b.dataset.act);if(!combat&&!s?.fight)sound('click')}});document.addEventListener('submit',e=>{if(e.target.id==='worldChatForm'){e.preventDefault();if(!s||infoStack.at(-1)!=='worldchat')return;const input=e.target.elements.chatMessage;const next=G.WorldChat.send(s.worldChat,s.livingWorld,Date.now(),input.value,s);if(!next){message='Введите сообщение или подождите 15 секунд.';render();return;}if(worldChatChange(next))input.value='';render();return;}if(e.target.id==='create'){e.preventDefault();try{if(localStorage.getItem(KEY)!==null){message=LosI18n.t('entry.existing');render();return;}}catch{message=LosI18n.t('entry.storage');render();return;}const data=new FormData(e.target);s=G.fresh(data.get('name'),data.get('race'));tab='hunt';worldPage='field';save();render()}});document.addEventListener('cancel',e=>{if(e.target.id==='file')picking=false});document.addEventListener('change',async e=>{if(s&&e.target.matches('select[data-rift]')){act((e.target.dataset.rift==='filter'?'riftFilter:':'riftSort:')+e.target.value);return;}if(s&&e.target.matches('select[data-inv]')){act((e.target.dataset.inv==='slot'?'invSlot:':'invSort:')+e.target.value);return;}if(e.target.id==='file'&&e.target.files[0]){picking=false;const raw=await e.target.files[0].text(),q=MIG.decode(G,raw);if(!q.ok)message=migrationMessage(q);else if(confirm(LosI18n.t('migration.confirmImport')))applyMigration(raw,true);else message=LosI18n.t('migration.cancel');render()}});let last=performance.now(),saveElapsed=0,carry=0;setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;if(s&&!document.hidden){if(battlePaused()||!storeOk&&(rift.active(s)||s.fight?.dom)){carry=0;}else{carry+=dt;while(carry>=.25){const before=s.kills,was=!!s.fight;
 const run=s.run,room=run?.room,prior=rift.active(s),priorDom=!!s.fight?.dom;
 G.tick(s,Math.random,.25);
 if(((prior||rift.active(s))&&(run!==s.run||room!==s.run?.room||was!==!!s.fight)||priorDom&&!s.fight)&&!save()){

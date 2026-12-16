@@ -1,0 +1,76 @@
+name: V1.0 release candidate
+on:
+  push:
+    branches: [release/v1.0]
+    paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-v1-${{ github.ref }}-${{ startsWith(github.event.head_commit.message, '[FULL]') && github.run_id || 'intermediate' }}
+  cancel-in-progress: ${{ !startsWith(github.event.head_commit.message, '[FULL]') }}
+env:
+  QA_FROM: b772fd2df71d142252b7cde5baf3bfa406844943
+jobs:
+  fast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: node qa/release-i18n.cjs
+      - run: npm run qa:fast
+      - run: node tools/package.mjs
+      - run: mkdir -p qa-output/release-i18n && node tools/i18n-audit.mjs > qa-output/release-i18n/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-i18n-fast
+          path: |
+            qa-output/v028/
+            qa-output/release-i18n/
+          retention-days: 30
+  locale-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-
+      - name: Prepare cached browser
+        run: |
+          engine=${{ matrix.engine }}
+          if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
+          fi
+      - run: node qa/release-i18n-browser.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-i18n-${{ matrix.engine }}
+          path: qa-output/release-i18n/${{ matrix.engine }}/
+          retention-days: 30

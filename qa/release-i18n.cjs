@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const {KEY,dictionaries,languages,normalize,placeholders,create}=require('../i18n.js');
+const keys=Object.keys(dictionaries.ru).sort();assert.deepEqual(keys,Object.keys(dictionaries.en).sort());
+for(const key of keys){
+ for(const lang of languages)assert(dictionaries[lang][key].trim(),key+' '+lang);
+ assert.deepEqual(placeholders(dictionaries.ru[key]),placeholders(dictionaries.en[key]),key);
+ assert(!/[\u0400-\u04ff]/u.test(dictionaries.en[key]),'Cyrillic in EN '+key);
+}
+for(const race of ['shadow','dawn','wild'])for(const field of ['name','short','detail'])assert(keys.includes('race.'+race+'.'+field));
+for(const id of ['hunt','inventory','pets','skills','shop','settings'])assert(keys.includes('nav.'+id));
+for(const id of ['legacy','abyss','crimson','emerald','frost','obsidian','phoenix'])assert(keys.includes('theme.'+id));
+for(const reason of ['invalid','active','unwrapped','exists','sourceChanged','clock','storage','failed'])assert(keys.includes('migration.'+reason));
+const saveKey='legacy-summoners-v014',data=new Map([[saveKey,'unchanged save']]),writes=[];
+const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{writes.push(k);data.set(k,v)}};
+const a=create({storage,systemLanguage:'en-US'});assert.equal(a.language,'en');assert.equal(a.t('app.title'),'Legacy of Summoners');
+assert.equal(a.t('pwa.ready',{count:1339,total:1339}),'Offline cache ready: 1339/1339 files. You can play without internet.');
+assert.throws(()=>a.t('pwa.ready',{count:1}),/Missing locale parameter/);
+assert.throws(()=>a.t('unknown'),/Missing locale key/);
+assert.equal(a.formatNumber(1234.5),'1,234.5');assert.equal(a.pluralCategory(2),'other');
+let notice=0;const unsub=a.subscribe(()=>notice++);a.setLanguage('ru-RU');assert.equal(a.language,'ru');assert.equal(a.t('app.title'),'Наследие призывателей');
+assert.equal(notice,1);a.setLanguage('ru');assert.equal(notice,1);a.setLanguage('bad');assert.equal(a.language,'ru');unsub();
+assert.equal(a.pluralCategory(2),'few');assert.equal(data.get(saveKey),'unchanged save');assert(writes.every(k=>k===KEY));
+assert.equal(create({storage,systemLanguage:'en'}).language,'ru');assert.equal(a.applyPlatformLanguage('en'),'ru');
+const b=create({systemLanguage:'fr',platformLanguage:'en-GB'});assert.equal(b.language,'en');assert.equal(b.applyPlatformLanguage('ru'),'ru');
+assert.equal(create({systemLanguage:'fr'}).language,'ru');assert.equal(normalize('EN_us'),'en');
+const unavailable=create({storage:{getItem(){throw Error('denied')},setItem(){throw Error('quota')}},systemLanguage:'en'});assert.equal(unavailable.setLanguage('ru'),'ru');
+const html=fs.readFileSync('summoners-v010c-demo.html','utf8'),kernel=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'939d2607d7463d0316362102b4f27fe4e4f59b4ed7c8da99dd830216f5bc039a','R1.1 must not change the V0.36 RC2 rules');
+const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
+assert(rows.some(x=>x.path==='i18n.js'),'Offline dictionary not cached');
+console.log(JSON.stringify({stage:'RELEASE.1.1',keys:keys.length,localeStorage:'isolated',kernel:'unchanged',languages,complete:false}));

@@ -1,22 +1,22 @@
 
 
-const migrationReasons={invalid:'Файл несовместим или повреждён.',active:'Сначала открой прежнюю версию, получи офлайн-награды и заверши бой или подземелье.',unwrapped:'Для новых улучшений нужен файл экспорта новой версии.',exists:'Новый профиль уже существует. Используй явный импорт через настройки.',sourceChanged:'Старое сохранение изменилось. Повтори выбор.',clock:'Проверь время устройства.',storage:'Не удалось записать сохранение. Прежний профиль оставлен без изменений.'};
-function migrationMessage(q){return migrationReasons[q.reason]||'Импорт не выполнен.';}
+const migrationReasons=new Set(['invalid','active','unwrapped','exists','sourceChanged','clock','storage']);
+function migrationMessage(q){return LosI18n.t('migration.'+(migrationReasons.has(q.reason)?q.reason:'failed'));}
 function legacyRaw(){try{
   const recent=localStorage.getItem(MIG.OLD),original=localStorage.getItem(MIG.ORIGINAL);
   return recent===null?original:JSON.stringify({format:'summoners-v0131-save',payload:JSON.parse(recent)});
 }catch{return null;}}
 function initialMigrationView(){const raw=legacyRaw(),q=raw===null?null:MIG.decode(G,raw);let damaged=false;try{damaged=localStorage.getItem(KEY)!==null&&!s;}catch{damaged=true;}
- return '<section class="panel"><h3>Перенос сохранения</h3>'+(!s&&journal.candidate()?btn('Восстановить проверенную копию','recoverVerified',false,'full'):'')+(damaged?'<p class="danger">Новый профиль не удалось прочитать. Не создавай героя поверх него; импортируй резервную копию.</p>':'')+(q?.ok?'<small>'+esc(q.state.name)+' · ур. '+q.state.lv+' · прежний профиль найден. Будет создана копия.</small>'+btn('Перенести профиль V0.13 / V0.13.1','migrateLegacy',damaged,'primary full'):q?'<small>'+esc(migrationMessage(q))+'</small>':'<small>Можно импортировать ранее экспортированный файл.</small>')+btn('Импорт из файла','importInitial',false,'full')+'<input id="file" type="file" accept="application/json,.json" hidden>'+(message?'<p class="danger">'+esc(message)+'</p>':'')+'</section>';}
+ return '<section class="panel"><h3>'+esc(LosI18n.t('migration.heading'))+'</h3>'+(!s&&journal.candidate()?btn(LosI18n.t('migration.recover'),'recoverVerified',false,'full'):'')+(damaged?'<p class="danger">'+esc(LosI18n.t('migration.damaged'))+'</p>':'')+(q?.ok?'<small>'+esc(LosI18n.t('migration.detected',{name:q.state.name,level:q.state.lv}))+'</small>'+btn(LosI18n.t('migration.transfer'),'migrateLegacy',damaged,'primary full'):q?'<small>'+esc(migrationMessage(q))+'</small>':'<small>'+esc(LosI18n.t('migration.noFile'))+'</small>')+btn(LosI18n.t('migration.importFile'),'importInitial',false,'full')+'<input id="file" type="file" accept="application/json,.json" hidden>'+(message?'<p class="danger">'+esc(message)+'</p>':'')+'</section>';}
 function recoverVerified(){
   try{
     const before=localStorage.getItem(KEY);
-    if(journal.read(before)||!confirm('Восстановить проверенную копию? Время после неё не будет засчитано повторно.'))return;
+    if(journal.read(before)||!confirm(LosI18n.t('migration.confirmRecover')))return;
     if(!journal.recover(before,Date.now()))throw Error('recovery');
     restoreOffline();render();
-  }catch{message='Нет доступа к копии. Проверь место или импортируй файл.';render()}
+  }catch{message=LosI18n.t('migration.recoverFail');render()}
 }
-function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy});if(!q.ok){message=migrationMessage(q);return false;}s=q.state;storageBytes=localStorage.getItem(KEY);storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';message='Сохранение перенесено. Исходная версия не изменена.';return true;}
+function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy});if(!q.ok){message=migrationMessage(q);return false;}s=q.state;storageBytes=localStorage.getItem(KEY);storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';message=LosI18n.t('migration.success');return true;}
 
 restoreOffline();
 
