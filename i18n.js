@@ -1502,6 +1502,1994 @@
   "enemy.deepElite.name": [
     "Бездна {floor} · Элита · {name}",
     "Abyss {floor} · Elite · {name}"
+  ],
+  "gear.twig.name": [
+    "Посох ученика",
+    "Apprentice's Staff"
+  ],
+  "gear.staff.name": [
+    "Посох сумерек",
+    "Twilight Staff"
+  ],
+  "gear.staff2.name": [
+    "Рунный жезл",
+    "Rune Wand"
+  ],
+  "gear.robe.name": [
+    "Походная мантия",
+    "Traveling Robe"
+  ],
+  "gear.robe2.name": [
+    "Мантия хранителя",
+    "Keeper's Robe"
+  ],
+  "gear.hood.name": [
+    "Капюшон странника",
+    "Wanderer's Hood"
+  ],
+  "gear.boots.name": [
+    "Сапоги следопыта",
+    "Ranger's Boots"
+  ],
+  "gear.ring.name": [
+    "Кольцо искры",
+    "Spark Ring"
+  ],
+  "gear.belt.name": [
+    "Пояс охотника",
+    "Hunter's Belt"
+  ],
+  "gear.helm2.name": [
+    "Шлем хранителя",
+    "Keeper's Helm"
+  ],
+  "gear.boots2.name": [
+    "Сапоги пепла",
+    "Ash Boots"
+  ],
+  "gear.ring2.name": [
+    "Кольцо сумерек",
+    "Twilight Ring"
+  ],
+  "gear.belt2.name": [
+    "Пояс древних",
+    "Belt of the Ancients"
+  ],
+  "gear.blade.name": [
+    "Клинок охотника",
+    "Hunter's Blade"
+  ],
+  "gear.blade2.name": [
+    "Клинок руин",
+    "Blade of Ruins"
+  ],
+  "gear.relic.name": [
+    "Жезл пепельного дракона",
+    "Ash Dragon Wand"
+  ],
+  "gear.silver_staff.name": [
+    "Серебряный жезл",
+    "Silver Wand"
+  ],
+  "gear.silver_blade.name": [
+    "Серебряный клинок",
+    "Silver Blade"
+  ],
+  "gear.silver_armor.name": [
+    "Серебряный доспех",
+    "Silver Armor"
+  ],
+  "gear.silver_head.name": [
+    "Серебряный шлем",
+    "Silver Helm"
+  ],
+  "gear.silver_feet.name": [
+    "Серебряный сапоги",
+    "Silver Boots"
+  ],
+  "gear.silver_ring.name": [
+    "Серебряный перстень",
+    "Silver Signet"
+  ],
+  "gear.silver_belt.name": [
+    "Серебряный пояс",
+    "Silver Belt"
+  ],
+  "gear.rune_staff.name": [
+    "Рунный жезл",
+    "Rune Wand"
+  ],
+  "gear.rune_blade.name": [
+    "Рунный клинок",
+    "Rune Blade"
+  ],
+  "gear.rune_armor.name": [
+    "Рунный доспех",
+    "Rune Armor"
+  ],
+  "gear.rune_head.name": [
+    "Рунный шлем",
+    "Rune Helm"
+  ],
+  "gear.rune_feet.name": [
+    "Рунный сапоги",
+    "Rune Boots"
+  ],
+  "gear.rune_ring.name": [
+    "Рунный перстень",
+    "Rune Signet"
+  ],
+  "gear.rune_belt.name": [
+    "Рунный пояс",
+    "Rune Belt"
+  ],
+  "gear.frost_staff.name": [
+    "Северный жезл",
+    "Northern Wand"
+  ],
+  "gear.frost_blade.name": [
+    "Северный клинок",
+    "Northern Blade"
+  ],
+  "gear.frost_armor.name": [
+    "Северный доспех",
+    "Northern Armor"
+  ],
+  "gear.frost_head.name": [
+    "Северный шлем",
+    "Northern Helm"
+  ],
+  "gear.frost_feet.name": [
+    "Северный сапоги",
+    "Northern Boots"
+  ],
+  "gear.frost_ring.name": [
+    "Северный перстень",
+    "Northern Signet"
+  ],
+  "gear.frost_belt.name": [
+    "Северный пояс",
+    "Northern Belt"
+  ],
+  "gear.ember_staff.name": [
+    "Огненный жезл",
+    "Flame Wand"
+  ],
+  "gear.ember_blade.name": [
+    "Огненный клинок",
+    "Flame Blade"
+  ],
+  "gear.ember_armor.name": [
+    "Огненный доспех",
+    "Flame Armor"
+  ],
+  "gear.ember_head.name": [
+    "Огненный шлем",
+    "Flame Helm"
+  ],
+  "gear.ember_feet.name": [
+    "Огненный сапоги",
+    "Flame Boots"
+  ],
+  "gear.ember_ring.name": [
+    "Огненный перстень",
+    "Flame Signet"
+  ],
+  "gear.ember_belt.name": [
+    "Огненный пояс",
+    "Flame Belt"
+  ],
+  "gear.obsidian_staff.name": [
+    "Обсидиановый жезл",
+    "Obsidian Wand"
+  ],
+  "gear.obsidian_blade.name": [
+    "Обсидиановый клинок",
+    "Obsidian Blade"
+  ],
+  "gear.obsidian_armor.name": [
+    "Обсидиановый доспех",
+    "Obsidian Armor"
+  ],
+  "gear.obsidian_head.name": [
+    "Обсидиановый шлем",
+    "Obsidian Helm"
+  ],
+  "gear.obsidian_feet.name": [
+    "Обсидиановый сапоги",
+    "Obsidian Boots"
+  ],
+  "gear.obsidian_ring.name": [
+    "Обсидиановый перстень",
+    "Obsidian Signet"
+  ],
+  "gear.obsidian_belt.name": [
+    "Обсидиановый пояс",
+    "Obsidian Belt"
+  ],
+  "gear.storm_staff.name": [
+    "Грозовой жезл",
+    "Storm Wand"
+  ],
+  "gear.storm_blade.name": [
+    "Грозовой клинок",
+    "Storm Blade"
+  ],
+  "gear.storm_armor.name": [
+    "Грозовой доспех",
+    "Storm Armor"
+  ],
+  "gear.storm_head.name": [
+    "Грозовой шлем",
+    "Storm Helm"
+  ],
+  "gear.storm_feet.name": [
+    "Грозовой сапоги",
+    "Storm Boots"
+  ],
+  "gear.storm_ring.name": [
+    "Грозовой перстень",
+    "Storm Signet"
+  ],
+  "gear.storm_belt.name": [
+    "Грозовой пояс",
+    "Storm Belt"
+  ],
+  "gear.moon_staff.name": [
+    "Лунный жезл",
+    "Lunar Wand"
+  ],
+  "gear.moon_blade.name": [
+    "Лунный клинок",
+    "Lunar Blade"
+  ],
+  "gear.moon_armor.name": [
+    "Лунный доспех",
+    "Lunar Armor"
+  ],
+  "gear.moon_head.name": [
+    "Лунный шлем",
+    "Lunar Helm"
+  ],
+  "gear.moon_feet.name": [
+    "Лунный сапоги",
+    "Lunar Boots"
+  ],
+  "gear.moon_ring.name": [
+    "Лунный перстень",
+    "Lunar Signet"
+  ],
+  "gear.moon_belt.name": [
+    "Лунный пояс",
+    "Lunar Belt"
+  ],
+  "gear.ancient_staff.name": [
+    "Древний жезл",
+    "Ancient Wand"
+  ],
+  "gear.ancient_blade.name": [
+    "Древний клинок",
+    "Ancient Blade"
+  ],
+  "gear.ancient_armor.name": [
+    "Древний доспех",
+    "Ancient Armor"
+  ],
+  "gear.ancient_head.name": [
+    "Древний шлем",
+    "Ancient Helm"
+  ],
+  "gear.ancient_feet.name": [
+    "Древний сапоги",
+    "Ancient Boots"
+  ],
+  "gear.ancient_ring.name": [
+    "Древний перстень",
+    "Ancient Signet"
+  ],
+  "gear.ancient_belt.name": [
+    "Древний пояс",
+    "Ancient Belt"
+  ],
+  "gear.sun_staff.name": [
+    "Солнечный жезл",
+    "Solar Wand"
+  ],
+  "gear.sun_blade.name": [
+    "Солнечный клинок",
+    "Solar Blade"
+  ],
+  "gear.sun_armor.name": [
+    "Солнечный доспех",
+    "Solar Armor"
+  ],
+  "gear.sun_head.name": [
+    "Солнечный шлем",
+    "Solar Helm"
+  ],
+  "gear.sun_feet.name": [
+    "Солнечный сапоги",
+    "Solar Boots"
+  ],
+  "gear.sun_ring.name": [
+    "Солнечный перстень",
+    "Solar Signet"
+  ],
+  "gear.sun_belt.name": [
+    "Солнечный пояс",
+    "Solar Belt"
+  ],
+  "gear.abyss_staff.name": [
+    "Бездонный жезл",
+    "Abyssal Wand"
+  ],
+  "gear.abyss_blade.name": [
+    "Бездонный клинок",
+    "Abyssal Blade"
+  ],
+  "gear.abyss_armor.name": [
+    "Бездонный доспех",
+    "Abyssal Armor"
+  ],
+  "gear.abyss_head.name": [
+    "Бездонный шлем",
+    "Abyssal Helm"
+  ],
+  "gear.abyss_feet.name": [
+    "Бездонный сапоги",
+    "Abyssal Boots"
+  ],
+  "gear.abyss_ring.name": [
+    "Бездонный перстень",
+    "Abyssal Signet"
+  ],
+  "gear.abyss_belt.name": [
+    "Бездонный пояс",
+    "Abyssal Belt"
+  ],
+  "gear.void_staff.name": [
+    "Пустотный жезл",
+    "Void Wand"
+  ],
+  "gear.void_blade.name": [
+    "Пустотный клинок",
+    "Void Blade"
+  ],
+  "gear.void_armor.name": [
+    "Пустотный доспех",
+    "Void Armor"
+  ],
+  "gear.void_head.name": [
+    "Пустотный шлем",
+    "Void Helm"
+  ],
+  "gear.void_feet.name": [
+    "Пустотный сапоги",
+    "Void Boots"
+  ],
+  "gear.void_ring.name": [
+    "Пустотный перстень",
+    "Void Signet"
+  ],
+  "gear.void_belt.name": [
+    "Пустотный пояс",
+    "Void Belt"
+  ],
+  "gear.celestial_staff.name": [
+    "Небесный жезл",
+    "Celestial Wand"
+  ],
+  "gear.celestial_blade.name": [
+    "Небесный клинок",
+    "Celestial Blade"
+  ],
+  "gear.celestial_armor.name": [
+    "Небесный доспех",
+    "Celestial Armor"
+  ],
+  "gear.celestial_head.name": [
+    "Небесный шлем",
+    "Celestial Helm"
+  ],
+  "gear.celestial_feet.name": [
+    "Небесный сапоги",
+    "Celestial Boots"
+  ],
+  "gear.celestial_ring.name": [
+    "Небесный перстень",
+    "Celestial Signet"
+  ],
+  "gear.celestial_belt.name": [
+    "Небесный пояс",
+    "Celestial Belt"
+  ],
+  "gear.rift_watch_belt.name": [
+    "Пояс последнего дозора",
+    "Belt of the Last Watch"
+  ],
+  "gear.fate_hero_weapon_01.name": [
+    "Клинок последней крови",
+    "Blade of the Last Blood"
+  ],
+  "gear.fate_hero_weapon_02.name": [
+    "Посох тлеющего знамения",
+    "Staff of the Smoldering Omen"
+  ],
+  "gear.fate_hero_weapon_03.name": [
+    "Клинок ледяной клятвы",
+    "Blade of the Frost Oath"
+  ],
+  "gear.fate_hero_weapon_04.name": [
+    "Посох нестабильности",
+    "Staff of Instability"
+  ],
+  "gear.fate_hero_weapon_05.name": [
+    "Клинок глухого яда",
+    "Blade of Silent Venom"
+  ],
+  "gear.fate_hero_weapon_06.name": [
+    "Жезл прерванного часа",
+    "Wand of the Interrupted Hour"
+  ],
+  "gear.fate_hero_weapon_07.name": [
+    "Клинок палача",
+    "Executioner's Blade"
+  ],
+  "gear.fate_hero_weapon_08.name": [
+    "Посох расколотых душ",
+    "Staff of Shattered Souls"
+  ],
+  "gear.fate_hero_weapon_09.name": [
+    "Клинок багрового затмения",
+    "Blade of the Crimson Eclipse"
+  ],
+  "gear.fate_hero_weapon_10.name": [
+    "Жезл небесного разлома",
+    "Wand of the Celestial Rift"
+  ],
+  "gear.fate_hero_weapon_11.name": [
+    "Клинок безымянной войны",
+    "Blade of the Nameless War"
+  ],
+  "gear.fate_hero_weapon_12.name": [
+    "Посох последней звезды",
+    "Staff of the Last Star"
+  ],
+  "gear.fate_hero_armor_01.name": [
+    "Панцирь угасшего стража",
+    "Carapace of the Faded Guardian"
+  ],
+  "gear.fate_hero_armor_02.name": [
+    "Одеяние тихого света",
+    "Vestment of Quiet Light"
+  ],
+  "gear.fate_hero_armor_03.name": [
+    "Доспех стеклянного рыцаря",
+    "Armor of the Glass Knight"
+  ],
+  "gear.fate_hero_armor_04.name": [
+    "Мантия лунной росы",
+    "Robe of Moon Dew"
+  ],
+  "gear.fate_hero_armor_05.name": [
+    "Доспех последнего бастиона",
+    "Armor of the Last Bastion"
+  ],
+  "gear.fate_hero_armor_06.name": [
+    "Одеяние пустых небес",
+    "Vestment of the Empty Skies"
+  ],
+  "gear.fate_hero_armor_07.name": [
+    "Латы непокорённого",
+    "Plate of the Unconquered"
+  ],
+  "gear.fate_hero_armor_08.name": [
+    "Мантия золотой печати",
+    "Robe of the Golden Seal"
+  ],
+  "gear.fate_hero_armor_09.name": [
+    "Панцирь вечного дозора",
+    "Carapace of the Eternal Watch"
+  ],
+  "gear.fate_hero_armor_10.name": [
+    "Одеяние безмолвия",
+    "Vestment of Silence"
+  ],
+  "gear.fate_hero_armor_11.name": [
+    "Латы разбитой короны",
+    "Plate of the Broken Crown"
+  ],
+  "gear.fate_hero_armor_12.name": [
+    "Мантия ночного солнца",
+    "Robe of the Night Sun"
+  ],
+  "gear.fate_hero_head_01.name": [
+    "Венец ранней зари",
+    "Circlet of Early Dawn"
+  ],
+  "gear.fate_hero_head_02.name": [
+    "Капюшон заклинателя искр",
+    "Sparksong Hood"
+  ],
+  "gear.fate_hero_head_03.name": [
+    "Шлем дремлющей грозы",
+    "Helm of the Sleeping Storm"
+  ],
+  "gear.fate_hero_head_04.name": [
+    "Маска охотника на призраков",
+    "Ghost Hunter's Mask"
+  ],
+  "gear.fate_hero_head_05.name": [
+    "Капюшон туманного шёпота",
+    "Hood of the Mist Whisper"
+  ],
+  "gear.fate_hero_head_06.name": [
+    "Венец пламенного пророка",
+    "Circlet of the Flame Prophet"
+  ],
+  "gear.fate_hero_head_07.name": [
+    "Шлем хрустальной стражи",
+    "Helm of the Crystal Guard"
+  ],
+  "gear.fate_hero_head_08.name": [
+    "Маска багрового провидца",
+    "Mask of the Crimson Seer"
+  ],
+  "gear.fate_hero_head_09.name": [
+    "Венец бездны",
+    "Circlet of the Abyss"
+  ],
+  "gear.fate_hero_head_10.name": [
+    "Капюшон седьмой тени",
+    "Hood of the Seventh Shadow"
+  ],
+  "gear.fate_hero_head_11.name": [
+    "Шлем последнего судьи",
+    "Helm of the Last Judge"
+  ],
+  "gear.fate_hero_head_12.name": [
+    "Корона расколотых звёзд",
+    "Crown of Shattered Stars"
+  ],
+  "gear.fate_hero_feet_01.name": [
+    "Сапоги пыльной тропы",
+    "Boots of the Dusty Trail"
+  ],
+  "gear.fate_hero_feet_02.name": [
+    "Поступь морозного ветра",
+    "Steps of the Frost Wind"
+  ],
+  "gear.fate_hero_feet_03.name": [
+    "Сапоги пепельного следа",
+    "Boots of the Ashen Trail"
+  ],
+  "gear.fate_hero_feet_04.name": [
+    "Поступь невидимого охотника",
+    "Steps of the Unseen Hunter"
+  ],
+  "gear.fate_hero_feet_05.name": [
+    "Сапоги стального маршала",
+    "Boots of the Steel Marshal"
+  ],
+  "gear.fate_hero_feet_06.name": [
+    "Поступь кровавой зари",
+    "Steps of the Blood Dawn"
+  ],
+  "gear.fate_hero_feet_07.name": [
+    "Сапоги теневого странника",
+    "Boots of the Shadow Wanderer"
+  ],
+  "gear.fate_hero_feet_08.name": [
+    "Поступь грозовой вершины",
+    "Steps of the Storm Peak"
+  ],
+  "gear.fate_hero_feet_09.name": [
+    "Сапоги лунного скитальца",
+    "Boots of the Lunar Drifter"
+  ],
+  "gear.fate_hero_feet_10.name": [
+    "Поступь сквозь пустоту",
+    "Steps Through the Void"
+  ],
+  "gear.fate_hero_feet_11.name": [
+    "Сапоги заката империй",
+    "Boots of Fallen Empires"
+  ],
+  "gear.fate_hero_feet_12.name": [
+    "Поступь неугасимого",
+    "Steps of the Undying"
+  ],
+  "gear.fate_hero_ring_01.name": [
+    "Перстень искры надежды",
+    "Signet of Hope's Spark"
+  ],
+  "gear.fate_hero_ring_02.name": [
+    "Кольцо тихого грома",
+    "Ring of Quiet Thunder"
+  ],
+  "gear.fate_hero_ring_03.name": [
+    "Перстень голодного духа",
+    "Signet of the Hungry Spirit"
+  ],
+  "gear.fate_hero_ring_04.name": [
+    "Кольцо белого пламени",
+    "Ring of White Flame"
+  ],
+  "gear.fate_hero_ring_05.name": [
+    "Перстень застывших слёз",
+    "Signet of Frozen Tears"
+  ],
+  "gear.fate_hero_ring_06.name": [
+    "Кольцо узника бездны",
+    "Ring of the Abyss Prisoner"
+  ],
+  "gear.fate_hero_ring_07.name": [
+    "Перстень алой охоты",
+    "Signet of the Scarlet Hunt"
+  ],
+  "gear.fate_hero_ring_08.name": [
+    "Кольцо эха",
+    "Echo Ring"
+  ],
+  "gear.fate_hero_ring_09.name": [
+    "Перстень двойной луны",
+    "Signet of the Twin Moons"
+  ],
+  "gear.fate_hero_ring_10.name": [
+    "Кольцо разбитой вечности",
+    "Ring of Shattered Eternity"
+  ],
+  "gear.fate_hero_ring_11.name": [
+    "Перстень судного часа",
+    "Signet of Judgment's Hour"
+  ],
+  "gear.fate_hero_ring_12.name": [
+    "Кольцо последнего созвездия",
+    "Ring of the Last Constellation"
+  ],
+  "gear.fate_hero_belt_01.name": [
+    "Пояс странствующего целителя",
+    "Belt of the Wandering Healer"
+  ],
+  "gear.fate_hero_belt_02.name": [
+    "Ремень стылого камня",
+    "Strap of the Chilled Stone"
+  ],
+  "gear.fate_hero_belt_03.name": [
+    "Пояс искателя теней",
+    "Belt of the Shadow Seeker"
+  ],
+  "gear.fate_hero_belt_04.name": [
+    "Ремень хранителя искры",
+    "Strap of the Spark Keeper"
+  ],
+  "gear.fate_hero_belt_05.name": [
+    "Пояс звериного завета",
+    "Belt of the Beast Covenant"
+  ],
+  "gear.fate_hero_belt_06.name": [
+    "Ремень кровавого обета",
+    "Strap of the Blood Vow"
+  ],
+  "gear.fate_hero_belt_07.name": [
+    "Пояс золотой цитадели",
+    "Belt of the Golden Citadel"
+  ],
+  "gear.fate_hero_belt_08.name": [
+    "Ремень незримого щита",
+    "Strap of the Unseen Shield"
+  ],
+  "gear.fate_hero_belt_09.name": [
+    "Пояс охотника на титанов",
+    "Titan Hunter's Belt"
+  ],
+  "gear.fate_hero_belt_10.name": [
+    "Ремень последней надежды",
+    "Strap of Last Hope"
+  ],
+  "gear.fate_hero_belt_11.name": [
+    "Пояс покорителя разломов",
+    "Belt of the Rift Conqueror"
+  ],
+  "gear.fate_hero_belt_12.name": [
+    "Ремень двух судеб",
+    "Strap of Two Fates"
+  ],
+  "gear.art_a01_weapon_01.name": [
+    "Клинок пилигрима",
+    "Blade of the Pilgrim"
+  ],
+  "gear.art_a01_weapon_02.name": [
+    "Меч дозорного",
+    "Sword of the Watchman"
+  ],
+  "gear.art_a01_weapon_03.name": [
+    "Клинок полуночи",
+    "Blade of Midnight"
+  ],
+  "gear.art_a01_weapon_04.name": [
+    "Сабля пепла",
+    "Saber of Ash"
+  ],
+  "gear.art_a01_weapon_05.name": [
+    "Секира звездопада",
+    "Battleaxe of Starfall"
+  ],
+  "gear.art_a01_weapon_06.name": [
+    "Жезл ордена",
+    "Wand of the Order"
+  ],
+  "gear.art_a01_weapon_07.name": [
+    "Посох заката",
+    "Staff of Sunset"
+  ],
+  "gear.art_a01_weapon_08.name": [
+    "Серп белого пера",
+    "Sickle of the White Feather"
+  ],
+  "gear.art_a02_weapon_01.name": [
+    "Клинок изгнанника",
+    "Blade of the Exile"
+  ],
+  "gear.art_a02_weapon_02.name": [
+    "Меч зимней охоты",
+    "Sword of the Winter Hunt"
+  ],
+  "gear.art_a02_weapon_03.name": [
+    "Клинок ледяной стражи",
+    "Blade of the Frost Guard"
+  ],
+  "gear.art_a02_weapon_04.name": [
+    "Сабля пожара",
+    "Saber of Wildfire"
+  ],
+  "gear.art_a02_weapon_05.name": [
+    "Секира затмения",
+    "Battleaxe of the Eclipse"
+  ],
+  "gear.art_a02_weapon_06.name": [
+    "Жезл капитана",
+    "Wand of the Captain"
+  ],
+  "gear.art_a02_weapon_07.name": [
+    "Посох алой печати",
+    "Staff of the Scarlet Seal"
+  ],
+  "gear.art_a02_weapon_08.name": [
+    "Серп рассвета",
+    "Sickle of Dawn"
+  ],
+  "gear.art_a03_weapon_01.name": [
+    "Клинок чащи",
+    "Blade of the Thicket"
+  ],
+  "gear.art_a03_weapon_02.name": [
+    "Меч вепря",
+    "Sword of the Boar"
+  ],
+  "gear.art_a03_weapon_03.name": [
+    "Клинок грозового перевала",
+    "Blade of Storm Pass"
+  ],
+  "gear.art_a03_weapon_04.name": [
+    "Сабля ворона",
+    "Saber of the Raven"
+  ],
+  "gear.art_a03_weapon_05.name": [
+    "Секира бездонной ночи",
+    "Battleaxe of the Endless Night"
+  ],
+  "gear.art_a03_weapon_06.name": [
+    "Жезл солнечного диска",
+    "Wand of the Sun Disk"
+  ],
+  "gear.art_a03_weapon_07.name": [
+    "Посох кровавой клятвы",
+    "Staff of the Blood Oath"
+  ],
+  "gear.art_a03_weapon_08.name": [
+    "Серп ветерана",
+    "Sickle of the Veteran"
+  ],
+  "gear.art_a04_weapon_01.name": [
+    "Клинок разведчика",
+    "Blade of the Scout"
+  ],
+  "gear.art_a04_weapon_02.name": [
+    "Меч медной крепости",
+    "Sword of the Copper Fortress"
+  ],
+  "gear.art_a04_weapon_03.name": [
+    "Клинок северной звезды",
+    "Blade of the North Star"
+  ],
+  "gear.art_a04_weapon_04.name": [
+    "Сабля седого ветра",
+    "Saber of the Gray Wind"
+  ],
+  "gear.art_a04_weapon_05.name": [
+    "Секира забвения",
+    "Battleaxe of Oblivion"
+  ],
+  "gear.art_a04_weapon_06.name": [
+    "Жезл дальнего бастиона",
+    "Wand of the Far Bastion"
+  ],
+  "gear.art_a04_weapon_07.name": [
+    "Посох раскола",
+    "Staff of the Sundering"
+  ],
+  "gear.art_a04_weapon_08.name": [
+    "Серп серафима",
+    "Sickle of the Seraph"
+  ],
+  "gear.art_a05_weapon_01.name": [
+    "Клинок прилива",
+    "Blade of the Tide"
+  ],
+  "gear.art_a05_weapon_02.name": [
+    "Кинжал зенита",
+    "Dagger of the Zenith"
+  ],
+  "gear.art_a05_weapon_03.name": [
+    "Меч багряной зари",
+    "Sword of Crimson Dawn"
+  ],
+  "gear.art_a05_weapon_04.name": [
+    "Клеймор стужи",
+    "Claymore of the Bitter Cold"
+  ],
+  "gear.art_a05_weapon_05.name": [
+    "Сабля змея",
+    "Saber of the Serpent"
+  ],
+  "gear.art_a05_weapon_06.name": [
+    "Молот чёрной луны",
+    "Hammer of the Black Moon"
+  ],
+  "gear.art_a05_weapon_07.name": [
+    "Жезл каменного стража",
+    "Wand of the Stone Guardian"
+  ],
+  "gear.art_a06_weapon_01.name": [
+    "Клинок мирового древа",
+    "Blade of the World Tree"
+  ],
+  "gear.art_a06_weapon_02.name": [
+    "Меч первого огня",
+    "Sword of the First Flame"
+  ],
+  "gear.art_a06_weapon_03.name": [
+    "Клинок созвездий",
+    "Blade of Constellations"
+  ],
+  "gear.art_a06_weapon_04.name": [
+    "Сабля вечного пламени",
+    "Saber of the Eternal Flame"
+  ],
+  "gear.art_a06_weapon_05.name": [
+    "Секира пустоты",
+    "Battleaxe of the Void"
+  ],
+  "gear.art_a06_weapon_06.name": [
+    "Жезл небесного трона",
+    "Wand of the Celestial Throne"
+  ],
+  "gear.art_a06_weapon_07.name": [
+    "Посох чёрного солнца",
+    "Staff of the Black Sun"
+  ],
+  "gear.art_a06_weapon_08.name": [
+    "Серп золотого крыла",
+    "Sickle of the Golden Wing"
+  ],
+  "gear.art_a01_armor_01.name": [
+    "Доспех пилигрима",
+    "Armor of the Pilgrim"
+  ],
+  "gear.art_a01_armor_02.name": [
+    "Кираса дозорного",
+    "Cuirass of the Watchman"
+  ],
+  "gear.art_a01_armor_03.name": [
+    "Латы полуночи",
+    "Plate Armor of Midnight"
+  ],
+  "gear.art_a01_armor_04.name": [
+    "Панцирь пепла",
+    "Carapace of Ash"
+  ],
+  "gear.art_a01_armor_05.name": [
+    "Броня звездопада",
+    "Armor of Starfall"
+  ],
+  "gear.art_a01_armor_06.name": [
+    "Доспех ордена",
+    "Armor of the Order"
+  ],
+  "gear.art_a01_armor_07.name": [
+    "Кираса заката",
+    "Cuirass of Sunset"
+  ],
+  "gear.art_a01_armor_08.name": [
+    "Латы белого пера",
+    "Plate Armor of the White Feather"
+  ],
+  "gear.art_a01_armor_09.name": [
+    "Панцирь оккультиста",
+    "Carapace of the Occultist"
+  ],
+  "gear.art_a01_armor_10.name": [
+    "Броня следопыта",
+    "Armor of the Ranger"
+  ],
+  "gear.art_a02_armor_01.name": [
+    "Доспех изгнанника",
+    "Armor of the Exile"
+  ],
+  "gear.art_a02_armor_02.name": [
+    "Кираса зимней охоты",
+    "Cuirass of the Winter Hunt"
+  ],
+  "gear.art_a02_armor_03.name": [
+    "Латы ледяной стражи",
+    "Plate Armor of the Frost Guard"
+  ],
+  "gear.art_a02_armor_04.name": [
+    "Панцирь пожара",
+    "Carapace of Wildfire"
+  ],
+  "gear.art_a02_armor_05.name": [
+    "Броня затмения",
+    "Armor of the Eclipse"
+  ],
+  "gear.art_a02_armor_06.name": [
+    "Доспех капитана",
+    "Armor of the Captain"
+  ],
+  "gear.art_a02_armor_07.name": [
+    "Кираса алой печати",
+    "Cuirass of the Scarlet Seal"
+  ],
+  "gear.art_a02_armor_08.name": [
+    "Латы рассвета",
+    "Plate Armor of Dawn"
+  ],
+  "gear.art_a02_armor_09.name": [
+    "Панцирь чародея",
+    "Carapace of the Sorcerer"
+  ],
+  "gear.art_a02_armor_10.name": [
+    "Броня рощи",
+    "Armor of the Grove"
+  ],
+  "gear.art_a03_armor_01.name": [
+    "Доспех чащи",
+    "Armor of the Thicket"
+  ],
+  "gear.art_a03_armor_02.name": [
+    "Кираса вепря",
+    "Cuirass of the Boar"
+  ],
+  "gear.art_a03_armor_03.name": [
+    "Латы грозового перевала",
+    "Plate Armor of Storm Pass"
+  ],
+  "gear.art_a03_armor_04.name": [
+    "Панцирь ворона",
+    "Carapace of the Raven"
+  ],
+  "gear.art_a03_armor_05.name": [
+    "Броня бездонной ночи",
+    "Armor of the Endless Night"
+  ],
+  "gear.art_a03_armor_06.name": [
+    "Доспех солнечного диска",
+    "Armor of the Sun Disk"
+  ],
+  "gear.art_a03_armor_07.name": [
+    "Кираса кровавой клятвы",
+    "Cuirass of the Blood Oath"
+  ],
+  "gear.art_a03_armor_08.name": [
+    "Латы ветерана",
+    "Plate Armor of the Veteran"
+  ],
+  "gear.art_a03_armor_09.name": [
+    "Панцирь тумана",
+    "Carapace of Mist"
+  ],
+  "gear.art_a03_armor_10.name": [
+    "Броня небосклона",
+    "Armor of the Firmament"
+  ],
+  "gear.art_a04_armor_01.name": [
+    "Доспех разведчика",
+    "Armor of the Scout"
+  ],
+  "gear.art_a04_armor_02.name": [
+    "Кираса медной крепости",
+    "Cuirass of the Copper Fortress"
+  ],
+  "gear.art_a04_armor_03.name": [
+    "Латы северной звезды",
+    "Plate Armor of the North Star"
+  ],
+  "gear.art_a04_armor_04.name": [
+    "Панцирь седого ветра",
+    "Carapace of the Gray Wind"
+  ],
+  "gear.art_a04_armor_05.name": [
+    "Броня забвения",
+    "Armor of Oblivion"
+  ],
+  "gear.art_a04_armor_06.name": [
+    "Доспех дальнего бастиона",
+    "Armor of the Far Bastion"
+  ],
+  "gear.art_a04_armor_07.name": [
+    "Кираса раскола",
+    "Cuirass of the Sundering"
+  ],
+  "gear.art_a04_armor_08.name": [
+    "Латы серафима",
+    "Plate Armor of the Seraph"
+  ],
+  "gear.art_a04_armor_09.name": [
+    "Панцирь архонта",
+    "Carapace of the Archon"
+  ],
+  "gear.art_a04_armor_10.name": [
+    "Броня короны",
+    "Armor of the Crown"
+  ],
+  "gear.art_a05_armor_01.name": [
+    "Доспех прилива",
+    "Armor of the Tide"
+  ],
+  "gear.art_a05_armor_02.name": [
+    "Кираса зенита",
+    "Cuirass of the Zenith"
+  ],
+  "gear.art_a05_armor_03.name": [
+    "Латы багряной зари",
+    "Plate Armor of Crimson Dawn"
+  ],
+  "gear.art_a05_armor_04.name": [
+    "Панцирь стужи",
+    "Carapace of the Bitter Cold"
+  ],
+  "gear.art_a05_armor_05.name": [
+    "Броня змея",
+    "Armor of the Serpent"
+  ],
+  "gear.art_a05_armor_06.name": [
+    "Доспех чёрной луны",
+    "Armor of the Black Moon"
+  ],
+  "gear.art_a05_armor_07.name": [
+    "Кираса каменного стража",
+    "Cuirass of the Stone Guardian"
+  ],
+  "gear.art_a05_armor_08.name": [
+    "Латы метели",
+    "Plate Armor of the Blizzard"
+  ],
+  "gear.art_a05_armor_09.name": [
+    "Панцирь белого волка",
+    "Carapace of the White Wolf"
+  ],
+  "gear.art_a05_armor_10.name": [
+    "Броня углей",
+    "Armor of Embers"
+  ],
+  "gear.art_a06_armor_01.name": [
+    "Доспех мирового древа",
+    "Armor of the World Tree"
+  ],
+  "gear.art_a06_armor_02.name": [
+    "Кираса первого огня",
+    "Cuirass of the First Flame"
+  ],
+  "gear.art_a06_armor_03.name": [
+    "Латы созвездий",
+    "Plate Armor of Constellations"
+  ],
+  "gear.art_a06_armor_04.name": [
+    "Панцирь вечного пламени",
+    "Carapace of the Eternal Flame"
+  ],
+  "gear.art_a06_armor_05.name": [
+    "Броня пустоты",
+    "Armor of the Void"
+  ],
+  "gear.art_a06_armor_06.name": [
+    "Доспех небесного трона",
+    "Armor of the Celestial Throne"
+  ],
+  "gear.art_a06_armor_07.name": [
+    "Кираса чёрного солнца",
+    "Cuirass of the Black Sun"
+  ],
+  "gear.art_a06_armor_08.name": [
+    "Латы золотого крыла",
+    "Plate Armor of the Golden Wing"
+  ],
+  "gear.art_a06_armor_09.name": [
+    "Панцирь времени",
+    "Carapace of Time"
+  ],
+  "gear.art_a06_armor_10.name": [
+    "Броня бессмертия",
+    "Armor of Immortality"
+  ],
+  "gear.art_a01_head_01.name": [
+    "Капюшон пилигрима",
+    "Hood of the Pilgrim"
+  ],
+  "gear.art_a01_head_02.name": [
+    "Клобук дозорного",
+    "Cowl of the Watchman"
+  ],
+  "gear.art_a01_head_03.name": [
+    "Шлем полуночи",
+    "Helm of Midnight"
+  ],
+  "gear.art_a01_head_04.name": [
+    "Венец пепла",
+    "Circlet of Ash"
+  ],
+  "gear.art_a01_head_05.name": [
+    "Шлем звездопада",
+    "Helm of Starfall"
+  ],
+  "gear.art_a01_head_06.name": [
+    "Шлем ордена",
+    "Helm of the Order"
+  ],
+  "gear.art_a01_head_07.name": [
+    "Корона заката",
+    "Crown of Sunset"
+  ],
+  "gear.art_a01_head_08.name": [
+    "Забрало белого пера",
+    "Visor of the White Feather"
+  ],
+  "gear.art_a01_head_09.name": [
+    "Капюшон оккультиста",
+    "Hood of the Occultist"
+  ],
+  "gear.art_a01_head_10.name": [
+    "Венец следопыта",
+    "Circlet of the Ranger"
+  ],
+  "gear.art_a02_head_01.name": [
+    "Капюшон изгнанника",
+    "Hood of the Exile"
+  ],
+  "gear.art_a02_head_02.name": [
+    "Клобук зимней охоты",
+    "Cowl of the Winter Hunt"
+  ],
+  "gear.art_a02_head_03.name": [
+    "Шлем ледяной стражи",
+    "Helm of the Frost Guard"
+  ],
+  "gear.art_a02_head_04.name": [
+    "Венец пожара",
+    "Circlet of Wildfire"
+  ],
+  "gear.art_a02_head_05.name": [
+    "Шлем затмения",
+    "Helm of the Eclipse"
+  ],
+  "gear.art_a02_head_06.name": [
+    "Шлем капитана",
+    "Helm of the Captain"
+  ],
+  "gear.art_a02_head_07.name": [
+    "Корона алой печати",
+    "Crown of the Scarlet Seal"
+  ],
+  "gear.art_a02_head_08.name": [
+    "Забрало рассвета",
+    "Visor of Dawn"
+  ],
+  "gear.art_a02_head_09.name": [
+    "Капюшон чародея",
+    "Hood of the Sorcerer"
+  ],
+  "gear.art_a02_head_10.name": [
+    "Венец рощи",
+    "Circlet of the Grove"
+  ],
+  "gear.art_a03_head_01.name": [
+    "Капюшон чащи",
+    "Hood of the Thicket"
+  ],
+  "gear.art_a03_head_02.name": [
+    "Клобук вепря",
+    "Cowl of the Boar"
+  ],
+  "gear.art_a03_head_03.name": [
+    "Шлем грозового перевала",
+    "Helm of Storm Pass"
+  ],
+  "gear.art_a03_head_04.name": [
+    "Венец ворона",
+    "Circlet of the Raven"
+  ],
+  "gear.art_a03_head_05.name": [
+    "Шлем бездонной ночи",
+    "Helm of the Endless Night"
+  ],
+  "gear.art_a03_head_06.name": [
+    "Шлем солнечного диска",
+    "Helm of the Sun Disk"
+  ],
+  "gear.art_a03_head_07.name": [
+    "Корона кровавой клятвы",
+    "Crown of the Blood Oath"
+  ],
+  "gear.art_a03_head_08.name": [
+    "Забрало ветерана",
+    "Visor of the Veteran"
+  ],
+  "gear.art_a03_head_09.name": [
+    "Капюшон тумана",
+    "Hood of Mist"
+  ],
+  "gear.art_a03_head_10.name": [
+    "Венец небосклона",
+    "Circlet of the Firmament"
+  ],
+  "gear.art_a04_head_01.name": [
+    "Капюшон разведчика",
+    "Hood of the Scout"
+  ],
+  "gear.art_a04_head_02.name": [
+    "Клобук медной крепости",
+    "Cowl of the Copper Fortress"
+  ],
+  "gear.art_a04_head_03.name": [
+    "Шлем северной звезды",
+    "Helm of the North Star"
+  ],
+  "gear.art_a04_head_04.name": [
+    "Венец седого ветра",
+    "Circlet of the Gray Wind"
+  ],
+  "gear.art_a04_head_05.name": [
+    "Шлем забвения",
+    "Helm of Oblivion"
+  ],
+  "gear.art_a04_head_06.name": [
+    "Шлем дальнего бастиона",
+    "Helm of the Far Bastion"
+  ],
+  "gear.art_a04_head_07.name": [
+    "Корона раскола",
+    "Crown of the Sundering"
+  ],
+  "gear.art_a04_head_08.name": [
+    "Забрало серафима",
+    "Visor of the Seraph"
+  ],
+  "gear.art_a04_head_09.name": [
+    "Капюшон архонта",
+    "Hood of the Archon"
+  ],
+  "gear.art_a04_head_10.name": [
+    "Венец короны",
+    "Circlet of the Crown"
+  ],
+  "gear.art_a05_head_01.name": [
+    "Капюшон прилива",
+    "Hood of the Tide"
+  ],
+  "gear.art_a05_head_02.name": [
+    "Капюшон зенита",
+    "Hood of the Zenith"
+  ],
+  "gear.art_a05_head_03.name": [
+    "Шлем багряной зари",
+    "Helm of Crimson Dawn"
+  ],
+  "gear.art_a05_head_04.name": [
+    "Венец стужи",
+    "Circlet of the Bitter Cold"
+  ],
+  "gear.art_a05_head_05.name": [
+    "Шлем змея",
+    "Helm of the Serpent"
+  ],
+  "gear.art_a05_head_06.name": [
+    "Шлем чёрной луны",
+    "Helm of the Black Moon"
+  ],
+  "gear.art_a05_head_07.name": [
+    "Корона каменного стража",
+    "Crown of the Stone Guardian"
+  ],
+  "gear.art_a05_head_08.name": [
+    "Забрало метели",
+    "Visor of the Blizzard"
+  ],
+  "gear.art_a05_head_09.name": [
+    "Личина белого волка",
+    "Mask of the White Wolf"
+  ],
+  "gear.art_a05_head_10.name": [
+    "Венец углей",
+    "Circlet of Embers"
+  ],
+  "gear.art_a06_head_01.name": [
+    "Капюшон мирового древа",
+    "Hood of the World Tree"
+  ],
+  "gear.art_a06_head_02.name": [
+    "Клобук первого огня",
+    "Cowl of the First Flame"
+  ],
+  "gear.art_a06_head_03.name": [
+    "Шлем созвездий",
+    "Helm of Constellations"
+  ],
+  "gear.art_a06_head_04.name": [
+    "Венец вечного пламени",
+    "Circlet of the Eternal Flame"
+  ],
+  "gear.art_a06_head_05.name": [
+    "Шлем пустоты",
+    "Helm of the Void"
+  ],
+  "gear.art_a06_head_06.name": [
+    "Шлем небесного трона",
+    "Helm of the Celestial Throne"
+  ],
+  "gear.art_a06_head_07.name": [
+    "Корона чёрного солнца",
+    "Crown of the Black Sun"
+  ],
+  "gear.art_a06_head_08.name": [
+    "Забрало золотого крыла",
+    "Visor of the Golden Wing"
+  ],
+  "gear.art_a06_head_09.name": [
+    "Капюшон времени",
+    "Hood of Time"
+  ],
+  "gear.art_a06_head_10.name": [
+    "Венец бессмертия",
+    "Circlet of Immortality"
+  ],
+  "gear.art_a01_feet_01.name": [
+    "Сапоги пилигрима",
+    "Boots of the Pilgrim"
+  ],
+  "gear.art_a01_feet_02.name": [
+    "Ботфорты дозорного",
+    "High Boots of the Watchman"
+  ],
+  "gear.art_a01_feet_03.name": [
+    "Сабатоны полуночи",
+    "Sabatons of Midnight"
+  ],
+  "gear.art_a01_feet_04.name": [
+    "Башмаки пепла",
+    "Shoes of Ash"
+  ],
+  "gear.art_a01_feet_05.name": [
+    "Поножи звездопада",
+    "Greaves of Starfall"
+  ],
+  "gear.art_a01_feet_06.name": [
+    "Сапоги ордена",
+    "Boots of the Order"
+  ],
+  "gear.art_a01_feet_07.name": [
+    "Ботфорты заката",
+    "High Boots of Sunset"
+  ],
+  "gear.art_a01_feet_08.name": [
+    "Сабатоны белого пера",
+    "Sabatons of the White Feather"
+  ],
+  "gear.art_a01_feet_09.name": [
+    "Башмаки оккультиста",
+    "Shoes of the Occultist"
+  ],
+  "gear.art_a01_feet_10.name": [
+    "Поножи следопыта",
+    "Greaves of the Ranger"
+  ],
+  "gear.art_a02_feet_01.name": [
+    "Сапоги изгнанника",
+    "Boots of the Exile"
+  ],
+  "gear.art_a02_feet_02.name": [
+    "Ботфорты зимней охоты",
+    "High Boots of the Winter Hunt"
+  ],
+  "gear.art_a02_feet_03.name": [
+    "Сабатоны ледяной стражи",
+    "Sabatons of the Frost Guard"
+  ],
+  "gear.art_a02_feet_04.name": [
+    "Башмаки пожара",
+    "Shoes of Wildfire"
+  ],
+  "gear.art_a02_feet_05.name": [
+    "Поножи затмения",
+    "Greaves of the Eclipse"
+  ],
+  "gear.art_a02_feet_06.name": [
+    "Сапоги капитана",
+    "Boots of the Captain"
+  ],
+  "gear.art_a02_feet_07.name": [
+    "Ботфорты алой печати",
+    "High Boots of the Scarlet Seal"
+  ],
+  "gear.art_a02_feet_08.name": [
+    "Сабатоны рассвета",
+    "Sabatons of Dawn"
+  ],
+  "gear.art_a02_feet_09.name": [
+    "Башмаки чародея",
+    "Shoes of the Sorcerer"
+  ],
+  "gear.art_a02_feet_10.name": [
+    "Поножи рощи",
+    "Greaves of the Grove"
+  ],
+  "gear.art_a03_feet_01.name": [
+    "Сапоги чащи",
+    "Boots of the Thicket"
+  ],
+  "gear.art_a03_feet_02.name": [
+    "Ботфорты вепря",
+    "High Boots of the Boar"
+  ],
+  "gear.art_a03_feet_03.name": [
+    "Сабатоны грозового перевала",
+    "Sabatons of Storm Pass"
+  ],
+  "gear.art_a03_feet_04.name": [
+    "Башмаки ворона",
+    "Shoes of the Raven"
+  ],
+  "gear.art_a03_feet_05.name": [
+    "Поножи бездонной ночи",
+    "Greaves of the Endless Night"
+  ],
+  "gear.art_a03_feet_06.name": [
+    "Сапоги солнечного диска",
+    "Boots of the Sun Disk"
+  ],
+  "gear.art_a03_feet_07.name": [
+    "Ботфорты кровавой клятвы",
+    "High Boots of the Blood Oath"
+  ],
+  "gear.art_a03_feet_08.name": [
+    "Сабатоны ветерана",
+    "Sabatons of the Veteran"
+  ],
+  "gear.art_a03_feet_09.name": [
+    "Башмаки тумана",
+    "Shoes of Mist"
+  ],
+  "gear.art_a03_feet_10.name": [
+    "Поножи небосклона",
+    "Greaves of the Firmament"
+  ],
+  "gear.art_a04_feet_01.name": [
+    "Сапоги разведчика",
+    "Boots of the Scout"
+  ],
+  "gear.art_a04_feet_02.name": [
+    "Ботфорты медной крепости",
+    "High Boots of the Copper Fortress"
+  ],
+  "gear.art_a04_feet_03.name": [
+    "Сабатоны северной звезды",
+    "Sabatons of the North Star"
+  ],
+  "gear.art_a04_feet_04.name": [
+    "Башмаки седого ветра",
+    "Shoes of the Gray Wind"
+  ],
+  "gear.art_a04_feet_05.name": [
+    "Поножи забвения",
+    "Greaves of Oblivion"
+  ],
+  "gear.art_a04_feet_06.name": [
+    "Сапоги дальнего бастиона",
+    "Boots of the Far Bastion"
+  ],
+  "gear.art_a04_feet_07.name": [
+    "Ботфорты раскола",
+    "High Boots of the Sundering"
+  ],
+  "gear.art_a04_feet_08.name": [
+    "Сабатоны серафима",
+    "Sabatons of the Seraph"
+  ],
+  "gear.art_a04_feet_09.name": [
+    "Башмаки архонта",
+    "Shoes of the Archon"
+  ],
+  "gear.art_a04_feet_10.name": [
+    "Поножи короны",
+    "Greaves of the Crown"
+  ],
+  "gear.art_a05_feet_01.name": [
+    "Сапоги прилива",
+    "Boots of the Tide"
+  ],
+  "gear.art_a05_feet_02.name": [
+    "Ботфорты зенита",
+    "High Boots of the Zenith"
+  ],
+  "gear.art_a05_feet_03.name": [
+    "Сабатоны багряной зари",
+    "Sabatons of Crimson Dawn"
+  ],
+  "gear.art_a05_feet_04.name": [
+    "Башмаки стужи",
+    "Shoes of the Bitter Cold"
+  ],
+  "gear.art_a05_feet_05.name": [
+    "Поножи змея",
+    "Greaves of the Serpent"
+  ],
+  "gear.art_a05_feet_06.name": [
+    "Сапоги чёрной луны",
+    "Boots of the Black Moon"
+  ],
+  "gear.art_a05_feet_07.name": [
+    "Ботфорты каменного стража",
+    "High Boots of the Stone Guardian"
+  ],
+  "gear.art_a05_feet_08.name": [
+    "Сабатоны метели",
+    "Sabatons of the Blizzard"
+  ],
+  "gear.art_a05_feet_09.name": [
+    "Башмаки белого волка",
+    "Shoes of the White Wolf"
+  ],
+  "gear.art_a05_feet_10.name": [
+    "Поножи углей",
+    "Greaves of Embers"
+  ],
+  "gear.art_a06_feet_01.name": [
+    "Сапоги мирового древа",
+    "Boots of the World Tree"
+  ],
+  "gear.art_a06_feet_02.name": [
+    "Ботфорты первого огня",
+    "High Boots of the First Flame"
+  ],
+  "gear.art_a06_feet_03.name": [
+    "Сабатоны созвездий",
+    "Sabatons of Constellations"
+  ],
+  "gear.art_a06_feet_04.name": [
+    "Башмаки вечного пламени",
+    "Shoes of the Eternal Flame"
+  ],
+  "gear.art_a06_feet_05.name": [
+    "Поножи пустоты",
+    "Greaves of the Void"
+  ],
+  "gear.art_a06_feet_06.name": [
+    "Сапоги небесного трона",
+    "Boots of the Celestial Throne"
+  ],
+  "gear.art_a06_feet_07.name": [
+    "Ботфорты чёрного солнца",
+    "High Boots of the Black Sun"
+  ],
+  "gear.art_a06_feet_08.name": [
+    "Сабатоны золотого крыла",
+    "Sabatons of the Golden Wing"
+  ],
+  "gear.art_a06_feet_09.name": [
+    "Башмаки времени",
+    "Shoes of Time"
+  ],
+  "gear.art_a06_feet_10.name": [
+    "Поножи бессмертия",
+    "Greaves of Immortality"
+  ],
+  "gear.art_a01_ring_01.name": [
+    "Перстень пилигрима",
+    "Signet of the Pilgrim"
+  ],
+  "gear.art_a01_ring_02.name": [
+    "Кольцо дозорного",
+    "Ring of the Watchman"
+  ],
+  "gear.art_a01_ring_03.name": [
+    "Печать полуночи",
+    "Seal of Midnight"
+  ],
+  "gear.art_a01_ring_04.name": [
+    "Перстень пепла",
+    "Signet of Ash"
+  ],
+  "gear.art_a01_ring_05.name": [
+    "Кольцо звездопада",
+    "Ring of Starfall"
+  ],
+  "gear.art_a02_ring_01.name": [
+    "Перстень изгнанника",
+    "Signet of the Exile"
+  ],
+  "gear.art_a02_ring_02.name": [
+    "Кольцо зимней охоты",
+    "Ring of the Winter Hunt"
+  ],
+  "gear.art_a02_ring_03.name": [
+    "Печать ледяной стражи",
+    "Seal of the Frost Guard"
+  ],
+  "gear.art_a02_ring_04.name": [
+    "Перстень пожара",
+    "Signet of Wildfire"
+  ],
+  "gear.art_a02_ring_05.name": [
+    "Кольцо затмения",
+    "Ring of the Eclipse"
+  ],
+  "gear.art_a03_ring_01.name": [
+    "Перстень чащи",
+    "Signet of the Thicket"
+  ],
+  "gear.art_a03_ring_02.name": [
+    "Кольцо вепря",
+    "Ring of the Boar"
+  ],
+  "gear.art_a03_ring_03.name": [
+    "Печать грозового перевала",
+    "Seal of Storm Pass"
+  ],
+  "gear.art_a03_ring_04.name": [
+    "Перстень ворона",
+    "Signet of the Raven"
+  ],
+  "gear.art_a03_ring_05.name": [
+    "Кольцо бездонной ночи",
+    "Ring of the Endless Night"
+  ],
+  "gear.art_a04_ring_01.name": [
+    "Перстень разведчика",
+    "Signet of the Scout"
+  ],
+  "gear.art_a04_ring_02.name": [
+    "Кольцо медной крепости",
+    "Ring of the Copper Fortress"
+  ],
+  "gear.art_a04_ring_03.name": [
+    "Печать северной звезды",
+    "Seal of the North Star"
+  ],
+  "gear.art_a04_ring_04.name": [
+    "Перстень седого ветра",
+    "Signet of the Gray Wind"
+  ],
+  "gear.art_a04_ring_05.name": [
+    "Кольцо забвения",
+    "Ring of Oblivion"
+  ],
+  "gear.art_a05_ring_01.name": [
+    "Перстень прилива",
+    "Signet of the Tide"
+  ],
+  "gear.art_a05_ring_02.name": [
+    "Кольцо зенита",
+    "Ring of the Zenith"
+  ],
+  "gear.art_a05_ring_03.name": [
+    "Печать багряной зари",
+    "Seal of Crimson Dawn"
+  ],
+  "gear.art_a05_ring_04.name": [
+    "Перстень стужи",
+    "Signet of the Bitter Cold"
+  ],
+  "gear.art_a05_ring_05.name": [
+    "Кольцо змея",
+    "Ring of the Serpent"
+  ],
+  "gear.art_a06_ring_01.name": [
+    "Перстень мирового древа",
+    "Signet of the World Tree"
+  ],
+  "gear.art_a06_ring_02.name": [
+    "Кольцо первого огня",
+    "Ring of the First Flame"
+  ],
+  "gear.art_a06_ring_03.name": [
+    "Печать созвездий",
+    "Seal of Constellations"
+  ],
+  "gear.art_a06_ring_04.name": [
+    "Перстень вечного пламени",
+    "Signet of the Eternal Flame"
+  ],
+  "gear.art_a06_ring_05.name": [
+    "Кольцо пустоты",
+    "Ring of the Void"
+  ],
+  "gear.art_a01_belt_01.name": [
+    "Ремень пилигрима",
+    "Strap of the Pilgrim"
+  ],
+  "gear.art_a01_belt_02.name": [
+    "Пояс дозорного",
+    "Belt of the Watchman"
+  ],
+  "gear.art_a01_belt_03.name": [
+    "Кушак полуночи",
+    "Sash of Midnight"
+  ],
+  "gear.art_a01_belt_04.name": [
+    "Пояс пепла",
+    "Belt of Ash"
+  ],
+  "gear.art_a01_belt_05.name": [
+    "Ремень звездопада",
+    "Strap of Starfall"
+  ],
+  "gear.art_a02_belt_01.name": [
+    "Ремень изгнанника",
+    "Strap of the Exile"
+  ],
+  "gear.art_a02_belt_02.name": [
+    "Пояс зимней охоты",
+    "Belt of the Winter Hunt"
+  ],
+  "gear.art_a02_belt_03.name": [
+    "Кушак ледяной стражи",
+    "Sash of the Frost Guard"
+  ],
+  "gear.art_a02_belt_04.name": [
+    "Пояс пожара",
+    "Belt of Wildfire"
+  ],
+  "gear.art_a02_belt_05.name": [
+    "Ремень затмения",
+    "Strap of the Eclipse"
+  ],
+  "gear.art_a03_belt_01.name": [
+    "Ремень чащи",
+    "Strap of the Thicket"
+  ],
+  "gear.art_a03_belt_02.name": [
+    "Пояс вепря",
+    "Belt of the Boar"
+  ],
+  "gear.art_a03_belt_03.name": [
+    "Кушак грозового перевала",
+    "Sash of Storm Pass"
+  ],
+  "gear.art_a03_belt_04.name": [
+    "Пояс ворона",
+    "Belt of the Raven"
+  ],
+  "gear.art_a03_belt_05.name": [
+    "Ремень бездонной ночи",
+    "Strap of the Endless Night"
+  ],
+  "gear.art_a04_belt_01.name": [
+    "Ремень разведчика",
+    "Strap of the Scout"
+  ],
+  "gear.art_a04_belt_02.name": [
+    "Пояс медной крепости",
+    "Belt of the Copper Fortress"
+  ],
+  "gear.art_a04_belt_03.name": [
+    "Кушак северной звезды",
+    "Sash of the North Star"
+  ],
+  "gear.art_a04_belt_04.name": [
+    "Пояс седого ветра",
+    "Belt of the Gray Wind"
+  ],
+  "gear.art_a04_belt_05.name": [
+    "Ремень забвения",
+    "Strap of Oblivion"
+  ],
+  "gear.art_a05_belt_01.name": [
+    "Ремень прилива",
+    "Strap of the Tide"
+  ],
+  "gear.art_a05_belt_02.name": [
+    "Пояс зенита",
+    "Belt of the Zenith"
+  ],
+  "gear.art_a05_belt_03.name": [
+    "Кушак багряной зари",
+    "Sash of Crimson Dawn"
+  ],
+  "gear.art_a05_belt_04.name": [
+    "Пояс стужи",
+    "Belt of the Bitter Cold"
+  ],
+  "gear.art_a05_belt_05.name": [
+    "Ремень змея",
+    "Strap of the Serpent"
+  ],
+  "gear.art_a06_belt_01.name": [
+    "Ремень мирового древа",
+    "Strap of the World Tree"
+  ],
+  "gear.art_a06_belt_02.name": [
+    "Пояс первого огня",
+    "Belt of the First Flame"
+  ],
+  "gear.art_a06_belt_03.name": [
+    "Кушак созвездий",
+    "Sash of Constellations"
+  ],
+  "gear.art_a06_belt_04.name": [
+    "Пояс вечного пламени",
+    "Belt of the Eternal Flame"
+  ],
+  "gear.art_a06_belt_05.name": [
+    "Ремень пустоты",
+    "Strap of the Void"
+  ],
+  "gear.eternal_relic.name": [
+    "Реликвия Вечности",
+    "Relic of Eternity"
+  ],
+  "companion.fate_pet_weapon_01.name": [
+    "Клыки серебряной ночи",
+    "Fangs of the Silver Night"
+  ],
+  "companion.fate_pet_weapon_02.name": [
+    "Когти снежного следа",
+    "Claws of the Snow Trail"
+  ],
+  "companion.fate_pet_weapon_03.name": [
+    "Жезл малого духа",
+    "Wand of the Lesser Spirit"
+  ],
+  "companion.fate_pet_weapon_04.name": [
+    "Клыки кровавой луны",
+    "Fangs of the Blood Moon"
+  ],
+  "companion.fate_pet_weapon_05.name": [
+    "Когти лунного охотника",
+    "Claws of the Lunar Hunter"
+  ],
+  "companion.fate_pet_weapon_06.name": [
+    "Жезл болотной грозы",
+    "Wand of the Marsh Storm"
+  ],
+  "companion.fate_pet_weapon_07.name": [
+    "Клыки пепельного зверя",
+    "Fangs of the Ashen Beast"
+  ],
+  "companion.fate_pet_weapon_08.name": [
+    "Когти стража пустоты",
+    "Claws of the Void Guardian"
+  ],
+  "companion.fate_pet_weapon_09.name": [
+    "Жезл звёздного спутника",
+    "Wand of the Star Companion"
+  ],
+  "companion.fate_pet_weapon_10.name": [
+    "Клыки древней охоты",
+    "Fangs of the Ancient Hunt"
+  ],
+  "companion.fate_pet_weapon_11.name": [
+    "Когти несмертной стаи",
+    "Claws of the Undying Pack"
+  ],
+  "companion.fate_pet_weapon_12.name": [
+    "Жезл последнего призыва",
+    "Wand of the Last Summons"
+  ],
+  "companion.fate_pet_armor_01.name": [
+    "Сбруя лесного стража",
+    "Harness of the Forest Guardian"
+  ],
+  "companion.fate_pet_armor_02.name": [
+    "Покров тихой росы",
+    "Mantle of Quiet Dew"
+  ],
+  "companion.fate_pet_armor_03.name": [
+    "Панцирь синего камня",
+    "Carapace of the Blue Stone"
+  ],
+  "companion.fate_pet_armor_04.name": [
+    "Сбруя пепельного хранителя",
+    "Harness of the Ashen Keeper"
+  ],
+  "companion.fate_pet_armor_05.name": [
+    "Покров серебряной луны",
+    "Mantle of the Silver Moon"
+  ],
+  "companion.fate_pet_armor_06.name": [
+    "Панцирь древнего титана",
+    "Carapace of the Ancient Titan"
+  ],
+  "companion.fate_pet_armor_07.name": [
+    "Сбруя ночного дозора",
+    "Harness of the Night Watch"
+  ],
+  "companion.fate_pet_armor_08.name": [
+    "Покров золотого рассвета",
+    "Mantle of Golden Dawn"
+  ],
+  "companion.fate_pet_armor_09.name": [
+    "Панцирь безмолвного бастиона",
+    "Carapace of the Silent Bastion"
+  ],
+  "companion.fate_pet_armor_10.name": [
+    "Сбруя расколотого мира",
+    "Harness of the Shattered World"
+  ],
+  "companion.fate_pet_armor_11.name": [
+    "Покров светлого завета",
+    "Mantle of the Bright Covenant"
+  ],
+  "companion.fate_pet_armor_12.name": [
+    "Панцирь вечной клятвы",
+    "Carapace of the Eternal Oath"
+  ],
+  "companion.fate_pet_amulet_01.name": [
+    "Амулет лесной песни",
+    "Amulet of the Forest Song"
+  ],
+  "companion.fate_pet_amulet_02.name": [
+    "Оберег голубого огня",
+    "Charm of Blue Flame"
+  ],
+  "companion.fate_pet_amulet_03.name": [
+    "Амулет верного клыка",
+    "Amulet of the Faithful Fang"
+  ],
+  "companion.fate_pet_amulet_04.name": [
+    "Оберег туманного духа",
+    "Charm of the Mist Spirit"
+  ],
+  "companion.fate_pet_amulet_05.name": [
+    "Амулет живительного света",
+    "Amulet of Lifegiving Light"
+  ],
+  "companion.fate_pet_amulet_06.name": [
+    "Сердце хранителя",
+    "Keeper's Heart"
+  ],
+  "companion.fate_pet_amulet_07.name": [
+    "Оберег небесной охоты",
+    "Charm of the Celestial Hunt"
+  ],
+  "companion.fate_pet_amulet_08.name": [
+    "Амулет горящей печати",
+    "Amulet of the Burning Seal"
+  ],
+  "companion.fate_pet_amulet_09.name": [
+    "Ошейник двух душ",
+    "Collar of Two Souls"
+  ],
+  "companion.fate_pet_amulet_10.name": [
+    "Сердце ночного прилива",
+    "Heart of the Night Tide"
+  ],
+  "companion.fate_pet_amulet_11.name": [
+    "Оберег последней защиты",
+    "Charm of the Last Defense"
+  ],
+  "companion.fate_pet_amulet_12.name": [
+    "Амулет неразлучных звёзд",
+    "Amulet of Inseparable Stars"
   ]
 };
   const languages=['ru','en'];

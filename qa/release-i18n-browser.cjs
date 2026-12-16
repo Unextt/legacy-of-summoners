@@ -51,6 +51,8 @@ fs.mkdirSync(out,{recursive:true});
    await page.evaluate(()=>{tab='hunt';worldPage='field';render();});
    assert((await page.locator('#app').innerText()).includes(expected==='ru'?'Лес пробуждения':'Awakening Forest'));
    assert((await page.locator('#app').innerText()).includes(expected==='ru'?'Пещерная крыса':'Cave Rat'));
+   await page.evaluate(()=>{tab='inventory';inventoryPage='gear';render();});
+   assert.equal(await page.evaluate(()=>displayGearName('twig')),expected==='ru'?'Посох ученика':"Apprentice's Staff");
    checks.push({entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }

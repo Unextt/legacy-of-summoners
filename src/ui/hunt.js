@@ -7,7 +7,7 @@ function domBossArt(i){const e=domLordEnemy(i);return e?enemyArt(e,'portrait'):'
 function domRegionPath(i){return 'assets/battle-scene/backgrounds/world/region_'+i+'.webp'}
 function domDeepArt(){return 'assets/battle-scene/backgrounds/dungeon/abysslandDungeon.webp'}
 function domReward(id,n){return `<span class="dom-reward" aria-label="${esc((G.materials[id]||id)+' +'+n)}">${resourceArt(id,'mini')}<b>+${n}</b></span>`}
-function domItemInfo(k){const pet=!s.items[k],m=pet?G.Companions.models[k]:G.gearFor(k);return {pet,name:m?.name||k,art:pet?compIcon(k):gearArt(k),rarity:pet?null:G.rarityOf(s.items[k],m)}}
+function domItemInfo(k){const pet=!s.items[k],m=pet?G.Companions.models[k]:G.gearFor(k);return {pet,name:m?(pet?displayCompanionGearName(k):displayGearName(k)):k,art:pet?compIcon(k):gearArt(k),rarity:pet?null:G.rarityOf(s.items[k],m)}}
 function domMarkText(v,pet){return v==='strike'?(pet?'Урон питомца':'Урон героя')+' +4%':v==='guard'?'Защита '+(pet?2:3)+'%':'Нет свойства'}
 function domMarkReady(k,v){const D=G.Dominion;return D.open(s)&&!s.fight&&!s.run&&!s.auto&&s.ancient>=5&&D.slots(s).includes(k)&&['strike','guard'].includes(v)&&D.get(s).marks[k]!==v}
 function domStatus(done,available,land=false){return `<span class="dom-status ${done?'is-done':available?'is-ready':'is-locked'}">${done?(land?'Пройдено':'Побеждён'):available?(land?'Доступно':'Доступен'):(land?'Закрыто':'Закрыт')}</span>`}

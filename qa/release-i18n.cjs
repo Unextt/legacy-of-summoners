@@ -33,6 +33,9 @@ for(const [kind,catalog] of Object.entries({path:G.paths,spec:G.specs,skill:G.sk
 for(const race of Object.keys(G.races)){const s=G.fresh('QA',race);for(const id of G.raceSlots)assert.equal(dictionaries.ru['racial.'+race+'.'+id+'.name'],G.racialSkill(s,id).name);}
 for(const e of G.enemies)assert.equal(dictionaries.ru['enemy.'+e.id+'.name'],e.name,e.id);
 for(const [i,name] of G.Dominion.names.entries())assert.equal(dictionaries.ru['enemy.lord'+i+'.name'],name);
+for(const [id,g] of Object.entries(G.gear))assert.equal(dictionaries.ru['gear.'+id+'.name'],g.name,id);
+for(const [id,g] of Object.entries(G.Companions.models))assert.equal(dictionaries.ru['companion.'+id+'.name'],g.name,id);
+assert.equal(dictionaries.en['gear.twig.name'],"Apprentice's Staff");
 assert.equal(dictionaries.en['enemy.rat.name'],'Cave Rat');
 assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");
 const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);

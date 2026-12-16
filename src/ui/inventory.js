@@ -2,7 +2,7 @@
 
 function field(){return worldField();}let invSlot='all',invSort='new',invSelected=null,invForge=false,invBulk=false,invMarked=new Set(),invReturnAction=null;
 const INV_PAGE=20;
-const invName=k=>{const a=s.items[k],g=G.gearFor(k);return (a.broken?'⚠ ':'')+(a.plus?'+'+a.plus+' ':'')+g.name+(k.includes('~')?' #'+k.split('~')[1]:'')+(a.affix!=='plain'?' · '+G.affixes[a.affix].name:'');};
+const invName=k=>{const a=s.items[k],g=G.gearFor(k);return (a.broken?'⚠ ':'')+(a.plus?'+'+a.plus+' ':'')+displayGearName(k)+(k.includes('~')?' #'+k.split('~')[1]:'')+(a.affix!=='plain'?' · '+G.affixes[a.affix].name:'');};
 const invDesc=k=>['atk','def','hp'].map((st,i)=>G.itemBonus(s,k,st)?['АТК','ЗАЩ','HP'][i]+' +'+infoNum(G.itemBonus(s,k,st)):'').filter(Boolean).join(' · ')||'Нет активных бонусов';
 const invEquipped=slot=>slot==='weapon'?s.weapon:slot==='armor'?s.armor:s.extraGear[slot];
 // Display tier only: never use this in socket, forge, drop, set, sale or combat rules.

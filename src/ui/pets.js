@@ -170,7 +170,7 @@ function compGearView(id){
   const worn=c.worn[id]?.[slot],keys=Object.keys(c.bag).filter(k=>C.models[k].slot===slot).sort((a,b)=>Number(b===worn)-Number(a===worn)||C.models[b].level-C.models[a].level);
   return '<details'+(keys.length&&keys.length<3?' open':'')+'><summary>'+name+' · '+esc(C.models[worn]?.name||'Свободно')+'</summary>'+(keys.map(k=>{
    const a=C.models[k],free=c.bag[k]-C.used(c,k),on=worn===k;
-   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(a.name)+'</b><small>Ур. '+a.level+' · '+esc(compEffectText(a))+' · свободно '+free+'</small></div>'+btn(on?'Снять':'Надеть','compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
+   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(displayCompanionGearName(k))+'</b><small>Ур. '+a.level+' · '+esc(compEffectText(a))+' · свободно '+free+'</small></div>'+btn(on?'Снять':'Надеть','compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
   }).join('')||'<small>Добыча с элит, боссов, в подземельях и разломах.</small>')+'</details>';
  }).join('')+'<h3 class="growth-section-title">Улучшения</h3>';
 }
