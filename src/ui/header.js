@@ -6,7 +6,7 @@ function tradeOffer(action){const [kind,...parts]=String(action||'').split(':'),
 if(kind==='marketBuy'){if(!Object.hasOwn(G.tradeGoods,k))return null;const a=G.tradeGoods[k],q=G.marketQuote(s,k);name=a.name;price=q.price;stock=q.stock;count=G.goodsCount(s,k);pet=a.pet||null;detail=q.seller;blocked=!stock;}
 else if(kind==='buy'){
  if(k==='potion'){name='Зелье лечения';price=15;count=s.potions;}
- else if(k.startsWith('card:')&&Object.hasOwn(G.pets,k.slice(5))){pet=k.slice(5);const a=G.petMeta[pet];name='Карта: '+G.pets[pet].name;price=a.price;count=s.cards[pet];const offer=G.petShopQuote(s,pet);blocked=!offer.unlocked;detail=blocked?offer.reason:offer.requirement;}
+ else if(k.startsWith('card:')&&Object.hasOwn(G.pets,k.slice(5))){pet=k.slice(5);const a=G.petMeta[pet];name='Карта: '+displayName('pet',pet);price=a.price;count=s.cards[pet];const offer=G.petShopQuote(s,pet);blocked=!offer.unlocked;detail=blocked?offer.reason:offer.requirement;}
  else if(Object.hasOwn(G.gear,k)&&k!=='twig'&&!G.gear[k].dropOnly){g=G.gear[k];name=g.name;price=g.price;count=s.owned.filter(id=>G.gearModel(id)===k).length;blocked=s.lv<g.lv||s.owned.length>=G.ITEM_LIMIT;if(s.lv<g.lv)detail='Требуется уровень '+g.lv;else if(s.owned.length>=G.ITEM_LIMIT)detail='Инвентарь заполнен';}
  else if(Object.hasOwn(G.premium,k)){const a=G.premium[k];name=a.name;price=a.price;currency='crystals';blocked=!!s[k];if(blocked)detail='Уже действует: '+Math.ceil(s[k])+' с';}
  else if(k==='boost'){name='Усилитель опыта';price=5;currency='crystals';blocked=!!s.boost;if(blocked)detail='Уже действует: '+Math.ceil(s.boost)+' с';}

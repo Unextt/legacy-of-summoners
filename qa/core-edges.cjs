@@ -57,7 +57,19 @@ const clock=G=>{
  ok(r&&r.elapsed===65);same(G.settleOffline(s,T+65000,rng),null);
  return [r,s,rng()];
 };
-same(clock(A),clock(B));
+// The playtest correction deliberately changes the second pet's growth and the
+// family selected by the existing stone RNG roll. Preserve every other field,
+// result, and final RNG state in this exact 65-second historical fixture.
+const expectedClock=clock(A),actualClock=clock(B),expectedState=expectedClock[1];
+const other=expectedState.echo.second;
+same(other,'wolf');same(expectedState.pets[other].lv,1);same(expectedState.pets[other].jp,1);
+expectedState.pets[other].lv=60;expectedState.pets[other].jp=60;
+same(expectedState.sapphire,1);same(expectedState.aimstone,0);
+expectedState.sapphire=0;expectedState.aimstone=1;
+same(expectedState.rewardMeta.history[5].items[0].id,'sapphire');
+expectedState.rewardMeta.history[5].items[0].id='aimstone';
+for(const i of [2,5,18,21]){same(expectedState.log[i],'Критический удар: 1');expectedState.log[i]='Критический удар: 5';}
+same(expectedClock,actualClock);
 const db=new Map(),storage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)};
 const j=createJournal(B,'test',()=>storage),prev=oldJournal(A,'test',()=>storage);
 let last=null;

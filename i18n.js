@@ -506,6 +506,654 @@
   "entry.storage": [
     "Хранилище недоступно.",
     "Storage unavailable."
+  ],
+  "path.mage.name": [
+    "Маг",
+    "Mage"
+  ],
+  "path.warrior.name": [
+    "Воин",
+    "Warrior"
+  ],
+  "path.summoner.name": [
+    "Призыватель",
+    "Summoner"
+  ],
+  "spec.chaos.name": [
+    "Маг хаоса",
+    "Chaos Mage"
+  ],
+  "spec.oracle.name": [
+    "Оракул",
+    "Oracle"
+  ],
+  "spec.guardian.name": [
+    "Страж",
+    "Guardian"
+  ],
+  "spec.ravager.name": [
+    "Разрушитель",
+    "Ravager"
+  ],
+  "spec.beast.name": [
+    "Зверовод",
+    "Beastmaster"
+  ],
+  "spec.spirit.name": [
+    "Хранитель духов",
+    "Spiritkeeper"
+  ],
+  "spec.pyro.name": [
+    "Пиромант",
+    "Pyromancer"
+  ],
+  "spec.frostseer.name": [
+    "Ледяной пророк",
+    "Frostseer"
+  ],
+  "spec.bloodsage.name": [
+    "Кровавый мудрец",
+    "Blood Sage"
+  ],
+  "spec.assassin.name": [
+    "Ассасин",
+    "Assassin"
+  ],
+  "spec.templar.name": [
+    "Храмовник",
+    "Templar"
+  ],
+  "spec.ranger.name": [
+    "Следопыт",
+    "Ranger"
+  ],
+  "spec.dragonmaster.name": [
+    "Драконий владыка",
+    "Dragonmaster"
+  ],
+  "spec.wardenpet.name": [
+    "Хранитель стаи",
+    "Packwarden"
+  ],
+  "spec.soulbinder.name": [
+    "Связующий души",
+    "Soulbinder"
+  ],
+  "skill.bolt.name": [
+    "Теневой импульс",
+    "Shadow Pulse"
+  ],
+  "skill.drain.name": [
+    "Похищение жизни",
+    "Life Drain"
+  ],
+  "skill.curse.name": [
+    "Печать слабости",
+    "Seal of Weakness"
+  ],
+  "skill.ward.name": [
+    "Теневой покров",
+    "Shadow Veil"
+  ],
+  "skill.stun.name": [
+    "Разрыв воли",
+    "Will Break"
+  ],
+  "skill.arcane.name": [
+    "Рунный всплеск",
+    "Runic Burst"
+  ],
+  "skill.cleave.name": [
+    "Рассекающий удар",
+    "Cleave"
+  ],
+  "skill.bond.name": [
+    "Зов крови",
+    "Blood Call"
+  ],
+  "skill.calamity.name": [
+    "Разлом",
+    "Rift"
+  ],
+  "skill.renewal.name": [
+    "Обновление",
+    "Renewal"
+  ],
+  "skill.bastion.name": [
+    "Бастион",
+    "Bastion"
+  ],
+  "skill.frenzy.name": [
+    "Ярость",
+    "Frenzy"
+  ],
+  "skill.huntcall.name": [
+    "Дикий натиск",
+    "Wild Assault"
+  ],
+  "skill.spiritward.name": [
+    "Духовный оберег",
+    "Spirit Ward"
+  ],
+  "skill.sig_pyro.name": [
+    "Метеор",
+    "Meteor"
+  ],
+  "skill.sig_frostseer.name": [
+    "Ледяная печать",
+    "Ice Seal"
+  ],
+  "skill.sig_bloodsage.name": [
+    "Кровавый вихрь",
+    "Blood Vortex"
+  ],
+  "skill.sig_assassin.name": [
+    "Точный разрез",
+    "Precision Cut"
+  ],
+  "skill.sig_templar.name": [
+    "Световая крепость",
+    "Fortress of Light"
+  ],
+  "skill.sig_ranger.name": [
+    "Залп",
+    "Volley"
+  ],
+  "skill.sig_dragonmaster.name": [
+    "Зов древних",
+    "Call of the Ancients"
+  ],
+  "skill.sig_wardenpet.name": [
+    "Общее дыхание",
+    "Shared Breath"
+  ],
+  "skill.sig_soulbinder.name": [
+    "Печать единства",
+    "Seal of Unity"
+  ],
+  "skill.astral.name": [
+    "Астральный разряд",
+    "Astral Discharge"
+  ],
+  "skill.onslaught.name": [
+    "Неудержимый натиск",
+    "Relentless Assault"
+  ],
+  "skill.pack.name": [
+    "Зов стаи",
+    "Pack Call"
+  ],
+  "skill.legend_chaos_1.name": [
+    "Метка распада",
+    "Mark of Decay"
+  ],
+  "skill.legend_chaos_2.name": [
+    "Разрыв ткани",
+    "Fabric Tear"
+  ],
+  "skill.legend_chaos_3.name": [
+    "Коллапс",
+    "Collapse"
+  ],
+  "skill.legend_oracle_1.name": [
+    "Предвидение",
+    "Foresight"
+  ],
+  "skill.legend_oracle_2.name": [
+    "Поток маны",
+    "Mana Flow"
+  ],
+  "skill.legend_oracle_3.name": [
+    "Второе дыхание",
+    "Second Wind"
+  ],
+  "skill.legend_pyro_1.name": [
+    "Тлеющая печать",
+    "Smoldering Seal"
+  ],
+  "skill.legend_pyro_2.name": [
+    "Огненный вихрь",
+    "Fire Vortex"
+  ],
+  "skill.legend_pyro_3.name": [
+    "Пепельное солнце",
+    "Ashen Sun"
+  ],
+  "skill.legend_frostseer_1.name": [
+    "Морозный осколок",
+    "Frost Shard"
+  ],
+  "skill.legend_frostseer_2.name": [
+    "Ледяная тюрьма",
+    "Ice Prison"
+  ],
+  "skill.legend_frostseer_3.name": [
+    "Абсолютный ноль",
+    "Absolute Zero"
+  ],
+  "skill.legend_bloodsage_1.name": [
+    "Кровавая метка",
+    "Blood Mark"
+  ],
+  "skill.legend_bloodsage_2.name": [
+    "Жертвенный обряд",
+    "Sacrificial Rite"
+  ],
+  "skill.legend_bloodsage_3.name": [
+    "Пир крови",
+    "Blood Feast"
+  ],
+  "skill.legend_guardian_1.name": [
+    "Ответный удар",
+    "Retaliation"
+  ],
+  "skill.legend_guardian_2.name": [
+    "Несгибаемость",
+    "Unyielding"
+  ],
+  "skill.legend_guardian_3.name": [
+    "Последний бастион",
+    "Last Bastion"
+  ],
+  "skill.legend_ravager_1.name": [
+    "Натиск ярости",
+    "Raging Assault"
+  ],
+  "skill.legend_ravager_2.name": [
+    "Кровавое безумие",
+    "Blood Madness"
+  ],
+  "skill.legend_ravager_3.name": [
+    "Сокрушение",
+    "Crush"
+  ],
+  "skill.legend_assassin_1.name": [
+    "Теневой шаг",
+    "Shadowstep"
+  ],
+  "skill.legend_assassin_2.name": [
+    "Смертельный яд",
+    "Deadly Poison"
+  ],
+  "skill.legend_assassin_3.name": [
+    "Казнь",
+    "Execution"
+  ],
+  "skill.legend_templar_1.name": [
+    "Священный обет",
+    "Sacred Oath"
+  ],
+  "skill.legend_templar_2.name": [
+    "Отражающий свет",
+    "Reflecting Light"
+  ],
+  "skill.legend_templar_3.name": [
+    "Суд света",
+    "Judgment of Light"
+  ],
+  "skill.legend_ranger_1.name": [
+    "Прицельный выстрел",
+    "Aimed Shot"
+  ],
+  "skill.legend_ranger_2.name": [
+    "Ловушка охотника",
+    "Hunter's Trap"
+  ],
+  "skill.legend_ranger_3.name": [
+    "Град стрел",
+    "Hail of Arrows"
+  ],
+  "skill.legend_beast_1.name": [
+    "Охотничий клич",
+    "Hunter's Cry"
+  ],
+  "skill.legend_beast_2.name": [
+    "Свирепая стая",
+    "Fierce Pack"
+  ],
+  "skill.legend_beast_3.name": [
+    "Звериное безумие",
+    "Bestial Madness"
+  ],
+  "skill.legend_spirit_1.name": [
+    "Духовное исцеление",
+    "Spirit Heal"
+  ],
+  "skill.legend_spirit_2.name": [
+    "Завеса духов",
+    "Spirit Veil"
+  ],
+  "skill.legend_spirit_3.name": [
+    "Возрождение духа",
+    "Spirit Revival"
+  ],
+  "skill.legend_dragonmaster_1.name": [
+    "Драконье клеймо",
+    "Dragon Brand"
+  ],
+  "skill.legend_dragonmaster_2.name": [
+    "Дыхание древних",
+    "Ancient Breath"
+  ],
+  "skill.legend_dragonmaster_3.name": [
+    "Воля дракона",
+    "Dragon's Will"
+  ],
+  "skill.legend_wardenpet_1.name": [
+    "Знак стаи",
+    "Pack Mark"
+  ],
+  "skill.legend_wardenpet_2.name": [
+    "Общая стойкость",
+    "Shared Resolve"
+  ],
+  "skill.legend_wardenpet_3.name": [
+    "Великая стая",
+    "Great Pack"
+  ],
+  "skill.legend_soulbinder_1.name": [
+    "Резонанс душ",
+    "Soul Resonance"
+  ],
+  "skill.legend_soulbinder_2.name": [
+    "Нерушимая связь",
+    "Unbreakable Bond"
+  ],
+  "skill.legend_soulbinder_3.name": [
+    "Триединство",
+    "Trinity"
+  ],
+  "pet.wolf.name": [
+    "Серый волк",
+    "Gray Wolf"
+  ],
+  "pet.skel.name": [
+    "Скелет",
+    "Skeleton"
+  ],
+  "pet.fairy.name": [
+    "Теневая фея",
+    "Shadow Fairy"
+  ],
+  "pet.mistlynx.name": [
+    "Туманный хищник",
+    "Mist Stalker"
+  ],
+  "pet.ironboar.name": [
+    "Железный зверь",
+    "Iron Beast"
+  ],
+  "pet.iceowl.name": [
+    "Ледяной призрак",
+    "Ice Wraith"
+  ],
+  "pet.starbat.name": [
+    "Пожиратель света",
+    "Light Eater"
+  ],
+  "pet.griffin.name": [
+    "Грифон рассвета",
+    "Dawn Griffin"
+  ],
+  "pet.titan.name": [
+    "Рунный титан",
+    "Rune Titan"
+  ],
+  "pet.seraph.name": [
+    "Серафим",
+    "Seraph"
+  ],
+  "pet.cerberus.name": [
+    "Цербер бездны",
+    "Abyss Cerberus"
+  ],
+  "pet.wyrm.name": [
+    "Древний вирм",
+    "Ancient Wyrm"
+  ],
+  "pet.barkheart.name": [
+    "Страж корней",
+    "Root Guardian"
+  ],
+  "pet.geode.name": [
+    "Кристальный голем",
+    "Crystal Golem"
+  ],
+  "pet.cinderwing.name": [
+    "Крыло пепла",
+    "Ashwing"
+  ],
+  "pet.mirehex.name": [
+    "Болотная ведунья",
+    "Marsh Witch"
+  ],
+  "pet.glyph.name": [
+    "Рунописец",
+    "Runescribe"
+  ],
+  "pet.rimefang.name": [
+    "Снежный клык",
+    "Frostfang"
+  ],
+  "pet.starweaver.name": [
+    "Ткач звёзд",
+    "Starweaver"
+  ],
+  "pet.dawnblade.name": [
+    "Клинок рассвета",
+    "Dawnblade"
+  ],
+  "pet.mirage.name": [
+    "Дева миражей",
+    "Mirage Maiden"
+  ],
+  "pet.nightclaw.name": [
+    "Лунный ловчий",
+    "Moon Hunter"
+  ],
+  "pet.lunaria.name": [
+    "Жрица прилива",
+    "Tide Priestess"
+  ],
+  "pet.skyward.name": [
+    "Хранитель зенита",
+    "Zenith Guardian"
+  ],
+  "pet.reaver.name": [
+    "Жнец глубин",
+    "Deep Reaver"
+  ],
+  "pet.foresight.name": [
+    "Провидец пустоты",
+    "Void Seer"
+  ],
+  "pet.oathkeeper.name": [
+    "Рыцарь клятвы",
+    "Oath Knight"
+  ],
+  "pet.dusk.name": [
+    "Тень эпох",
+    "Shadow of Ages"
+  ],
+  "zone.0.name": [
+    "Лес пробуждения",
+    "Awakening Forest"
+  ],
+  "zone.1.name": [
+    "Забытые катакомбы",
+    "Forgotten Catacombs"
+  ],
+  "zone.2.name": [
+    "Пепельные руины",
+    "Ashen Ruins"
+  ],
+  "zone.3.name": [
+    "Туманные земли",
+    "Mistlands"
+  ],
+  "zone.4.name": [
+    "Железные пустоши",
+    "Iron Wastes"
+  ],
+  "zone.5.name": [
+    "Северный предел",
+    "Northern Reach"
+  ],
+  "zone.6.name": [
+    "Край угасших звёзд",
+    "Land of Fading Stars"
+  ],
+  "zone.7.name": [
+    "Земли рассвета",
+    "Dawnlands"
+  ],
+  "zone.8.name": [
+    "Стеклянная пустыня",
+    "Glass Desert"
+  ],
+  "zone.9.name": [
+    "Лунные топи",
+    "Moon Marshes"
+  ],
+  "zone.10.name": [
+    "Небесный разлом",
+    "Sky Rift"
+  ],
+  "zone.11.name": [
+    "Бездонный каньон",
+    "Bottomless Canyon"
+  ],
+  "zone.12.name": [
+    "Предел пустоты",
+    "Void's Edge"
+  ],
+  "zone.13.name": [
+    "Вечный престол",
+    "Eternal Throne"
+  ],
+  "racial.shadow.bolt.name": [
+    "Теневой импульс",
+    "Shadow Pulse"
+  ],
+  "racial.shadow.drain.name": [
+    "Похищение жизни",
+    "Life Drain"
+  ],
+  "racial.shadow.curse.name": [
+    "Проклятие уязвимости",
+    "Curse of Vulnerability"
+  ],
+  "racial.shadow.ward.name": [
+    "Плащ теней",
+    "Shadow Cloak"
+  ],
+  "racial.shadow.stun.name": [
+    "Разрыв воли",
+    "Will Break"
+  ],
+  "racial.dawn.bolt.name": [
+    "Кара света",
+    "Light's Wrath"
+  ],
+  "racial.dawn.drain.name": [
+    "Исцеляющее сияние",
+    "Healing Radiance"
+  ],
+  "racial.dawn.curse.name": [
+    "Печать правосудия",
+    "Seal of Justice"
+  ],
+  "racial.dawn.ward.name": [
+    "Божественный барьер",
+    "Divine Barrier"
+  ],
+  "racial.dawn.stun.name": [
+    "Ослепляющая вспышка",
+    "Blinding Flash"
+  ],
+  "racial.wild.bolt.name": [
+    "Удар дикого зверя",
+    "Wild Beast Strike"
+  ],
+  "racial.wild.drain.name": [
+    "Дыхание природы",
+    "Nature's Breath"
+  ],
+  "racial.wild.curse.name": [
+    "Ядовитые шипы",
+    "Venom Thorns"
+  ],
+  "racial.wild.ward.name": [
+    "Звериные инстинкты",
+    "Beast Instincts"
+  ],
+  "racial.wild.stun.name": [
+    "Оплетающие корни",
+    "Entangling Roots"
+  ],
+  "profession.novice.name": [
+    "Искатель",
+    "Seeker"
+  ],
+  "skill.owner.common": [
+    "Общие",
+    "Common"
+  ],
+  "zone.0.short": [
+    "Лес",
+    "Forest"
+  ],
+  "zone.1.short": [
+    "Катакомбы",
+    "Catacombs"
+  ],
+  "zone.2.short": [
+    "Руины",
+    "Ruins"
+  ],
+  "zone.3.short": [
+    "Туманы",
+    "Mistlands"
+  ],
+  "zone.4.short": [
+    "Пустоши",
+    "Wastes"
+  ],
+  "zone.5.short": [
+    "Север",
+    "North"
+  ],
+  "zone.6.short": [
+    "Край звёзд",
+    "Stars"
+  ],
+  "zone.7.short": [
+    "Рассвет",
+    "Dawn"
+  ],
+  "zone.8.short": [
+    "Пустыня",
+    "Desert"
+  ],
+  "zone.9.short": [
+    "Лунные топи",
+    "Marshes"
+  ],
+  "zone.10.short": [
+    "Небеса",
+    "Sky"
+  ],
+  "zone.11.short": [
+    "Каньон",
+    "Canyon"
+  ],
+  "zone.12.short": [
+    "Пустота",
+    "Void"
+  ],
+  "zone.13.short": [
+    "Престол",
+    "Throne"
   ]
 };
   const languages=['ru','en'];

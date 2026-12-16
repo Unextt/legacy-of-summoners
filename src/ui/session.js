@@ -1,6 +1,11 @@
 
 const G=Game,KEY='legacy-summoners-v014';let storageBytes=null;
 const journal=createJournal(G,KEY,()=>localStorage);
+// Stable IDs for display only: never translate the rules or serialized state.
+const displayName=(kind,id)=>LosI18n.t(kind+'.'+id+'.name');
+const displayProfession=x=>x.spec?displayName('spec',x.spec):x.path?displayName('path',x.path):displayName('profession','novice');
+const displaySkillName=(x,id)=>G.raceSlots.includes(id)?displayName('racial.'+x.race,id):displayName('skill',id);
+const displaySkillOwner=a=>a.spec?displayName('spec',a.spec):a.path?displayName('path',a.path):LosI18n.t('skill.owner.common');
 const petIndividual=G.individualPetSkills;
 function petIndividualCd(id,mode){const v=petIndividual[id];return mode==='auto'?v.autoCd:v.manualCd;}
 function petIndividualCdText(id){const v=petIndividual[id];return v.autoCd===v.manualCd?v.autoCd+' с':v.autoCd+' с (авто) / '+v.manualCd+' с (ручной)';}

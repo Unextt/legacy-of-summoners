@@ -27,6 +27,11 @@ assert.equal(create({systemLanguage:'fr'}).language,'ru');assert.equal(normalize
 const unavailable=create({storage:{getItem(){throw Error('denied')},setItem(){throw Error('quota')}},systemLanguage:'en'});assert.equal(unavailable.setLanguage('ru'),'ru');
 const html=fs.readFileSync('summoners-v010c-demo.html','utf8'),kernel=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'e6f3a4782d5388abe51e2aaf5c1a622e5133e59c2daec9cc2c06d0af4be0f50a','Localization must not change the rules after the approved R1.1 gameplay correction');
+// Stable-ID dictionaries must cover every named entity and every racial variant.
+const G=new Function(kernel+'\nreturn Game')();
+for(const [kind,catalog] of Object.entries({path:G.paths,spec:G.specs,skill:G.skills,pet:G.pets,zone:G.zones}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);
+for(const race of Object.keys(G.races)){const s=G.fresh('QA',race);for(const id of G.raceSlots)assert.equal(dictionaries.ru['racial.'+race+'.'+id+'.name'],G.racialSkill(s,id).name);}
+assert.equal(dictionaries.en['skill.legend_beast_1.name'],"Hunter's Cry");
 const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
 assert(rows.some(x=>x.path==='i18n.js'),'Offline dictionary not cached');
-console.log(JSON.stringify({stage:'RELEASE.1.1',keys:keys.length,localeStorage:'isolated',kernel:'gameplay correction baseline',languages,complete:false}));
+console.log(JSON.stringify({stage:'RELEASE.1.2',keys:keys.length,localeStorage:'isolated',kernel:'gameplay correction baseline',languages,complete:false}));

@@ -43,7 +43,14 @@ fs.mkdirSync(out,{recursive:true});
    await page.reload();await page.waitForFunction(()=>!!window.LosI18n);
    assert.equal(await page.locator('html').getAttribute('lang'),expected);
    assert.equal(await page.evaluate(()=>s.name),'QA Origin');
-   checks.push({locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   // Synthetic profile, isolated browser only: verify translated names on actual screens.
+   await page.evaluate(()=>{Object.assign(s,{lv:65,path:'summoner',spec:'beast',jlv:30});s.skill.legend_beast_1=1;tab='skills';era().growth='active';render();});
+   assert((await page.locator('#ui21Active').innerText()).includes(expected==='ru'?'Охотничий клич':"Hunter's Cry"));
+   await page.evaluate(()=>{const id=G.grantPet(s,'wolf');G.assignPet(s,id,'active');petSelected=id;tab='pets';render();});
+   assert((await page.locator('#app').innerText()).includes(expected==='ru'?'Серый волк':'Gray Wolf'));
+   await page.evaluate(()=>{tab='hunt';worldPage='field';render();});
+   assert((await page.locator('#app').innerText()).includes(expected==='ru'?'Лес пробуждения':'Awakening Forest'));
+   checks.push({entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   assert.deepEqual(errors,[]);
