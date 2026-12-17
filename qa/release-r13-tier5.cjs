@@ -1,7 +1,7 @@
 'use strict';
 // Reproducible Tier V diagnostic; synthetic gear is not proof of obtainable progression.
 const seed=n=>()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
-function run(G){
+function run(G,{extended=false}={}){
  const rows=[],builds=Object.entries(G.paths).flatMap(([path,p])=>p.specs.map(spec=>({path,spec})));
  for(const [i,{path,spec}] of builds.entries()){
   const rng=seed(1000+i),s=G.fresh('Tier V QA',Object.keys(G.races)[i%3]);
@@ -48,20 +48,44 @@ function run(G){
   s.clears.eternalTrial=1;s.dominion=G.Dominion.get(s);s.dominion.lands.fill(5);s.dominion.lords.fill(4);
   const raw=JSON.stringify(s);
   for(let lord=0;lord<6;lord++){
-   const z=G.load(raw);if(!z||!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
-   const random=seed(52000+i*100+lord);let ticks=0;
-   while(z.fight&&ticks<2400){
-    if(ticks%4===0){
-     if(z.hp/G.maxHp(z)<=.45)G.potion(z);
-     for(const key of z.farm.skills){
-      if(key==='stun'&&!z.fight.telegraph)continue;
-      if(['drain','renewal','spiritward'].includes(key)&&z.hp/G.maxHp(z)>.7)continue;
-      if(G.cast(z,key,random))break;
+   const baseline=z=>z.farm.skills;
+   const strategies=[
+    {name:'baseline',order:baseline,potion:.45,heal:.7},
+    {name:'class-first',order:z=>[...new Set(['stun',...classSkills,...z.farm.skills])],potion:.55,heal:.8},
+    {name:'survival',order:z=>[...new Set(['stun','ward','spiritward','renewal','drain',...classSkills,...z.farm.skills])],potion:.65,heal:.9},
+    {name:'damage-first',order:z=>[...new Set(['stun',...classSkills,...skills.filter(k=>k.startsWith('sig_')),'bolt',...z.farm.skills])],potion:.4,heal:.6}
+   ];
+   function trial(strategy,seedOffset){
+    const z=G.load(raw);if(!z||!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
+    const random=seed(52000+i*100+lord+seedOffset);let ticks=0;
+    const order=strategy.order(z).filter(k=>skills.includes(k));
+    while(z.fight&&ticks<2400){
+     if(ticks%4===0){
+      const ratio=z.hp/G.maxHp(z);
+      if(ratio<=strategy.potion)G.potion(z);
+      for(const key of order){
+       if(key==='stun'&&!z.fight.telegraph)continue;
+       if(['drain','renewal','spiritward'].includes(key)&&ratio>strategy.heal)continue;
+       if(G.cast(z,key,random))break;
+      }
      }
+     G.tick(z,random,.25);ticks++;
     }
-    G.tick(z,random,.25);ticks++;
+    return {strategy:strategy.name,seedOffset,result:z.dominion.lords[lord]>=5?'win':z.fight?'timeout':'defeat',seconds:ticks/4,heroHp:z.hp,bossHp:z.fight?.hp??null};
    }
-   rows.push({spec,lord,result:z.dominion.lords[lord]>=5?'win':z.fight?'timeout':'defeat',seconds:ticks/4});
+   const first=trial(strategies[0],0);
+   const attempts=[first];
+   if(extended){
+    // Validate baseline wins on an independent seed; try alternatives for every pair
+    // without two wins. Same fixture, same two seeds, no stat or boss modifications.
+    attempts.push(trial(strategies[0],100000));
+    if(!attempts.every(a=>a.result==='win'))for(const strategy of strategies.slice(1)){
+     const a=trial(strategy,0),b=trial(strategy,100000);attempts.push(a,b);
+     if(a.result==='win'&&b.result==='win')break;
+    }
+   }
+   const repeatable=strategies.map(s=>s.name).find(name=>attempts.filter(a=>a.strategy===name&&a.result==='win').length===2)||null;
+   rows.push({spec,lord,result:first.result,seconds:first.seconds,...(extended?{repeatable,attempts}: {})});
   }
  }
  if(rows.length!==90)throw Error('expected 90 trials');
@@ -69,10 +93,13 @@ function run(G){
 }
 if(require.main===module){
  const fs=require('node:fs'),{loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
- const rows=run(loadEngine(fs.readFileSync(GAME)));
+ const extended=process.argv.includes('--extended');
+ const rows=run(loadEngine(fs.readFileSync(GAME)),{extended});
+ const summary={pairs:rows.length,baselineWins:rows.filter(r=>r.result==='win').length,...(extended?{repeatablePairs:rows.filter(r=>r.repeatable).length,unresolved:rows.filter(r=>!r.repeatable).map(r=>({spec:r.spec,lord:r.lord})),trials:rows.reduce((n,r)=>n+r.attempts.length,0)}:{})};
  fs.mkdirSync('qa-output/release-i18n',{recursive:true});
- fs.writeFileSync('qa-output/release-i18n/r13-tier5.json',JSON.stringify({rows,limitations:'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
- console.log('R1.3 TIER V '+JSON.stringify(rows));
- if(process.argv.includes('--gate')&&rows.some(r=>r.result!=='win'))process.exitCode=1;
+ fs.writeFileSync('qa-output/release-i18n/r13-tier5'+(extended?'-extended':'')+'.json',JSON.stringify({summary,rows,limitations:extended?'Two deterministic seeds per attempted rotation; synthetic upgrades, no unique hero equipment or relic/wing optimization. Unresolved pairs are not proof of impossibility.':'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
+ console.log('R1.3 TIER V SUMMARY '+JSON.stringify(summary));
+ if(!extended)console.log('R1.3 TIER V '+JSON.stringify(rows));
+ if(process.argv.includes('--gate')&&rows.some(r=>extended?!r.repeatable:r.result!=='win'))process.exitCode=1;
 }
 module.exports={run};
