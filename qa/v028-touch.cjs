@@ -124,7 +124,12 @@ async function exercise(b,l,width){
  assert(await p.evaluate(()=>[...app.querySelectorAll('#merchant .trade-row')].every(b=>G.gear[b.dataset.act.split(':').at(-1)].slot==='weapon')));
  await tap('era:goods:supply');await tap('infoOpen:trade/buy:potion');
  const g=await p.evaluate(()=>s.gold);
- await tap('buy:potion');assert.equal(await p.evaluate(()=>s.gold),g-15);await tap('.info-close');
+ await p.evaluate(()=>{LosI18n.setLanguage('en');render();});
+ await tap('buy:potion');assert.equal(await p.evaluate(()=>s.gold),g-15);
+ assert.equal(await p.locator('.toast').textContent(),"Purchase completed",'purchase toast must be English');
+ await p.evaluate(()=>{LosI18n.setLanguage('ru');render();});
+ assert.equal(await p.locator('.toast').textContent(),'Покупка совершена','purchase toast must be Russian');
+ await tap('.info-close');
  await tap('tab:settings');await tap('era:more:save');await shot('save');
  assert(await p.locator('[data-act="reset"]').isHidden());
  const [download]=await Promise.all([p.waitForEvent('download',{timeout:6000}),tap('export')]);
@@ -163,10 +168,14 @@ async function exercise(b,l,width){
  assert.deepEqual(await p.evaluate(()=>[...invMarked].sort()),beforeBulk.eligible);
  await tap('invUnmark');
  assert.equal(await p.evaluate(()=>invMarked.size),0);
+ await p.evaluate(()=>{LosI18n.setLanguage('en');render();});
  await tap('invMarkAll');
  const canceled=await p.evaluate(()=>JSON.stringify({owned:s.owned,items:s.items,gold:s.gold,cubes:s.cubes,armorCubes:s.armorCubes,amber:s.amber}));
- p.once('dialog',d=>d.dismiss());
+ let canceledPrompt='';
+ p.once('dialog',async d=>{canceledPrompt=d.message();await d.dismiss();});
  await tap('invSalvageMarked');
+ assert(canceledPrompt.startsWith('Salvage '+beforeBulk.eligible.length+' items for '),'bulk confirmation must be English');
+ assert(!/[А-Яа-яЁё]/u.test(canceledPrompt),'bulk confirmation contains untranslated material');
  assert.equal(await p.evaluate(()=>JSON.stringify({owned:s.owned,items:s.items,gold:s.gold,cubes:s.cubes,armorCubes:s.armorCubes,amber:s.amber})),canceled,'canceling bulk salvage must not change inventory or rewards');
  const expectedLoot=await p.evaluate(()=>{
   const quote=G.bulkSalvageQuote(s,[...invMarked]);
@@ -178,6 +187,9 @@ async function exercise(b,l,width){
  assert.deepEqual(await p.evaluate(()=>s.owned.slice().sort()),beforeBulk.protectedIds);
  assert.deepEqual(await p.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,s[k]])),Object.keys(expectedLoot)),expectedLoot);
  assert(await p.evaluate(()=>!!G.load(JSON.stringify(s))),'save after bulk salvage');
+ assert.equal(await p.locator('.toast').textContent(),'Items salvaged: '+beforeBulk.eligible.length);
+ await p.evaluate(()=>{LosI18n.setLanguage('ru');render();});
+ assert.equal(await p.locator('.toast').textContent(),'Разобрано предметов: '+beforeBulk.eligible.length);
  console.log('PASS',width,'R1.3.1 select all, protected gear, cancel and salvage');
 
  // R1.3.2: summary text must be visible in the skill detail in both locales.
