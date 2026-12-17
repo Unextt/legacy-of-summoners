@@ -17,3 +17,47 @@ for(let i=0;i<6;i++){
  }
 }
 console.log('R1.3 XP and all six lord reward paths PASS');
+
+ // R1.3 acceptance diagnostics: real XP award function and actual combat ticks.
+ const {loadEngine,get}=require('./merge-pwa-fixture.cjs');
+ const {builds,make,seed,rotate}=require('./v018-rifts-balance.cjs');
+ const R12=loadEngine(get('aba3f1ca7a80095e99dce5e67d9099214d2c0db0'));
+ const current=loadEngine(fs.readFileSync('summoners-v010c-demo.html'));
+ function progression(engine,offline){
+  const s=engine.fresh('Progression QA'),milestones={},targets=[20,50,80,110,130,150];
+  // Isolate progression from equipment, optional bonuses, quests and time spent in combat.
+  let awards=0;
+  if(offline) G.offlineRewardStates.add(s);
+  while(s.lv<150&&awards<250000){
+   const e=engine.enemies.filter(e=>!e.boss&&!e.dungeonOnly&&e.lv<=s.lv).sort((a,b)=>b.lv-a.lv)[0];
+   assert(e&&e.xp>0,'missing eligible enemy at '+s.lv);
+   const raw=Math.floor(e.xp*(s.lv>=50?.82:1));
+   const previous=s.lv;engine.gain(s,raw);awards++;
+   for(const t of targets)if(previous<t&&s.lv>=t)milestones[t]=awards;
+  }
+  assert.equal(s.lv,150,'progression must reach level cap');
+  return milestones;
+ }
+ // Use the exposed engine for the offline flag, rather than a flag from another VM.
+ const prior=progression(R12,false),active=progression(current,false),offline=progression(G,true);
+ assert(active[150]>prior[150],'R1.3 should slow progression');
+ assert(offline[150]>active[150],'offline progression should be slower');
+ console.log('R1.3 PROGRESSION '+JSON.stringify({prior,active,offline,unit:'synthetic XP awards, not playtime'}));
+ const matrix=[];
+ for(const [i,build] of builds.entries())for(const band of [0,2])for(const lord of [0,5]){
+  const s=make(current,150,build,band,i);
+  s.clears.eternalTrial=1;s.dominion=current.Dominion.get(s);
+  s.dominion.lands[[1,3,5,7,10,13][lord]]=1;
+  assert(current.Dominion.enter(s,'lord',lord,1));
+  const hp=s.fight.hp,rng=seed(13000+i*100+lord*10+band);let ticks=0;
+  while(s.fight&&ticks<480){
+   if(ticks%4===0)rotate(current,s,rng);
+   current.tick(s,rng,.25);ticks++;
+  }
+  assert(Number.isFinite(s.hp)&&s.hp>=0);
+  matrix.push({spec:build.spec,band,lord,seconds:ticks/4,outcome:s.dominion.lords[lord]>=1?'win':s.fight?'timeout':'defeat',heroHp:s.hp,bossHp:s.fight?.hp??null,initialBossHp:hp});
+ }
+ assert.equal(matrix.length,60);
+ console.log('R1.3 LORD MATRIX '+JSON.stringify(matrix));
+ fs.mkdirSync('qa-output/release-i18n',{recursive:true});
+ fs.writeFileSync('qa-output/release-i18n/r13-balance.json',JSON.stringify({progression:{prior,active,offline},matrix,limitations:'Synthetic XP awards; seeded 120-second combat samples; no actual player save or full campaign.'},null,2));
