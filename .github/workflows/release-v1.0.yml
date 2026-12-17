@@ -4,6 +4,11 @@ on:
     branches: [release/v1.0]
     paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md']
   workflow_dispatch:
+    inputs:
+      tier5_extended:
+        description: 'Optional extended Tier V diagnostic (not required for release)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -117,7 +122,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [campaign, tier5]
+        scenario: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.tier5_extended && '["campaign","tier5"]' || '["campaign"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

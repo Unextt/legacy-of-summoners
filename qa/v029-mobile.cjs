@@ -22,7 +22,14 @@ const engine=process.argv[2],out='qa-output/v029/'+engine;
    for(const action of ['era:growth:job','era:growth:passive','era:growth:active','era:growth:cards','era:skillCardFilter:own','era:skillCardFilter:foreign','era:skillCardFilter:all','tab:pets','tab:inventory','invpage:cards','tab:hunt','world:dungeon','world:rifts','world:field','infoOpen:arena','infoClose','infoOpen:autoskills','infoClose','infoOpen:worldmap','infoClose']){
     const metrics=await p.evaluate(async action=>{
      act(action);if(action==='era:growth:job'){for(const d of app.querySelectorAll('#legendTalents details'))d.open=true;if(app.querySelectorAll('#legendTalents [data-act^="talentTrain:"]').length!==12)throw Error('Missing talents');}
-     if(action==='era:growth:cards'&&!app.innerText.includes('Моя специализация'))throw Error('Cards not grouped');
+     if(action==='era:growth:cards'||action.startsWith('era:skillCardFilter:')){
+      const prefix=LosI18n.language==='ru'?'Моя специализация':'My specialization';
+      const headings=[...app.querySelectorAll('.ui21-skill-group h3')];
+      const own=headings.find(el=>el.textContent.startsWith(prefix));
+      const foreignOnly=action==='era:skillCardFilter:foreign';
+      if(foreignOnly?!!own:!own)throw Error('Cards not grouped correctly: '+LosI18n.language+' '+action+' '+headings.map(el=>el.textContent).join(' | '));
+      if(action.startsWith('era:skillCardFilter:')&&!app.querySelector('[data-act="'+action+'"].selected'))throw Error('Card filter not selected: '+action);
+     }
      const bad=[];for(const el of app.querySelectorAll('button:not(.inv-backdrop),select,.legend-sprite')){const r=el.getBoundingClientRect();if(!r.width||el.closest('.atlas-viewport'))continue;if(r.left<-1||r.right>innerWidth+1)bad.push([el.dataset.act||el.className,r.left,r.right]);}
      const sprites=[...new Set([...app.querySelectorAll('.legend-sprite')].map(x=>getComputedStyle(x).backgroundImage.match(/url\(["']?([^"')]+atlas-\d+\.webp)/)?.[1]).filter(Boolean))];
      for(const url of sprites){const img=new Image();img.src=url;await img.decode();if(img.naturalWidth!==960||img.naturalHeight!==480)throw Error('Invalid atlas '+url);}
