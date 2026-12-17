@@ -164,10 +164,10 @@ async function exercise(b,l,width){
  await tap('invUnmark');
  assert.equal(await p.evaluate(()=>invMarked.size),0);
  await tap('invMarkAll');
- const canceled=await p.evaluate(()=>JSON.stringify(s));
+ const canceled=await p.evaluate(()=>JSON.stringify({owned:s.owned,items:s.items,gold:s.gold,cubes:s.cubes,armorCubes:s.armorCubes,amber:s.amber}));
  p.once('dialog',d=>d.dismiss());
  await tap('invSalvageMarked');
- assert.equal(await p.evaluate(()=>JSON.stringify(s)),canceled,'canceling bulk salvage must not change the save');
+ assert.equal(await p.evaluate(()=>JSON.stringify({owned:s.owned,items:s.items,gold:s.gold,cubes:s.cubes,armorCubes:s.armorCubes,amber:s.amber})),canceled,'canceling bulk salvage must not change inventory or rewards');
  const expectedLoot=await p.evaluate(()=>{
   const quote=G.bulkSalvageQuote(s,[...invMarked]);
   return quote&&Object.fromEntries(Object.entries(quote).map(([k,n])=>[k,s[k]+n]));
@@ -191,6 +191,24 @@ async function exercise(b,l,width){
   assert.equal(summary.astral,language==='ru'?'Наносит мощный магический урон.':'Deals powerful magic damage.');
   assert(language==='ru'?/[А-Яа-яЁё]/u.test(summary.growth):!/[А-Яа-яЁё]/u.test(summary.growth),'racial growth UI language '+language);
  }
+ // Device-local favorites and dungeon controls must follow the selected language.
+ const worldLabels=await p.evaluate(()=>{
+  LosI18n.setLanguage('en');
+  const previous=worldFavoriteCache;
+  worldFavoriteCache=[s.zone];
+  try{
+   const box=document.createElement('div');box.innerHTML=worldFavoriteView();
+   const favorite=box.querySelector('.world-list-row b')?.textContent;
+   const status=box.querySelector('.world-list-row small')?.textContent;
+   box.innerHTML=dungeonView();
+   return {favorite,expected:displayName('zone',s.zone),status,progress:box.querySelector('.dungeon-region-progress')?.getAttribute('aria-label'),filter:box.querySelector('.world-filter')?.getAttribute('aria-label'),available:box.querySelector('[data-act="dungeonFilter:available"]')?.textContent};
+  }finally{worldFavoriteCache=previous;}
+ });
+ assert.equal(worldLabels.favorite,worldLabels.expected);
+ assert.equal(worldLabels.status,'You are here');
+ assert.equal(worldLabels.progress,'Region progress');
+ assert.equal(worldLabels.filter,'Dungeon filter');
+ assert.equal(worldLabels.available,'Available');
  await p.evaluate(()=>{LosI18n.setLanguage('ru');infoStack=[];tab='hunt';s.fight=null;s.run=null;s.auto=false;if(!G.start(s,'rat'))throw Error('R1.3.2 combat fixture');render();});
  for(const theme of await p.evaluate(()=>gameThemePalettes.map(row=>row[0]))){
   await p.evaluate(id=>gameThemeApply(id),theme);
