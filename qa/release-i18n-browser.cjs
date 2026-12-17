@@ -166,6 +166,27 @@ async function coldOffline(lab,browser,errors){
    assert.equal(shopLocale[0].name,expected==='ru'?'Усилитель опыта':'EXP Booster');
    assert(shopLocale[1].desc.includes(expected==='ru'?'Восстанавливает':'Restores'));
    assert(shopLocale[2].desc.includes(expected==='ru'?'Серый волк':'Gray Wolf'));
+   const petAndCollections=await page.evaluate(()=>{
+    const plain=html=>{const template=document.createElement('template');template.innerHTML=html;return template.content.textContent;};
+    const species=Object.keys(G.pets);
+    const book=petBookState();
+    book.mode='species';book.picks=['wolf','fairy'];
+    return {
+     pets:[petBookView(),petBookCompare(),...species.map(petBookDetail)].map(plain),
+     detail:plain(infoPetView(s.activePet)),cap:G.petTrainCap(s.pets[s.activePet]),
+     auras:['field','arena','chests'].map(mode=>plain(auraView(mode))),
+     relics:Object.keys(G.Echo.effects).map(id=>plain(echoEffectLine(id)))
+    };
+   });
+   assert(petAndCollections.detail.includes((expected==='ru'?'до ':'max ')+petAndCollections.cap));
+   assert(petAndCollections.pets[0].includes(expected==='ru'?'Сравнение':'Compare'));
+   assert(petAndCollections.auras[0].includes(expected==='ru'?'Стихии':'Elements'));
+   assert.equal(petAndCollections.relics.length,83);
+   if(expected==='en'){
+    for(const text of [...petAndCollections.pets,...petAndCollections.auras,...petAndCollections.relics]){
+     assert(!/[А-Яа-яЁё]/u.test(text),text);
+    }
+   }
    const cityLocale=await page.evaluate(()=>({
     city:cityView(),quest:worldQuestDetail('q1'),title:cityTitles(),
     contracts:Object.values(G.guildContracts).map(guildContractText)
@@ -201,7 +222,7 @@ async function coldOffline(lab,browser,errors){
    const translated="Александр, you've reached level 30! Well done.";
    assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
    assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
-   checks.push({cityLocale:true,map:true,inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   checks.push({petAndCollections:true,cityLocale:true,map:true,inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   const offline=engine==='chromium'?await coldOffline(lab,browser,errors):null;

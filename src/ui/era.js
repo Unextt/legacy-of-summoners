@@ -64,8 +64,8 @@ function eraHero(){
 function eraActivity(){
  const q=petPanel(),roster=Object.keys(s.pets);
  const link=(role,n)=>btn(n+' · '+roster.filter(id=>G.petRole(s,id)===role).length,'era:roster:'+role,false,q.filter===role?'selected':'');
- const member=(id,n)=>id&&s.pets[id]?btn(n+' · '+esc(G.petDef(s,id).name),'p24:pick:'+id,false,petSelected===id?'selected':''):'';
- return '<div class="era-team">'+member(s.activePet,'I')+member(s.echo.second,'II')+link('farm','Ферма')+'</div>';
+ const member=(id,n)=>id&&s.pets[id]?btn(n+' · '+esc(displayName('pet',G.petSpecies(s,id))),'p24:pick:'+id,false,petSelected===id?'selected':''):'';
+ return '<div class="era-team">'+member(s.activePet,'I')+member(s.echo.second,'II')+link('farm',LosI18n.t('pet.ui.farmLink'))+'</div>';
 }
 function eraNavAlerts(){
  return ['hunt','inventory','shop','skills'].filter(eraAlerts).join(' ');

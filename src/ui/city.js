@@ -107,7 +107,7 @@ function cityParcelLine(line){
  if(prize||line==='Ларец крыльев')return cityChoiceName(prize||'wing');
  const card=line.match(/^Пустая карта: (.+)$/u);
  if(card)return LosI18n.t('city.ui.emptyCard',{name:LosI18n.message(card[1])});
- return line.split(/( ×\d+| · )/u).map(part=>LosI18n.message(part)).join('');
+ return line.split(/( ×\d+| · )/u).map(part=>part==='Кристаллы'?uiLabel(part):LosI18n.message(part)).join('');
 }
 function cityParcelView(){
  const entries=Object.entries(s.cityStory.parcels),history=s.cityStory.history;

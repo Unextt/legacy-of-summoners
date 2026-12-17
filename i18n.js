@@ -21115,6 +21115,1070 @@
   "guide.current.pets": [
     "В обычной охоте оба призванных питомца получают базовый опыт врага, ферма — 40%. Репутация может усилить опыт. В разломах оба активных питомца также получают опыт. В офлайне ферма получает пассивный опыт за свободные полные минуты в пределах 2 ч. Пределы — уровень героя и стадия эволюции. Пояс и обычный резерв не получают боевой опыт. Сила повышает атаку, навык — его эффект, единство — бонус героя.",
     "In normal hunting, both summoned pets receive the enemy’s base EXP and the farm receives 40%. Reputation can increase EXP. Both active pets also gain EXP in rifts. Offline, the farm gains passive EXP for idle full minutes within the 2-hour limit. Hero level and evolution stage cap progression. Belt and reserve pets do not earn combat EXP. Power boosts attack, skill training boosts the skill effect, and Unity improves the hero’s bonus."
+  ],
+  "aura.ui.preview": [
+    "Предпросмотр: ",
+    "Preview: "
+  ],
+  "aura.ui.empty": [
+    "Аура не выбрана",
+    "No aura selected"
+  ],
+  "aura.ui.collection": [
+    "Ауры · ",
+    "Auras · "
+  ],
+  "aura.ui.chests": [
+    " · сундуков ",
+    " · chests "
+  ],
+  "aura.ui.ariaCollection": [
+    "Коллекция аур",
+    "Aura collection"
+  ],
+  "aura.ui.elements": [
+    "Стихии",
+    "Elements"
+  ],
+  "aura.ui.chestTab": [
+    "Сундук · ",
+    "Chest · "
+  ],
+  "aura.ui.exchange": [
+    "Обменять {cost} пыли на сундук",
+    "Trade {cost} dust for a chest"
+  ],
+  "aura.ui.duplicate": [
+    " · дубликат, +{dust} пыли",
+    " · duplicate, +{dust} dust"
+  ],
+  "aura.ui.new": [
+    " · новая аура",
+    " · new aura"
+  ],
+  "aura.ui.pity": [
+    "Гарантия к {max}-му открытию. Серия {pity}/{max}.",
+    "Guaranteed by chest {max}. Progress {pity}/{max}."
+  ],
+  "aura.ui.none": [
+    "Не выбрана",
+    "None selected"
+  ],
+  "aura.ui.arenaHint": [
+    "Награды за ранги. Не влияют на силу и добычу.",
+    "Rank rewards with no combat or loot bonuses."
+  ],
+  "aura.ui.fieldHint": [
+    "Одна активная аура: бонус EXP или золота, без боевых характеристик.",
+    "Equip one aura for bonus XP or gold."
+  ],
+  "aura.ui.view": [
+    "Посмотреть ",
+    "View "
+  ],
+  "aura.ui.points": [
+    " оч.",
+    " pts"
+  ],
+  "aura.ui.gold": [
+    "золота",
+    "gold"
+  ],
+  "aura.ui.equipped": [
+    "Выбрана",
+    "Equipped"
+  ],
+  "aura.ui.locked": [
+    "Закрыта",
+    "Locked"
+  ],
+  "pet.ui.level": [
+    "ур. {level}",
+    "Lv. {level}"
+  ],
+  "pet.ui.shopBoss": [
+    " · победить {name}",
+    " · defeat {name}"
+  ],
+  "pet.ui.shopRequirement": [
+    "Ур. {level} · открыта область «{zone}»{boss}",
+    "Lv. {level} · unlock {zone}{boss}"
+  ],
+  "pet.ui.bookAria": [
+    " — сведения",
+    " — details"
+  ],
+  "pet.ui.ownedCount": [
+    "Есть: {count}",
+    "Owned: {count}"
+  ],
+  "pet.ui.compareCount": [
+    "Сравнение · {count}/2",
+    "Compare · {count}/2"
+  ],
+  "pet.ui.cardsCount": [
+    " · карт ",
+    " · cards "
+  ],
+  "pet.ui.zoneOpen": [
+    "Открыто",
+    "Unlocked"
+  ],
+  "pet.ui.zoneClosed": [
+    "Закрыто",
+    "Locked"
+  ],
+  "pet.ui.notSold": [
+    "Не продаётся",
+    "Unavailable"
+  ],
+  "pet.ui.gold": [
+    " золота",
+    " gold"
+  ],
+  "pet.ui.locked": [
+    " · закрыто",
+    " · locked"
+  ],
+  "pet.ui.auctionBoss": [
+    " после победы над боссом",
+    " after defeating the boss"
+  ],
+  "pet.ui.auctionCycle": [
+    "1 за цикл с ур. {level} в открытой области{boss}",
+    "1 per cycle from Lv. {level} in an unlocked region{boss}"
+  ],
+  "pet.ui.auctionCard": [
+    "Карта доступна в каталоге",
+    "Card available in the catalog"
+  ],
+  "pet.ui.masteryChance": [
+    "С твоим мастерством {rank}/5",
+    "With your mastery {rank}/5"
+  ],
+  "pet.ui.secondsSuffix": [
+    " с",
+    "s"
+  ],
+  "pet.ui.fromLevel": [
+    "с ",
+    "from "
+  ],
+  "pet.ui.maxEvolution": [
+    "Максимальная",
+    "Maximum"
+  ],
+  "pet.ui.levelCap": [
+    "Предел",
+    "At cap"
+  ],
+  "pet.ui.compareSpecies": [
+    "Равные условия: уровень героя, стандартная стадия, без развития.",
+    "Equal conditions: hero level, standard evolution stage, no training."
+  ],
+  "pet.ui.compareOwned": [
+    "Фактические уровни, эволюция, обучение и экипировка. Каждый по отдельности в активном слоте.",
+    "Actual levels, evolution, training and gear. Each pet is evaluated in the active slot."
+  ],
+  "pet.ui.chooseSpecies": [
+    "Выбери два вида.",
+    "Choose two species."
+  ],
+  "pet.ui.chooseOwned": [
+    "Выбери два экземпляра.",
+    "Choose two pets."
+  ],
+  "pet.ui.maxEnchant": [
+    "Максимальное зачарование",
+    "Maximum enchantment"
+  ],
+  "pet.ui.enchantPreview": [
+    "Текущие параметры → после успешного зачарования",
+    "Current stats → after a successful enchantment"
+  ],
+  "pet.ui.activeUnity": [
+    "Единство · {stat} (основной призыв)",
+    "Unity · {stat} (primary summon)"
+  ],
+  "pet.ui.beltUnity": [
+    "Единство · {stat} (пояс)",
+    "Unity · {stat} (belt)"
+  ],
+  "pet.ui.effect": [
+    "Эффект",
+    "Effect"
+  ],
+  "pet.ui.all": [
+    "Все ",
+    "All "
+  ],
+  "pet.ui.prev": [
+    "Назад по коллекции",
+    "Previous collection page"
+  ],
+  "pet.ui.next": [
+    "Вперёд по коллекции",
+    "Next collection page"
+  ],
+  "pet.ui.farmShort": [
+    "Ф",
+    "F"
+  ],
+  "pet.ui.beltShort": [
+    "Б",
+    "B"
+  ],
+  "pet.ui.allStats": [
+    "Все характеристики",
+    "All stats"
+  ],
+  "pet.ui.stageCap": [
+    "· лимит стадии",
+    "· stage cap"
+  ],
+  "pet.ui.heroCap": [
+    "· лимит героя",
+    "· hero level cap"
+  ],
+  "pet.ui.stageAria": [
+    "Стадия {stage} из 3",
+    "Stage {stage} of 3"
+  ],
+  "pet.ui.currentStage": [
+    " · сейчас",
+    " · current"
+  ],
+  "pet.ui.enchantCost": [
+    " · цена {gold} золота · порошков {dust}",
+    " · cost {gold} gold · powder {dust}"
+  ],
+  "pet.ui.compShield": [
+    "Щит от навыка этого питомца: +{pct}% к добавляемой прочности. Сам предмет щит не создаёт.",
+    "This pet's skill adds {pct}% more shield strength."
+  ],
+  "pet.ui.compHeal": [
+    "Лечение от навыка этого питомца: +{pct}% к восстановленному здоровью.",
+    "This pet's skill restores {pct}% more health."
+  ],
+  "pet.ui.compAvailable": [
+    " · свободно {count}",
+    " · available {count}"
+  ],
+  "pet.ui.active": [
+    "Активный",
+    "Active"
+  ],
+  "pet.ui.powerLabel": [
+    "Сила",
+    "Power"
+  ],
+  "pet.ui.filter": [
+    "Фильтр",
+    "Filter"
+  ],
+  "pet.ui.byName": [
+    "Имя",
+    "Name"
+  ],
+  "pet.ui.compare": [
+    "Сравнить",
+    "Compare"
+  ],
+  "pet.ui.speed": [
+    "Темп",
+    "Interval"
+  ],
+  "pet.ui.gearWeaponDesc": [
+    "+3 базовой атаки за ранг",
+    "+3 base attack per rank"
+  ],
+  "pet.ui.gearArmorDesc": [
+    "+1 защиты хозяина за ранг; усиливает заслон скелета",
+    "+1 owner defense per rank. Strengthens the skeleton's shield."
+  ],
+  "pet.ui.missing": [
+    "Нет",
+    "Missing"
+  ],
+  "pet.ui.compareStage": [
+    "Уровень / Э / +",
+    "Level / E / +"
+  ],
+  "pet.ui.compareRole": [
+    "Роль",
+    "Role"
+  ],
+  "pet.ui.rawAttack": [
+    "Атака до защиты и крита",
+    "Attack before defense and crit"
+  ],
+  "pet.ui.averageDps": [
+    "Урон/с*",
+    "DPS*"
+  ],
+  "pet.ui.unityActive": [
+    "Единство · активный",
+    "Unity · active"
+  ],
+  "pet.ui.unityBelt": [
+    "Единство · пояс",
+    "Unity · belt"
+  ],
+  "pet.ui.heroAtk": [
+    "АТК героя",
+    "Hero ATK"
+  ],
+  "pet.ui.heroDef": [
+    "ЗАЩ героя",
+    "Hero DEF"
+  ],
+  "pet.ui.max": [
+    "Макс.",
+    "Max"
+  ],
+  "pet.ui.unityMin": [
+    "Ур. 3",
+    "Lv. 3"
+  ],
+  "pet.ui.skillAuto": [
+    "Навык · авто",
+    "Skill · auto"
+  ],
+  "pet.ui.skillManual": [
+    "Навык · вручную",
+    "Skill · manual"
+  ],
+  "pet.ui.farm": [
+    "Ферма и автоохота",
+    "Farm and auto-hunt"
+  ],
+  "pet.ui.secondSummon": [
+    "Призвать вторым",
+    "Summon second"
+  ],
+  "pet.ui.secondRecall": [
+    "Отозвать второй призыв",
+    "Recall second summon"
+  ],
+  "pet.ui.backToPets": [
+    "К питомцам",
+    "Back to pets"
+  ],
+  "pet.ui.outOfCombat": [
+    "Вне боя",
+    "Out of combat"
+  ],
+  "pet.ui.equip": [
+    "Надеть",
+    "Equip"
+  ],
+  "pet.ui.compWeapon": [
+    "Оружие",
+    "Weapon"
+  ],
+  "pet.ui.compArmor": [
+    "Броня",
+    "Armor"
+  ],
+  "pet.ui.gearAmulet": [
+    "Амулет",
+    "Amulet"
+  ],
+  "pet.ui.enchantTab": [
+    "Чары +{rank}",
+    "Enchant +{rank}"
+  ],
+  "pet.ui.protected": [
+    "★ Защищён",
+    "★ Protected"
+  ],
+  "pet.ui.protect": [
+    "☆ Защитить",
+    "☆ Protect"
+  ],
+  "pet.ui.qualityRequirement": [
+    "С {level}-го уровня питомца. Искры пробуждения: {essence}/{price}.",
+    "From pet level {level}. Awakening sparks: {essence}/{price}."
+  ],
+  "pet.ui.recallSecond": [
+    "Отозвать второго питомца",
+    "Recall second pet"
+  ],
+  "pet.ui.inCompare": [
+    "✓ В сравнении",
+    "✓ Selected"
+  ],
+  "pet.ui.addCompare": [
+    "+ Сравнить",
+    "+ Compare"
+  ],
+  "pet.ui.filterOwned": [
+    "Есть",
+    "Owned"
+  ],
+  "pet.ui.heroHp": [
+    "HP героя",
+    "Hero HP"
+  ],
+  "pet.ui.sortLevel": [
+    "Уровень",
+    "Level"
+  ],
+  "pet.ui.summonStat": [
+    "Призыв",
+    "Summon"
+  ],
+  "pet.ui.evolutionRequirement": [
+    "С ур. {level}. До {cap} — дополнительные JP.",
+    "From Lv. {level}. Earn extra JP up to Lv. {cap}."
+  ],
+  "pet.ui.assign.active": [
+    "Призвать",
+    "Summon"
+  ],
+  "pet.ui.assign.belt": [
+    "В пояс",
+    "To belt"
+  ],
+  "pet.ui.assign.farm": [
+    "На ферму",
+    "To farm"
+  ],
+  "pet.ui.assign.reserve": [
+    "В резерв",
+    "To reserve"
+  ],
+  "pet.ui.role.active": [
+    "Призван",
+    "Summoned"
+  ],
+  "pet.ui.role.belt": [
+    "В поясе",
+    "On belt"
+  ],
+  "pet.ui.role.farm": [
+    "На ферме",
+    "On farm"
+  ],
+  "pet.ui.role.reserve": [
+    "Резерв",
+    "Reserve"
+  ],
+  "pet.ui.replaceBelt": [
+    "Вместо {pet} #{slot}",
+    "Replace {pet} #{slot}"
+  ],
+  "pet.ui.emptyBelt": [
+    "В свободный слот",
+    "Use an empty slot"
+  ],
+  "pet.ui.over": [
+    " · Овер +",
+    " · Overbreed +"
+  ],
+  "pet.ui.trainingCap": [
+    " (до {cap})",
+    " (max {cap})"
+  ],
+  "pet.ui.farmLink": [
+    "Ферма",
+    "Farm"
+  ],
+  "echo.ui.effect.phys0.name": [
+    "Сила клинка I",
+    "Blade Force I"
+  ],
+  "echo.ui.effect.phys1.name": [
+    "Сила клинка II",
+    "Blade Force II"
+  ],
+  "echo.ui.effect.phys2.name": [
+    "Сила клинка III",
+    "Blade Force III"
+  ],
+  "echo.ui.effect.phys3.name": [
+    "Сила клинка IV",
+    "Blade Force IV"
+  ],
+  "echo.ui.effect.phys.desc": [
+    "Физический урон героя до защиты цели",
+    "Hero physical damage before the target's defense"
+  ],
+  "echo.ui.effect.magic0.name": [
+    "Мощь заклинания I",
+    "Spell Power I"
+  ],
+  "echo.ui.effect.magic1.name": [
+    "Мощь заклинания II",
+    "Spell Power II"
+  ],
+  "echo.ui.effect.magic2.name": [
+    "Мощь заклинания III",
+    "Spell Power III"
+  ],
+  "echo.ui.effect.magic3.name": [
+    "Мощь заклинания IV",
+    "Spell Power IV"
+  ],
+  "echo.ui.effect.magic.desc": [
+    "Магический урон героя до сопротивления цели",
+    "Hero magic damage before the target's resistance"
+  ],
+  "echo.ui.effect.critical0.name": [
+    "Точный разрез I",
+    "Precise Cut I"
+  ],
+  "echo.ui.effect.critical1.name": [
+    "Точный разрез II",
+    "Precise Cut II"
+  ],
+  "echo.ui.effect.critical2.name": [
+    "Точный разрез III",
+    "Precise Cut III"
+  ],
+  "echo.ui.effect.critical3.name": [
+    "Точный разрез IV",
+    "Precise Cut IV"
+  ],
+  "echo.ui.effect.critical.desc": [
+    "Дополнительный урон от критического попадания",
+    "Bonus damage on a critical hit"
+  ],
+  "echo.ui.effect.execute0.name": [
+    "Последняя черта I",
+    "Final Cut I"
+  ],
+  "echo.ui.effect.execute1.name": [
+    "Последняя черта II",
+    "Final Cut II"
+  ],
+  "echo.ui.effect.execute2.name": [
+    "Последняя черта III",
+    "Final Cut III"
+  ],
+  "echo.ui.effect.execute3.name": [
+    "Последняя черта IV",
+    "Final Cut IV"
+  ],
+  "echo.ui.effect.execute.desc": [
+    "Урон героя до защиты цели с 30% здоровья или меньше",
+    "Hero damage before defense against targets at 30% health or lower"
+  ],
+  "echo.ui.effect.resolve0.name": [
+    "Стойкость I",
+    "Resolve I"
+  ],
+  "echo.ui.effect.resolve1.name": [
+    "Стойкость II",
+    "Resolve II"
+  ],
+  "echo.ui.effect.resolve2.name": [
+    "Стойкость III",
+    "Resolve III"
+  ],
+  "echo.ui.effect.resolve3.name": [
+    "Стойкость IV",
+    "Resolve IV"
+  ],
+  "echo.ui.effect.resolve.desc": [
+    "Урон героя до защиты цели при 35% здоровья героя или меньше",
+    "Hero damage before defense while the hero is at 35% health or lower"
+  ],
+  "echo.ui.effect.boss0.name": [
+    "Слом печати I",
+    "Seal Breaker I"
+  ],
+  "echo.ui.effect.boss1.name": [
+    "Слом печати II",
+    "Seal Breaker II"
+  ],
+  "echo.ui.effect.boss2.name": [
+    "Слом печати III",
+    "Seal Breaker III"
+  ],
+  "echo.ui.effect.boss3.name": [
+    "Слом печати IV",
+    "Seal Breaker IV"
+  ],
+  "echo.ui.effect.boss.desc": [
+    "Урон героя до защиты босса",
+    "Hero damage before a boss's defense"
+  ],
+  "echo.ui.effect.elite0.name": [
+    "Охотник за редкими I",
+    "Rare Hunter I"
+  ],
+  "echo.ui.effect.elite1.name": [
+    "Охотник за редкими II",
+    "Rare Hunter II"
+  ],
+  "echo.ui.effect.elite2.name": [
+    "Охотник за редкими III",
+    "Rare Hunter III"
+  ],
+  "echo.ui.effect.elite3.name": [
+    "Охотник за редкими IV",
+    "Rare Hunter IV"
+  ],
+  "echo.ui.effect.elite.desc": [
+    "Урон героя до защиты редкого противника",
+    "Hero damage before a rare enemy's defense"
+  ],
+  "echo.ui.effect.guard0.name": [
+    "Каменная кожа I",
+    "Stone Skin I"
+  ],
+  "echo.ui.effect.guard1.name": [
+    "Каменная кожа II",
+    "Stone Skin II"
+  ],
+  "echo.ui.effect.guard2.name": [
+    "Каменная кожа III",
+    "Stone Skin III"
+  ],
+  "echo.ui.effect.guard3.name": [
+    "Каменная кожа IV",
+    "Stone Skin IV"
+  ],
+  "echo.ui.effect.guard.desc": [
+    "Снижение обычного урона после щитов",
+    "Normal damage reduction after shields"
+  ],
+  "echo.ui.effect.ward0.name": [
+    "Отражение чар I",
+    "Spell Ward I"
+  ],
+  "echo.ui.effect.ward1.name": [
+    "Отражение чар II",
+    "Spell Ward II"
+  ],
+  "echo.ui.effect.ward2.name": [
+    "Отражение чар III",
+    "Spell Ward III"
+  ],
+  "echo.ui.effect.ward3.name": [
+    "Отражение чар IV",
+    "Spell Ward IV"
+  ],
+  "echo.ui.effect.ward.desc": [
+    "Снижение магического урона после щитов",
+    "Magic damage reduction after shields"
+  ],
+  "echo.ui.effect.brace0.name": [
+    "Последний заслон I",
+    "Last Bastion I"
+  ],
+  "echo.ui.effect.brace1.name": [
+    "Последний заслон II",
+    "Last Bastion II"
+  ],
+  "echo.ui.effect.brace2.name": [
+    "Последний заслон III",
+    "Last Bastion III"
+  ],
+  "echo.ui.effect.brace3.name": [
+    "Последний заслон IV",
+    "Last Bastion IV"
+  ],
+  "echo.ui.effect.brace.desc": [
+    "Снижение урона после щитов при 35% здоровья или меньше",
+    "Damage reduction after shields while at 35% health or lower"
+  ],
+  "echo.ui.effect.leech0.name": [
+    "Корни жизни I",
+    "Roots of Life I"
+  ],
+  "echo.ui.effect.leech1.name": [
+    "Корни жизни II",
+    "Roots of Life II"
+  ],
+  "echo.ui.effect.leech2.name": [
+    "Корни жизни III",
+    "Roots of Life III"
+  ],
+  "echo.ui.effect.leech3.name": [
+    "Корни жизни IV",
+    "Roots of Life IV"
+  ],
+  "echo.ui.effect.leech.desc": [
+    "Возвращает долю нанесённого героем урона здоровьем раз в 3 с",
+    "Recover a share of hero damage as health once every 3s"
+  ],
+  "echo.ui.effect.critHeal0.name": [
+    "Кровавый отблеск I",
+    "Blood Glint I"
+  ],
+  "echo.ui.effect.critHeal1.name": [
+    "Кровавый отблеск II",
+    "Blood Glint II"
+  ],
+  "echo.ui.effect.critHeal2.name": [
+    "Кровавый отблеск III",
+    "Blood Glint III"
+  ],
+  "echo.ui.effect.critHeal3.name": [
+    "Кровавый отблеск IV",
+    "Blood Glint IV"
+  ],
+  "echo.ui.effect.critHeal.desc": [
+    "Возвращает долю критического урона здоровьем раз в 3 с",
+    "Recover a share of critical damage as health once every 3s"
+  ],
+  "echo.ui.effect.mana0.name": [
+    "Капля источника I",
+    "Wellspring Drop I"
+  ],
+  "echo.ui.effect.mana1.name": [
+    "Капля источника II",
+    "Wellspring Drop II"
+  ],
+  "echo.ui.effect.mana2.name": [
+    "Капля источника III",
+    "Wellspring Drop III"
+  ],
+  "echo.ui.effect.mana3.name": [
+    "Капля источника IV",
+    "Wellspring Drop IV"
+  ],
+  "echo.ui.effect.mana.desc": [
+    "Восстанавливает долю максимальной маны при попадании героя раз в 5 с",
+    "Hero hits restore a share of maximum mana once every 5s"
+  ],
+  "echo.ui.effect.tempo0.name": [
+    "Мерный ритм I",
+    "Steady Rhythm I"
+  ],
+  "echo.ui.effect.tempo1.name": [
+    "Мерный ритм II",
+    "Steady Rhythm II"
+  ],
+  "echo.ui.effect.tempo2.name": [
+    "Мерный ритм III",
+    "Steady Rhythm III"
+  ],
+  "echo.ui.effect.tempo3.name": [
+    "Мерный ритм IV",
+    "Steady Rhythm IV"
+  ],
+  "echo.ui.effect.tempo.desc": [
+    "Сокращает восстановление применённого навыка раз в 12 с",
+    "Shorten the cooldown of the skill just used once every 12s"
+  ],
+  "echo.ui.effect.echo0.name": [
+    "Эхо удара I",
+    "Echo Strike I"
+  ],
+  "echo.ui.effect.echo1.name": [
+    "Эхо удара II",
+    "Echo Strike II"
+  ],
+  "echo.ui.effect.echo2.name": [
+    "Эхо удара III",
+    "Echo Strike III"
+  ],
+  "echo.ui.effect.echo3.name": [
+    "Эхо удара IV",
+    "Echo Strike IV"
+  ],
+  "echo.ui.effect.echo.desc": [
+    "Добавляет долю нанесённого героем урона раз в 4 с",
+    "Add a share of hero damage once every 4s"
+  ],
+  "echo.ui.effect.pack0.name": [
+    "Связь со стаей I",
+    "Pack Bond I"
+  ],
+  "echo.ui.effect.pack1.name": [
+    "Связь со стаей II",
+    "Pack Bond II"
+  ],
+  "echo.ui.effect.pack2.name": [
+    "Связь со стаей III",
+    "Pack Bond III"
+  ],
+  "echo.ui.effect.pack3.name": [
+    "Связь со стаей IV",
+    "Pack Bond IV"
+  ],
+  "echo.ui.effect.pack.desc": [
+    "Урон питомца до защиты цели",
+    "Pet damage before the target's defense"
+  ],
+  "echo.ui.effect.duet0.name": [
+    "Двойной след I",
+    "Twin Trail I"
+  ],
+  "echo.ui.effect.duet1.name": [
+    "Двойной след II",
+    "Twin Trail II"
+  ],
+  "echo.ui.effect.duet2.name": [
+    "Двойной след III",
+    "Twin Trail III"
+  ],
+  "echo.ui.effect.duet3.name": [
+    "Двойной след IV",
+    "Twin Trail IV"
+  ],
+  "echo.ui.effect.duet.desc": [
+    "Урон питомца до защиты цели при двух призванных питомцах",
+    "Pet damage before defense while two pets are summoned"
+  ],
+  "echo.ui.effect.kill0.name": [
+    "Дыхание победителя I",
+    "Victor's Breath I"
+  ],
+  "echo.ui.effect.kill1.name": [
+    "Дыхание победителя II",
+    "Victor's Breath II"
+  ],
+  "echo.ui.effect.kill2.name": [
+    "Дыхание победителя III",
+    "Victor's Breath III"
+  ],
+  "echo.ui.effect.kill3.name": [
+    "Дыхание победителя IV",
+    "Victor's Breath IV"
+  ],
+  "echo.ui.effect.kill.desc": [
+    "Возвращает долю максимального здоровья после победы",
+    "Recover a share of maximum health after victory"
+  ],
+  "echo.ui.effect.find0.name": [
+    "Чутьё искателя I",
+    "Seeker's Instinct I"
+  ],
+  "echo.ui.effect.find1.name": [
+    "Чутьё искателя II",
+    "Seeker's Instinct II"
+  ],
+  "echo.ui.effect.find2.name": [
+    "Чутьё искателя III",
+    "Seeker's Instinct III"
+  ],
+  "echo.ui.effect.find3.name": [
+    "Чутьё искателя IV",
+    "Seeker's Instinct IV"
+  ],
+  "echo.ui.effect.find.desc": [
+    "Относительный прирост шанса новой редкой добычи",
+    "Relative increase to the chance of new rare loot"
+  ],
+  "echo.ui.effect.save0.name": [
+    "Вторая жизнь I",
+    "Second Life I"
+  ],
+  "echo.ui.effect.save1.name": [
+    "Вторая жизнь II",
+    "Second Life II"
+  ],
+  "echo.ui.effect.save2.name": [
+    "Вторая жизнь III",
+    "Second Life III"
+  ],
+  "echo.ui.effect.save3.name": [
+    "Вторая жизнь IV",
+    "Second Life IV"
+  ],
+  "echo.ui.effect.save.desc": [
+    "Пережить смертельный удар раз в {minutes} мин боевого времени и остаться с долей здоровья",
+    "Survive a fatal blow once every {minutes} minutes in combat, retaining a share of health"
+  ],
+  "echo.ui.effect.riftWard3.name": [
+    "Осколочный заслон",
+    "Shard Ward"
+  ],
+  "echo.ui.effect.riftWard.desc": [
+    "Снижает полученный урон на 7% во время фазы хранителя разлома",
+    "Reduce damage taken by 7% during the Rift Guardian phase"
+  ],
+  "echo.ui.effect.riftBlood3.name": [
+    "Кровь из трещин",
+    "Blood from the Rift"
+  ],
+  "echo.ui.effect.riftBlood.desc": [
+    "Возвращает 9% урона здоровьем раз в 3 с, пока герой ранен в разломе",
+    "Recover 9% of damage as health once every 3s while injured in a Rift"
+  ],
+  "echo.ui.effect.riftTime3.name": [
+    "Заём времени",
+    "Borrowed Time"
+  ],
+  "echo.ui.effect.riftTime.desc": [
+    "Сокращает восстановление применённого навыка в фазе хранителя на 10% раз в 12 с",
+    "Shorten the cooldown of the skill just used by 10% once every 12s during the Guardian phase"
+  ],
+  "echo.ui.condition.0": [
+    "в первые 12 с боя",
+    "during the first 12s of combat"
+  ],
+  "echo.ui.condition.1": [
+    "против босса или редкого противника",
+    "against bosses or rare enemies"
+  ],
+  "echo.ui.condition.2": [
+    "с призванным питомцем",
+    "while a pet is summoned"
+  ],
+  "echo.ui.condition.3": [
+    "при мане героя от 50%",
+    "at 50% hero mana or higher"
+  ],
+  "echo.ui.condition.4": [
+    "при здоровье героя от 70%",
+    "at 70% hero health or higher"
+  ],
+  "echo.ui.condition.5": [
+    "при здоровье героя до 25%",
+    "at 25% hero health or lower"
+  ],
+  "echo.ui.condition.6": [
+    "при здоровье героя до 15%",
+    "at 15% hero health or lower"
+  ],
+  "echo.ui.condition.7": [
+    "при здоровье героя до 60%",
+    "at 60% hero health or lower"
+  ],
+  "echo.ui.critInterval": [
+    " раз в {seconds} с",
+    " once every {seconds}s"
+  ],
+  "echo.ui.meeting.goblin": [
+    "Сокровищный гоблин",
+    "Treasure Goblin"
+  ],
+  "echo.ui.meeting.mimic": [
+    "Мимик",
+    "Mimic"
+  ],
+  "echo.ui.meeting.golden": [
+    "Золотой монстр",
+    "Golden Monster"
+  ],
+  "echo.ui.meeting.awakened": [
+    "Пробуждённый зверь",
+    "Awakened Beast"
+  ],
+  "echo.ui.meeting.rift": [
+    "Пространственный разлом",
+    "Spatial Rift"
+  ],
+  "echo.ui.meeting.keeper": [
+    "Древний хранитель",
+    "Ancient Guardian"
+  ],
+  "echo.ui.relicSources": [
+    "Охота, подземелья и редкие встречи; также награды разломов",
+    "Hunting, dungeons, rare encounters and Rift rewards"
+  ],
+  "echo.ui.eternalRifts": [
+    "Разломы Вечности",
+    "Eternal Rifts"
+  ],
+  "echo.ui.level": [
+    "Уровень {level}",
+    "Level {level}"
+  ],
+  "echo.ui.sell": [
+    "Продать · {count} золота",
+    "Sell · {count} gold"
+  ],
+  "echo.ui.salvage": [
+    "Разобрать · {count} пыли",
+    "Salvage · {count} dust"
+  ],
+  "echo.ui.chestPity": [
+    "Награда «{rarity}» или выше гарантирована к {max}-му открытию. Текущая серия {pity}/{max}.",
+    "Guaranteed {rarity} or higher by chest {max}. Progress {pity}/{max}."
+  ],
+  "echo.ui.openBatch": [
+    "Открыть ×{count}",
+    "Open ×{count}"
+  ],
+  "echo.ui.history.chest": [
+    "сундук",
+    "chest"
+  ],
+  "echo.ui.history.hunt": [
+    "охота",
+    "hunt"
+  ],
+  "echo.ui.history.meeting": [
+    "встреча",
+    "encounter"
+  ],
+  "echo.ui.discovered": [
+    "Найдено",
+    "Discovered"
+  ],
+  "echo.ui.wingSource": [
+    "Источник: сундуки с крыльями.",
+    "Source: wing chests."
+  ],
+  "echo.ui.specificSource": [
+    "Источник: {source}. Для выпадения нужен противник не ниже {level}-го уровня.",
+    "Source: {source}. Drops from enemies of level {level} or higher."
+  ],
+  "echo.ui.generalSources": [
+    "Источники: охота, элиты, боссы, подземелья и редкие встречи ближе к уровню героя.",
+    "Sources: hunting, elites, bosses, dungeons and rare encounters near the hero's level."
+  ],
+  "echo.ui.higherCard": [
+    "Карта повышенного качества",
+    "Higher-quality card"
+  ],
+  "echo.ui.escape": [
+    " · противник скроется через {seconds} с",
+    " · enemy escapes in {seconds}s"
+  ],
+  "echo.ui.waves": [
+    " · {count} противника подряд",
+    " · {count} enemies in a row"
+  ],
+  "echo.ui.heavy": [
+    " · опасная тяжёлая атака",
+    " · dangerous heavy attack"
+  ],
+  "echo.ui.empty": [
+    "Пусто",
+    "Empty"
+  ],
+  "echo.ui.inventoryShortcuts": [
+    "Реликвия, крылья, сундуки и ауры",
+    "Relic, wings, chests and auras"
+  ],
+  "echo.ui.takeStored": [
+    "Забрать со склада",
+    "Retrieve"
+  ],
+  "echo.ui.recycle": [
+    "Обменять на зачарованный сундук · 24 пыли",
+    "Trade 24 dust for an Enchanted Chest"
+  ],
+  "echo.ui.slot.relic": [
+    "Реликвия",
+    "Relic"
+  ],
+  "echo.ui.slot.wing": [
+    "Крылья",
+    "Wings"
+  ],
+  "echo.ui.tab.relic": [
+    "Реликвии",
+    "Relics"
+  ],
+  "echo.ui.tab.wing": [
+    "Крылья",
+    "Wings"
+  ],
+  "echo.ui.tab.chests": [
+    "Сундуки",
+    "Chests"
+  ],
+  "echo.ui.tab.collection": [
+    "Коллекции",
+    "Collections"
   ]
 };
   const languages=['ru','en'];
