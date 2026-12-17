@@ -36,6 +36,13 @@ jobs:
             qa-output/v028/
             qa-output/release-i18n/
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-of-summoners-v1.0-acceptance
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
   locale-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

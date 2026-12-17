@@ -119,6 +119,12 @@ async function coldOffline(lab,browser,errors){
    const forge=await page.evaluate(()=>invForgeBase(s.weapon));
    assert(forge.includes(expected==='ru'?'Материалы кузницы':'Forge materials'));
    assert(forge.includes(expected==='ru'?'Улучшить до':'Upgrade to'));
+   const gearBreakdown=await page.evaluate(()=>{
+    const key=Object.keys(G.gear).find(id=>G.gear[id].atk>0&&!G.gear[id].fate&&!s.items[id]);
+    s.items[key]={...s.items[s.weapon],broken:false,affix:'plain',mastery:{}};
+    try{return masteryItemView(key);}finally{delete s.items[key];}
+   });
+   assert(gearBreakdown.includes(expected==='ru'?'База':'Base'));
    const combatLocale=await page.evaluate(()=>{
     const previous=s,options=battleOptions;
     try{

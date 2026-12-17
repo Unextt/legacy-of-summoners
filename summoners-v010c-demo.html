@@ -30308,6 +30308,58 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "bestiary.ui.defResist": [
     "защита и сопротивление",
     "defense and resistance"
+  ],
+  "inventory.ui.shortAttackSpeed": [
+    "Скор. атаки",
+    "Attack speed"
+  ],
+  "inventory.ui.shortCastSpeed": [
+    "Скор. колдовства",
+    "Cast speed"
+  ],
+  "inventory.ui.baseBreakdown": [
+    "База",
+    "Base"
+  ],
+  "inventory.ui.petPower": [
+    "Сила питомцев",
+    "Pet power"
+  ],
+  "inventory.ui.manaRegen": [
+    "MP в секунду",
+    "MP per second"
+  ],
+  "inventory.ui.skillHealing": [
+    "Лечение навыками",
+    "Skill healing"
+  ],
+  "inventory.ui.criticalChance": [
+    "Шанс крита",
+    "Crit chance"
+  ],
+  "inventory.ui.criticalPower": [
+    "Сила крита",
+    "Crit damage"
+  ],
+  "inventory.ui.eliteSource": [
+    "Элитные враги",
+    "Elite enemies"
+  ],
+  "inventory.ui.effectBroken": [
+    "Не действует: предмет повреждён.",
+    "Inactive while the item is broken."
+  ],
+  "inventory.ui.effectLevel": [
+    "Недостаточный уровень.",
+    "Requires a higher level."
+  ],
+  "inventory.ui.effectWorn": [
+    "При экипировке. Заточка не усиливает эффект.",
+    "Active while equipped. Enhancement does not increase the effect."
+  ],
+  "inventory.ui.noUniqueEffect": [
+    "Нет уникального эффекта",
+    "No unique effect"
   ]
 };
   const languages=['ru','en'];
@@ -31564,17 +31616,17 @@ if(forgeMode==='salvage'){const q=G.salvageQuote(s,sel);return '<h3>'+uiLabel("�
 return '';}
 
 function invForgeBase(sel){const busy=!!s.fight,g=G.gearFor(sel),a=s.items[sel],q=G.forgeQuote(s,sel),anc=G.forgeQuote(s,sel,true),enchantable=['weapon','armor','head','feet'].includes(g.slot),name=invName,desc=invDesc;return `<div class="inv-forge" id="forge"><div class="row forge-item-head"><div class="forge-profile"><div class="inv-detail-art inv-r${g.rank} inv-q${G.rarityOf(a,g)}">${gearArt(sel)}</div><div><h3>${name(sel)}</h3><small>R${gearDisplayRank(g)} · ${LosI18n.t('ui.fragment.11')}${g.lv} · ${desc(sel)}</small><small>${LosI18n.t('ui.fragment.66')}${g.rank}</small></div></div>${infoHelpButton(forgeMode==='upgrade'?'forge':forgeMode==='stones'?'stones':'forgeExtra')}</div><div class="forge-progress"><div><small>${LosI18n.t('ui.fragment.67')}${a.grade}/10</small>${bar(a.grade,10,'xp')}</div><div><small>${LosI18n.t('ui.fragment.68')}${a.plus}/20</small>${bar(a.plus,20,'xp')}</div></div><div class="ui21-forge-stock" aria-label="${LosI18n.t('forge.ui.stock')}">${[['gold',uiLabel('Золото')],['cubes',LosI18n.t('forge.ui.atkCube')],['armorCubes',LosI18n.t('forge.ui.defCube')],['ancient',uiLabel('Древние кубы')],['powder',LosI18n.t('forge.ui.protect')],['restore',LosI18n.t('forge.ui.restore')]].map(([k,n])=>'<span>'+resourceArt(k,'mini')+' '+n+'<b>'+s[k]+'</b></span>').join('')}</div>${forgeTabs()}${forgeMode!=='upgrade'?forgeExtras(sel):a.broken?`<p class="danger">${uiLabel("Предмет повреждён, бонусы не действуют.")}</p>${btn(LosI18n.t('forge.ui.repair'),'repair:'+sel,busy||!s.restore,'full primary')}`:`<div class="stack forge-upgrade-actions">${btn(LosI18n.t('forge.ui.grade',{rank:Math.min(10,a.grade+1),gold:G.gradeCost(s,sel)}),'improve:'+sel,busy||a.grade>=10||s.gold<G.gradeCost(s,sel))}${enchantable?`<div class="ui21-forge-quote"><span><small>${uiLabel("Шанс заточки")}</small><b>${Math.round(q.chance*100)}%</b></span><span><small>${uiLabel("Стоимость")}</small><b>${q.cost} 🪙</b></span><span><small>${displayMaterial(q.mat)}</small><b>${s[q.mat]}${LosI18n.t('ui.fragment.65')}</b></span>${q.risk?'<small class="danger">'+uiLabel("Риск повреждения предмета")+'</small>':''}</div>${btn(LosI18n.t('forge.ui.enchant'),'enchant:'+sel+':normal',busy||a.plus>=20||!s[q.mat]||s.gold<q.cost,'primary')}${btn(LosI18n.t('forge.ui.protected'),'enchant:'+sel+':protect',busy||a.plus>=20||!s[q.mat]||!s.powder||s.gold<q.cost)}${btn(LosI18n.t('forge.ui.ancient',{chance:Math.round(anc.chance*100)}),'enchant:'+sel+':ancient',busy||a.plus>=20||!s.ancient||s.gold<anc.cost)}${btn(LosI18n.t('forge.ui.ancientProtected'),'enchant:'+sel+':both',busy||a.plus>=20||!s.ancient||!s.powder||s.gold<anc.cost)}`:''}</div>`}</div>`;}
-const masteryTraitNames={accuracy:'Точность',evasion:'Уклонение',attackSpeed:'Скор. атаки',castSpeed:'Скор. колдовства'};const masteryTraitUnit=st=>'%';
-function masteryItemView(k){const a=s.items[k],g=G.gearFor(k),names={atk:'АТК',def:'ЗАЩ',hp:'HP'},parts=['atk','def','hp'],legacy=G.affixes[a.affix],rows=[];for(const st of parts){const total=G.itemBonus(s,k,st),base=a.broken?0:g[st]||0,q=a.broken?0:G.rarityBonus(a,g,st),aff=a.broken?0:legacy[st]||0,stones=a.broken?0:a.stones.reduce((n,id)=>n+(G.stoneTypes[id]?.stat===st?G.stoneValue(id,g.rank):0),0),forge=total-base-q-aff-stones,extra=G.masteryItem(a,g,st);if(total||extra){rows.push('<div class="mastery-break-row"><b>'+names[st]+' '+infoNum(total)+'</b><small>'+[['База',base],['Качество',q],['Свойство',aff],['Кузница',forge],['Камни',stones],['Доп. свойство',extra]].filter(([,n])=>Math.abs(n)>1e-8).map(([n,v])=>esc(n+' '+infoSigned(v))).join(' · ')+'</small></div>');}}return '<details class="mastery-details" data-mastery-item="'+esc(k)+'"><summary>'+uiLabel("Подробный расчёт")+'</summary>'+rows.join('')+'<small>'+uiLabel("Бонусы новых свойств и новых комплектов складываются до общего предела каждой характеристики.")+'</small></details>';}
+const masteryTraitNames={accuracy:'Точность',evasion:'Уклонение',attackSpeed:LosI18n.t('inventory.ui.shortAttackSpeed'),castSpeed:LosI18n.t('inventory.ui.shortCastSpeed')};const masteryTraitUnit=st=>'%';
+function masteryItemView(k){const a=s.items[k],g=G.gearFor(k),names={atk:'АТК',def:'ЗАЩ',hp:'HP'},parts=['atk','def','hp'],legacy=G.affixes[a.affix],rows=[];for(const st of parts){const total=G.itemBonus(s,k,st),base=a.broken?0:g[st]||0,q=a.broken?0:G.rarityBonus(a,g,st),aff=a.broken?0:legacy[st]||0,stones=a.broken?0:a.stones.reduce((n,id)=>n+(G.stoneTypes[id]?.stat===st?G.stoneValue(id,g.rank):0),0),forge=total-base-q-aff-stones,extra=G.masteryItem(a,g,st);if(total||extra){rows.push('<div class="mastery-break-row"><b>'+uiLabel(names[st])+' '+infoNum(total)+'</b><small>'+[[LosI18n.t('inventory.ui.baseBreakdown'),base],[uiLabel('Качество'),q],[LosI18n.t('inventory.ui.property'),aff],[uiLabel('Кузница'),forge],[LosI18n.t('forge.ui.tabStone'),stones],[LosI18n.t('inventory.ui.extra'),extra]].filter(([,n])=>Math.abs(n)>1e-8).map(([n,v])=>esc(n+' '+infoSigned(v))).join(' · ')+'</small></div>');}}return '<details class="mastery-details" data-mastery-item="'+esc(k)+'"><summary>'+uiLabel("Подробный расчёт")+'</summary>'+rows.join('')+'<small>'+uiLabel("Бонусы новых свойств и новых комплектов складываются до общего предела каждой характеристики.")+'</small></details>';}
 function masteryHeroView(){return professionMasterySources()+'<div class="info-block"><h3>'+uiLabel("Дополнительные свойства экипировки")+'</h3>'+['atk','def','hp'].map(st=>{const x=G.masterySources(s,st);return infoRow(infoStatNames[st],infoSigned(x.applied)+' / '+infoNum(x.cap))+(x.raw>x.cap?'<small>'+LosI18n.t('ui.fragment.69')+''+infoNum(x.raw)+'</small>':'');}).join('')+'<small>'+uiLabel("Показан вклад до расовых и классовых множителей и общего округления.")+'</small></div><div class="info-block"><h3>'+uiLabel("Боевые параметры")+'</h3>'+Object.keys(masteryTraitNames).map(st=>{const x=G.masterySources(s,st),unit=masteryTraitUnit(st);return infoRow('Бонус · '+masteryTraitNames[st],infoSigned(x.applied)+unit+' / '+infoNum(x.cap)+unit)+(x.raw>x.cap?'<small>'+LosI18n.t('ui.fragment.69')+''+infoNum(x.raw)+unit+'</small>':'');}).join('')+'<small>'+uiLabel("Точность не повышает попадание выше 100%. Скорости не влияют на питомца и откат навыков.")+'</small></div>';}
 
 function itemPropertyRows(k){
  const a=s.items[k],g=G.gearFor(k),core=lootProfile(g),lines=lootLines(a,g,a.lines||[]);
  const aw=(a.awaken?.lines||[]).map((l,i)=>'<small>'+esc(awText(l))+(i>=G.awCapacity(a.plus)?LosI18n.t('forge.ui.inactive'):'')+'</small>').join('');return (core||lines?'<section class="item-stat-section"><h3>'+uiLabel("Свойства")+'</h3>'+core+lines+'</section>':'')+(!a.lines&&(Object.keys(a.mastery||{}).length||a.affix!=='plain')?itemPropertyRowsBase(k):'')+(aw?'<details class="mastery-details"><summary>'+LosI18n.t('ui.fragment.70')+''+a.awaken.lines.length+'</summary>'+aw+'</details>':'');
 }
-function itemPropertyRowsBase(k){const a=s.items[k],g=G.gearFor(k),rows=[],labels={atk:'Атака',def:'Защита',hp:'Здоровье',...masteryTraitNames};for(const st of Object.keys(labels)){const aff=['atk','def','hp'].includes(st)?(G.affixes[a.affix]?.[st]||0):0,extra=G.masteryItem(a,g,st),q=['atk','def','hp'].includes(st)?G.rarityBonus(a,g,st):0;if(aff)rows.push([labels[st],aff,'Свойство',st]);if(extra)rows.push([labels[st],extra,'Доп. свойство',st]);if(q)rows.push([labels[st],q,'Редкость',st]);}for(const stone of a.stones){const st=G.stoneTypes[stone]?.stat;if(st)rows.push([displayMaterial(stone),G.stoneValue(stone,g.rank),'Камень',st]);}return '<section class="item-stat-section"><h3>'+uiLabel("Дополнительные свойства")+'</h3>'+(rows.length?'<div class="item-property-grid">'+rows.map(([name,v,source,st])=>'<div class="item-property-row"><span>'+esc(uiLabel(name))+'<small>'+esc(LosI18n.t('inventory.ui.'+({Свойство:'property','Доп. свойство':'extra',Редкость:'rarity',Камень:'socket'})[source]))+'</small></span><b class="'+(a.broken?'':'inv-up')+'">'+esc(source==='Камень'&&stoneProbability(st,v)?stoneProbability(st,v):Object.hasOwn(masteryTraitNames,st)&&['accuracy','evasion'].includes(st)?percentExample(v,st==='accuracy'?85:0):infoSigned(v)+(Object.hasOwn(masteryTraitNames,st)||source==='Камень'&&stonePercent(st)?'%':''))+'</b></div>').join('')+'</div>':'<small>'+uiLabel("Нет дополнительных свойств")+'</small>')+(a.broken&&rows.length?'<small>'+uiLabel("Предмет повреждён: бонусы отключены.")+'</small>':'')+'</section>';}
+function itemPropertyRowsBase(k){const a=s.items[k],g=G.gearFor(k),rows=[],labels={atk:'Атака',def:'Защита',hp:LosI18n.t('battle.ui.health'),...masteryTraitNames};for(const st of Object.keys(labels)){const aff=['atk','def','hp'].includes(st)?(G.affixes[a.affix]?.[st]||0):0,extra=G.masteryItem(a,g,st),q=['atk','def','hp'].includes(st)?G.rarityBonus(a,g,st):0;if(aff)rows.push([labels[st],aff,'Свойство',st]);if(extra)rows.push([labels[st],extra,'Доп. свойство',st]);if(q)rows.push([labels[st],q,'Редкость',st]);}for(const stone of a.stones){const st=G.stoneTypes[stone]?.stat;if(st)rows.push([displayMaterial(stone),G.stoneValue(stone,g.rank),'Камень',st]);}return '<section class="item-stat-section"><h3>'+uiLabel("Дополнительные свойства")+'</h3>'+(rows.length?'<div class="item-property-grid">'+rows.map(([name,v,source,st])=>'<div class="item-property-row"><span>'+esc(uiLabel(name))+'<small>'+esc(LosI18n.t('inventory.ui.'+({Свойство:'property','Доп. свойство':'extra',Редкость:'rarity',Камень:'socket'})[source]))+'</small></span><b class="'+(a.broken?'':'inv-up')+'">'+esc(source==='Камень'&&stoneProbability(st,v)?stoneProbability(st,v):Object.hasOwn(masteryTraitNames,st)&&['accuracy','evasion'].includes(st)?percentExample(v,st==='accuracy'?85:0):infoSigned(v)+(Object.hasOwn(masteryTraitNames,st)||source==='Камень'&&stonePercent(st)?'%':''))+'</b></div>').join('')+'</div>':'<small>'+uiLabel("Нет дополнительных свойств")+'</small>')+(a.broken&&rows.length?'<small>'+uiLabel("Предмет повреждён: бонусы отключены.")+'</small>':'')+'</section>';}
 function itemHeroComparison(k){return itemHeroComparisonBase(k)+fateCompare(k);}
-function itemHeroComparisonBase(k){const preview=G.equipPreview(s,k),worn=G.equipped(s).includes(k);if(worn)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Этот предмет уже надет.")+'</small></section>';if(!preview)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Сравнение полного эффекта недоступно: предмет повреждён или не подходит по уровню.")+'</small></section>';const values=x=>{const z=G.stats(x),v=infoValues(x);return {...v,leech:Math.min(6,G.growthEffects(x).lifesteal+G.aw(x).lifesteal/100+G.Loot32.stat(x,'leech')),regen:G.growthRegenRates(x).mp,heal:Math.min(10,G.growthEffects(x).healPower+G.Loot32.stat(x,'heal'))+G.Talent.effect(x,'heal'),petPct:100*(G.petPower(x)-1),accuracy:z.accuracy,evasion:z.evasion,attackSpeed:z.attackSpeed,castSpeed:z.castSpeed,crit:z.crit*100,critMult:z.critMult*100};},before=values(s),after=values(preview),names={petPct:'Сила питомцев',leech:'Вампиризм',regen:'MP в секунду',heal:'Лечение навыками',...infoStatNames,hp:'Здоровье',mp:'Мана',...masteryTraitNames,crit:'Шанс крита',critMult:'Сила крита'},rows=Object.keys(before).filter(st=>Math.abs(after[st]-before[st])>1e-8),percent=st=>Object.hasOwn(masteryTraitNames,st)||['petPct','leech','heal','crit','critMult'].includes(st);return '<section class="item-stat-section"><h3>'+uiLabel("Если надеть · итог героя")+'</h3>'+(rows.length?'<div class="item-hero-grid">'+rows.map(st=>{const d=after[st]-before[st],u=percent(st)?'%':'';return '<div class="item-hero-row"><span>'+esc(uiLabel(names[st]))+'<small>'+esc(infoNum(before[st])+u+' → '+infoNum(after[st])+u)+'</small></span><b class="'+(d>0?'inv-up':'inv-down')+'">'+esc(percent(st)?(d>0?'▲':'▼'):(d>0?'▲ ':'▼ ')+infoSigned(d))+'</b></div>';}).join('')+'</div>':'<small>'+uiLabel("Характеристики героя не изменятся.")+'</small>')+'<small>'+uiLabel("Итог с лимитами. Условные эффекты показаны отдельно.")+'</small></section>';}
+function itemHeroComparisonBase(k){const preview=G.equipPreview(s,k),worn=G.equipped(s).includes(k);if(worn)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Этот предмет уже надет.")+'</small></section>';if(!preview)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Сравнение полного эффекта недоступно: предмет повреждён или не подходит по уровню.")+'</small></section>';const values=x=>{const z=G.stats(x),v=infoValues(x);return {...v,leech:Math.min(6,G.growthEffects(x).lifesteal+G.aw(x).lifesteal/100+G.Loot32.stat(x,'leech')),regen:G.growthRegenRates(x).mp,heal:Math.min(10,G.growthEffects(x).healPower+G.Loot32.stat(x,'heal'))+G.Talent.effect(x,'heal'),petPct:100*(G.petPower(x)-1),accuracy:z.accuracy,evasion:z.evasion,attackSpeed:z.attackSpeed,castSpeed:z.castSpeed,crit:z.crit*100,critMult:z.critMult*100};},before=values(s),after=values(preview),names={petPct:LosI18n.t('inventory.ui.petPower'),leech:'Вампиризм',regen:LosI18n.t('inventory.ui.manaRegen'),heal:LosI18n.t('inventory.ui.skillHealing'),...infoStatNames,hp:LosI18n.t('battle.ui.health'),mp:LosI18n.t('battle.ui.mana'),...masteryTraitNames,crit:LosI18n.t('inventory.ui.criticalChance'),critMult:LosI18n.t('inventory.ui.criticalPower')},rows=Object.keys(before).filter(st=>Math.abs(after[st]-before[st])>1e-8),percent=st=>Object.hasOwn(masteryTraitNames,st)||['petPct','leech','heal','crit','critMult'].includes(st);return '<section class="item-stat-section"><h3>'+uiLabel("Если надеть · итог героя")+'</h3>'+(rows.length?'<div class="item-hero-grid">'+rows.map(st=>{const d=after[st]-before[st],u=percent(st)?'%':'';return '<div class="item-hero-row"><span>'+esc(uiLabel(names[st]))+'<small>'+esc(infoNum(before[st])+u+' → '+infoNum(after[st])+u)+'</small></span><b class="'+(d>0?'inv-up':'inv-down')+'">'+esc(percent(st)?(d>0?'▲':'▼'):(d>0?'▲ ':'▼ ')+infoSigned(d))+'</b></div>';}).join('')+'</div>':'<small>'+uiLabel("Характеристики героя не изменятся.")+'</small>')+'<small>'+uiLabel("Итог с лимитами. Условные эффекты показаны отдельно.")+'</small></section>';}
 const DEV_ART={"shadow:bolt":"SA03-35","shadow:drain":"SA03-41","shadow:curse":"SA03-16","shadow:ward":"SA03-15","shadow:stun":"SA03-40","dawn:bolt":"SA03-36","dawn:drain":"SA03-33","dawn:curse":"SA03-09","dawn:ward":"SA03-11","dawn:stun":"SA03-47","wild:bolt":"SA03-22","wild:drain":"SA03-17","wild:curse":"SA03-08","wild:ward":"SA03-25","wild:stun":"SA03-18","innate:shadow":"SA03-10","innate:dawn":"SA03-29","innate:wild":"SA03-31","race_shadow_0":"SA02-20","race_shadow_1":"SA03-34","race_shadow_2":"SA02-41","race_shadow_3":"SA03-43","race_dawn_0":"SA03-48","race_dawn_1":"SA02-09","race_dawn_2":"SA02-11","race_dawn_3":"SA02-33","race_wild_0":"SA03-14","race_wild_1":"SA02-17","race_wild_2":"SA03-07","race_wild_3":"SA02-22","path_mage_0":"SA03-38","path_mage_1":"SA03-20","path_mage_2":"SA03-19","path_warrior_0":"SA03-13","path_warrior_1":"SA03-24","path_warrior_2":"SA03-12","path_summoner_0":"SA02-14","path_summoner_1":"SA02-31","path_summoner_2":"SA03-32","spec_chaos_0":"SA03-50","spec_oracle_0":"SA02-38","spec_pyro_0":"SA03-03","spec_frostseer_0":"SA03-02","spec_bloodsage_0":"SA03-45","spec_guardian_0":"SA03-39","spec_ravager_0":"SA03-42","spec_assassin_0":"SA02-43","spec_templar_0":"SA02-48","spec_ranger_0":"SA03-37","spec_beast_0":"SA03-21","spec_spirit_0":"SA02-29","spec_dragonmaster_0":"SA03-30","spec_wardenpet_0":"SA02-24","spec_soulbinder_0":"SA02-35"};const DEV_ART_ENABLED=true;
 
 let awOpenId=null,awLocks=new Set(),awPickIndex=-1;
@@ -31609,13 +31661,13 @@ const growthLabels={"attackSpeed":"Скорость атаки","castSpeed":"С�
 function fateEffectLabel(g){if(g.fate.effect==='shieldReceived')return LosI18n.t('fate.ui.shield',{pct:g.fate.pct});return g.fate.effect==='seriesEcho'?LosI18n.t('fate.ui.echo',{pct:g.fate.pct}):displayName('fateEffect',g.fate.effect)+' · '+(g.fate.effect.endsWith('Guard')?'':' +')+g.fate.pct+'%';}
 function fateItemPanel(k){
  const g=G.gearFor(k),a=s.items[k];if(!g?.fate||!a)return '';
- const f=g.fate,source={elite:'Элитные враги',boss:'Боссы',dungeon:'Подземелья',rift:'Разломы'}[f.source];
- return '<section class="item-stat-section fate-item-panel"><h3>'+uiLabel("◆ Уникальный эффект")+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(source)+' · ур. '+g.lv+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?'Не действует: предмет повреждён.':s.lv<g.lv?'Недостаточный уровень.':'При экипировке. Заточка не усиливает эффект.')+'</small></section>';
+ const f=g.fate,source={elite:LosI18n.t('inventory.ui.eliteSource'),boss:LosI18n.t('battle.ui.profile.boss'),dungeon:'Подземелья',rift:'Разломы'}[f.source];
+ return '<section class="item-stat-section fate-item-panel"><h3>'+uiLabel("◆ Уникальный эффект")+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(uiLabel(source))+' · '+petLevelText(g.lv)+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('inventory.ui.effectWorn'))+'</small></section>';
 }
 function fateCompare(k){
  const g=G.gearFor(k);if(!g||G.equipped(s).includes(k))return '';
  const current=G.gearFor(invEquipped(g.slot));if(!g.fate&&!current?.fate)return '';
- const label=x=>x?.fate?esc(fateEffectLabel(x)):'Нет уникального эффекта';
+ const label=x=>x?.fate?esc(fateEffectLabel(x)):LosI18n.t('inventory.ui.noUniqueEffect');
  return '<section class="item-stat-section fate-item-panel"><h3>'+uiLabel("Сравнение условных эффектов")+'</h3><small>'+LosI18n.t('ui.fragment.78')+''+label(current)+'</small><small>'+LosI18n.t('ui.fragment.79')+''+label(g)+'</small><small>'+uiLabel("Эти эффекты зависят от боя и не входят в постоянные характеристики.")+'</small></section>';
 }
 

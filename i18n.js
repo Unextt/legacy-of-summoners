@@ -22751,6 +22751,58 @@
   "bestiary.ui.defResist": [
     "защита и сопротивление",
     "defense and resistance"
+  ],
+  "inventory.ui.shortAttackSpeed": [
+    "Скор. атаки",
+    "Attack speed"
+  ],
+  "inventory.ui.shortCastSpeed": [
+    "Скор. колдовства",
+    "Cast speed"
+  ],
+  "inventory.ui.baseBreakdown": [
+    "База",
+    "Base"
+  ],
+  "inventory.ui.petPower": [
+    "Сила питомцев",
+    "Pet power"
+  ],
+  "inventory.ui.manaRegen": [
+    "MP в секунду",
+    "MP per second"
+  ],
+  "inventory.ui.skillHealing": [
+    "Лечение навыками",
+    "Skill healing"
+  ],
+  "inventory.ui.criticalChance": [
+    "Шанс крита",
+    "Crit chance"
+  ],
+  "inventory.ui.criticalPower": [
+    "Сила крита",
+    "Crit damage"
+  ],
+  "inventory.ui.eliteSource": [
+    "Элитные враги",
+    "Elite enemies"
+  ],
+  "inventory.ui.effectBroken": [
+    "Не действует: предмет повреждён.",
+    "Inactive while the item is broken."
+  ],
+  "inventory.ui.effectLevel": [
+    "Недостаточный уровень.",
+    "Requires a higher level."
+  ],
+  "inventory.ui.effectWorn": [
+    "При экипировке. Заточка не усиливает эффект.",
+    "Active while equipped. Enhancement does not increase the effect."
+  ],
+  "inventory.ui.noUniqueEffect": [
+    "Нет уникального эффекта",
+    "No unique effect"
   ]
 };
   const languages=['ru','en'];
