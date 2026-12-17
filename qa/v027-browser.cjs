@@ -186,8 +186,10 @@ async function sample(b,l,width,old){
   tab='inventory';inventoryPage='cards';render();
   return G.enemies.find(e=>e.pet==='wolf'&&!e.dungeonOnly).id;
  },profile(150,11));
- const grades=await p.evaluate(()=>[...document.querySelectorAll('.petcard-bag-cell')].filter(e=>e.querySelector('b')?.textContent===G.pets.wolf.name).map(e=>Number(e.dataset.cardQuality)).sort());
- assert.deepEqual(grades,[0,1,2,3]);
+ const cardState=await p.evaluate(()=>({expected:displayName('pet','wolf'),counts:G.Echo.cardCounts(s,'wolf'),visible:[...document.querySelectorAll('.petcard-bag-cell')].map(e=>({name:e.querySelector('b')?.textContent,quality:Number(e.dataset.cardQuality)}))}));
+ assert.deepEqual(cardState.counts,[2,1,1,1]);
+ const grades=cardState.visible.filter(e=>e.name===cardState.expected).map(e=>e.quality).sort();
+ assert.deepEqual(grades,[0,1,2,3],JSON.stringify(cardState));
  await shot('card-quality-bag');
  await p.evaluate(id=>{const e=G.enemies.find(e=>e.id===id);s.zone=e.zone;enemySelected=id;worldPage='field';tab='hunt';render()},target);
  assert.equal(await p.locator('[data-act="tame:'+target+':0"]').count(),1);
