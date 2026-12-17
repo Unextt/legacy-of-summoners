@@ -76,3 +76,120 @@ for(const [rank,card] of [[1,0],[2,0],[1,1],[10,5]]){
  assert(Math.abs(row.value-6*(1+.045*(rank+card*.25-1)))<1e-8);
 }
 console.log('PASS release gameplay: staged JP, save validation, two pets online/offline, 60 stones, skill alert, 81 skill variants; rank and card compared separately in battle and preview');
+
+
+// R1.3.1 release gate: execute the shipped UI actions against the real game
+// engine. Keep the tests independent of browser timing and the player's save.
+{
+ const actions=fs.readFileSync('src/ui/actions.js','utf8');
+ assert(html.includes(actions),'inventory action source must match shipped bundle');
+ const cases=['invMarkAll','invUnmark','invSellMarked','invSalvageMarked'].map(key=>{
+  const start=actions.indexOf("case '"+key+"':");
+  assert(start>=0,key);
+  const end=actions.indexOf("case '",start+6);
+  assert(end>start,key);
+  return actions.slice(start,end);
+ }).join('\n');
+ const invoke=new Function('G','s','invMarked','confirm','LosI18n','displayMaterial','invBulk','key',
+  'let message=""; switch(key){'+cases+'} return {invBulk,message};');
+ const run=(s,marks,key,accept=true,mode=true)=>{
+  let prompts=0;
+  const result=invoke(G,s,marks,()=>{prompts++;return accept;},{t:k=>k},x=>x,mode,key);
+  return {...result,prompts};
+ };
+ const model=Object.keys(G.gear).find(id=>id!=='twig'&&!G.gear[id].dropOnly&&!G.gear[id].fate&&!G.namedCatalog[id]&&G.gear[id].slot==='weapon'&&G.gear[id].lv<=10);
+ assert(model);
+ const make=()=>{
+  const s=G.fresh('Bulk release QA');
+  const ids=Array.from({length:75},()=>G.grantGear(s,model,()=>.9));
+  assert(ids.every(Boolean));assert.equal(new Set(ids).size,75);
+  const [favorite,improved,socketed,graded,broken]=ids;
+  assert(G.setFavorite(s,favorite,true));s.items[improved].plus=1;
+  s.items[socketed].stones=['ruby'];s.items[graded].grade=2;s.items[broken].broken=true;
+  const protectedIds=[s.weapon,favorite,improved,socketed,graded,broken];
+  return {s,protectedIds,eligible:ids.slice(5)};
+ };
+ {
+  const {s,protectedIds,eligible}=make(),marks=new Set();
+  const before=JSON.stringify(s);
+  assert.equal(run(s,marks,'invMarkAll',true,false).prompts,0);
+  assert.equal(marks.size,0);
+  run(s,marks,'invMarkAll');
+  assert.deepEqual([...marks],eligible);
+  run(s,marks,'invMarkAll');
+  assert.equal(marks.size,70);assert.equal(JSON.stringify(s),before);
+  assert(protectedIds.every(id=>!marks.has(id)));
+  assert.equal(run(s,marks,'invSalvageMarked',false).prompts,1);
+  assert.equal(JSON.stringify(s),before);
+  assert.equal(marks.size,70);
+  marks.add(s.weapon);
+  assert.equal(run(s,marks,'invSalvageMarked').prompts,0);
+  assert.equal(JSON.stringify(s),before);
+  marks.delete(s.weapon);
+  G.setFavorite(s,eligible[0],true);
+  const changed=JSON.stringify(s);
+  assert.equal(run(s,marks,'invSalvageMarked').prompts,0);
+  assert.equal(JSON.stringify(s),changed);
+  G.setFavorite(s,eligible[0],false);
+  const quote=G.bulkSalvageQuote(s,[...marks]);assert(quote);
+  const resources=Object.fromEntries(Object.keys(quote).map(key=>[key,s[key]]));
+  assert.equal(run(s,marks,'invSalvageMarked').prompts,1);
+  assert.equal(marks.size,0);assert.deepEqual(s.owned,protectedIds);
+  for(const [key,n] of Object.entries(quote))assert.equal(s[key],resources[key]+n);
+  assert(protectedIds.every(id=>s.items[id]));
+ }
+ {
+  const s=G.fresh('Bulk save QA'),marks=new Set();
+  const keep=G.grantGear(s,model);assert(keep);assert(G.setFavorite(s,keep,true));
+  const sold=Array.from({length:75},()=>G.grantGear(s,model));assert(sold.every(Boolean));
+  run(s,marks,'invMarkAll');assert.deepEqual([...marks],sold);
+  run(s,marks,'invUnmark');assert.equal(marks.size,0);
+  run(s,marks,'invMarkAll');
+  const price=sold.reduce((sum,id)=>sum+G.salePrice(s,id),0),gold=s.gold;
+  assert.equal(run(s,marks,'invSellMarked',false).prompts,1);assert.equal(s.gold,gold);
+  assert.equal(run(s,marks,'invSellMarked').prompts,1);assert.equal(s.gold,gold+price);
+  assert.deepEqual(s.owned,[s.weapon,keep]);
+  const reload=G.load(JSON.stringify(s));assert(reload);
+  assert.deepEqual(reload.owned,s.owned);assert.equal(reload.gold,s.gold);
+  assert.equal(reload.items[keep].favorite,true);
+  const spare=G.grantGear(reload,model);assert(spare);
+  run(reload,marks,'invMarkAll');assert.deepEqual([...marks],[spare]);
+  const quote=G.bulkSalvageQuote(reload,[spare]);assert(quote);
+  const resources=Object.fromEntries(Object.keys(quote).map(key=>[key,reload[key]]));
+  assert.equal(run(reload,marks,'invSalvageMarked').prompts,1);
+  const saved=G.load(JSON.stringify(reload));assert(saved);
+  assert.deepEqual(saved.owned,[s.weapon,keep]);assert(!saved.items[spare]);
+  for(const [key,n] of Object.entries(quote))assert.equal(saved[key],resources[key]+n);
+  run(saved,marks,'invMarkAll');assert.equal(marks.size,0);
+ }
+ console.log('PASS R1.3.1 real-engine bulk select, protection, cancel, stale selection, sale, salvage and save reload');
+}
+
+
+// Both reserve panels must use the active locale; exercise the actual renderer
+// with small rendering stubs (art itself is covered by browser QA).
+{
+ const locale=require('../i18n.js');
+ const source=fs.readFileSync('src/render/vfx.js','utf8');
+ assert(html.includes(source),'reserve renderer must match shipped bundle');
+ const fn=source.match(/function pendingLootView\(\)\{[^\n]+\}/)[0];
+ const render=new Function('s','G','LosI18n','esc','btn','gearArt','displayGearName','lootProfile','lootLines',fn+'\nreturn pendingLootView()');
+ for(const language of ['ru','en']){
+  const L=locale.create({systemLanguage:language}),s=G.fresh('Reserve QA');
+  const mk=()=>render(s,G,L,x=>x,(label,action,off)=>'<button data-act="'+action+'"'+(off?' disabled':'')+'>'+label+'</button>',()=>'',()=>'',()=>'',()=>'');
+  s.echo.reserve={};
+  const echo=mk();
+  assert(echo.includes(L.t('loot.reserve.echo')));
+  assert(echo.includes(L.t('loot.reserve.openBag')));
+  assert(echo.includes('data-act="echoMode:relic"'));
+  if(language==='en')assert(!/[\u0400-\u04ff]/u.test(echo),'English echo reserve contains Russian');
+  s.echo.reserve=null;s.pendingLoot={model:'staff',item:{...s.items.twig}};
+  const gear=mk();
+  assert(gear.includes(L.t('loot.reserve.title')));
+  assert(gear.includes(L.t('loot.reserve.explanation')));
+  assert(gear.includes(L.t('rarity.0.name')));
+  assert(gear.includes('data-act="claimPending"'));
+  s.fight={};assert(mk().includes('data-act="claimPending" disabled'));
+ }
+ console.log('PASS reserve loot panels in Russian and English, claim action and disabled state');
+}

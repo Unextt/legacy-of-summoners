@@ -3,6 +3,10 @@
   'use strict';
   const KEY='summoners-ui-language-v037';
   const PAIRS={
+  "loot.reserve.echo": ["Добыча эпохи ждёт в резерве","Echo loot is waiting in reserve"],
+  "loot.reserve.openBag": ["Открыть сумку","Open bag"],
+  "loot.reserve.title": ["Ценная добыча в резерве","Valuable loot in reserve"],
+  "loot.reserve.explanation": ["Предмет сохранён. Освободи ячейку, чтобы забрать его. Новые бои приостановлены.","The item has been saved. Free an inventory slot to claim it. New battles are paused."],
   "app.title": [
     "Наследие призывателей",
     "Legacy of Summoners"
