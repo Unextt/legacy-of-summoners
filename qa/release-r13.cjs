@@ -66,7 +66,15 @@ console.log('R1.3 XP and all six lord reward paths PASS');
   g[row.outcome]++;
  }
  assert.equal(groups['1/0'].win,0,'Basic equipment must not trivialize Tier 1');
- assert(groups['1/2'].win>0,'Prepared characters must be able to win');
+ assert(matrix.filter(x=>x.tier===1&&x.band===2&&x.lord===0).every(x=>x.outcome==='win'),'Prepared builds must beat the first lord');
+ assert(matrix.filter(x=>x.tier===1&&x.band===2&&x.lord===5&&x.outcome==='win').length<15,'Final lord must require more preparation');
+ for(let lord=0;lord<6;lord++){
+  let hp=0,atk=0;
+  for(let tier=1;tier<=5;tier++){
+   const s=current.fresh('Tier QA');s.lv=150;s.clears.eternalTrial=1;s.dominion=current.Dominion.get(s);s.dominion.lands.fill(5);s.dominion.lords.fill(tier-1);
+   assert(current.Dominion.enter(s,'lord',lord,tier));assert(s.fight.maxHp>hp&&s.fight.dom.atk>=atk);hp=s.fight.maxHp;atk=s.fight.dom.atk;
+  }
+ }
  console.log('R1.3 LORD MATRIX SUMMARY '+JSON.stringify(groups));
  fs.mkdirSync('qa-output/release-i18n',{recursive:true});
  fs.writeFileSync('qa-output/release-i18n/r13-balance.json',JSON.stringify({progression:{prior,active,offline},matrix,limitations:'Synthetic XP awards; seeded combat samples capped at 180 seconds; equipment band 2 is held fixed across tiers; no actual player save or full campaign.'},null,2));

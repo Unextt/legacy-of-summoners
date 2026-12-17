@@ -27,7 +27,7 @@ assert.equal(create({systemLanguage:'fr'}).language,'ru');assert.equal(normalize
 const unavailable=create({storage:{getItem(){throw Error('denied')},setItem(){throw Error('quota')}},systemLanguage:'en'});assert.equal(unavailable.setLanguage('ru'),'ru');
 const html=fs.readFileSync('summoners-v010c-demo.html','utf8'),kernel=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 assert(html.includes('<script>'+fs.readFileSync('i18n.js','utf8')+'\n'), 'Standalone game contains a stale locale dictionary');
-assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'f4b37b898e279f474538d63e2c2af53b7619cd54a15a1e6a7116361231af350d','Localization must preserve the R1.3 gameplay candidate kernel');
+assert.equal(crypto.createHash('sha256').update(kernel).digest('hex'),'0dd6386f3d0c144be2f07d384f56cdb6a0f9543e701dfee3792c7723d4e980e5','Localization must preserve the R1.3 gameplay candidate kernel');
 // Stable-ID dictionaries must cover every named entity and every racial variant.
 const G=new Function(kernel+'\nreturn Game')();
 for(const [kind,catalog] of Object.entries({path:G.paths,spec:G.specs,skill:G.skills,pet:G.pets,zone:G.zones}))for(const [id,a] of Object.entries(catalog))assert.equal(dictionaries.ru[kind+'.'+id+'.name'],a.name,kind+'/'+id);
