@@ -187,6 +187,20 @@ async function coldOffline(lab,browser,errors){
      assert(!/[А-Яа-яЁё]/u.test(text),text);
     }
    }
+   const extraLocale=await page.evaluate(()=>{
+    const previous=s,previousPage=domPage;
+    try{
+     s=G.fresh('QA Endgame','wild');s.lv=150;s.clears.eternalTrial=1;
+     const sections=[-1,0,1,2,3].map(i=>{domPage=i;return dominionView();});
+     return {sections,land:domLandDetail(G.Dominion.get(s),0,1),orders:buyerOrdersView(),
+      dungeon:dungeonCatalogueCard('roots',G.dungeons.roots),monster:worldMonsterView('rat')};
+    }finally{s=previous;domPage=previousPage;}
+   });
+   assert(extraLocale.sections[0].includes(expected==='ru'?'Владыки Вечности':'Lords of Eternity'));
+   assert(extraLocale.land.includes(expected==='ru'?'Лечение ослаблено на 45%':'Healing is reduced by 45%'));
+   assert(extraLocale.orders.includes(expected==='ru'?'в сумке':'in bag'));
+   assert(extraLocale.dungeon.includes(expected==='ru'?'комн.':'rooms'));
+   assert(extraLocale.monster.includes(expected==='ru'?'Пещерная крыса':'Cave Rat'));
    const cityLocale=await page.evaluate(()=>({
     city:cityView(),quest:worldQuestDetail('q1'),title:cityTitles(),
     contracts:Object.values(G.guildContracts).map(guildContractText)
@@ -222,7 +236,7 @@ async function coldOffline(lab,browser,errors){
    const translated="Александр, you've reached level 30! Well done.";
    assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
    assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
-   checks.push({petAndCollections:true,cityLocale:true,map:true,inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   checks.push({tradingAndEndgame:true,petAndCollections:true,cityLocale:true,map:true,inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
   const offline=engine==='chromium'?await coldOffline(lab,browser,errors):null;

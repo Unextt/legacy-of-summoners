@@ -22179,6 +22179,578 @@
   "echo.ui.tab.collection": [
     "Коллекции",
     "Collections"
+  ],
+  "trade.ui.buyTab": [
+    "Покупка",
+    "Buy"
+  ],
+  "trade.ui.sellTab": [
+    "Продажа",
+    "Sell"
+  ],
+  "trade.ui.ordersTab": [
+    "Заказы",
+    "Orders"
+  ],
+  "trade.ui.type": [
+    "Тип лота",
+    "Listing type"
+  ],
+  "trade.ui.allLots": [
+    "Все лоты",
+    "All listings"
+  ],
+  "trade.ui.supplies": [
+    "Припасы",
+    "Supplies"
+  ],
+  "trade.ui.shrine": [
+    "Святилище",
+    "Shrine"
+  ],
+  "trade.ui.shrineEffect": [
+    "Полное HP и MP, +25 выносливости",
+    "Restore HP and MP, +25 stamina"
+  ],
+  "trade.ui.soulRate": [
+    "20 энергии за 40 золота",
+    "20 Soul Energy for 40 gold"
+  ],
+  "trade.ui.pass": [
+    "Пропуск",
+    "Pass"
+  ],
+  "trade.ui.passEffect": [
+    "Доступ к услугам деревни",
+    "Access to village services"
+  ],
+  "trade.ui.trader.0": [
+    "Арвен",
+    "Arven"
+  ],
+  "trade.ui.trader.1": [
+    "Мира",
+    "Mira"
+  ],
+  "trade.ui.trader.2": [
+    "Торн",
+    "Thorn"
+  ],
+  "trade.ui.trader.3": [
+    "Элинар",
+    "Elinar"
+  ],
+  "trade.ui.trader.4": [
+    "Кассий",
+    "Cassius"
+  ],
+  "trade.ui.trader.5": [
+    "Руна",
+    "Runa"
+  ],
+  "trade.ui.listingsTab": [
+    "Лоты {count}/8{income}",
+    "Listings {count}/8{income}"
+  ],
+  "trade.ui.saleIn": [
+    "продажа через {seconds}с",
+    "sale in {seconds}s"
+  ],
+  "trade.ui.remainingStock": [
+    "{seller} · осталось {stock}",
+    "{seller} · {stock} left"
+  ],
+  "trade.ui.soulBalance": [
+    "Энергия душ: {count}",
+    "Soul Energy: {count}"
+  ],
+  "trade.ui.cityPrice": [
+    "Купить · {gold} золота",
+    "Buy · {gold} gold"
+  ],
+  "trade.ui.storeUnits": [
+    "Положить {count}",
+    "Store {count}"
+  ],
+  "trade.ui.takeUnits": [
+    "Забрать {count}",
+    "Take {count}"
+  ],
+  "trade.ui.marketStatus": [
+    "Состояние аукциона",
+    "Auction status"
+  ],
+  "trade.ui.storageUsage": [
+    "Заполненность склада",
+    "Warehouse usage"
+  ],
+  "trade.ui.wallet": [
+    "Кошелёк",
+    "Wallet"
+  ],
+  "trade.ui.souls": [
+    "Энергия душ",
+    "Soul Energy"
+  ],
+  "trade.ui.fulfill": [
+    "Продать: {name}, {qty} шт. за {gold} золота",
+    "Sell {qty} × {name} for {gold} gold"
+  ],
+  "trade.ui.orderAmount": [
+    "{buyer} · {qty} шт. · в сумке {owned}",
+    "{buyer} · wants {qty} · in bag {owned}"
+  ],
+  "dominion.ui.traits.0": [
+    "Лечение ослаблено на 45%",
+    "Healing is reduced by 45%"
+  ],
+  "dominion.ui.traits.1": [
+    "Ниже 50% здоровья атакует вдвое чаще",
+    "Attacks twice as often below 50% health"
+  ],
+  "dominion.ui.traits.2": [
+    "Урон растёт каждые 8 с до +60%",
+    "Damage increases every 8s, up to +60%"
+  ],
+  "dominion.ui.traits.3": [
+    "Каждые 16 с на 4 с снижает прямой урон на 70%",
+    "Reduces direct damage by 70% for 4s every 16s"
+  ],
+  "dominion.ui.traits.4": [
+    "Каждые 12 с продлевает активные перезарядки на 2 с",
+    "Adds 2s to active cooldowns every 12s"
+  ],
+  "dominion.ui.traits.5": [
+    "Каждые 6 с зверь наносит дополнительный удар",
+    "The beast strikes again every 6s"
+  ],
+  "dominion.ui.tiers.0": [
+    "Пробуждение",
+    "Awakening"
+  ],
+  "dominion.ui.tiers.1": [
+    "Осквернение",
+    "Desecration"
+  ],
+  "dominion.ui.tiers.2": [
+    "Катастрофа",
+    "Catastrophe"
+  ],
+  "dominion.ui.tiers.3": [
+    "Забвение",
+    "Oblivion"
+  ],
+  "dominion.ui.tiers.4": [
+    "Вечность",
+    "Eternity"
+  ],
+  "dominion.ui.lootNames.0": [
+    "оружие",
+    "weapon"
+  ],
+  "dominion.ui.lootNames.1": [
+    "броня",
+    "armor"
+  ],
+  "dominion.ui.lootNames.2": [
+    "шлем",
+    "helmet"
+  ],
+  "dominion.ui.lootNames.3": [
+    "обувь",
+    "boots"
+  ],
+  "dominion.ui.lootNames.4": [
+    "кольцо",
+    "ring"
+  ],
+  "dominion.ui.lootNames.5": [
+    "пояс",
+    "belt"
+  ],
+  "dominion.ui.labels.0": [
+    "Кубы оружия",
+    "Weapon Cubes"
+  ],
+  "dominion.ui.labels.1": [
+    "Кубы брони",
+    "Armor Cubes"
+  ],
+  "dominion.ui.labels.2": [
+    "Кубы навыков",
+    "Skill Cubes"
+  ],
+  "dominion.ui.labels.3": [
+    "Порошок",
+    "Powder"
+  ],
+  "dominion.ui.labels.4": [
+    "Кристаллы",
+    "Crystals"
+  ],
+  "dominion.ui.labels.5": [
+    "Древние кубы",
+    "Ancient Cubes"
+  ],
+  "dominion.ui.petDamage": [
+    "Урон питомца",
+    "Pet damage"
+  ],
+  "dominion.ui.heroDamage": [
+    "Урон героя",
+    "Hero damage"
+  ],
+  "dominion.ui.noAffix": [
+    "Нет свойства",
+    "No affix"
+  ],
+  "dominion.ui.noProperty": [
+    "Без свойства",
+    "No affix"
+  ],
+  "dominion.ui.cleared": [
+    "Пройдено",
+    "Cleared"
+  ],
+  "dominion.ui.defeated": [
+    "Побеждён",
+    "Defeated"
+  ],
+  "dominion.ui.availableLand": [
+    "Доступно",
+    "Available"
+  ],
+  "dominion.ui.availableLord": [
+    "Доступен",
+    "Available"
+  ],
+  "dominion.ui.lockedLand": [
+    "Закрыто",
+    "Locked"
+  ],
+  "dominion.ui.lockedLord": [
+    "Закрыт",
+    "Locked"
+  ],
+  "dominion.ui.prevTier": [
+    "Предыдущая ступень",
+    "Previous tier"
+  ],
+  "dominion.ui.nextTier": [
+    "Следующая ступень",
+    "Next tier"
+  ],
+  "dominion.ui.lands": [
+    "Земли",
+    "Lands"
+  ],
+  "dominion.ui.pantheon": [
+    "Пантеон",
+    "Pantheon"
+  ],
+  "dominion.ui.abyss": [
+    "Бездна",
+    "Abyss"
+  ],
+  "dominion.ui.awakening": [
+    "Пробуждение",
+    "Awakening"
+  ],
+  "dominion.ui.landSubtitle": [
+    "Региональные испытания",
+    "Regional trials"
+  ],
+  "dominion.ui.lordSubtitle": [
+    "Вызов Владыкам",
+    "Challenge the Lords"
+  ],
+  "dominion.ui.abyssSubtitle": [
+    "Бесконечные этажи",
+    "Endless floors"
+  ],
+  "dominion.ui.awakeSubtitle": [
+    "Свойства экипировки",
+    "Gear affixes"
+  ],
+  "dominion.ui.previousLords": [
+    "Победи шесть Владык предыдущей ступени.",
+    "Defeat all six Lords of the previous tier."
+  ],
+  "dominion.ui.previousLandTier": [
+    "Пройди эту землю на предыдущей ступени.",
+    "Clear this land on the previous tier."
+  ],
+  "dominion.ui.previousLand": [
+    "Пройди предыдущую землю этой ступени.",
+    "Clear the previous land in this tier."
+  ],
+  "dominion.ui.stopAutoHunt": [
+    "Останови автоматическую охоту.",
+    "Stop auto-hunt."
+  ],
+  "dominion.ui.repeat": [
+    "Повторить",
+    "Repeat"
+  ],
+  "dominion.ui.fight": [
+    "В бой",
+    "Fight"
+  ],
+  "dominion.ui.elite": [
+    "Элита",
+    "Elite"
+  ],
+  "dominion.ui.repeatFight": [
+    "Повторить бой",
+    "Repeat battle"
+  ],
+  "dominion.ui.enter": [
+    "Войти",
+    "Enter"
+  ],
+  "dominion.ui.huntElite": [
+    "Охота на элиту",
+    "Hunt elite"
+  ],
+  "dominion.ui.retryLord": [
+    "Вызвать снова",
+    "Challenge again"
+  ],
+  "dominion.ui.fightLord": [
+    "Вызвать Владыку",
+    "Challenge the Lord"
+  ],
+  "dominion.ui.boss": [
+    "Босс",
+    "Boss"
+  ],
+  "dominion.ui.trial": [
+    "Испытание",
+    "Trial"
+  ],
+  "dominion.ui.allRewards": [
+    "Все награды достигнуты",
+    "All rewards earned"
+  ],
+  "dominion.ui.continueTrial": [
+    "Продолжить испытание",
+    "Continue trial"
+  ],
+  "dominion.ui.startTrial": [
+    "Начать испытание",
+    "Start trial"
+  ],
+  "dominion.ui.abyss25": [
+    "Искатель бездны",
+    "Abyss Seeker"
+  ],
+  "dominion.ui.abyss50": [
+    "Страж глубин",
+    "Guardian of the Depths"
+  ],
+  "dominion.ui.abyss100": [
+    "Покоритель Бездны",
+    "Abyss Conqueror"
+  ],
+  "dominion.ui.petGear": [
+    "Экипировка питомца",
+    "Pet gear"
+  ],
+  "dominion.ui.heroGear": [
+    "Экипировка героя",
+    "Hero gear"
+  ],
+  "dominion.ui.currentAffix": [
+    "Текущее свойство",
+    "Current affix"
+  ],
+  "dominion.ui.selectedAffix": [
+    "Выбрано",
+    "Selected"
+  ],
+  "dominion.ui.eternity": [
+    "Вечность",
+    "Eternity"
+  ],
+  "dominion.ui.sharedAffix": [
+    "Одинаковые предметы питомцев делят свойство. Защита действует у основного спутника. ",
+    "Identical pet gear shares the affix. Defense applies to the primary pet. "
+  ],
+  "dominion.ui.combatOnly": [
+    "Эффект действует только в боях Вечности. ",
+    "Applies in Eternity battles only. "
+  ],
+  "dominion.ui.chooseAffix": [
+    "Выбери свойство",
+    "Choose an affix"
+  ],
+  "dominion.ui.landsTitle": [
+    "Земли Вечности",
+    "Lands of Eternity"
+  ],
+  "dominion.ui.backToList": [
+    "Назад к списку",
+    "Back to list"
+  ],
+  "dominion.ui.backToLords": [
+    "К Владыкам Вечности",
+    "Back to Lords of Eternity"
+  ],
+  "dominion.ui.lords": [
+    "Владыки Вечности",
+    "Lords of Eternity"
+  ],
+  "dominion.ui.endgameZones": [
+    "Эндгейм · Земли, Пантеон, Бездна",
+    "Endgame · Lands, Pantheon, Abyss"
+  ],
+  "dominion.ui.eternityTrial": [
+    "Пройди Испытание вечности",
+    "Complete the Trial of Eternity"
+  ],
+  "dominion.ui.defense": [
+    "Защита {value}%",
+    "Defense {value}%"
+  ],
+  "dominion.ui.tierStats": [
+    "Ст. {tier} · {cleared}/{total}",
+    "Tier {tier} · {cleared}/{total}"
+  ],
+  "dominion.ui.record": [
+    "Рекорд {floor}",
+    "Best {floor}"
+  ],
+  "dominion.ui.landInfo": [
+    "Условия и награды: {name}",
+    "Requirements and rewards: {name}"
+  ],
+  "dominion.ui.landNumber": [
+    " · Земля {number}",
+    " · Land {number}"
+  ],
+  "dominion.ui.requiredLand": [
+    "Пройди «{name}» на ступени {tier}.",
+    "Clear {name} on Tier {tier}."
+  ],
+  "dominion.ui.nextReward": [
+    "До награды: этаж {floor}",
+    "Next reward: floor {floor}"
+  ],
+  "dominion.ui.rewardProgress": [
+    "Прогресс до ближайшей награды",
+    "Progress toward the next reward"
+  ],
+  "dominion.ui.replace": [
+    "Заменить за 5 кубов",
+    "Replace for 5 cubes"
+  ],
+  "dominion.ui.awaken": [
+    "Пробудить за 5 кубов",
+    "Awaken for 5 cubes"
+  ],
+  "rift.ui.dungeonCleared": [
+    "Пройдено",
+    "Cleared"
+  ],
+  "rift.ui.dungeonCurrent": [
+    "Текущая",
+    "Current"
+  ],
+  "rift.ui.dungeonUpcoming": [
+    "Впереди",
+    "Ahead"
+  ],
+  "rift.ui.dungeonRoom": [
+    "Комната {number}: {enemy}, {state}",
+    "Room {number}: {enemy}, {state}"
+  ],
+  "rift.ui.dungeonBoss": [
+    "Босс · ",
+    "Boss · "
+  ],
+  "rift.ui.dungeonFinal": [
+    "Финальная битва",
+    "Final battle"
+  ],
+  "rift.ui.dungeonNext": [
+    "Следующий противник",
+    "Next enemy"
+  ],
+  "rift.ui.dungeonAtk": [
+    " · АТК ",
+    " · ATK "
+  ],
+  "rift.ui.potionCount": [
+    " Зелье · {count}",
+    " Potion · {count}"
+  ],
+  "rift.ui.worldShortcuts": [
+    "Быстрые разделы мира",
+    "World shortcuts"
+  ],
+  "bestiary.ui.hiddenDungeon": [
+    " · Скрытое",
+    " · Hidden"
+  ],
+  "bestiary.ui.closed": [
+    "Закрыто",
+    "Locked"
+  ],
+  "bestiary.ui.dungeonBoss": [
+    "{rooms} комн. · Босс: {boss}",
+    "{rooms} rooms · Boss: {boss}"
+  ],
+  "bestiary.ui.dungeonEnter": [
+    "Подробнее и вход",
+    "Details and entry"
+  ],
+  "bestiary.ui.dungeonLock": [
+    "Условия открытия",
+    "Unlock requirements"
+  ],
+  "bestiary.ui.keyFrom": [
+    "Ключ: {name}",
+    "Key: {name}"
+  ],
+  "bestiary.ui.keySpent": [
+    " Ключ расходуется при входе.",
+    " The key is consumed on entry."
+  ],
+  "bestiary.ui.petCard": [
+    " · Карта",
+    " · Pet card"
+  ],
+  "bestiary.ui.beat": [
+    " · Побеждён",
+    " · Defeated"
+  ],
+  "bestiary.ui.local": [
+    "Область",
+    "Region"
+  ],
+  "bestiary.ui.dungeons": [
+    "Подзем.",
+    "Dungeons"
+  ],
+  "bestiary.ui.bossDefeated": [
+    "Босс · побеждён",
+    "Boss · defeated"
+  ],
+  "bestiary.ui.bossUndefeated": [
+    "Босс · победа не зарегистрирована",
+    "Boss · undefeated"
+  ],
+  "bestiary.ui.tameable": [
+    "Приручаемый",
+    "Tameable"
+  ],
+  "bestiary.ui.normal": [
+    "Обычный",
+    "Normal"
+  ],
+  "bestiary.ui.defResist": [
+    "защита и сопротивление",
+    "defense and resistance"
   ]
 };
   const languages=['ru','en'];

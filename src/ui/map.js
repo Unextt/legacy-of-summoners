@@ -110,10 +110,10 @@ function guildView(city=null){
 
 function buyerOrdersView(){
  const rows=Object.keys(G.buyerOrderSpecs).map(key=>{
-  const order=G.buyerOrder(s,key),name=G.tradeGoods[key].name;
+  const order=G.buyerOrder(s,key),name=displayGoods(key);
   const action=order.sold?'<span class="buyer-sold">'+uiLabel("Продано")+'</span>':
-   '<button type="button" class="buyer-price" data-act="buyerSell:'+key+':'+order.cycle+'" aria-label="'+esc('Продать: '+name+', '+order.qty+' шт. за '+order.gold+' золота')+'" '+(order.can?'':'disabled')+'>'+order.gold+resourceArt('gold','mini')+'</button>';
-  return '<article class="buyer-row">'+resourceArt(key,'mini')+'<div class="buyer-label"><b>'+esc(name)+'</b><small>'+esc(order.buyer)+' · '+order.qty+' шт. · в сумке '+order.owned+'</small></div>'+action+'</article>';
+   '<button type="button" class="buyer-price" data-act="buyerSell:'+key+':'+order.cycle+'" aria-label="'+esc(LosI18n.t('trade.ui.fulfill',{name,qty:order.qty,gold:order.gold}))+'" '+(order.can?'':'disabled')+'>'+order.gold+resourceArt('gold','mini')+'</button>';
+  return '<article class="buyer-row">'+resourceArt(key,'mini')+'<div class="buyer-label"><b>'+esc(name)+'</b><small>'+esc(LosI18n.t('trade.ui.orderAmount',{buyer:tradeTraderName(order.buyer),qty:order.qty,owned:order.owned}))+'</small></div>'+action+'</article>';
  }).join('');
  return '<section class="panel economy-panel buyer-orders"><h2>'+uiLabel("Заказы покупателей")+'</h2><small>'+uiLabel("Оплата сразу · 1 продажа на заказ за цикл")+'</small><div class="buyer-list">'+rows+'</div></section>';
 }
