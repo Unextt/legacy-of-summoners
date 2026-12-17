@@ -55,10 +55,48 @@ function run(G,{extended=false}={}){
     {name:'survival',order:z=>[...new Set(['stun','ward','spiritward','renewal','drain',...classSkills,...z.farm.skills])],potion:.65,heal:.9},
     {name:'damage-first',order:z=>[...new Set(['stun',...classSkills,...skills.filter(k=>k.startsWith('sig_')),'bolt',...z.farm.skills])],potion:.4,heal:.6},
     {name:'manual-wyrm-class',order:z=>[...new Set(['stun',...classSkills,...z.farm.skills])],potion:.55,heal:.8,manualPet:true},
-    {name:'manual-wyrm-survival',order:z=>[...new Set(['stun','ward','spiritward','renewal','drain',...classSkills,...z.farm.skills])],potion:.65,heal:.9,manualPet:true}
+    {name:'manual-wyrm-survival',order:z=>[...new Set(['stun','ward','spiritward','renewal','drain',...classSkills,...z.farm.skills])],potion:.65,heal:.9,manualPet:true},
+    {name:'relic-wing-masteries',order:z=>[...new Set(['stun','ward','drain','spiritward','renewal',...classSkills,...z.farm.skills])],potion:.65,heal:.9,manualPet:true,optimized:'collections'},
+    {name:'unique-defensive-build',order:z=>[...new Set(['stun','ward','drain','spiritward','renewal',...classSkills,...z.farm.skills])],potion:.65,heal:.9,manualPet:true,optimized:'unique'}
    ];
+   function prepare(z,mode){
+    // Diagnostic only: a legal synthetic optimized build, not a claim that
+    // these exact rare items have been obtained in a persistent campaign.
+    for(const key of Object.keys(G.PM.catalog))while(G.PM.train(z,key)){}
+    const relic=G.Echo.catalog[path==='warrior'?'r5-7':path==='summoner'?'r5-3':'r5-8'];
+    const wing=G.Echo.catalog['w5-5'];
+    for(const item of [{model:relic.id,stored:false,locked:true,effects:[relic.fixed,'boss3','guard3','leech3','brace3']},{model:wing.id,stored:false,locked:true,effects:[]}]){
+     const key='x'+z.echo.seq;
+     if(!G.Echo.put(z,item,G.Echo.catalog[item.model].slot==='wing'?'chest':'hunt')||!G.Echo.equip(z,key))throw Error('collection fixture '+item.model);
+    }
+    if(mode==='unique'){
+     const modelIds=['fate_hero_armor_12','fate_hero_head_12','fate_hero_ring_12','fate_hero_belt_11'];
+     const itemRng=seed(73000+i);
+     for(const model of modelIds){
+      const def=G.FateCatalog.find(x=>x.id===model);
+      const id=G.grantGear(z,model,itemRng,true,def.source);
+      if(!id||!G.equip(z,id))throw Error('unique fixture '+model);
+      const item=z.items[id],g=G.gearFor(id);
+      item.grade=10;item.plus=['armor','head'].includes(g.slot)?20:0;
+      if(item.lines){
+       const priority=['leech','hpPct','heal',path==='warrior'?'attackSpeed':'castSpeed',path==='summoner'?'petPct':'critMult','crit','accuracy','regen','evasion','mpPct'];
+       const keys=priority.filter(x=>G.Loot32.pools[g.slot].includes(x));
+       if(item.lines.length>keys.length)throw Error('unique affix count '+model);
+       item.lines=item.lines.map((l,j)=>({key:keys[j],roll:100}));
+       if(!G.Loot32.valid(item,g))throw Error('unique affix fixture '+model);
+      }
+      for(let j=0;j<G.socketCount(id);j++){
+       const st=j===0?(g.slot==='ring'?(path==='warrior'?'ruby_q5':'flamestone_q5'):'amber_q5'):'aimstone_q5';z[st]=10;
+       if(!G.socket(z,id,st))throw Error('unique socket '+model);
+      }
+     }
+    }
+    z.hp=G.maxHp(z);z.mp=G.maxMp(z);
+    const loaded=G.load(JSON.stringify(z));if(!loaded)throw Error('optimized fixture save rejected '+spec+' '+mode);
+    return loaded;
+   }
    function trial(strategy,seedOffset){
-    const z=G.load(raw);if(!z)throw Error('invalid fixture '+spec);if(strategy.manualPet)z.petMode='manual';if(!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
+    let z=G.load(raw);if(!z)throw Error('invalid fixture '+spec);if(strategy.optimized)z=prepare(z,strategy.optimized);if(strategy.manualPet)z.petMode='manual';if(!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
     const random=seed(52000+i*100+lord+seedOffset);let ticks=0;
     const order=strategy.order(z).filter(k=>skills.includes(k));
     while(z.fight&&ticks<2400){
@@ -101,7 +139,7 @@ if(require.main===module){
  const rows=run(loadEngine(fs.readFileSync(GAME)),{extended});
  const summary={pairs:rows.length,baselineWins:rows.filter(r=>r.result==='win').length,...(extended?{repeatablePairs:rows.filter(r=>r.repeatable).length,unresolved:rows.filter(r=>!r.repeatable).map(r=>({spec:r.spec,lord:r.lord})),trials:rows.reduce((n,r)=>n+r.attempts.length,0)}:{})};
  fs.mkdirSync('qa-output/release-i18n',{recursive:true});
- fs.writeFileSync('qa-output/release-i18n/r13-tier5'+(extended?'-extended':'')+'.json',JSON.stringify({summary,rows,limitations:extended?'Two deterministic seeds per attempted rotation, including manual active-pet skill timing; synthetic upgrades, no unique hero equipment or relic/wing optimization. Unresolved pairs are not proof of impossibility.':'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
+ fs.writeFileSync('qa-output/release-i18n/r13-tier5'+(extended?'-extended':'')+'.json',JSON.stringify({summary,rows,limitations:extended?'Two deterministic seeds per attempted rotation, including manual active-pet skills and legal synthetic relic/wing/mastery and unique-gear alternatives. These are diagnostic builds, not earned campaign gear. Unresolved pairs are not proof of impossibility.':'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
  console.log('R1.3 TIER V SUMMARY '+JSON.stringify(summary));
  if(!extended)console.log('R1.3 TIER V '+JSON.stringify(rows));
  if(process.argv.includes('--gate')&&rows.some(r=>extended?!r.repeatable:r.result!=='win'))process.exitCode=1;
