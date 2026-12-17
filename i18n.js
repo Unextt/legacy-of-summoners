@@ -5196,16 +5196,16 @@
     "Strengthens the pet"
   ],
   "skill.astral.desc": [
-    "Высший навык профессии",
-    "Advanced profession skill"
+    "Наносит мощный магический урон.",
+    "Deals powerful magic damage."
   ],
   "skill.onslaught.desc": [
-    "Высший навык профессии",
-    "Advanced profession skill"
+    "Наносит мощный физический урон.",
+    "Deals powerful physical damage."
   ],
   "skill.pack.desc": [
-    "Высший навык профессии",
-    "Advanced profession skill"
+    "Приказывает призванному питомцу нанести мощный удар.",
+    "Commands the summoned pet to deliver a powerful strike."
   ],
   "skill.legend_chaos_1.desc": [
     "магический удар, ослабление. Эффект усиливается текущими классовыми зарядами.",
@@ -5392,8 +5392,8 @@
     "Magic damage"
   ],
   "racial.shadow.drain.desc": [
-    "Урон и лечение",
-    "Damage and healing"
+    "Наносит магический урон и восстанавливает 65% от нанесённого урона до усилений и лимитов.",
+    "Deals magic damage and restores 65% of damage dealt before healing bonuses and caps."
   ],
   "racial.shadow.curse.desc": [
     "Снижает урон врага и усиливает следующий прямой удар",
