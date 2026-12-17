@@ -61,3 +61,24 @@ console.log('R1.3 XP and all six lord reward paths PASS');
  console.log('R1.3 LORD MATRIX '+JSON.stringify(matrix));
  fs.mkdirSync('qa-output/release-i18n',{recursive:true});
  fs.writeFileSync('qa-output/release-i18n/r13-balance.json',JSON.stringify({progression:{prior,active,offline},matrix,limitations:'Synthetic XP awards; seeded 120-second combat samples; no actual player save or full campaign.'},null,2));
+
+ // Verify the exact pool and reward preview against the real award path.
+ for(const mode of ['land','elite','lord'])for(let i=0;i<(mode==='lord'?6:14);i++)for(let t=1;t<=5;t++){
+  const s=G.fresh('Reward table QA');s.lv=150;s.clears.eternalTrial=1;
+  s.dominion=G.Dominion.get(s);
+  const q=G.Dominion.lootQuote(s,mode,i,t);
+  assert(q.pool.length>0,mode+' '+i+' '+t+' has empty loot pool');
+  assert(q.pool.every(id=>G.gear[id].slot===q.slot&&G.gear[id].lv>=135&&G.gear[id].lv<=150&&!G.gear[id].fate&&!G.gear[id].dropOnly));
+  assert.equal(q.chance,mode==='elite'?30:100);
+  const before=[s.gold,s.jp,s[q.key]];
+  const drop=G.Dominion.award(s,{m:mode,i,t,name:'QA'},()=>.1);
+  assert(drop&&q.pool.includes(drop.model));
+  assert.deepEqual([s.gold-before[0],s.jp-before[1],s[q.key]-before[2]],[q.gold,q.jp,q.n]);
+  const repeat=G.Dominion.lootQuote(s,mode,i,t);
+  assert.equal(repeat.chance,q.repeatChance);
+ }
+ const deep=G.fresh('Abyss QA');deep.lv=150;deep.clears.eternalTrial=1;deep.dominion=G.Dominion.get(deep);deep.dominion.lords.fill(1);
+ assert(G.Dominion.enter(deep,'deep',1,1));deep.fight.hp=0;G.win(deep,()=>.9);
+ assert.equal(G.rewardReport(deep).last.values.crystals,1);
+ const deepSave=G.load(JSON.stringify(deep));assert(deepSave);assert.equal(deepSave.rewardMeta.history[0].dom.m,'deep');assert.equal(deepSave.rewardMeta.history[0].values.crystals,1);
+ console.log('R1.3 170 reward previews and currency-only Abyss history PASS');

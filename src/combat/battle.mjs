@@ -93,24 +93,28 @@ const Dominion=(()=>{
   const keys=id?Object.values(s.companions?.worn[id]||{}):equipped(s).filter(k=>!s.items[k]?.broken);
   return Math.min(3,keys.filter(k=>s.dominion.marks[k]===v).length);
  }
+ // Reward preview and award use the same pool, quantities and probability.
+ function lootQuote(s,m,i,t){
+  if(!['land','elite','lord','deep'].includes(m)||!Number.isInteger(i)||!Number.isInteger(t)||t<1||t>5||(m==='deep'?(i<1||t!==1):i<0||i>=(m==='lord'?6:14)))return null;
+  const d=get(s),deep=m==='deep',lord=m==='lord',elite=m==='elite',first=!deep&&!elite&&(lord?d.lords:d.lands)[i]<t;
+  const key=lord?'ancient':deep?'crystals':drops[i%6],n=lord?2*t:deep?i%10?1:10:t;
+  const slot=deep?null:lootSlots[i%6],pool=deep?[]:Object.keys(gear).filter(k=>gear[k].lv>=135&&gear[k].lv<=150&&gear[k].slot===slot&&!gear[k].dropOnly&&!gear[k].fate);
+  return {key,n,gold:Math.round((elite?900:1800)*t*Aura.factor(s.aura,'gold')),jp:(elite?150:300)*t,slot,pool,chance:deep?0:first?100:lord?50:elite?30:45,repeatChance:deep?0:lord?50:elite?30:45,aura:deep?({25:'abyss',50:'death',100:'fracture'})[i]||null:null};
+ }
  function award(s,x,rng){
-  const d=s.dominion??=blank(),deep=x.m==='deep',lord=x.m==='lord';
-  const elite=x.m==='elite',first=!deep&&!elite&&(lord?d.lords:d.lands)[x.i]<x.t;
+  const q=lootQuote(s,x.m,x.i,x.t),d=s.dominion??=blank(),deep=x.m==='deep',lord=x.m==='lord',elite=x.m==='elite';
   if(deep)d.floor=x.i;else if(!elite){const a=lord?d.lords:d.lands;a[x.i]=Math.max(a[x.i],x.t);}
-  const key=lord?'ancient':deep?'crystals':drops[x.i%6],n=lord?2*x.t:deep?x.i%10?1:10:x.t;
-  s[key]+=n;
-  s.gold+=Math.round((elite?900:1800)*x.t*Aura.factor(s.aura,'gold'));s.jp+=(elite?150:300)*x.t;
+  const {key,n,aura}=q;
+  s[key]+=n;s.gold+=q.gold;s.jp+=q.jp;
   let gearDrop=null;
-  if(!deep&&(first||rng()<(lord?.50:elite?.30:.45))){
-   const slot=lootSlots[x.i%6],pool=Object.keys(gear).filter(k=>gear[k].lv>=135&&gear[k].lv<=150&&gear[k].slot===slot&&!gear[k].dropOnly&&!gear[k].fate);
-   const model=lootPoolPick(pool,rng());if(model){const item=grantGear(s,model,rng,true,{lv:150,boss:!elite,elite});gearDrop={model,status:item?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};if(item)note(s,'Добыча: '+gearFor(item).name);}
+  if(!deep&&(q.chance===100||rng()<q.chance/100)){
+   const model=lootPoolPick(q.pool,rng());if(model){const item=grantGear(s,model,rng,true,{lv:150,boss:!elite,elite});gearDrop={model,status:item?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};if(item)note(s,'Добыча: '+gearFor(item).name);}
   }
-  const aura=deep&&({25:'abyss',50:'death',100:'fracture'})[x.i];
   if(aura&&!s.aura.owned.includes(aura))s.aura.owned.push(aura);
   note(s,x.name+' · '+labels[drops.indexOf(key)]+' +'+n+(aura?' · '+Aura.catalog[aura].name:''));
   return gearDrop;
  }
- return {get,open,restore,names,traits,tiers,labels,lootNames,allowed,enter,award,describe:(m,i,t)=>encounter(m,i,t)?.dom,slots,awaken,power,validFight};
+ return {get,open,restore,names,traits,tiers,labels,lootNames,allowed,enter,award,lootQuote,describe:(m,i,t)=>encounter(m,i,t)?.dom,slots,awaken,power,validFight};
 })();
 
 function start(s,id,tame=false,mirror=false,cardRank=undefined){if(s.run||enemies.find(e=>e.id===id)?.dungeonOnly)return false;return beginFight(s,id,tame,mirror,cardRank);}
@@ -118,7 +122,7 @@ function beginFight(s,id,tame=false,mirror=false,cardRank=undefined,dominion=fal
 const rewardReports=new WeakMap();
 const rewardMetaDefault=()=>({notify:'all',wins:0,autoWins:0,offlineWins:0,values:{xp:0,jp:0,gold:0,crystals:0,souls:0,levels:0},history:[]});
 function rewardDom(raw){if(!raw||!['land','elite','lord','deep'].includes(raw.m)||!Number.isSafeInteger(raw.i)||!Number.isInteger(raw.t)||raw.t<1||raw.t>5)return null;const limit=raw.m==='lord'?6:14;if(raw.m==='deep'?(raw.i<1||raw.i>1000000||raw.t!==1):(raw.i<0||raw.i>=limit))return null;return {m:raw.m,i:raw.i,t:raw.t};}
-function rewardMetaLoad(raw){const d=rewardMetaDefault();if(!raw||typeof raw!=='object')return d;const nn=n=>Number.isSafeInteger(n)&&n>=0?n:0;d.notify=['all','rare','off'].includes(raw.notify)?raw.notify:'all';for(const k of ['wins','autoWins','offlineWins'])d[k]=nn(raw[k]);d.autoWins=Math.min(d.wins,d.autoWins);d.offlineWins=Math.min(d.autoWins,d.offlineWins);for(const k of Object.keys(d.values))d.values[k]=nn(raw.values?.[k]);const catalog={resource:{potions:1,mirror:1,petPowder:1,...materials},card:pets,skill:skills,boss:bossCards,pet:pets,companion:Companions.models,gear,key:keyDefaults(),chest:Echo.chest,auraChest:{elemental:1},echoItem:Echo.catalog,echoEssence:{essence:1},echoCard:Object.fromEntries(Object.keys(pets).flatMap(id=>[1,2,3].map(q=>[id+'~'+q,1]))),riftStone:Object.fromEntries(Object.keys(Rifts.themes).flatMap(id=>Array.from({length:8},(_,t)=>Array.from({length:6},(_,r)=>[id+'~'+t+'~'+r,1])).flat()))};if(Array.isArray(raw.history))for(const h of raw.history.slice(0,50)){if(!h||!enemies.some(e=>e.id===h.enemy)||!Array.isArray(h.items))continue;const items=h.items.slice(0,32).filter(x=>x&&typeof x.type==='string'&&typeof x.id==='string'&&Object.hasOwn(catalog,x.type)&&Object.hasOwn(catalog[x.type],x.id)&&['kept','sold','full','returned','pending','dismantled'].includes(x.status)&&nn(x.count)>0).map(x=>({type:x.type,id:x.id,count:x.count,status:x.status,...(x.type==='gear'&&rarityValid(x.rarity)?{rarity:x.rarity}:{})}));if(items.length){const dom=rewardDom(h.dom);d.history.push({enemy:h.enemy,mode:['manual','auto','offline'].includes(h.mode)?h.mode:'manual',items,...(dom?{dom,values:Object.fromEntries(Object.keys(d.values).map(k=>[k,nn(h.values?.[k])]))}:{})});}}return d;}
+function rewardMetaLoad(raw){const d=rewardMetaDefault();if(!raw||typeof raw!=='object')return d;const nn=n=>Number.isSafeInteger(n)&&n>=0?n:0;d.notify=['all','rare','off'].includes(raw.notify)?raw.notify:'all';for(const k of ['wins','autoWins','offlineWins'])d[k]=nn(raw[k]);d.autoWins=Math.min(d.wins,d.autoWins);d.offlineWins=Math.min(d.autoWins,d.offlineWins);for(const k of Object.keys(d.values))d.values[k]=nn(raw.values?.[k]);const catalog={resource:{potions:1,mirror:1,petPowder:1,...materials},card:pets,skill:skills,boss:bossCards,pet:pets,companion:Companions.models,gear,key:keyDefaults(),chest:Echo.chest,auraChest:{elemental:1},echoItem:Echo.catalog,echoEssence:{essence:1},echoCard:Object.fromEntries(Object.keys(pets).flatMap(id=>[1,2,3].map(q=>[id+'~'+q,1]))),riftStone:Object.fromEntries(Object.keys(Rifts.themes).flatMap(id=>Array.from({length:8},(_,t)=>Array.from({length:6},(_,r)=>[id+'~'+t+'~'+r,1])).flat()))};if(Array.isArray(raw.history))for(const h of raw.history.slice(0,50)){if(!h||!enemies.some(e=>e.id===h.enemy)||!Array.isArray(h.items))continue;const items=h.items.slice(0,32).filter(x=>x&&typeof x.type==='string'&&typeof x.id==='string'&&Object.hasOwn(catalog,x.type)&&Object.hasOwn(catalog[x.type],x.id)&&['kept','sold','full','returned','pending','dismantled'].includes(x.status)&&nn(x.count)>0).map(x=>({type:x.type,id:x.id,count:x.count,status:x.status,...(x.type==='gear'&&rarityValid(x.rarity)?{rarity:x.rarity}:{})}));const dom=rewardDom(h.dom);if(items.length||dom){d.history.push({enemy:h.enemy,mode:['manual','auto','offline'].includes(h.mode)?h.mode:'manual',items,...(dom?{dom,values:Object.fromEntries(Object.keys(d.values).map(k=>[k,nn(h.values?.[k])]))}:{})});}}return d;}
 const offlineRewardStates=new WeakSet();
 // BATTLE.VFX.3: optional, transient observer. No state, RNG, time or save writes.
 const vfxObservers=new WeakMap();
@@ -153,7 +157,7 @@ function vfxAction(s,f,context,fn,success){
  }finally{m.context=previous}
 }
 function isValuableReward(x){return ['kept','pending'].includes(x.status)&&(x.type==='boss'||x.type==='companion'||['chest','auraChest','echoItem','echoCard','riftStone'].includes(x.type)||x.type==='gear'&&(gearFor(x.id)?.dropOnly||x.rarity>=2)||['card','pet'].includes(x.type)&&['Редкий','Исключительный','Легендарный','Мифический'].includes(petMeta[x.id]?.tier));}
-function rememberReward(s,last){const m=s.rewardMeta;const offline=offlineRewardStates.has(s);m.wins=Math.min(Number.MAX_SAFE_INTEGER,m.wins+1);if(last.mode==='auto')m.autoWins=Math.min(Number.MAX_SAFE_INTEGER,m.autoWins+1);if(offline)m.offlineWins=Math.min(Number.MAX_SAFE_INTEGER,m.offlineWins+1);for(const k of Object.keys(m.values))m.values[k]=Math.min(Number.MAX_SAFE_INTEGER,m.values[k]+Math.max(0,last.values[k]||0));if(last.items.length){m.history.unshift({enemy:last.enemy,mode:offline?'offline':last.mode,items:last.items.map(x=>({...x})),...(last.dom?{dom:{...last.dom},values:{...last.values}}:{})});m.history.length=Math.min(50,m.history.length);}}
+function rememberReward(s,last){const m=s.rewardMeta;const offline=offlineRewardStates.has(s);m.wins=Math.min(Number.MAX_SAFE_INTEGER,m.wins+1);if(last.mode==='auto')m.autoWins=Math.min(Number.MAX_SAFE_INTEGER,m.autoWins+1);if(offline)m.offlineWins=Math.min(Number.MAX_SAFE_INTEGER,m.offlineWins+1);for(const k of Object.keys(m.values))m.values[k]=Math.min(Number.MAX_SAFE_INTEGER,m.values[k]+Math.max(0,last.values[k]||0));if(last.items.length||last.dom){m.history.unshift({enemy:last.enemy,mode:offline?'offline':last.mode,items:last.items.map(x=>({...x})),...(last.dom?{dom:{...last.dom},values:{...last.values}}:{})});m.history.length=Math.min(50,m.history.length);}}
 
 const rewardCurrencies=['gold','jp','crystals','souls'];
 const rewardMaterials=['potions',...Object.keys(materials),'mirror','petPowder'];

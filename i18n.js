@@ -22628,6 +22628,14 @@
     " · Земля {number}",
     " · Land {number}"
   ],
+  "dominion.ui.rewardGold": ["Золото +{n}","Gold +{n}"],
+  "dominion.ui.rewardJp": ["JP +{n}","JP +{n}"],
+  "dominion.ui.gearChance": ["Шанс предмета: {n}%","Gear chance: {n}%"],
+  "dominion.ui.repeatChance": ["Повторно: {n}%","Repeat: {n}%"],
+  "dominion.ui.possibleItems": ["Возможные предметы ({n})","Possible items ({n})"],
+  "dominion.ui.gearLevel": ["ур. {n}","Lv. {n}"],
+  "dominion.ui.randomQuality": ["Редкость и свойства предмета определяются при выпадении.","Item rarity and properties are rolled on drop."],
+  "dominion.ui.eliteRewards": ["Награды элиты","Elite rewards"],
   "dominion.ui.requiredLand": [
     "Пройди «{name}» на ступени {tier}.",
     "Clear {name} on Tier {tier}."
