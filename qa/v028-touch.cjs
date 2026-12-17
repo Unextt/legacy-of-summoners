@@ -124,7 +124,12 @@ async function exercise(b,l,width){
  assert(await p.evaluate(()=>[...app.querySelectorAll('#merchant .trade-row')].every(b=>G.gear[b.dataset.act.split(':').at(-1)].slot==='weapon')));
  await tap('era:goods:supply');await tap('infoOpen:trade/buy:potion');
  const g=await p.evaluate(()=>s.gold);
- await tap('buy:potion');assert.equal(await p.evaluate(()=>s.gold),g-15);await tap('.info-close');
+ await p.evaluate(()=>{LosI18n.setLanguage('en');render();});
+ await tap('buy:potion');assert.equal(await p.evaluate(()=>s.gold),g-15);
+ assert.equal(await p.locator('.toast').textContent(),"Purchase completed",'purchase toast must be English');
+ await p.evaluate(()=>{LosI18n.setLanguage('ru');render();});
+ assert.equal(await p.locator('.toast').textContent(),'Покупка совершена','purchase toast must be Russian');
+ await tap('.info-close');
  await tap('tab:settings');await tap('era:more:save');await shot('save');
  assert(await p.locator('[data-act="reset"]').isHidden());
  const [download]=await Promise.all([p.waitForEvent('download',{timeout:6000}),tap('export')]);
@@ -150,6 +155,87 @@ async function exercise(b,l,width){
  await tap('equip:'+selected);assert(await p.evaluate(id=>G.equipped(s).includes(id),selected));
  if(await p.locator('.inv-sheet-head [data-act="invClose"]').count())await tap('.inv-sheet-head [data-act="invClose"]');
  await tap('invBulk');assert(await p.locator('.inv-bulk-submit').count()>0);
+
+ // R1.3.1: select across the entire inventory, not merely the current page.
+ const beforeBulk=await p.evaluate(()=>{
+  const eligible=s.owned.filter(id=>G.manualBulkEligible(s,id)).sort();
+  const protectedIds=s.owned.filter(id=>!G.manualBulkEligible(s,id)).sort();
+  return {eligible,protectedIds,owned:s.owned.length};
+ });
+ assert(beforeBulk.eligible.length>0&&beforeBulk.protectedIds.length>0);
+ assert(beforeBulk.protectedIds.includes(selected),'equipped favorite must remain protected');
+ await tap('invMarkAll');
+ assert.deepEqual(await p.evaluate(()=>[...invMarked].sort()),beforeBulk.eligible);
+ await tap('invUnmark');
+ assert.equal(await p.evaluate(()=>invMarked.size),0);
+ await p.evaluate(()=>{LosI18n.setLanguage('en');render();});
+ await tap('invMarkAll');
+ const canceled=await p.evaluate(()=>JSON.stringify({owned:s.owned,items:s.items,gold:s.gold,cubes:s.cubes,armorCubes:s.armorCubes,amber:s.amber}));
+ let canceledPrompt='';
+ p.once('dialog',async d=>{canceledPrompt=d.message();await d.dismiss();});
+ await tap('invSalvageMarked');
+ assert(canceledPrompt.startsWith('Salvage '+beforeBulk.eligible.length+' items for '),'bulk confirmation must be English');
+ assert(!/[А-Яа-яЁё]/u.test(canceledPrompt),'bulk confirmation contains untranslated material');
+ assert.equal(await p.evaluate(()=>JSON.stringify({owned:s.owned,items:s.items,gold:s.gold,cubes:s.cubes,armorCubes:s.armorCubes,amber:s.amber})),canceled,'canceling bulk salvage must not change inventory or rewards');
+ const expectedLoot=await p.evaluate(()=>{
+  const quote=G.bulkSalvageQuote(s,[...invMarked]);
+  return quote&&Object.fromEntries(Object.entries(quote).map(([k,n])=>[k,s[k]+n]));
+ });
+ assert(expectedLoot,'bulk salvage quote');
+ p.once('dialog',d=>d.accept());
+ await tap('invSalvageMarked');
+ assert.deepEqual(await p.evaluate(()=>s.owned.slice().sort()),beforeBulk.protectedIds);
+ assert.deepEqual(await p.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,s[k]])),Object.keys(expectedLoot)),expectedLoot);
+ assert(await p.evaluate(()=>!!G.load(JSON.stringify(s))),'save after bulk salvage');
+ assert.equal(await p.locator('.toast').textContent(),'Items salvaged: '+beforeBulk.eligible.length);
+ await p.evaluate(()=>{LosI18n.setLanguage('ru');render();});
+ assert.equal(await p.locator('.toast').textContent(),'Разобрано предметов: '+beforeBulk.eligible.length);
+ console.log('PASS',width,'R1.3.1 select all, protected gear, cancel and salvage');
+
+ // R1.3.2: summary text must be visible in the skill detail in both locales.
+ for(const language of ['ru','en']){
+  const summary=await p.evaluate(lang=>{
+   LosI18n.setLanguage(lang);infoStack=[];tab='skills';render();
+   act('infoOpen:skill/bolt');
+   return {text:app.querySelector('.skill-summary')?.textContent.trim(),expected:displaySkillDesc(s,'bolt').trim(),astral:LosI18n.t('skill.astral.desc'),growth:awGrowthView()};
+  },language);
+  assert(summary.text&&summary.text===summary.expected,'missing skill description '+language);
+  assert.equal(summary.astral,language==='ru'?'Наносит мощный магический урон.':'Deals powerful magic damage.');
+  assert(language==='ru'?/[А-Яа-яЁё]/u.test(summary.growth):!/[А-Яа-яЁё]/u.test(summary.growth),'racial growth UI language '+language);
+ }
+ // Device-local favorites and dungeon controls must follow the selected language.
+ const worldLabels=await p.evaluate(()=>{
+  LosI18n.setLanguage('en');
+  const previous=worldFavoriteCache;
+  worldFavoriteCache=[s.zone];
+  try{
+   const box=document.createElement('div');box.innerHTML=worldFavoriteView();
+   const favorite=box.querySelector('.world-list-row b')?.textContent;
+   const status=box.querySelector('.world-list-row small')?.textContent;
+   box.innerHTML=dungeonView();
+   return {favorite,expected:displayName('zone',s.zone),status,progress:box.querySelector('.dungeon-region-progress')?.getAttribute('aria-label'),filter:box.querySelector('.world-filter')?.getAttribute('aria-label'),available:box.querySelector('[data-act="dungeonFilter:available"]')?.textContent};
+  }finally{worldFavoriteCache=previous;}
+ });
+ assert.equal(worldLabels.favorite,worldLabels.expected);
+ assert.equal(worldLabels.status,'You are here');
+ assert.equal(worldLabels.progress,'Region progress');
+ assert.equal(worldLabels.filter,'Dungeon filter');
+ assert.equal(worldLabels.available,'Available');
+ await p.evaluate(()=>{LosI18n.setLanguage('ru');infoStack=[];tab='hunt';s.fight=null;s.run=null;s.auto=false;if(!G.start(s,'rat'))throw Error('R1.3.2 combat fixture');render();});
+ for(const theme of await p.evaluate(()=>gameThemePalettes.map(row=>row[0]))){
+  await p.evaluate(id=>gameThemeApply(id),theme);
+  const checkArt=()=>p.evaluate(()=>{
+   const options=app.querySelector('.battle-actions [data-act="echoBattleOptions"]');
+   const retreat=app.querySelector('.battle-actions [data-act="retreat"]');
+   return !!options&&!!retreat&&getComputedStyle(options).backgroundImage.includes('buttons.webp')&&getComputedStyle(retreat).backgroundImage.includes('buttons.webp');
+  });
+  assert(await checkArt(),theme+' battle settings artwork');
+  await tap('echoBattleOptions');
+  assert(await checkArt(),theme+' resume battle artwork');
+  await tap('echoBattleOptions');
+ }
+ console.log('PASS',width,'R1.3.2 bilingual skill summary and battle button artwork in every theme');
+
  console.log('PASS',width,'full bag, paging, comparison, bulk mode');
  await c.close();
 }
