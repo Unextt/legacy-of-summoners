@@ -185,10 +185,11 @@ async function exercise(b,l,width){
   const summary=await p.evaluate(lang=>{
    LosI18n.setLanguage(lang);infoStack=[];tab='skills';render();
    act('infoOpen:skill/bolt');
-   return {text:app.querySelector('.skill-summary')?.textContent.trim(),expected:displaySkillDesc(s,'bolt').trim(),astral:LosI18n.t('skill.astral.desc')};
+   return {text:app.querySelector('.skill-summary')?.textContent.trim(),expected:displaySkillDesc(s,'bolt').trim(),astral:LosI18n.t('skill.astral.desc'),growth:awGrowthView()};
   },language);
   assert(summary.text&&summary.text===summary.expected,'missing skill description '+language);
   assert.equal(summary.astral,language==='ru'?'Наносит мощный магический урон.':'Deals powerful magic damage.');
+  assert(language==='ru'?/[А-Яа-яЁё]/u.test(summary.growth):!/[А-Яа-яЁё]/u.test(summary.growth),'racial growth UI language '+language);
  }
  await p.evaluate(()=>{LosI18n.setLanguage('ru');infoStack=[];tab='hunt';s.fight=null;s.run=null;s.auto=false;if(!G.start(s,'rat'))throw Error('R1.3.2 combat fixture');render();});
  for(const theme of await p.evaluate(()=>gameThemePalettes.map(row=>row[0]))){
