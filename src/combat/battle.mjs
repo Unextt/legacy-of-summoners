@@ -66,7 +66,7 @@ const Dominion=(()=>{
   const scale=deep?1+i*.035:1+(t-1)*.32;
   const trait=lord?i:deep?Math.floor((i-1)/5)%6:(i+t-1)%6;
   const dom={m,i,t,trait,name:lord?names[i]:deep?'Бездна '+i+' · '+(elite?'Элита · ':'')+e.name:(elite?'Пробуждённая элита · ':'Пробуждённый · ')+e.name,
-   atk:Math.round((lord?1820:deep&&!boss?950:1420)*(lord?Math.max(Math.sqrt(scale),1.05+.014*i):Math.sqrt(scale))*(deep&&elite?1.45:landElite?.86:1)*(lord?1+i*.035:m==='land'?1+.035*(t-1)+.004*i:1))};
+   atk:Math.round((lord?1820:deep&&!boss?950:1420)*(lord?(1.05+.014*i)+(Math.sqrt(scale)-(1.05+.014*i))*(t===1?0:.45):Math.sqrt(scale))*(deep&&elite?1.45:landElite?.86:1)*(lord?1+i*.035:m==='land'?1+.035*(t-1)+.004*i:1))};
   const hp=Math.round((lord?420000*(1+(.5+.1*i)/scale):deep?(boss?365000:elite?205000:105000):landElite?220000+i*3500:470000+i*10000)*scale*(lord?1+i*.1:1));
   if(!Number.isSafeInteger(hp)||!Number.isSafeInteger(dom.atk))return null;
   return {e,dom,hp};

@@ -26,6 +26,7 @@ jobs:
       - run: npm ci --prefer-offline --no-audit
       - run: node qa/release-i18n.cjs
       - run: npm run qa:fast
+      - run: node qa/release-r13-tier5.cjs
       - run: node tools/package.mjs
       - run: mkdir -p qa-output/release-i18n && node tools/i18n-audit.mjs > qa-output/release-i18n/audit.json
       - uses: actions/upload-artifact@v4
