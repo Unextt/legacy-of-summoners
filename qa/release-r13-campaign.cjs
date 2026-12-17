@@ -7,7 +7,7 @@ const G=loadEngine(fs.readFileSync(GAME));
 const seed=n=>()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
 function run(path,spec,random){
  let s=G.fresh('Campaign QA'),seconds=0,attempts=0,wins=0,losses=0,blocked=null;
- const milestones=[],bossTrials=[],bossAfter=new Map();
+ const milestones=[],bossTrials=[],bossAfter=new Map(),bossLosses=new Map();
  const score=(g,item)=>g?((g.atk||0)+(g.def||0)+(g.hp||0)/6)*(1+.12*(item?.rarity||0)+.07*(item?.grade||0)+.06*(item?.plus||0)):0;
  function current(slot){return slot==='weapon'?s.weapon:slot==='armor'?s.armor:s.extraGear[slot];}
  function manage(){
@@ -34,7 +34,27 @@ function run(path,spec,random){
    options.sort((a,b)=>score(b[1])-score(a[1]));
    if(options[0])G.buy(s,options[0][0]);
   }
-  while(s.potions<3&&s.gold>=30&&G.buy(s,'potion')){}
+  // Use earned resources and normal player-facing improvement APIs.
+  // Grade, safe enchantments, socketing, skill cards and passive training were
+  // absent from the first diagnostic, making its repeated boss losses misleading.
+  for(const id of G.equipped(s)){
+   const item=s.items[id],g=G.gearFor(id);if(!item||!g||item.broken)continue;
+   const target=s.lv>=100?10:s.lv>=50?6:s.lv>=20?3:1;
+   while(item.grade<target&&s.gold>G.gradeCost(s,id)+100&&G.improve(s,id)){}
+   if(['weapon','armor','head','feet'].includes(g.slot)){
+    const q=G.forgeQuote(s,id);if(item.plus<4&&q&&!q.risk&&s.gold>q.cost+100)G.enchant(s,id,random);
+   }
+   for(const stone of Object.keys(G.stoneTypes).sort((a,b)=>(G.stoneTypes[b].minLv||0)-(G.stoneTypes[a].minLv||0))){
+    if(G.stoneCanSocket(s,id,stone))G.socket(s,id,stone);
+   }
+  }
+  for(const key of keys)for(let rank=5;rank>G.cardRank(s,key);rank--)if(G.equipCard(s,key,rank))break;
+  if(s.spec)for(const key of Object.keys(G.Talent.catalog))G.Talent.train(s,key);
+  if(s.jp>500){
+   for(const key of Object.keys(G.PM.catalog))if(s.jp>500)G.PM.train(s,key);
+   for(const key of Object.keys(G.growthCatalog))if(s.jp>500)G.growthTrain(s,key);
+  }
+  while(s.potions<(s.lv>=50?8:3)&&s.gold>=45&&G.buy(s,'potion')){}
  }
  function recover(){
   let n=0;
@@ -46,9 +66,12 @@ function run(path,spec,random){
   while(s.fight&&ticks<2400){
    if(ticks%4===0){
     const ratio=s.hp/G.maxHp(s);
-    if(ratio<.5)G.potion(s);
+    if(ratio<(e.boss ? .62 : .5))G.potion(s);
     const learned=Object.keys(G.skills).filter(k=>s.skill[k]&&G.canLearn(s,k));
-    const order=[...new Set(['stun','ward','drain','spiritward','renewal',...learned.filter(k=>G.skills[k].spec===s.spec&&s.spec),...learned.filter(k=>k.startsWith('sig_')),'bolt',...learned])];
+    const classSkills=learned.filter(k=>G.skills[k].spec===s.spec&&s.spec).sort((a,b)=>(G.skills[b].legendTier??-1)-(G.skills[a].legendTier??-1));
+    const rotation=(bossLosses.get(e.id)||0)%3;
+    const defensive=['ward','drain','spiritward','renewal'];
+    const order=[...new Set(['stun',...(rotation===1?classSkills: defensive),...(rotation===1?defensive:classSkills),...learned.filter(k=>k.startsWith('sig_')),'bolt',...learned])];
     for(const k of order){
      if(!learned.includes(k)||k==='stun'&&!s.fight.telegraph||['drain','spiritward','renewal'].includes(k)&&ratio>.75)continue;
      if(G.cast(s,k,random))break;
@@ -76,7 +99,14 @@ function run(path,spec,random){
   if(!e){blocked='no eligible encounter';break;}
   const oldLv=s.lv;
   const outcome=fight(e,!!tame&&e===tame&&!gate);
-  if(gate){bossTrials.push({id:e.id,lv:oldLv,outcome,seconds});if(outcome!=='win')bossAfter.set(e.id,attempts+8);}
+  if(gate){
+   bossTrials.push({id:e.id,lv:oldLv,outcome,seconds,attack:G.attack(s),defense:G.def(s),maxHp:G.maxHp(s)});
+   if(outcome!=='win'){
+    const n=(bossLosses.get(e.id)||0)+1;bossLosses.set(e.id,n);
+    // Allow time for earned upgrades; no hundreds of identical immediate retries.
+    bossAfter.set(e.id,attempts+Math.min(80,8+n*4));
+   }
+  }
   if(outcome==='entry-blocked'||outcome==='timeout'){blocked=outcome+': '+e.id;break;}
   for(const lv of targets)if(oldLv<lv&&s.lv>=lv)milestones.push({lv,attempts,wins,losses,seconds});
   if(attempts%100===0){
@@ -90,5 +120,5 @@ function run(path,spec,random){
 const chosen=Object.entries(G.paths).map(([path,p])=>[path,p.specs[0]]);
 const rows=chosen.map(([path,spec],i)=>{const r=run(path,spec,seed(98100+i));console.log('R1.3 CAMPAIGN '+JSON.stringify(r));return r;});
 fs.mkdirSync('qa-output/release-i18n',{recursive:true});
-fs.writeFileSync('qa-output/release-i18n/r13-campaign.json',JSON.stringify({rows,limitations:'Automated persistent ordinary hunt and world bosses using actual gates, rewards, shops, JP and combat. One specialization per path; simple purchase and rotation heuristics; skips optional encounters and dungeons. Simulated combat/recovery seconds, not human playtime. A stalled heuristic is not proof of impossible progression.'},null,2));
+fs.writeFileSync('qa-output/release-i18n/r13-campaign.json',JSON.stringify({rows,limitations:'Automated persistent ordinary hunt and world bosses using actual gates, rewards, shops, JP and combat. One specialization per path; earned grade/safe enchant/stone/skill-card/talent/mastery preparation, adaptive retry spacing and alternative rotations; skips optional encounters and dungeons. Simulated combat/recovery seconds, not human playtime. A stalled heuristic is not proof of impossible progression.'},null,2));
 if(process.argv.includes('--gate')&&rows.some(r=>!r.complete||r.actualSpec!==r.spec))process.exitCode=1;
