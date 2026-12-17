@@ -124,6 +124,7 @@ async function coldOffline(lab,browser,errors){
     s.items[key]={...s.items[s.weapon],broken:false,affix:'plain',mastery:{}};
     try{return masteryItemView(key);}finally{delete s.items[key];}
    });
+   assert.equal(await page.evaluate(()=>uiLabel(masteryTraitNames.attackSpeed)),expected==='ru'?'Скор. атаки':'Attack speed');
    assert(gearBreakdown.includes(expected==='ru'?'База':'Base'));
    const combatLocale=await page.evaluate(()=>{
     const previous=s,options=battleOptions;
