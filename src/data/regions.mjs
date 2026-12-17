@@ -70,4 +70,6 @@ gear.eternal_relic={name:'Реликвия Вечности',slot:'weapon',rank:
 quests.endgameVoid={city:zones.length-2,name:'Скрытая печать',desc:'Пройди Скрытую печать пустоты.',type:'clear',target:'hiddenVoid',need:1,gold:18000,jp:3000,xp:45000,prev:'voidlandClear'};quests.endgameEternal={city:zones.length-1,name:'Наследие вечности',desc:'Пройди Испытание вечности.',type:'clear',target:'eternalTrial',need:1,gold:25000,jp:5000,xp:0,prev:'eternalClear'};
 // R122.3: fixed durability by enemy role and level, never by hero gear.
 for(const e of enemies){const m=e.boss?(e.lv<=15?4.8:(e.dungeonOnly?1.9:2.1)):e.dungeonOnly?(e.lv<=15?1.8:(1.45*1.08)):1;e.hp=Math.ceil(e.hp*m*(e.boss&&e.lv>15?1.2:1));if(e.boss)e.atk=Math.ceil(e.atk*(e.lv<=15?2:1.12));if(!e.dungeonOnly){if(e.boss){e.hp=Math.ceil(e.hp*(e.lv<=15?1.12:1.08));e.atk=Math.ceil(e.atk*(e.lv<=15?1.15:1.10));}else if(e.lv>1){e.hp=Math.ceil(e.hp*(e.lv<=15?1.20:1.15));e.atk=Math.ceil(e.atk*(e.lv<=15?1.12:1.15));}}}
+// R1.3: campaign boss durability. Keep legacy rift anchors stable for in-progress saves.
+for(const e of enemies)if(e.boss){e.riftHp=e.hp;const lv=e.lv,m=lv<=20?1.4:lv<=50?1.4+(lv-20)*.4/30:lv<=110?1.8+(lv-50)*.7/60:2.5+Math.min(40,lv-110)/40;e.hp=Math.ceil(e.hp*m);}
 export { enemyRules, dungeons, quests, cities, bossCards, petPower, keyDefaults, regionCatalog };

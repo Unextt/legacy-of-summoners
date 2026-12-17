@@ -219,7 +219,7 @@ const Rifts = (() => {
     const phase=themes[x.theme].phase;
     const rules=enemyRules[row.enemy];
     const profile=boss?bossAnchors:normalAnchors;
-    const health=interpolate(lv,profile,e=>e.hp)*(boss?.68:elite?1.55:1.02);
+    const health=interpolate(lv,profile,e=>e.riftHp??e.hp)*(boss?.68:elite?1.55:1.02);
     const attack=interpolate(lv,profile,e=>e.atk)*(boss?.72:elite?1.12:.9);
     const difficulty=1+(x.tier===7?.22:0)+x.rarity*.04;
     const endgame=x.tier>=6?Math.max(0,x.rarity-2):0;
