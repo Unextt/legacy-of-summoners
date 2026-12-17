@@ -13,6 +13,14 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   assert.equal(Object.values(G.gear).filter(g=>g.fate).length,72);
   assert.equal(Object.values(G.gear).filter(g=>g.art32).length,287);
   for(const k in G.Companions.models)asset('assets/fate/companions/'+k+'.webp');
+ }else if(name==='enemies'){
+  // R1.3: preserve the entire original catalog except the intended boss HP curve.
+  const expected=stable.enemies.map(e=>{
+   if(!e.boss)return e;
+   const lv=e.lv,f=lv<=20?1.4:lv<=50?1.4+(lv-20)*.4/30:lv<=110?1.8+(lv-50)*.7/60:2.5+Math.min(40,lv-110)/40;
+   return {...e,hp:Math.ceil(e.hp*f),riftHp:e.hp};
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(G.enemies)),JSON.parse(JSON.stringify(expected)),'R1.3 enemy balance');
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }
