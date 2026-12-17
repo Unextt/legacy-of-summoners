@@ -53,16 +53,20 @@ function run(G,{extended=false}={}){
     {name:'baseline',order:baseline,potion:.45,heal:.7},
     {name:'class-first',order:z=>[...new Set(['stun',...classSkills,...z.farm.skills])],potion:.55,heal:.8},
     {name:'survival',order:z=>[...new Set(['stun','ward','spiritward','renewal','drain',...classSkills,...z.farm.skills])],potion:.65,heal:.9},
-    {name:'damage-first',order:z=>[...new Set(['stun',...classSkills,...skills.filter(k=>k.startsWith('sig_')),'bolt',...z.farm.skills])],potion:.4,heal:.6}
+    {name:'damage-first',order:z=>[...new Set(['stun',...classSkills,...skills.filter(k=>k.startsWith('sig_')),'bolt',...z.farm.skills])],potion:.4,heal:.6},
+    {name:'manual-wyrm-class',order:z=>[...new Set(['stun',...classSkills,...z.farm.skills])],potion:.55,heal:.8,manualPet:true},
+    {name:'manual-wyrm-survival',order:z=>[...new Set(['stun','ward','spiritward','renewal','drain',...classSkills,...z.farm.skills])],potion:.65,heal:.9,manualPet:true}
    ];
    function trial(strategy,seedOffset){
-    const z=G.load(raw);if(!z||!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
+    const z=G.load(raw);if(!z)throw Error('invalid fixture '+spec);if(strategy.manualPet)z.petMode='manual';if(!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
     const random=seed(52000+i*100+lord+seedOffset);let ticks=0;
     const order=strategy.order(z).filter(k=>skills.includes(k));
     while(z.fight&&ticks<2400){
      if(ticks%4===0){
       const ratio=z.hp/G.maxHp(z);
       if(ratio<=strategy.potion)G.potion(z);
+      if(strategy.manualPet&&z.fight)G.petCast(z,random);
+      if(!z.fight){ticks++;break;}
       for(const key of order){
        if(key==='stun'&&!z.fight.telegraph)continue;
        if(['drain','renewal','spiritward'].includes(key)&&ratio>strategy.heal)continue;
@@ -97,7 +101,7 @@ if(require.main===module){
  const rows=run(loadEngine(fs.readFileSync(GAME)),{extended});
  const summary={pairs:rows.length,baselineWins:rows.filter(r=>r.result==='win').length,...(extended?{repeatablePairs:rows.filter(r=>r.repeatable).length,unresolved:rows.filter(r=>!r.repeatable).map(r=>({spec:r.spec,lord:r.lord})),trials:rows.reduce((n,r)=>n+r.attempts.length,0)}:{})};
  fs.mkdirSync('qa-output/release-i18n',{recursive:true});
- fs.writeFileSync('qa-output/release-i18n/r13-tier5'+(extended?'-extended':'')+'.json',JSON.stringify({summary,rows,limitations:extended?'Two deterministic seeds per attempted rotation; synthetic upgrades, no unique hero equipment or relic/wing optimization. Unresolved pairs are not proof of impossibility.':'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
+ fs.writeFileSync('qa-output/release-i18n/r13-tier5'+(extended?'-extended':'')+'.json',JSON.stringify({summary,rows,limitations:extended?'Two deterministic seeds per attempted rotation, including manual active-pet skill timing; synthetic upgrades, no unique hero equipment or relic/wing optimization. Unresolved pairs are not proof of impossibility.':'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
  console.log('R1.3 TIER V SUMMARY '+JSON.stringify(summary));
  if(!extended)console.log('R1.3 TIER V '+JSON.stringify(rows));
  if(process.argv.includes('--gate')&&rows.some(r=>extended?!r.repeatable:r.result!=='win'))process.exitCode=1;
