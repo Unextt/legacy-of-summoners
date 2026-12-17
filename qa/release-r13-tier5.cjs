@@ -1,0 +1,78 @@
+'use strict';
+// Reproducible Tier V diagnostic; synthetic gear is not proof of obtainable progression.
+const seed=n=>()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+function run(G){
+ const rows=[],builds=Object.entries(G.paths).flatMap(([path,p])=>p.specs.map(spec=>({path,spec})));
+ for(const [i,{path,spec}] of builds.entries()){
+  const rng=seed(1000+i),s=G.fresh('Tier V QA',Object.keys(G.races)[i%3]);
+  Object.assign(s,{lv:150,jlv:50,path,spec,jp:10000000,gold:10000000,potions:100});
+  s.companions??=G.Companions.blank();
+  for(const slot of Object.keys(G.slots)){
+   const model=slot==='weapon'?'celestial_'+(path==='warrior'?'blade':'staff'):'celestial_'+slot;
+   const id=G.grantGear(s,model,rng);if(!G.equip(s,id))throw Error(model);
+   const item=s.items[id];Object.assign(item,{rarity:5,grade:10,plus:['weapon','armor','head','feet'].includes(slot)?20:0});
+   G.Loot32.seedItem(item,G.gear[model],model+'-qa');
+   if(item.lines){
+    const priority=['leech','hpPct','heal',path==='warrior'?'attackSpeed':'castSpeed',path==='summoner'?'petPct':'critMult','crit','accuracy','regen','evasion','mpPct'];
+    const keys=priority.filter(x=>G.Loot32.pools[slot].includes(x));
+    if(item.lines.length>keys.length)throw Error('affix count');
+    item.lines=item.lines.map((l,j)=>({key:keys[j],roll:100}));
+    if(!G.Loot32.valid(item,G.gear[model]))throw Error('invalid affix fixture '+model);
+   }
+   for(let j=0;j<G.socketCount(id);j++){
+    const st=j===0?(slot==='weapon'||slot==='ring'?(path==='warrior'?'ruby_q5':'flamestone_q5'):'amber_q5'):'aimstone_q5';s[st]=10;
+    if(!G.socket(s,id,st))throw Error('socket '+model);
+   }
+  }
+  for(const species of ['wyrm','seraph']){
+   const id=G.grantPet(s,species);
+   Object.assign(s.pets[id],{lv:150,stage:3,plus:5,jp:10000,gear:{weapon:5,armor:5},training:{power:11,skill:11,unity:11}});
+   G.Echo.changeQuality(s,id,3);
+   if(species==='wyrm')G.assignPet(s,id,'active');else if(G.Echo.dualAllowed(s))G.Echo.setSecond(s,id);
+   for(const slot of Object.keys(G.Companions.slots)){
+    const model=Object.values(G.Companions.models).filter(x=>x.slot===slot&&x.level<=150).sort((a,b)=>b.level-a.level)[0];
+    if(model){s.companions.bag[model.id]=(s.companions.bag[model.id]||0)+1;G.Companions.change(s,id,slot,model.id);}
+   }
+  }
+  s.bossCards=Object.keys(G.bossCards);G.equipBossCard(s,s.bossCards.at(-1));
+  for(const id of Object.keys(G.BossCollection.catalog))s.bossCollection.copies[id]=18;
+  for(const key of Object.keys(G.skills))if(G.canLearn(s,key)){
+   s.skill[key]=G.skillRankCap(s,G.skills[key]);s.skillCards[key][4]=1;G.equipCard(s,key,5);
+  }
+  for(const key of Object.keys(G.growthCatalog))while(G.growthTrain(s,key)){}
+  for(let pass=0;pass<4;pass++)for(const key of Object.keys(G.Talent.catalog))while(G.Talent.train(s,key)){}
+  const skills=Object.keys(G.skills).filter(key=>s.skill[key]&&G.canLearn(s,key));
+  const classSkills=skills.filter(key=>G.skills[key].spec===spec).sort((a,b)=>(G.skills[b].legendTier??-1)-(G.skills[a].legendTier??-1));
+  s.farm.skills=[...new Set(['stun','ward','drain','spiritward','renewal',...classSkills,...skills.filter(k=>k.startsWith('sig_')),'bolt',...skills])].filter(k=>skills.includes(k));
+  s.combatAuto.enabled=false;s.petMode='auto';s.hp=G.maxHp(s);s.mp=G.maxMp(s);
+  s.clears.eternalTrial=1;s.dominion=G.Dominion.get(s);s.dominion.lands.fill(5);s.dominion.lords.fill(4);
+  const raw=JSON.stringify(s);
+  for(let lord=0;lord<6;lord++){
+   const z=G.load(raw);if(!z||!G.Dominion.enter(z,'lord',lord,5))throw Error('entry '+spec);
+   const random=seed(52000+i*100+lord);let ticks=0;
+   while(z.fight&&ticks<2400){
+    if(ticks%4===0){
+     if(z.hp/G.maxHp(z)<=.45)G.potion(z);
+     for(const key of z.farm.skills){
+      if(key==='stun'&&!z.fight.telegraph)continue;
+      if(['drain','renewal','spiritward'].includes(key)&&z.hp/G.maxHp(z)>.7)continue;
+      if(G.cast(z,key,random))break;
+     }
+    }
+    G.tick(z,random,.25);ticks++;
+   }
+   rows.push({spec,lord,result:z.dominion.lords[lord]>=5?'win':z.fight?'timeout':'defeat',seconds:ticks/4});
+  }
+ }
+ if(rows.length!==90)throw Error('expected 90 trials');
+ return rows;
+}
+if(require.main===module){
+ const fs=require('node:fs'),{loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
+ const rows=run(loadEngine(fs.readFileSync(GAME)));
+ fs.mkdirSync('qa-output/release-i18n',{recursive:true});
+ fs.writeFileSync('qa-output/release-i18n/r13-tier5.json',JSON.stringify({rows,limitations:'One seed and generic rotation per specialization and lord. Synthetic upgrades and affixes, no unique hero equipment or relic/wing optimization. Not a full campaign or a mathematical proof of impossibility.'},null,2));
+ console.log('R1.3 TIER V '+JSON.stringify(rows));
+ if(process.argv.includes('--gate')&&rows.some(r=>r.result!=='win'))process.exitCode=1;
+}
+module.exports={run};
