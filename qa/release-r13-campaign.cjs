@@ -1,0 +1,94 @@
+'use strict';
+// A single persistent hero per run. No direct writes to level, XP, gold,
+// equipment stats, boss flags, pet levels or quest progress.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
+const G=loadEngine(fs.readFileSync(GAME));
+const seed=n=>()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+function run(path,spec,random){
+ let s=G.fresh('Campaign QA'),seconds=0,attempts=0,wins=0,losses=0,blocked=null;
+ const milestones=[],bossTrials=[],bossAfter=new Map();
+ const score=(g,item)=>g?((g.atk||0)+(g.def||0)+(g.hp||0)/6)*(1+.12*(item?.rarity||0)+.07*(item?.grade||0)+.06*(item?.plus||0)):0;
+ function current(slot){return slot==='weapon'?s.weapon:slot==='armor'?s.armor:s.extraGear[slot];}
+ function manage(){
+  if(s.encounterMeta.pending)G.encounterSkip(s);
+  for(const slot of Object.keys(G.slots)){
+   const owned=s.owned.filter(id=>{const g=G.gearFor(id);return g&&g.slot===slot&&g.lv<=s.lv&&!s.items[id].broken;});
+   const best=owned.sort((a,b)=>score(G.gearFor(b),s.items[b])-score(G.gearFor(a),s.items[a]))[0];
+   if(best&&best!==current(slot)&&score(G.gearFor(best),s.items[best])>score(G.gearFor(current(slot)),s.items[current(slot)]))G.equip(s,best);
+  }
+  for(const id of s.owned.slice())if(s.owned.length>35&&G.canSellGear(s,id))G.sellGear(s,id);
+  if(s.pendingLoot)G.claimPendingLoot(s);
+  if(s.echo.reserve&&typeof G.Echo.claim==='function')G.Echo.claim(s);
+  for(const id of Object.keys(G.quests))if(G.questAvailable(s,id)){G.acceptQuest(s,id);G.claimQuest(s,id);}
+  if(!s.path){while(s.jlv<G.pathJob(s)&&G.trainJob(s)){}G.changePath(s,path);}
+  else if(!s.spec){while(s.jlv<G.specJob(s)&&G.trainJob(s)){}G.specialize(s,spec);}
+  else if(s.jlv<G.jobCap(s)&&s.jp>300)G.trainJob(s);
+  const keys=Object.keys(G.skills).filter(k=>G.canLearn(s,k));
+  for(const key of keys.sort((a,b)=>(s.skill[a]||0)-(s.skill[b]||0)))if(s.jp>80||s.skill[key]===0)G.learn(s,key);
+  const pet=s.pets[s.activePet];
+  if(pet){G.evolvePet(s,s.activePet);for(const k of ['power','skill','unity'])G.trainPet(s,s.activePet,k);}
+  for(const slot of Object.keys(G.slots)){
+   const old=current(slot),oldScore=score(G.gearFor(old),s.items[old]);
+   const options=Object.entries(G.gear).filter(([id,g])=>g.slot===slot&&!g.dropOnly&&g.lv<=s.lv&&g.price>0&&g.price<=s.gold-45&&score(g)>oldScore*1.25);
+   options.sort((a,b)=>score(b[1])-score(a[1]));
+   if(options[0])G.buy(s,options[0][0]);
+  }
+  while(s.potions<3&&s.gold>=30&&G.buy(s,'potion')){}
+ }
+ function recover(){
+  let n=0;
+  while((s.hp<G.maxHp(s)*.95||s.mp<G.maxMp(s)*.9)&&n<60){G.tick(s,random,1);seconds++;n++;}
+ }
+ function fight(e,tame=false){
+  if(!G.start(s,e.id,tame))return 'entry-blocked';
+  const before=s.kills;let ticks=0;
+  while(s.fight&&ticks<2400){
+   if(ticks%4===0){
+    const ratio=s.hp/G.maxHp(s);
+    if(ratio<.5)G.potion(s);
+    const learned=Object.keys(G.skills).filter(k=>s.skill[k]&&G.canLearn(s,k));
+    const order=[...new Set(['stun','ward','drain','spiritward','renewal',...learned.filter(k=>G.skills[k].spec===s.spec&&s.spec),...learned.filter(k=>k.startsWith('sig_')),'bolt',...learned])];
+    for(const k of order){
+     if(!learned.includes(k)||k==='stun'&&!s.fight.telegraph||['drain','spiritward','renewal'].includes(k)&&ratio>.75)continue;
+     if(G.cast(s,k,random))break;
+    }
+   }
+   G.tick(s,random,.25);ticks++;
+  }
+  seconds+=ticks/4;attempts++;
+  if(s.fight)return 'timeout';
+  if(s.kills>before){wins++;return 'win';}
+  losses++;return 'defeat';
+ }
+ const targets=[10,20,50,80,110,130,150];
+ const campaignBosses=G.enemies.filter(e=>e.boss&&!e.dungeonOnly);
+ while(attempts<12000){
+  manage();recover();
+  if(s.lv===150&&campaignBosses.every(e=>s.bosses.includes(e.id)))break;
+  const eligible=G.enemies.filter(e=>!e.dungeonOnly&&G.openZone(s,e.zone)&&e.lv<=s.lv);
+  const normal=eligible.filter(e=>!e.boss).sort((a,b)=>b.lv-a.lv);
+  const gate=eligible.filter(e=>e.boss&&!s.bosses.includes(e.id)&&attempts>=(bossAfter.get(e.id)||0)).sort((a,b)=>a.lv-b.lv)[0];
+  const tame=!s.activePet&&eligible.find(e=>!e.boss&&e.pet&&s.cards[e.pet]>0);
+  // After repeated defeats, temporarily farm a weaker eligible opponent.
+  const fallback=Math.min(normal.length-1,Math.floor(Math.max(0,losses-wins)/3));
+  const e=gate||tame||normal[Math.max(0,fallback)];
+  if(!e){blocked='no eligible encounter';break;}
+  const oldLv=s.lv;
+  const outcome=fight(e,!!tame&&e===tame&&!gate);
+  if(gate){bossTrials.push({id:e.id,lv:oldLv,outcome,seconds});if(outcome!=='win')bossAfter.set(e.id,attempts+8);}
+  if(outcome==='entry-blocked'||outcome==='timeout'){blocked=outcome+': '+e.id;break;}
+  for(const lv of targets)if(oldLv<lv&&s.lv>=lv)milestones.push({lv,attempts,wins,losses,seconds});
+  if(attempts%100===0){
+   const loaded=G.load(JSON.stringify(s));assert(loaded,'earned campaign save rejected at '+attempts);
+   assert.equal(loaded.lv,s.lv);assert.equal(loaded.gold,s.gold);assert.equal(loaded.kills,s.kills);s=loaded;
+  }
+ }
+ const remaining=campaignBosses.filter(e=>!s.bosses.includes(e.id)).map(e=>e.id);
+ return {path,spec,level:s.lv,seconds,attempts,wins,losses,milestones,bossTrials,remaining,blocked:blocked||(attempts>=12000?'attempt cap':null),complete:s.lv===150&&!remaining.length&&!blocked,actualSpec:s.spec,pet:!!s.activePet};
+}
+const chosen=Object.entries(G.paths).map(([path,p])=>[path,p.specs[0]]);
+const rows=chosen.map(([path,spec],i)=>{const r=run(path,spec,seed(98100+i));console.log('R1.3 CAMPAIGN '+JSON.stringify(r));return r;});
+fs.mkdirSync('qa-output/release-i18n',{recursive:true});
+fs.writeFileSync('qa-output/release-i18n/r13-campaign.json',JSON.stringify({rows,limitations:'Automated persistent ordinary hunt and world bosses using actual gates, rewards, shops, JP and combat. One specialization per path; simple purchase and rotation heuristics; skips optional encounters and dungeons. Simulated combat/recovery seconds, not human playtime. A stalled heuristic is not proof of impossible progression.'},null,2));
+if(process.argv.includes('--gate')&&rows.some(r=>!r.complete||r.actualSpec!==r.spec))process.exitCode=1;
