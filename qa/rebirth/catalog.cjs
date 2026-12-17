@@ -13,6 +13,9 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   assert.equal(Object.values(G.gear).filter(g=>g.fate).length,72);
   assert.equal(Object.values(G.gear).filter(g=>g.art32).length,287);
   for(const k in G.Companions.models)asset('assets/fate/companions/'+k+'.webp');
+ }else if(name==='dungeons'){
+  const expected=Object.fromEntries(Object.entries(stable.dungeons).map(([id,d])=>[id,{...d,entryLv:Math.max(1,d.lv-3)}]));
+  assert.equal(JSON.stringify(G.dungeons),JSON.stringify(expected),'R1.3 dungeon entry thresholds only');
  }else if(name==='enemies'){
   // R1.3: preserve the entire original catalog except the intended boss HP curve.
   const expected=stable.enemies.map(e=>{
