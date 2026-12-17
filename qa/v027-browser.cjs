@@ -103,14 +103,26 @@ async function sample(b,l,width,old){
  await tap('infoClose');await tap('echoBattleOptions');
  await p.emulateMedia({reducedMotion:'reduce'});
  await p.waitForFunction(()=>vfxMotion.matches&&!vfxReactions.size,null,{timeout:3500});
+ // R1.3 bosses can end the earlier combat before this independent VFX check.
+ // Fresh legal encounters verify actual damage, even when the fight finishes.
+ const freshVfxBattle=()=>p.evaluate(x=>{
+  s=G.load(JSON.stringify(x));s.auto=false;s.combatAuto.enabled=false;tab='hunt';infoStack=[];
+  if(!G.start(s,'eternalking'))throw Error('VFX battle fixture');
+  render();
+ },profile(150,11));
+ await freshVfxBattle();
  assert(await p.evaluate(()=>{
+  const t=G.battleReport(s).current.total;
   G.tick(s,()=>.35,1.5);render();
-  return !vfxReactions.size&&[...document.querySelectorAll('.pulse-float')].every(x=>!x.getAnimations().length)
+  const report=G.battleReport(s),meter=report.current||report.last;
+  return meter?.id==='eternalking'&&meter.total>t&&!vfxReactions.size&&[...document.querySelectorAll('.pulse-float')].every(x=>!x.getAnimations().length)
  }));
+ await freshVfxBattle();
  assert(await p.evaluate(()=>{
   const t=G.battleReport(s).current.total;
   toggleVfx();G.tick(s,()=>.4,4);render();
-  return !document.querySelector('.pulse-float')&&G.battleReport(s).current.total>t;
+  const report=G.battleReport(s),meter=report.current||report.last;
+  return !document.querySelector('.pulse-float')&&meter?.id==='eternalking'&&meter.total>t;
  }));
  if(width===393){
   await p.emulateMedia({reducedMotion:'no-preference'});
@@ -174,8 +186,10 @@ async function sample(b,l,width,old){
   tab='inventory';inventoryPage='cards';render();
   return G.enemies.find(e=>e.pet==='wolf'&&!e.dungeonOnly).id;
  },profile(150,11));
- const grades=await p.evaluate(()=>[...document.querySelectorAll('.petcard-bag-cell')].filter(e=>e.querySelector('b')?.textContent===G.pets.wolf.name).map(e=>Number(e.dataset.cardQuality)).sort());
- assert.deepEqual(grades,[0,1,2,3]);
+ const cardState=await p.evaluate(()=>({expected:displayName('pet','wolf'),counts:G.Echo.cardCounts(s,'wolf'),visible:[...document.querySelectorAll('.petcard-bag-cell')].map(e=>({name:e.querySelector('b')?.textContent,quality:Number(e.dataset.cardQuality)}))}));
+ assert.deepEqual(cardState.counts,[2,1,1,1]);
+ const grades=cardState.visible.filter(e=>e.name===cardState.expected).map(e=>e.quality).sort();
+ assert.deepEqual(grades,[0,1,2,3],JSON.stringify(cardState));
  await shot('card-quality-bag');
  await p.evaluate(id=>{const e=G.enemies.find(e=>e.id===id);s.zone=e.zone;enemySelected=id;worldPage='field';tab='hunt';render()},target);
  assert.equal(await p.locator('[data-act="tame:'+target+':0"]').count(),1);

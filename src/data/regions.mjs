@@ -65,9 +65,12 @@ for(const r of regionCatalog){const z=zones.length;zones.push({name:r.name,lv:r.
 for(const p of extraPets){const e=enemies.find(e=>e.id===p[9]);if(e)e.pet=p[0];}
 // repeatable endgame challenges, key from the regular dungeon
 for(const [id,name,source,lv] of [['hiddenVoid','Скрытая печать пустоты','voidlandDungeon',145],['eternalTrial','Испытание вечности','eternalDungeon',150]]){const d=dungeons[source],z=d.zone;d.key=source;const a=id+'Guard',b=id+'Boss';regionEnemy(a,'Страж: '+name,'🛡️',lv,z,false,true);const boss=regionEnemy(b,'Владыка: '+name,'👑',lv,z,true,true);boss.hp=Math.round(boss.hp*1.25);boss.atk=Math.round(boss.atk*1.12);bossCards[b].chance=.06;dungeons[id]={name,zone:z,lv,rooms:[a,a,b],gold:lv*65,jp:lv*20,crystals:30,requires:source};}
+for(const d of Object.values(dungeons))d.entryLv=Math.max(1,d.lv-3);
 const keyDefaults=()=>Object.fromEntries(Object.values(dungeons).filter(d=>d.key).map(d=>[d.key,0]));
 gear.eternal_relic={name:'Реликвия Вечности',slot:'weapon',rank:7,lv:150,price:60000,atk:920,dropOnly:true};
 quests.endgameVoid={city:zones.length-2,name:'Скрытая печать',desc:'Пройди Скрытую печать пустоты.',type:'clear',target:'hiddenVoid',need:1,gold:18000,jp:3000,xp:45000,prev:'voidlandClear'};quests.endgameEternal={city:zones.length-1,name:'Наследие вечности',desc:'Пройди Испытание вечности.',type:'clear',target:'eternalTrial',need:1,gold:25000,jp:5000,xp:0,prev:'eternalClear'};
 // R122.3: fixed durability by enemy role and level, never by hero gear.
 for(const e of enemies){const m=e.boss?(e.lv<=15?4.8:(e.dungeonOnly?1.9:2.1)):e.dungeonOnly?(e.lv<=15?1.8:(1.45*1.08)):1;e.hp=Math.ceil(e.hp*m*(e.boss&&e.lv>15?1.2:1));if(e.boss)e.atk=Math.ceil(e.atk*(e.lv<=15?2:1.12));if(!e.dungeonOnly){if(e.boss){e.hp=Math.ceil(e.hp*(e.lv<=15?1.12:1.08));e.atk=Math.ceil(e.atk*(e.lv<=15?1.15:1.10));}else if(e.lv>1){e.hp=Math.ceil(e.hp*(e.lv<=15?1.20:1.15));e.atk=Math.ceil(e.atk*(e.lv<=15?1.12:1.15));}}}
+// R1.3: campaign boss durability. Keep legacy rift anchors stable for in-progress saves.
+for(const e of enemies)if(e.boss){e.riftHp=e.hp;const lv=e.lv,m=lv<=20?1.4:lv<=50?1.4+(lv-20)*.4/30:lv<=110?1.8+(lv-50)*.7/60:2.5+Math.min(40,lv-110)/40;e.hp=Math.ceil(e.hp*m);}
 export { enemyRules, dungeons, quests, cities, bossCards, petPower, keyDefaults, regionCatalog };

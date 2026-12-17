@@ -1,0 +1,142 @@
+name: V1.0 release candidate
+on:
+  push:
+    branches: [release/v1.0]
+    paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md']
+  workflow_dispatch:
+    inputs:
+      tier5_extended:
+        description: 'Optional extended Tier V diagnostic (not required for release)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-v1-${{ github.ref }}-${{ startsWith(github.event.head_commit.message, '[FULL]') && github.run_id || 'intermediate' }}
+  cancel-in-progress: ${{ !startsWith(github.event.head_commit.message, '[FULL]') }}
+env:
+  QA_FROM: b772fd2df71d142252b7cde5baf3bfa406844943
+jobs:
+  fast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: node qa/release-i18n.cjs
+      - run: npm run qa:fast
+      - run: node qa/release-r13-dungeon-entry.cjs
+      - run: node tools/package.mjs
+      - run: mkdir -p qa-output/release-i18n && node tools/i18n-audit.mjs > qa-output/release-i18n/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-i18n-fast
+          path: |
+            qa-output/v028/
+            qa-output/release-i18n/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-of-summoners-v1.0-acceptance
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+  locale-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: pw-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.engine }}-
+      - name: Prepare cached browser
+        run: |
+          engine=${{ matrix.engine }}
+          if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+            if [ "$engine" = chromium ]; then npx playwright install chromium --only-shell; else npx playwright install webkit; fi
+            if ! node -e "require('playwright').$engine.launch().then(b=>b.close())"; then
+              npx playwright install-deps "$engine"
+              node -e "require('playwright').$engine.launch().then(b=>b.close())"
+            fi
+          fi
+      - run: node qa/release-i18n-browser.cjs ${{ matrix.engine }}
+      - name: FULL browser regression
+        if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '[FULL]') }}
+        run: |
+          npm run build
+          node qa/run.cjs FULL browser ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-i18n-${{ matrix.engine }}
+          path: |
+            qa-output/release-i18n/${{ matrix.engine }}/
+            qa-output/v028/
+          retention-days: 30
+
+  full-core:
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '[FULL]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: node qa/run.cjs FULL core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-full-core
+          path: qa-output/
+          retention-days: 30
+  r13-balance-extended:
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '[FULL]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.tier5_extended && '["campaign","tier5"]' || '["campaign"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Persistent campaign and independent-seed boss trials
+        run: |
+          case "${{ matrix.scenario }}" in
+            campaign) node qa/release-r13-campaign.cjs ;;
+            tier5) node qa/release-r13-tier5.cjs --extended ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-r13-${{ matrix.scenario }}-extended
+          path: qa-output/release-i18n/
+          retention-days: 30

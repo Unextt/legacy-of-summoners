@@ -49,6 +49,8 @@ function fast(){
  npm('check');
  node('qa/v028-integrity.cjs');
  node('qa/v029-legend.cjs');
+ node('qa/release-gameplay.cjs');
+ node('qa/release-r13.cjs');
  node('qa/v029-acceptance.cjs');
  npm('catalog');
  node('qa/rebirth/storage.mjs');

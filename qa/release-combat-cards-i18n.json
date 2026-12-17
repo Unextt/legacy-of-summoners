@@ -1,0 +1,13 @@
+{
+  "base": "ae90c7a1640dfcc6a4c8d46e6ca3b07f5bfbb428",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "battle status, pause and cards in RU/EN": "PASS",
+    "embedded dictionary and kernel identity": "PASS",
+    "browser": "CI pending"
+  },
+  "keys": 4718,
+  "cache": "661b0a85aaac5bdb",
+  "previousPassingRun": 49882399196
+}

@@ -1,0 +1,14 @@
+{
+  "base": "e4558948f0a9d927c421bde74532b8b19d61050d",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "eight live game reactions": "PASS",
+    "embedded dictionary equality": "PASS",
+    "kernel byte identity": "PASS",
+    "browser": "CI pending"
+  },
+  "keys": 4392,
+  "cache": "736d33ea86995d74",
+  "previousFailedRun": 49872475300
+}

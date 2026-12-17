@@ -1,0 +1,12 @@
+{
+  "base": "6753cbf5077571f9a55d9e982be556f152bac4a0",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "Hero stats and pet belt rendering RU/EN": "PASS",
+    "browser": "CI pending"
+  },
+  "keys": 4524,
+  "cache": "5db5485ca7c3e1b7",
+  "previousPassingRun": 49875550815
+}

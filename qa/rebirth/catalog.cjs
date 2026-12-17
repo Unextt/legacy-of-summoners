@@ -13,6 +13,17 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   assert.equal(Object.values(G.gear).filter(g=>g.fate).length,72);
   assert.equal(Object.values(G.gear).filter(g=>g.art32).length,287);
   for(const k in G.Companions.models)asset('assets/fate/companions/'+k+'.webp');
+ }else if(name==='dungeons'){
+  const expected=Object.fromEntries(Object.entries(stable.dungeons).map(([id,d])=>[id,{...d,entryLv:Math.max(1,d.lv-3)}]));
+  assert.equal(JSON.stringify(G.dungeons),JSON.stringify(expected),'R1.3 dungeon entry thresholds only');
+ }else if(name==='enemies'){
+  // R1.3: preserve the entire original catalog except the intended boss HP curve.
+  const expected=stable.enemies.map(e=>{
+   if(!e.boss)return e;
+   const lv=e.lv,f=lv<=20?1.4:lv<=50?1.4+(lv-20)*.4/30:lv<=110?1.8+(lv-50)*.7/60:2.5+Math.min(40,lv-110)/40;
+   return {...e,hp:Math.ceil(e.hp*f),riftHp:e.hp};
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(G.enemies)),JSON.parse(JSON.stringify(expected)),'R1.3 enemy balance');
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }
@@ -38,10 +49,16 @@ for(const t of Object.values(G.Rifts.themes))assert(t.bosses.every(id=>seen.has(
 console.log({counts,echoItems:keys(G.Echo.catalog).length,riftTiers:G.Rifts.levels.length,legacyFallback:['rift_watch_belt']});
 // The read-only portal recognizes a numeric release and a separate subtitle.
 const launcher=fs.readFileSync('index.html','utf8');
-assert.deepEqual(launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/)?.slice(1),['V0.34','Фундамент вечности']);
+const version=require('../../package.json').version.match(/^(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/);
+assert(version,'Version format');
+const release='V'+version[1]+'.'+version[2]+(version[3]==='0'?'':'.'+version[3]),build=release+(version[4]?' RC'+version[4]:'');
+const label=launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/);
+assert(label&&label[1]===release,'Portal release label must stay a static p');
+assert.equal(label[0].slice(3,-4),require('../../i18n.js').dictionaries.ru['app.patch']);
+assert.equal(fs.readFileSync('sw.js','utf8').match(/const VERSION = "([^"]+)";/)[1],build);
 const page=fs.readFileSync(GAME,'utf8');
-assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,Aura,WorldChat,WorldEconomy,'));
-assert(launcher.includes('V0.34 RC1')&&page.includes('V0.34 RC1'));
+assert(page.includes('const Game = (() => {')&&page.includes('return {LivingWorld,Dominion,Aura,WorldChat,WorldEconomy,'));
+assert(launcher.includes(build)&&page.includes(build));
 assert.equal(keys(G.Aura.catalog).length,22);
 for(const id of keys(G.Aura.catalog)){asset('assets/auras/'+id+'.png');asset('assets/auras/'+id+'-icon.png');}
 asset('assets/auras/manifest.json');

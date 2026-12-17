@@ -219,7 +219,7 @@ const Rifts = (() => {
     const phase=themes[x.theme].phase;
     const rules=enemyRules[row.enemy];
     const profile=boss?bossAnchors:normalAnchors;
-    const health=interpolate(lv,profile,e=>e.hp)*(boss?.68:elite?1.55:1.02);
+    const health=interpolate(lv,profile,e=>e.riftHp??e.hp)*(boss?.68:elite?1.55:1.02);
     const attack=interpolate(lv,profile,e=>e.atk)*(boss?.72:elite?1.12:.9);
     const difficulty=1+(x.tier===7?.22:0)+x.rarity*.04;
     const endgame=x.tier>=6?Math.max(0,x.rarity-2):0;
@@ -358,6 +358,19 @@ const Rifts = (() => {
     note(s,status+' в разломе');
     return true;
   }
+  function gearReward(s,e,x,lv,lootFactor,rng,fate,sequence,luck=1){
+    const loot={};
+      const models=Object.keys(gear).filter(k=>!gear[k].dropOnly&&gear[k].lv<=lv&&gear[k].lv>=lv-18);
+      const exclusiveGear=x.tier===7&&x.rarity>=4&&rng()<.023*lootFactor;
+      if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
+        const legacy=exclusiveGear?'rift_watch_belt':lootPoolPick(models,rng());
+        const model=fate&&!exclusiveGear?fate.id:legacy;
+        const id=grantGear(s,model,rng,true,{...e,lv,boss:false,kind:'rift',luck});
+        loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;
+      }
+      if(fate&&!loot.gear){const model=fate.id,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,sequence,'affix'),true,{...e,lv,boss:false,kind:'rift',luck});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
+    return loot;
+  }
   function finish(s,e){
     const run=s.run,state=s.rifts,x=run.stone,lv=recommended(x),rng=generator(mix(x.seed^0xa951));
     const base=k=>interpolate(lv,bossAnchors,b=>b[k]);
@@ -368,11 +381,12 @@ const Rifts = (() => {
       jp=Math.floor(base('jp')*1.75*factor*relevance);
     const loot={gold,xp:0,jp,
       cubes:1+Math.floor(x.rarity/2),armorCubes:1+Math.floor(run.boon/2)};
-    const fate=fateSelect(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1),before=xpTotal(s),goldBefore=s.gold,auraHeroLv=s.lv;
+    const lootLuck=Echo.lootBias(s,{...e,lv,boss:true}),fate=fateSelect(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,s.lv,lootLuck),before=xpTotal(s),goldBefore=s.gold,auraHeroLv=s.lv;
     s.gold+=gold;s.jp+=jp;gain(s,xp);
     loot.xp=xpTotal(s)-before;
     s.cubes+=loot.cubes;s.armorCubes+=loot.armorCubes;
     petGain(s,s.activePet,Math.floor(petXp*.72));
+    petGain(s,Echo.secondaryPet(s),Math.floor(petXp*.72));
     if(s.petFarm)petGain(s,s.petFarm,Math.floor(petXp*.28));
     if(rng()<.25*factor){s.skillCubes++;loot.skillCubes=1;}
     if(x.tier>=3&&rng()<.12*factor){s.powder++;loot.powder=1;}
@@ -389,15 +403,7 @@ const Rifts = (() => {
     const species=[...new Set(themes[x.theme].mobs.map(id=>enemies.find(a=>a.id===id).pet).filter(Boolean))];
     if(species.length&&rng()<.16*factor){loot.pet=pick(species,rng);s.cards[loot.pet]++;}
     if(relevance>.5){
-      const models=Object.keys(gear).filter(k=>!gear[k].dropOnly&&gear[k].lv<=lv&&gear[k].lv>=lv-18);
-      const exclusiveGear=x.tier===7&&x.rarity>=4&&rng()<.023*lootFactor;
-      if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
-        const legacy=exclusiveGear?'rift_watch_belt':lootPoolPick(models,rng());
-        const model=fate&&!exclusiveGear?fate.id:legacy;
-        const id=grantGear(s,model,rng,true,{...e,lv,boss:false});
-        loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;
-      }
-      if(fate&&!loot.gear){const model=fate.id,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,'affix'),true,{...e,lv,boss:false});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
+      Object.assign(loot,gearReward(s,e,x,lv,lootFactor,rng,fate,state.wins+1,lootLuck));
       const beforeConversion=Echo.lastConverted(s);
       const exclusive=x.tier>=4&&x.rarity>=2&&rng()<.035*lootFactor;
       if(exclusive){
@@ -415,7 +421,7 @@ const Rifts = (() => {
     if(next)loot.stone=next.id;
     const first=x.tier>state.highest;
     if(Aura.drop(s.aura,'rift',auraHeroLv,lv,false,fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,'aura-chest'))){loot.auraChest=1;note(s,'Добыча: '+Aura.chest.name);}
-    const companion=Companions.grant(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1);
+    const companion=Companions.grant(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,auraHeroLv,lootLuck);
     if(companion){loot.companion=companion.id;note(s,'Спутники · '+companion.name);}
     state.wins=Math.min(Number.MAX_SAFE_INTEGER,state.wins+1);
     state.highest=Math.max(state.highest,x.tier);
@@ -508,6 +514,6 @@ const Rifts = (() => {
   }
   return {unlock,capacity,levels,themes,mods,bonus,recommended,unlockedTier,modifiers,blank,active,stone,offer,move,sell,salePrice,
     quote,forge,rooms,current,typeName,phaseNames,entryReason,enter,toggleQueue,begin,choose,advance,rules,random,heal,hit,pressure,
-    shieldDamage,elementalRaw,automation,victory,lose,tick,follow,offline,restore,resume};
+    shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offline,restore,resume};
 })();
 export { Rifts };

@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {G,A,builds,make,stone,seed}=require('./v018-rifts-balance.cjs');
-const {T,protectedState}=require('./merge-pwa-fixture.cjs');
+const {T,protectedState,loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
 const R=G.Rifts,F=G.Echo;
 const plain=x=>JSON.parse(JSON.stringify(x));
 const load=s=>G.load(JSON.stringify(s));
@@ -47,7 +47,7 @@ assert.equal(manifest.start_url,'./index.html');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
 assert.equal(manifest.orientation,'portrait');
-assert.equal(manifest.short_name,'Призыватели V0.34 RC1');
+const releaseTitle=fs.readFileSync('summoners-v010c-demo.html','utf8').match(/<title>Наследие призывателей — (V[^<]+)<\/title>/);assert(releaseTitle,'release title');assert.equal(manifest.short_name,'Призыватели '+releaseTitle[1]);
 for(const icon of manifest.icons)assert(available.has(icon.src));
 
 const riftArt=[...Array.from({length:6},(_,i)=>'assets/collection-frames/item-'+(i+1)+'.webp'),
@@ -133,7 +133,26 @@ assert(load(G.fresh('Новый герой')));
  assert(remote.rifts.stones.length>=0);
  const clone=load(s);const onlineSeconds=report.simulated;
  for(let n=0;n<onlineSeconds;n+=.25)G.tick(clone,seed(1),.25);
- for(const k of ['gold','jp','xp','kills','potions'])assert.equal(clone[k],remote[k],k+' online/offline');
+ // R1.3 deliberately awards half XP offline. Keep parity checks for all other rewards.
+ for(const k of ['gold','jp','kills','potions'])assert.equal(clone[k],remote[k],k+' online/offline');
+ const totalXp=(engine,z)=>z.xp+Array.from({length:z.lv-1},(_,i)=>engine.need({lv:i+1})).reduce((a,b)=>a+b,0);
+ assert.equal(report.xp,totalXp(G,remote)-totalXp(G,s),'reported offline XP');
+ assert(report.xp>0,'fixture must earn offline XP');
+ assert(totalXp(G,remote)<totalXp(G,clone),'R1.3 offline XP must be lower than online XP');
+ // Independently replay the same saved fight in offline-reward mode to compare exact XP,
+ // including per-award rounding and changes in level. Instrument only this test VM.
+ const source=fs.readFileSync(GAME,'utf8');
+ assert(source.includes('return {LivingWorld'),'offline QA instrumentation anchor');
+ const QA=loadEngine(source.replace('return {LivingWorld','return {LivingWorld,offlineRewardStates'));
+ const replay=QA.load(JSON.stringify(s));assert(replay);
+ QA.offlineRewardStates.add(replay);
+ try{for(let n=0;n<onlineSeconds;n+=.25)QA.tick(replay,seed(1),.25);}
+ finally{QA.offlineRewardStates.delete(replay);}
+ for(const k of ['lv','xp','gold','jp','kills','potions'])assert.equal(replay[k],remote[k],k+' offline replay');
+ const activeXp=QA.fresh('XP QA'),offlineXp=QA.fresh('XP QA');
+ QA.offlineRewardStates.add(offlineXp);
+ try{assert.equal(QA.gain(activeXp,100),90);assert.equal(QA.gain(offlineXp,100),45);}
+ finally{QA.offlineRewardStates.delete(offlineXp);}
 }
 for(const source of ['hunt','elite','dungeon','clear','boss','event']){
  const {s}=initial(5,2);assert(R.offer(s,source,s.lv,true));assert(!R.offer(s,source,1,true));

@@ -17,7 +17,7 @@ ${rules}})();
 if(typeof module!=='undefined')module.exports=Game;
 `;
 const adapters=['save/journal','events/runtime'].map(f=>read(f+'.mjs').replace(/^export function /m,'function '));
-const ui=[...adapters,read('platform/diagnostics.js'),order.ui.map(f=>read(f+'.js')).join('')].join('\n');
+const ui=[fs.readFileSync('i18n.js','utf8'),...adapters,read('platform/diagnostics.js'),order.ui.map(f=>read(f+'.js')).join('')].join('\n');
 const parts={kernel,art:read('render/art.js'),ui};
 const html=read('shell.html').replace(/@@([\w./]+)@@/g,(_,p)=>parts[p]??read(p));
 for(const code of Object.values(parts))parse(code,{ecmaVersion:2024});

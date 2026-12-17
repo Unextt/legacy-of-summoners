@@ -22,8 +22,14 @@ export function createJournal(game,key,storage){
       const run=data.run,f=data.fight;
       if(run){
         const d=Object.hasOwn(game.dungeons,run.id)&&game.dungeons[run.id];
-        if(!d||!Number.isInteger(run.room)||!d.rooms[run.room]||d.zone!==state.zone||
-           (f&&f.id!==d.rooms[run.room]))return null;
+        // Early dungeon access can leave the hero in the last unlocked region.
+        // Validate the recorded entry level and all non-level gates, even if the hero levels up inside.
+        const early=d&&Number.isInteger(run.entryLevel)&&Number.isInteger(d.entryLv)&&
+          run.entryLevel>=d.entryLv&&run.entryLevel<game.zones[d.zone].lv&&run.entryLevel<=state.lv&&
+          game.openZone(state,state.zone)&&game.openZone({...state,lv:Math.max(state.lv,d.lv)},d.zone)&&
+          (!d.requires||!!state.clears[d.requires]);
+        if(!d||!Number.isInteger(run.room)||!d.rooms[run.room]||(d.zone!==state.zone&&!early)||
+           (run.entryLevel!==undefined&&!early)||(f&&f.id!==d.rooms[run.room]))return null;
         state.run=run;
       }
       if(f){

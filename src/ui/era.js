@@ -59,13 +59,13 @@ function eraHero(){
  return '<header class="era-hero"><div class="era-id"><div class="era-face">'+heroArt('portrait')+'</div><div><h1>'+esc(s.name)+'</h1><small>'+esc(G.profession(s))+'</small></div>'+heroLevelBadge(s.lv)+btn('Герой ›','infoOpen:hero')+'</div>'+
   (context?'<div class="era-metrics">'+context+'</div>':'')+
   (huntTab?'<div class="era-exp"><small>EXP '+(s.lv===G.MAX_LEVEL?'MAX':s.xp+' / '+G.need(s))+'</small>'+bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')+'<small>'+vitality+'</small></div>':'')+
-  (!storeOk?'<p class="danger">Сохранение недоступно. Экспортируй прогресс.</p>':'')+'</header>';
+  (!storeOk?'<p class="danger">'+uiLabel("Сохранение недоступно. Экспортируй прогресс.")+'</p>':'')+'</header>';
 }
 function eraActivity(){
  const q=petPanel(),roster=Object.keys(s.pets);
  const link=(role,n)=>btn(n+' · '+roster.filter(id=>G.petRole(s,id)===role).length,'era:roster:'+role,false,q.filter===role?'selected':'');
- const member=(id,n)=>id&&s.pets[id]?btn(n+' · '+esc(G.petDef(s,id).name),'p24:pick:'+id,false,petSelected===id?'selected':''):'';
- return '<div class="era-team">'+member(s.activePet,'I')+member(s.echo.second,'II')+link('farm','Ферма')+'</div>';
+ const member=(id,n)=>id&&s.pets[id]?btn(n+' · '+esc(displayName('pet',G.petSpecies(s,id))),'p24:pick:'+id,false,petSelected===id?'selected':''):'';
+ return '<div class="era-team">'+member(s.activePet,'I')+member(s.echo.second,'II')+link('farm',LosI18n.t('pet.ui.farmLink'))+'</div>';
 }
 function eraNavAlerts(){
  return ['hunt','inventory','shop','skills'].filter(eraAlerts).join(' ');
@@ -74,7 +74,7 @@ function eraAlerts(tab){
  if(tab==='hunt')return cityReadyQuests().length>0;
  if(tab==='inventory')return Object.values(s.echo.chests).some(n=>n>0)||s.aura.chests>0;
  if(tab==='shop')return s.marketIncome>0;
- if(tab==='skills')return !s.fight&&Object.keys(G.skills).some(k=>s.skill[k]<5&&s.jp>=20*(s.skill[k]+1)&&G.canLearn(s,k));
+ if(tab==='skills')return Object.keys(G.skills).some(k=>G.skillCanTrain(s,k));
  return false;
 }
 function eraMenuArt(key){

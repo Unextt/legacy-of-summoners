@@ -31,7 +31,7 @@ async function host(old=false,oldBase=BASE){
  return lab;
 }
 const launch=engine=>require('playwright')[engine].launch({args:engine==='chromium'?['--enable-unsafe-swiftshader']:[]});
-const context=(browser,width=393,dpr=2)=>browser.newContext({viewport:{width,height:852},deviceScaleFactor:dpr,isMobile:true,hasTouch:true});
+const context=(browser,width=393,dpr=2)=>browser.newContext({viewport:{width,height:852},deviceScaleFactor:dpr,isMobile:true,hasTouch:true,locale:'ru-RU'});
 const ready=page=>page.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('кэш готов'),null,{timeout:180000});
 const stats=values=>{const a=values.slice().sort((x,y)=>x-y),q=f=>+a[Math.ceil(f*a.length)-1]?.toFixed(3);return {n:a.length,median:q(.5),p95:q(.95)}};
 module.exports={BASE,T,GAME,key,profile,host,launch,context,ready,stats,stable,make,builds,seed,stone};

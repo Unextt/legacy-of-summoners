@@ -1,0 +1,26 @@
+{
+  "stage": "R1.1 portal compatibility",
+  "baseline": "b772fd2df71d142252b7cde5baf3bfa406844943",
+  "tested": "de9c3cc7713f230763690cb831cc5331b20e7b5b",
+  "run": 49767846874,
+  "results": {
+    "chromium": "PASS",
+    "webkit": "PASS",
+    "locale": "PASS",
+    "check": "PASS",
+    "legend": "PASS",
+    "fast": "FAIL: stale V0.34 portal metadata assertion"
+  },
+  "fix": "Keep static <p> release marker and use package/SW version assertion; retest changed candidate",
+  "keys": 126,
+  "kernel": {
+    "sha256": "939d2607d7463d0316362102b4f27fe4e4f59b4ed7c8da99dd830216f5bc039a",
+    "bytes": 557257
+  },
+  "html": {
+    "sha256": "990c6d05c380dc4fd7f035f2234bb76e32826d62556d0fa9a17d013d80e9b6fa",
+    "bytes": 1666450
+  },
+  "cache": "074013808c10368c",
+  "entries": 1339
+}

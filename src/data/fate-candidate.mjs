@@ -1262,10 +1262,13 @@ function fateEntropy(s,source,level,event,sequence,salt){
  for(const c of [s.name,s.race,source,level,event,sequence,salt].join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);
  h=Math.imul(h^(h>>>16),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);return ((h^(h>>>16))>>>0)/4294967296;
 }
-function fateSelect(s,source,level,event,sequence,heroLevel=s.lv){
- if(s.pendingLoot||!Object.hasOwn(FateChances,source)||!Number.isSafeInteger(sequence)||sequence<1||!Number.isInteger(heroLevel)||heroLevel-level>14)return null;
- if(fateEntropy(s,source,level,event,sequence,'chance')>=FateChances[source])return null;
- return fatePick(FateCatalog,source,level,'hero',fateEntropy(s,source,level,event,sequence,'choice'));
+// Ordinary hunting can find elite-family uniques, but ONLY as a replacement
+// for an existing equipment roll. Dedicated source rates stay per victory.
+function fateSelect(s,source,level,event,sequence,heroLevel=s.lv,luck=1){
+ const chance=source==='normal'?.005:Object.hasOwn(FateChances,source)?FateChances[source]:0;
+ if(s.pendingLoot||!chance||!Number.isSafeInteger(sequence)||sequence<1||!Number.isInteger(heroLevel)||heroLevel-level>14)return null;
+ if(fateEntropy(s,source,level,event,sequence,'chance')>=chance*Math.max(1,Math.min(1.12,luck)))return null;
+ return fatePick(FateCatalog,source==='normal'?'elite':source,level,'hero',fateEntropy(s,source,level,event,sequence,'choice'));
 }
 function fateBattleSource(e,f,run,dungeons){
  if(!e||!f||f.tame||f.echoMeeting)return null;

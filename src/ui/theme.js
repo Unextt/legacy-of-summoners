@@ -16,7 +16,7 @@ function gameThemeApply(id,persist=false){
  return gameThemeId;
 }
 function gameThemeView(){
- return '<div class="game-theme-pref"><label class="world-setting" for="game-theme-select">Цветовая тема<select id="game-theme-select">'+gameThemePalettes.map(row=>'<option value="'+row[0]+'"'+(row[0]===gameThemeId?' selected':'')+'>'+row[1]+'</option>').join('')+'</select></label><div class="game-theme-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><small>Оформление меняется сразу. Цвета редкости и боевых эффектов сохраняются.</small></div>';
+ return '<div class="game-theme-pref"><label class="world-setting" for="game-theme-select">'+esc(LosI18n.t('settings.theme'))+'<select id="game-theme-select">'+gameThemePalettes.map(row=>'<option value="'+row[0]+'"'+(row[0]===gameThemeId?' selected':'')+'>'+esc(LosI18n.t('theme.'+row[0]))+'</option>').join('')+'</select></label><div class="game-theme-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><small>'+esc(LosI18n.t('settings.themeHint'))+'</small></div>';
 }
 gameThemeApply(gameThemeId);
 document.addEventListener('change',event=>{

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const worker=fs.readFileSync('sw.js','utf8');
+const version=worker.match(/const VERSION = "([^"]+)";/)[1];
 const entries=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
 const files=[...entries.map(x=>x.path),'sw.js','.nojekyll'];
 const target='dist';
@@ -12,7 +13,7 @@ for(const f of files){
 }
 for(const f of ['index.html','summoners-v010c-demo.html','pwa.js','manifest.webmanifest','sw.js']){
  const code=fs.readFileSync(f,'utf8');
- assert(code.includes('V0.35 RC1'),f);
+ assert(code.includes(version),f);
  assert(!/<(?:script|img|link)[^>]+(?:src|href)=["'](?:https?:)?\/\//i.test(code),f);
 }
 const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest'));

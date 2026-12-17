@@ -1,0 +1,64 @@
+{
+  "stage": "V1.0 gameplay corrections",
+  "date": "2026-12-16",
+  "base": "35fd722b0e5b4953fe7d4975a28b624dc6057d78",
+  "tests": {
+    "bundledSyntax": "PASS (three inline scripts and SW)",
+    "releaseGameplay": "PASS V8 (81 variants). Previous test of 60 variants passed Node CI 49807878342",
+    "petRanks": [
+      6,
+      8,
+      11
+    ],
+    "overtraining": [
+      10,
+      15
+    ],
+    "pets": {
+      "live": "PASS equal XP",
+      "offline": "PASS equal XP/levels/JP",
+      "save": "PASS old shape/new ranks; invalid overcap rejected"
+    },
+    "stones": {
+      "reachable": 60,
+      "qualityLevelGates": "PASS",
+      "perVictoryChanceUnchanged": 0.12
+    },
+    "alert": "PASS rank-level and JP gating",
+    "skills": {
+      "specs": 15,
+      "skillIDs": 71,
+      "variants": 81,
+      "comparisons": "PASS V8; rank 1 vs max without card, card 0 vs +5 at rank 1; battle effect and preview separately",
+      "huntCry": "PASS exact duration rank/card independently"
+    },
+    "manifest": {
+      "old": {
+        "path": "summoners-v010c-demo.html",
+        "sha256": "990c6d05c380dc4fd7f035f2234bb76e32826d62556d0fa9a17d013d80e9b6fa",
+        "bytes": 1666450
+      },
+      "new": {
+        "path": "summoners-v010c-demo.html",
+        "sha256": "9580a5cf7d8747104849af8d6c3ae32dabe9fcad97597825d8b756ca2e46dab2",
+        "bytes": 1667457
+      },
+      "cache": "142ec49c356f049e",
+      "changedEntries": 1
+    },
+    "kernelSHA256": "e6f3a4782d5388abe51e2aaf5c1a622e5133e59c2daec9cc2c06d0af4be0f50a"
+  },
+  "limitations": [
+    "No long balance simulation or physical iPhone test",
+    "Full browser offline restart not rerun",
+    "English localization remains preview"
+  ],
+  "ci": {
+    "run": 49807878342,
+    "sha": "5d6fa2f136ca2ec870ccbf28997bcdef3f1afad8",
+    "fast": "PASS incl. package",
+    "chromium": "PASS",
+    "webkit": "PASS",
+    "status": "all jobs PASS (game build and 60-variant test)"
+  }
+}

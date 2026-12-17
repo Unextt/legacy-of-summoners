@@ -1,0 +1,15 @@
+{
+  "base": "f74dbdd92b66b2deb5c8cc4abb024eaf30858403",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "offline hunt checkpoint, load and simulated minute": "PASS",
+    "offline report, farm settings and DPS RU/EN": "PASS",
+    "embedded dictionary and kernel identity": "PASS",
+    "cold PWA start": "not run",
+    "browser": "CI pending"
+  },
+  "keys": 4963,
+  "cache": "e15d4d50baf31500",
+  "previousPassingRun": 49883722379
+}

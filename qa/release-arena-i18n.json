@@ -1,0 +1,12 @@
+{
+  "base": "34ebf40aafba0e20767885307390621cdbbbd324",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "Arena match, history, replay from real duel in both locales": "PASS",
+    "browser": "CI pending"
+  },
+  "keys": 4465,
+  "cache": "66fd79ea582b11a7",
+  "previousPassingRun": 49875103403
+}

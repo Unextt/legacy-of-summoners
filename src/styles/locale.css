@@ -1,0 +1,5 @@
+/* Locale selector uses existing panel colors and keeps the mobile tap target. */
+.los-language-pref{margin:8px 0 12px;min-width:0}
+.los-language-pref .world-setting{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.los-language-pref select{font:inherit;min-height:44px;min-width:0;max-width:65%;padding:4px 8px}
+.los-language-pref>small{display:block;margin-top:4px;line-height:1.35}

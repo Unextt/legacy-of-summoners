@@ -4,7 +4,7 @@ const base='b75b21eb2501d7f6207c5243ed2ea47e7506571d',head='HEAD';
 // Count actual ordinary attempts on isolated copies, including misses.
 const engine=sha=>loadEngine(get(sha,GAME).toString().replace('function autoHit(s,e,rng){','function autoHit(s,e,rng){s.qaHits=(s.qaHits||0)+1;'));
 const journal=sha=>new Function(get(sha,'src/save/journal.mjs').toString().replace('export ','')+';return createJournal')();
-const A=engine(base),B=engine(head),oldJournal=journal(base),createJournal=journal(head);
+const A=engine(base),B=engine(head),R12=engine('aba3f1ca7a80095e99dce5e67d9099214d2c0db0'),oldJournal=journal(base),createJournal=journal(head);
 const same=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('mismatch')};
 const ok=x=>{if(!x)throw Error('invalid fixture')};
 let levels=0;
@@ -47,8 +47,13 @@ const play=G=>{
  }
  return [trace,s,rng()];
 };
-const run=play(B);same(run,play(A));
-same(run[1].qaHits,29);
+// Keep the exact pre-balance speed regression; R1.3 intentionally changes combat HP/damage.
+const historical=play(R12);same(historical,play(A));same(historical[1].qaHits,29);
+const run=play(B);same(run,play(B));
+ok(run[0].length>0&&run[0].length<=32);
+ok(Number.isInteger(run[1].qaHits)&&run[1].qaHits>0&&run[1].qaHits<=32);
+const oldBoss=R12.enemies.find(e=>e.id==='eternalking'),newBoss=B.enemies.find(e=>e.id==='eternalking');
+same(newBoss.hp,Math.ceil(oldBoss.hp*3.5));
 const clock=G=>{
  const s=G.load(saved),rng=seed(15);ok(G.startOfflineHunt(s,'eternalknight').ok);
  G.checkpoint(s,T);const original=JSON.stringify(s);
@@ -57,7 +62,25 @@ const clock=G=>{
  ok(r&&r.elapsed===65);same(G.settleOffline(s,T+65000,rng),null);
  return [r,s,rng()];
 };
-same(clock(A),clock(B));
+// The playtest correction deliberately changes the second pet's growth and the
+// family selected by the existing stone RNG roll. Preserve every other field,
+// result, and final RNG state in this exact 65-second historical fixture.
+const expectedClock=clock(A),actualClock=clock(R12),expectedState=expectedClock[1];
+const other=expectedState.echo.second;
+same(other,'wolf');same(expectedState.pets[other].lv,1);same(expectedState.pets[other].jp,1);
+expectedState.pets[other].lv=60;expectedState.pets[other].jp=60;
+same(expectedState.sapphire,1);same(expectedState.aimstone,0);
+expectedState.sapphire=0;expectedState.aimstone=1;
+same(expectedState.rewardMeta.history[5].items[0].id,'sapphire');
+expectedState.rewardMeta.history[5].items[0].id='aimstone';
+for(const i of [2,5,18,21]){same(expectedState.log[i],'Критический удар: 1');expectedState.log[i]='Критический удар: 5';}
+same(expectedClock,actualClock);
+// Run the current engine independently: the new late-game damage floor may
+// change victories, loot and RNG consumption, but never clock idempotence.
+const currentClock=clock(B);same(currentClock,clock(B));
+ok(B.load(JSON.stringify(currentClock[1])));
+same(currentClock[1].lv,150);
+ok(currentClock[1].gold>=0&&currentClock[1].hp>=0);
 const db=new Map(),storage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)};
 const j=createJournal(B,'test',()=>storage),prev=oldJournal(A,'test',()=>storage);
 let last=null;

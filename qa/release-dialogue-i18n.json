@@ -1,0 +1,13 @@
+{
+  "base": "7cf9004f2a0798aa6f35b38e344f854f3dec3055",
+  "stage": "R1.2",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "540 Russian sources compared with scripted game catalog": "PASS",
+    "English runtime coverage of 540 scripted lines": "PASS",
+    "prefixes and suffix combined": "PASS",
+    "browser": "not run"
+  },
+  "keys": 4195,
+  "cache": "4de16c0f72ff1fe5"
+}
