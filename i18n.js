@@ -20007,6 +20007,1114 @@
   "trade.ui.short.lootBoost": [
     "35% шанс дополнительного куба атаки",
     "35% chance of an extra attack cube"
+  ],
+  "city.0.npc": [
+    "Элира, наставница",
+    "Elira, mentor"
+  ],
+  "city.1.npc": [
+    "Бран, хранитель печатей",
+    "Bran, seal keeper"
+  ],
+  "city.2.npc": [
+    "Сайра, исследовательница",
+    "Saira, explorer"
+  ],
+  "city.3.npc": [
+    "Лира, следопыт",
+    "Lyra, tracker"
+  ],
+  "city.4.npc": [
+    "Дорн, кузнец",
+    "Dorn, smith"
+  ],
+  "city.5.npc": [
+    "Ингрид, хранительница",
+    "Ingrid, guardian"
+  ],
+  "city.6.npc": [
+    "Эйдан, звездочёт",
+    "Aidan, stargazer"
+  ],
+  "city.7.npc": [
+    "Астра, разведчица",
+    "Astra, scout"
+  ],
+  "city.8.npc": [
+    "Салир, проводник",
+    "Salir, guide"
+  ],
+  "city.9.npc": [
+    "Луна, лекарь",
+    "Luna, healer"
+  ],
+  "city.10.npc": [
+    "Аурел, хранитель",
+    "Aurel, keeper"
+  ],
+  "city.11.npc": [
+    "Варн, охотник",
+    "Varn, hunter"
+  ],
+  "city.12.npc": [
+    "Нокс, хронист",
+    "Nox, chronicler"
+  ],
+  "city.13.npc": [
+    "Ирион, страж",
+    "Irion, sentry"
+  ],
+  "city.rank.0": [
+    "Незнакомец",
+    "Stranger"
+  ],
+  "city.rank.1": [
+    "Знакомый",
+    "Acquaintance"
+  ],
+  "city.rank.2": [
+    "Союзник",
+    "Ally"
+  ],
+  "city.rank.3": [
+    "Защитник",
+    "Defender"
+  ],
+  "city.rank.4": [
+    "Почётный житель",
+    "Honored Citizen"
+  ],
+  "city.rank.5": [
+    "Легенда города",
+    "City Legend"
+  ],
+  "city.bonus.xp": [
+    "Опыт героя",
+    "Hero EXP"
+  ],
+  "city.bonus.gold": [
+    "Золото с врагов",
+    "Gold from enemies"
+  ],
+  "city.bonus.jp": [
+    "JP с врагов",
+    "JP from enemies"
+  ],
+  "city.bonus.boss": [
+    "Сила прямых ударов героя по боссам",
+    "Hero direct hit power against bosses"
+  ],
+  "city.bonus.hp": [
+    "Максимум здоровья",
+    "Maximum health"
+  ],
+  "city.bonus.def": [
+    "Физическая защита",
+    "Physical defense"
+  ],
+  "city.bonus.resist": [
+    "Магическая защита",
+    "Magic defense"
+  ],
+  "city.bonus.magic": [
+    "Сила прямых магических ударов героя",
+    "Hero direct magic hit power"
+  ],
+  "city.bonus.petXp": [
+    "Опыт питомца",
+    "Pet EXP"
+  ],
+  "city.bonus.pet": [
+    "Сила атак питомцев",
+    "Pet attack power"
+  ],
+  "city.bonus.dungeon": [
+    "Сила прямых ударов героя в подземельях",
+    "Hero direct hit power in dungeons"
+  ],
+  "city.bonus.mp": [
+    "Максимум маны",
+    "Maximum mana"
+  ],
+  "city.bonus.physical": [
+    "Сила прямых физических ударов героя",
+    "Hero direct physical hit power"
+  ],
+  "city.parcel.supplies": [
+    "Набор припасов",
+    "Supply Pack"
+  ],
+  "city.parcel.forge": [
+    "Набор кузнеца",
+    "Smith's Kit"
+  ],
+  "city.parcel.stones": [
+    "Ларец самоцветов",
+    "Gem Casket"
+  ],
+  "city.parcel.pets": [
+    "Сундук призывателя",
+    "Summoner's Chest"
+  ],
+  "city.parcel.gear": [
+    "Сундук экипировки",
+    "Equipment Chest"
+  ],
+  "city.parcel.study": [
+    "Древний фолиант",
+    "Ancient Tome"
+  ],
+  "city.parcel.boost": [
+    "Свиток обучения",
+    "Training Scroll"
+  ],
+  "city.parcel.treasure": [
+    "Региональная сокровищница",
+    "Regional Treasury"
+  ],
+  "city.parcel.wing": [
+    "Ларец крыльев",
+    "Wing Casket"
+  ],
+  "city.parcel.choice": [
+    "Награда на выбор",
+    "Choose a reward"
+  ],
+  "city.vault.0": [
+    "Запас первой экспедиции",
+    "First Expedition Supplies"
+  ],
+  "city.vault.1": [
+    "Казна Вороньей крепости",
+    "Raven Fortress Treasury"
+  ],
+  "city.vault.2": [
+    "Казна пепельных кузниц",
+    "Ash Forges Treasury"
+  ],
+  "city.vault.3": [
+    "Дар Туманной гавани",
+    "Gift of the Mist Harbor"
+  ],
+  "city.vault.4": [
+    "Казна Железного бастиона",
+    "Iron Bastion Treasury"
+  ],
+  "city.vault.5": [
+    "Северный запас дозора",
+    "Northern Watch Supplies"
+  ],
+  "city.vault.6": [
+    "Свет Последнего маяка",
+    "Light of the Last Beacon"
+  ],
+  "city.vault.7": [
+    "Наследие Солнечного форта",
+    "Sun Fortress Legacy"
+  ],
+  "city.vault.8": [
+    "Хрустальный клад",
+    "Crystal Hoard"
+  ],
+  "city.vault.9": [
+    "Дар Лунного дозора",
+    "Gift of the Moon Watch"
+  ],
+  "city.vault.10": [
+    "Казна Небесной гавани",
+    "Sky Harbor Treasury"
+  ],
+  "city.vault.11": [
+    "Печать Форта бездны",
+    "Abyss Fortress Seal"
+  ],
+  "city.vault.12": [
+    "Сокровища Последнего оплота",
+    "Treasures of the Last Stronghold"
+  ],
+  "city.vault.13": [
+    "Тайник Вечной цитадели",
+    "Eternal Citadel Cache"
+  ],
+  "city.title.region-0": [
+    "Первопроходец",
+    "Pathfinder"
+  ],
+  "city.title.trial-0": [
+    "Проводник искателей",
+    "Seekers' Guide"
+  ],
+  "city.title.region-1": [
+    "Страж Воронов",
+    "Raven Guard"
+  ],
+  "city.title.trial-1": [
+    "Хранитель печатей",
+    "Keeper of Seals"
+  ],
+  "city.title.region-2": [
+    "Повелитель пепла",
+    "Lord of Ash"
+  ],
+  "city.title.trial-2": [
+    "Клинок цитадели",
+    "Citadel Blade"
+  ],
+  "city.title.region-3": [
+    "Хозяин туманов",
+    "Master of Mists"
+  ],
+  "city.title.trial-3": [
+    "Друг зверей",
+    "Friend of Beasts"
+  ],
+  "city.title.region-4": [
+    "Железная воля",
+    "Iron Will"
+  ],
+  "city.title.trial-4": [
+    "Испытанный сталью",
+    "Steel-Tested"
+  ],
+  "city.title.region-5": [
+    "Сердце зимы",
+    "Heart of Winter"
+  ],
+  "city.title.trial-5": [
+    "Охотник метели",
+    "Blizzard Hunter"
+  ],
+  "city.title.region-6": [
+    "Хранитель звёзд",
+    "Star Keeper"
+  ],
+  "city.title.trial-6": [
+    "Свет далёких звёзд",
+    "Light of Distant Stars"
+  ],
+  "city.title.region-7": [
+    "Воин рассвета",
+    "Dawn Warrior"
+  ],
+  "city.title.trial-7": [
+    "Страж солнца",
+    "Sun Guard"
+  ],
+  "city.title.region-8": [
+    "Песчаный странник",
+    "Sand Wanderer"
+  ],
+  "city.title.trial-8": [
+    "Искатель сокровищ",
+    "Treasure Hunter"
+  ],
+  "city.title.region-9": [
+    "Дитя Луны",
+    "Moonchild"
+  ],
+  "city.title.trial-9": [
+    "Свидетель полнолуния",
+    "Full Moon Witness"
+  ],
+  "city.title.region-10": [
+    "Небесный избранник",
+    "Heaven's Chosen"
+  ],
+  "city.title.trial-10": [
+    "Покоритель глубин",
+    "Conqueror of the Depths"
+  ],
+  "city.title.region-11": [
+    "Покоритель бездны",
+    "Abyss Conqueror"
+  ],
+  "city.title.trial-11": [
+    "Часовой разлома",
+    "Rift Sentry"
+  ],
+  "city.title.region-12": [
+    "Страж пустоты",
+    "Void Guard"
+  ],
+  "city.title.trial-12": [
+    "Охотник пустоты",
+    "Void Hunter"
+  ],
+  "city.title.region-13": [
+    "Герой вечности",
+    "Hero of Eternity"
+  ],
+  "city.title.trial-13": [
+    "Вестник вечности",
+    "Herald of Eternity"
+  ],
+  "city.title.wayfarer": [
+    "Странник дорог",
+    "Wayfarer"
+  ],
+  "city.title.guard": [
+    "Закалённый в боях",
+    "Battle-Hardened"
+  ],
+  "city.title.wizard": [
+    "Повелитель стихий",
+    "Lord of the Elements"
+  ],
+  "city.title.keeper": [
+    "Мастер призыва",
+    "Master Summoner"
+  ],
+  "city.title.antiquary": [
+    "Знаток древностей",
+    "Antiquarian"
+  ],
+  "city.title.explorer": [
+    "Легенда глубин",
+    "Legend of the Depths"
+  ],
+  "city.title.guild-legend": [
+    "Герой гильдии",
+    "Guild Hero"
+  ],
+  "city.titleSource.wayfarer": [
+    "Достигни 10-го уровня",
+    "Reach level 10"
+  ],
+  "city.titleSource.guard": [
+    "Победи 100 противников",
+    "Defeat 100 enemies"
+  ],
+  "city.titleSource.wizard": [
+    "Изучи магический заряд до 5-го уровня",
+    "Learn Magic Charge to rank 5"
+  ],
+  "city.titleSource.keeper": [
+    "Доведи питомца до третьей стадии",
+    "Evolve a pet to stage three"
+  ],
+  "city.titleSource.antiquary": [
+    "Найди 12 моделей реликвий или крыльев",
+    "Find 12 relic or wing models"
+  ],
+  "city.titleSource.explorer": [
+    "Покори 18 разных подземелий",
+    "Clear 18 different dungeons"
+  ],
+  "city.titleSource.guild-legend": [
+    "Сдай исключительное испытание гильдии в Вечной цитадели",
+    "Turn in the exceptional guild trial in the Eternal Citadel"
+  ],
+  "city.parcelDetail.supplies": [
+    "{count} зелий лечения",
+    "{count} healing potions"
+  ],
+  "city.parcelDetail.forge": [
+    "Кубы атаки и защиты, защитный порошок",
+    "Attack and defense cubes, and protection powder"
+  ],
+  "city.parcelDetail.stones": [
+    "Камни силы, защиты и жизни",
+    "Strength, Defense and Life stones"
+  ],
+  "city.parcelDetail.pets": [
+    "Пустая карта существа этого региона",
+    "An empty card for a creature from this region"
+  ],
+  "city.parcelDetail.gear": [
+    "Один из подходящих предметов региона. Тип и свойства определяются при открытии.",
+    "One eligible regional gear item. Its type and affixes are rolled on opening."
+  ],
+  "city.parcelDetail.study": [
+    "{count} JP",
+    "{count} JP"
+  ],
+  "city.parcelDetail.boost": [
+    "Опыт героя +10% на 12 побед. Можно открыть после окончания действия прежнего свитка.",
+    "+10% hero EXP for 12 victories. Open after the previous scroll expires."
+  ],
+  "city.parcelDetail.treasure": [
+    "Региональные припасы и дополнительный сундук или ларец",
+    "Regional supplies and an extra chest or casket"
+  ],
+  "city.parcelEffect.boost": [
+    "Опыт героя +10% на 12 побед",
+    "+10% hero EXP for 12 victories"
+  ],
+  "city.ui.tab.quests": [
+    "Задания",
+    "Quests"
+  ],
+  "city.ui.tab.reputation": [
+    "Репутация",
+    "Reputation"
+  ],
+  "city.ui.tab.guild": [
+    "Гильдия",
+    "Guild"
+  ],
+  "city.ui.tab.titles": [
+    "Титулы",
+    "Titles"
+  ],
+  "city.ui.claimed": [
+    "Получено",
+    "Claimed"
+  ],
+  "city.ui.ready": [
+    "Готово",
+    "Ready"
+  ],
+  "city.ui.locked": [
+    "Закрыто",
+    "Locked"
+  ],
+  "city.ui.readyCount": [
+    "Готово {count}",
+    "Ready: {count}"
+  ],
+  "city.ui.progress": [
+    "Выполняется · {done}/{total}",
+    "In progress · {done}/{total}"
+  ],
+  "city.ui.rep": [
+    "{value} репутации",
+    "{value} reputation"
+  ],
+  "city.ui.actions": [
+    "Доступные действия",
+    "Available actions"
+  ],
+  "city.ui.sections": [
+    "Разделы города",
+    "City sections"
+  ],
+  "city.ui.gold": [
+    "золота",
+    "gold"
+  ],
+  "city.ui.xp": [
+    "опыта",
+    "EXP"
+  ],
+  "city.ui.scope": [
+    "Области заданий",
+    "Quest regions"
+  ],
+  "city.ui.local": [
+    "Этот город",
+    "This city"
+  ],
+  "city.ui.allCities": [
+    "Все открытые города",
+    "All unlocked cities"
+  ],
+  "city.ui.status": [
+    "Статус заданий",
+    "Quest status"
+  ],
+  "city.ui.active": [
+    "В работе",
+    "In progress"
+  ],
+  "city.ui.future": [
+    "С будущими",
+    "Include upcoming"
+  ],
+  "city.ui.readyQuests": [
+    "Готовые",
+    "Ready to claim"
+  ],
+  "city.ui.titleOwned": [
+    "Доступность титула",
+    "Title availability"
+  ],
+  "city.ui.allTitles": [
+    "Все титулы",
+    "All titles"
+  ],
+  "city.ui.owned": [
+    "Полученные",
+    "Earned"
+  ],
+  "city.ui.unowned": [
+    "Не полученные",
+    "Unearned"
+  ],
+  "city.ui.titleRarity": [
+    "Редкость титула",
+    "Title rarity"
+  ],
+  "city.ui.allRarities": [
+    "Все редкости",
+    "All rarities"
+  ],
+  "city.ui.titlePurpose": [
+    "Назначение титула",
+    "Title bonus"
+  ],
+  "city.ui.allBonuses": [
+    "Все бонусы",
+    "All bonuses"
+  ],
+  "city.ui.city": [
+    "Просматриваемый город",
+    "Selected city"
+  ],
+  "city.ui.max": [
+    " · максимум",
+    " · max"
+  ],
+  "city.ui.sourceRank": [
+    "Ранг IV · {city}",
+    "Rank IV · {city}"
+  ],
+  "city.ui.sourceQuest": [
+    "Задание «{quest}»",
+    "Quest: “{quest}”"
+  ],
+  "city.ui.emptyCard": [
+    "Пустая карта: {name}",
+    "Empty card: {name}"
+  ],
+  "zone.0.desc": [
+    "Первые шаги призывателя.",
+    "A summoner's first steps."
+  ],
+  "zone.1.desc": [
+    "Тени, кости и древние тайны.",
+    "Shadows, bones and ancient secrets."
+  ],
+  "zone.2.desc": [
+    "Испытание для опытного героя.",
+    "A trial for an experienced hero."
+  ],
+  "guild.name.hunt": [
+    "Дозор охотников",
+    "Hunters' Watch"
+  ],
+  "guild.target.hunt": [
+    "Одержи {count} побед над обычными врагами региона.",
+    "Defeat {count} normal enemies in this region."
+  ],
+  "guild.name.pet": [
+    "Поставка: {name}",
+    "Delivery: {name}"
+  ],
+  "guild.target.pet": [
+    "Сдай {count} пустых карт этого вида из сумки.",
+    "Turn in {count} empty cards for this creature."
+  ],
+  "guild.name.dungeon": [
+    "Подземелье",
+    "Dungeon"
+  ],
+  "guild.target.dungeon": [
+    "Полностью пройди подземелье {count} раза.",
+    "Clear the dungeon {count} times."
+  ],
+  "guild.name.supply": [
+    "Припасы для караула",
+    "Watch Supplies"
+  ],
+  "guild.target.supply": [
+    "Передай материалы из сумки. {material} ×{count}.",
+    "Deliver supplies from your bag. {material} ×{count}."
+  ],
+  "guild.name.elite": [
+    "Охота на элиту",
+    "Elite Hunt"
+  ],
+  "guild.target.elite": [
+    "Победи двух элитных противников региона.",
+    "Defeat two elite enemies in this region."
+  ],
+  "guild.name.boss": [
+    "Дозор у печати",
+    "Watch at the Seal"
+  ],
+  "guild.target.boss": [
+    "Дважды одолей регионального босса.",
+    "Defeat the regional boss twice."
+  ],
+  "guild.name.rare": [
+    "Охотник за редкостями",
+    "Rare Loot Hunter"
+  ],
+  "guild.target.rare": [
+    "Трижды получи ценную добычу в регионе.",
+    "Find valuable loot three times in this region."
+  ],
+  "guild.name.petGrowth": [
+    "Тренировка спутника",
+    "Companion Training"
+  ],
+  "guild.target.petGrowth": [
+    "Повысь уровень питомца трижды во время охоты или на ферме в этом регионе.",
+    "Level up a pet three times while hunting or resting at the farm in this region."
+  ],
+  "guild.name.heroic": [
+    "Испытание гильдии",
+    "Guild Trial"
+  ],
+  "guild.target.heroic": [
+    "Дважды пройди подземелье и победи регионального босса.",
+    "Clear the dungeon twice and defeat the regional boss."
+  ],
+  "guild.name.tame": [
+    "Друг зверей",
+    "Friend of Beasts"
+  ],
+  "guild.target.tame": [
+    "Успешно приручи существо в регионе.",
+    "Successfully tame a creature in this region."
+  ],
+  "map.ui.unlocked": [
+    "открыта",
+    "unlocked"
+  ],
+  "map.ui.locked": [
+    "закрыта",
+    "locked"
+  ],
+  "map.ui.defeated": [
+    "Босс повержен",
+    "Boss defeated"
+  ],
+  "map.ui.current": [
+    "Текущее местоположение",
+    "Current location"
+  ],
+  "map.ui.open": [
+    "Область открыта",
+    "Area unlocked"
+  ],
+  "map.ui.hidden": [
+    " · Скрытое",
+    " · Hidden"
+  ],
+  "map.ui.available": [
+    "Доступно",
+    "Available"
+  ],
+  "map.ui.sites": [
+    "Места выбранного региона",
+    "Sites in the selected region"
+  ],
+  "map.ui.fit": [
+    "Весь континент",
+    "Fit continent"
+  ],
+  "map.ui.canvas": [
+    "Карта континента",
+    "Continent map"
+  ],
+  "map.ui.favorites": [
+    "Мои места · {count}",
+    "My places · {count}"
+  ],
+  "map.ui.huntDesc": [
+    "Охотничьи земли: {city}",
+    "Hunting grounds: {city}"
+  ],
+  "map.ui.turnInCards": [
+    "Сдать карты ×{count}",
+    "Turn in cards ×{count}"
+  ],
+  "map.ui.legacy": [
+    "Выполнено в предыдущей сборке.",
+    "Completed in a previous build."
+  ],
+  "map.ui.prevDungeon": [
+    " · пройди {name}",
+    " · clear {name}"
+  ],
+  "map.ui.contractRegion": [
+    "Регион контрактов",
+    "Contract region"
+  ],
+  "map.ui.level": [
+    "Уровень {level}",
+    "Level {level}"
+  ],
+  "map.ui.defeat": [
+    "Победить: {name}",
+    "Defeat: {name}"
+  ],
+  "map.ui.dungeonClear": [
+    "Пройти: {name}",
+    "Clear: {name}"
+  ],
+  "map.ui.keyRequired": [
+    "Нужен ключ",
+    "Key required"
+  ],
+  "boss.signature.guard.name": [
+    "Кора стража",
+    "Guardian Bark"
+  ],
+  "boss.signature.guard.desc": [
+    "Щит 6% от максимального HP в начале боя на 8 с.",
+    "At the start of battle, gain a shield for 6% of max HP for 8 s."
+  ],
+  "boss.signature.warden.name": [
+    "Печать склепа",
+    "Crypt Seal"
+  ],
+  "boss.signature.warden.desc": [
+    "Первый обычный удар врага ослаблен на 18%.",
+    "Reduces the enemy's first basic hit by 18%."
+  ],
+  "boss.signature.dragon.name": [
+    "Пепельное пламя",
+    "Ashen Flame"
+  ],
+  "boss.signature.dragon.desc": [
+    "После 3 попаданий наносит дополнительный урон: 22% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 3 hits, deal bonus damage equal to 22% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.rootking.name": [
+    "Живые корни",
+    "Living Roots"
+  ],
+  "boss.signature.rootking.desc": [
+    "После 6 с боя восстанавливает 6% максимального HP при наличии недостающего HP.",
+    "After 6 s of combat, restore 6% of max HP if any health is missing."
+  ],
+  "boss.signature.cryptlord.name": [
+    "Покров гробницы",
+    "Tomb Ward"
+  ],
+  "boss.signature.cryptlord.desc": [
+    "Первый магический входящий удар ослаблен на 22%.",
+    "Reduces the first incoming magic hit by 22%."
+  ],
+  "boss.signature.ashlord.name": [
+    "Пепельный разлом",
+    "Ashen Rift"
+  ],
+  "boss.signature.ashlord.desc": [
+    "После 2 магических попаданий наносит дополнительный урон: 24% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 2 magic hits, deal bonus damage equal to 24% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.nightlord.name": [
+    "Кровь короля",
+    "King's Blood"
+  ],
+  "boss.signature.nightlord.desc": [
+    "При HP не выше 35% восстанавливает 7% максимального HP.",
+    "At 35% HP or lower, restore 7% of max HP."
+  ],
+  "boss.signature.voidlord.name": [
+    "Разрыв пустоты",
+    "Void Rupture"
+  ],
+  "boss.signature.voidlord.desc": [
+    "Первая тяжёлая атака босса ослаблена на 23%.",
+    "Reduces the boss's first heavy attack by 23%."
+  ],
+  "boss.signature.mistking.name": [
+    "Туманный покров",
+    "Mist Ward"
+  ],
+  "boss.signature.mistking.desc": [
+    "Первый обычный удар врага ослаблен на 23%.",
+    "Reduces the enemy's first basic hit by 23%."
+  ],
+  "boss.signature.mistDungeonBoss.name": [
+    "Дыхание тумана",
+    "Mist Breath"
+  ],
+  "boss.signature.mistDungeonBoss.desc": [
+    "При MP не выше 40% восстанавливает 10% максимального MP.",
+    "At 40% MP or lower, restore 10% of max MP."
+  ],
+  "boss.signature.ironking.name": [
+    "Железная броня",
+    "Iron Armor"
+  ],
+  "boss.signature.ironking.desc": [
+    "Первая тяжёлая атака босса ослаблена на 28%.",
+    "Reduces the boss's first heavy attack by 28%."
+  ],
+  "boss.signature.ironDungeonBoss.name": [
+    "Рунная стена",
+    "Runic Wall"
+  ],
+  "boss.signature.ironDungeonBoss.desc": [
+    "При HP не выше 50% создаёт щит 8% максимального HP на 6 с.",
+    "At 50% HP or lower, gain a shield for 8% of max HP for 6 s."
+  ],
+  "boss.signature.frostking.name": [
+    "Ледяная хватка",
+    "Ice Grip"
+  ],
+  "boss.signature.frostking.desc": [
+    "Через 4 с боя замедляет обычные атаки небосса на 15% на 4 с; тяжёлые атаки не прерывает.",
+    "After 4 s of combat, slows a non-boss enemy's basic attacks by 15% for 4 s. Does not interrupt heavy attacks."
+  ],
+  "boss.signature.frostDungeonBoss.name": [
+    "Зимняя печать",
+    "Winter Seal"
+  ],
+  "boss.signature.frostDungeonBoss.desc": [
+    "Первый магический входящий удар ослаблен на 28%.",
+    "Reduces the first incoming magic hit by 28%."
+  ],
+  "boss.signature.starking.name": [
+    "Звёздный источник",
+    "Star Spring"
+  ],
+  "boss.signature.starking.desc": [
+    "При MP не выше 35% восстанавливает 12% максимального MP.",
+    "At 35% MP or lower, restore 12% of max MP."
+  ],
+  "boss.signature.starDungeonBoss.name": [
+    "Падение звезды",
+    "Falling Star"
+  ],
+  "boss.signature.starDungeonBoss.desc": [
+    "После 3 магических попаданий наносит дополнительный урон: 30% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 3 magic hits, deal bonus damage equal to 30% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.sunking.name": [
+    "Клинок рассвета",
+    "Dawn Blade"
+  ],
+  "boss.signature.sunking.desc": [
+    "После 2 физических попаданий наносит дополнительный урон: 28% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 2 physical hits, deal bonus damage equal to 28% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.sunlandDungeonBoss.name": [
+    "Золотой покров",
+    "Golden Ward"
+  ],
+  "boss.signature.sunlandDungeonBoss.desc": [
+    "Щит 7% от максимального HP в начале боя на 8 с.",
+    "At the start of battle, gain a shield for 7% of max HP for 8 s."
+  ],
+  "boss.signature.glassking.name": [
+    "Хрустальный отблеск",
+    "Crystal Glint"
+  ],
+  "boss.signature.glassking.desc": [
+    "Первый критический удар наносит дополнительный урон: 20% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "The first critical hit deals bonus damage equal to 20% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.glassDungeonBoss.name": [
+    "Зеркало пустыни",
+    "Desert Mirror"
+  ],
+  "boss.signature.glassDungeonBoss.desc": [
+    "Первый магический входящий удар ослаблен на 30%.",
+    "Reduces the first incoming magic hit by 30%."
+  ],
+  "boss.signature.moonking.name": [
+    "Лунное обновление",
+    "Lunar Renewal"
+  ],
+  "boss.signature.moonking.desc": [
+    "При HP не выше 40% восстанавливает 8% максимального HP.",
+    "At 40% HP or lower, restore 8% of max HP."
+  ],
+  "boss.signature.moonlandDungeonBoss.name": [
+    "Серебряный прилив",
+    "Silver Tide"
+  ],
+  "boss.signature.moonlandDungeonBoss.desc": [
+    "После 8 с боя восстанавливает 12% максимального MP при наличии недостающего MP.",
+    "After 8 s of combat, restore 12% of max MP if any mana is missing."
+  ],
+  "boss.signature.celestialking.name": [
+    "Небесная молния",
+    "Celestial Lightning"
+  ],
+  "boss.signature.celestialking.desc": [
+    "После 4 магических попаданий наносит дополнительный урон: 35% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 4 magic hits, deal bonus damage equal to 35% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.celestialDungeonBoss.name": [
+    "Крылья хранителя",
+    "Guardian Wings"
+  ],
+  "boss.signature.celestialDungeonBoss.desc": [
+    "Первая тяжёлая атака босса ослаблена на 32%.",
+    "Reduces the boss's first heavy attack by 32%."
+  ],
+  "boss.signature.abyssking.name": [
+    "Гнев бездны",
+    "Abyssal Wrath"
+  ],
+  "boss.signature.abyssking.desc": [
+    "При HP врага не выше 25% попадание наносит дополнительный урон: 35% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "A hit against an enemy at 25% HP or lower deals bonus damage equal to 35% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.abysslandDungeonBoss.name": [
+    "Кровавый обет",
+    "Blood Oath"
+  ],
+  "boss.signature.abysslandDungeonBoss.desc": [
+    "При HP не выше 35% создаёт щит 9% максимального HP на 6 с.",
+    "At 35% HP or lower, gain a shield for 9% of max HP for 6 s."
+  ],
+  "boss.signature.voidking.name": [
+    "Пустотная рана",
+    "Void Wound"
+  ],
+  "boss.signature.voidking.desc": [
+    "После 5 магических попаданий наносит дополнительный урон: 38% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 5 magic hits, deal bonus damage equal to 38% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.signature.voidlandDungeonBoss.name": [
+    "Печать небытия",
+    "Seal of Nothingness"
+  ],
+  "boss.signature.voidlandDungeonBoss.desc": [
+    "Первый обычный удар врага ослаблен на 30%.",
+    "Reduces the enemy's first basic hit by 30%."
+  ],
+  "boss.signature.eternalking.name": [
+    "Последний час",
+    "Final Hour"
+  ],
+  "boss.signature.eternalking.desc": [
+    "Спасает от одного смертельного удара, если до удара было не менее 20% HP; оставляет 1 HP.",
+    "Survive one lethal hit if you had at least 20% HP before the hit. Leaves you at 1 HP."
+  ],
+  "boss.signature.eternalDungeonBoss.name": [
+    "Пески вечности",
+    "Sands of Eternity"
+  ],
+  "boss.signature.eternalDungeonBoss.desc": [
+    "После 10 с боя восстанавливает 8% максимального HP при наличии недостающего HP.",
+    "After 10 s of combat, restore 8% of max HP if any health is missing."
+  ],
+  "boss.signature.hiddenVoidBoss.name": [
+    "Скрытая завеса",
+    "Hidden Veil"
+  ],
+  "boss.signature.hiddenVoidBoss.desc": [
+    "При HP не выше 30% восстанавливает 10% максимального HP.",
+    "At 30% HP or lower, restore 10% of max HP."
+  ],
+  "boss.signature.eternalTrialBoss.name": [
+    "Воля титана",
+    "Titan's Will"
+  ],
+  "boss.signature.eternalTrialBoss.desc": [
+    "После 4 попаданий по боссу наносит дополнительный урон: 40% атаки, не более 2% начального HP врага (минимум 1 ед.).",
+    "After 4 hits on a boss, deal bonus damage equal to 40% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+  ],
+  "boss.set.guard": [
+    "Хранители древнего леса",
+    "Guardians of the Ancient Forest"
+  ],
+  "boss.set.warden": [
+    "Проклятые короли",
+    "Cursed Kings"
+  ],
+  "boss.set.dragon": [
+    "Повелители стихий",
+    "Lords of the Elements"
+  ],
+  "boss.set.ironking": [
+    "Титаны мира",
+    "Titans of the World"
+  ],
+  "boss.set.starking": [
+    "Владыки небес",
+    "Lords of the Skies"
+  ],
+  "boss.set.moonking": [
+    "Легенды бездны",
+    "Legends of the Abyss"
+  ],
+  "boss.set.eternalking": [
+    "Наследие вечности",
+    "Legacy of Eternity"
+  ],
+  "boss.stat.hp": [
+    "максимальное HP",
+    "maximum HP"
+  ],
+  "boss.stat.mp": [
+    "максимальное MP",
+    "maximum MP"
+  ],
+  "boss.stat.atk": [
+    "атака",
+    "attack"
+  ],
+  "boss.stat.def": [
+    "защита",
+    "defense"
+  ],
+  "boss.stat.resist": [
+    "сопротивление",
+    "resistance"
+  ],
+  "boss.ui.rank": [
+    "ранг {rank}",
+    "rank {rank}"
+  ],
+  "boss.ui.missing": [
+    "Не получена",
+    "Not acquired"
+  ],
+  "boss.ui.activeTag": [
+    ", активная",
+    ", active"
+  ],
+  "boss.ui.notSelected": [
+    "Карта не выбрана",
+    "No card selected"
+  ],
+  "boss.ui.all": [
+    "Все",
+    "All"
+  ],
+  "boss.ui.owned": [
+    "Получены",
+    "Acquired"
+  ],
+  "boss.ui.unowned": [
+    "Не найдены",
+    "Missing"
+  ],
+  "boss.ui.passive": [
+    "Действует без активации.",
+    "Active without equipping the card."
+  ],
+  "boss.ui.notOwned": [
+    "Будет действовать после получения.",
+    "Applies once acquired."
+  ],
+  "boss.ui.acquiredSet": [
+    "Действует",
+    "Active"
+  ],
+  "boss.ui.unacquiredSet": [
+    "Не собран",
+    "Incomplete"
+  ],
+  "boss.ui.sets": [
+    "Комплекты {count}/{total}",
+    "Sets {count}/{total}"
+  ],
+  "boss.ui.defResist": [
+    "защита и сопротивление",
+    "defense and resistance"
+  ],
+  "boss.ui.nextRank": [
+    " · до ранга {rank}: {remaining}",
+    " · to rank {rank}: {remaining}"
+  ],
+  "boss.ui.pity": [
+    " / {cap} побед без карты. Осталось не более {remaining}",
+    " / {cap} wins without a card. At most {remaining} left"
+  ],
+  "guide.current.pets": [
+    "В обычной охоте оба призванных питомца получают базовый опыт врага, ферма — 40%. Репутация может усилить опыт. В разломах оба активных питомца также получают опыт. В офлайне ферма получает пассивный опыт за свободные полные минуты в пределах 2 ч. Пределы — уровень героя и стадия эволюции. Пояс и обычный резерв не получают боевой опыт. Сила повышает атаку, навык — его эффект, единство — бонус героя.",
+    "In normal hunting, both summoned pets receive the enemy’s base EXP and the farm receives 40%. Reputation can increase EXP. Both active pets also gain EXP in rifts. Offline, the farm gains passive EXP for idle full minutes within the 2-hour limit. Hero level and evolution stage cap progression. Belt and reserve pets do not earn combat EXP. Power boosts attack, skill training boosts the skill effect, and Unity improves the hero’s bonus."
   ]
 };
   const languages=['ru','en'];

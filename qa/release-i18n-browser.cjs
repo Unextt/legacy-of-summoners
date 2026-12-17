@@ -3,6 +3,41 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const {host,launch,GAME}=require('./rebirth/lab.cjs');
 const engine=process.argv[2]||'chromium',out='qa-output/release-i18n/'+engine;
 fs.mkdirSync(out,{recursive:true});
+async function coldOffline(lab,browser,errors){
+ const count=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const ENTRIES = (.*);/)[1]).length;
+ const ctx=await browser.newContext({locale:'en-US',viewport:{width:393,height:852}});
+ try{
+  await ctx.addInitScript(()=>{localStorage.setItem('summoners-world-fx-v023','off');const original=window.setInterval;window.setInterval=(cb,ms,...a)=>ms===250?0:original(cb,ms,...a);});
+  let page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(lab.url);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:180000});
+  await page.goto(lab.url+GAME);
+  await page.locator('#create input[name=name]').fill('QA Offline Locale');
+  await page.locator('#create button.primary').click();
+  await page.waitForSelector('.hunt-banner');
+  const before=await page.evaluate(()=>[s.name,s.race,s.lv,s.gold,s.weapon]);
+  await page.close();
+  await lab.cut();
+  page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(lab.url+GAME);
+  await page.waitForSelector('.hunt-banner');
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.deepEqual(await page.evaluate(()=>[s.name,s.race,s.lv,s.gold,s.weapon]),before);
+  const cache=await page.evaluate(()=>new Promise((resolve,reject)=>{
+   const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('Offline cache verification timed out')),120000);
+   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};
+   navigator.serviceWorker.controller.postMessage({type:'PWA_CACHE_VERIFY'},[channel.port2]);
+  }));
+  assert(cache.complete);assert.equal(cache.count,count);
+  assert(await page.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
+  await page.evaluate(()=>LosI18n.setLanguage('ru'));
+  await page.reload();await page.waitForSelector('.hunt-banner');
+  assert.equal(await page.locator('html').getAttribute('lang'),'ru');
+  assert.deepEqual(await page.evaluate(()=>[s.name,s.race,s.lv,s.gold,s.weapon]),before);
+  await page.screenshot({path:out+'/cold-offline.png'});
+  return {cache:cache.cache,count,profilePreserved:true,localePersisted:true};
+ }finally{await ctx.close();}
+}
 (async()=>{
  const lab=await host(),browser=await launch(engine);
  const errors=[],checks=[];
@@ -131,6 +166,26 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(shopLocale[0].name,expected==='ru'?'Усилитель опыта':'EXP Booster');
    assert(shopLocale[1].desc.includes(expected==='ru'?'Восстанавливает':'Restores'));
    assert(shopLocale[2].desc.includes(expected==='ru'?'Серый волк':'Gray Wolf'));
+   const cityLocale=await page.evaluate(()=>({
+    city:cityView(),quest:worldQuestDetail('q1'),title:cityTitles(),
+    contracts:Object.values(G.guildContracts).map(guildContractText)
+   }));
+   assert(cityLocale.city.includes(expected==='ru'?'Элира, наставница':'Elira, mentor'));
+   assert(cityLocale.quest.includes(expected==='ru'?'Выполняется':'In progress'));
+   assert(cityLocale.title.includes(expected==='ru'?'Первопроходец':'Pathfinder'));
+   assert.equal(cityLocale.contracts.length,158);
+   if(expected==='en')assert(cityLocale.contracts.every(q=>!/[А-Яа-яЁё]/u.test(q.name+q.description)));
+   await page.evaluate(()=>act('infoOpen:worldmap'));
+   for(const width of [320,393,430]){
+    await page.setViewportSize({width,height:852});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'map horizontal overflow '+width);
+   }
+   assert.equal(await page.locator('#info-title').innerText(),expected==='ru'?'Карта мира':'World map');
+   await page.screenshot({path:out+'/'+locale+'-map.png'});
+   await page.evaluate(()=>act('infoClose'));
+   const bossLocale=await page.evaluate(()=>bossCardDetail('guard'));
+   assert(bossLocale.includes(expected==='ru'?'Кора стража':'Guardian Bark'));
+   assert(bossLocale.includes(expected==='ru'?'Щит 6%':'shield for 6%'));
    const chat=await page.evaluate(()=>{
     const original='Александр, новый уровень — 30 уровень! Хороший рубеж.';
     s.worldChat.rows=[[45000,0,original,'achievement'],[45001,-1,original,'help']];
@@ -146,11 +201,12 @@ fs.mkdirSync(out,{recursive:true});
    const translated="Александр, you've reached level 30! Well done.";
    assert.deepEqual(chat.before,[chat.original,expected==='ru'?chat.original:translated]);
    assert.deepEqual(chat.after,[chat.original,expected==='ru'?translated:chat.original]);
-   checks.push({inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
+   checks.push({cityLocale:true,map:true,inventoryLocale:true,heroDossier:true,arena:true,chat:true,entities:true,locale,entry:true,formPreserved:true,settings:true,saveUnchanged:true,reload:true,widths:[320,393,430]});
    await ctx.close();
   }
+  const offline=engine==='chromium'?await coldOffline(lab,browser,errors):null;
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(out+'/report.json',JSON.stringify({engine,checks,errors,offline:false},null,2));
+  fs.writeFileSync(out+'/report.json',JSON.stringify({engine,checks,errors,offline},null,2));
   console.log('PASS i18n entry, preferences, save isolation and responsive settings',JSON.stringify(checks));
  }finally{await browser.close();lab.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

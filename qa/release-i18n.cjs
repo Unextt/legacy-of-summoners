@@ -76,6 +76,11 @@ assert.equal(chatEn.chatLine('Вот это новость: Александр �
 assert.equal(chatEn.chatLabel('Друзья'),'Friends');
 assert.equal(chatEn.chatLine('Произвольная строка'),'Произвольная строка');
 
+for(const [id,a] of Object.entries(G.BossSignature.catalog)){
+ assert.equal(dictionaries.ru['boss.signature.'+id+'.name'],a.name,id);
+ assert.equal(dictionaries.ru['boss.signature.'+id+'.desc'],G.BossSignature.describe(id).replaceAll('  ',' '),id);
+}
+for(const [id,a] of Object.entries(G.City.titles))assert.equal(dictionaries.ru['city.title.'+id],a.name,id);
 const worker=fs.readFileSync('sw.js','utf8'),rows=JSON.parse(worker.match(/const ENTRIES = (.*);/)[1]);
 assert(rows.some(x=>x.path==='i18n.js'),'Offline dictionary not cached');
 console.log(JSON.stringify({stage:'RELEASE.1.2',keys:keys.length,localeStorage:'isolated',kernel:'gameplay correction baseline',languages,complete:false}));

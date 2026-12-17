@@ -1,0 +1,13 @@
+{
+  "base": "307e6399fc22e6608c1eec6035f6745732446858",
+  "keys": 5279,
+  "cache": "840c8851a4cb2162",
+  "checks": {
+    "qa/release-i18n.cjs": "PASS",
+    "158 guild contracts and 35 title sources RU/EN": "PASS",
+    "city, quest and parcel rendering RU/EN": "PASS",
+    "kernel SHA and embedded dictionary": "PASS",
+    "cold PWA": "CI pending"
+  },
+  "previousPassingRun": 49885058648
+}
