@@ -164,3 +164,32 @@ console.log('PASS release gameplay: staged JP, save validation, two pets online/
  }
  console.log('PASS R1.3.1 real-engine bulk select, protection, cancel, stale selection, sale, salvage and save reload');
 }
+
+
+// Both reserve panels must use the active locale; exercise the actual renderer
+// with small rendering stubs (art itself is covered by browser QA).
+{
+ const locale=require('../i18n.js');
+ const source=fs.readFileSync('src/render/vfx.js','utf8');
+ assert(html.includes(source),'reserve renderer must match shipped bundle');
+ const fn=source.match(/function pendingLootView\(\)\{[^\n]+\}/)[0];
+ const render=new Function('s','G','LosI18n','esc','btn','gearArt','displayGearName','lootProfile','lootLines',fn+'\nreturn pendingLootView()');
+ for(const language of ['ru','en']){
+  const L=locale.create({systemLanguage:language}),s=G.fresh('Reserve QA');
+  const mk=()=>render(s,G,L,x=>x,(label,action,off)=>'<button data-act="'+action+'"'+(off?' disabled':'')+'>'+label+'</button>',()=>'',()=>'',()=>'',()=>'');
+  s.echo.reserve={};
+  const echo=mk();
+  assert(echo.includes(L.t('loot.reserve.echo')));
+  assert(echo.includes(L.t('loot.reserve.openBag')));
+  assert(echo.includes('data-act="echoMode:relic"'));
+  if(language==='en')assert(!/[\u0400-\u04ff]/u.test(echo),'English echo reserve contains Russian');
+  s.echo.reserve=null;s.pendingLoot={model:'staff',item:{...s.items.twig}};
+  const gear=mk();
+  assert(gear.includes(L.t('loot.reserve.title')));
+  assert(gear.includes(L.t('loot.reserve.explanation')));
+  assert(gear.includes(L.t('rarity.0.name')));
+  assert(gear.includes('data-act="claimPending"'));
+  s.fight={};assert(mk().includes('data-act="claimPending" disabled'));
+ }
+ console.log('PASS reserve loot panels in Russian and English, claim action and disabled state');
+}
