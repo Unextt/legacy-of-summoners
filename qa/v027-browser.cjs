@@ -103,14 +103,26 @@ async function sample(b,l,width,old){
  await tap('infoClose');await tap('echoBattleOptions');
  await p.emulateMedia({reducedMotion:'reduce'});
  await p.waitForFunction(()=>vfxMotion.matches&&!vfxReactions.size,null,{timeout:3500});
+ // R1.3 bosses can end the earlier combat before this independent VFX check.
+ // Fresh legal encounters verify actual damage, even when the fight finishes.
+ const freshVfxBattle=()=>p.evaluate(x=>{
+  s=G.load(JSON.stringify(x));s.auto=false;s.combatAuto.enabled=false;tab='hunt';infoStack=[];
+  if(!G.start(s,'eternalking'))throw Error('VFX battle fixture');
+  render();
+ },profile(150,11));
+ await freshVfxBattle();
  assert(await p.evaluate(()=>{
+  const t=G.battleReport(s).current.total;
   G.tick(s,()=>.35,1.5);render();
-  return !vfxReactions.size&&[...document.querySelectorAll('.pulse-float')].every(x=>!x.getAnimations().length)
+  const report=G.battleReport(s),meter=report.current||report.last;
+  return meter?.id==='eternalking'&&meter.total>t&&!vfxReactions.size&&[...document.querySelectorAll('.pulse-float')].every(x=>!x.getAnimations().length)
  }));
+ await freshVfxBattle();
  assert(await p.evaluate(()=>{
   const t=G.battleReport(s).current.total;
   toggleVfx();G.tick(s,()=>.4,4);render();
-  return !document.querySelector('.pulse-float')&&G.battleReport(s).current.total>t;
+  const report=G.battleReport(s),meter=report.current||report.last;
+  return !document.querySelector('.pulse-float')&&meter?.id==='eternalking'&&meter.total>t;
  }));
  if(width===393){
   await p.emulateMedia({reducedMotion:'no-preference'});
