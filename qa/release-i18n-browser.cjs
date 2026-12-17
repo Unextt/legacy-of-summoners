@@ -199,12 +199,26 @@ async function coldOffline(lab,browser,errors){
     try{
      s=G.fresh('QA Endgame','wild');s.lv=150;s.clears.eternalTrial=1;
      const sections=[-1,0,1,2,3].map(i=>{domPage=i;return dominionView();});
-     return {sections,land:domLandDetail(G.Dominion.get(s),0,1),orders:buyerOrdersView(),
+     const state=G.Dominion.get(s),lords=[];
+     for(let i=0;i<6;i++)for(let tier=1;tier<=5;tier++){
+      const q=G.Dominion.lootQuote(s,'lord',i,tier);
+      const html=domLordDetail(state,i,tier);
+      lords.push({html,items:q.pool.map(id=>displayName('gear',id)),gold:q.gold,jp:q.jp});
+     }
+     return {sections,lords,land:domLandDetail(state,0,1),orders:buyerOrdersView(),
       dungeon:dungeonCatalogueCard('roots',G.dungeons.roots),monster:worldMonsterView('rat')};
     }finally{s=previous;domPage=previousPage;}
    });
    assert(extraLocale.sections[0].includes(expected==='ru'?'Владыки Вечности':'Lords of Eternity'));
    assert(extraLocale.land.includes(expected==='ru'?'Лечение ослаблено на 45%':'Healing is reduced by 45%'));
+   assert.equal(extraLocale.lords.length,30);
+   for(const lord of extraLocale.lords){
+    assert(lord.html.includes(expected==='ru'?'Шанс предмета: 100%':'Gear chance: 100%'));
+    assert(lord.html.includes(expected==='ru'?'Повторно: 50%':'Repeat: 50%'));
+    assert(lord.html.includes((expected==='ru'?'Золото +':'Gold +')+lord.gold));
+    assert(lord.html.includes('JP +'+lord.jp));
+    for(const item of lord.items)assert(lord.html.includes(item.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'))||lord.html.includes(item));
+   }
    assert(extraLocale.orders.includes(expected==='ru'?'в сумке':'in bag'));
    assert(extraLocale.dungeon.includes(expected==='ru'?'комн.':'rooms'));
    assert(extraLocale.monster.includes(expected==='ru'?'Пещерная крыса':'Cave Rat'));

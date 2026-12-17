@@ -44,23 +44,32 @@ console.log('R1.3 XP and all six lord reward paths PASS');
  assert(offline[150]>active[150],'offline progression should be slower');
  console.log('R1.3 PROGRESSION '+JSON.stringify({prior,active,offline,unit:'synthetic XP awards, not playtime'}));
  const matrix=[];
- for(const [i,build] of builds.entries())for(const band of [0,2])for(const lord of [0,5]){
+ for(const [i,build] of builds.entries())for(const tier of [1,2,3,4,5])for(const band of (tier===1?[0,1,2]:[2]))for(const lord of [0,1,2,3,4,5]){
   const s=make(current,150,build,band,i);
   s.clears.eternalTrial=1;s.dominion=current.Dominion.get(s);
-  s.dominion.lands[[1,3,5,7,10,13][lord]]=1;
-  assert(current.Dominion.enter(s,'lord',lord,1));
-  const hp=s.fight.hp,rng=seed(13000+i*100+lord*10+band);let ticks=0;
-  while(s.fight&&ticks<480){
+  s.dominion.lands[[1,3,5,7,10,13][lord]]=tier;
+  s.dominion.lords.fill(tier-1);
+  assert(current.Dominion.enter(s,'lord',lord,tier));
+  const hp=s.fight.hp,rng=seed(13000+i*100+lord*10+band+(tier-1)*10000);let ticks=0;
+  while(s.fight&&ticks<720){
    if(ticks%4===0)rotate(current,s,rng);
    current.tick(s,rng,.25);ticks++;
   }
   assert(Number.isFinite(s.hp)&&s.hp>=0);
-  matrix.push({spec:build.spec,band,lord,seconds:ticks/4,outcome:s.dominion.lords[lord]>=1?'win':s.fight?'timeout':'defeat',heroHp:s.hp,bossHp:s.fight?.hp??null,initialBossHp:hp});
+  matrix.push({spec:build.spec,band,lord,tier,seconds:ticks/4,outcome:s.dominion.lords[lord]>=tier?'win':s.fight?'timeout':'defeat',heroHp:s.hp,bossHp:s.fight?.hp??null,initialBossHp:hp});
  }
- assert.equal(matrix.length,60);
- console.log('R1.3 LORD MATRIX '+JSON.stringify(matrix));
+ assert.equal(matrix.length,630);
+ const groups={};
+ for(const row of matrix){
+  const key=row.tier+'/'+row.band;
+  const g=groups[key]??={win:0,defeat:0,timeout:0};
+  g[row.outcome]++;
+ }
+ assert.equal(groups['1/0'].win,0,'Basic equipment must not trivialize Tier 1');
+ assert(groups['1/2'].win>0,'Prepared characters must be able to win');
+ console.log('R1.3 LORD MATRIX SUMMARY '+JSON.stringify(groups));
  fs.mkdirSync('qa-output/release-i18n',{recursive:true});
- fs.writeFileSync('qa-output/release-i18n/r13-balance.json',JSON.stringify({progression:{prior,active,offline},matrix,limitations:'Synthetic XP awards; seeded 120-second combat samples; no actual player save or full campaign.'},null,2));
+ fs.writeFileSync('qa-output/release-i18n/r13-balance.json',JSON.stringify({progression:{prior,active,offline},matrix,limitations:'Synthetic XP awards; seeded combat samples capped at 180 seconds; equipment band 2 is held fixed across tiers; no actual player save or full campaign.'},null,2));
 
  // Verify the exact pool and reward preview against the real award path.
  for(const mode of ['land','elite','lord'])for(let i=0;i<(mode==='lord'?6:14);i++)for(let t=1;t<=5;t++){
