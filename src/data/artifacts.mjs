@@ -23,12 +23,12 @@ const ArtifactRules=(()=>{
  const focusedCaps={hpPct:9,mpPct:13,accuracy:8,evasion:5,petPct:14,heal:7};
  const stats=Object.fromEntries(records.map(([id,name,unit,family,allowed,max,softCap,apply])=>[id,{id,name,unit,family,slots:[...allowed].map(i=>slots[i]),max,softCap:directStats.has(id)?null:softCap,cap:directStats.has(id)?null:focusedCaps[id]??softCap,apply,level:1,minRoll:60,maxRoll:100,group:id,source:['model','line','set'],stack:'sum'}]));
  const sets={
-  hunter:['Кровавый охотник','leech',.5,'critMult',4],
-  bastion:['Несокрушимый','hpPct',2,'heal',3],
-  moonlit:['Пожиратель душ','mpPct',3,'castSpeed',3],
-  packlord:['Владыка зверей','petPct',3,'hpPct',2.5],
-  veil:['Танцующий с тенью','evasion',1,'attackSpeed',2.5],
-  reaper:['Вестник смерти','crit',1.25,'critMult',4.5]
+  hunter:['Кровавый охотник','leech',1.25,'critMult',11],
+  bastion:['Несокрушимый','hpPct',4.5,'heal',7],
+  moonlit:['Пожиратель душ','mpPct',7,'castSpeed',12],
+  packlord:['Владыка зверей','petPct',6,'hpPct',5],
+  veil:['Танцующий с тенью','evasion',2.5,'attackSpeed',11],
+  reaper:['Вестник смерти','crit',4.5,'critMult',14]
  };
  const catalog=Object.fromEntries(Object.entries(sets).map(([id,[name,a,x,b,y]])=>[id,{id,name,tiers:[{count:2,stat:a,value:x},{count:4,stat:b,value:y}]}]));
  const pools=Object.fromEntries(slots.map(slot=>[slot,Object.keys(stats).filter(k=>stats[k].slots.includes(slot))]));
@@ -43,7 +43,9 @@ const ArtifactRules=(()=>{
  const round=x=>Math.round(x*100)/100;
  // R1.4: rarity no longer reduces an already earned line. The first
  // saved line is the forge's focus; line order, rolls and drop RNG are unchanged.
- const amount=(g,key,q,roll,primary=false)=>round(stats[key].max*(.25+.75*g.rank/7)*(1.72+.12*Math.max(0,q-1))*(primary?1.35:1)*(g.fate?.78:1)*roll/100);
+ // A Fate item already has a unique combat effect: its random rolls use half the standard budget.
+ // Keep ordinary equipment, saved 60..100 quality and sharpening investment unchanged.
+ const amount=(g,key,q,roll,primary=false)=>round(stats[key].max*(.25+.75*g.rank/7)*(1.72+.12*Math.max(0,q-1))*(primary?1.35:1)*(g.fate?.50:1)*roll/100);
  const signatureMax={crit:1.25,critMult:3.3};
  const signature=g=>g.art32?round((signatureMax[g.profile]??stats[g.profile].max)*(.32+.68*g.rank/7)*(g.family?.85:1.55)):0;
  function addModels(gear){

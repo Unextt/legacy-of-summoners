@@ -52,8 +52,10 @@ const Companions=(()=>{
    petBossDamage:c.boss,petLongFightDamage:c.elapsed>=20,petDualDamage:c.dual});
  }
  function guard(s,ids,c){
-  return Math.min(6,ids.filter(Boolean).reduce((n,id)=>n+bonus(s,id,{petLowHpGuard:c.hp<.35,petMagicGuard:c.magic,
-   petTelegraphGuard:c.heavy,petBossGuard:c.boss,petLongFightGuard:c.elapsed>=20}),0)/2);
+  // The main guardian has full effect. The secondary slot is half-strength;
+  // putting on two pieces or taking both companions cannot exceed 6%.
+  return Math.min(6,ids.reduce((n,id,i)=>n+(id?bonus(s,id,{petLowHpGuard:c.hp<.35,petMagicGuard:c.magic,
+   petTelegraphGuard:c.heavy,petBossGuard:c.boss,petLongFightGuard:c.elapsed>=20})*(i===0?1:.5):0),0));
  }
  return Object.freeze({slots,models,blank,used,valid,change,grant,list,bonus,damage,guard});
 })();

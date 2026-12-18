@@ -172,7 +172,8 @@ function compGearView(id){
   const worn=c.worn[id]?.[slot],keys=Object.keys(c.bag).filter(k=>C.models[k].slot===slot).sort((a,b)=>Number(b===worn)-Number(a===worn)||C.models[b].level-C.models[a].level);
   return '<details'+(keys.length&&keys.length<3?' open':'')+'><summary>'+slotName[slot]+' · '+esc(worn?displayCompanionGearName(worn):uiLabel('Свободно'))+'</summary>'+(keys.map(k=>{
    const a=C.models[k],free=c.bag[k]-C.used(c,k),on=worn===k;
-   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(displayCompanionGearName(k))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+a.level+' · '+esc(compEffectText(a))+LosI18n.t('pet.ui.compAvailable',{count:free})+'</small></div>'+btn(on?'Снять':LosI18n.t('pet.ui.equip'),'compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
+   const guard=a.effect.endsWith('Guard')?' · '+(LosI18n.language==='ru'?'Главный питомец: полный эффект; второй: половина. Общий предел 6%.':'Main pet: full effect; second: half. Combined limit: 6%.'):'';
+   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(displayCompanionGearName(k))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+a.level+' · '+esc(compEffectText(a)+guard)+LosI18n.t('pet.ui.compAvailable',{count:free})+'</small></div>'+btn(on?'Снять':LosI18n.t('pet.ui.equip'),'compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
   }).join('')||'<small>'+uiLabel("Добыча с элит, боссов, в подземельях и разломах.")+'</small>')+'</details>';
  }).join('')+'<h3 class="growth-section-title">'+uiLabel("Улучшения")+'</h3>';
 }

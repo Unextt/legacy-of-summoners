@@ -7,16 +7,31 @@ function echoArt(id,type,tier=0){
   return file?pngArt(file,`<span class="echo-art echo-q${tier}" aria-hidden="true">${glyph}</span>`):`<span class="echo-art echo-q${tier}" aria-hidden="true">${glyph}</span>`;
 }
 function echoModel(x){return G.Echo.catalog[x?.model];}
+function echoWingAction(model){
+ const w=G.Echo.wingTechnique(s,model.id);if(!w)return '';
+ const n=infoNum(w.value),ru=LosI18n.language==='ru',cd=infoNum(w.cooldown);
+ const text={
+  brace:ru?'Навык, усиливший ваш щит во время подготовки тяжёлого удара, добавляет щит ещё на '+n+'% макс. HP.':'A skill that strengthens your shield while a heavy attack is charging adds another '+n+'% max HP to the shield.',
+  rush:ru?'Попадание навыком Воина или его специализации приближает следующую обычную атаку на '+n+' с.':'Landing a Warrior or Warrior specialization skill brings your next basic attack up by '+n+' sec.',
+  storm:ru?'Прерывание тяжёлой атаки возвращает '+n+'% макс. MP.':'Interrupting a heavy attack refunds '+n+'% max MP.',
+  dawn:ru?'Уклонение от обычного удара даёт щит на '+n+'% макс. HP на 3 с, если текущий щит слабее.':'Dodging a basic attack grants a '+n+'% max HP shield for 3 sec if your current shield is weaker.',
+  hunt:ru?'Критический удар героя по горящей или кровоточащей цели добавляет '+n+'% нанесённого урона. Добавка не запускает новые эффекты.':'A hero critical hit on a burning or bleeding target adds '+n+'% of the damage dealt. The bonus cannot trigger other effects.',
+  mend:ru?'Собственный исцеляющий навык при HP ниже половины восстанавливает дополнительно до '+n+'% макс. HP.':'Using your own healing skill below half health restores up to another '+n+'% max HP.',
+  hex:ru?'Ваш навык, наложивший или обновивший ослабление, задерживает следующий обычный удар врага на '+n+' с. Тяжёлые атаки не задерживаются.':'A skill that applies or refreshes Weakness delays the enemy’s next basic attack by '+n+' sec. It does not delay heavy attacks.',
+  bond:ru?'Когда навык начинает или продлевает усиление связи, следующий обычный удар главного питомца приближается на '+n+' с.':'When a skill starts or extends Bond, your main pet’s next basic attack comes up '+n+' sec sooner.'
+ };
+ return '<small>'+esc(text[w.kind]+' '+(ru?'Раз в '+cd+' с.':'Once every '+cd+' sec.'))+'</small>';
+}
 function echoWingStats(model){
   const stats=G.Echo.wingBonuses(s,model.id);
   if(!Object.keys(stats).length)return `<small>${LosI18n.t('ui.fragment.24')}${model.level}${LosI18n.t('ui.fragment.25')}</small>`;
-  return `<small>${esc(model.role[LosI18n.language==='ru'?0:1])}</small><div class="echo-pairs">${Object.entries(stats).map(([k,n])=>infoRow(uiLabel(echoStats[k]),['evasion','accuracy','crit'].includes(k)?percentExample(n,k==='accuracy'?85:k==='evasion'?0:10):`+${infoNum(n)}${echoUnit(k)}`)).join('')}</div>`;
+  return `<small>${esc(model.role[LosI18n.language==='ru'?0:1])}</small>${echoWingAction(model)}<div class="echo-pairs">${Object.entries(stats).map(([k,n])=>infoRow(uiLabel(echoStats[k]),['evasion','accuracy','crit'].includes(k)?percentExample(n,k==='accuracy'?85:k==='evasion'?0:10):`+${infoNum(n)}${echoUnit(k)}`)).join('')}</div>`;
 }
 const echoConditionKeys=Object.freeze({"в первые 12 с боя":"echo.ui.condition.0","против босса или редкого противника":"echo.ui.condition.1","с призванным питомцем":"echo.ui.condition.2","при мане героя от 50%":"echo.ui.condition.3","при здоровье героя от 70%":"echo.ui.condition.4","при здоровье героя до 25%":"echo.ui.condition.5","при здоровье героя до 15%":"echo.ui.condition.6","при здоровье героя до 60%":"echo.ui.condition.7"});
 const echoRarity=tier=>displayName('rarity',tier);
 function echoEffectLine(id){
   const a=G.Echo.effects[id];
-  return `<div class="echo-effect">${echoArt('relic-'+a.group,'talent')}<div><b>${esc(LosI18n.t('echo.ui.effect.'+id+'.name'))} · ${a.value}%</b><small>${esc(LosI18n.t('echo.ui.effect.'+a.group+'.desc',{minutes:infoNum(a.cooldown/60)}))}${a.group==='critical'?LosI18n.t('echo.ui.critInterval',{seconds:a.cooldown}):''}${a.conditionText?' · '+esc(LosI18n.t(echoConditionKeys[a.conditionText])):''}.</small></div></div>`;
+  return `<div class="echo-effect">${echoArt('relic-'+a.group,'talent')}<div><b>${esc(LosI18n.t('echo.ui.effect.'+id+'.name'))} · ${a.value}%</b><small>${esc((a.group==='tempo'?(LosI18n.language==='ru'?'Сокращает восстановление навыка профессии или специализации раз в 12 с.':'Shortens a profession or specialization skill’s cooldown once every 12 sec.'):LosI18n.t('echo.ui.effect.'+a.group+'.desc',{minutes:infoNum(a.cooldown/60)})))}${a.group==='critical'?LosI18n.t('echo.ui.critInterval',{seconds:a.cooldown}):''}${a.conditionText?' · '+esc(LosI18n.t(echoConditionKeys[a.conditionText])):''}.</small></div></div>`;
 }
 function echoDescription(item){
   const m=echoModel(item);

@@ -39,26 +39,31 @@ function racialDirect(s,raw,magic,rng){const f=s.fight,z=raceState(f),e=enemies.
 function racialHeal(s,n){if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Math.ceil(Rifts.heal(s,growthOwnHeal(s,n))));}
 function racialShield(s,n){const f=s.fight,n2=Math.ceil(n);if(n2>f.shield){f.shield=n2;f.effects.ward=6;}}
 function racialMark(z,p){z.mark=3;z.markPct=Math.max(z.markPct,p*secondary());}
-// Three early race-specific techniques on the original rank track. Old saves
-// keep all ranks and receive the milestone already earned.
-const raceMilestones={shadow:[3,5,7],dawn:[6,9,12],wild:[6,9,12]};
-function racialMilestone(race,rank){const tier=rank>=5?2:rank>=3?1:rank>=1?0:-1;return tier<0?0:raceMilestones[race]?.[tier]||0;}
-function racialResolve(s,k,rng){const f=s.fight,z=raceState(f),r=s.skill[k]+cardRank(s,k)*.25,A=attack(s),H=maxHp(s),boss=enemies.find(e=>e.id===f.id).boss,kind=s.race,tactic=growthEligible(s,growthCatalog['race_'+kind+'_0'])?racialMilestone(kind,s.growthMastery?.['race_'+kind+'_0']||0):0;let dmg=0;
+// Conditional techniques on the original four rank tracks. Levels, costs,
+// additive stats and saved ranks are unchanged; ranks 1/3/5 unlock each step.
+const raceMilestones={
+ shadow:[[3,5,7],[1,1.5,2],[6,9,12],[4,6,8]],
+ dawn:[[6,9,12],[4,7,10],[4,6,8],[4,6,8]],
+ wild:[[6,9,12],[3,4,5],[1,1.5,2],[1,2,3]]
+};
+function racialMilestone(race,rank,index=0){const tier=rank>=5?2:rank>=3?1:rank>=1?0:-1;return tier<0?0:raceMilestones[race]?.[index]?.[tier]||0;}
+function racialGrowthEffect(s,index){const key='race_'+s.race+'_'+index;return growthEligible(s,growthCatalog[key])?racialMilestone(s.race,s.growthMastery?.[key]||0,index):0;}
+function racialResolve(s,k,rng){const f=s.fight,z=raceState(f),r=s.skill[k]+cardRank(s,k)*.25,A=attack(s),H=maxHp(s),boss=enemies.find(e=>e.id===f.id).boss,kind=s.race,tactic=racialGrowthEffect(s,0),rank25=racialGrowthEffect(s,1),rank50=racialGrowthEffect(s,2),rank80=racialGrowthEffect(s,3);let dmg=0;
  switch(k){
- case 'bolt':dmg=racialDirect(s,A*(kind==='shadow'?1.5+.5*r:1.45+.45*r),kind!=='wild',rng);if(kind==='dawn')racialMark(z,.08);break;
+ case 'bolt':dmg=racialDirect(s,A*(kind==='shadow'?1.5+.5*r:1.45+.45*r),kind!=='wild',rng);if(kind==='dawn')racialMark(z,.08+(f.shield>0?rank80/100:0));break;
  case 'drain':
- if(kind==='shadow'){const before=f.hp;dmg=racialDirect(s,A*(1+.3*r),true,rng);racialHeal(s,Math.min((before-f.hp)*.65,s.lv>=50?Math.ceil(H*.28):Infinity));if(tactic&&before>f.hp&&f.effects.weak>0)s.mp=Math.min(maxMp(s),s.mp+tactic);}
- else if(kind==='dawn'){dmg=racialDirect(s,A*(.55+.18*r),true,rng);racialHeal(s,H*Math.min(.22,(.09+.018*r)*(RACE_CANDIDATE==='C'?1.1:1)));}
- else {dmg=racialDirect(s,A*(1.15+.30*r),false,rng);racialHeal(s,H*(.10+.012*r));z.hot=3;z.hotNext=1;}
+ if(kind==='shadow'){const before=f.hp;dmg=racialDirect(s,A*(1+.3*r),true,rng);racialHeal(s,Math.min((before-f.hp)*(.65+(s.hp<=H*.4?rank50/100:0)),s.lv>=50?Math.ceil(H*.28):Infinity));if(tactic&&before>f.hp&&f.effects.weak>0)s.mp=Math.min(maxMp(s),s.mp+tactic);}
+ else if(kind==='dawn'){dmg=racialDirect(s,A*(.55+.18*r),true,rng);racialHeal(s,H*Math.min(.22,(.09+.018*r)*(RACE_CANDIDATE==='C'?1.1:1)));if(rank25&&dmg>0&&z.mark>0)s.mp=Math.min(maxMp(s),s.mp+rank25);}
+ else {dmg=racialDirect(s,A*(1.15+.30*r),false,rng);racialHeal(s,H*(.10+.012*r+(z.poison>0?rank25/100:0)));z.hot=3;z.hotNext=1;}
  break;
  case 'curse':
- if(kind==='wild'){z.poison=8;z.poisonNext=1;z.poisonDmg=Math.max(1,Math.ceil(A*(.16+.045*r)*(RACE_CANDIDATE==='C'?1.1:1)*4/8));}
- else {f.effects.weak=6+r*.5;z.weakPct=kind==='shadow'?.28:.26;if(kind==='shadow')z.expose=.05*secondary();}break;
+ if(kind==='wild'){z.poison=8+(z.haste>0?rank80:0);z.poisonNext=1;z.poisonDmg=Math.max(1,Math.ceil(A*(.16+.045*r)*(RACE_CANDIDATE==='C'?1.1:1)*4/8));}
+ else {f.effects.weak=6+r*.5+(kind==='shadow'&&s.mp<=maxMp(s)*.5?rank25:0);z.weakPct=kind==='shadow'?.28:.26;if(kind==='shadow')z.expose=(.05+(f.hp>(f.maxHp||enemies.find(e=>e.id===f.id).hp)*.65?rank80/100:0))*secondary();}break;
  case 'ward':
- racialShield(s,H*((kind==='shadow'?.16+.04*r:kind==='dawn'?(.20+.04*r)*(RACE_CANDIDATE==='C'?1.1:1):.16+.04*r)+(kind==='dawn'&&s.hp<=H*.4?tactic/100:0)));if(kind==='wild')z.haste=5;break;
+ racialShield(s,H*((kind==='shadow'?.16+.04*r:kind==='dawn'?(.20+.04*r)*(RACE_CANDIDATE==='C'?1.1:1):.16+.04*r)+(kind==='dawn'&&s.hp<=H*.4?tactic/100:0)));if(kind==='wild')z.haste=5+(z.poison>0?rank50:0);break;
  case 'stun':
  f.effects.stun=Math.max(f.effects.stun,boss?1:(kind==='shadow'?1.5:kind==='dawn'?1.25:1)+r*.25);
- if(f.telegraph>0){if(kind==='wild'&&tactic&&z.poison>0){racialHeal(s,H*tactic*z.poison/800);z.poison=0;z.poisonNext=0;}f.telegraph=0;f.bossNext=7;markBattleCue(s,'interrupt','Тяжёлая атака прервана');note(s,'Тяжёлая атака прервана!');}
+ if(f.telegraph>0){if(kind==='dawn'&&rank50)racialShield(s,H*rank50/100);if(kind==='wild'&&tactic&&z.poison>0){racialHeal(s,H*tactic*Math.min(8,z.poison)/800);z.poison=0;z.poisonNext=0;}f.telegraph=0;f.bossNext=7;markBattleCue(s,'interrupt','Тяжёлая атака прервана');note(s,'Тяжёлая атака прервана!');}
  if(kind==='dawn')racialMark(z,.10);if(kind==='wild'&&!boss)z.slow=f.effects.stun+3;break;
  }
  note(s,racialSkill(s,k).name+(dmg?' : '+dmg+' урона':''));
@@ -94,7 +99,7 @@ for(const [id,rows] of Object.entries(pathGrowth))growthAdd('path',id,rows,[25,5
 for(const [id,row] of Object.entries(specGrowth))growthAdd('spec',id,[row],[90],[200,400,800]);
 function growthEligible(s,d){return !!d&&s[d.group]===d.id&&s.lv>=d.lv;}
 function growthValid(s,raw){return !!raw&&typeof raw==='object'&&!Array.isArray(raw)&&Object.entries(raw).every(([k,n])=>Object.hasOwn(growthCatalog,k)&&growthEligible(s,growthCatalog[k])&&Number.isInteger(n)&&n>=1&&n<=growthCatalog[k].cost.length);}
-function growthQuote(s,k){const d=growthCatalog[k];if(!d)return null;const rank=s.growthMastery?.[k]||0,cost=d.cost[rank]??null;const racial=k==='race_'+d.id+'_0',nextRank=racial?[1,3,5].find(n=>n>rank):null;return {rank,cost,eligible:growthEligible(s,d),ready:d.ready,tactic:racial?racialMilestone(d.id,rank):0,nextRank,nextTactic:nextRank?racialMilestone(d.id,nextRank):0,can:d.ready&&growthEligible(s,d)&&!s.fight&&!s.run&&cost!==null&&Number.isSafeInteger(s.jp)&&s.jp>=cost};}
+function growthQuote(s,k){const d=growthCatalog[k];if(!d)return null;const rank=s.growthMastery?.[k]||0,cost=d.cost[rank]??null;const racial=d.group==='race',index=racial?Number(k.at(-1)):0,nextRank=racial?[1,3,5].find(n=>n>rank):null;return {rank,cost,eligible:growthEligible(s,d),ready:d.ready,tactic:racial?racialMilestone(d.id,rank,index):0,nextRank,nextTactic:nextRank?racialMilestone(d.id,nextRank,index):0,can:d.ready&&growthEligible(s,d)&&!s.fight&&!s.run&&cost!==null&&Number.isSafeInteger(s.jp)&&s.jp>=cost};}
 function growthTrain(s,k){const q=growthQuote(s,k);if(!q?.can)return false;s.growthMastery={...s.growthMastery,[k]:q.rank+1};s.jp-=q.cost;return true;}
 function growthEffects(s){const out={attackSpeed:0,castSpeed:0,hpRegen:0,mpRegen:0,linkedRegen:0,lifesteal:0,ordinaryGuard:0,healPower:0,petPower:0,magicPen:0,directPower:0};for(const [k,n] of Object.entries(s.growthMastery||{})){const d=growthCatalog[k];if(d?.ready&&growthEligible(s,d))out[d.stat]+=d.per*n;}return out;}
 const growthCaps={A:{attack:[75,125],cast:[40,60],hp:.5,mp:.6,baseHp:.08,baseMp:.12},B:{attack:[175,300],cast:[75,100],hp:1,mp:1,baseHp:.15,baseMp:.20},C:{attack:[175,300],cast:[100,150],hp:1.5,mp:1.5,baseHp:.25,baseMp:.30}};
@@ -111,7 +116,10 @@ function growthHeroDamage(s,raw,magic,rng){const e=growthEffects(s),f=s.fight,ar
  return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+Math.min(8,e.directPower)/100)+(magic?armor*Math.min(10,e.magicPen)/100:0),magic,rng);}
 function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s),itemLife=Loot32.stat(s,'leech'),fateLife=FateCombat.leech(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife))return;
  const t=Math.floor(f.elapsed+1e-8);if(f.growthLifeSecond!==t){f.growthLifeSecond=t;f.growthLifeUsed=0;}
- const heal=Math.max(0,Math.min(actual*Math.min(fateLife?10:6,e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife)/100,H*(fateLife?.004:.003)-(f.growthLifeUsed||0),H-s.hp));
+ // Artifact leech raises the tiny per-second budget as well as the nominal
+ // percent. The artifact source remains capped; even Fate cannot exceed 0.6% HP/s.
+ const budget=H*((fateLife?.004:.003)+.002*itemLife/Loot32.stats.leech.cap);
+ const heal=Math.max(0,Math.min(actual*Math.min(fateLife?10:6,e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife)/100,budget-(f.growthLifeUsed||0),H-s.hp));
  s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;
 }
 function growthOwnHeal(s,n){return n*(1+(Math.min(10,growthEffects(s).healPower+Loot32.stat(s,'heal'))+Talent.effect(s,'heal'))/100);}
@@ -207,6 +215,11 @@ const Legend=(()=>{
  case 'soulbinder':if((own||id)&&s.pets[s.activePet]){const source=own?'hero':'pet';if(z.last&&z.last!==source&&charge(s,z)){mana(s,Echo.secondaryPet(s) ? .04 : .02);spend(s,z);}z.last=source;}break;
  }}
  function guard(s,damage,ordinary,blocked){const z=state(s),f=s.fight;if(!z||!ordinary||s.hp<=0)return;
+  const mend=Talent.effect(s,'shieldMend');
+  if(mend&&blocked>0&&s.hp<maxHp(s)&&f.elapsed>=(f.classMendReady||0)){
+   const H=maxHp(s),n=Math.min(H*.03,blocked*mend/100);
+   const before=s.hp;s.hp=Math.min(H,s.hp+Rifts.heal(s,n));f.classMendReady=f.elapsed+7;if(s.hp>before)vfxEvent(s,f,'heal',{source:'hero',target:'hero',amount:s.hp-before});
+  }
   const interval=Talent.effect(s,'guardCharge');
   if(blocked>0&&interval&&f.elapsed>=(f.classGuardReady||0)&&f.elapsed>=z.ready&&z.n<catalog[s.spec].max){
    charge(s,z);f.classGuardReady=f.elapsed+interval;
@@ -217,8 +230,32 @@ const Legend=(()=>{
  case 'templar':if(blocked>0&&charge(s,z)){shield(s,.05);spend(s,z);}break;
  case 'wardenpet':if(s.pets[s.activePet]&&(damage>0||blocked>0)&&charge(s,z)){f.packWard=Math.max(f.packWard||0,Math.ceil(maxHp(s)*.05*(1+Talent.effect(s,'proc')/100)));f.packWardLeft=Math.max(f.packWardLeft||0,4);spend(s,z);}break;
  }}
- function skill(s,k){const z=state(s),f=s.fight;if(!z||!skills[k])return;
-  const signature=k===identitySpecs[s.spec],bank=Talent.capstone(s,'proc'),guard=Talent.capstone(s,'barrier');
+ function skill(s,k,priorTelegraph=0,preMana=s.mp+skillMp(s,k)){const z=state(s),f=s.fight;if(!z||!skills[k])return;
+  const mastery=skills[k],signature=k===identitySpecs[s.spec];
+  const economy=Talent.effect(s,'economyChain');
+  if(economy&&mastery.path===s.path)f.classEconomyUntil=f.elapsed+5;
+  if(economy&&signature&&f.classEconomyUntil>f.elapsed){
+   f.classEconomyUntil=0;
+   const M=maxMp(s);
+   if(preMana<M*.5&&f.elapsed>=(f.classEconomyReady||0)){
+    s.mp=Math.min(M,s.mp+Math.floor(skillMp(s,k)*economy/100));f.classEconomyReady=f.elapsed+10;
+   }
+  }
+  const cadence=Talent.effect(s,'recoveryChain');
+  if(cadence&&signature)f.classRecoveryUntil=f.elapsed+5;
+  if(cadence&&['drain','curse','ward','stun'].includes(k)&&f.classRecoveryUntil>f.elapsed){
+   f.classRecoveryUntil=0;
+   if(z.ready>f.elapsed&&f.elapsed>=(f.classRecoveryReady||0)){
+    z.ready=Math.max(f.elapsed,z.ready-cadence);f.classRecoveryReady=f.elapsed+8;
+   }
+  }
+  const weave=Talent.effect(s,'weave');if(signature&&weave)f.classWeaveUntil=f.elapsed+4;
+  const interruption=Talent.effect(s,'interruptGuard'),wasInterrupted=priorTelegraph>0&&f.telegraph===0;
+  if(wasInterrupted&&(Talent.effect(s,'counterRider')||Talent.effect(s,'emberCounter')))f.classTacticUntil=f.elapsed+5;
+  if(interruption&&wasInterrupted&&f.elapsed>=(f.classInterruptReady||0)){
+   f.classInterruptUntil=f.elapsed+4;f.classInterruptReady=f.elapsed+10;f.classInterruptPower=Math.ceil(maxHp(s)*interruption/100);
+  }
+  const bank=Talent.capstone(s,'proc'),guard=Talent.capstone(s,'barrier');
   if(signature&&bank&&z.ready>f.elapsed&&z.n===0&&f.elapsed>=(f.classBankReady||0)){z.n=1;f.classBankReady=f.elapsed+bank;}
   if(s.spec==='oracle'&&charge(s,z)){mana(s,.03);spend(s,z);}
   if(guard&&(signature||k==='ward')&&f.telegraph>0&&f.elapsed>=(f.classWardReady||0)){
@@ -226,22 +263,28 @@ const Legend=(()=>{
   }
   const cut=Talent.effect(s,'castTempo');if(cut>0&&z.ready>f.elapsed&&f.elapsed>=(f.classTempoReady||0)){z.ready=Math.max(f.elapsed,z.ready-cut);f.classTempoReady=f.elapsed+2;}
  }
- function deflect(s,damage,heavy){
-  const f=s.fight;if(!heavy||!(f.classHeavyWardUntil>f.elapsed))return 0;
+ function weave(s){const f=s.fight;if(!(f.classWeaveUntil>f.elapsed))return 1;f.classWeaveUntil=0;return 1+Talent.effect(s,'weave')/100;}
+ function deflect(s,damage,heavy,ordinary){
+  const f=s.fight;
+  if(ordinary&&f.classInterruptUntil>f.elapsed&&damage>0){
+   f.classInterruptUntil=0;
+   return Math.max(0,Math.min(damage,Number.isFinite(f.classInterruptPower)?f.classInterruptPower:0,Math.ceil(maxHp(s)*.12)));
+  }
+  if(!heavy||!(f.classHeavyWardUntil>f.elapsed))return 0;
   f.classHeavyWardUntil=0;
   return Math.max(0,Math.min(damage,Number.isFinite(f.classHeavyWardPower)?f.classHeavyWardPower:0,Math.ceil(maxHp(s)*.16)));
  }
  function riposte(s,p){const z=state(s),f=s.fight;if(!z||z.n<2||f.elapsed<z.ready)return;spend(s,z);f.guardRipostePower=p;f.guardRiposteUntil=f.elapsed+5;}
- return {catalog,info,raw,hit,guard,skill,burn,burnPower,burnRamp,detonate,deflect,riposte};
+ return {catalog,info,raw,hit,guard,skill,burn,burnPower,burnRamp,detonate,deflect,riposte,weave};
 })();
 
 const identitySpecs={chaos:'calamity',oracle:'renewal',guardian:'bastion',ravager:'frenzy',beast:'huntcall',spirit:'spiritward',pyro:'sig_pyro',frostseer:'sig_frostseer',bloodsage:'sig_bloodsage',assassin:'sig_assassin',templar:'sig_templar',ranger:'sig_ranger',dragonmaster:'sig_dragonmaster',wardenpet:'sig_wardenpet',soulbinder:'sig_soulbinder'};
 function identityBefore(s,k){const f=s.fight;if(k!==identitySpecs[s.spec])return;
  f.identitySkill=k;f.identityBeforeHP=s.hp;f.identityBeforeEnemy=f.hp;f.identityBeforeShield=f.shield;f.identityBeforeBond=f.effects.bond>0;
- f.identityBeforeCharges=Legend.info(s)?.n||0;
+ f.identityBeforeCharges=Legend.info(s)?.n||0;f.identityBeforeTactic=f.classTacticUntil>f.elapsed;f.classTacticUntil=0;
  if(k==='sig_ranger')f.rangerBeforeBleed=f.effects.bleed>0?[f.effects.bleed,f.bleedNext]:null;
  if(k==='sig_pyro')f.identityBeforeBurn=f.identityBurn>0;}
-function signatureBonus(s){const prep=s.fight.identityBeforeCharges>=2?Talent.capstone(s,'chargedPower')/100:0;return Talent.effect(s,'signature')/100*(1+prep);}
+function signatureBonus(s){const f=s.fight,prep=(f.identityBeforeCharges>=2?Talent.capstone(s,'chargedPower'):0)+(f.identityBeforeTactic?Talent.effect(s,'counterRider'):0);return Talent.effect(s,'signature')/100*(1+prep/100);}
 function identityRaw(s,raw,magic){const f=s.fight;if(!f?.identitySkill)return raw;
  const k=f.identitySkill;const trait=signatureBonus(s);
  if(k==='calamity'&&magic)return raw+enemyRules[f.id][2]*.08+(f.identityBeforeCharges>=2?attack(s)*trait:0);
@@ -260,7 +303,7 @@ function identityAfter(s,f,k){if(f.identitySkill!==k)return;delete f.identitySki
  case 'spiritward':if(s.activePet){if(s.hp>f.identityBeforeHP)s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,(s.hp-f.identityBeforeHP)*.06)));if(p&&f.identityBeforeHP<H*.60)f.shield=Math.max(f.shield,Math.ceil(H*p));}break;
  case 'sig_pyro':if(f.hp<f.identityBeforeEnemy){
   const wasActive=f.identityBurn>0;
-  Legend.burn(s,.4,3);
+  Legend.burn(s,.4,3,1+(f.identityBeforeTactic?Talent.effect(s,'emberCounter')/100:0));
   const mana=Talent.effect(s,'meteorEmber');
   if(wasBurning&&wasActive&&mana>0){if(f.identityBurn<5)f.identityBurn++;s.mp=Math.min(M,s.mp+mana);}
  }break;

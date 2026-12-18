@@ -365,10 +365,10 @@ const Rifts = (() => {
       if(exclusiveGear||models.length&&rng()<Math.min(.89,.25*lootFactor)){
         const legacy=exclusiveGear?'rift_watch_belt':lootPoolPick(models,rng());
         const model=fate&&!exclusiveGear?fate.id:legacy;
-        const id=grantGear(s,model,rng,true,{...e,lv,boss:false,kind:'rift',luck});
-        loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;
+        const before=s.gold,id=grantGear(s,model,rng,true,{...e,lv,boss:false,kind:'rift',luck});
+        loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':s.gold>before?'sold':'full';loot.gearRarity=dropQuality.get(s)??0;
       }
-      if(fate&&!loot.gear){const model=fate.id,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,sequence,'affix'),true,{...e,lv,boss:false,kind:'rift',luck});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
+      if(fate&&!loot.gear){const model=fate.id,before=s.gold,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,sequence,'affix'),true,{...e,lv,boss:false,kind:'rift',luck});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':s.gold>before?'sold':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
     return loot;
   }
   function finish(s,e){
@@ -447,16 +447,17 @@ const Rifts = (() => {
     if(!s.fight&&s.rifts.auto)advance(s);
     if(s.fight)s.run.elapsed+=dt;
   }
+  // The between-stone phase counts as an ongoing queued expedition, but
+  // inspection must never consume the next stone until a tick is paid for.
+  const nextQueued=s=>s.rifts.auto&&s.rifts.last?.status==='Победа'?queued(s)[0]:null;
+  const offlineReady=s=>s.rifts.offline&&s.rifts.auto&&(active(s)||!!nextQueued(s));
   function follow(s){
-    if(s.rifts.auto&&s.rifts.last?.status==='Победа'){
-      const next=queued(s)[0];
-      if(next)return enter(s,next.id);
-    }
-    return false;
+    const next=nextQueued(s);
+    return next?enter(s,next.id):false;
   }
   function offline(s,seconds){
     const state=s.rifts;
-    if(!active(s)||!state.auto||!state.offline)return 0;
+    if(!offlineReady(s))return 0;
     const budget=Math.floor(Math.min(seconds,state.offlineLeft));
     let used=0;
     offlineRewardStates.add(s);
@@ -514,6 +515,6 @@ const Rifts = (() => {
   }
   return {unlock,capacity,levels,themes,mods,bonus,recommended,unlockedTier,modifiers,blank,active,stone,offer,move,sell,salePrice,
     quote,forge,rooms,current,typeName,phaseNames,entryReason,enter,toggleQueue,begin,choose,advance,rules,random,heal,hit,pressure,
-    shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offline,restore,resume};
+    shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offlineReady,offline,restore,resume};
 })();
 export { Rifts };

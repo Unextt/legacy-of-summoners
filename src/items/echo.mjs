@@ -1,5 +1,6 @@
 import { FateCombat } from '../combat/fate.mjs';
 import { pets, enemies } from '../data/catalog.mjs';
+import { skills } from '../data/skills.mjs';
 import { petMeta } from '../data/companions.mjs';
 import { petRole, petSpecies, petAttack } from '../pets/companions.mjs';
 import { petPower } from '../data/regions.mjs';
@@ -32,7 +33,7 @@ const Echo = (() => {
     ['leech','Корни жизни','Возвращает долю нанесённого героем урона здоровьем раз в 3 с', 'heal', 'all', [4,6,8,10]],
     ['critHeal','Кровавый отблеск','Возвращает долю критического урона здоровьем раз в 3 с', 'heal', 'crit', [6,8,10,12]],
     ['mana','Капля источника','Восстанавливает долю максимальной маны при попадании героя раз в 5 с', 'mana', 'all', [1,2,3,4]],
-    ['tempo','Мерный ритм','Сокращает восстановление применённого навыка раз в 12 с', 'cool', 'all', [5,8,11,14]],
+    ['tempo','Мерный ритм','Сокращает восстановление навыка профессии или специализации раз в 12 с', 'cool', 'all', [14,19,24,30]],
     ['echo','Эхо удара','Добавляет долю нанесённого героем урона раз в 4 с', 'hit', 'all', [4,6,8,10]],
     ['pack','Связь со стаей','Урон питомца до защиты цели', 'pet', 'all', [2,3,4,5]],
     ['duet','Двойной след','Урон питомца до защиты цели при двух призванных питомцах', 'pet', 'pair', [2,3,4,5]],
@@ -287,6 +288,52 @@ const Echo = (() => {
   function wingBonuses(s,model=wing(s)?.model){const m=catalog[model];if(!m||m.slot!=='wing'||s.lv<m.level)return {};const scale=(.32+.136*m.tier)*Math.min(1,.58+s.lv/355);return Object.fromEntries(Object.entries(m.stats).map(([k,n])=>[k,['atk','def','hp'].includes(k)?Math.floor(n*scale):Math.round(n*scale*10)/10]));}
   const buffCache=new WeakMap();
   function cachedStat(s,k){const item=wing(s);if(!item)return 0;let q=buffCache.get(s);if(!q||q.model!==item.model||q.lv!==s.lv){q={model:item.model,lv:s.lv,stats:wingBonuses(s,item.model)};buffCache.set(s,q);}return q.stats[k]||0;}
+  const wingActionRows=[
+    ['brace',4,1],['rush',.5,.1],['storm',4,1],['dawn',3,1],
+    ['hunt',16,3],['mend',3,.8],['hex',.5,.15],['bond',.65,.13]
+  ];
+  function wingTechnique(s,model=wing(s)?.model){
+    const m=catalog[model];if(!m||m.slot!=='wing'||s.lv<m.level)return null;
+    const [kind,base,step]=wingActionRows[Number(model.slice(-1))];
+    return {kind,value:Math.round((base+step*m.tier)*100)/100,cooldown:18};
+  }
+  // One equipped wing and a fight-scoped timer. No extra rolls or chained hit.
+  function wingAct(s,event,p={}){
+    const f=s.fight,w=wingTechnique(s);if(!w||!f||s.hp<=0||f.hp<=0||f.elapsed<(f.wingReady||0))return 0;
+    const n=w.value,a=skills[p.skillId];let extra=0;
+    switch(w.kind){
+      case 'brace':
+        if(event!=='action'||p.source!=='hero'||!(p.telegraph>0)||!(f.telegraph>0)||!(f.shield>p.shield))return 0;
+        f.shield+=Math.ceil(maxHp(s)*n/100);break;
+      case 'rush':
+        if(event!=='action'||p.source!=='hero'||!(a?.path==='warrior'||s.path==='warrior'&&a?.spec)||!p.hit||!(f.heroNext>.25))return 0;
+        f.heroNext=Math.max(.25,f.heroNext-n);break;
+      case 'storm':
+        if(event!=='action'||p.source!=='hero'||!(p.telegraph>0)||f.telegraph>0||s.mp>=maxMp(s))return 0;
+        s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*n/100));break;
+      case 'dawn':{
+        if(event!=='dodge')return 0;const ward=Math.ceil(maxHp(s)*n/100);
+        if(ward<=f.shield)return 0;
+        f.shield=ward;f.effects.ward=Math.max(f.effects.ward||0,3);break;
+      }
+      case 'hunt':
+        if(event!=='heroHit'||!p.crit||!p.damage||!(f.identityBurn>0||f.effects.bleed>0))return 0;
+        extra=Math.floor(p.damage*n/100);if(!extra)return 0;break;
+      case 'mend':
+        if(event!=='action'||p.source!=='hero'||!a||!(p.hp<maxHp(s)*.5)||!(s.hp>p.hp+p.leech)||s.hp>=maxHp(s))return 0;
+        s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.ceil(maxHp(s)*n/100)));break;
+      case 'hex':
+        if(event!=='action'||p.source!=='hero'||!a||!(f.effects.weak>p.weak))return 0;
+        f.enemyNext+=n;break;
+      case 'bond':
+        if(event!=='action'||!a||!s.pets[s.activePet]||!(f.effects.bond>p.bond)||!(f.petNext>.25))return 0;
+        f.petNext=Math.max(.25,f.petNext-n);break;
+      default:return 0;
+    }
+    f.wingReady=f.elapsed+w.cooldown;
+    return extra||1;
+  }
+
   function matches(s,when,e) {
     const f=s.fight;
     if(when==='rift')return Rifts.active(s);
@@ -315,7 +362,7 @@ const Echo = (() => {
       default:return true;
     }
   }
-  function amount(s,event,data){return equippedEffects(s).reduce((sum,a)=>a.event===event&&matches(s,a.when,data)&&conditions(s,a,data)?sum+a.value:sum,0);}
+  function amount(s,event,data,test=()=>true){return equippedEffects(s).reduce((sum,a)=>a.event===event&&test(a)&&matches(s,a.when,data)&&conditions(s,a,data)?sum+a.value:sum,0);}
   function proc(f,key,cooldown){const timers=f.echoTimers??={};if((timers[key]||0)>f.elapsed)return false;timers[key]=f.elapsed+cooldown;return true;}
   const talentValue=(s,id,k)=>s.echo?.quality[id]?.talents.map(n=>talents[n]).find(t=>t.group===k)?.value||0;
   function lootBias(s,e,f){return 1+Math.min(12,amount(s,'loot',{enemy:e,fight:f})+talentValue(s,s.activePet,'find')+talentValue(s,secondaryPet(s),'find'))/100;}
@@ -327,13 +374,13 @@ const Echo = (() => {
   function hit(s,f,n,crit,id){
     if(n<=0)return 0;
     const payload={crit},hero=!id;
-    let extra=0, healPct=0;
+    let extra=0, healPct=0, relicHeal=0;
     if(hero){
       const procs=equippedEffects(s).filter(a=>a.event==='hit'&&matches(s,a.when,payload)&&conditions(s,a,payload));
       for(const a of procs)if(proc(f,a.group,a.cooldown))extra+=a.value;
       healPct=cachedStat(s,'leech');
       const value=amount(s,'heal',payload);
-      if(value&&proc(f,'leech',3))healPct+=value;
+      if(value&&proc(f,'leech',3))relicHeal=value;
       const mana=amount(s,'mana',payload);
       if(mana&&s.mp<maxMp(s)&&proc(f,'mana',5))s.mp=Math.min(maxMp(s),s.mp+maxMp(s)*Math.min(mana,5)/100);
     }else{
@@ -342,8 +389,9 @@ const Echo = (() => {
       const heal=talentValue(s,id,'heal');if(heal&&proc(f,id+'heal',5))healPct=heal;
       const slow=talentValue(s,id,'weaken');if(slow&&proc(f,id+'slow',8))f.enemyNext+=slow;
     }
-    if(healPct&&s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min(n*healPct/100,maxHp(s)*.012)));
-    return Math.floor(n*Math.min(extra,12)/100);
+    if((healPct||relicHeal)&&s.hp>0){const H=maxHp(s),recovered=Math.min(n*healPct/100,H*.012)+Math.min(n*relicHeal/100,H*.04);s.hp=Math.min(H,s.hp+Rifts.heal(s,Math.min(H*.04,recovered)));}
+    const wingExtra=hero?wingAct(s,'heroHit',{crit,damage:n}):0;
+    return Math.floor(n*Math.min(extra,12)/100)+wingExtra;
   }
   function guard(s,dmg,magic,ordinary){
     const extra=ordinary?talentValue(s,s.activePet,'ward')+talentValue(s,secondaryPet(s),'ward'):0;
@@ -356,7 +404,7 @@ const Echo = (() => {
     const n=effect.value;s.echo.fatalAt=s.echo.time+effect.cooldown;note(s,'Вторая жизнь: реликвия спасла от смертельного удара');
     return Math.max(0,s.hp-Math.min(s.hp,Math.max(1,Math.floor(maxHp(s)*n/100))));
   }
-  function cooldown(s,k){const n=amount(s,'cool',{}),f=s.fight;if(n&&proc(f,'cool',12))f.cd[k]*=1-Math.min(18,n)/100;}
+  function cooldown(s,k){const a=skills[k],profession=!!(a?.path||a?.spec),n=amount(s,'cool',{},r=>r.group!=='tempo'||profession),f=s.fight;if(n&&proc(f,'cool',12))f.cd[k]*=1-Math.min(30,n)/100;}
   function dropChest(s,k){s.echo.chests[k]++;s.echo.received.chest++;}
   function dropRelic(s,e,source,forcedTier,meetingId=null){const d=s.echo;if(d.reserve)return;const tier=forcedTier??Math.min(unlock.findLastIndex(l=>e.lv>=l),weighted(relicWeights[source],()=>random(s)));if(tier<0)return;if(put(s,createItem(s,'relic',tier,()=>random(s),meetingId),source==='rare'?'meeting':'hunt'))d.received.relic++;}
   function reward(s,e,f,wasRun){
@@ -435,6 +483,6 @@ const Echo = (() => {
       if(s.fight!==f)return;
     }
   }
-  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,stat:cachedStat,raw,hit,guard,fatal,cooldown,lootBias,reward,meeting,applyMeeting,special,support,petTick};
+  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,wingTechnique,wingAct,stat:cachedStat,raw,hit,guard,fatal,cooldown,lootBias,reward,meeting,applyMeeting,special,support,petTick};
 })();
 export { Echo };

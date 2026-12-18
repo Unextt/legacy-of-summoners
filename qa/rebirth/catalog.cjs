@@ -32,7 +32,8 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   const expected=JSON.parse(JSON.stringify(stable.Echo)),wings=Object.entries(G.Echo.catalog).filter(([id])=>/^w[0-5]-[0-7]$/.test(id)).map(([id,v])=>[id,v.stats,v.role]);
   assert.equal(wings.length,48);assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(wings)).digest('hex'),'f48458c5f2a7a0994dbf735a267f5b9a7117b4cd192863c349b7696d66731544','wing budget and bilingual role data');
   for(const [id,stats,role] of wings)Object.assign(expected.catalog[id],{stats,role});
-  assert.equal(JSON.stringify(G.Echo),JSON.stringify(expected),'only approved wing stats and roles changed');
+  for(const [i,value] of [14,19,24,30].entries())Object.assign(expected.effects['tempo'+i],{value,desc:'Сокращает восстановление навыка профессии или специализации раз в 12 с'});
+  assert.equal(JSON.stringify(G.Echo),JSON.stringify(expected),'only approved wing stats, roles and profession tempo relic changed');
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }

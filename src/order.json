@@ -36,6 +36,7 @@
     "economy/market",
     "arena/arena",
     "core/profile",
+    "combat/card-links",
     "combat/battle",
     "save/decode",
     "core/game"

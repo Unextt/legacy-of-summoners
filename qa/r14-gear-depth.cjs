@@ -169,7 +169,9 @@ async function run(){
  };
  for(const spec of ['assassin','guardian']){
   const crit=stage(spec,true), guard=stage(spec,false), a=G.stats(crit), b=G.stats(guard);
-  assert(a.crit>b.crit+.15&&a.critMult>b.critMult+.20&&G.maxHp(guard)>G.maxHp(crit));
+  // Both six-piece fixtures can reach the gear-only HP cap; sustain must still buy real combat defences.
+  assert(a.crit>b.crit+.15&&a.critMult>b.critMult+.20&&G.maxHp(guard)>=G.maxHp(crit));
+  assert(G.combatTraits(guard).evasion>G.combatTraits(crit).evasion&&G.Loot32.stat(guard,'leech')>G.Loot32.stat(crit,'leech'),'defensive roll trade-off');
   for(const k of ['owned','weapon','armor','extraGear','skill','lv','jp'])assert.deepEqual(plain(crit[k]),plain(guard[k]));
   for(const id of crit.owned)assert.deepEqual(crit.items[id].lines?.map(x=>x.roll),guard.items[id].lines?.map(x=>x.roll));
   for(const enemy of ['frostking','glassking']){

@@ -1,18 +1,30 @@
 
 const innateLabels={shadow:['Печать ночи','Раз в 12 с прямой расовый удар по цели с менее чем 35% здоровья наносит на 6% больше урона до уменьшения защитой или сопротивлением.'],dawn:['Несгибаемая воля','При HP до 40%: −8% обычного входящего урона раз в 12 с, с учётом минимального урона.'],wild:['Зов чащи','Раз в 12 с успешная автоатака на 4 с повышает бонус скорости атаки (например, +10% → +13%, до общего лимита).']};
-function racialGrowthText(n){
- const tr=(ru,en)=>LosI18n.language==='ru'?ru:en;
- const drain=displaySkillName(s,'drain'),ward=displaySkillName(s,'ward'),stun=displaySkillName(s,'stun');
- if(s.race==='shadow')return tr(drain+' по ослабленной цели возвращает '+n+' MP, если нанесён урон.',drain+' restores '+n+' MP when it damages a weakened enemy.');
- if(s.race==='dawn')return tr(ward+' при здоровье до 40% включает в щит ещё '+n+'% макс. HP.',ward+' adds '+n+'% max HP to the shield at 40% health or less.');
- return tr(stun+' при прерывании тяжёлой атаки снимает свой яд и лечит: до '+n+'% макс. HP при 8 оставшихся тиках, меньше если яд уже действовал.',stun+' consumes your poison on an interrupted heavy attack to heal for up to '+n+'% max HP at 8 remaining ticks, less after poison has ticked.');
+function racialGrowthText(k,n){
+ const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,amount=infoNum(n);
+ const name=key=>displaySkillName(s,key);
+ switch(k){
+ case 'race_shadow_0':return tr(name('drain')+' по ослабленной цели возвращает '+amount+' MP, если нанесён урон.',name('drain')+' restores '+amount+' MP when it damages a weakened enemy.');
+ case 'race_shadow_1':return tr(name('curse')+' ослабляет врага на '+amount+' с дольше, если после применения осталось не больше 50% маны.',name('curse')+' weakens the enemy for '+amount+' s longer if 50% mana or less remains after casting.');
+ case 'race_shadow_2':return tr(name('drain')+' лечит на дополнительные '+amount+'% нанесённого урона при здоровье до 40%. Общий предел лечения сохраняется.',name('drain')+' heals for an additional '+amount+'% of damage dealt at 40% health or less, up to the normal healing cap.');
+ case 'race_shadow_3':return tr(name('curse')+' по цели с более чем 65% HP: следующий прямой удар получает ещё +'+amount+'% урона к базовым +5%.',name('curse')+' on a target above 65% HP: the next direct hit gains an extra '+amount+'% damage on top of the base +5%.');
+ case 'race_dawn_0':return tr(name('ward')+' при здоровье до 40% включает в щит ещё '+amount+'% макс. HP.',name('ward')+' adds '+amount+'% max HP to the shield at 40% health or less.');
+ case 'race_dawn_1':return tr(name('drain')+' по отмеченной цели возвращает '+amount+' MP, если нанесён урон.',name('drain')+' restores '+amount+' MP when it damages a marked target.');
+ case 'race_dawn_2':return tr(name('stun')+' при прерывании тяжёлой атаки даёт щит на '+amount+'% макс. HP. Более сильный щит сохраняется.',name('stun')+' grants a shield worth '+amount+'% max HP when it interrupts a heavy attack. A stronger shield is kept.');
+ case 'race_dawn_3':return tr(name('bolt')+' под своим щитом сильнее ослабляет следующую обычную атаку цели: ещё '+amount+'% сырого урона в дополнение к базовым 8%.',name('bolt')+' while shielded weakens the next enemy normal attack by an additional '+amount+'% of raw damage on top of the base 8%.');
+ case 'race_wild_0':return tr(name('stun')+' при прерывании тяжёлой атаки снимает свой яд и лечит: до '+amount+'% макс. HP при 8 или более оставшихся тиках, меньше если часть яда уже сработала.',name('stun')+' consumes your poison on an interrupted heavy attack to heal for up to '+amount+'% max HP at 8 or more remaining ticks, less if fewer ticks remain.');
+ case 'race_wild_1':return tr(name('drain')+' по отравленной цели сразу лечит ещё на '+amount+'% макс. HP.',name('drain')+' immediately heals an additional '+amount+'% max HP against a poisoned target.');
+ case 'race_wild_2':return tr(name('ward')+' против отравленной цели ускоряет атаки на '+amount+' с дольше.',name('ward')+' grants attack speed for '+amount+' s longer against a poisoned target.');
+ case 'race_wild_3':return tr(name('curse')+' под ускорением от «'+name('ward')+'» добавляет '+amount+' тика яда сверх базовых восьми.',name('curse')+' during the speed boost from '+name('ward')+' adds '+amount+' poison tick(s) to the base eight.');
+ default:return '';
+ }
 }
 function awGrowthView(){
  const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,rows=Object.entries(G.growthCatalog).filter(([k,d])=>s[d.group]===d.id);
  return '<section class="panel aw-growth"><h3>'+uiLabel("Расовые способности")+'</h3><div class="aw-line">'+devSkillIcon('innate:'+s.race)+'<div><b>'+esc(innateLabels[s.race][0])+'</b><small>'+esc(innateLabels[s.race][1])+'</small></div></div>'+rows.map(([k,d])=>{
  const q=G.growthQuote(s,k);
  return '<div class="aw-line">'+devSkillIcon(k)+'<div><b>'+esc(displayName('growth',k))+'</b><small>'+LosI18n.t('ui.fragment.126')+q.rank+'/'+d.cost.length+' · '+tr('ур. ','level ')+d.lv+'</small><small>'+esc(uiLabel(growthLabels[d.stat])+' +'+infoNum(q.rank*d.per)+tr('%; за ранг +','%; per rank +')+infoNum(d.per)+'%')+'</small>'+
- (q.tactic?'<small>'+esc(racialGrowthText(q.tactic))+'</small>':'')+(q.nextRank?'<small>'+esc(tr('Ранг ','Rank ')+q.nextRank+': '+racialGrowthText(q.nextTactic))+'</small>':'')+'</div>'+btn(q.cost===null?'MAX':'+ '+q.cost+' JP','awTrain:'+k,!q.can,'aw-lock')+'</div>';
+ (q.tactic?'<small>'+esc(racialGrowthText(k,q.tactic))+'</small>':'')+(q.nextRank?'<small>'+esc(tr('Ранг ','Rank ')+q.nextRank+': '+racialGrowthText(k,q.nextTactic))+'</small>':'')+'</div>'+btn(q.cost===null?'MAX':'+ '+q.cost+' JP','awTrain:'+k,!q.can,'aw-lock')+'</div>';
  }).join('')+'</section>';
 }
 function devSkillIcon(k){const id=DEV_ART[k];return id&&DEV_ART_ENABLED?'<img class="dev-skill-art" src="assets/skill1/'+id+'.webp" width="36" height="36" alt="">':art('magic','#b4a1db','tile');}

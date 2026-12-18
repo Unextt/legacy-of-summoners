@@ -45,7 +45,7 @@ const gearFor=k=>Object.hasOwn(gear,gearModel(k))?gear[gearModel(k)]:undefined;
 const validItemId=k=>typeof k==='string'&&!!gearFor(k)&&(/^[a-z0-9_]+$/.test(k)||/^[a-z0-9_]+~[1-9][0-9]*$/.test(k));
 const slots={weapon:'Оружие',armor:'Броня',head:'Голова',feet:'Обувь',ring:'Кольцо',belt:'Пояс'};
 const materials={cubes:'Куб атаки',armorCubes:'Куб защиты',ancient:'Древний куб',powder:'Защитный порошок',restore:'Порошок восстановления',skillCubes:'Куб навыков',ruby:'Камень силы',sapphire:'Камень защиты',amber:'Камень жизни'};
-const stoneFamilies=[['ruby','Сила','atk',2],['sapphire','Защита','def',2],['amber','Жизнь','hp',12],['healstone','Исцеление','potion',.35],['wingstone','Поток','regen',1],['manastone','Мана','mp',5],['aimstone','Критический шанс','crit',.25],['pawstone','Связь','pet',.5],['luckstone','Удача','critMult',.5],['flamestone','Пламя','magic',1]];
+const stoneFamilies=[['ruby','Сила','atk',2],['sapphire','Защита','def',2],['amber','Жизнь','hp',12],['healstone','Исцеление','potion',1.2],['wingstone','Поток','regen',1.8],['manastone','Мана','mp',8],['aimstone','Критический шанс','crit',.8],['pawstone','Связь','pet',1.35],['luckstone','Удача','critMult',1.75],['flamestone','Пламя','magic',7]];
 const stoneRanks=[1,2,3,4,5,7],stoneLevels=[1,20,30,80,100,150],stoneScale=[1,1.3,1.65,2.05,2.5,3],stoneQualityNames=['Обычный','Необычный','Редкий','Эпический','Легендарный','Мифический'];
 const stoneId=(family,q)=>q?family+'_q'+q:family;
 const stoneTypes=Object.fromEntries(stoneQualityNames.flatMap((quality,q)=>stoneFamilies.map(([family,name,stat,value],col)=>{const id=stoneId(family,q);return [id,{name,stat,value,quality:q,family,col,minRank:stoneRanks[q],minLv:stoneLevels[q]}]})));
