@@ -18255,8 +18255,8 @@
     "{stat}: {example} · one stone"
   ],
   "stone.effect.percentExample": [
-    "Напр. {example} (без учёта общего лимита)",
-    "Example: {example} (before the global cap)"
+    "Напр. {example}",
+    "Example: {example}"
   ],
   "stone.ui.total": [
     "Итоговый показатель: ",
