@@ -47,10 +47,11 @@ function infoHeroView(){
  return '<div class="ui21-hero-dossier">'+profile+
  ui21HeroStatGroup(tr('overview'),'core',rows([
   ['health',infoNum(Math.ceil(s.hp))+' / '+infoNum(hp)],['mana',infoNum(Math.floor(s.mp))+' / '+infoNum(mp)],
-  ['atk',infoNum(t.atk)],['def',infoNum(t.def)],['crit',pct(t.crit*100)],['leech',pct(life.percent)]
+  ['atk',infoNum(t.atk)],['def',infoNum(t.def)]
  ]))+
  fold('combat',[
-  ['resist',infoNum(t.resist)],['critMult','×'+infoNum(t.critMult)],['interval',infoNum(t.interval)+LosI18n.t('ui.fragment.7')],
+  ['resist',infoNum(t.resist)],['crit',pct(t.crit*100)],['critMult','×'+infoNum(t.critMult)],['leech',pct(life.percent)],
+  ['interval',infoNum(t.interval)+LosI18n.t('ui.fragment.7')],
   ['accuracy',plus(t.accuracy)],['evasion',pct(t.evasion)],['attackSpeed',plus(t.attackSpeed)],['cast',plus(t.castSpeed)],
   ['flatMagic',infoSigned(G.stoneBonus(build,'magic')+G.namedBonus(build,'magic'))],
   ['magicPen',pct(damage.magicPen)],['direct',plus(damage.direct)],['ordinaryGuard',pct(G.growthGuardBonus(build))]

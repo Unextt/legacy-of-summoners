@@ -1,0 +1,55 @@
+{
+  "base": "7e3c52071e95928a12824764c1d69b899fb2a460",
+  "runtimeSha256": "46a134bc51b5833328b2774028b6e417da2970e036ecf795a675a7ca54e0809e",
+  "unchangedGameCoreSha256": "e164dc23de81c2e915a1d86ee76febe9bbd1181cffb6ad838d569ad9eb4e05fd",
+  "cacheSuffix": "40950b665c4e94aa",
+  "cacheFiles": 1339,
+  "item": {
+    "baseline393": {
+      "rowPx": 359,
+      "labelPx": 57.75,
+      "valuePx": 296.25
+    },
+    "expected": "full-width label and range with before/after example below; same numbers",
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ]
+  },
+  "hero": {
+    "core": [
+      "health",
+      "mana",
+      "atk",
+      "def"
+    ],
+    "moveToCombat": [
+      "crit",
+      "leech"
+    ],
+    "checks": [
+      "22 values match formulas",
+      "63 leech/healing parity checks",
+      "focus and geometry"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "languages": [
+      "ru",
+      "en"
+    ]
+  },
+  "physicalDeviceTested": false
+}

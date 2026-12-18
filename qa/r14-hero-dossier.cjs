@@ -86,12 +86,20 @@ async function run(){
    const dossier=p.locator('.ui21-hero-dossier');
    await dossier.waitFor();
    assert(await dossier.locator('.ui21-hero-profile img').evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
-   assert((await dossier.innerText()).includes(lang==='ru'?'Вампиризм':'Lifesteal'));
    assert.equal(await dossier.locator('details[open]').count(),0);
-   assert.equal(await dossier.locator('[data-group="core"] [data-hero-stat]').count(),6);
-   const combat=dossier.locator('[data-ui-detail="hero/combat"] summary');
+   assert.deepEqual(await dossier.locator('[data-group="core"] [data-hero-stat]').evaluateAll(tiles=>tiles.map(e=>e.dataset.heroStat)),['health','mana','atk','def']);
+   const group=dossier.locator('[data-ui-detail="hero/combat"]'),combat=group.locator('summary');
+   for(const id of ['crit','leech']){
+    assert.equal(await dossier.locator('[data-hero-stat="'+id+'"]').count(),1);
+    assert(await group.locator('[data-hero-stat="'+id+'"]').isHidden());
+   }
    await combat.focus();await p.keyboard.press('Enter');
    assert(await combat.evaluate(e=>e.parentElement.open));
+   for(const [id,ru,en] of [['crit','Крит','Crit. chance'],['leech','Вампиризм','Lifesteal']]){
+    const tile=group.locator('[data-hero-stat="'+id+'"]');
+    assert(await tile.isVisible());
+    assert.equal(await tile.locator('small').innerText(),lang==='ru'?ru:en);
+   }
    if(!wk){await p.keyboard.press('Space');assert(!(await combat.evaluate(e=>e.parentElement.open)));await p.keyboard.press('Enter');}
    for(const section of ['recovery','companions'])await dossier.locator('[data-ui-detail="hero/'+section+'"] summary').click();
    assert.equal(await dossier.locator('details[open]').count(),3);
