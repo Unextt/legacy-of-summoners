@@ -18,16 +18,15 @@ function rootsMechanic(id){
 }
 function rootsPreview(id='roots'){
  const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,standard=id==='roots',crypt=id==='crypt';
- const levels=D.levels(p.tier,p.slot,id),[first,second]=levels;
- const mods=standard?['bark','rage']:crypt?['bark','recover']:['rage','heavy'];
+ const levels=D.levels(p.tier,p.slot,id),[first,second]=levels,mods=D.mechanics(id);
  return '<section class="info-block roots-preview" aria-label="'+esc(rootsText('options'))+'"><h3>'+esc(rootsText('options'))+'</h3>'+
  (standard?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
  [1,2].map(t=>rootsChoice(rootsTierName(t),'rootsTier:'+t,t===p.tier,locked||!D.allowed(s,t))).join('')+'</div>'+
  '<small>'+esc(!D.allowed(s,2)?rootsText('unlock',{level}):p.tier===2?
  rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>':'')+
- '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':'prepFrost'))+'</small>'+
+ '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':id==='frostDungeon'?'prepFrost':'prepRegional',{level:G.dungeons[id].lv}))+'</small>'+
  '<div class="roots-choices" role="group" aria-label="'+esc(rootsText('slot'))+'">'+
- D.slots.map(slot=>rootsChoice(rootsSlotName(slot),rootsSlotActs[id]+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
+ D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(Object.hasOwn(rootsSlotActs,id)?rootsSlotActs[id]:'dungeonSlot:'+id)+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
  '<p class="roots-reward-prompt">'+esc(rootsText(levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
  '<small>'+esc(rootsText('random'))+'</small>'+
  (D.keepsRare(id)?'<small>'+esc(rootsText('rareAlso'))+'</small>':'')+
@@ -84,10 +83,11 @@ function rootsPersist(change,restore=G.load){
 }
 function rootsAction(k,v){
  const D=G.Roots,active=D.active(s);
- const tier=k==='rootsTier',planDungeon=Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
+ const tier=k==='rootsTier', [region,slot]=k==='dungeonSlot'?v.split(':'):[], regional=D.regionalIds.includes(region);
+ const planDungeon=regional?region:Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
  if(planDungeon||tier){
   const id=planDungeon||'roots';
-  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):v,id));
+  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):regional?slot:v,id));
  }else if(k==='rootsClaim'){
   if(rootsPersist(()=>D.claim(s))){G.clearRewardReport(s);message=rootsText('claimed');}
  }else if(k==='dungeon'&&D.supports(v)){

@@ -18,6 +18,7 @@
     "data/regions",
     "quests/city",
     "loot/boss",
+    "dungeons/regional-policies",
     "dungeons/roots",
     "dungeons/rooms",
     "combat/meter",

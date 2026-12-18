@@ -163,6 +163,10 @@
     "Призрак восстановил здоровье",
     "Ghost recovered health"
   ],
+  "roots.ui.prepRegional": [
+    "Совет: с ур. {level}, с улучшенной экипировкой, питомцем и зельями.",
+    "Recommended: Lv. {level}+, with upgraded gear, a companion and potions."
+  ],
   "roots.ui.prepFrost": [
     "Совет: с ур. 40, с улучшенной экипировкой, щитом и зельями.",
     "Recommended: Lv. 40+, with upgraded gear, a shield and potions."
@@ -23023,6 +23027,26 @@
   "bestiary.ui.keySpent": [
     " Ключ расходуется при входе.",
     " The key is consumed on entry."
+  ],
+  "specialDungeon.keyReward": [
+    "Ключ за прохождение",
+    "Clear reward: key for"
+  ],
+  "specialDungeon.keyCost": [
+    "На каждый вход тратится 1 ключ. При выходе или поражении он не возвращается.",
+    "Each entry costs 1 key. Leaving or losing does not refund it."
+  ],
+  "specialDungeon.possibleLoot": [
+    "Может выпасть с босса",
+    "Possible boss drop"
+  ],
+  "specialDungeon.unlocks": [
+    "Открывает",
+    "Unlocks"
+  ],
+  "specialDungeon.trialUnlock": [
+    "{name}: пройди испытание и достигни ур. {level}",
+    "{name}: clear the Trial and reach Lv. {level}"
   ],
   "bestiary.ui.petCard": [
     " · Карта",

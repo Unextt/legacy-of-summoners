@@ -6,6 +6,7 @@ import { skills } from '../data/skills.mjs';
 import { maxHp } from '../characters/stats.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { openZone } from '../core/profile.mjs';
+import { regionalDungeonPolicies } from './regional-policies.mjs';
 
 // rules
 // Authored policies apply only inside opt-in contracts. Enemy definitions and
@@ -18,30 +19,46 @@ const Roots=(()=>{
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
  const recoverAt=55,recoverHp=20,recoverTime=3,heavyAt=55,heavyTime=2.5,heavyPower=1.8;
- const policies=Object.freeze({
+ const pilots=Object.freeze({
   roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
   crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
    rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'}),
   frostDungeon:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.frostDungeon.entryLv,min:30,max:40,hp:1,attack:1})}),
    rooms:Object.freeze(['rage','heavy',null]),planKey:'frostPlan',keepRare:true})
  });
+ const regional=Object.fromEntries(regionalDungeonPolicies.map(([id,modes,min,max])=>{
+  const d=dungeons[id],boss=enemies.find(e=>e.id===d?.rooms.at(-1));
+  if(!d||d.requires||!boss?.boss||boss.lv!==max||min<1||min>max||d.rooms.length!==modes.length||
+     modes.at(-1)!==null||modes.slice(0,-1).some(m=>m!==null&&!['bark','rage','recover','heavy'].includes(m))||
+     d.rooms.slice(0,-1).some(k=>enemies.find(e=>e.id===k)?.boss))throw Error('Invalid regional dungeon policy: '+id);
+  return [id,Object.freeze({tiers:Object.freeze({1:Object.freeze({level:d.entryLv,min,max,hp:1,attack:1})}),
+   rooms:Object.freeze(modes),keepRare:true})];
+ }));
+ const policies=Object.freeze({...pilots,...regional});
  const supports=id=>Object.hasOwn(policies,id);
- const hasContract=run=>!!run&&Object.keys(policies).some(id=>run[id]!==undefined);
+ const legacy=id=>Object.hasOwn(pilots,id);
+ const regionalIds=Object.freeze(Object.keys(regional)),pilotIds=Object.freeze(Object.keys(pilots));
+ const mechanics=id=>policies[id]?.rooms.filter(Boolean)||[];
+ const hasContract=run=>!!run&&(run.dungeonPlan!==undefined||pilotIds.some(id=>run[id]!==undefined));
  const keepsRare=id=>!!(supports(id)&&policies[id].keepRare);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
  const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
  const isSlot=slot=>slots.includes(slot);
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const bounded=(n,cap)=>Number.isFinite(n)&&n>=0&&n<=cap;
- const pool=(tier,slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
+ const pool=(slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
  const pools=new Map();
- for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots)pools.set(id+'/'+tier+'/'+slot,Object.freeze(pool(tier,slot,d)));
+ for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots){
+  const models=pool(slot,d);
+  if(!models.length)throw Error('Empty dungeon reward pool: '+id+'/'+tier+'/'+slot);
+  pools.set(id+'/'+tier+'/'+slot,Object.freeze(models));
+ }
  const models=(tier,slot,id='roots')=>pools.get(id+'/'+tier+'/'+slot)||[];
  const levels=(tier,slot,id='roots')=>[...new Set(models(tier,slot,id).map(k=>gear[k].lv))].sort((a,b)=>a-b);
  function allowed(s,tier,id='roots'){return tierId(tier,id)&&s.lv>=policies[id].tiers[tier].level&&(tier===1||!!s.clears?.[id]);}
  function validPlan(p,id='roots'){return obj(p)&&tierId(p.tier,id)&&isSlot(p.slot);}
  function plan(s,id='roots'){
-  const p=s[policies[id]?.planKey];
+  const p=legacy(id)?s[pilots[id].planKey]:s.dungeonPlans?.[id];
   return {tier:validPlan(p,id)&&allowed(s,p.tier,id)?p.tier:1,slot:validPlan(p,id)?p.slot:'weapon'};
  }
  function select(s,field,value,id='roots'){
@@ -50,10 +67,20 @@ const Roots=(()=>{
   if(field==='slot'&&isSlot(value))p.slot=value;
   else if(field==='tier'&&allowed(s,value,id))p.tier=value;
   else return false;
-  s[policies[id].planKey]=p;
+  if(legacy(id))s[pilots[id].planKey]=p;
+  else s.dungeonPlans={...s.dungeonPlans,[id]:p};
   return true;
  }
- function contract(run){return supports(run?.id)&&validPlan(run[run.id],run.id)?run[run.id]:null;}
+ function contract(run){
+  const id=run?.id;
+  if(!supports(id))return null;
+  const p=legacy(id)?run[id]:run.dungeonPlan;
+  return validPlan(p,id)&&(legacy(id)||p.dungeon===id)?p:null;
+ }
+ function contractFields(id,p){
+  return legacy(id)?{[id]:{tier:p.tier,slot:p.slot}}:{dungeonPlan:{dungeon:id,tier:p.tier,slot:p.slot}};
+ }
+ function entry(s,id){return supports(id)?contractFields(id,plan(s,id)):{};}
  function active(s){return !!contract(s.run);}
  function canEnter(s){return !s.rootsPrize&&!s.echo?.reserve&&!s.offlineTarget;}
  function modifier(s){return active(s)?policies[s.run.id].rooms[s.run.room]||null:null;}
@@ -132,9 +159,18 @@ const Roots=(()=>{
   return id;
  }
  function load(s,x){
-  for(const [id,{planKey}] of Object.entries(policies))if(x[planKey]!==undefined){
+  for(const [id,{planKey}] of Object.entries(pilots))if(x[planKey]!==undefined){
    if(!validPlan(x[planKey],id))return false;
    s[planKey]={tier:x[planKey].tier,slot:x[planKey].slot};
+  }
+  if(x.dungeonPlans!==undefined){
+   if(!obj(x.dungeonPlans)||Object.keys(x.dungeonPlans).length>regionalIds.length)return false;
+   const plans={};
+   for(const [id,p] of Object.entries(x.dungeonPlans)){
+    if(!Object.hasOwn(regional,id)||!validPlan(p,id))return false;
+    plans[id]={tier:p.tier,slot:p.slot};
+   }
+   if(Object.keys(plans).length)s.dungeonPlans=plans;
   }
   if(x.rootsPrize!==undefined){
    const p=x.rootsPrize,a=p?.item,id=rewardDungeon(p);
@@ -146,12 +182,12 @@ const Roots=(()=>{
   const run=x.run;
   if(!hasContract(run))return true; // legacy dungeon saves retain their old load behavior
   const p=contract(run),id=run.id;
-  if(!p||run.kind!==undefined||Object.keys(policies).some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
+  if(!p||run.kind!==undefined||legacy(id)&&run.dungeonPlan!==undefined||pilotIds.some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
      !Number.isInteger(run.room)||run.room<0||run.room>=policies[id].rooms.length)return false;
   const d=dungeons[id],level=run.entryLevel;
   const early=Number.isInteger(level)&&level>=d.entryLv&&level<zones[d.zone].lv&&level<=s.lv;
   if(!openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)||level!==undefined&&!early||s.zone!==d.zone&&!early)return false;
-  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),[id]:{tier:p.tier,slot:p.slot}};
+  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),...contractFields(id,p)};
   const f=x.fight;
   if(f===null)return true;
   const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;
@@ -168,6 +204,6 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 export { Roots };

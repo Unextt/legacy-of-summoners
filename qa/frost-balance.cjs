@@ -94,7 +94,7 @@ function outcome(G,s,mode,rng,care,budget=180){
   }
  }
  const winnings={gold:s.gold-before.gold,xp:s.rewardMeta.values.xp-before.xp,jp:s.jp-before.jp,crystals:s.crystals-before.crystals};
- const kept=items.filter(x=>x.type==='gear'&&x.status==='kept'), 
+ const kept=items.filter(x=>x.type==='gear'&&x.status==='kept'),
  ring=kept.some(x=>G.gear[x.id]?.slot==='ring'&&G.gear[x.id].lv>=30&&!G.gear[x.id].fate);
  return {mode,win:mode==='dungeon'?s.clears[id]===1:battles[0].win,completed:battles.filter(x=>x.win).length,
   combat:battles.reduce((n,x)=>n+x.time,0),recover,spent:battles.reduce((n,x)=>n+x.time,0)+recover,
@@ -128,6 +128,30 @@ function groups(rows){
    failuresByRoom:[0,1,2].map(n=>xs.filter(x=>x.path===p&&x.d.completed===n).length),
    medianFailedLastEnemyHpPct:med(xs.filter(x=>x.path===p&&!x.d.win).map(x=>100*x.d.battles.at(-1).remainingHp/x.d.battles.at(-1).initialHp))}]))};
  }));
+}
+// Opt-in check: no rare pet is needed. The 39th-level wolf has 38
+// naturally earned pet job points; these upgrades cost 37 JP and 2520 gold.
+if(process.env.QA_FROST_WOLF==='1'){
+ const e=load(process.argv[2]),{G}=e;
+ for(const plus of [0,2]){
+  const rows=seeds.map(seed=>{
+   const r=rnd(seed);e.setRand(r);
+   const p=build(G,'prepared','summoner',seed),pet=p.activePet,before=p.gold;
+   Object.assign(p.pets[pet],{jp:38,plus});
+   for(const [k,n] of [['power',6],['skill',5],['unity',1]])
+    for(let i=0;i<n;i++)assert(G.trainPet(p,pet,k),k);
+   for(const [k,n] of [['weapon',5],['armor',3]])
+    for(let i=0;i<n;i++)assert(G.improvePetGear(p,pet,k),k);
+   assert.equal(p.pets[pet].jp,1);assert.equal(before-p.gold,2520);
+   p.hp=G.maxHp(p);p.mp=G.maxMp(p);
+   assert(G.load(JSON.stringify(p)));
+   return outcome(G,p,'dungeon',r,true,240);
+  }),wins=rows.filter(x=>x.win);
+  if(plus===2)assert.equal(wins.length,seeds.length);
+  console.log(JSON.stringify({sha:e.sha,pet:'wolf',level:39,plus,wins:wins.length,n:seeds.length,
+   seconds:med(wins.map(x=>x.spent)),potions:med(wins.map(x=>x.potions)),trainingJP:37,gearGold:2520}));
+ }
+ process.exit(0);
 }
 const old=load(process.argv[2]),other=process.argv[3]&&load(process.argv[3]);
 assert.equal(old.sha,'9a98b41d4bcb7464fa98121c8f63ba99b915349f3e9f10a67936dceb837df024');

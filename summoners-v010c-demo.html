@@ -4934,6 +4934,22 @@ const BossSignature=(()=>{
 })();
 
 const bossBonus=(s,stat)=>{const a=bossCards[s.bossCard];return a?.stat===stat?a.value:0;};
+// Standard regional expeditions only. Each row describes two ordinary rooms
+// and the bound of its normal selected-slot pool. The third, boss room stays
+// unchanged. Key-consuming expeditions use their own economy and opt out.
+const regionalDungeonPolicies = [
+ ['ash',             ['rage','recover',null],   6, 14],
+ ['mistDungeon',     ['bark','heavy',null],    15, 22],
+ ['ironDungeon',     ['heavy','bark',null],    20, 30],
+ ['starDungeon',     ['recover','heavy',null], 40, 50],
+ ['sunlandDungeon',  ['bark','rage',null],     55, 65],
+ ['glassDungeon',    ['bark','heavy',null],    67, 80],
+ ['moonlandDungeon', ['recover','rage',null],  77, 90],
+ ['celestialDungeon',['heavy','bark',null],    87,100],
+ ['abysslandDungeon',['bark','recover',null], 107,120],
+ ['voidlandDungeon', ['heavy','rage',null],   122,135],
+ ['eternalDungeon',  ['recover','heavy',null],137,150]
+];
 // Authored policies apply only inside opt-in contracts. Enemy definitions and
 // signatures remain shared and read-only; a reused enemy does not inherit these rules.
 const Roots=(()=>{
@@ -4944,30 +4960,46 @@ const Roots=(()=>{
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
  const recoverAt=55,recoverHp=20,recoverTime=3,heavyAt=55,heavyTime=2.5,heavyPower=1.8;
- const policies=Object.freeze({
+ const pilots=Object.freeze({
   roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
   crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
    rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'}),
   frostDungeon:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.frostDungeon.entryLv,min:30,max:40,hp:1,attack:1})}),
    rooms:Object.freeze(['rage','heavy',null]),planKey:'frostPlan',keepRare:true})
  });
+ const regional=Object.fromEntries(regionalDungeonPolicies.map(([id,modes,min,max])=>{
+  const d=dungeons[id],boss=enemies.find(e=>e.id===d?.rooms.at(-1));
+  if(!d||d.requires||!boss?.boss||boss.lv!==max||min<1||min>max||d.rooms.length!==modes.length||
+     modes.at(-1)!==null||modes.slice(0,-1).some(m=>m!==null&&!['bark','rage','recover','heavy'].includes(m))||
+     d.rooms.slice(0,-1).some(k=>enemies.find(e=>e.id===k)?.boss))throw Error('Invalid regional dungeon policy: '+id);
+  return [id,Object.freeze({tiers:Object.freeze({1:Object.freeze({level:d.entryLv,min,max,hp:1,attack:1})}),
+   rooms:Object.freeze(modes),keepRare:true})];
+ }));
+ const policies=Object.freeze({...pilots,...regional});
  const supports=id=>Object.hasOwn(policies,id);
- const hasContract=run=>!!run&&Object.keys(policies).some(id=>run[id]!==undefined);
+ const legacy=id=>Object.hasOwn(pilots,id);
+ const regionalIds=Object.freeze(Object.keys(regional)),pilotIds=Object.freeze(Object.keys(pilots));
+ const mechanics=id=>policies[id]?.rooms.filter(Boolean)||[];
+ const hasContract=run=>!!run&&(run.dungeonPlan!==undefined||pilotIds.some(id=>run[id]!==undefined));
  const keepsRare=id=>!!(supports(id)&&policies[id].keepRare);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
  const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
  const isSlot=slot=>slots.includes(slot);
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const bounded=(n,cap)=>Number.isFinite(n)&&n>=0&&n<=cap;
- const pool=(tier,slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
+ const pool=(slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
  const pools=new Map();
- for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots)pools.set(id+'/'+tier+'/'+slot,Object.freeze(pool(tier,slot,d)));
+ for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots){
+  const models=pool(slot,d);
+  if(!models.length)throw Error('Empty dungeon reward pool: '+id+'/'+tier+'/'+slot);
+  pools.set(id+'/'+tier+'/'+slot,Object.freeze(models));
+ }
  const models=(tier,slot,id='roots')=>pools.get(id+'/'+tier+'/'+slot)||[];
  const levels=(tier,slot,id='roots')=>[...new Set(models(tier,slot,id).map(k=>gear[k].lv))].sort((a,b)=>a-b);
  function allowed(s,tier,id='roots'){return tierId(tier,id)&&s.lv>=policies[id].tiers[tier].level&&(tier===1||!!s.clears?.[id]);}
  function validPlan(p,id='roots'){return obj(p)&&tierId(p.tier,id)&&isSlot(p.slot);}
  function plan(s,id='roots'){
-  const p=s[policies[id]?.planKey];
+  const p=legacy(id)?s[pilots[id].planKey]:s.dungeonPlans?.[id];
   return {tier:validPlan(p,id)&&allowed(s,p.tier,id)?p.tier:1,slot:validPlan(p,id)?p.slot:'weapon'};
  }
  function select(s,field,value,id='roots'){
@@ -4976,10 +5008,20 @@ const Roots=(()=>{
   if(field==='slot'&&isSlot(value))p.slot=value;
   else if(field==='tier'&&allowed(s,value,id))p.tier=value;
   else return false;
-  s[policies[id].planKey]=p;
+  if(legacy(id))s[pilots[id].planKey]=p;
+  else s.dungeonPlans={...s.dungeonPlans,[id]:p};
   return true;
  }
- function contract(run){return supports(run?.id)&&validPlan(run[run.id],run.id)?run[run.id]:null;}
+ function contract(run){
+  const id=run?.id;
+  if(!supports(id))return null;
+  const p=legacy(id)?run[id]:run.dungeonPlan;
+  return validPlan(p,id)&&(legacy(id)||p.dungeon===id)?p:null;
+ }
+ function contractFields(id,p){
+  return legacy(id)?{[id]:{tier:p.tier,slot:p.slot}}:{dungeonPlan:{dungeon:id,tier:p.tier,slot:p.slot}};
+ }
+ function entry(s,id){return supports(id)?contractFields(id,plan(s,id)):{};}
  function active(s){return !!contract(s.run);}
  function canEnter(s){return !s.rootsPrize&&!s.echo?.reserve&&!s.offlineTarget;}
  function modifier(s){return active(s)?policies[s.run.id].rooms[s.run.room]||null:null;}
@@ -5058,9 +5100,18 @@ const Roots=(()=>{
   return id;
  }
  function load(s,x){
-  for(const [id,{planKey}] of Object.entries(policies))if(x[planKey]!==undefined){
+  for(const [id,{planKey}] of Object.entries(pilots))if(x[planKey]!==undefined){
    if(!validPlan(x[planKey],id))return false;
    s[planKey]={tier:x[planKey].tier,slot:x[planKey].slot};
+  }
+  if(x.dungeonPlans!==undefined){
+   if(!obj(x.dungeonPlans)||Object.keys(x.dungeonPlans).length>regionalIds.length)return false;
+   const plans={};
+   for(const [id,p] of Object.entries(x.dungeonPlans)){
+    if(!Object.hasOwn(regional,id)||!validPlan(p,id))return false;
+    plans[id]={tier:p.tier,slot:p.slot};
+   }
+   if(Object.keys(plans).length)s.dungeonPlans=plans;
   }
   if(x.rootsPrize!==undefined){
    const p=x.rootsPrize,a=p?.item,id=rewardDungeon(p);
@@ -5072,12 +5123,12 @@ const Roots=(()=>{
   const run=x.run;
   if(!hasContract(run))return true; // legacy dungeon saves retain their old load behavior
   const p=contract(run),id=run.id;
-  if(!p||run.kind!==undefined||Object.keys(policies).some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
+  if(!p||run.kind!==undefined||legacy(id)&&run.dungeonPlan!==undefined||pilotIds.some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
      !Number.isInteger(run.room)||run.room<0||run.room>=policies[id].rooms.length)return false;
   const d=dungeons[id],level=run.entryLevel;
   const early=Number.isInteger(level)&&level>=d.entryLv&&level<zones[d.zone].lv&&level<=s.lv;
   if(!openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)||level!==undefined&&!early||s.zone!==d.zone&&!early)return false;
-  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),[id]:{tier:p.tier,slot:p.slot}};
+  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),...contractFields(id,p)};
   const f=x.fight;
   if(f===null)return true;
   const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;
@@ -5094,7 +5145,7 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 function equipBossCard(s,id){if(s.fight||s.run||id!==null&&(!Object.hasOwn(bossCards,id)||!s.bossCards.includes(id)))return false;s.bossCard=id;syncUp(s);return true;}
 function questAvailable(s,id){
@@ -5105,7 +5156,7 @@ function acceptQuest(s,id){const available=questAvailable(s,id);City.unlock(s);r
 function questEvent(s,type,target){City.event(s,type,target);}
 function claimQuest(s,id,option){return City.questClaim(s,id,option);}
 function dungeonOpen(s,id){const d=dungeons[id];return Object.hasOwn(dungeons,id)&&s.lv>=d.entryLv&&openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)&&(!d.requires||!!s.clears[d.requires]&&s.keys[d.requires]>0);}
-function enterDungeon(s,id){if(s.pendingLoot||s.fight||s.run||!dungeonOpen(s,id)||Roots.supports(id)&&!Roots.canEnter(s))return false;const d=dungeons[id];if(d.requires)s.keys[d.requires]--;const early=!openZone(s,d.zone);if(!early)s.zone=d.zone;s.auto=false;s.run={id,room:0,...(early?{entryLevel:s.lv}:{}),...(Roots.supports(id)?{[id]:Roots.plan(s,id)}:{})};note(s,'Вход: '+d.name);return true;}
+function enterDungeon(s,id){if(s.pendingLoot||s.fight||s.run||!dungeonOpen(s,id)||Roots.supports(id)&&!Roots.canEnter(s))return false;const d=dungeons[id];if(d.requires)s.keys[d.requires]--;const early=!openZone(s,d.zone);if(!early)s.zone=d.zone;s.auto=false;s.run={id,room:0,...(early?{entryLevel:s.lv}:{}),...Roots.entry(s,id)};note(s,'Вход: '+d.name);return true;}
 function nextRoom(s){if(s.fight||!s.run)return false;if(Rifts.active(s))return Rifts.begin(s);const d=dungeons[s.run.id];return beginFight(s,d.rooms[s.run.room]);}
 function retreat(s){if(Rifts.active(s))return Rifts.lose(s,'Отступление');if(!s.fight&&!s.run)return false;meterFinish(s,'Отступление');s.fight=null;s.run=null;s.auto=false;note(s,'Ты отступил в лагерь.');return true;}
 function roomVictory(s){if(!s.run)return;const id=s.run.id,d=dungeons[id];s.run.room++;if(s.run.room<d.rooms.length){note(s,'Комната очищена. Можно перейти дальше.');return;}s.run=null;s.clears[id]=(s.clears[id]||0)+1;s.gold+=d.gold;s.jp+=d.jp;s.crystals+=s.clears[id]===1||s.lv-d.lv<=15?d.crystals:0;if(d.key){s.keys[d.key]++;note(s,'Найден ключ скрытого подземелья.');}questEvent(s,'clear',id);note(s,'Подземелье пройдено: '+d.name);}
@@ -8381,6 +8432,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "roots.ui.recover.healed": [
     "Призрак восстановил здоровье",
     "Ghost recovered health"
+  ],
+  "roots.ui.prepRegional": [
+    "Совет: с ур. {level}, с улучшенной экипировкой, питомцем и зельями.",
+    "Recommended: Lv. {level}+, with upgraded gear, a companion and potions."
   ],
   "roots.ui.prepFrost": [
     "Совет: с ур. 40, с улучшенной экипировкой, щитом и зельями.",
@@ -31243,6 +31298,26 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     " Ключ расходуется при входе.",
     " The key is consumed on entry."
   ],
+  "specialDungeon.keyReward": [
+    "Ключ за прохождение",
+    "Clear reward: key for"
+  ],
+  "specialDungeon.keyCost": [
+    "На каждый вход тратится 1 ключ. При выходе или поражении он не возвращается.",
+    "Each entry costs 1 key. Leaving or losing does not refund it."
+  ],
+  "specialDungeon.possibleLoot": [
+    "Может выпасть с босса",
+    "Possible boss drop"
+  ],
+  "specialDungeon.unlocks": [
+    "Открывает",
+    "Unlocks"
+  ],
+  "specialDungeon.trialUnlock": [
+    "{name}: пройди испытание и достигни ур. {level}",
+    "{name}: clear the Trial and reach Lv. {level}"
+  ],
   "bestiary.ui.petCard": [
     " · Карта",
     " · Pet card"
@@ -33078,16 +33153,15 @@ function rootsMechanic(id){
 }
 function rootsPreview(id='roots'){
  const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,standard=id==='roots',crypt=id==='crypt';
- const levels=D.levels(p.tier,p.slot,id),[first,second]=levels;
- const mods=standard?['bark','rage']:crypt?['bark','recover']:['rage','heavy'];
+ const levels=D.levels(p.tier,p.slot,id),[first,second]=levels,mods=D.mechanics(id);
  return '<section class="info-block roots-preview" aria-label="'+esc(rootsText('options'))+'"><h3>'+esc(rootsText('options'))+'</h3>'+
  (standard?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
  [1,2].map(t=>rootsChoice(rootsTierName(t),'rootsTier:'+t,t===p.tier,locked||!D.allowed(s,t))).join('')+'</div>'+
  '<small>'+esc(!D.allowed(s,2)?rootsText('unlock',{level}):p.tier===2?
  rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>':'')+
- '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':'prepFrost'))+'</small>'+
+ '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':id==='frostDungeon'?'prepFrost':'prepRegional',{level:G.dungeons[id].lv}))+'</small>'+
  '<div class="roots-choices" role="group" aria-label="'+esc(rootsText('slot'))+'">'+
- D.slots.map(slot=>rootsChoice(rootsSlotName(slot),rootsSlotActs[id]+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
+ D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(Object.hasOwn(rootsSlotActs,id)?rootsSlotActs[id]:'dungeonSlot:'+id)+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
  '<p class="roots-reward-prompt">'+esc(rootsText(levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
  '<small>'+esc(rootsText('random'))+'</small>'+
  (D.keepsRare(id)?'<small>'+esc(rootsText('rareAlso'))+'</small>':'')+
@@ -33144,10 +33218,11 @@ function rootsPersist(change,restore=G.load){
 }
 function rootsAction(k,v){
  const D=G.Roots,active=D.active(s);
- const tier=k==='rootsTier',planDungeon=Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
+ const tier=k==='rootsTier', [region,slot]=k==='dungeonSlot'?v.split(':'):[], regional=D.regionalIds.includes(region);
+ const planDungeon=regional?region:Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
  if(planDungeon||tier){
   const id=planDungeon||'roots';
-  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):v,id));
+  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):regional?slot:v,id));
  }else if(k==='rootsClaim'){
   if(rootsPersist(()=>D.claim(s))){G.clearRewardReport(s);message=rootsText('claimed');}
  }else if(k==='dungeon'&&D.supports(v)){
@@ -33260,7 +33335,13 @@ function worldDungeonList(){return Object.entries(G.dungeons).filter(([id,d])=>d
 function worldPager(page,total,size,action){const n=Math.max(1,Math.ceil(total/size));return '<div class="world-pager">'+btn('‹',action+':prev',page===0,'world-arrow')+'<small>'+(page+1)+' / '+n+' · '+total+'</small>'+btn('›',action+':next',page>=n-1,'world-arrow')+'</div>';}
 function dungeonCatalogueCard(id,d){const open=G.dungeonOpen(s,id),wins=s.clears[id]||0,boss=G.enemies.find(e=>e.id===d.rooms.at(-1)),bg=battleDungeonBackgroundIds.has(id)?'assets/battle-scene/backgrounds/dungeon/'+id+'.webp':'';return '<button type="button" class="world-list-row world-list-button dungeon-card" data-open="'+open+'" data-act="infoOpen:dungeon/'+id+'"><span class="dungeon-cover">'+(bg?'<img class="dungeon-landscape" src="'+bg+'" alt="" loading="lazy" decoding="async">':'')+dungeonArt(id,'portrait')+worldLayer(bg,.5)+'<span class="dungeon-title"><b>'+esc(displayName('dungeon',id))+'</b><small>'+esc(displayName('zone',d.zone))+LosI18n.t('ui.fragment.11')+d.entryLv+(d.requires?LosI18n.t('bestiary.ui.hiddenDungeon'):'')+'</small></span></span><span class="dungeon-meta"><span class="row"><small class="dungeon-access">'+(open?LosI18n.t('map.ui.available'):esc(worldDungeonLock(id)||LosI18n.t('bestiary.ui.closed')))+'</small><small>'+LosI18n.t('ui.fragment.171')+''+wins+'</small></span><small>'+esc(LosI18n.t('bestiary.ui.dungeonBoss',{rooms:d.rooms.length,boss:boss?displayEnemy(boss):'—'}))+'</small><span class="dungeon-rewards" aria-label="'+uiLabel('Награда за завершение')+'"><span>'+resourceArt('gold','mini')+d.gold+'</span><span>JP '+d.jp+'</span><span>'+resourceArt('crystal','mini')+d.crystals+'</span></span><span class="dungeon-cta row"><span>'+ (open?LosI18n.t('bestiary.ui.dungeonEnter'):LosI18n.t('bestiary.ui.dungeonLock'))+'</span><span class="world-chevron" aria-hidden="true">›</span></span></span></button>';}
 function dungeonView(){const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,all=worldDungeonList(),local=Object.entries(G.dungeons).filter(([,d])=>d.zone===s.zone),opened=local.filter(([id])=>G.dungeonOpen(s,id)).length,cleared=local.filter(([id])=>(s.clears[id]||0)>0).length,page=Math.max(0,Math.min(dungeonPage,Math.max(0,Math.ceil(all.length/6)-1))),keys=Object.values(s.keys).reduce((n,v)=>n+(v>0?v:0),0);return '<div class="panel world-hunt dungeon-panel"><div class="row dungeon-heading"><h2>'+uiLabel("Подземелья")+'</h2>'+btn('Журнал','infoOpen:eventlog',false,'dungeon-journal')+infoHelpButton('dungeon')+'</div>'+regionPicker()+'<section class="dungeon-region-progress" aria-label="'+esc(tr('Прогресс области','Region progress'))+'"><div class="dungeon-summary"><span><b>'+opened+'/'+local.length+'</b><small>'+uiLabel("Доступно")+'</small></span><span><b>'+cleared+'/'+local.length+'</b><small>'+uiLabel("Пройдено")+'</small></span><span><b>'+keys+'</b><small>'+uiLabel("Ключей всего")+'</small></span></div>'+bar(cleared,local.length||1,'xp')+'</section><div class="world-filter" role="group" aria-label="'+esc(tr('Фильтр подземелий','Dungeon filter'))+'">'+[['local',LosI18n.t('bestiary.ui.local')],['available','Открытые'],['all','Все']].map(([k,n])=>btn(n,'dungeonFilter:'+k,false,dungeonFilter===k?'selected':'')).join('')+'</div><div class="dungeon-catalogue">'+all.slice(page*6,page*6+6).map(([id,d])=>dungeonCatalogueCard(id,d)).join('')+(all.length?'':'<p class="muted dungeon-empty">'+uiLabel("Нет подземелий в этом разделе. Выбери другую область или фильтр «Все».")+'</p>')+'</div>'+(all.length>6?worldPager(page,all.length,6,'dungeonPage'):'<small class="dungeon-result-count">'+LosI18n.t('ui.fragment.172')+''+all.length+'</small>')+'</div>';}
-function worldDungeonDetail(id){const d=G.dungeons[id],open=G.dungeonOpen(s,id),boss=G.enemies.find(e=>e.id===d.rooms.at(-1));return '<div class="world-catalog-profile world-illustration">'+worldLayer(R10eAssets.dungeon(id),.45,true)+dungeonArt(id,'portrait')+'<div><h3>'+esc(displayName('dungeon',id))+'</h3><small>'+esc(displayName('zone',d.zone))+LosI18n.t('ui.fragment.11')+d.entryLv+'</small><small>'+esc(open?LosI18n.t('map.ui.available'):worldDungeonLock(id))+'</small></div></div><div class="info-block">'+infoRow('Комнат',d.rooms.length)+infoRow('Пройдено',s.clears[id]||0)+(d.requires?infoRow(LosI18n.t('bestiary.ui.keyFrom',{name:displayName('dungeon',d.requires)}),s.keys[d.requires]||0):'')+(d.key?infoRow('Ключ за прохождение','Да'):'')+'</div><div class="world-room-grid">'+d.rooms.map((k,i)=>{const e=G.enemies.find(x=>x.id===k);return '<button class="world-room '+(e.boss?'room-preview-boss':'')+'" data-act="infoOpen:monster/'+k+'">'+enemyArt(e,'portrait')+'<small>'+ (i+1)+'. '+esc(displayEnemy(e))+'</small></button>';}).join('')+'</div>'+(G.Roots.supports(id)?rootsPreview(id):'')+'<div class="info-block"><h3>'+uiLabel("Награда за завершение")+'</h3>'+infoRow('Золото',d.gold)+infoRow('JP',d.jp)+infoRow('Кристаллы',d.crystals)+'</div><small>'+LosI18n.t('ui.fragment.173')+''+(d.requires?LosI18n.t('bestiary.ui.keySpent'):'')+'</small>'+btn('Войти','dungeon:'+id,!open||!!s.fight||!!s.run||!!s.pendingLoot||G.Roots.supports(id)&&!G.Roots.canEnter(s),'primary full');}
+function specialDungeonDetails(id,d){
+ const destination=d.key&&Object.keys(G.dungeons).find(k=>G.dungeons[k].requires===d.key);
+ return (destination?infoRow(LosI18n.t('specialDungeon.keyReward'),displayName('dungeon',destination)):'')+
+  (id==='eternalTrial'?infoRow(LosI18n.t('specialDungeon.possibleLoot'),displayName('gear','eternal_relic'))+
+   infoRow(LosI18n.t('specialDungeon.unlocks'),LosI18n.t('specialDungeon.trialUnlock',{name:LosI18n.t('dominion.ui.landsTitle'),level:G.MAX_LEVEL})):'');
+}
+function worldDungeonDetail(id){const d=G.dungeons[id],open=G.dungeonOpen(s,id),boss=G.enemies.find(e=>e.id===d.rooms.at(-1));return '<div class="world-catalog-profile world-illustration">'+worldLayer(R10eAssets.dungeon(id),.45,true)+dungeonArt(id,'portrait')+'<div><h3>'+esc(displayName('dungeon',id))+'</h3><small>'+esc(displayName('zone',d.zone))+LosI18n.t('ui.fragment.11')+d.entryLv+'</small><small>'+esc(open?LosI18n.t('map.ui.available'):worldDungeonLock(id))+'</small></div></div><div class="info-block">'+infoRow('Комнат',d.rooms.length)+infoRow('Пройдено',s.clears[id]||0)+(d.requires?infoRow(LosI18n.t('bestiary.ui.keyFrom',{name:displayName('dungeon',d.requires)}),s.keys[d.requires]||0):'')+specialDungeonDetails(id,d)+'</div><div class="world-room-grid">'+d.rooms.map((k,i)=>{const e=G.enemies.find(x=>x.id===k);return '<button class="world-room '+(e.boss?'room-preview-boss':'')+'" data-act="infoOpen:monster/'+k+'">'+enemyArt(e,'portrait')+'<small>'+ (i+1)+'. '+esc(displayEnemy(e))+'</small></button>';}).join('')+'</div>'+(G.Roots.supports(id)?rootsPreview(id):'')+'<div class="info-block"><h3>'+uiLabel("Награда за завершение")+'</h3>'+infoRow('Золото',d.gold)+infoRow('JP',d.jp)+infoRow('Кристаллы',d.crystals)+'</div><small>'+LosI18n.t('ui.fragment.173')+''+(d.requires?' '+esc(LosI18n.t('specialDungeon.keyCost')):'')+'</small>'+btn('Войти','dungeon:'+id,!open||!!s.fight||!!s.run||!!s.pendingLoot||G.Roots.supports(id)&&!G.Roots.canEnter(s),'primary full');}
 function worldBestiaryList(){return G.enemies.filter(e=>bestiaryFilter==='all'||bestiaryFilter==='local'&&e.zone===s.zone||bestiaryFilter==='boss'&&e.boss||bestiaryFilter==='pet'&&!!e.pet||bestiaryFilter==='dungeon'&&!!e.dungeonOnly);}
 function worldBestiaryView(){const list=worldBestiaryList(),page=Math.max(0,Math.min(bestiaryPage,Math.max(0,Math.ceil(list.length/8)-1)));return '<small>'+LosI18n.t('ui.fragment.174')+''+G.enemies.length+''+LosI18n.t('ui.fragment.175')+'</small><div class="world-filter bestiary-filter">'+[['all','Все'],['local',LosI18n.t('bestiary.ui.local')],['boss','Боссы'],['pet','Питомцы'],['dungeon',LosI18n.t('bestiary.ui.dungeons')]].map(([k,n])=>btn(n,'bestiaryFilter:'+k,false,bestiaryFilter===k?'selected':'')).join('')+'</div><div class="world-bestiary-grid">'+list.slice(page*8,page*8+8).map(e=>'<button class="world-bestiary-card '+(e.boss?'world-list-boss':'')+'" data-act="infoOpen:monster/'+e.id+'">'+enemyArt(e,'portrait')+'<span class="world-list-text"><b>'+esc(displayEnemy(e))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+e.lv+' · '+esc(displayName('zone',e.zone))+(e.pet?LosI18n.t('bestiary.ui.petCard'):'')+(e.boss&&s.bosses.includes(e.id)?LosI18n.t('bestiary.ui.beat'):'')+'</small></span></button>').join('')+'</div>'+worldPager(page,list.length,8,'bestiaryPage');}
 function worldMonsterView(id){const e=G.enemies.find(x=>x.id===id),r=G.enemyRules[id],p=e.pet?G.pets[e.pet]:null,card=G.bossCards[id],ds=Object.entries(G.dungeons).filter(([,d])=>d.rooms.includes(id));return (e.lv>=8?'<div class="info-block"><small>'+uiLabel("Противники близкого уровня могут оставить реликвию, сундук с крыльями или искру пробуждения. Крылья находятся только в сундуках.")+'</small></div>':'')+'<div class="world-catalog-profile">'+enemyArt(e,'portrait')+'<div><h3 class="'+(e.boss?'world-gold':'')+'">'+esc(displayEnemy(e))+'</h3><small>'+LosI18n.t('ui.fragment.11')+''+e.lv+' · '+esc(displayName('zone',e.zone))+'</small><small>'+esc(e.boss?(s.bosses.includes(id)?LosI18n.t('bestiary.ui.bossDefeated'):LosI18n.t('bestiary.ui.bossUndefeated')):p?LosI18n.t('bestiary.ui.tameable'):LosI18n.t('bestiary.ui.normal'))+'</small></div></div><div class="info-stats info-three world-monster-stats">'+[['HP',e.hp],['Атака',e.atk],['Защита',r[1]],['Сопротивление',r[2]],['Интервал атаки',infoNum(r[0])+LosI18n.t('pet.ui.secondsSuffix')],['Попадание героя',infoNum(G.hitChance(s,e,!!(s.fight?.id===id&&s.fight.elite)))+'%']].map(([n,v])=>'<div><small>'+esc(uiLabel(n))+'</small><b>'+esc(String(v))+'</b></div>').join('')+'</div><div class="info-block"><h3>'+uiLabel("Базовые награды")+'</h3>'+infoRow('EXP / JP / золото',e.xp+' / '+e.jp+' / '+e.gold)+infoRow('Экипировка',e.boss?'100%':'10%')+infoRow('Куб атаки',e.boss?'100%':'22%')+infoRow('Куб защиты / зелье','24% / '+worldPercent(G.CITY_POTION_DROP))+infoRow('Куб навыков / карта навыка','10% / 10%')+infoRow('Камень души','12%')+(p?infoRow('Пустая карта питомца',worldPercent(p.drop??.22),petCardArt(e.pet,'mini'))+infoRow('Приручение после победы',worldPercent(G.tamingChance(s,e.pet))):'')+(card?infoRow('Карта босса',worldPercent(card.chance))+infoRow('Постоянный бонус карты',LosI18n.t('boss.stat.'+G.BossCollection.catalog[id].stat)+' +'+bossFmt(G.BossCollection.percent(s,id)||G.BossCollection.catalog[id].pct)+'%')+infoRow('Активный бонус карты','+'+card.value+' '+({atk:LosI18n.t('boss.stat.atk'),def:LosI18n.t('bestiary.ui.defResist'),hp:'HP'}[card.stat]))+infoRow(displayName('boss.signature',id),LosI18n.t('boss.signature.'+id+'.desc')):'')+'</div><small>'+uiLabel("Базовые значения до действующих усилителей, выносливости и поправки на уровень. Вероятности отдельных бросков, не суммируются.")+'</small>'+(ds.length?'<div class="info-block"><h3>'+uiLabel("Подземелья")+'</h3>'+ds.map(([did,d])=>'<small>'+esc(displayName('dungeon',did))+'</small>').join('')+'</div>':'')+(!e.dungeonOnly?btn('Выбрать для охоты','bestiaryTravel:'+id,!G.openZone(s,e.zone)||!!s.fight||!!s.run,'primary full'):'');}
