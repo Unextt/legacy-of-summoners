@@ -74,10 +74,10 @@ const server=http.createServer(async(req,res)=>{
    const item=await dialog.innerText();
    verify(item,['165% → 176%',ruEN(lang,'Кровавый охотник','Blood Hunter'),ruEN(lang,'+1,25%','+1.25%')]);
    await fit(dialog,width);
-   if(process.env.LOS_COPY_SCREENSHOT&&width===393&&lang==='ru')await page.screenshot({path:process.env.LOS_COPY_SCREENSHOT,animations:'disabled'});
+   if(process.env.LOS_COPY_SCREENSHOT&&width===393&&lang==='ru'){await dialog.locator('.set-item').scrollIntoViewIfNeeded();await page.screenshot({path:process.env.LOS_COPY_SCREENSHOT,animations:'disabled'});}
    await dialog.locator('.sheet-close').click();
-   await click('tab:settings');await click('era:more:save');await click('infoOpen:help/save');
-   await click('infoOpen:guide',info);await click('infoOpen:help/hero',info);
+   await click('tab:settings');await click('infoOpen:guide');
+   await click('infoOpen:help/hero',info);
    verify(await info.innerText(),['35%', '38%', '75%']);
    await info.locator('.info-close').click();
    tested++;
