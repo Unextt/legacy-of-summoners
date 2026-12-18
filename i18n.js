@@ -27,6 +27,26 @@
     "Для усиленной: пройди подземелье, уровень героя — не ниже {level}.",
     "Hard unlock: clear the dungeon and reach hero level {level}."
   ],
+  "roots.ui.hardUnlock": [
+    "Усиленная доступна герою с ур. {level} после обычного прохождения.",
+    "Hard requires hero level {level} and a Standard clear."
+  ],
+  "roots.ui.hardCombat": [
+    "В усиленной опаснее приёмы стражей. Босс без изменений.",
+    "On Hard, guards have tougher mechanics. The boss is unchanged."
+  ],
+  "roots.ui.hardRewardLevel": [
+    "В усиленной уровень вещи — {level}. Слот тот же.",
+    "On Hard, the item is level {level}, in the same slot."
+  ],
+  "roots.ui.hardChosen": [
+    "Гарантированно: {slot}. Уровень вещи — {first}.",
+    "Guaranteed: {slot}. Item level {first}."
+  ],
+  "roots.ui.hardHeavyDesc": [
+    "При HP ≤{at}% враг готовит более сильный удар за {seconds} с. Прерви его или используй щит.",
+    "At ≤{at}% HP, the enemy winds up a stronger attack in {seconds}s. Interrupt it or use a shield."
+  ],
   "roots.ui.scaling": [
     "Усиленная: здоровье врагов +{hp}%, атака +{atk}%.",
     "Hard: enemies gain {hp}% health and {atk}% attack."
@@ -140,8 +160,8 @@
     "Recovery."
   ],
   "roots.ui.recoverDesc": [
-    "При здоровье ≤{at}% призрак один раз готовится восстановить {hp}% макс. HP за {seconds} с.",
-    "At ≤{at}% HP, the ghost spends {seconds}s preparing to heal {hp}% of max HP, once per fight."
+    "При здоровье ≤{at}% враг один раз готовится восстановить {hp}% макс. HP за {seconds} с.",
+    "At ≤{at}% HP, the enemy spends {seconds}s preparing to heal {hp}% of max HP, once per fight."
   ],
   "roots.ui.recoverTip": [
     "Попади атакующим навыком, чтобы сорвать лечение.",
@@ -152,16 +172,16 @@
     "Recovery at enemy HP ≤{at}%"
   ],
   "roots.ui.recover.casting": [
-    "Призрак готовит лечение · {seconds} с",
-    "Ghost is preparing to heal · {seconds}s"
+    "Враг готовит лечение · {seconds} с",
+    "Enemy is preparing to heal · {seconds}s"
   ],
   "roots.ui.recover.stopped": [
     "Лечение сорвано",
     "Heal interrupted"
   ],
   "roots.ui.recover.healed": [
-    "Призрак восстановил здоровье",
-    "Ghost recovered health"
+    "Враг восстановил здоровье",
+    "Enemy recovered health"
   ],
   "roots.ui.prepRegional": [
     "Совет: с ур. {level}, с улучшенной экипировкой, питомцем и зельями.",

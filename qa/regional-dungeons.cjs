@@ -77,7 +77,7 @@ async function run(){
    const range=R.levels(1,slot,id);
    assert(range.length>=2&&range[0]>=Math.max(1,boss.lv-13)&&range.at(-1)<=boss.lv&&range.at(-1)>=boss.lv-4);
    for(const k of R.models(1,slot,id))assert(B.gear[k].slot===slot&&!B.gear[k].fate&&!B.gear[k].dropOnly);
-   assert(!R.models(2,slot,id).length);
+   assert.deepEqual(clone(R.levels(2,slot,id)),[range.at(-1)]);
    return clone(range);
   });
   assert(R.select(normalClear,'slot','ring',id));

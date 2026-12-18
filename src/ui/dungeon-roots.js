@@ -7,42 +7,44 @@ function rootsChoice(label,act,on,off=false){
 const rootsSlotActs={roots:'rootsSlot',crypt:'cryptSlot',frostDungeon:'frostSlot'};
 const rootsModNames={bark:'bark',rage:'rage',recover:'recovery',heavy:'heavy'};
 const rootsModTips={bark:'barkTip',rage:'rageTip',recover:'recoverTip',heavy:'heavyTip'};
-function rootsMechanic(id){
- const D=G.Roots;
+function rootsMechanic(id,D,hard){
  const values={
   bark:{hits:D.barkLayers,cut:D.barkCut},rage:{at:D.rageAt,bonus:D.rageBonus},
-  recover:{at:D.recoverAt,hp:D.recoverHp,seconds:D.recoverTime},
-  heavy:{at:D.heavyAt}
+  recover:{at:D.recoverAt,hp:D.recoverHp,seconds:infoNum(D.recoverTime)},
+  heavy:{at:D.heavyAt,seconds:infoNum(D.heavyTime)}
  };
- return '<small><b>'+esc(rootsText(rootsModNames[id]))+'</b> '+esc(rootsText(id+'Desc',values[id]))+'</small>';
+ return '<small><b>'+esc(rootsText(rootsModNames[id]))+'</b> '+esc(rootsText(id==='heavy'&&hard?'hardHeavyDesc':id+'Desc',values[id]))+'</small>';
 }
 function rootsPreview(id='roots'){
- const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,standard=id==='roots',crypt=id==='crypt';
- const levels=D.levels(p.tier,p.slot,id),[first,second]=levels,mods=D.mechanics(id);
+ const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,legacy=id==='roots',crypt=id==='crypt',hard=D.tierInfo(id,2),isHard=!legacy&&p.tier===2;
+ const levels=D.levels(p.tier,p.slot,id),[first,second]=levels,mods=D.mechanics(id),mechanic=D.mechanic(id,p.tier);
+ const unlock=!D.allowed(s,2,id)?rootsText(legacy?'unlock':'hardUnlock',{level:hard.level}):'';
  return '<section class="info-block roots-preview" aria-label="'+esc(rootsText('options'))+'"><h3>'+esc(rootsText('options'))+'</h3>'+
- (standard?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
- [1,2].map(t=>rootsChoice(rootsTierName(t),'rootsTier:'+t,t===p.tier,locked||!D.allowed(s,t))).join('')+'</div>'+
- '<small>'+esc(!D.allowed(s,2)?rootsText('unlock',{level}):p.tier===2?
- rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>':'')+
- '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':id==='frostDungeon'?'prepFrost':'prepRegional',{level:G.dungeons[id].lv}))+'</small>'+
+ '<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
+ [1,2].map(t=>rootsChoice(rootsTierName(t),(legacy?'rootsTier:':'dungeonTier:'+id+':')+t,t===p.tier,locked||!D.allowed(s,t,id))).join('')+'</div>'+
+ (legacy?'<small>'+esc(unlock||(p.tier===2?
+ rootsText('scaling',{hp:Math.round((hard.hp-1)*100),atk:Math.round((hard.attack-1)*100)}):rootsText('standard')))+'</small>':
+ (unlock?'<small class="dungeon-hard-unlock">'+esc(unlock)+'</small>':'')+'<small>'+esc(rootsText('hardCombat'))+'</small>')+
+ '<small class="roots-recommendation">'+esc(rootsText(isHard||legacy&&p.tier===2?'prep2':legacy?'prep1':crypt?'prepCrypt':id==='frostDungeon'?'prepFrost':'prepRegional',{level:G.dungeons[id].lv}))+'</small>'+
  '<div class="roots-choices" role="group" aria-label="'+esc(rootsText('slot'))+'">'+
  D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(Object.hasOwn(rootsSlotActs,id)?rootsSlotActs[id]:'dungeonSlot:'+id)+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
- '<p class="roots-reward-prompt">'+esc(rootsText(levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
+ '<p class="roots-reward-prompt">'+esc(rootsText(isHard?'hardChosen':levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
+ (!legacy&&!isHard?'<small class="dungeon-hard-reward">'+esc(rootsText('hardRewardLevel',{level:D.levels(2,p.slot,id)[0]}))+'</small>':'')+
  '<small>'+esc(rootsText('random'))+'</small>'+
  (D.keepsRare(id)?'<small>'+esc(rootsText('rareAlso'))+'</small>':'')+
- '<div class="roots-mechanics">'+mods.map(rootsMechanic).join('')+'</div></section>'+
+ '<div class="roots-mechanics">'+mods.map(mod=>rootsMechanic(mod,mechanic,isHard)).join('')+'</div></section>'+
  (s.rootsPrize?rootsRewardPanel(true):'');
 }
 function rootsRunLabel(){
  const D=G.Roots,p=D.contract(s.run);
  if(!p)return '';
  const id=D.modifier(s);
- return '<small class="roots-run-choice">'+esc(s.run.id==='roots'?
+ return '<small class="roots-run-choice">'+esc((s.run.id==='roots'||p.tier===2)?
  rootsText('contract',{tier:rootsTierName(p.tier),slot:rootsSlotName(p.slot)}):rootsText('contractSlot',{slot:rootsSlotName(p.slot)}))+'</small>'+
  (id?'<small class="roots-run-mod">'+esc(rootsText(rootsModNames[id])+' '+rootsText(rootsModTips[id]))+'</small>':'');
 }
 function rootsBattleStatus(){
- const D=G.Roots,id=D.modifier(s),f=s.fight;
+ const R=G.Roots,id=R.modifier(s),f=s.fight,D=R.mechanic(s.run?.id,R.contract(s.run)?.tier);
  if(!id)return '';
  if(id==='heavy'){
   // While preparing, the normal large combat cue and suggested controls suffice.
@@ -52,7 +54,7 @@ function rootsBattleStatus(){
    esc(rootsText(ready?'heavyReady':'heavySpent',{at:D.heavyAt}))+'</b></div>';
  }
  const recovery=id==='recover'?f.dungeonRecovery:null;
- const active=id==='bark'?f.rootsLayers>0:id==='recover'?recovery.phase==='casting':D.enraged(s);
+ const active=id==='bark'?f.rootsLayers>0:id==='recover'?recovery.phase==='casting':R.enraged(s);
  const title=id==='bark'?(active?rootsText('layers',{left:f.rootsLayers,max:D.barkLayers}):rootsText('barkGone')):
  id==='recover'?rootsText('recover.'+recovery.phase,{at:D.recoverAt,seconds:Math.ceil(recovery.end-f.elapsed)}):
  active?rootsText('raging',{bonus:D.rageBonus}):rootsText('rageSoon',{at:D.rageAt});
@@ -102,11 +104,12 @@ function rootsPersist(change,restore=G.load){
 }
 function rootsAction(k,v){
  const D=G.Roots,active=D.active(s);
- const tier=k==='rootsTier', [region,slot]=k==='dungeonSlot'?v.split(':'):[], regional=D.regionalIds.includes(region);
- const planDungeon=regional?region:Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
- if(planDungeon||tier){
-  const id=planDungeon||'roots';
-  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):regional?slot:v,id));
+ const [region,value]=k==='dungeonSlot'||k==='dungeonTier'?v.split(':'):[], regional=D.regionalIds.includes(region);
+ const tierId=k==='rootsTier'?'roots':k==='dungeonTier'&&D.supports(region)&&region!=='roots'?region:null;
+ const planDungeon=k==='dungeonSlot'&&regional?region:Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
+ if(planDungeon||tierId){
+  const id=planDungeon||tierId;
+  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tierId?'tier':'slot',tierId?Number(value??v):k==='dungeonSlot'?value:v,id));
  }else if(k==='dungeonRetry'){
   const p=G.DungeonRetry.pending(s);
   if(!p||s.run||s.fight||worldPage!=='dungeon'||tab!=='hunt'||!['close','prep'].includes(v))return true;

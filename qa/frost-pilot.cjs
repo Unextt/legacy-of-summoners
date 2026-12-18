@@ -40,7 +40,7 @@ gate.bosses=gate.bosses.filter(k=>k!=='ironking');assert(!G.dungeonOpen(gate,ID)
 gate.bosses.push('ironking');assert(G.dungeonOpen(gate,ID));
 for(const slot of R.slots){
  const pool=R.models(1,slot,ID);
- assert.deepEqual(clone(R.levels(1,slot,ID)),[30,35,40]);assert(!R.models(2,slot,ID).length);
+ assert.deepEqual(clone(R.levels(1,slot,ID)),[30,35,40]);assert.deepEqual(clone(R.levels(2,slot,ID)),[40]);
  assert(pool.every(k=>G.gear[k].slot===slot&&!G.gear[k].dropOnly&&!G.gear[k].fate));
 }
 assert.deepEqual(clone(G.FateChances),clone(old.FateChances));assert.equal(G.FateChances.dungeon,.03);

@@ -4961,11 +4961,21 @@ const Roots=(()=>{
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
  const recoverAt=55,recoverHp=20,recoverTime=3,heavyAt=55,heavyTime=2.5,heavyPower=1.8;
+ const standardMechanic=Object.freeze({barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower});
+ const hardMechanic=Object.freeze({...standardMechanic,barkLayers:5,barkCut:65,rageAt:50,rageBonus:60,
+  recoverHp:30,recoverTime:2.25,heavyTime:2,heavyPower:2.05});
+ function challengeTiers(id,min,max){
+  const dungeon=dungeons[id],boss=enemies.find(e=>e.id===dungeon.rooms.at(-1)),base={min,max,hp:1,attack:1};
+  return Object.freeze({
+   1:Object.freeze({...base,level:dungeon.entryLv}),
+   2:Object.freeze({...base,level:Math.min(MAX_LEVEL,boss.lv+2),topOnly:true,mechanic:hardMechanic})
+  });
+ }
  const pilots=Object.freeze({
   roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
-  crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
+  crypt:Object.freeze({tiers:challengeTiers('crypt',6,10),
    rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'}),
-  frostDungeon:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.frostDungeon.entryLv,min:30,max:40,hp:1,attack:1})}),
+  frostDungeon:Object.freeze({tiers:challengeTiers('frostDungeon',30,40),
    rooms:Object.freeze(['rage','heavy',null]),planKey:'frostPlan',keepRare:true})
  });
  const regional=Object.fromEntries(regionalDungeonPolicies.map(([id,modes,min,max])=>{
@@ -4973,7 +4983,7 @@ const Roots=(()=>{
   if(!d||d.requires||!boss?.boss||boss.lv!==max||min<1||min>max||d.rooms.length!==modes.length||
      modes.at(-1)!==null||modes.slice(0,-1).some(m=>m!==null&&!['bark','rage','recover','heavy'].includes(m))||
      d.rooms.slice(0,-1).some(k=>enemies.find(e=>e.id===k)?.boss))throw Error('Invalid regional dungeon policy: '+id);
-  return [id,Object.freeze({tiers:Object.freeze({1:Object.freeze({level:d.entryLv,min,max,hp:1,attack:1})}),
+  return [id,Object.freeze({tiers:challengeTiers(id,min,max),
    rooms:Object.freeze(modes),keepRare:true})];
  }));
  const policies=Object.freeze({...pilots,...regional});
@@ -4985,13 +4995,19 @@ const Roots=(()=>{
  const keepsRare=id=>!!(supports(id)&&policies[id].keepRare);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
  const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
+ const tierInfo=(id,tier)=>tierId(tier,id)?policies[id].tiers[tier]:null;
+ const mechanic=(id,tier)=>tierInfo(id,tier)?.mechanic??standardMechanic;
  const isSlot=slot=>slots.includes(slot);
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const bounded=(n,cap)=>Number.isFinite(n)&&n>=0&&n<=cap;
  const pool=(slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
  const pools=new Map();
  for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots){
-  const models=pool(slot,d);
+  let models=pool(slot,d);
+  if(d.topOnly){
+   const highest=Math.max(...models.map(k=>gear[k].lv));
+   models=models.filter(k=>gear[k].lv===highest);
+  }
   if(!models.length)throw Error('Empty dungeon reward pool: '+id+'/'+tier+'/'+slot);
   pools.set(id+'/'+tier+'/'+slot,Object.freeze(models));
  }
@@ -5027,7 +5043,9 @@ const Roots=(()=>{
  function canEnter(s){return !s.rootsPrize&&!s.echo?.reserve&&!s.offlineTarget;}
  const roomModifier=(id,room)=>policies[id]?.rooms[room]||null;
  function modifier(s){return active(s)?roomModifier(s.run.id,s.run.room):null;}
- function runPolicy(s){return policies[s.run.id].tiers[contract(s.run).tier];}
+ function runPolicy(s){return tierInfo(s.run.id,contract(s.run).tier);}
+ function roomMechanic(s){return mechanic(s.run?.id,contract(s.run)?.tier);}
+ const roomHeavyPower=s=>roomMechanic(s).heavyPower;
  function roomStats(s,e){
   if(!active(s))return {hp:Math.ceil(e.hp),atk:e.atk};
   const d=runPolicy(s);
@@ -5036,7 +5054,7 @@ const Roots=(()=>{
  function start(s,e){
   if(!active(s))return;
   s.fight.hp=s.fight.maxHp=roomStats(s,e).hp;
-  if(modifier(s)==='bark')s.fight.rootsLayers=barkLayers;
+  if(modifier(s)==='bark')s.fight.rootsLayers=roomMechanic(s).barkLayers;
   if(modifier(s)==='recover')s.fight.dungeonRecovery={phase:'ready'};
   if(modifier(s)==='heavy')s.fight.dungeonHeavy='ready';
  }
@@ -5044,15 +5062,15 @@ const Roots=(()=>{
   const f=s.fight;
   if(modifier(s)!=='bark'||!(f?.rootsLayers>0)||n<=0)return n;
   f.rootsLayers--;
-  return Math.max(1,Math.floor(n*(1-barkCut/100)));
+  return Math.max(1,Math.floor(n*(1-roomMechanic(s).barkCut/100)));
  }
- function enraged(s){return !!(modifier(s)==='rage'&&s.fight?.hp>0&&s.fight.hp*100<=s.fight.maxHp*rageAt);}
- function attackFactor(s,ordinaryHit){return active(s)?runPolicy(s).attack*(ordinaryHit&&enraged(s)?1+rageBonus/100:1):1;}
+ function enraged(s){return !!(modifier(s)==='rage'&&s.fight?.hp>0&&s.fight.hp*100<=s.fight.maxHp*roomMechanic(s).rageAt);}
+ function attackFactor(s,ordinaryHit){return active(s)?runPolicy(s).attack*(ordinaryHit&&enraged(s)?1+roomMechanic(s).rageBonus/100:1):1;}
  // Once per room. Status damage, normal attacks and the pet's own actions do
  // not cancel it; a direct hit from a hero skill does. No extra RNG draws.
  function recoveryTick(s){
   if(modifier(s)!=='recover')return 0;
-  const f=s.fight,q=f.dungeonRecovery;
+  const f=s.fight,q=f.dungeonRecovery,{recoverAt,recoverTime,recoverHp}=roomMechanic(s);
   if(q.phase==='ready'&&f.hp*100<=f.maxHp*recoverAt)f.dungeonRecovery={phase:'casting',end:f.elapsed+recoverTime};
   else if(q.phase==='casting'&&f.elapsed+1e-8>=q.end){
    f.dungeonRecovery={phase:'healed'};
@@ -5066,7 +5084,7 @@ const Roots=(()=>{
  // Trigger the regular heavy-attack warning once. A standard interrupt clears
  // the telegraph, not the spent marker, so neither a reload nor stun can re-arm it.
  function heavyWarn(s){
-  const f=s.fight;
+  const f=s.fight,{heavyAt,heavyTime}=roomMechanic(s);
   if(f.dungeonHeavy!=='ready'||f.hp*100>f.maxHp*heavyAt)return false;
   f.dungeonHeavy='spent';f.telegraph=heavyTime;return true;
  }
@@ -5134,6 +5152,7 @@ const Roots=(()=>{
   const f=x.fight;
   if(f===null)return true;
   const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;
+  const {heavyTime,recoverTime,barkLayers}=mechanic(id,p.tier);
   if(mod==='heavy'?(!['ready','spent'].includes(heavy)||!bounded(f.telegraph,heavyTime)||heavy==='ready'&&f.telegraph!==0):heavy!==undefined)return false;
   if(mod==='recover'?!obj(q)||!['ready','casting','stopped','healed'].includes(q.phase)||
     (q.phase==='casting'?(!Number.isFinite(q.end)||q.end<=f.elapsed||q.end>f.elapsed+recoverTime):q.end!==undefined):q!==undefined)return false;
@@ -5147,7 +5166,7 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomModifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,roomHeavyPower,supports,tierInfo,mechanic,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomModifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 // An optional note about a first observed defeat, not a balance modifier.
 // Keep only one visible note plus the bounded list of already coached dungeons.
@@ -8051,7 +8070,7 @@ if(f.r13Bite?.length){f.r13BiteNext-=dt;while(f.r13Bite.length&&f.r13BiteNext<=1
 if(f.effects.r13Bless>0&&f.r13BlessBudget>0){f.r13BlessNext-=dt;if(f.r13BlessNext<=0){f.r13BlessNext=1;const heal=Math.min(f.r13BlessBudget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget-=heal;if(heal>0)vfxEvent(s,f,'heal',{source:'pet',speciesId:'seraph',skillId:'petcast',target:'hero',amount:heal});}}
 burstTick(f,dt);racialTick(s,dt,rng);if(s.fight!==f)return;identityTick(s,f,dt,rng);if(s.fight!==f)return;const recovered=Roots.recoveryTick(s);if(recovered)vfxEvent(s,f,'heal',{source:'enemy',target:'enemy',amount:recovered});if(f.effects.stun>0)return;
 const dungeonHeavy=Roots.modifier(s)==='heavy';
-if(e.boss||meeting?.heavy||dungeonHeavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*(dungeonHeavy?Roots.heavyPower:1.9),true,false,null,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s,'heavy');return;}}}else if(dungeonHeavy){
+if(e.boss||meeting?.heavy||dungeonHeavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*(dungeonHeavy?Roots.roomHeavyPower(s):1.9),true,false,null,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s,'heavy');return;}}}else if(dungeonHeavy){
  if(Roots.heavyWarn(s)){note(s,'Враг готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}
 }else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 f.enemyNext-=dt*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.hp<=0)defeat(s);}}
@@ -8342,6 +8361,26 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Для усиленной: пройди подземелье, уровень героя — не ниже {level}.",
     "Hard unlock: clear the dungeon and reach hero level {level}."
   ],
+  "roots.ui.hardUnlock": [
+    "Усиленная доступна герою с ур. {level} после обычного прохождения.",
+    "Hard requires hero level {level} and a Standard clear."
+  ],
+  "roots.ui.hardCombat": [
+    "В усиленной опаснее приёмы стражей. Босс без изменений.",
+    "On Hard, guards have tougher mechanics. The boss is unchanged."
+  ],
+  "roots.ui.hardRewardLevel": [
+    "В усиленной уровень вещи — {level}. Слот тот же.",
+    "On Hard, the item is level {level}, in the same slot."
+  ],
+  "roots.ui.hardChosen": [
+    "Гарантированно: {slot}. Уровень вещи — {first}.",
+    "Guaranteed: {slot}. Item level {first}."
+  ],
+  "roots.ui.hardHeavyDesc": [
+    "При HP ≤{at}% враг готовит более сильный удар за {seconds} с. Прерви его или используй щит.",
+    "At ≤{at}% HP, the enemy winds up a stronger attack in {seconds}s. Interrupt it or use a shield."
+  ],
   "roots.ui.scaling": [
     "Усиленная: здоровье врагов +{hp}%, атака +{atk}%.",
     "Hard: enemies gain {hp}% health and {atk}% attack."
@@ -8455,8 +8494,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Recovery."
   ],
   "roots.ui.recoverDesc": [
-    "При здоровье ≤{at}% призрак один раз готовится восстановить {hp}% макс. HP за {seconds} с.",
-    "At ≤{at}% HP, the ghost spends {seconds}s preparing to heal {hp}% of max HP, once per fight."
+    "При здоровье ≤{at}% враг один раз готовится восстановить {hp}% макс. HP за {seconds} с.",
+    "At ≤{at}% HP, the enemy spends {seconds}s preparing to heal {hp}% of max HP, once per fight."
   ],
   "roots.ui.recoverTip": [
     "Попади атакующим навыком, чтобы сорвать лечение.",
@@ -8467,16 +8506,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Recovery at enemy HP ≤{at}%"
   ],
   "roots.ui.recover.casting": [
-    "Призрак готовит лечение · {seconds} с",
-    "Ghost is preparing to heal · {seconds}s"
+    "Враг готовит лечение · {seconds} с",
+    "Enemy is preparing to heal · {seconds}s"
   ],
   "roots.ui.recover.stopped": [
     "Лечение сорвано",
     "Heal interrupted"
   ],
   "roots.ui.recover.healed": [
-    "Призрак восстановил здоровье",
-    "Ghost recovered health"
+    "Враг восстановил здоровье",
+    "Enemy recovered health"
   ],
   "roots.ui.prepRegional": [
     "Совет: с ур. {level}, с улучшенной экипировкой, питомцем и зельями.",
@@ -33339,42 +33378,44 @@ function rootsChoice(label,act,on,off=false){
 const rootsSlotActs={roots:'rootsSlot',crypt:'cryptSlot',frostDungeon:'frostSlot'};
 const rootsModNames={bark:'bark',rage:'rage',recover:'recovery',heavy:'heavy'};
 const rootsModTips={bark:'barkTip',rage:'rageTip',recover:'recoverTip',heavy:'heavyTip'};
-function rootsMechanic(id){
- const D=G.Roots;
+function rootsMechanic(id,D,hard){
  const values={
   bark:{hits:D.barkLayers,cut:D.barkCut},rage:{at:D.rageAt,bonus:D.rageBonus},
-  recover:{at:D.recoverAt,hp:D.recoverHp,seconds:D.recoverTime},
-  heavy:{at:D.heavyAt}
+  recover:{at:D.recoverAt,hp:D.recoverHp,seconds:infoNum(D.recoverTime)},
+  heavy:{at:D.heavyAt,seconds:infoNum(D.heavyTime)}
  };
- return '<small><b>'+esc(rootsText(rootsModNames[id]))+'</b> '+esc(rootsText(id+'Desc',values[id]))+'</small>';
+ return '<small><b>'+esc(rootsText(rootsModNames[id]))+'</b> '+esc(rootsText(id==='heavy'&&hard?'hardHeavyDesc':id+'Desc',values[id]))+'</small>';
 }
 function rootsPreview(id='roots'){
- const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,standard=id==='roots',crypt=id==='crypt';
- const levels=D.levels(p.tier,p.slot,id),[first,second]=levels,mods=D.mechanics(id);
+ const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,legacy=id==='roots',crypt=id==='crypt',hard=D.tierInfo(id,2),isHard=!legacy&&p.tier===2;
+ const levels=D.levels(p.tier,p.slot,id),[first,second]=levels,mods=D.mechanics(id),mechanic=D.mechanic(id,p.tier);
+ const unlock=!D.allowed(s,2,id)?rootsText(legacy?'unlock':'hardUnlock',{level:hard.level}):'';
  return '<section class="info-block roots-preview" aria-label="'+esc(rootsText('options'))+'"><h3>'+esc(rootsText('options'))+'</h3>'+
- (standard?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
- [1,2].map(t=>rootsChoice(rootsTierName(t),'rootsTier:'+t,t===p.tier,locked||!D.allowed(s,t))).join('')+'</div>'+
- '<small>'+esc(!D.allowed(s,2)?rootsText('unlock',{level}):p.tier===2?
- rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>':'')+
- '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':id==='frostDungeon'?'prepFrost':'prepRegional',{level:G.dungeons[id].lv}))+'</small>'+
+ '<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
+ [1,2].map(t=>rootsChoice(rootsTierName(t),(legacy?'rootsTier:':'dungeonTier:'+id+':')+t,t===p.tier,locked||!D.allowed(s,t,id))).join('')+'</div>'+
+ (legacy?'<small>'+esc(unlock||(p.tier===2?
+ rootsText('scaling',{hp:Math.round((hard.hp-1)*100),atk:Math.round((hard.attack-1)*100)}):rootsText('standard')))+'</small>':
+ (unlock?'<small class="dungeon-hard-unlock">'+esc(unlock)+'</small>':'')+'<small>'+esc(rootsText('hardCombat'))+'</small>')+
+ '<small class="roots-recommendation">'+esc(rootsText(isHard||legacy&&p.tier===2?'prep2':legacy?'prep1':crypt?'prepCrypt':id==='frostDungeon'?'prepFrost':'prepRegional',{level:G.dungeons[id].lv}))+'</small>'+
  '<div class="roots-choices" role="group" aria-label="'+esc(rootsText('slot'))+'">'+
  D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(Object.hasOwn(rootsSlotActs,id)?rootsSlotActs[id]:'dungeonSlot:'+id)+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
- '<p class="roots-reward-prompt">'+esc(rootsText(levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
+ '<p class="roots-reward-prompt">'+esc(rootsText(isHard?'hardChosen':levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
+ (!legacy&&!isHard?'<small class="dungeon-hard-reward">'+esc(rootsText('hardRewardLevel',{level:D.levels(2,p.slot,id)[0]}))+'</small>':'')+
  '<small>'+esc(rootsText('random'))+'</small>'+
  (D.keepsRare(id)?'<small>'+esc(rootsText('rareAlso'))+'</small>':'')+
- '<div class="roots-mechanics">'+mods.map(rootsMechanic).join('')+'</div></section>'+
+ '<div class="roots-mechanics">'+mods.map(mod=>rootsMechanic(mod,mechanic,isHard)).join('')+'</div></section>'+
  (s.rootsPrize?rootsRewardPanel(true):'');
 }
 function rootsRunLabel(){
  const D=G.Roots,p=D.contract(s.run);
  if(!p)return '';
  const id=D.modifier(s);
- return '<small class="roots-run-choice">'+esc(s.run.id==='roots'?
+ return '<small class="roots-run-choice">'+esc((s.run.id==='roots'||p.tier===2)?
  rootsText('contract',{tier:rootsTierName(p.tier),slot:rootsSlotName(p.slot)}):rootsText('contractSlot',{slot:rootsSlotName(p.slot)}))+'</small>'+
  (id?'<small class="roots-run-mod">'+esc(rootsText(rootsModNames[id])+' '+rootsText(rootsModTips[id]))+'</small>':'');
 }
 function rootsBattleStatus(){
- const D=G.Roots,id=D.modifier(s),f=s.fight;
+ const R=G.Roots,id=R.modifier(s),f=s.fight,D=R.mechanic(s.run?.id,R.contract(s.run)?.tier);
  if(!id)return '';
  if(id==='heavy'){
   // While preparing, the normal large combat cue and suggested controls suffice.
@@ -33384,7 +33425,7 @@ function rootsBattleStatus(){
    esc(rootsText(ready?'heavyReady':'heavySpent',{at:D.heavyAt}))+'</b></div>';
  }
  const recovery=id==='recover'?f.dungeonRecovery:null;
- const active=id==='bark'?f.rootsLayers>0:id==='recover'?recovery.phase==='casting':D.enraged(s);
+ const active=id==='bark'?f.rootsLayers>0:id==='recover'?recovery.phase==='casting':R.enraged(s);
  const title=id==='bark'?(active?rootsText('layers',{left:f.rootsLayers,max:D.barkLayers}):rootsText('barkGone')):
  id==='recover'?rootsText('recover.'+recovery.phase,{at:D.recoverAt,seconds:Math.ceil(recovery.end-f.elapsed)}):
  active?rootsText('raging',{bonus:D.rageBonus}):rootsText('rageSoon',{at:D.rageAt});
@@ -33434,11 +33475,12 @@ function rootsPersist(change,restore=G.load){
 }
 function rootsAction(k,v){
  const D=G.Roots,active=D.active(s);
- const tier=k==='rootsTier', [region,slot]=k==='dungeonSlot'?v.split(':'):[], regional=D.regionalIds.includes(region);
- const planDungeon=regional?region:Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
- if(planDungeon||tier){
-  const id=planDungeon||'roots';
-  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):regional?slot:v,id));
+ const [region,value]=k==='dungeonSlot'||k==='dungeonTier'?v.split(':'):[], regional=D.regionalIds.includes(region);
+ const tierId=k==='rootsTier'?'roots':k==='dungeonTier'&&D.supports(region)&&region!=='roots'?region:null;
+ const planDungeon=k==='dungeonSlot'&&regional?region:Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
+ if(planDungeon||tierId){
+  const id=planDungeon||tierId;
+  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tierId?'tier':'slot',tierId?Number(value??v):k==='dungeonSlot'?value:v,id));
  }else if(k==='dungeonRetry'){
   const p=G.DungeonRetry.pending(s);
   if(!p||s.run||s.fight||worldPage!=='dungeon'||tab!=='hunt'||!['close','prep'].includes(v))return true;

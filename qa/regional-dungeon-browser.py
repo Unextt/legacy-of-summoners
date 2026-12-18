@@ -115,7 +115,8 @@ def scenario(pw, browser, url, engine, width, lang):
             details(d)
             assert action(f"dungeon:{d}").is_enabled(), d
             assert p.locator(f'[data-act^="dungeonSlot:{d}:"]').count()==6
-            assert not p.locator('[data-act^="rootsTier:"]').count()
+            assert action(f"dungeonTier:{d}:1").get_attribute("aria-pressed")=="true"
+            assert action(f"dungeonTier:{d}:2").is_disabled()
             labels=p.locator(".roots-preview").inner_text().casefold()
             words=({"rage":"ярость","recover":"восс","bark":"броня","heavy":"тяжёлая атака"} if lang=="ru" else
                    {"rage":"rage","recover":"recover","bark":"armor","heavy":"heavy attack"})

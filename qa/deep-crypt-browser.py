@@ -138,7 +138,8 @@ def scenario(pw,browser,url,engine,width,lang):
         assert p.evaluate("s.lv===5 && s.bosses.includes('guard')")
         panel("crypt")
         assert action("dungeon:crypt").is_enabled()
-        assert not p.locator('[data-act^="rootsTier:"]').count(),"only one difficulty"
+        assert action("dungeonTier:crypt:1").get_attribute("aria-pressed")=="true"
+        assert action("dungeonTier:crypt:2").is_disabled()
         dims(".roots-preview");dims(".info-sheet")
         labels=p.locator(".roots-preview").inner_text().casefold()
         for word in (["броня","восстановление","55%","20%"] if lang=="ru" else ["armor","recovery","55%","20%"]):

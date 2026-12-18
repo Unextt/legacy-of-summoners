@@ -45,7 +45,7 @@ assert(!G.FateCatalog.some(x=>x.owner==='hero'&&x.source==='dungeon'&&x.level<=e
 for(const slot of R.slots){
  const models=R.models(1,slot,'crypt');
  assert.deepEqual(clone(R.levels(1,slot,'crypt')),[6,10]);
- assert(!R.models(2,slot,'crypt').length);
+ assert.deepEqual(clone(R.levels(2,slot,'crypt')),[10]);
  assert(models.every(id=>G.gear[id].slot===slot&&!G.gear[id].fate&&!G.gear[id].dropOnly));
 }
 const legacy=hero(old,10);assert(old.enterDungeon(legacy,'crypt')&&old.nextRoom(legacy));

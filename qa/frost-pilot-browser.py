@@ -104,7 +104,8 @@ def scenario(pw, browser, url, engine, width, lang):
         seed(37, True)
         details()
         assert action("dungeon:frostDungeon").is_enabled()
-        assert not p.locator('[data-act^="rootsTier:"]').count()
+        assert action("dungeonTier:frostDungeon:1").get_attribute("aria-pressed")=="true"
+        assert action("dungeonTier:frostDungeon:2").is_disabled()
         labels=p.locator(".roots-preview").inner_text().casefold()
         for word in (["ярость","тяжёлая атака","30, 35, 40"] if lang=="ru" else ["rage","heavy attack","30, 35, 40"]):
             assert word in labels, (word, labels)

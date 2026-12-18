@@ -1,4 +1,4 @@
-import { enemies, gear, zones, ITEM_LIMIT } from '../data/catalog.mjs';
+import { enemies, gear, zones, ITEM_LIMIT, MAX_LEVEL } from '../data/catalog.mjs';
 import { blankItem } from '../data/equipment.mjs';
 import { dungeons } from '../data/regions.mjs';
 import { Loot32, lootPoolPick, putGear, rollRarity } from '../items/gear.mjs';
@@ -19,11 +19,21 @@ const Roots=(()=>{
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
  const recoverAt=55,recoverHp=20,recoverTime=3,heavyAt=55,heavyTime=2.5,heavyPower=1.8;
+ const standardMechanic=Object.freeze({barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower});
+ const hardMechanic=Object.freeze({...standardMechanic,barkLayers:5,barkCut:65,rageAt:50,rageBonus:60,
+  recoverHp:30,recoverTime:2.25,heavyTime:2,heavyPower:2.05});
+ function challengeTiers(id,min,max){
+  const dungeon=dungeons[id],boss=enemies.find(e=>e.id===dungeon.rooms.at(-1)),base={min,max,hp:1,attack:1};
+  return Object.freeze({
+   1:Object.freeze({...base,level:dungeon.entryLv}),
+   2:Object.freeze({...base,level:Math.min(MAX_LEVEL,boss.lv+2),topOnly:true,mechanic:hardMechanic})
+  });
+ }
  const pilots=Object.freeze({
   roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
-  crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
+  crypt:Object.freeze({tiers:challengeTiers('crypt',6,10),
    rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'}),
-  frostDungeon:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.frostDungeon.entryLv,min:30,max:40,hp:1,attack:1})}),
+  frostDungeon:Object.freeze({tiers:challengeTiers('frostDungeon',30,40),
    rooms:Object.freeze(['rage','heavy',null]),planKey:'frostPlan',keepRare:true})
  });
  const regional=Object.fromEntries(regionalDungeonPolicies.map(([id,modes,min,max])=>{
@@ -31,7 +41,7 @@ const Roots=(()=>{
   if(!d||d.requires||!boss?.boss||boss.lv!==max||min<1||min>max||d.rooms.length!==modes.length||
      modes.at(-1)!==null||modes.slice(0,-1).some(m=>m!==null&&!['bark','rage','recover','heavy'].includes(m))||
      d.rooms.slice(0,-1).some(k=>enemies.find(e=>e.id===k)?.boss))throw Error('Invalid regional dungeon policy: '+id);
-  return [id,Object.freeze({tiers:Object.freeze({1:Object.freeze({level:d.entryLv,min,max,hp:1,attack:1})}),
+  return [id,Object.freeze({tiers:challengeTiers(id,min,max),
    rooms:Object.freeze(modes),keepRare:true})];
  }));
  const policies=Object.freeze({...pilots,...regional});
@@ -43,13 +53,19 @@ const Roots=(()=>{
  const keepsRare=id=>!!(supports(id)&&policies[id].keepRare);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
  const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
+ const tierInfo=(id,tier)=>tierId(tier,id)?policies[id].tiers[tier]:null;
+ const mechanic=(id,tier)=>tierInfo(id,tier)?.mechanic??standardMechanic;
  const isSlot=slot=>slots.includes(slot);
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const bounded=(n,cap)=>Number.isFinite(n)&&n>=0&&n<=cap;
  const pool=(slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
  const pools=new Map();
  for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots){
-  const models=pool(slot,d);
+  let models=pool(slot,d);
+  if(d.topOnly){
+   const highest=Math.max(...models.map(k=>gear[k].lv));
+   models=models.filter(k=>gear[k].lv===highest);
+  }
   if(!models.length)throw Error('Empty dungeon reward pool: '+id+'/'+tier+'/'+slot);
   pools.set(id+'/'+tier+'/'+slot,Object.freeze(models));
  }
@@ -85,7 +101,9 @@ const Roots=(()=>{
  function canEnter(s){return !s.rootsPrize&&!s.echo?.reserve&&!s.offlineTarget;}
  const roomModifier=(id,room)=>policies[id]?.rooms[room]||null;
  function modifier(s){return active(s)?roomModifier(s.run.id,s.run.room):null;}
- function runPolicy(s){return policies[s.run.id].tiers[contract(s.run).tier];}
+ function runPolicy(s){return tierInfo(s.run.id,contract(s.run).tier);}
+ function roomMechanic(s){return mechanic(s.run?.id,contract(s.run)?.tier);}
+ const roomHeavyPower=s=>roomMechanic(s).heavyPower;
  function roomStats(s,e){
   if(!active(s))return {hp:Math.ceil(e.hp),atk:e.atk};
   const d=runPolicy(s);
@@ -94,7 +112,7 @@ const Roots=(()=>{
  function start(s,e){
   if(!active(s))return;
   s.fight.hp=s.fight.maxHp=roomStats(s,e).hp;
-  if(modifier(s)==='bark')s.fight.rootsLayers=barkLayers;
+  if(modifier(s)==='bark')s.fight.rootsLayers=roomMechanic(s).barkLayers;
   if(modifier(s)==='recover')s.fight.dungeonRecovery={phase:'ready'};
   if(modifier(s)==='heavy')s.fight.dungeonHeavy='ready';
  }
@@ -102,15 +120,15 @@ const Roots=(()=>{
   const f=s.fight;
   if(modifier(s)!=='bark'||!(f?.rootsLayers>0)||n<=0)return n;
   f.rootsLayers--;
-  return Math.max(1,Math.floor(n*(1-barkCut/100)));
+  return Math.max(1,Math.floor(n*(1-roomMechanic(s).barkCut/100)));
  }
- function enraged(s){return !!(modifier(s)==='rage'&&s.fight?.hp>0&&s.fight.hp*100<=s.fight.maxHp*rageAt);}
- function attackFactor(s,ordinaryHit){return active(s)?runPolicy(s).attack*(ordinaryHit&&enraged(s)?1+rageBonus/100:1):1;}
+ function enraged(s){return !!(modifier(s)==='rage'&&s.fight?.hp>0&&s.fight.hp*100<=s.fight.maxHp*roomMechanic(s).rageAt);}
+ function attackFactor(s,ordinaryHit){return active(s)?runPolicy(s).attack*(ordinaryHit&&enraged(s)?1+roomMechanic(s).rageBonus/100:1):1;}
  // Once per room. Status damage, normal attacks and the pet's own actions do
  // not cancel it; a direct hit from a hero skill does. No extra RNG draws.
  function recoveryTick(s){
   if(modifier(s)!=='recover')return 0;
-  const f=s.fight,q=f.dungeonRecovery;
+  const f=s.fight,q=f.dungeonRecovery,{recoverAt,recoverTime,recoverHp}=roomMechanic(s);
   if(q.phase==='ready'&&f.hp*100<=f.maxHp*recoverAt)f.dungeonRecovery={phase:'casting',end:f.elapsed+recoverTime};
   else if(q.phase==='casting'&&f.elapsed+1e-8>=q.end){
    f.dungeonRecovery={phase:'healed'};
@@ -124,7 +142,7 @@ const Roots=(()=>{
  // Trigger the regular heavy-attack warning once. A standard interrupt clears
  // the telegraph, not the spent marker, so neither a reload nor stun can re-arm it.
  function heavyWarn(s){
-  const f=s.fight;
+  const f=s.fight,{heavyAt,heavyTime}=roomMechanic(s);
   if(f.dungeonHeavy!=='ready'||f.hp*100>f.maxHp*heavyAt)return false;
   f.dungeonHeavy='spent';f.telegraph=heavyTime;return true;
  }
@@ -192,6 +210,7 @@ const Roots=(()=>{
   const f=x.fight;
   if(f===null)return true;
   const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;
+  const {heavyTime,recoverTime,barkLayers}=mechanic(id,p.tier);
   if(mod==='heavy'?(!['ready','spent'].includes(heavy)||!bounded(f.telegraph,heavyTime)||heavy==='ready'&&f.telegraph!==0):heavy!==undefined)return false;
   if(mod==='recover'?!obj(q)||!['ready','casting','stopped','healed'].includes(q.phase)||
     (q.phase==='casting'?(!Number.isFinite(q.end)||q.end<=f.elapsed||q.end>f.elapsed+recoverTime):q.end!==undefined):q!==undefined)return false;
@@ -205,6 +224,6 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomModifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,roomHeavyPower,supports,tierInfo,mechanic,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomModifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 export { Roots };
