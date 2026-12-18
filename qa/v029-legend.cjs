@@ -44,7 +44,7 @@ const near=(a,b)=>Math.abs(a-b)<1e-8;
 const identityChecks={
  chaos:(h,L)=>{for(let i=0;i<3;i++)L.hit(h,true,true,false,5,null);return near(L.raw(h,100,true,true,null),112);},
  oracle:(h,L)=>{h.mp=0;for(let i=0;i<3;i++)L.skill(h,'bolt');return h.mp>0;},
- pyro:(h,L)=>{for(let i=0;i<4;i++)L.hit(h,true,true,false,5,null);return h.fight.identityBurn===2;},
+ pyro:(h,L)=>{for(let i=0;i<4;i++)L.hit(h,true,true,false,5,null);return h.fight.identityBurn===3;},
  frostseer:(h,L)=>{for(let i=0;i<3;i++)L.hit(h,true,true,false,5,null);return h.fight.identitySlow===3;},
  bloodsage:(h,L)=>{h.hp=100;for(let i=0;i<4;i++)L.hit(h,true,true,false,5,null);return h.hp>100;},
  guardian:(h,L)=>{for(let i=0;i<3;i++)L.guard(h,0,true,10);return near(L.raw(h,100,true,false,null),115);},
@@ -96,10 +96,10 @@ console.log('PASS LEGEND.3: 45 skills, 450 rank purchases, 45 real casts, previe
 // LEGEND.4: validate all 180 nodes, budget, prerequisites, respec and persistence.
 let treeCount=0,nodeCount=0,talentPurchases=0;
 for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
- const h=G.fresh('Talent QA',Object.keys(G.races)[0]);h.path=path;h.spec=spec;h.lv=54;h.jlv=50;h.jp=1e6;
- const T=G.Talent,list=T.bySpec[spec];assert.equal(list.length,12);assert.equal(T.points(h),0);assert(!T.train(h,list[0].id));h.lv=55;assert.equal(T.points(h),1);assert(!T.train(h,list[1].id));assert(T.train(h,list[0].id));assert(!T.train(h,list[0].id));assert(T.reset(h));assert.equal(h.jp,1e6);
+ const h=G.fresh('Talent QA',Object.keys(G.races)[0]);h.path=path;h.spec=spec;h.lv=49;h.jlv=50;h.jp=1e6;
+ const T=G.Talent,list=T.bySpec[spec];assert.equal(list.length,12);assert.equal(T.points(h),0);assert(!T.train(h,list[0].id));h.lv=50;assert.equal(T.points(h),1);assert(!T.train(h,list[1].id));assert(T.train(h,list[0].id));assert(!T.train(h,list[0].id));assert(T.reset(h));assert.equal(h.jp,1e6);
  h.lv=150;h.hp=G.maxHp(h);h.mp=G.maxMp(h);assert.equal(T.points(h),20);
- for(const d of list){const old=h.jp;h.legendTalents={};if(d.requires)assert(!T.train(h,d.id));for(const earlier of list.filter(x=>x.branch===d.branch&&x.tier<d.tier)){assert(T.train(h,earlier.id));assert(T.train(h,earlier.id));}for(let i=0;i<3;i++){assert(T.train(h,d.id),d.id+' '+i);talentPurchases++;}assert(!T.train(h,d.id));assert(T.effect(h,d.effect)>=d.per*3);assert(T.reset(h));assert.equal(h.jp,old);nodeCount++;}
+ for(const d of list){const old=h.jp;h.legendTalents={};if(d.requires)assert(!T.train(h,d.id));for(const earlier of list.filter(x=>x.branch===d.branch&&x.tier<d.tier)){assert(T.train(h,earlier.id));assert(T.train(h,earlier.id));}for(let i=0;i<3;i++){assert(T.train(h,d.id),d.id+' '+i);talentPurchases++;}assert(!T.train(h,d.id));assert(T.effect(h,d.effect)>=T.value(d,3));assert(T.reset(h));assert.equal(h.jp,old);nodeCount++;}
  const buy=(d,n)=>{for(let i=0;i<n;i++)assert(T.train(h,d.id));};
  for(const d of list.slice(0,4))buy(d,3);for(const d of list.slice(4,8))buy(d,2);
  assert.equal(T.spent(h),20);assert(!T.train(h,list[8].id));const old=h.jp,refund=T.refund(h);assert(refund>0);const back=G.load(JSON.stringify(h));assert(back);assert.equal(T.spent(back),20);assert.equal(T.refund(back),refund);

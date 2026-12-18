@@ -1,6 +1,20 @@
 
 const innateLabels={shadow:['Печать ночи','Раз в 12 с прямой расовый удар по цели с менее чем 35% здоровья наносит на 6% больше урона до уменьшения защитой или сопротивлением.'],dawn:['Несгибаемая воля','При HP до 40%: −8% обычного входящего урона раз в 12 с, с учётом минимального урона.'],wild:['Зов чащи','Раз в 12 с успешная автоатака на 4 с повышает бонус скорости атаки (например, +10% → +13%, до общего лимита).']};
-function awGrowthView(){const rows=Object.entries(G.growthCatalog).filter(([k,d])=>s[d.group]===d.id);return '<section class="panel aw-growth"><h3>'+uiLabel("Расовые способности")+'</h3><div class="aw-line">'+devSkillIcon('innate:'+s.race)+'<div><b>'+esc(innateLabels[s.race][0])+'</b><small>'+esc(innateLabels[s.race][1])+'</small></div></div>'+rows.map(([k,d])=>{const q=G.growthQuote(s,k);return '<div class="aw-line">'+devSkillIcon(k)+'<div><b>'+esc(displayName('growth',k))+'</b><small>'+LosI18n.t('ui.fragment.126')+''+q.rank+'/'+d.cost.length+' · ур. '+d.lv+'</small><small>'+esc(uiLabel(growthLabels[d.stat])+' +'+infoNum(q.rank*d.per)+'%; за ранг +'+infoNum(d.per)+'%')+'</small></div>'+btn(q.cost===null?'MAX':'+ '+q.cost+' JP','awTrain:'+k,!q.can,'aw-lock')+'</div>';}).join('')+'</section>';}
+function racialGrowthText(n){
+ const tr=(ru,en)=>LosI18n.language==='ru'?ru:en;
+ const drain=displaySkillName(s,'drain'),ward=displaySkillName(s,'ward'),stun=displaySkillName(s,'stun');
+ if(s.race==='shadow')return tr(drain+' по ослабленной цели возвращает '+n+' MP, если нанесён урон.',drain+' restores '+n+' MP when it damages a weakened enemy.');
+ if(s.race==='dawn')return tr(ward+' при здоровье до 40% включает в щит ещё '+n+'% макс. HP.',ward+' adds '+n+'% max HP to the shield at 40% health or less.');
+ return tr(stun+' при прерывании тяжёлой атаки снимает свой яд и лечит: до '+n+'% макс. HP при 8 оставшихся тиках, меньше если яд уже действовал.',stun+' consumes your poison on an interrupted heavy attack to heal for up to '+n+'% max HP at 8 remaining ticks, less after poison has ticked.');
+}
+function awGrowthView(){
+ const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,rows=Object.entries(G.growthCatalog).filter(([k,d])=>s[d.group]===d.id);
+ return '<section class="panel aw-growth"><h3>'+uiLabel("Расовые способности")+'</h3><div class="aw-line">'+devSkillIcon('innate:'+s.race)+'<div><b>'+esc(innateLabels[s.race][0])+'</b><small>'+esc(innateLabels[s.race][1])+'</small></div></div>'+rows.map(([k,d])=>{
+ const q=G.growthQuote(s,k);
+ return '<div class="aw-line">'+devSkillIcon(k)+'<div><b>'+esc(displayName('growth',k))+'</b><small>'+LosI18n.t('ui.fragment.126')+q.rank+'/'+d.cost.length+' · '+tr('ур. ','level ')+d.lv+'</small><small>'+esc(uiLabel(growthLabels[d.stat])+' +'+infoNum(q.rank*d.per)+tr('%; за ранг +','%; per rank +')+infoNum(d.per)+'%')+'</small>'+
+ (q.tactic?'<small>'+esc(racialGrowthText(q.tactic))+'</small>':'')+(q.nextRank?'<small>'+esc(tr('Ранг ','Rank ')+q.nextRank+': '+racialGrowthText(q.nextTactic))+'</small>':'')+'</div>'+btn(q.cost===null?'MAX':'+ '+q.cost+' JP','awTrain:'+k,!q.can,'aw-lock')+'</div>';
+ }).join('')+'</section>';
+}
 function devSkillIcon(k){const id=DEV_ART[k];return id&&DEV_ART_ENABLED?'<img class="dev-skill-art" src="assets/skill1/'+id+'.webp" width="36" height="36" alt="">':art('magic','#b4a1db','tile');}
 
 function invForgeView(sel){if(s.items[sel]?.proposal){forgeMode='reforge';return '<div class="inv-forge">'+lootForge(sel)+'</div>';}if(awOpenId===sel)return awView(sel);const g=G.gearFor(sel);return (G.awPools[g.slot]?btn('Пробуждение','awOpen:'+sel,false,'full'):'')+invForgeBase(sel);}

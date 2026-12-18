@@ -64,7 +64,21 @@ const Echo = (() => {
   const relicNames = ['дозора','тумана','созвездия','пепла','бури','рассвета'];
   const wingForms = ['Стража','Странника','Грозы','Зари','Охотника','Целителя','Сумерек','Призывателя'];
   const wingThemes = ['льняные','туманные','лазурные','аметистовые','золотые','звёздные'];
-  const wingStats = [ {def:19,hp:185}, {atk:26,attackSpeed:4}, {atk:22,castSpeed:8}, {hp:160,evasion:2.5}, {atk:18,crit:2.5}, {hp:105,leech:1.5}, {atk:14,accuracy:3,hp:80}, {pet:5,hp:70} ];
+  // One signature stat and a smaller complement per form. No random rolls.
+  const wingStats = [
+    {def:29,hp:245},{attackSpeed:17,atk:28},{castSpeed:22,atk:15},{evasion:7,hp:120},
+    {crit:7.5,atk:13},{leech:3.75,hp:135},{accuracy:10,atk:17},{pet:12,hp:125}
+  ];
+  const wingRoles = [
+    ['Стойкость против частых ударов','Endurance under repeated hits'],
+    ['Быстрые обычные атаки','Fast basic attacks'],
+    ['Быстрое чтение заклинаний','Fast spellcasting'],
+    ['Уклонение от обычных ударов','Dodge basic hits'],
+    ['Чаще наносите критические удары','Land more critical hits'],
+    ['Прямой урон героя возвращает здоровье','Direct hero damage recovers health'],
+    ['Меньше промахов по элитам и сильным целям','Fewer misses against elite or higher-level foes'],
+    ['Урон призванных питомцев','Damage from summoned pets']
+  ];
   const catalog = {};
   for(let tier=0;tier<rarity.length;tier++) {
     for(let i=0;i<relicForms.length;i++) {
@@ -75,7 +89,7 @@ const Echo = (() => {
     }
     for(let i=0;i<wingForms.length;i++) {
       const id=`w${tier}-${i}`;
-      catalog[id]={id,slot:'wing',tier,level:unlock[tier],name:`${wingThemes[tier][0].toUpperCase()+wingThemes[tier].slice(1)} крылья ${wingForms[i]}`,stats:wingStats[i]};
+      catalog[id]={id,slot:'wing',tier,level:unlock[tier],name:`${wingThemes[tier][0].toUpperCase()+wingThemes[tier].slice(1)} крылья ${wingForms[i]}`,stats:wingStats[i],role:wingRoles[i]};
     }
   }
   Object.assign(catalog,{
@@ -270,7 +284,7 @@ const Echo = (() => {
   }
   const equippedEffects=s=>s.echo?.items[s.echo.worn.relic]?.effects.map(k=>effects[k])||[];
   const wing=s=>s.echo?.items[s.echo.worn.wing];
-  function wingBonuses(s,model=wing(s)?.model){const m=catalog[model];if(!m||m.slot!=='wing'||s.lv<m.level)return {};const scale=(.3+.14*m.tier)*Math.min(1,.18+s.lv/183);return Object.fromEntries(Object.entries(m.stats).map(([k,n])=>[k,['atk','def','hp'].includes(k)?Math.floor(n*scale):Math.round(n*scale*10)/10]));}
+  function wingBonuses(s,model=wing(s)?.model){const m=catalog[model];if(!m||m.slot!=='wing'||s.lv<m.level)return {};const scale=(.32+.136*m.tier)*Math.min(1,.58+s.lv/355);return Object.fromEntries(Object.entries(m.stats).map(([k,n])=>[k,['atk','def','hp'].includes(k)?Math.floor(n*scale):Math.round(n*scale*10)/10]));}
   const buffCache=new WeakMap();
   function cachedStat(s,k){const item=wing(s);if(!item)return 0;let q=buffCache.get(s);if(!q||q.model!==item.model||q.lv!==s.lv){q={model:item.model,lv:s.lv,stats:wingBonuses(s,item.model)};buffCache.set(s,q);}return q.stats[k]||0;}
   function matches(s,when,e) {

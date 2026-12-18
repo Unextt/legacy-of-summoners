@@ -32,7 +32,8 @@ function stress(G){
   G.checkpoint(s,1796900000000);const snapshot=JSON.stringify(s);
   ok(G.load(snapshot),'extreme load '+spec+' '+mode);const stats=G.stats(s);
   ok(stats.interval>=.25&&stats.crit<1&&stats.critMult<=2.8,'caps');
-  for(const k in L.stats)ok(L.stat(s,k)<=L.stats[k].cap,k);
+  const raw=L.totals(s);
+  for(const [k,d] of Object.entries(L.stats))ok(d.cap===null?L.stat(s,k,raw)===L.round(raw[k]||0):L.stat(s,k,raw)<=d.cap,k);
   const duel=G.WorldArena.play(s,G.WorldArena.offers(s).choices[0].id,'balanced',1796900000000,1);
   ok(duel&&JSON.stringify(s)===snapshot,'PvP');
   ok(G.start(s,'eternalking'),'boss');let n=13,t=0;

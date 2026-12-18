@@ -5236,8 +5236,8 @@
     "magic strike, burn. Scalable effects are boosted by class charges."
   ],
   "skill.legend_pyro_2.desc": [
-    "магический удар, детонация горения. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, detonate burn. Scalable effects are boosted by class charges."
+    "Наносит магический удар и превращает 90% оставшегося горения в прямой урон до защиты цели.",
+    "Deals magic damage and converts 90% of the remaining burn into direct damage before mitigation."
   ],
   "skill.legend_pyro_3.desc": [
     "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
@@ -5540,8 +5540,8 @@
     "Heat"
   ],
   "identity.pyro.desc": [
-    "Четыре магических попадания воспламеняют цель на два тика горения.",
-    "Four magic hits ignite the target for two burn ticks."
+    "Четыре магических попадания воспламеняют цель на три тика горения.",
+    "Four magic hits ignite the target for three burn ticks."
   ],
   "identity.frostseer.name": [
     "Иней",
@@ -5740,8 +5740,8 @@
     "Burn damage per tick"
   ],
   "skill.effect.igniteMax": [
-    "Макс. доп. урон детонации горения",
-    "Max bonus burn detonation damage"
+    "Доля оставшегося горения до защиты цели",
+    "Share of remaining burn before mitigation"
   ],
   "skill.effect.regularSlow": [
     "Замедление обычной цели",

@@ -9,7 +9,9 @@ import { City } from '../quests/city.mjs';
 import { maxHp, maxMp } from '../characters/stats.mjs';
 import { note, heroReaction } from '../core/profile.mjs';
 // rules
-const itemBonus=(s,k,stat)=>{const a=s.items?.[k],g=gearFor(k);if(!a||!g||a.broken)return 0;let v=(g[stat]||0)+(affixes[a.affix]?.[stat]||0);if(g[stat]||stat==='atk'&&g.slot==='weapon')v+=(a.grade-1)*Math.max(1,Math.floor((g[stat]||0)*.12));if(stat==='atk'&&g.slot==='weapon')v+=a.plus*Math.max(3,Math.round((g.atk||0)*.025));if(stat==='def'&&['armor','head','feet'].includes(g.slot))v+=a.plus*Math.max(1,Math.round((g.def||0)*.018));for(const st of a.stones){const t=stoneTypes[st];if(t?.stat===stat)v+=stoneValue(st,g.rank);}return v+rarityBonus(a,g,stat);};
+// Additional sharpening value only at milestones; applies equally to legacy items.
+const sharpeningSteps=(a,g)=>a.plus+(g.lv>=20?[0,1,2,4,6][Math.min(4,Math.floor(a.plus/5))]:0);
+const itemBonus=(s,k,stat)=>{const a=s.items?.[k],g=gearFor(k);if(!a||!g||a.broken)return 0;let v=(g[stat]||0)+(affixes[a.affix]?.[stat]||0);if(g[stat]||stat==='atk'&&g.slot==='weapon')v+=(a.grade-1)*Math.max(1,Math.floor((g[stat]||0)*.12));if(stat==='atk'&&g.slot==='weapon')v+=sharpeningSteps(a,g)*Math.max(3,Math.round((g.atk||0)*.025));if(stat==='def'&&['armor','head','feet'].includes(g.slot))v+=sharpeningSteps(a,g)*Math.max(1,Math.round((g.def||0)*.018));for(const st of a.stones){const t=stoneTypes[st];if(t?.stat===stat)v+=stoneValue(st,g.rank);}return v+rarityBonus(a,g,stat);};
 const dropQuality=new WeakMap();
 const rarityNames=['Обычный','Необычный','Редкий','Эпический','Легендарный','Мифический'];
 const rarityColors=['#a1a5ac','#62bb79','#65a5ef','#b785ec','#e7b34f','#f06d71'];
@@ -42,7 +44,7 @@ const Loot32=(()=>{
   return ()=>{x=(x+0x6d2b79f5)|0;let t=Math.imul(x^x>>>15,1|x);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296};
  }
  const size=(a,g)=>rarityOf(a,g);
- const value=(a,g,l)=>R.amount(g,l.key,size(a,g),l.roll);
+ const value=(a,g,l,index=a.lines?.findIndex(x=>x.key===l.key))=>R.amount(g,l.key,size(a,g),l.roll,index===0);
  const available=(g,keys)=>R.pools[g.slot].filter(k=>k!==g.profile&&!keys.includes(k));
  function choose(g,keys,rng,family){
   let pool=available(g,keys);
@@ -88,7 +90,7 @@ const Loot32=(()=>{
   for(const id of Object.keys(counts))for(const t of R.catalog[id].tiers)if(counts[id]>=t.count)raw[t.stat]=(raw[t.stat]||0)+t.value;
   return raw;
  }
- function stat(s,k,lines=totals(s)){return Math.min(R.stats[k].cap,R.round(lines[k]||0))}
+ function stat(s,k,lines=totals(s)){const {softCap,cap}=R.stats[k],raw=lines[k]||0;return cap===null?R.round(raw):Math.min(cap,R.round(Math.min(raw,softCap)+Math.max(0,raw-softCap)*.5));}
  function quote(s,id,mode,index=0,locks=[],family='any'){
   const a=s.items?.[id],g=gearFor(id);
   if(!g||!a||!s.owned.includes(id)||s.fight||s.run||a.broken||a.proposal||a.awaken?.pending||

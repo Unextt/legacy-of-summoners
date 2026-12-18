@@ -38,11 +38,11 @@ function pair(s){const a=G.grantPet(s,'wolf'),b=G.grantPet(s,'wolf');assert(G.as
  }
 }
 {
- const s=profile('summoner','beast',65),k='legend_beast_1';s.skill[k]=1;s.jp=10000;
- assert(!G.skillCanTrain(s,k));s.lv=150;s.jp=20;assert(!G.skillCanTrain(s,k));s.jp=10000;assert(G.skillCanTrain(s,k));
+ const k='legend_beast_1',second=G.skillRankLevel(G.skills[k],2),s=profile('summoner','beast',second-1);s.skill[k]=1;s.jp=10000;
+ assert(!G.skillCanTrain(s,k));s.lv=second;assert(G.skillCanTrain(s,k));s.lv=150;s.jp=20;assert(!G.skillCanTrain(s,k));s.jp=10000;assert(G.skillCanTrain(s,k));
  for(const id of Object.keys(G.skills))if(id!==k)s.skill[id]=G.skillMaxRank(G.skills[id]);
  const alert=html.match(/if\(tab==='skills'\)return ([^;]+);/)[1];
- const hasAlert=new Function('G','s','return '+alert);assert(hasAlert(G,s));s.lv=65;assert(!hasAlert(G,s));s.lv=150;s.jp=20;assert(!hasAlert(G,s));
+ const hasAlert=new Function('G','s','return '+alert);assert(hasAlert(G,s));s.lv=second-1;assert(!hasAlert(G,s));s.lv=150;s.jp=20;assert(!hasAlert(G,s));
 }
 const sig={chaos:'calamity',oracle:'renewal',guardian:'bastion',ravager:'frenzy',beast:'huntcall',spirit:'spiritward'};
 function cast(path,spec,k,rank,card,race='shadow'){

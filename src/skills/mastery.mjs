@@ -2,7 +2,7 @@
 const PM=(function makeMastery(){
  const paths={mage:[["reservoir","Резерв маны","mp",1],["focus","Концентрация","castSpeed",1]],warrior:[["constitution","Закалка","hp",1],["precision","Владение оружием","accuracy",1]],summoner:[["bond","Связь с питомцем","pet",1],["vitality","Стойкость призывателя","hp",1]]};
  const specs={chaos:["Сила хаоса","atk",1],oracle:["Источник маны","mp",1],pyro:["Пламенный ритм","castSpeed",1],frostseer:["Ледяное спокойствие","castSpeed",1],bloodsage:["Крепость крови","hp",1],guardian:["Несокрушимость","hp",1],ravager:["Боевой ритм","attackSpeed",1],assassin:["Точный клинок","accuracy",1],templar:["Священная броня","hp",1],ranger:["Безошибочный выстрел","accuracy",1],beast:["Звериная мощь","pet",1],spirit:["Живая душа","hp",1],dragonmaster:["Драконья связь","pet",1],wardenpet:["Защита стаи","hp",1],soulbinder:["Резерв душ","mp",1]};
- const catalog={};for(const [path,list] of Object.entries(paths))list.forEach(([id,name,stat,per],i)=>{catalog["path_"+path+"_"+id]={path,name,stat,per,lv:i?35:20,job:i?20:10,cost:[120,240,480]};});
+ const catalog={};for(const [path,list] of Object.entries(paths))list.forEach(([id,name,stat,per],i)=>{catalog["path_"+path+"_"+id]={path,name,stat,per,lv:10,job:3,cost:[120,240,480]};});
  for(const [spec,[name,stat,per]] of Object.entries(specs))catalog["spec_"+spec]={spec,name,stat,per,lv:65,job:10,cost:[200,400,800]};
  // LEGEND.1: separate rank track, no change to legacy three-rank passives.
  for(const [spec,[name,stat]] of Object.entries(specs))catalog['legend_'+spec]={spec,name:'Мастерство специализации',stat,per:.1,lv:50,job:50,legend:true,cost:Array.from({length:100},(_,i)=>550+i*10)};
@@ -11,25 +11,85 @@ const PM=(function makeMastery(){
  const clean=(s,raw)=>{const a={};if(!raw||typeof raw!=="object"||Array.isArray(raw))return a;for(const [k,d] of Object.entries(catalog))if(Object.hasOwn(raw,k)&&belongs(s,d)&&Number.isInteger(raw[k])&&raw[k]>=1&&raw[k]<=limit(s,d))a[k]=raw[k];return a;};
  const effects=s=>{const out={hp:0,mp:0,atk:0,pet:0,accuracy:0,evasion:0,attackSpeed:0,castSpeed:0};for(const [k,n] of Object.entries(clean(s,s.professionMastery)))out[catalog[k].stat]+=n*catalog[k].per;for(const k of ['hp','mp','atk','pet'])out[k]+=Talent.effect(s,k);return out;};
  const quote=(s,k)=>{if(!Object.hasOwn(catalog,k))return null;const d=catalog[k],rank=clean(s,s.professionMastery)[k]||0,cost=d.cost[rank]??null,job=Math.min(d.job,s.legacyProgress?10:50),eligible=belongs(s,d)&&(!!d.path&&!!s.spec||s.jlv>=job);const cap=limit(s,d);return {rank,cost,eligible,cap,can:eligible&&rank<cap&&cost!==null&&!s.fight&&!s.run&&Number.isSafeInteger(s.jp)&&s.jp>=cost};};
- const train=(s,k)=>{const q=quote(s,k);if(!q?.can)return false;const a=clean(s,s.professionMastery);a[k]=q.rank+1;s.jp-=q.cost;s.professionMastery=a;return true;};
- return {catalog,clean,effects,quote,train};
+ const train=(s,k,milestone=false)=>{const q=milestone?bulkQuote(s,k):quote(s,k);if(!q?.can)return false;const a=clean(s,s.professionMastery);a[k]=q.target??q.rank+1;s.jp-=q.cost;s.professionMastery=a;return true;};
+ // Keep every existing rank and its JP cost. The UI buys a complete ten-rank milestone at once.
+ const bulkQuote=(s,k)=>{const d=catalog[k];if(!Object.hasOwn(catalog,k)||!d.legend)return null;const q=quote(s,k),target=Math.min(100,(Math.floor(q.rank/10)+1)*10),cost=q.rank===100?null:d.cost.slice(q.rank,target).reduce((a,b)=>a+b,0);return {...q,target,cost,can:q.eligible&&q.cap>=target&&cost!==null&&!s.fight&&!s.run&&!s.offlineTarget&&Number.isSafeInteger(s.jp)&&s.jp>=cost};};
+ const signatures={chaos:'calamity',oracle:'renewal',guardian:'bastion',ravager:'frenzy',beast:'huntcall',spirit:'spiritward'};
+ const mechanics={
+  path_mage_reservoir:{skill:'arcane',kind:'mana',at:n=>2*n},
+  path_mage_focus:{skill:'ward',kind:'arcaneCd',at:n=>n},
+  path_warrior_constitution:{skill:'cleave',kind:'heavyWard',at:n=>4*n},
+  path_warrior_precision:{skill:'cleave',kind:'heroNext',at:n=>.5*n},
+  path_summoner_bond:{skill:'bond',kind:'petNext',at:n=>.5*n},
+  path_summoner_vitality:{skill:'bond',kind:'lowWard',at:n=>4*n},
+ };
+ const legendTypes={mage:{kind:'mana',at:n=>3+n},warrior:{kind:'heroNext',at:n=>.4+.1*n},summoner:{kind:'petNext',at:n=>.4+.1*n}};
+ const impact=(s,k,n)=>{const d=catalog[k];if(!Object.hasOwn(catalog,k)||!n)return null;
+  if(d.legend){const band=Math.floor(n/10),rule=legendTypes[s.path];return band&&rule?{skill:signatures[d.spec]||'sig_'+d.spec,kind:rule.kind,value:Math.round(rule.at(band)*10)/10}:null;}
+  const rule=mechanics[k];return rule?{skill:rule.skill,kind:rule.kind,value:rule.at(n)}:null;
+ };
+ const followUp=(s,k,maxHealth,maxMana)=>{const f=s.fight;if(!f||!s.professionMastery)return;
+  for(const [key,n] of Object.entries(s.professionMastery)){const d=catalog[key];if(!Object.hasOwn(catalog,key)||!belongs(s,d)||!Number.isInteger(n)||n<1||n>limit(s,d))continue;
+   const a=impact(s,key,n);if(!a||a.skill!==k)continue;const v=a.value;
+   switch(a.kind){
+    case 'mana':s.mp=Math.min(maxMana(s),s.mp+v);break;
+    case 'arcaneCd':if(f.cd.arcane>0)f.cd.arcane=Math.max(0,f.cd.arcane-v);break;
+    case 'heroNext':f.heroNext=Math.min(f.heroNext,Math.max(.25,f.heroNext-v));break;
+    case 'petNext':if(s.pets[s.activePet])f.petNext=Math.min(f.petNext,Math.max(.25,f.petNext-v));break;
+    case 'heavyWard':case 'lowWard':{if(a.kind==='heavyWard'&&!(f.telegraph>0))break;const H=maxHealth(s);if(a.kind==='lowWard'&&s.hp>=H*.5)break;const shield=Math.ceil(H*v/100);if(shield>f.shield){f.shield=shield;f.effects.ward=Math.max(f.effects.ward||0,4);}break;}
+   }
+  }
+ };
+ return {catalog,clean,effects,quote,train,bulkQuote,impact,followUp};
 })();
 // LEGEND.4: three paths, 12 nodes of three ranks, 20 earned points.
 const Talent=(()=>{
  const rows=[{"spec":"chaos","branches":["Разрушение","Устойчивость хаоса","Повеление бездной"],"names":["Сила распада","Глубина разлома","Грань гибели","Эхо коллапса","Крепость пустоты","Поглощение хаоса","Кожа бездны","Покров разлома","Запас хаоса","Экономия рун","Стабилизация","Владыка нестабильности"],"off":"atk","special":"finisher"},{"spec":"oracle","branches":["Возмездие","Покровительство","Предвидение"],"names":["Свет пророчества","Сила видения","Благословение","Вспышка знания","Жизненный источник","Чистый свет","Оберег судьбы","Небесный щит","Вечная мана","Мудрость оракула","Ясность мысли","Глас судьбы"],"off":"atk","special":"support"},{"spec":"pyro","branches":["Пламя","Жаростойкость","Горнило"],"names":["Искра","Сила пожара","Пепельная рана","Солнечная вспышка","Сердце печи","Тёплый пепел","Огнеупорность","Пламенный покров","Жар маны","Искусство пламени","Раздувание углей","Вечный огонь"],"off":"atk","special":"dot"},{"spec":"frostseer","branches":["Мороз","Ледяная защита","Зимняя воля"],"names":["Осколок льда","Ледяной удар","Холодный приговор","Разлом ледника","Сердце зимы","Ледяное восстановление","Морозная броня","Стена льда","Глубины холода","Чистый иней","Зимний ритм","Вечная мерзлота"],"off":"atk","special":"finisher"},{"spec":"bloodsage","branches":["Кровавая жатва","Живучесть","Алый ритуал"],"names":["Кровавая сила","Алый разряд","Долгая рана","Кровавый экстаз","Жизнь в крови","Вампирический дар","Плоть мудреца","Кровяная печать","Резерв крови","Цена ритуала","Пульс","Алый завет"],"off":"atk","special":"dot"},{"spec":"guardian","branches":["Контратака","Бастион","Дисциплина"],"names":["Сила щита","Боевой ответ","Кара поверженных","Неотвратимость","Стальная воля","Второй рубеж","Несокрушимая сталь","Крепость","Резерв защитника","Отточенный приём","Боевая выдержка","Ветеран"],"off":"atk","special":"finisher"},{"spec":"ravager","branches":["Разрушение","Выносливость","Ярость"],"names":["Мощь удара","Ломатель","Добивающий натиск","Взрыв ярости","Грубая сила","Жажда жизни","Закалка","Костяной заслон","Боевой запас","Экономный удар","Неукротимость","Безудержная ярость"],"off":"atk","special":"finisher"},{"spec":"assassin","branches":["Убийство","Тень","Метка смерти"],"names":["Острый клинок","Тайный удар","Ядовитая сталь","Смертный час","Тело тени","Теневая живучесть","Ускользание","Плащ ночи","Тайный резерв","Лёгкость клинка","Охота в тени","Безмолвная казнь"],"off":"atk","special":"dot"},{"spec":"templar","branches":["Правосудие","Священная броня","Воздаяние"],"names":["Меч света","Священный удар","Приговор","Свет суда","Обет стойкости","Благодать","Броня веры","Святой барьер","Источник веры","Чистый обряд","Верность обету","Высшее воздаяние"],"off":"atk","special":"finisher"},{"spec":"ranger","branches":["Охота","Выживание","След добычи"],"names":["Меткий выстрел","Сила стрелы","Глубокая рана","Звериный приговор","Жизнь следопыта","Лесное лечение","Походная закалка","Укрытие","Запас охотника","Лёгкое натяжение","Чтение следов","Неотступная охота"],"off":"atk","special":"dot"},{"spec":"beast","branches":["Клыки","Защита стаи","Инстинкт"],"names":["Мощь зверя","Зов охоты","Хищный бросок","Свирепость","Жизнь вожака","Звериная живучесть","Шкура вепря","Защита вожака","Дух стаи","Послушание","Ритм охоты","Первобытный инстинкт"],"off":"pet","special":"petStrike"},{"spec":"spirit","branches":["Сила духов","Хранение","Свет духа"],"names":["Сила призыва","Эхо духов","Милость духов","Сияние","Духовная жизнь","Тихое исцеление","Духовный оберег","Незримая стена","Душевный резерв","Спокойствие","Созвучие","Хранитель света"],"off":"pet","special":"support"},{"spec":"dragonmaster","branches":["Драконья мощь","Чешуя","Пламя дракона"],"names":["Коготь дракона","Древняя мощь","Дыхание пламени","Воля древних","Драконье сердце","Живучая чешуя","Панцирь","Крыло-защитник","Драконья мана","Узы дракона","Ритм крыльев","Наследие вирма"],"off":"pet","special":"dot"},{"spec":"wardenpet","branches":["Сила стаи","Оплот","Сплочённость"],"names":["Удар вожака","Сила единства","Общая помощь","Зов стаи","Жизнь вожака","Уход за стаей","Оплот стаи","Круг защиты","Резерв вожака","Согласие","Ритм стаи","Нерушимый круг"],"off":"pet","special":"support"},{"spec":"soulbinder","branches":["Слияние","Нерушимая связь","Резонанс"],"names":["Сила душ","Сплетение душ","Совместный удар","Триединая сила","Сердце связи","Обмен жизнью","Защита душ","Завеса связи","Резерв душ","Экономия резонанса","Согласование","Вечный резонанс"],"off":"pet","special":"petStrike"}];
+ // Foundation talents spend old rank IDs, so existing allocations work without migration.
+ const signatures={
+  chaos:['«Разлом» при двух зарядах и выше наносит дополнительный урон (доля атаки)','Rift with at least two charges deals extra damage (share of attack)',[60,80,100],'%'],
+  oracle:['«Обновление» при здоровье ниже 50% возвращает долю максимальной маны','Renewal below 50% health restores a share of maximum mana',[6,8,10],'%'],
+  pyro:['«Метеор» по горящей цели продлевает горение на тик (до пяти), возвращает ману; каждый третий тик непрерывного горения усилен на 50%','Meteor on a burning target adds one tick (up to five) and restores mana; every third consecutive burn tick deals 50% extra',[2,4,6],' MP'],
+  frostseer:['«Ледяная печать» по замедленной цели наносит дополнительный урон (доля атаки)','Ice Seal on a slowed target deals extra damage (share of attack)',[60,80,100],'%'],
+  bloodsage:['«Кровавый вихрь» при здоровье ниже 65% даёт дополнительное лечение (доля макс. HP)','Blood Whirl below 65% health heals for an extra share of max HP',[5,7,9],'%'],
+  guardian:['«Бастион» при двух зарядах и выше тратит их на усиление следующего физического попадания в течение 5 с','Bastion with at least two charges spends them to boost the next physical hit within 5s',[38,46,54],'%'],
+  ravager:['«Ярость» при здоровье ниже 65% наносит дополнительный урон (доля атаки)','Frenzy below 65% health deals extra damage (share of attack)',[55,75,95],'%'],
+  assassin:['«Точный разрез» при полной Метке смерти может её потратить даже до порога 40% HP; усиление такого попадания','Precision Slash can spend a full Death Mark above 40% enemy health; bonus damage on that hit',[35,45,55],'%'],
+  templar:['«Световая крепость» с уже активным щитом даёт прибавку к новому щиту (доля макс. HP)','Light Fortress with an active shield adds a share of max HP to the new shield',[5,7,9],'%'],
+  ranger:['«Залп» по кровоточащей цели добавляет сильный тик без сброса таймера (доля атаки)','Volley on a bleeding target adds a strong tick without resetting its timer (share of attack)',[50,65,80],'%'],
+  beast:['«Дикий натиск» при активной связи ускоряет автоатаку боевого питомца и усиливает её (в течение 3 с)','Wild Charge under Bond hastens a combat pet’s next basic attack and boosts it (within 3s)',[30,40,50],'%'],
+  spirit:['«Духовный оберег» при здоровье ниже 60% и призванном питомце доводит щит до доли макс. HP','Spirit Ward below 60% health with a summoned pet raises the shield to a share of max HP',[24,27,30],'%'],
+  dragonmaster:['«Зов древних» под связью с боевым питомцем поджигает на 4 тика (урон тика — доля атаки героя)','Call of the Ancients under Bond with a combat pet ignites for 4 ticks (damage per tick as a share of hero attack)',[40,50,60],'%'],
+  wardenpet:['«Общее дыхание» при HP ниже 70% и призванном питомце создаёт защиту стаи на 6 с (доля макс. HP)','Shared Breath below 70% health with a summoned pet gains Pack Ward for 6s (share of max HP)',[15,20,25],'%'],
+  soulbinder:['«Печать единства» с двумя питомцами усиливает следующий удар боевого питомца (в течение 4 с)','Seal of Unity with two pets strengthens the next combat pet strike within 4s',[55,65,75],'%']
+ };
+ const foundation={
+  guardCharge:['Заряд за поглощённый щитом обычный удар. Интервал','Gain a class charge when a shield absorbs a normal hit. Interval',[8,7,6],' s'],
+  castTempo:['Навык сокращает ожидание зарядов, не чаще раза в 2 с. Сокращение','Casting a skill cuts charge recovery, at most once per 2s. Reduction',[.75,1.125,1.5],' s']
+ };
+ const capstones={
+  chargedPower:['При двух классовых зарядах усиливает изученный эффект особого навыка','With at least two class charges, strengthens the trained signature rider',[20,35,50],'%'],
+  ember:['Дополнительно усиливает каждый третий тик непрерывного горения','Further strengthens every third consecutive burn tick',[15,30,45],'%'],
+  barrier:['Расовый щит или особый навык во время замаха блокирует часть ближайшего тяжёлого удара (от макс. HP); окно 4 с, отдых 12 с','Your racial ward or signature during a windup blocks part of the next heavy hit (share of max HP); 4s window, 12s cooldown',[8,12,16],'%'],
+  proc:['Особый навык во время восстановления запоминает один заряд на потом. Интервал','Your signature banks a charge during resource recovery. Interval',[12,10,8],' s']
+ };
+ const capstoneCopy=(spec,kind)=>kind==='chargedPower'&&spec==='pyro'?capstones.ember:capstones[kind];
+ const foundationCopy=(spec,key)=>key==='signature'||key==='meteorEmber'?signatures[spec]:foundation[key];
  const effectsInfo={meteorEmber:['Метеор по горящей цели продлевает горение на один тик (до пяти) и возвращает ману',2,' MP'],atk:['Атака',1,'%'],pet:['Атака питомца',1,'%'],skillPower:['Прямой урон новых навыков',2,'%'],dot:['Урон нового горения и кровотечения',3,'%'],support:['Лечение и щиты новых навыков',3,'%'],petStrike:['Прямой урон новых навыков питомца',3,'%'],finisher:['Прямой урон новых навыков при HP врага ≤ 40%',3,'%'],chargedPower:['Дополнительный бонус новых навыков при полных зарядах',3,'%'],hp:['Максимальное HP',1.5,'%'],heal:['Собственное лечение',2,'%'],guard:['Снижение обычного урона',1,'%'],barrier:['Щиты и защита стаи новых навыков',3,'%'],mp:['Максимальное MP',2,'%'],skillCost:['Снижение расхода MP новых навыков',2,'%'],recovery:['Сокращение восстановления классового ресурса',.5,' с'],proc:['Сила эффекта классового ресурса',5,'%']};
  const catalog={},bySpec={};
- for(const row of rows){const es=[row.spec==='pyro'?'meteorEmber':row.off,'skillPower',row.special,'chargedPower','hp','heal','guard','barrier','mp','skillCost','recovery','proc'];bySpec[row.spec]=[];for(let i=0;i<12;i++){const branch=Math.floor(i/4),tier=i%4,id='tal_'+row.spec+'_'+(i+1),effect=es[i],[label,per,unit]=effectsInfo[effect];const d={id,spec:row.spec,branch,tier,branchName:row.branches[branch],name:row.names[i],effect,label,per,unit,lv:[55,75,95,115][tier],cost:Array.from({length:3},(_,r)=>[900,1300,1800,2400][tier]+300*r),requires:tier?'tal_'+row.spec+'_'+i:null};catalog[id]=d;bySpec[row.spec].push(d);}}
- const points=s=>Object.hasOwn(bySpec,s.spec)?Math.max(0,Math.min(20,Math.floor((s.lv-50)/5))):0;
+ for(const row of rows){const es=[row.spec==='pyro'?'meteorEmber':'signature','skillPower',row.special,'chargedPower','guardCharge','heal','guard','barrier','castTempo','skillCost','recovery','proc'];bySpec[row.spec]=[];for(let i=0;i<12;i++){const branch=Math.floor(i/4),tier=i%4,id='tal_'+row.spec+'_'+(i+1),effect=es[i],copy=foundationCopy(row.spec,effect),[label,per,unit]=copy?[copy[0],null,copy[3]]:effectsInfo[effect];const d={copy,capstone:capstoneCopy(row.spec,effect),id,spec:row.spec,branch,tier,branchName:row.branches[branch],name:row.names[i],effect,label,per,unit,lv:[50,75,95,115][tier],cost:Array.from({length:3},(_,r)=>[900,1300,1800,2400][tier]+300*r),requires:tier?'tal_'+row.spec+'_'+i:null};catalog[id]=d;bySpec[row.spec].push(d);}}
+ const points=s=>Object.hasOwn(bySpec,s.spec)?(s.lv<50?0:Math.max(1,Math.min(20,Math.floor((s.lv-50)/5)))):0;
  const read=s=>s.legendTalents&&typeof s.legendTalents==='object'&&!Array.isArray(s.legendTalents)?s.legendTalents:{};
  const spent=s=>(bySpec[s.spec]||[]).reduce((n,d)=>n+(read(s)[d.id]||0),0);
  const valid=(s,raw)=>{if(raw===undefined)return {};if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;const out={};let sum=0;for(const [id,n] of Object.entries(raw)){const d=catalog[id];if(!Object.hasOwn(catalog,id)||d.spec!==s.spec||s.lv<d.lv||!Number.isInteger(n)||n<1||n>3)return null;out[id]=n;sum+=n;}if(sum>points(s))return null;for(const id of Object.keys(out)){const d=catalog[id];if(d.requires&&(out[d.requires]||0)<2)return null;}return out;};
- const effect=(s,key)=>{if(s.lv<55||!s.legendTalents)return 0;let n=0;for(const d of bySpec[s.spec]||[])if(d.effect===key)n+=(read(s)[d.id]||0)*d.per;return n;};
+ const value=(d,rank)=>rank>0?(d.copy?d.copy[2][rank-1]??0:rank*d.per):0;
+ const effect=(s,key)=>{if(s.lv<50||!s.legendTalents)return 0;let n=0;for(const d of bySpec[s.spec]||[])if(d.effect===key)n+=value(d,read(s)[d.id]||0);return n;};
+ const capstone=(s,key)=>{if(s.lv<115)return 0;const d=(bySpec[s.spec]||[]).find(x=>x.effect===key&&x.capstone);return d?.capstone[2][(read(s)[d.id]||0)-1]||0;};
  const idle=s=>!s.fight&&!s.run&&!s.offlineTarget;
  const quote=(s,id)=>{if(!Object.hasOwn(catalog,id))return null;const d=catalog[id],rank=read(s)[id]||0,cost=d.cost[rank]??null,free=points(s)-spent(s),eligible=s.spec===d.spec&&s.lv>=d.lv&&(!d.requires||(read(s)[d.requires]||0)>=2);return {rank,cost,free,eligible,can:eligible&&free>0&&cost!==null&&idle(s)&&Number.isSafeInteger(s.jp)&&s.jp>=cost};};
  const train=(s,id)=>{const q=quote(s,id);if(!q?.can||!valid(s,read(s)))return false;s.legendTalents={...read(s),[id]:q.rank+1};s.jp-=q.cost;return true;};
  const refund=s=>{let n=0;for(const d of bySpec[s.spec]||[])for(let i=0;i<(read(s)[d.id]||0);i++)n+=d.cost[i];return n;};
  const reset=s=>{if(!idle(s)||!valid(s,read(s))||!spent(s)||!Number.isSafeInteger(s.jp+refund(s)))return false;s.jp+=refund(s);s.legendTalents={};s.hp=Math.min(s.hp,maxHp(s));s.mp=Math.min(s.mp,maxMp(s));return true;};
- return {catalog,bySpec,points,spent,effect,valid,quote,train,refund,reset};
+ return {catalog,bySpec,points,spent,effect,value,capstone,valid,quote,train,refund,reset};
 })();
 export { PM, Talent };

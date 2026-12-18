@@ -4,8 +4,8 @@ const ArtifactRules=(()=>{
  const families={attack:'Атака',defense:'Защита',magic:'Магия',pet:'Призыв'};
  const slots=['weapon','armor','head','feet','ring','belt'];
  const records=[
-  ['crit','Шанс крита','п.п.','attack','0245',1.25,4,'stats.crit'],
-  ['critMult','Критический урон','п.п.','attack','0124',3.3,10,'stats.critMult'],
+  ['crit','Шанс крита','п.п.','attack','0245',3.6,4,'stats.crit'],
+  ['critMult','Критический урон','п.п.','attack','0124',8,10,'stats.critMult'],
   ['leech','Вампиризм','%','attack','01345',.68,2.4,'growthLife'],
   ['hpPct','Макс. HP','%','defense','12345',1.6,6,'maxHp'],
   ['mpPct','Макс. MP','%','magic','012345',2.4,9,'maxMp'],
@@ -17,7 +17,11 @@ const ArtifactRules=(()=>{
   ['regen','Восстановление MP','%','magic','12345',3,10,'growthRegenRates'],
   ['heal','Лечение навыками','%','defense','012345',1.6,5,'growthOwnHeal']
  ];
- const stats=Object.fromEntries(records.map(([id,name,unit,family,allowed,max,cap,apply])=>[id,{id,name,unit,family,slots:[...allowed].map(i=>slots[i]),max,cap,apply,level:1,minRoll:60,maxRoll:100,group:id,source:['model','line','set'],stack:'sum'}]));
+ // Focused builds keep gaining after the old artifact limit, at half rate
+ // until the new artifact-only hard limit. Combat-wide limits still apply.
+ const directStats=new Set(['crit','critMult','attackSpeed','castSpeed']);
+ const focusedCaps={hpPct:9,mpPct:13,accuracy:8,evasion:5,petPct:14,heal:7};
+ const stats=Object.fromEntries(records.map(([id,name,unit,family,allowed,max,softCap,apply])=>[id,{id,name,unit,family,slots:[...allowed].map(i=>slots[i]),max,softCap:directStats.has(id)?null:softCap,cap:directStats.has(id)?null:focusedCaps[id]??softCap,apply,level:1,minRoll:60,maxRoll:100,group:id,source:['model','line','set'],stack:'sum'}]));
  const sets={
   hunter:['Кровавый охотник','leech',.5,'critMult',4],
   bastion:['Несокрушимый','hpPct',2,'heal',3],
@@ -37,8 +41,11 @@ const ArtifactRules=(()=>{
   belt:['hpPct','regen','petPct','evasion','heal','mpPct']
  };
  const round=x=>Math.round(x*100)/100;
- const amount=(g,key,q,roll)=>round(stats[key].max*(.25+.75*g.rank/7)*(1-.065*Math.max(0,q-1))*(g.fate?.78:1)*roll/100);
- const signature=g=>g.art32?round(stats[g.profile].max*(.32+.68*g.rank/7)*(g.family?.85:1.55)):0;
+ // R1.4: rarity no longer reduces an already earned line. The first
+ // saved line is the forge's focus; line order, rolls and drop RNG are unchanged.
+ const amount=(g,key,q,roll,primary=false)=>round(stats[key].max*(.25+.75*g.rank/7)*(1.72+.12*Math.max(0,q-1))*(primary?1.35:1)*(g.fate?.78:1)*roll/100);
+ const signatureMax={crit:1.25,critMult:3.3};
+ const signature=g=>g.art32?round((signatureMax[g.profile]??stats[g.profile].max)*(.32+.68*g.rank/7)*(g.family?.85:1.55)):0;
  function addModels(gear){
   const anchors=Object.entries(gear).filter(([id,g])=>id!=='twig'&&!g.dropOnly);
   const levels=[1,6,10,15,20,25,30,35,40,45,50,55,60,65,70,75,79,80,85,90,95,100,105,110,115,120,128,135,140,150];

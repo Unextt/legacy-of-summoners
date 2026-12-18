@@ -39,7 +39,7 @@ let browser;
  await page.waitForFunction(()=>typeof s!=='undefined'&&s?.name==='R1.4 Browser QA');
  const read=()=>page.evaluate(({staff,wings})=>({
   rank:G.Talent.spent(s),staffEquipped:s.weapon===staff,wingEquipped:s.echo.worn.wing===wings,
-  talentHasCopy:talentTreeView().includes('продлевает горение на один тик'),
+  talentHasCopy:talentTreeView().includes('продлевает горение на тик')&&talentTreeView().includes('каждый третий тик'),
   staffHasCopy:fateEffectLabel(G.gearFor(staff)).includes('+12%'),
   wingsHaveCopy:echoWingStats(G.Echo.catalog['w5-2']).includes('Скорость колдовства'),
  }),{staff,wings});
@@ -50,5 +50,26 @@ let browser;
  await page.locator('[data-los-text="launch.enter"]').click();
  await page.waitForFunction(()=>typeof s!=='undefined'&&s?.name==='R1.4 Browser QA');
  assert.deepEqual(await read(),expected);assert.deepEqual(errors,[]);
+ // Use actual navigation and skill sheet (not just HTML helpers) after cold offline launch.
+ await page.locator('[data-act="tab:skills"]').first().click();
+ await page.locator('[data-act="era:growth:active"]').first().click();
+ const skillButton=page.locator('[data-act="infoOpen:skill/legend_pyro_1"]').first();
+ await skillButton.click();
+ for(const width of [320,393,430]){
+  await page.setViewportSize({width,height:844});
+  for(const lang of ['ru','en']){
+   await page.evaluate(lang=>{LosI18n.setLanguage(lang);render();},lang);
+   const sheet=page.locator('.info-sheet .technique-info');await sheet.waitFor();
+   const txt=await sheet.innerText();assert(txt.includes(lang==='en'?'Before impact: target already burning':'Условие до попадания: цель уже горит'),txt);
+   assert(txt.includes(lang==='en'?'Rank 10':'Ранг 10'),txt);
+   assert(await sheet.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'technique horizontal overflow at '+width+' '+lang);
+  }
+ }
+ await page.locator('.info-sheet .info-close').click();
+ await page.locator('[data-act="era:growth:job"]').first().click();
+ assert(await page.locator('[data-act="jobStep"]').isVisible());
+ assert(await page.locator('#legendTalents').isVisible());
+ assert.deepEqual(errors,[]);
+ console.log('PASS skill details from real navigation after cold offline launch, rank milestones RU/EN at 320/393/430px and job-step control');
  console.log('PASS mobile Chromium: real launcher, precache, synthetic old save and RU text online/offline');
 })().catch(err=>{console.error(err);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.close();});

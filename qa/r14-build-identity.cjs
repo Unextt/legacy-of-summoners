@@ -40,11 +40,11 @@ function wing(g,s,slot){
   assert(g.learn(s,'sig_pyro'));assert(g.learn(s,'legend_pyro_1'));boss(g,s);
   skill(g,s,'legend_pyro_1');assert.equal(burn(s)[0],5);
  }
- const prior=burn(b);assert.deepEqual(burn(a),prior);
+ const prior=burn(b),priorOld=burn(a);assert.equal(priorOld[0],prior[0]);assert(prior[1]>priorOld[1]);
  skill(old,a,'sig_pyro');skill(game,b,'sig_pyro');
  // Both casts take one second: one old tick is due naturally. The baseline then
  // overwrites it with a weak Meteor burn; the candidate keeps four strong ticks.
- assert.equal(burn(a)[0],3);assert(burn(a)[1]<prior[1]);
+ assert.equal(burn(a)[0],3);assert(burn(a)[1]<priorOld[1]);
  assert.equal(burn(b)[0],4);assert.equal(burn(b)[1],prior[1]);
  console.log('PASS Meteor preserves strong burn ticks and damage',burn(a),burn(b));
 }
