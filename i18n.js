@@ -23075,11 +23075,39 @@
   ],
   "dominion.guide.lord": [
     "Первый Владыка, Пожиратель душ, доступен в Пантеоне.",
-    "The first Lord, the Soul Eater, is available in the Pantheon."
+    "The first Lord, the Soul Devourer, is available in the Pantheon."
   ],
   "dominion.guide.lordButton": [
     "К Пожирателю душ",
-    "Open the Soul Eater"
+    "Open the Soul Devourer"
+  ],
+  "dominion.guide.next": [
+    "Следующий шаг к Владыкам",
+    "Next step toward the Lords"
+  ],
+  "dominion.guide.nextLand": [
+    "Пройди Земли по порядку до «{land}». Это откроет следующий бой: {name}.",
+    "Clear the Lands in order through {land} to unlock the next fight: {name}."
+  ],
+  "dominion.guide.nextLord": [
+    "Следующий Владыка доступен в Пантеоне: {name}.",
+    "The next Lord is available in the Pantheon: {name}."
+  ],
+  "dominion.guide.nextLordButton": [
+    "К Владыке: {name}",
+    "Open encounter: {name}"
+  ],
+  "dominion.guide.abyssTitle": [
+    "Бездна открыта",
+    "Abyss unlocked"
+  ],
+  "dominion.guide.abyss": [
+    "Ты победил всех шестерых Владык первой ступени. Можно войти в Бездну или начать вторую ступень Земель.",
+    "You defeated all six Tier I Lords. You can enter the Abyss or start Tier II of the Lands."
+  ],
+  "dominion.guide.abyssButton": [
+    "К первому этажу Бездны",
+    "Open the first floor of the Abyss"
   ],
   "dominion.ui.endgameZones": [
     "Эндгейм · Земли, Пантеон, Бездна",

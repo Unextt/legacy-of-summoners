@@ -83,13 +83,36 @@ const host=http.createServer(async(req,res)=>{
     await card.locator('button').click();
     assert(await act('domFight:lord:0:1').isEnabled());
     assert(await p.evaluate(()=>!s.fight));
-    await p.evaluate(()=>{s.dominion.lords[0]=1;render();});
-    await act('domBack').click();
+    await act('domFight:lord:0:1').click();
+    assert(await p.evaluate(()=>s.fight?.dom?.mode==='lord'||!!s.fight?.dom));
+    assert.equal(await card.count(),0);
+    await p.evaluate(()=>{s.fight.hp=1;s.fight.enemyNext=50;G.tick(s,()=>.5,4);render();});
+    assert(await p.evaluate(()=>!s.fight&&s.dominion.lords[0]===1));
+    await show('land');
+    const milestones=[1,3,5,7,10,13];
+    for(let i=1;i<6;i++){
+      await show('land');
+      const required=milestones[i],previous=milestones[i-1];
+      assert((await card.innerText()).includes(await p.evaluate(i=>displayName('enemy','lord'+i),i)));
+      await card.locator('button').click();
+      assert(await act('domFight:land:'+(previous+1)+':1').isEnabled());
+      await p.evaluate(last=>{for(let k=0;k<=last;k++)s.dominion.lands[k]=1;render();},required);
+      await show('lord');
+      await card.locator('button').click();
+      assert(await act('domFight:lord:'+i+':1').isEnabled());
+      assert(await p.evaluate(()=>!s.fight));
+      await p.evaluate(i=>{s.dominion.lords[i]=1;render();},i);
+    }
+    await show('abyss');
+    await card.locator('button').click();
+    assert(await act('domFight:deep:1:1').isEnabled());
+    assert(await p.evaluate(()=>!s.fight&&s.dominion.floor===0));
+    await p.evaluate(()=>{s.dominion.floor=1;if(!save())throw Error('save fixture');render();});
     await act('domHome').click();
     assert.equal(await card.count(),0);
     assert(await p.locator('[data-ui-window="dominion"] [data-act="domPage:1"]').isVisible());
     assert.deepEqual(errors,[]);
-    console.log(`PASS ${engine} ${width} ${lang}: actual level gain, campaign, key, Trial, legacy reload, both lands, first Lord, no auto combat`);
+    console.log(`PASS ${engine} ${width} ${lang}: actual level gain, campaign, key, Trial, legacy reload, all six Tier I Lords, first Abyss floor, no auto combat`);
    }finally{await c.close();}
   }}finally{await b.close();}
  }
