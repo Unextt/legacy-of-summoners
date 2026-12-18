@@ -127,6 +127,42 @@
     "Не удалось сохранить поход. Обнови страницу.",
     "Could not save your run. Reload the page."
   ],
+  "roots.ui.prepCrypt": [
+    "Совет: с ур. 10, с питомцем, улучшенной бронёй и зельями.",
+    "Recommended: Lv. 10+, with a pet, upgraded armor and potions."
+  ],
+  "roots.ui.contractSlot": [
+    "Добыча: {slot}",
+    "Reward: {slot}"
+  ],
+  "roots.ui.recovery": [
+    "Восстановление.",
+    "Recovery."
+  ],
+  "roots.ui.recoverDesc": [
+    "При здоровье ≤{at}% призрак один раз готовится восстановить {hp}% макс. HP за {seconds} с.",
+    "At ≤{at}% HP, the ghost spends {seconds}s preparing to heal {hp}% of max HP, once per fight."
+  ],
+  "roots.ui.recoverTip": [
+    "Попади атакующим навыком, чтобы сорвать лечение.",
+    "Land an attack skill to stop the heal."
+  ],
+  "roots.ui.recover.ready": [
+    "Восстановление при HP врага ≤{at}%",
+    "Recovery at enemy HP ≤{at}%"
+  ],
+  "roots.ui.recover.casting": [
+    "Призрак готовит лечение · {seconds} с",
+    "Ghost is preparing to heal · {seconds}s"
+  ],
+  "roots.ui.recover.stopped": [
+    "Лечение сорвано",
+    "Heal interrupted"
+  ],
+  "roots.ui.recover.healed": [
+    "Призрак восстановил здоровье",
+    "Ghost recovered health"
+  ],
   "app.title": [
     "Наследие призывателей",
     "Legacy of Summoners"

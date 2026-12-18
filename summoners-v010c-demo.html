@@ -4934,8 +4934,8 @@ const BossSignature=(()=>{
 })();
 
 const bossBonus=(s,stat)=>{const a=bossCards[s.bossCard];return a?.stat===stat?a.value:0;};
-// Single authored dungeon pilot. Policies describe rooms; they never modify the
-// shared enemy definition, signatures, or any of the other encounter types.
+// Authored policies apply only inside opt-in contracts. Enemy definitions and
+// signatures remain shared and read-only; a reused enemy does not inherit these rules.
 const Roots=(()=>{
  const slots=Object.freeze(['weapon','armor','head','feet','ring','belt']);
  const tiers=Object.freeze({
@@ -4943,42 +4943,53 @@ const Roots=(()=>{
   2:Object.freeze({level:10,min:6,max:10,hp:2.2,attack:1.75})
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
+ const recoverAt=55,recoverHp=20,recoverTime=3;
+ const policies=Object.freeze({
+  roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
+  crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
+   rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'})
+ });
+ const supports=id=>Object.hasOwn(policies,id);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
- const tierId=tier=>Number.isInteger(tier)&&Object.hasOwn(tiers,tier);
+ const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
  const isSlot=slot=>slots.includes(slot);
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const bounded=(n,cap)=>Number.isFinite(n)&&n>=0&&n<=cap;
- const pool=(tier,slot)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=tiers[tier]?.min&&g.lv<=tiers[tier]?.max).map(([k])=>k);
+ const pool=(tier,slot,d)=>Object.entries(gear).filter(([k,g])=>ordinary(g,k)&&g.slot===slot&&g.lv>=d.min&&g.lv<=d.max).map(([k])=>k);
  const pools=new Map();
- for(const tier of [1,2])for(const slot of slots)pools.set(tier+'/'+slot,Object.freeze(pool(tier,slot)));
- const models=(tier,slot)=>pools.get(tier+'/'+slot)||[];
- const levels=(tier,slot)=>[...new Set(models(tier,slot).map(k=>gear[k].lv))].sort((a,b)=>a-b);
- function allowed(s,tier){return tierId(tier)&&s.lv>=tiers[tier].level&&(tier===1||!!s.clears?.roots);}
- function validPlan(p){return obj(p)&&tierId(p.tier)&&isSlot(p.slot);}
- function plan(s){
-  const p=s.rootsPlan;
-  return {tier:validPlan(p)&&allowed(s,p.tier)?p.tier:1,slot:validPlan(p)?p.slot:'weapon'};
+ for(const [id,p] of Object.entries(policies))for(const [tier,d] of Object.entries(p.tiers))for(const slot of slots)pools.set(id+'/'+tier+'/'+slot,Object.freeze(pool(tier,slot,d)));
+ const models=(tier,slot,id='roots')=>pools.get(id+'/'+tier+'/'+slot)||[];
+ const levels=(tier,slot,id='roots')=>[...new Set(models(tier,slot,id).map(k=>gear[k].lv))].sort((a,b)=>a-b);
+ function allowed(s,tier,id='roots'){return tierId(tier,id)&&s.lv>=policies[id].tiers[tier].level&&(tier===1||!!s.clears?.[id]);}
+ function validPlan(p,id='roots'){return obj(p)&&tierId(p.tier,id)&&isSlot(p.slot);}
+ function plan(s,id='roots'){
+  const p=s[policies[id]?.planKey];
+  return {tier:validPlan(p,id)&&allowed(s,p.tier,id)?p.tier:1,slot:validPlan(p,id)?p.slot:'weapon'};
  }
- function select(s,field,value){
-  if(s.run||s.fight||s.offlineTarget)return false;
-  const p=plan(s);
+ function select(s,field,value,id='roots'){
+  if(!supports(id)||s.run||s.fight||s.offlineTarget)return false;
+  const p=plan(s,id);
   if(field==='slot'&&isSlot(value))p.slot=value;
-  else if(field==='tier'&&allowed(s,value))p.tier=value;
+  else if(field==='tier'&&allowed(s,value,id))p.tier=value;
   else return false;
-  s.rootsPlan=p;
+  s[policies[id].planKey]=p;
   return true;
  }
- function active(s){return s.run?.id==='roots'&&validPlan(s.run.roots);}
+ function contract(run){return supports(run?.id)&&validPlan(run[run.id],run.id)?run[run.id]:null;}
+ function active(s){return !!contract(s.run);}
  function canEnter(s){return !s.rootsPrize&&!s.echo?.reserve&&!s.offlineTarget;}
- function modifier(s){return active(s)?rooms[s.run.room]||null:null;}
+ function modifier(s){return active(s)?policies[s.run.id].rooms[s.run.room]||null:null;}
+ function runPolicy(s){return policies[s.run.id].tiers[contract(s.run).tier];}
  function roomStats(s,e){
-  const d=active(s)?tiers[s.run.roots.tier]:tiers[1];
+  if(!active(s))return {hp:Math.ceil(e.hp),atk:e.atk};
+  const d=runPolicy(s);
   return {hp:Math.ceil(e.hp*d.hp),atk:e.atk*d.attack};
  }
  function start(s,e){
   if(!active(s))return;
   s.fight.hp=s.fight.maxHp=roomStats(s,e).hp;
   if(modifier(s)==='bark')s.fight.rootsLayers=barkLayers;
+  if(modifier(s)==='recover')s.fight.dungeonRecovery={phase:'ready'};
  }
  function directDamage(s,n){
   const f=s.fight;
@@ -4987,19 +4998,39 @@ const Roots=(()=>{
   return Math.max(1,Math.floor(n*(1-barkCut/100)));
  }
  function enraged(s){return !!(modifier(s)==='rage'&&s.fight?.hp>0&&s.fight.hp*100<=s.fight.maxHp*rageAt);}
- function attackFactor(s,ordinaryHit){return active(s)?tiers[s.run.roots.tier].attack*(ordinaryHit&&enraged(s)?1+rageBonus/100:1):1;}
- const rewardMatches=(model,p)=>validPlan(p)&&models(p.tier,p.slot).includes(model);
+ function attackFactor(s,ordinaryHit){return active(s)?runPolicy(s).attack*(ordinaryHit&&enraged(s)?1+rageBonus/100:1):1;}
+ // Once per room. Status damage, normal attacks and the pet's own actions do
+ // not cancel it; a direct hit from a hero skill does. No extra RNG draws.
+ function recoveryTick(s){
+  if(modifier(s)!=='recover')return 0;
+  const f=s.fight,q=f.dungeonRecovery;
+  if(q.phase==='ready'&&f.hp*100<=f.maxHp*recoverAt)f.dungeonRecovery={phase:'casting',end:f.elapsed+recoverTime};
+  else if(q.phase==='casting'&&f.elapsed+1e-8>=q.end){
+   f.dungeonRecovery={phase:'healed'};
+   const healed=Math.min(f.maxHp-f.hp,Math.ceil(f.maxHp*recoverHp/100));f.hp+=healed;return healed;
+  }
+  return 0;
+ }
+ function recoveryInterrupt(s){
+  if(modifier(s)==='recover'&&s.fight.dungeonRecovery.phase==='casting')s.fight.dungeonRecovery={phase:'stopped'};
+ }
+ // Keep the V9 Roots keys and old loot-report format. The same one-item
+ // reserve now serves the second dungeon, explicitly tagged to its policy.
+ const rewardDungeon=p=>p?.dungeon===undefined?'roots':p.dungeon==='crypt'?'crypt':null;
+ const rewardTag=(p,id)=>({tier:p.tier,slot:p.slot,...(id==='roots'?{}:{dungeon:id})});
+ const rewardMatches=(model,p)=>validPlan(p,rewardDungeon(p))&&models(p.tier,p.slot,rewardDungeon(p)).includes(model);
  function award(s,run,e,f,rng,luck){
-  if(!active(s)||run?.id!=='roots'||!validPlan(run.roots)||s.run.room!==run.room||s.run.roots.tier!==run.roots.tier||s.run.roots.slot!==run.roots.slot||
-     run.room!==dungeons.roots.rooms.length-1||e.id!==dungeons.roots.rooms.at(-1)||f?.id!==e.id||f.hp>0||f.tame||f.elite)return null;
-  const p=run.roots,list=models(p.tier,p.slot);
+  const p=contract(run),live=contract(s.run),id=run?.id;
+  if(!live||!p||s.run.id!==id||s.run.room!==run.room||live.tier!==p.tier||live.slot!==p.slot||
+     run.room!==dungeons[id].rooms.length-1||e.id!==dungeons[id].rooms.at(-1)||f?.id!==e.id||f.hp>0||f.tame||f.elite)return null;
+  const list=models(p.tier,p.slot,id);
   if(s.rootsPrize||!list.length)return null;
   // This replaces the boss's existing guaranteed equipment drop. Nothing is
   // added to the currency/drop budget, and no FATE or other special models enter this pool.
-  const model=lootPoolPick(list,rng()),g=gear[model],roll=rng(),level=tiers[p.tier].max;
+  const model=lootPoolPick(list,rng()),g=gear[model],roll=rng(),level=policies[id].tiers[p.tier].max;
   const item={...blankItem(),rarity:rollRarity((roll*997)%1,{lv:level,kind:'dungeon',luck,relevant:s.lv-level<=14},g),mastery:{}};
   Loot32.seedItem(item,g,[model,roll,s.itemSeq].join('|'));
-  const roots={tier:p.tier,slot:p.slot};
+  const roots=rewardTag(p,id);
   const reserved=s.owned.length>=ITEM_LIMIT;
   if(reserved)s.rootsPrize={...roots,model,item};
   else putGear(s,model,item);
@@ -5010,41 +5041,47 @@ const Roots=(()=>{
   if(!p||s.run||s.fight||s.owned.length>=ITEM_LIMIT)return false;
   const id=putGear(s,p.model,p.item);
   delete s.rootsPrize;
-  const row=s.rewardMeta.history.flatMap(h=>h.items).find(x=>x.type==='gear'&&x.status==='pending'&&x.id===p.model&&x.roots?.tier===p.tier&&x.roots?.slot===p.slot);
+  const row=s.rewardMeta.history.flatMap(h=>h.items).find(x=>x.type==='gear'&&x.status==='pending'&&x.id===p.model&&x.roots?.tier===p.tier&&x.roots?.slot===p.slot&&rewardDungeon(x.roots)===rewardDungeon(p));
   if(row)row.status='kept';
   return id;
  }
  function load(s,x){
-  if(x.rootsPlan!==undefined){
-   if(!validPlan(x.rootsPlan))return false;
-   s.rootsPlan={tier:x.rootsPlan.tier,slot:x.rootsPlan.slot};
+  for(const [id,{planKey}] of Object.entries(policies))if(x[planKey]!==undefined){
+   if(!validPlan(x[planKey],id))return false;
+   s[planKey]={tier:x[planKey].tier,slot:x[planKey].slot};
   }
   if(x.rootsPrize!==undefined){
-   const p=x.rootsPrize,a=p?.item;
-   if(!p||!rewardMatches(p.model,p)||!allowed(s,p.tier)||!obj(a)||!Number.isInteger(a.rarity)||a.rarity<0||a.rarity>3||
+   const p=x.rootsPrize,a=p?.item,id=rewardDungeon(p);
+   if(!p||!rewardMatches(p.model,p)||!allowed(s,p.tier,id)||!obj(a)||!Number.isInteger(a.rarity)||a.rarity<0||a.rarity>3||
       a.affix!=='plain'||a.plus!==0||a.grade!==1||a.broken!==false||!Array.isArray(a.stones)||a.stones.length||
       !Array.isArray(a.lines)||a.temper!==0||a.proposal!==undefined||a.awaken!==undefined||!Loot32.valid(a,gear[p.model]))return false;
-   s.rootsPrize={tier:p.tier,slot:p.slot,model:p.model,item:{...blankItem(),rarity:a.rarity,mastery:{},lines:a.lines.map(l=>({key:l.key,roll:l.roll})),temper:0}};
+   s.rootsPrize={...rewardTag(p,id),model:p.model,item:{...blankItem(),rarity:a.rarity,mastery:{},lines:a.lines.map(l=>({key:l.key,roll:l.roll})),temper:0}};
   }
   const run=x.run;
-  if(run?.roots===undefined)return true; // legacy dungeon saves retain their old load behavior
-  if(run.id!=='roots'||run.kind!==undefined||!validPlan(run.roots)||!allowed(s,run.roots.tier)||s.rootsPrize||s.offlineTarget||
-     !Number.isInteger(run.room)||run.room<0||run.room>=rooms.length)return false;
-  s.run={id:'roots',room:run.room,roots:{tier:run.roots.tier,slot:run.roots.slot}};
+  if(run?.roots===undefined&&run?.crypt===undefined)return true; // legacy dungeon saves retain their old load behavior
+  const p=contract(run),id=run.id;
+  if(!p||run.kind!==undefined||(id==='roots'?run.crypt:run.roots)!==undefined||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
+     !Number.isInteger(run.room)||run.room<0||run.room>=policies[id].rooms.length)return false;
+  const d=dungeons[id],level=run.entryLevel;
+  const early=Number.isInteger(level)&&level>=d.entryLv&&level<zones[d.zone].lv&&level<=s.lv;
+  if(!openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)||level!==undefined&&!early||s.zone!==d.zone&&!early)return false;
+  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),[id]:{tier:p.tier,slot:p.slot}};
   const f=x.fight;
   if(f===null)return true;
-  const e=enemies.find(x=>x.id===dungeons.roots.rooms[run.room]),hp=roomStats(s,e).hp;
+  const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery;
+  if(mod==='recover'?!obj(q)||!['ready','casting','stopped','healed'].includes(q.phase)||
+    (q.phase==='casting'?(!Number.isFinite(q.end)||q.end<=f.elapsed||q.end>f.elapsed+recoverTime):q.end!==undefined):q!==undefined)return false;
   if(!obj(f)||!FateCombat.valid(f)||f.id!==e.id||f.tame!==false||f.mirror!==false||f.dom||f.elite||f.echoMeeting||
      f.maxHp!==hp||!bounded(f.hp,hp)||f.hp<=0||s.hp<=0||!bounded(f.elapsed,Number.MAX_SAFE_INTEGER)||!obj(f.cd)||!obj(f.effects)||
      !Object.keys(skills).every(k=>bounded(f.cd[k],600))||!Object.values(f.effects).every(n=>bounded(n,600))||
      !['weak','stun','bleed','ward','bond'].every(k=>Object.hasOwn(f.effects,k))||
      !['heroNext','enemyNext','petNext','petCd','bleedNext','bossNext','telegraph','potionCd'].every(k=>Number.isFinite(f[k])&&Math.abs(f[k])<=600)||
      !bounded(f.shield,10*maxHp(s))||f.casting&&(!Object.hasOwn(skills,f.casting.key)||!bounded(f.casting.left,60))||
-     (rooms[run.room]==='bark'?(!Number.isInteger(f.rootsLayers)||!bounded(f.rootsLayers,barkLayers)):f.rootsLayers!==undefined))return false;
+     (mod==='bark'?(!Number.isInteger(f.rootsLayers)||!bounded(f.rootsLayers,barkLayers)):f.rootsLayers!==undefined))return false;
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,supports,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 function equipBossCard(s,id){if(s.fight||s.run||id!==null&&(!Object.hasOwn(bossCards,id)||!s.bossCards.includes(id)))return false;s.bossCard=id;syncUp(s);return true;}
 function questAvailable(s,id){
@@ -5055,7 +5092,7 @@ function acceptQuest(s,id){const available=questAvailable(s,id);City.unlock(s);r
 function questEvent(s,type,target){City.event(s,type,target);}
 function claimQuest(s,id,option){return City.questClaim(s,id,option);}
 function dungeonOpen(s,id){const d=dungeons[id];return Object.hasOwn(dungeons,id)&&s.lv>=d.entryLv&&openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)&&(!d.requires||!!s.clears[d.requires]&&s.keys[d.requires]>0);}
-function enterDungeon(s,id){if(s.pendingLoot||s.fight||s.run||!dungeonOpen(s,id)||id==='roots'&&!Roots.canEnter(s))return false;const d=dungeons[id];if(d.requires)s.keys[d.requires]--;const early=!openZone(s,d.zone);if(!early)s.zone=d.zone;s.auto=false;s.run={id,room:0,...(early?{entryLevel:s.lv}:{}),...(id==='roots'?{roots:Roots.plan(s)}:{})};note(s,'Вход: '+d.name);return true;}
+function enterDungeon(s,id){if(s.pendingLoot||s.fight||s.run||!dungeonOpen(s,id)||Roots.supports(id)&&!Roots.canEnter(s))return false;const d=dungeons[id];if(d.requires)s.keys[d.requires]--;const early=!openZone(s,d.zone);if(!early)s.zone=d.zone;s.auto=false;s.run={id,room:0,...(early?{entryLevel:s.lv}:{}),...(Roots.supports(id)?{[id]:Roots.plan(s,id)}:{})};note(s,'Вход: '+d.name);return true;}
 function nextRoom(s){if(s.fight||!s.run)return false;if(Rifts.active(s))return Rifts.begin(s);const d=dungeons[s.run.id];return beginFight(s,d.rooms[s.run.room]);}
 function retreat(s){if(Rifts.active(s))return Rifts.lose(s,'Отступление');if(!s.fight&&!s.run)return false;meterFinish(s,'Отступление');s.fight=null;s.run=null;s.auto=false;note(s,'Ты отступил в лагерь.');return true;}
 function roomVictory(s){if(!s.run)return;const id=s.run.id,d=dungeons[id];s.run.room++;if(s.run.room<d.rooms.length){note(s,'Комната очищена. Можно перейти дальше.');return;}s.run=null;s.clears[id]=(s.clears[id]||0)+1;s.gold+=d.gold;s.jp+=d.jp;s.crystals+=s.clears[id]===1||s.lv-d.lv<=15?d.crystals:0;if(d.key){s.keys[d.key]++;note(s,'Найден ключ скрытого подземелья.');}questEvent(s,'clear',id);note(s,'Подземелье пройдено: '+d.name);}
@@ -7637,7 +7674,7 @@ const rewardReports=new WeakMap();
 const rewardMetaDefault=()=>({notify:'all',wins:0,autoWins:0,offlineWins:0,values:{xp:0,jp:0,gold:0,crystals:0,souls:0,levels:0},history:[]});
 function rewardDom(raw){if(!raw||!['land','elite','lord','deep'].includes(raw.m)||!Number.isSafeInteger(raw.i)||!Number.isInteger(raw.t)||raw.t<1||raw.t>5)return null;const limit=raw.m==='lord'?6:14;if(raw.m==='deep'?(raw.i<1||raw.i>1000000||raw.t!==1):(raw.i<0||raw.i>=limit))return null;return {m:raw.m,i:raw.i,t:raw.t};}
 function rewardRift(raw){return raw&&Number.isInteger(raw.tier)&&raw.tier>=0&&raw.tier<=7&&Object.hasOwn(Rifts.themes,raw.theme)&&Rifts.themes[raw.theme].tier<=raw.tier?{theme:raw.theme,tier:raw.tier}:null;}
-function rewardMetaLoad(raw){const d=rewardMetaDefault();if(!raw||typeof raw!=='object')return d;const nn=n=>Number.isSafeInteger(n)&&n>=0?n:0;d.notify=['all','rare','off'].includes(raw.notify)?raw.notify:'all';for(const k of ['wins','autoWins','offlineWins'])d[k]=nn(raw[k]);d.autoWins=Math.min(d.wins,d.autoWins);d.offlineWins=Math.min(d.autoWins,d.offlineWins);for(const k of Object.keys(d.values))d.values[k]=nn(raw.values?.[k]);const catalog={resource:{potions:1,mirror:1,petPowder:1,...materials},card:pets,skill:skills,boss:bossCards,pet:pets,companion:Companions.models,gear,key:keyDefaults(),chest:Echo.chest,auraChest:{elemental:1},echoItem:Echo.catalog,echoEssence:{essence:1},echoCard:Object.fromEntries(Object.keys(pets).flatMap(id=>[1,2,3].map(q=>[id+'~'+q,1]))),riftStone:Object.fromEntries(Object.keys(Rifts.themes).flatMap(id=>Array.from({length:8},(_,t)=>Array.from({length:6},(_,r)=>[id+'~'+t+'~'+r,1])).flat()))};if(Array.isArray(raw.history))for(const h of raw.history.slice(0,50)){if(!h||!enemies.some(e=>e.id===h.enemy)||!Array.isArray(h.items))continue;const items=h.items.slice(0,32).filter(x=>x&&typeof x.type==='string'&&typeof x.id==='string'&&Object.hasOwn(catalog,x.type)&&Object.hasOwn(catalog[x.type],x.id)&&['kept','sold','full','returned','pending','dismantled'].includes(x.status)&&nn(x.count)>0).map(x=>({type:x.type,id:x.id,count:x.count,status:x.status,...(x.type==='gear'&&rarityValid(x.rarity)?{rarity:x.rarity}:{}),...(x.type==='gear'&&Roots.rewardMatches(x.id,x.roots)?{roots:{tier:x.roots.tier,slot:x.roots.slot}}:{}),...(x.type==='riftStone'&&nn(x.stoneId)>0?{stoneId:x.stoneId}:{})}));const dom=rewardDom(h.dom),rift=rewardRift(h.rift);if(items.length||dom||rift){d.history.push({enemy:h.enemy,mode:['manual','auto','offline'].includes(h.mode)?h.mode:'manual',items,...(dom?{dom}:{}),...(rift?{rift}:{}),...(dom||rift?{values:Object.fromEntries(Object.keys(d.values).map(k=>[k,nn(h.values?.[k])]))}:{})});}}return d;}
+function rewardMetaLoad(raw){const d=rewardMetaDefault();if(!raw||typeof raw!=='object')return d;const nn=n=>Number.isSafeInteger(n)&&n>=0?n:0;d.notify=['all','rare','off'].includes(raw.notify)?raw.notify:'all';for(const k of ['wins','autoWins','offlineWins'])d[k]=nn(raw[k]);d.autoWins=Math.min(d.wins,d.autoWins);d.offlineWins=Math.min(d.autoWins,d.offlineWins);for(const k of Object.keys(d.values))d.values[k]=nn(raw.values?.[k]);const catalog={resource:{potions:1,mirror:1,petPowder:1,...materials},card:pets,skill:skills,boss:bossCards,pet:pets,companion:Companions.models,gear,key:keyDefaults(),chest:Echo.chest,auraChest:{elemental:1},echoItem:Echo.catalog,echoEssence:{essence:1},echoCard:Object.fromEntries(Object.keys(pets).flatMap(id=>[1,2,3].map(q=>[id+'~'+q,1]))),riftStone:Object.fromEntries(Object.keys(Rifts.themes).flatMap(id=>Array.from({length:8},(_,t)=>Array.from({length:6},(_,r)=>[id+'~'+t+'~'+r,1])).flat()))};if(Array.isArray(raw.history))for(const h of raw.history.slice(0,50)){if(!h||!enemies.some(e=>e.id===h.enemy)||!Array.isArray(h.items))continue;const items=h.items.slice(0,32).filter(x=>x&&typeof x.type==='string'&&typeof x.id==='string'&&Object.hasOwn(catalog,x.type)&&Object.hasOwn(catalog[x.type],x.id)&&['kept','sold','full','returned','pending','dismantled'].includes(x.status)&&nn(x.count)>0).map(x=>({type:x.type,id:x.id,count:x.count,status:x.status,...(x.type==='gear'&&rarityValid(x.rarity)?{rarity:x.rarity}:{}),...(x.type==='gear'&&Roots.rewardMatches(x.id,x.roots)?{roots:{tier:x.roots.tier,slot:x.roots.slot,...(x.roots.dungeon?{dungeon:x.roots.dungeon}:{})}}:{}),...(x.type==='riftStone'&&nn(x.stoneId)>0?{stoneId:x.stoneId}:{})}));const dom=rewardDom(h.dom),rift=rewardRift(h.rift);if(items.length||dom||rift){d.history.push({enemy:h.enemy,mode:['manual','auto','offline'].includes(h.mode)?h.mode:'manual',items,...(dom?{dom}:{}),...(rift?{rift}:{}),...(dom||rift?{values:Object.fromEntries(Object.keys(d.values).map(k=>[k,nn(h.values?.[k])]))}:{})});}}return d;}
 const offlineRewardStates=new WeakSet();
 // BATTLE.VFX.3: optional, transient observer. No state, RNG, time or save writes.
 const vfxObservers=new WeakMap();
@@ -7760,7 +7797,7 @@ if(f.dom){
  if(f.dom.trait===3&&f.elapsed>=16&&f.elapsed%16<4)raw*=.3;
  if(f.dom.m==='lord')raw/=1.25+.12*(f.dom.t-1);
 }
-raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id,skillId||meterStart(s)?.context?.skillId);raw=FateCombat.raw(s,f,enemy,raw,own,id,skillId||meterStart(s)?.context?.skillId,ordinary);const {n:rolled,crit}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const n=Roots.directDamage(s,rolled),before=f.hp;f.hp=Math.max(0,f.hp-n);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;return n+extra+signature;}
+raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id,skillId||meterStart(s)?.context?.skillId);raw=FateCombat.raw(s,f,enemy,raw,own,id,skillId||meterStart(s)?.context?.skillId,ordinary);const {n:rolled,crit}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const n=Roots.directDamage(s,rolled),before=f.hp;f.hp=Math.max(0,f.hp-n);if(own&&n>0&&!ordinary&&(skillId||meterStart(s)?.context?.skillId))Roots.recoveryInterrupt(s);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;return n+extra+signature;}
 function damageHero(s,raw,magic=false,ordinary=false,skillId=null,heavy=false){const f=s.fight;const enemy=enemies.find(e=>e.id===f.id);if(Roots.active(s))raw*=Roots.attackFactor(s,ordinary);if(!f.dom&&Rifts.active(s)){const q=Rifts.rules(s);if(q?.boss)raw*=1.15+.35*Math.min(1,q.lv/150);else if(q?.elite)raw*=1.2;}else if(!f.dom){if(enemy?.boss){const lv=enemy.lv;raw*=lv<=20?1.25:lv<=50?1.4:lv<=110?1.65:1+(.65+.35*Math.min(1,(lv-110)/40));}else if(f.elite)raw*=1.2;}if(f.dom){
  raw*=1.20+Math.min(.8,Math.max(0,f.elapsed-45)*.012);
  raw*=1-.03*Dominion.power(s,'guard')-.02*(s.activePet?Dominion.power(s,'guard',s.activePet):0);
@@ -7890,7 +7927,7 @@ const p=s.pets[s.activePet];if(p){f.petNext-=dt;if(f.petNext<=0){f.petNext=petRu
 Echo.petTick(s,f,dt,rng);if(s.fight!==f)return;
 if(f.r13Bite?.length){f.r13BiteNext-=dt;while(f.r13Bite.length&&f.r13BiteNext<=1e-8){const index=4-f.r13Bite.length,bite=f.r13Bite.shift();const before=f.hp;f.hp=Math.max(0,f.hp-bite);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);vfxEvent(s,f,'hit',{source:'pet',speciesId:'cerberus',skillId:'petcast',target:'enemy',amount:before-f.hp,crit:meterStart(s).biteCrit===true,hitIndex:index});f.r13BiteNext+=.25;note(s,'Тройной укус '+index+'/3: '+bite);if(!f.hp){win(s,rng);return;}}}if(f.effects.bleed>0){f.bleedNext-=dt;if(f.bleedNext<=0){f.bleedNext=1;const before=f.hp,bonus=f.rangerBonus||0;f.rangerBonus=0;f.hp=Math.max(0,f.hp-bonus-Math.max(2,Math.floor((p?.lv||1)*1.5),f.legendBleedUntil>=f.elapsed?Math.max(f.legendBleedPower||0,s.spec==='ranger'?Math.ceil(attack(s)*.12):0):0));vfxEvent(s,f,'bleed',{source:'status',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}
 if(f.effects.r13Bless>0&&f.r13BlessBudget>0){f.r13BlessNext-=dt;if(f.r13BlessNext<=0){f.r13BlessNext=1;const heal=Math.min(f.r13BlessBudget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget-=heal;if(heal>0)vfxEvent(s,f,'heal',{source:'pet',speciesId:'seraph',skillId:'petcast',target:'hero',amount:heal});}}
-burstTick(f,dt);racialTick(s,dt,rng);if(s.fight!==f)return;identityTick(s,f,dt,rng);if(s.fight!==f)return;if(f.effects.stun>0)return;
+burstTick(f,dt);racialTick(s,dt,rng);if(s.fight!==f)return;identityTick(s,f,dt,rng);if(s.fight!==f)return;const recovered=Roots.recoveryTick(s);if(recovered)vfxEvent(s,f,'heal',{source:'enemy',target:'enemy',amount:recovered});if(f.effects.stun>0)return;
 if(e.boss||meeting?.heavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*1.9,true,false,null,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s);return;}}}else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 f.enemyNext-=dt*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
@@ -7943,7 +7980,7 @@ base.run=null;base.up=base.items[base.weapon].plus;base.fight=null;base.auto=fal
 base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
 if(x.legendTalents===undefined&&x.run?.kind==='rift'&&obj(x.fight?.cd))for(const k of Object.keys(skills))if(skills[k].legend&&!Object.hasOwn(x.fight.cd,k))x.fight.cd[k]=0;
 if(!Rifts.resume(base,x.run,x.fight)||base.offlineTarget===':rift'&&!Rifts.active(base)&&!Rifts.offlineReady(base))return null;
-if(!Dominion.restore(base,x.dominion)||x.run?.roots!==undefined&&base.fight||!Roots.load(base,x))return null;
+if(!Dominion.restore(base,x.dominion)||(x.run?.roots!==undefined||x.run?.crypt!==undefined)&&base.fight||!Roots.load(base,x))return null;
 return base;}
 FateCombat.bind({equipped,gearFor,maxHp,maxMp,Rifts,Echo});
 return {LivingWorld,Roots,Dominion,Aura,WorldChat,WorldEconomy,CardLink,Companions,Loot32,WorldArena,FateCombat,FateCatalog,FateEffects,FateChances,fateCandidates,fatePick,fateSelect,fateBattleSource,City,Echo,Rifts,BossCollection,BossSignature,CITY_POTION_DROP,awPools:AW2.pools,awCapacity:AW2.capacity,awDirectedQuote:(s,id,i,k)=>AW2.directedQuote(s,awAccess,id,i,k,'D1'),awDirected:(s,id,i,k)=>AW2.directed(s,awAccess,id,i,k,'D1'),aw,awQuote:(s,id,a,l,c)=>AW2.quote(s,awAccess,id,a,l,c),awTransact:(s,id,a,l,r,c)=>AW2.transact(s,awAccess,id,a,l,r,c),awDecide:(s,id,a)=>AW2.decide(s,awAccess,id,a),burstEligible,growthCatalog,growthQuote,growthTrain,growthEffects,growthSpeedValue,growthInterval,growthRegenRates,growthLifeRates,growthHealBonus,growthDamageRates,growthGuardBonus,racialSkill,raceSlots,Legend,meterResume,battleReport,resetBattleSeries,meterAcceptDuel,vfxObserve,vfxDrain,guildContracts,guildStatus,guildAccept,guildClaim,buyerOrderSpecs,buyerOrder,sellBuyerOrder,getBattleCues,individualPetSkills,PM,Talent,combatTraits,hitChance,castTime,speedPlan,traitRates,traitCaps,masteryItem,masterySources,legendAutoEligible,legendAutoOrder,configureCombatAuto,combatAutoActive,combatAutoCast,encounterNames,encounterKind,encounterQuote,encounterEliteHp, encounterAccept,encounterSkip,encounterDismiss,skillPreview,stoneFamilies,stoneQualityNames,stoneId,stoneRanks,stoneLevels,stoneValue,stoneBonus,stoneCaps,stoneCraftQuote,stoneCraft,stoneCanSocket,stoneDropPick,salvageQuote,salvage,reforgeQuote,reforge,transferQuote,transfer,stoneExchange,setCatalog,namedCatalog,setFamily,setCounts,setBonus,namedBonus,bonusEquip,equipPreview,rarityNames,rarityColors,rarityOf,rollRarity,rarityBonus,claimPendingLoot,canSellGear,salePrice,setFavorite,bulkEligible,manualBulkEligible,bulkSellGear,bulkSalvageQuote,bulkSalvage,rewardReport,clearRewardReport,isValuableReward,OFFLINE_LIMIT,TRADE_OFFLINE_LIMIT,farmDefaults,farmActive,farmStopReason,configureFarm,offlineHuntReason,startOfflineHunt,checkpoint,settleOffline,MAX_LEVEL,skillMaxRank,skillRankLevel,skillRankCap,skillCanTrain,skillLearnCost,skillJob,jobCap,pathLevel,pathJob,specLevel,specJob,petEvolveLevel,ITEM_LIMIT,gearModel,gearFor,sellGear,rankSets,regionCatalog,STAMINA_MAX,MARKET_PERIOD,WAREHOUSE_LIMIT,tradeGoods,storageGoods,premium,goodsCount,warehouseUsed,warehouseMove,marketQuote,marketBuy,marketPost,marketCancel,marketCollect,soulExchange,villageRest,cities,dungeons,quests,bossCards,bossBonus,equipBossCard,questAvailable,acceptQuest,claimQuest,dungeonOpen,enterDungeon,nextRoom,retreat,PET_LIMIT,petMeta,petShopQuote,petSpecies,petDef,newPet,petStageCap,petNeed,petGain,grantPet,petRole,beltSlots,assignPet,setPetFavorite,releasePet,evolvePet,petTrainCap,petCanTrain,petTrainCost,trainPet,petEnchantChance,enchantPet,petGearCost,improvePetGear,petAttack,petSkillPower,petBonus,tamingChance,trainTaming,slots,materials,stoneTypes,affixes,blankItem,equipped,itemBonus,gearBonus,socketCount,grantGear,forgeQuote,enchant,repair,gradeCost,improve,socket,unsocket,cardRank,skillMp,giveSkillCard,equipCard,combineCard,races,paths,specs,jobCost,jobMilestone,trainToMilestone,trainJob,changePath,specialize,profession,canLearn,petPower,enemies,zones,pets,gear,skills,petRules,enemyRules,battleInterval,stats,ready,ceilTime,petCast,maxHp,maxMp,need,attack,def,fresh,note,gain,openZone,start,tick,cast,learn,potion,buy,equip,upgrade,load};})();
@@ -8278,6 +8315,42 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "roots.ui.saveError": [
     "Не удалось сохранить поход. Обнови страницу.",
     "Could not save your run. Reload the page."
+  ],
+  "roots.ui.prepCrypt": [
+    "Совет: с ур. 10, с питомцем, улучшенной бронёй и зельями.",
+    "Recommended: Lv. 10+, with a pet, upgraded armor and potions."
+  ],
+  "roots.ui.contractSlot": [
+    "Добыча: {slot}",
+    "Reward: {slot}"
+  ],
+  "roots.ui.recovery": [
+    "Восстановление.",
+    "Recovery."
+  ],
+  "roots.ui.recoverDesc": [
+    "При здоровье ≤{at}% призрак один раз готовится восстановить {hp}% макс. HP за {seconds} с.",
+    "At ≤{at}% HP, the ghost spends {seconds}s preparing to heal {hp}% of max HP, once per fight."
+  ],
+  "roots.ui.recoverTip": [
+    "Попади атакующим навыком, чтобы сорвать лечение.",
+    "Land an attack skill to stop the heal."
+  ],
+  "roots.ui.recover.ready": [
+    "Восстановление при HP врага ≤{at}%",
+    "Recovery at enemy HP ≤{at}%"
+  ],
+  "roots.ui.recover.casting": [
+    "Призрак готовит лечение · {seconds} с",
+    "Ghost is preparing to heal · {seconds}s"
+  ],
+  "roots.ui.recover.stopped": [
+    "Лечение сорвано",
+    "Heal interrupted"
+  ],
+  "roots.ui.recover.healed": [
+    "Призрак восстановил здоровье",
+    "Ghost recovered health"
   ],
   "app.title": [
     "Наследие призывателей",
@@ -32925,47 +32998,54 @@ const rootsSlotName=slot=>displayName('slot',slot);
 function rootsChoice(label,act,on,off=false){
  return '<button type="button" class="'+(on?'selected':'')+'" data-act="'+act+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'>'+esc(label)+'</button>';
 }
-function rootsPreview(){
- const D=G.Roots,p=D.plan(s),locked=!!s.run||!!s.fight,level=D.tiers[2].level;
+function rootsPreview(id='roots'){
+ const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,crypt=id==='crypt';
  const values={hits:D.barkLayers,cut:D.barkCut,at:D.rageAt,bonus:D.rageBonus};
- const [first,second]=D.levels(p.tier,p.slot);
+ const [first,second]=D.levels(p.tier,p.slot,id);
  return '<section class="info-block roots-preview" aria-label="'+esc(rootsText('options'))+'"><h3>'+esc(rootsText('options'))+'</h3>'+
- '<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
+ (!crypt?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
  [1,2].map(t=>rootsChoice(rootsTierName(t),'rootsTier:'+t,t===p.tier,locked||!D.allowed(s,t))).join('')+'</div>'+
  '<small>'+esc(!D.allowed(s,2)?rootsText('unlock',{level}):p.tier===2?
- rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>'+
- '<small class="roots-recommendation">'+esc(rootsText(p.tier===1?'prep1':'prep2'))+'</small>'+
+ rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>':'')+
+ '<small class="roots-recommendation">'+esc(rootsText(crypt?'prepCrypt':p.tier===1?'prep1':'prep2'))+'</small>'+
  '<div class="roots-choices" role="group" aria-label="'+esc(rootsText('slot'))+'">'+
- D.slots.map(slot=>rootsChoice(rootsSlotName(slot),'rootsSlot:'+slot,slot===p.slot,locked)).join('')+'</div>'+
+ D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(crypt?'cryptSlot:':'rootsSlot:')+slot,slot===p.slot,locked)).join('')+'</div>'+
  '<p class="roots-reward-prompt">'+esc(rootsText(second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second}))+'</p>'+
  '<small>'+esc(rootsText('random'))+'</small>'+
  '<div class="roots-mechanics"><small><b>'+esc(rootsText('bark'))+'</b> '+esc(rootsText('barkDesc',{hits:values.hits,cut:values.cut}))+'</small>'+
- '<small><b>'+esc(rootsText('rage'))+'</b> '+esc(rootsText('rageDesc',{at:values.at,bonus:values.bonus}))+'</small></div></section>'+
+ '<small><b>'+esc(rootsText(crypt?'recovery':'rage'))+'</b> '+esc(crypt?rootsText('recoverDesc',{at:D.recoverAt,hp:D.recoverHp,seconds:D.recoverTime}):
+ rootsText('rageDesc',{at:values.at,bonus:values.bonus}))+'</small></div></section>'+
  (s.rootsPrize?rootsRewardPanel(true):'');
 }
 function rootsRunLabel(){
- if(!G.Roots.active(s))return '';
- const p=s.run.roots,id=G.Roots.modifier(s);
- return '<small class="roots-run-choice">'+esc(rootsText('contract',{tier:rootsTierName(p.tier),slot:rootsSlotName(p.slot)}))+'</small>'+
- (id?'<small class="roots-run-mod">'+esc(rootsText(id==='bark'?'bark':'rage')+' '+rootsText(id==='bark'?'barkTip':'rageTip'))+'</small>':'');
+ const D=G.Roots,p=D.contract(s.run);
+ if(!p)return '';
+ const id=D.modifier(s),name=id==='bark'?'bark':id==='recover'?'recovery':'rage',tip=id==='bark'?'barkTip':id==='recover'?'recoverTip':'rageTip';
+ return '<small class="roots-run-choice">'+esc(s.run.id==='crypt'?rootsText('contractSlot',{slot:rootsSlotName(p.slot)}):
+ rootsText('contract',{tier:rootsTierName(p.tier),slot:rootsSlotName(p.slot)}))+'</small>'+
+ (id?'<small class="roots-run-mod">'+esc(rootsText(name)+' '+rootsText(tip))+'</small>':'');
 }
 function rootsBattleStatus(){
  const D=G.Roots,id=D.modifier(s),f=s.fight;
  if(!id)return '';
- const active=id==='bark'?f.rootsLayers>0:D.enraged(s);
+ const recovery=id==='recover'?f.dungeonRecovery:null;
+ const active=id==='bark'?f.rootsLayers>0:id==='recover'?recovery.phase==='casting':D.enraged(s);
  const title=id==='bark'?(active?rootsText('layers',{left:f.rootsLayers,max:D.barkLayers}):rootsText('barkGone')):
+ id==='recover'?rootsText('recover.'+recovery.phase,{at:D.recoverAt,seconds:Math.ceil(recovery.end-f.elapsed)}):
  active?rootsText('raging',{bonus:D.rageBonus}):rootsText('rageSoon',{at:D.rageAt});
- return '<div class="roots-status'+(active?' is-active':'')+'" data-roots-mod="'+id+'" data-roots-active="'+active+'"><b>'+esc(title)+'</b>'+
- '<small>'+esc(id==='bark'?active?rootsText('barkTip'):rootsText('burstNow'):rootsText('rageTip'))+'</small></div>';
+ const tip=id==='bark'?active?'barkTip':'burstNow':id==='recover'?['ready','casting'].includes(recovery.phase)?'recoverTip':null:'rageTip';
+ return '<div class="roots-status'+(active?' is-active':'')+'" data-roots-mod="'+id+'" data-roots-active="'+active+'"'+
+ (recovery?' data-dungeon-recovery="'+recovery.phase+'"':'')+'><b>'+esc(title)+'</b>'+
+ (tip?'<small>'+esc(rootsText(tip))+'</small>':'')+'</div>';
 }
 function rootsRewardPanel(pendingOnly=false){
  if(s.fight||s.run)return '';
  const p=s.rootsPrize;
  const x=p||(!pendingOnly&&s.rewardMeta.history.flatMap(h=>h.items).find(x=>x.type==='gear'&&x.roots));
  if(!x)return '';
- const model=x.model||x.id,q=p?p.item.rarity:x.rarity;
+ const model=x.model||x.id,q=p?p.item.rarity:x.rarity,dungeon=G.Roots.rewardDungeon(p||x.roots);
  return '<section class="panel roots-reward" data-roots-reward="'+(p?'pending':'kept')+'"><h3>'+esc(rootsText('targetReward'))+'</h3>'+
- '<div class="roots-reward-item">'+gearArt(model,q)+'<div><b>'+esc(displayGearName(model))+'</b><small>'+esc(displayName('rarity',q)+' · '+rootsSlotName(G.gear[model].slot))+'</small></div></div>'+
+ '<div class="roots-reward-item">'+gearArt(model,q)+'<div><b>'+esc(displayGearName(model))+'</b><small>'+esc(displayName('rarity',q)+' · '+rootsSlotName(G.gear[model].slot))+(dungeon==='crypt'?' · '+esc(displayName('dungeon',dungeon)):'')+'</small></div></div>'+
  '<small>'+esc(rootsText(p?'reserved':'inBag'))+'</small>'+
  (p?btn(rootsText('claim'),'rootsClaim',s.owned.length>=G.ITEM_LIMIT,'primary full'):'')+'</section>';
 }
@@ -32980,12 +33060,13 @@ function rootsPersist(change,restore=G.load){
 }
 function rootsAction(k,v){
  const D=G.Roots,active=D.active(s);
- if(k==='rootsSlot'||k==='rootsTier'){
-  if(infoStack.at(-1)==='dungeon/roots')rootsPersist(()=>D.select(s,k==='rootsSlot'?'slot':'tier',k==='rootsSlot'?v:Number(v)));
+ if(k==='rootsSlot'||k==='cryptSlot'||k==='rootsTier'){
+  const id=k==='cryptSlot'?'crypt':'roots',tier=k==='rootsTier';
+  if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):v,id));
  }else if(k==='rootsClaim'){
   if(rootsPersist(()=>D.claim(s))){G.clearRewardReport(s);message=rootsText('claimed');}
- }else if(k==='dungeon'&&v==='roots'){
-  if(rootsPersist(()=>G.enterDungeon(s,'roots'))){worldPage='dungeon';infoStack=[];infoReturn=null;}
+ }else if(k==='dungeon'&&D.supports(v)){
+  if(rootsPersist(()=>G.enterDungeon(s,v))){worldPage='dungeon';infoStack=[];infoReturn=null;}
  }else if(active&&k==='nextRoom'){
   if(rootsPersist(()=>G.nextRoom(s)))G.clearRewardReport(s);
 
@@ -33094,7 +33175,7 @@ function worldDungeonList(){return Object.entries(G.dungeons).filter(([id,d])=>d
 function worldPager(page,total,size,action){const n=Math.max(1,Math.ceil(total/size));return '<div class="world-pager">'+btn('‹',action+':prev',page===0,'world-arrow')+'<small>'+(page+1)+' / '+n+' · '+total+'</small>'+btn('›',action+':next',page>=n-1,'world-arrow')+'</div>';}
 function dungeonCatalogueCard(id,d){const open=G.dungeonOpen(s,id),wins=s.clears[id]||0,boss=G.enemies.find(e=>e.id===d.rooms.at(-1)),bg=battleDungeonBackgroundIds.has(id)?'assets/battle-scene/backgrounds/dungeon/'+id+'.webp':'';return '<button type="button" class="world-list-row world-list-button dungeon-card" data-open="'+open+'" data-act="infoOpen:dungeon/'+id+'"><span class="dungeon-cover">'+(bg?'<img class="dungeon-landscape" src="'+bg+'" alt="" loading="lazy" decoding="async">':'')+dungeonArt(id,'portrait')+worldLayer(bg,.5)+'<span class="dungeon-title"><b>'+esc(displayName('dungeon',id))+'</b><small>'+esc(displayName('zone',d.zone))+LosI18n.t('ui.fragment.11')+d.entryLv+(d.requires?LosI18n.t('bestiary.ui.hiddenDungeon'):'')+'</small></span></span><span class="dungeon-meta"><span class="row"><small class="dungeon-access">'+(open?LosI18n.t('map.ui.available'):esc(worldDungeonLock(id)||LosI18n.t('bestiary.ui.closed')))+'</small><small>'+LosI18n.t('ui.fragment.171')+''+wins+'</small></span><small>'+esc(LosI18n.t('bestiary.ui.dungeonBoss',{rooms:d.rooms.length,boss:boss?displayEnemy(boss):'—'}))+'</small><span class="dungeon-rewards" aria-label="'+uiLabel('Награда за завершение')+'"><span>'+resourceArt('gold','mini')+d.gold+'</span><span>JP '+d.jp+'</span><span>'+resourceArt('crystal','mini')+d.crystals+'</span></span><span class="dungeon-cta row"><span>'+ (open?LosI18n.t('bestiary.ui.dungeonEnter'):LosI18n.t('bestiary.ui.dungeonLock'))+'</span><span class="world-chevron" aria-hidden="true">›</span></span></span></button>';}
 function dungeonView(){const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,all=worldDungeonList(),local=Object.entries(G.dungeons).filter(([,d])=>d.zone===s.zone),opened=local.filter(([id])=>G.dungeonOpen(s,id)).length,cleared=local.filter(([id])=>(s.clears[id]||0)>0).length,page=Math.max(0,Math.min(dungeonPage,Math.max(0,Math.ceil(all.length/6)-1))),keys=Object.values(s.keys).reduce((n,v)=>n+(v>0?v:0),0);return '<div class="panel world-hunt dungeon-panel"><div class="row dungeon-heading"><h2>'+uiLabel("Подземелья")+'</h2>'+btn('Журнал','infoOpen:eventlog',false,'dungeon-journal')+infoHelpButton('dungeon')+'</div>'+regionPicker()+'<section class="dungeon-region-progress" aria-label="'+esc(tr('Прогресс области','Region progress'))+'"><div class="dungeon-summary"><span><b>'+opened+'/'+local.length+'</b><small>'+uiLabel("Доступно")+'</small></span><span><b>'+cleared+'/'+local.length+'</b><small>'+uiLabel("Пройдено")+'</small></span><span><b>'+keys+'</b><small>'+uiLabel("Ключей всего")+'</small></span></div>'+bar(cleared,local.length||1,'xp')+'</section><div class="world-filter" role="group" aria-label="'+esc(tr('Фильтр подземелий','Dungeon filter'))+'">'+[['local',LosI18n.t('bestiary.ui.local')],['available','Открытые'],['all','Все']].map(([k,n])=>btn(n,'dungeonFilter:'+k,false,dungeonFilter===k?'selected':'')).join('')+'</div><div class="dungeon-catalogue">'+all.slice(page*6,page*6+6).map(([id,d])=>dungeonCatalogueCard(id,d)).join('')+(all.length?'':'<p class="muted dungeon-empty">'+uiLabel("Нет подземелий в этом разделе. Выбери другую область или фильтр «Все».")+'</p>')+'</div>'+(all.length>6?worldPager(page,all.length,6,'dungeonPage'):'<small class="dungeon-result-count">'+LosI18n.t('ui.fragment.172')+''+all.length+'</small>')+'</div>';}
-function worldDungeonDetail(id){const d=G.dungeons[id],open=G.dungeonOpen(s,id),boss=G.enemies.find(e=>e.id===d.rooms.at(-1));return '<div class="world-catalog-profile world-illustration">'+worldLayer(R10eAssets.dungeon(id),.45,true)+dungeonArt(id,'portrait')+'<div><h3>'+esc(displayName('dungeon',id))+'</h3><small>'+esc(displayName('zone',d.zone))+LosI18n.t('ui.fragment.11')+d.entryLv+'</small><small>'+esc(open?LosI18n.t('map.ui.available'):worldDungeonLock(id))+'</small></div></div><div class="info-block">'+infoRow('Комнат',d.rooms.length)+infoRow('Пройдено',s.clears[id]||0)+(d.requires?infoRow(LosI18n.t('bestiary.ui.keyFrom',{name:displayName('dungeon',d.requires)}),s.keys[d.requires]||0):'')+(d.key?infoRow('Ключ за прохождение','Да'):'')+'</div><div class="world-room-grid">'+d.rooms.map((k,i)=>{const e=G.enemies.find(x=>x.id===k);return '<button class="world-room '+(e.boss?'room-preview-boss':'')+'" data-act="infoOpen:monster/'+k+'">'+enemyArt(e,'portrait')+'<small>'+ (i+1)+'. '+esc(displayEnemy(e))+'</small></button>';}).join('')+'</div>'+(id==='roots'?rootsPreview():'')+'<div class="info-block"><h3>'+uiLabel("Награда за завершение")+'</h3>'+infoRow('Золото',d.gold)+infoRow('JP',d.jp)+infoRow('Кристаллы',d.crystals)+'</div><small>'+LosI18n.t('ui.fragment.173')+''+(d.requires?LosI18n.t('bestiary.ui.keySpent'):'')+'</small>'+btn('Войти','dungeon:'+id,!open||!!s.fight||!!s.run||!!s.pendingLoot||id==='roots'&&!G.Roots.canEnter(s),'primary full');}
+function worldDungeonDetail(id){const d=G.dungeons[id],open=G.dungeonOpen(s,id),boss=G.enemies.find(e=>e.id===d.rooms.at(-1));return '<div class="world-catalog-profile world-illustration">'+worldLayer(R10eAssets.dungeon(id),.45,true)+dungeonArt(id,'portrait')+'<div><h3>'+esc(displayName('dungeon',id))+'</h3><small>'+esc(displayName('zone',d.zone))+LosI18n.t('ui.fragment.11')+d.entryLv+'</small><small>'+esc(open?LosI18n.t('map.ui.available'):worldDungeonLock(id))+'</small></div></div><div class="info-block">'+infoRow('Комнат',d.rooms.length)+infoRow('Пройдено',s.clears[id]||0)+(d.requires?infoRow(LosI18n.t('bestiary.ui.keyFrom',{name:displayName('dungeon',d.requires)}),s.keys[d.requires]||0):'')+(d.key?infoRow('Ключ за прохождение','Да'):'')+'</div><div class="world-room-grid">'+d.rooms.map((k,i)=>{const e=G.enemies.find(x=>x.id===k);return '<button class="world-room '+(e.boss?'room-preview-boss':'')+'" data-act="infoOpen:monster/'+k+'">'+enemyArt(e,'portrait')+'<small>'+ (i+1)+'. '+esc(displayEnemy(e))+'</small></button>';}).join('')+'</div>'+(G.Roots.supports(id)?rootsPreview(id):'')+'<div class="info-block"><h3>'+uiLabel("Награда за завершение")+'</h3>'+infoRow('Золото',d.gold)+infoRow('JP',d.jp)+infoRow('Кристаллы',d.crystals)+'</div><small>'+LosI18n.t('ui.fragment.173')+''+(d.requires?LosI18n.t('bestiary.ui.keySpent'):'')+'</small>'+btn('Войти','dungeon:'+id,!open||!!s.fight||!!s.run||!!s.pendingLoot||G.Roots.supports(id)&&!G.Roots.canEnter(s),'primary full');}
 function worldBestiaryList(){return G.enemies.filter(e=>bestiaryFilter==='all'||bestiaryFilter==='local'&&e.zone===s.zone||bestiaryFilter==='boss'&&e.boss||bestiaryFilter==='pet'&&!!e.pet||bestiaryFilter==='dungeon'&&!!e.dungeonOnly);}
 function worldBestiaryView(){const list=worldBestiaryList(),page=Math.max(0,Math.min(bestiaryPage,Math.max(0,Math.ceil(list.length/8)-1)));return '<small>'+LosI18n.t('ui.fragment.174')+''+G.enemies.length+''+LosI18n.t('ui.fragment.175')+'</small><div class="world-filter bestiary-filter">'+[['all','Все'],['local',LosI18n.t('bestiary.ui.local')],['boss','Боссы'],['pet','Питомцы'],['dungeon',LosI18n.t('bestiary.ui.dungeons')]].map(([k,n])=>btn(n,'bestiaryFilter:'+k,false,bestiaryFilter===k?'selected':'')).join('')+'</div><div class="world-bestiary-grid">'+list.slice(page*8,page*8+8).map(e=>'<button class="world-bestiary-card '+(e.boss?'world-list-boss':'')+'" data-act="infoOpen:monster/'+e.id+'">'+enemyArt(e,'portrait')+'<span class="world-list-text"><b>'+esc(displayEnemy(e))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+e.lv+' · '+esc(displayName('zone',e.zone))+(e.pet?LosI18n.t('bestiary.ui.petCard'):'')+(e.boss&&s.bosses.includes(e.id)?LosI18n.t('bestiary.ui.beat'):'')+'</small></span></button>').join('')+'</div>'+worldPager(page,list.length,8,'bestiaryPage');}
 function worldMonsterView(id){const e=G.enemies.find(x=>x.id===id),r=G.enemyRules[id],p=e.pet?G.pets[e.pet]:null,card=G.bossCards[id],ds=Object.entries(G.dungeons).filter(([,d])=>d.rooms.includes(id));return (e.lv>=8?'<div class="info-block"><small>'+uiLabel("Противники близкого уровня могут оставить реликвию, сундук с крыльями или искру пробуждения. Крылья находятся только в сундуках.")+'</small></div>':'')+'<div class="world-catalog-profile">'+enemyArt(e,'portrait')+'<div><h3 class="'+(e.boss?'world-gold':'')+'">'+esc(displayEnemy(e))+'</h3><small>'+LosI18n.t('ui.fragment.11')+''+e.lv+' · '+esc(displayName('zone',e.zone))+'</small><small>'+esc(e.boss?(s.bosses.includes(id)?LosI18n.t('bestiary.ui.bossDefeated'):LosI18n.t('bestiary.ui.bossUndefeated')):p?LosI18n.t('bestiary.ui.tameable'):LosI18n.t('bestiary.ui.normal'))+'</small></div></div><div class="info-stats info-three world-monster-stats">'+[['HP',e.hp],['Атака',e.atk],['Защита',r[1]],['Сопротивление',r[2]],['Интервал атаки',infoNum(r[0])+LosI18n.t('pet.ui.secondsSuffix')],['Попадание героя',infoNum(G.hitChance(s,e,!!(s.fight?.id===id&&s.fight.elite)))+'%']].map(([n,v])=>'<div><small>'+esc(uiLabel(n))+'</small><b>'+esc(String(v))+'</b></div>').join('')+'</div><div class="info-block"><h3>'+uiLabel("Базовые награды")+'</h3>'+infoRow('EXP / JP / золото',e.xp+' / '+e.jp+' / '+e.gold)+infoRow('Экипировка',e.boss?'100%':'10%')+infoRow('Куб атаки',e.boss?'100%':'22%')+infoRow('Куб защиты / зелье','24% / '+worldPercent(G.CITY_POTION_DROP))+infoRow('Куб навыков / карта навыка','10% / 10%')+infoRow('Камень души','12%')+(p?infoRow('Пустая карта питомца',worldPercent(p.drop??.22),petCardArt(e.pet,'mini'))+infoRow('Приручение после победы',worldPercent(G.tamingChance(s,e.pet))):'')+(card?infoRow('Карта босса',worldPercent(card.chance))+infoRow('Постоянный бонус карты',LosI18n.t('boss.stat.'+G.BossCollection.catalog[id].stat)+' +'+bossFmt(G.BossCollection.percent(s,id)||G.BossCollection.catalog[id].pct)+'%')+infoRow('Активный бонус карты','+'+card.value+' '+({atk:LosI18n.t('boss.stat.atk'),def:LosI18n.t('bestiary.ui.defResist'),hp:'HP'}[card.stat]))+infoRow(displayName('boss.signature',id),LosI18n.t('boss.signature.'+id+'.desc')):'')+'</div><small>'+uiLabel("Базовые значения до действующих усилителей, выносливости и поправки на уровень. Вероятности отдельных бросков, не суммируются.")+'</small>'+(ds.length?'<div class="info-block"><h3>'+uiLabel("Подземелья")+'</h3>'+ds.map(([did,d])=>'<small>'+esc(displayName('dungeon',did))+'</small>').join('')+'</div>':'')+(!e.dungeonOnly?btn('Выбрать для охоты','bestiaryTravel:'+id,!G.openZone(s,e.zone)||!!s.fight||!!s.run,'primary full'):'');}

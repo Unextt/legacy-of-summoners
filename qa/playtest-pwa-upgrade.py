@@ -104,7 +104,7 @@ def hero(p, name):
     field.fill(name)
     p.locator('#create .primary').tap()
     p.locator('nav [data-act="tab:hunt"]').wait_for()
-SNAP="""() => {const fields=['version','name','race','path','spec','lv','jlv','xp','gold','jp','crystals','armorCubes','skillCubes','potions','petSeq','pets','activePet','petBelt','petFarm','cards','owned','items','weapon','extraGear','skill','bosses','starterWolfPending','guardRetryAdvice'];const view=v=>Object.fromEntries(fields.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]));return {disk:view(JSON.parse(localStorage.getItem('legacy-summoners-v014'))),runtime:view(s)}}"""
+SNAP="""() => {const fields=['version','name','race','path','spec','lv','jlv','xp','gold','jp','crystals','armorCubes','skillCubes','potions','petSeq','pets','activePet','petBelt','petFarm','cards','owned','items','weapon','extraGear','skill','bosses','clears','keys','rootsPlan','starterWolfPending','guardRetryAdvice'];const view=v=>Object.fromEntries(fields.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]));return {disk:view(JSON.parse(localStorage.getItem('legacy-summoners-v014'))),runtime:view(s)}}"""
 def matches(p,expected):
     p.wait_for_function("typeof s!=='undefined' && !!s?.name")
     now=p.evaluate(SNAP)
@@ -127,6 +127,10 @@ def run(pw, engine, old, new):
             p.evaluate("""() => {s.lv=14;s.jlv=6;s.gold=4137;s.jp=97;s.armorCubes=11;s.crystals=8;s.potions=5;
                 const id=G.grantPet(s,'wolf');if(!G.assignPet(s,id,'active'))throw Error('pet fixture');s.pets[id].jp=18;
                 delete s.starterWolfPending; // Established profile has already acquired its wolf.
+                if(G.Roots){ // A player returning from the previous private dungeon pilot.
+                    s.clears.roots=1;
+                    if(!G.Roots.select(s,'tier',2)||!G.Roots.select(s,'slot','belt'))throw Error('dungeon plan fixture');
+                }
                 const robe=G.grantGear(s,'robe');if(!G.equip(s,robe))throw Error('gear fixture');s.items[robe].plus=3;
                 s.hp=G.maxHp(s);s.mp=G.maxMp(s);if(!save())throw Error('save fixture');}""")
             orig=p.evaluate(SNAP);assert orig["runtime"]==orig["disk"] and "starterWolfPending" not in orig["disk"]
