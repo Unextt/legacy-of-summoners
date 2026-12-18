@@ -60,6 +60,7 @@
     "ui/skills",
     "ui/city",
     "ui/dungeon-roots",
+    "ui/confirmation",
     "ui/world",
     "ui/boss",
     "ui/rifts",

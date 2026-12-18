@@ -23,7 +23,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
 
 SELECTORS = ('[data-act^="rootsSlot:"]','[data-act^="rootsTier:"]')
-GEAR_RE = re.compile(r"за полную победу|full clear reward")
+GEAR_RE = re.compile(r"гарантированная награда|guaranteed reward")
 MATRIX = [str(x).split(":") for x in os.getenv("MATRIX", "320:ru,393:en,393:ru,320:en").split(",")]
 
 def scenario(browser, pw, engine, width, lang):
@@ -126,6 +126,7 @@ def scenario(browser, pw, engine, width, lang):
         assert p.evaluate("s.run.roots.slot==='ring' && s.fight.rootsLayers===2"), "in-flight layer and slot persist"
         assert first.is_visible()
         tap("retreat")
+        tap("safeConfirm:accept")
         assert not p.evaluate("s.run || s.fight")
         assert not p.evaluate("s.clears.roots")
         assert slot_relics()==before, "retreat cannot grant selected reward"
@@ -177,6 +178,7 @@ def scenario(browser, pw, engine, width, lang):
         start(0,"roots")
         assert p.evaluate("s.run.roots.tier===2 && s.fight.maxHp>G.enemies.find(e=>e.id===s.fight.id).hp")
         tap("retreat")
+        tap("safeConfirm:accept")
         assert slot_relics()==won and p.evaluate("s.clears.roots===1"),"tier 2 retreat cannot grant another award"
         if width==393 and lang=="ru":
             # Make the bag full without touching a real user save. The pilot has its own persistent reserve.
@@ -214,6 +216,7 @@ def scenario(browser, pw, engine, width, lang):
         start(0,"crypt")
         no_mode()
         tap("retreat")
+        tap("safeConfirm:accept")
         assert slot_relics()==won
         assert not errs,errs
         print(f"PASS {engine} {width}px {lang}: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow",flush=True)

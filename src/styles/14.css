@@ -576,3 +576,9 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 .guard-retry-advice p{margin:0 0 5px;font-size:13px}
 .guard-retry-advice div{display:flex;flex-wrap:wrap;gap:4px}
 .guard-retry-advice button{flex:1 1 auto;min-height:44px;padding:4px 6px;font-size:12px}
+
+.safe-confirm-overlay .info-sheet{max-width:430px}
+.safe-confirm-overlay #safe-confirm-copy p+p{margin-top:5px}
+.safe-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.safe-confirm-actions button{min-height:44px}
+.safe-confirm-actions .safe-confirm-destructive{border-color:#b56b67;color:#ffceca;background:#482c30}

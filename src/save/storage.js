@@ -21,4 +21,21 @@ function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G
 restoreOffline();
 
 function save(){if(!s)return false;const beforeStamp=s.offlineStamp,beforeTarget=s.offlineTarget,beforeWorld=s.livingWorld,beforeChat=s.worldChat,beforeEconomy=s.worldEconomy;try{if(localStorage.getItem(KEY)!==storageBytes)throw new Error('В другом окне сохранён более новый профиль');runtime.checkpoint(s);if(battlePaused(s))s.offlineTarget=null;const next=JSON.stringify(s);journal.write(storageBytes,next);storageBytes=next;runtime.emit('saved',{backup:journal.backupOk});storeOk=true;return true}catch(e){diagnostics?.error(e);s.offlineStamp=beforeStamp;s.offlineTarget=beforeTarget;s.livingWorld=beforeWorld;s.worldChat=beforeChat;s.worldEconomy=beforeEconomy;storeOk=false;return false}}
+// Reset only the current journal. Keep the current view and every other key if storage rejects the operation.
+function resetCurrentHero(){
+ const expected=storageBytes;
+ let backup=null,removed=false;
+ try{
+  if(localStorage.getItem(KEY)!==expected){message=safeConfirmText('reset.stale');return false;}
+  backup=localStorage.getItem(journal.backup);
+  localStorage.removeItem(journal.backup);removed=true;
+  if(localStorage.getItem(KEY)!==expected)throw Error('Profile changed before reset');
+  localStorage.removeItem(KEY);
+ }catch{
+  try{if(removed&&backup!==null&&localStorage.getItem(KEY)===expected&&localStorage.getItem(journal.backup)===null)localStorage.setItem(journal.backup,backup);}catch{}
+  message=safeConfirmText('reset.failed');return false;
+ }
+ s=null;storageBytes=null;message='';offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;petCatalogOpen=false;forgeKey=null;petSelected=null;
+ return true;
+}
 function launchOfflineHunt(id){const snapshot={farm:s.farm,auto:s.auto,fight:s.fight,zone:s.zone,farmReason:s.farmReason,offlineStamp:s.offlineStamp,offlineTarget:s.offlineTarget,log:[...s.log]};const result=G.startOfflineHunt(s,id);if(!result.ok){message=LosI18n.t('offline.ui.failed',{reason:offlineReasonText(result.reason)});return false;}if(!save()){Object.assign(s,snapshot);message=LosI18n.t('offline.ui.saveFailed');return false;}try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored.offlineTarget!==id||stored.offlineStamp!==s.offlineStamp||!stored.farm.offline||!stored.farm.enabled||!stored.auto)throw Error('checkpoint mismatch');}catch{Object.assign(s,snapshot);save();storeOk=false;message=LosI18n.t('offline.ui.unconfirmed');return false;}G.clearRewardReport(s);rewardExpanded=false;offlineReport=null;message=LosI18n.t('offline.ui.saved');return true;}

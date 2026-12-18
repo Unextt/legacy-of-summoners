@@ -24,8 +24,8 @@
     "Hard"
   ],
   "roots.ui.unlock": [
-    "Усиленная: пройди подземелье и достигни ур. {level}.",
-    "Hard: clear the dungeon and reach Lv. {level}."
+    "Для усиленной: пройди подземелье, уровень героя — не ниже {level}.",
+    "Hard unlock: clear the dungeon and reach hero level {level}."
   ],
   "roots.ui.scaling": [
     "Усиленная: здоровье врагов +{hp}%, атака +{atk}%.",
@@ -44,8 +44,12 @@
     "Bring potions and upgrade gear before entering."
   ],
   "roots.ui.chosen": [
-    "За полную победу: {slot}, ур. {levels}.",
-    "Full clear reward: {slot}, Lv. {levels}."
+    "Гарантированная награда: {slot} (ур. {first}).",
+    "Guaranteed reward: {slot} (Lv. {first})."
+  ],
+  "roots.ui.chosenEither": [
+    "Гарантированная награда: {slot} (ур. {first} или {second}).",
+    "Guaranteed reward: {slot} (Lv. {first} or {second})."
   ],
   "roots.ui.random": [
     "Вещь, редкость и свойства случайны. Выбор сохраняется на следующие походы.",
@@ -13619,6 +13623,16 @@
     "Снять лот? Товар вернётся, сбор за размещение останется у аукциона.",
     "Cancel the listing? The item will be returned. The listing fee is nonrefundable."
   ],
+  "confirm.safe.cancel": ["Отмена", "Cancel"],
+  "confirm.safe.leaveDungeon.title": ["Покинуть подземелье?", "Leave the dungeon?"],
+  "confirm.safe.leaveDungeon.body": ["Прогресс этого похода сбросится. Уже полученная добыча останется.", "This run’s progress will be lost. Loot you already earned stays with you."],
+  "confirm.safe.leaveDungeon.key": ["Потраченный ключ не вернётся.", "The spent key will not be refunded."],
+  "confirm.safe.leaveDungeon.accept": ["Покинуть", "Leave dungeon"],
+  "confirm.safe.reset.title": ["Начать игру заново?", "Start a new game?"],
+  "confirm.safe.reset.body": ["Текущий герой и его прогресс будут удалены с этого устройства. Отмени, если хочешь сначала сохранить копию.", "This hero and its progress will be deleted from this device. Cancel to export a backup first."],
+  "confirm.safe.reset.accept": ["Удалить героя", "Delete hero"],
+  "confirm.safe.reset.stale": ["В другом окне уже изменилось сохранение. Обнови игру, прежде чем начинать заново.", "The save changed in another window. Reload the game before starting over."],
+  "confirm.safe.reset.failed": ["Не удалось удалить сохранение. Текущий герой остался открыт.", "The save could not be deleted. Your current hero is still open."],
   "confirm.leaveDungeon": [
     "Покинуть подземелье? Ключ и прогресс забега будут потеряны.",
     "Leave the dungeon? The key and run progress will be lost."

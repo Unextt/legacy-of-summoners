@@ -1,0 +1,41 @@
+{
+  "base": "0f411f5892018282b63333763df31552aba440ea",
+  "source": "9d35fa578fec574659c292ea8aead9bf8fd45069",
+  "runtime": "266250f21b9e09787c30806e5879fa3e67cd9fbccc1d51298147a234db6ee452",
+  "unchangedKernel": "9b156bcecb67dbae98534090af46f86ce8b49c6f408a59b9116d31b54f9a0312",
+  "cache": "a95984f08a8b0c60",
+  "results": {
+    "chromium": {
+      "embedded": [
+        "REPRO chromium 320px ru: blocked native confirm returns false for room leave, fight retreat, restart",
+        "PASS chromium 320px ru: in-game cancel/confirm in rooms and battles (Roots & Crypt), explicit 6 or 10, reset persists after reload, zero native dialogs/overflow",
+        "PASS chromium 393px en: in-game cancel/confirm in rooms and battles (Roots & Crypt), explicit 6 or 10, reset persists after reload, zero native dialogs/overflow",
+        "PASS chromium 430px ru: in-game cancel/confirm in rooms and battles (Roots & Crypt), explicit 6 or 10, reset persists after reload, zero native dialogs/overflow"
+      ],
+      "upgrade": [
+        "chromium old save loaded: beacfc8dc3b00d74",
+        "chromium separate origin: no inherited save and fresh tester isolated",
+        "chromium old→candidate, old cache retired after real boot: a95984f08a8b0c60",
+        "chromium PASS cold offline with unchanged profile; production and tester origins isolated."
+      ]
+    },
+    "webkit": {
+      "embedded": [
+        "REPRO webkit 320px ru: blocked native confirm returns false for room leave, fight retreat, restart",
+        "PASS webkit 320px ru: in-game cancel/confirm in rooms and battles (Roots & Crypt), explicit 6 or 10, reset persists after reload, zero native dialogs/overflow",
+        "PASS webkit 393px en: in-game cancel/confirm in rooms and battles (Roots & Crypt), explicit 6 or 10, reset persists after reload, zero native dialogs/overflow",
+        "PASS webkit 430px ru: in-game cancel/confirm in rooms and battles (Roots & Crypt), explicit 6 or 10, reset persists after reload, zero native dialogs/overflow"
+      ],
+      "upgrade": [
+        "webkit old save loaded: beacfc8dc3b00d74",
+        "webkit separate origin: no inherited save and fresh tester isolated",
+        "webkit old→candidate, old cache retired after real boot: a95984f08a8b0c60",
+        "webkit PASS cold offline with unchanged profile; production and tester origins isolated."
+      ]
+    }
+  },
+  "limits": [
+    "Synthetic profiles only",
+    "No physical iPhone test"
+  ]
+}
