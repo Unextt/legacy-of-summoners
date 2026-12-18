@@ -186,7 +186,8 @@ const Legend=(()=>{
 
 const identitySpecs={chaos:'calamity',oracle:'renewal',guardian:'bastion',ravager:'frenzy',beast:'huntcall',spirit:'spiritward',pyro:'sig_pyro',frostseer:'sig_frostseer',bloodsage:'sig_bloodsage',assassin:'sig_assassin',templar:'sig_templar',ranger:'sig_ranger',dragonmaster:'sig_dragonmaster',wardenpet:'sig_wardenpet',soulbinder:'sig_soulbinder'};
 function identityBefore(s,k){const f=s.fight;if(k!==identitySpecs[s.spec])return;
- f.identitySkill=k;f.identityBeforeHP=s.hp;f.identityBeforeEnemy=f.hp;f.identityBeforeShield=f.shield;}
+ f.identitySkill=k;f.identityBeforeHP=s.hp;f.identityBeforeEnemy=f.hp;f.identityBeforeShield=f.shield;
+ if(k==='sig_pyro')f.identityBeforeBurn=f.identityBurn>0;}
 function identityRaw(s,raw,magic){const f=s.fight;if(!f?.identitySkill)return raw;
  const k=f.identitySkill;if(k==='calamity'&&magic)return raw+enemyRules[f.id][2]*.08;
  if(k==='sig_assassin'&&!magic&&f.hp<((f.maxHp||enemies.find(e=>e.id===f.id).hp)*.35))return raw*1.08;
@@ -194,13 +195,23 @@ function identityRaw(s,raw,magic){const f=s.fight;if(!f?.identitySkill)return ra
  if(k==='sig_ranger'&&!magic&&f.effects.bleed>0)return raw*1.05;
  return raw;}
 function identityAfter(s,f,k){if(f.identitySkill!==k)return;delete f.identitySkill;
+ const wasBurning=f.identityBeforeBurn;delete f.identityBeforeBurn;
  if(s.fight!==f||s.hp<=0)return;const H=maxHp(s),M=maxMp(s);
  switch(k){
  case 'renewal':s.mp=Math.min(M,s.mp+Math.min(Math.floor(skillMp(s,k)*.5),Math.ceil(M*.025)));break;
  case 'bastion':if(f.shield>f.identityBeforeShield)f.shield=Math.ceil(f.shield*1.06);break;
  case 'huntcall':if(s.activePet&&f.hp<f.identityBeforeEnemy){f.effects.bond=Math.max(f.effects.bond,10);if(offensivePet(s)){f.huntWard=Math.ceil(H*0.08);f.huntWardLeft=6;}}break;
  case 'spiritward':if(s.activePet&&s.hp>f.identityBeforeHP)s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,(s.hp-f.identityBeforeHP)*.06)));break;
- case 'sig_pyro':if(f.hp<f.identityBeforeEnemy){f.identityBurn=3;f.identityBurnNext=1;f.identityBurnDmg=Math.ceil(attack(s)*.07);}break;
+ case 'sig_pyro':if(f.hp<f.identityBeforeEnemy){
+  const wasActive=f.identityBurn>0,power=Math.ceil(attack(s)*.07);
+  // A weaker Meteor must not reduce the remaining duration, damage or tick progress.
+  if(!wasActive||power>=f.identityBurnDmg){
+   if(!wasActive)f.identityBurnNext=1;
+   f.identityBurn=Math.max(f.identityBurn||0,3);f.identityBurnDmg=power;
+  }
+  const mana=Talent.effect(s,'meteorEmber');
+  if(wasBurning&&wasActive&&mana>0){if(f.identityBurn<5)f.identityBurn++;s.mp=Math.min(M,s.mp+mana);}
+ }break;
  case 'sig_frostseer':if(!enemies.find(e=>e.id===f.id).boss)f.identitySlow=3;break;
  case 'sig_bloodsage':s.hp=Math.min(H,s.hp+Rifts.heal(s,Math.min(H*.02,Math.max(0,f.identityBeforeEnemy-f.hp)*.05)));break;
  case 'sig_templar':if(f.shield>f.identityBeforeShield)f.shield=Math.ceil(f.shield*1.05);break;

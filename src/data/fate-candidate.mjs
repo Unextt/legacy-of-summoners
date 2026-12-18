@@ -67,7 +67,7 @@ const FateCatalog=Object.freeze([
     "rarity": 4,
     "source": "dungeon",
     "effect": "burnDamage",
-    "pct": 8,
+    "pct": 12,
     "form": "staff"
   },
   {

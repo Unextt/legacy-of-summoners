@@ -64,7 +64,7 @@ const Echo = (() => {
   const relicNames = ['дозора','тумана','созвездия','пепла','бури','рассвета'];
   const wingForms = ['Стража','Странника','Грозы','Зари','Охотника','Целителя','Сумерек','Призывателя'];
   const wingThemes = ['льняные','туманные','лазурные','аметистовые','золотые','звёздные'];
-  const wingStats = [ {def:14,hp:135}, {atk:26,attackSpeed:4}, {atk:22,castSpeed:5}, {hp:160,evasion:2.5}, {atk:18,crit:2.5}, {hp:105,leech:1.5}, {atk:14,accuracy:3,hp:80}, {pet:5,hp:70} ];
+  const wingStats = [ {def:19,hp:185}, {atk:26,attackSpeed:4}, {atk:22,castSpeed:8}, {hp:160,evasion:2.5}, {atk:18,crit:2.5}, {hp:105,leech:1.5}, {atk:14,accuracy:3,hp:80}, {pet:5,hp:70} ];
   const catalog = {};
   for(let tier=0;tier<rarity.length;tier++) {
     for(let i=0;i<relicForms.length;i++) {

@@ -5160,8 +5160,8 @@
     "Healing and shield with a summoned pet"
   ],
   "skill.sig_pyro.desc": [
-    "Магический удар",
-    "Magic strike"
+    "Наносит магический урон и поджигает цель, не сбивая более сильное горение.",
+    "Deals magic damage and ignites the target without overwriting a stronger burn."
   ],
   "skill.sig_frostseer.desc": [
     "Урон и оглушение",
@@ -7596,8 +7596,8 @@
     "Spark"
   ],
   "talent.tal_pyro_1.label": [
-    "Атака",
-    "Attack"
+    "Метеор по горящей цели продлевает горение на один тик (до пяти) и возвращает ману",
+    "Meteor on a burning target adds one burn tick (up to five) and restores mana"
   ],
   "talentBranch.pyro.0.name": [
     "Пламя",

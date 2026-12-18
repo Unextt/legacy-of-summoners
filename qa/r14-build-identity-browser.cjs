@@ -1,0 +1,54 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const http=require('node:http');
+const path=require('node:path');
+const {chromium,devices}=require('playwright');
+const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
+const dist=path.resolve('dist');
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+const server=http.createServer(async(req,res)=>{
+ try{
+  const pathname=new URL(req.url,'http://127.0.0.1').pathname;
+  const file=path.resolve(dist,'.'+(pathname==='/'?'/index.html':pathname));
+  if(!file.startsWith(dist+path.sep))return res.writeHead(404).end();
+  const data=await fs.readFile(file);res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');res.end(req.method==='HEAD'?undefined:data);
+ }catch{return res.writeHead(404).end();}
+});
+
+let browser;
+(async()=>{
+ const baseline=loadEngine(get('71346bb39c6140b9abbe9306a372b004616edb9a'));
+ const old=baseline.fresh('R1.4 Browser QA','shadow');
+ Object.assign(old,{lv:130,jlv:15,path:'mage',spec:'pyro',jp:5000});
+ assert(baseline.Talent.train(old,'tal_pyro_1'));
+ const staff=baseline.grantGear(old,'fate_hero_weapon_02',()=>.75,true,{lv:25,boss:true});assert(baseline.equip(old,staff));
+ const wings='x'+old.echo.seq++;old.echo.items[wings]={model:'w5-2',effects:[],locked:false,stored:false};
+ assert(baseline.Echo.equip(old,wings));
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+ const ctx=await browser.newContext({...devices['iPhone 13'], locale:'ru-RU',serviceWorkers:'allow'});
+ const errors=[],page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
+ const url='http://127.0.0.1:'+server.address().port+'/';
+ await page.goto(url);
+ await page.waitForFunction(()=>document.querySelector('#pwa-status')?.textContent.includes('Офлайн-кэш готов'),undefined,{timeout:100000});
+ await page.evaluate(raw=>localStorage.setItem('legacy-summoners-v014',raw),JSON.stringify(old));
+ await page.locator('#pwa-status').waitFor();
+ await page.locator('[data-los-text="launch.enter"]').click();
+ await page.waitForFunction(()=>typeof s!=='undefined'&&s?.name==='R1.4 Browser QA');
+ const read=()=>page.evaluate(({staff,wings})=>({
+  rank:G.Talent.spent(s),staffEquipped:s.weapon===staff,wingEquipped:s.echo.worn.wing===wings,
+  talentHasCopy:talentTreeView().includes('продлевает горение на один тик'),
+  staffHasCopy:fateEffectLabel(G.gearFor(staff)).includes('+12%'),
+  wingsHaveCopy:echoWingStats(G.Echo.catalog['w5-2']).includes('Скорость колдовства'),
+ }),{staff,wings});
+ const expected={rank:1,staffEquipped:true,wingEquipped:true,talentHasCopy:true,staffHasCopy:true,wingsHaveCopy:true};
+ assert.deepEqual(await read(),expected);
+ await ctx.setOffline(true);
+ await page.goto(url);
+ await page.locator('[data-los-text="launch.enter"]').click();
+ await page.waitForFunction(()=>typeof s!=='undefined'&&s?.name==='R1.4 Browser QA');
+ assert.deepEqual(await read(),expected);assert.deepEqual(errors,[]);
+ console.log('PASS mobile Chromium: real launcher, precache, synthetic old save and RU text online/offline');
+})().catch(err=>{console.error(err);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.close();});
