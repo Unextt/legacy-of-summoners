@@ -83,7 +83,8 @@ const Roots=(()=>{
  function entry(s,id){return supports(id)?contractFields(id,plan(s,id)):{};}
  function active(s){return !!contract(s.run);}
  function canEnter(s){return !s.rootsPrize&&!s.echo?.reserve&&!s.offlineTarget;}
- function modifier(s){return active(s)?policies[s.run.id].rooms[s.run.room]||null:null;}
+ const roomModifier=(id,room)=>policies[id]?.rooms[room]||null;
+ function modifier(s){return active(s)?roomModifier(s.run.id,s.run.room):null;}
  function runPolicy(s){return policies[s.run.id].tiers[contract(s.run).tier];}
  function roomStats(s,e){
   if(!active(s))return {hp:Math.ceil(e.hp),atk:e.atk};
@@ -204,6 +205,6 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,regionalIds,mechanics,entry,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomModifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 export { Roots };

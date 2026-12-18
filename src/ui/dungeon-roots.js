@@ -72,6 +72,25 @@ function rootsRewardPanel(pendingOnly=false){
  '<small>'+esc(rootsText(p?'reserved':'inBag'))+'</small>'+
  (p?btn(rootsText('claim'),'rootsClaim',s.owned.length>=G.ITEM_LIMIT,'primary full'):'')+'</section>';
 }
+const dungeonRetryText=(id,values)=>LosI18n.t('dungeonRetry.'+id,values);
+function dungeonRetryDestination(p){
+ const boss=p.room===G.dungeons[p.id].rooms.length-1;
+ return boss||p.reason==='room'?'inventory':'skills';
+}
+function dungeonRetryView(){
+ const p=G.DungeonRetry.pending(s);
+ if(!p||s.run||s.fight)return '';
+ const dungeon=G.dungeons[p.id],e=G.enemies.find(e=>e.id===dungeon.rooms[p.room]),boss=p.room===dungeon.rooms.length-1;
+ const tip=boss?(s.path==='summoner'?'summoner':'boss'):p.reason;
+ return '<section class="panel roots-reward" aria-labelledby="dungeon-retry-title" data-dungeon-retry="'+p.reason+'">'+
+  '<h3 id="dungeon-retry-title">'+esc(dungeonRetryText('title'))+'</h3>'+
+  '<b>'+esc(displayName('dungeon',p.id)+' · '+displayEnemy(e))+'</b>'+
+  '<small>'+esc(dungeonRetryText('fact.'+p.reason,{hp:p.hp}))+'</small>'+
+  '<small>'+esc(dungeonRetryText('tip.'+tip))+'</small>'+
+  '<div class="roots-choices" style="--roots-columns:2">'+
+  btn(dungeonRetryText(dungeonRetryDestination(p)),'dungeonRetry:prep',!storeOk,'primary')+
+  btn(dungeonRetryText('close'),'dungeonRetry:close',!storeOk)+'</div></section>';
+}
 function rootsPersist(change,restore=G.load){
  if(!storeOk){message=rootsText('saveError');return false;}
  const before=JSON.stringify(s);
@@ -88,6 +107,12 @@ function rootsAction(k,v){
  if(planDungeon||tier){
   const id=planDungeon||'roots';
   if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):regional?slot:v,id));
+ }else if(k==='dungeonRetry'){
+  const p=G.DungeonRetry.pending(s);
+  if(!p||s.run||s.fight||worldPage!=='dungeon'||tab!=='hunt'||!['close','prep'].includes(v))return true;
+  if(rootsPersist(()=>G.DungeonRetry.dismiss(s))&&v==='prep'){
+   act('tab:'+dungeonRetryDestination(p));return true;
+  }
  }else if(k==='rootsClaim'){
   if(rootsPersist(()=>D.claim(s))){G.clearRewardReport(s);message=rootsText('claimed');}
  }else if(k==='dungeon'&&D.supports(v)){

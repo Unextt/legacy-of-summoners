@@ -20,6 +20,7 @@
     "loot/boss",
     "dungeons/regional-policies",
     "dungeons/roots",
+    "dungeons/retry",
     "dungeons/rooms",
     "combat/meter",
     "combat/traits",

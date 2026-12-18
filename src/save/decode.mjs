@@ -26,6 +26,7 @@ import { WorldArena } from '../arena/arena.mjs';
 import { fresh, encounterLoad, openZone } from '../core/profile.mjs';
 import { rewardMetaLoad } from '../combat/battle.mjs';
 import { Roots } from '../dungeons/roots.mjs';
+import { DungeonRetry } from '../dungeons/retry.mjs';
 import { Dominion } from '../combat/battle.mjs';
 // rules
 // The journal inspects the detached input before migration. Never cache parsed saves.
@@ -60,5 +61,6 @@ base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
 if(x.legendTalents===undefined&&x.run?.kind==='rift'&&obj(x.fight?.cd))for(const k of Object.keys(skills))if(skills[k].legend&&!Object.hasOwn(x.fight.cd,k))x.fight.cd[k]=0;
 if(!Rifts.resume(base,x.run,x.fight)||base.offlineTarget===':rift'&&!Rifts.active(base)&&!Rifts.offlineReady(base))return null;
 if(!Dominion.restore(base,x.dominion)||Roots.hasContract(x.run)&&base.fight||!Roots.load(base,x))return null;
+if(x.version===9)DungeonRetry.restore(base,x.dungeonRetry);
 return base;}
 export { load };

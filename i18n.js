@@ -203,6 +203,74 @@
     "Враг готовит тяжёлую атаку!",
     "The enemy is preparing a heavy attack!"
   ],
+  "dungeonRetry.title": [
+    "Перед следующим заходом",
+    "Before the next run"
+  ],
+  "dungeonRetry.fact.heavy": [
+    "Последний удар был тяжёлым. У врага осталось {hp}% здоровья.",
+    "The final blow was a heavy attack. The enemy had {hp}% health left."
+  ],
+  "dungeonRetry.fact.healed": [
+    "Враг успел восстановить здоровье. К концу боя у него осталось {hp}%.",
+    "The enemy managed to heal and had {hp}% health left at the end."
+  ],
+  "dungeonRetry.fact.rage": [
+    "Бой закончился, пока враг был в ярости. У него осталось {hp}% здоровья.",
+    "The fight ended while the enemy was enraged. It had {hp}% health left."
+  ],
+  "dungeonRetry.fact.armor": [
+    "Броня врага не была полностью сбита. У него осталось {hp}% здоровья.",
+    "The enemy still had armor layers and {hp}% health left."
+  ],
+  "dungeonRetry.fact.boss": [
+    "Ты дошёл до финального босса. У него осталось {hp}% здоровья.",
+    "You reached the final boss. It had {hp}% health left."
+  ],
+  "dungeonRetry.fact.room": [
+    "Ты проиграл в обычной комнате. У врага осталось {hp}% здоровья.",
+    "You lost in a regular room. The enemy had {hp}% health left."
+  ],
+  "dungeonRetry.tip.heavy": [
+    "Прибереги прерывание к предупреждению. Если его нет, используй щит до удара.",
+    "Save your interrupt for the warning. If you have none, use a shield before the hit."
+  ],
+  "dungeonRetry.tip.healed": [
+    "Попади атакующим навыком, пока враг готовит лечение. Обычный удар его не сорвёт.",
+    "Land an attack skill while the enemy is preparing to heal. Basic attacks will not stop it."
+  ],
+  "dungeonRetry.tip.rage": [
+    "Оставь щит или ослабление на конец комнаты, когда удары врага сильнее.",
+    "Save a shield or weaken effect for the end of the room, when the enemy hits harder."
+  ],
+  "dungeonRetry.tip.armor": [
+    "Сначала сними слои быстрыми прямыми ударами, потом используй сильный навык.",
+    "Break the layers with quick direct hits before using a powerful skill."
+  ],
+  "dungeonRetry.tip.boss": [
+    "Проверь броню и запас зелий. Прибереги прерывание или щит к тяжёлой атаке.",
+    "Check your armor and potions. Save an interrupt or shield for the heavy attack."
+  ],
+  "dungeonRetry.tip.summoner": [
+    "Проверь обучение и вещи питомца. Если не хватает защиты, возьми питомца со щитом или лечением.",
+    "Check your companion’s training and gear. If you need more defense, bring one that shields or heals."
+  ],
+  "dungeonRetry.tip.room": [
+    "Улучши броню, возьми зелья и проверь, готов ли защитный навык.",
+    "Upgrade your armor, bring potions, and make sure your defensive skill is ready."
+  ],
+  "dungeonRetry.inventory": [
+    "К экипировке",
+    "Gear"
+  ],
+  "dungeonRetry.skills": [
+    "К навыкам",
+    "Skills"
+  ],
+  "dungeonRetry.close": [
+    "Понятно",
+    "Got it"
+  ],
   "app.title": [
     "Наследие призывателей",
     "Legacy of Summoners"
