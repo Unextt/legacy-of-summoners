@@ -569,6 +569,9 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 .echo-combat .battle-skill.battle-starter-skill{grid-column:1/-1;grid-template-columns:42px minmax(0,1fr) 40px;column-gap:4px;padding:0 6px!important}
 .echo-combat .battle-skill.battle-starter-skill>.battle-starter-skill-name{font-size:13px;font-weight:650;text-align:left;justify-self:start;z-index:2;overflow-wrap:anywhere}
 .echo-combat .battle-skill.battle-starter-skill>.battle-mp{position:static;white-space:nowrap;grid-column:3}
+.starter-guard-goal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding:3px 6px;margin:4px 0;border-inline-start:2px solid #9a8051}
+.starter-guard-goal>p{flex:1;min-width:120px}
+.starter-guard-goal>button{min-height:44px}
 .starter-field-goal{font-size:12px;color:#e8d5a5;margin:4px 0}
 
 .guard-retry-advice{border:1px solid #816441;border-radius:10px;background:#282018;color:#f2e7d0;padding:9px;margin:6px 0}

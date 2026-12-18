@@ -35,12 +35,23 @@ function guardRetryAdvice(){
  if(s.fight||s.run||s.guardRetryAdvice!=='visible')return '';
  return '<aside class="guard-retry-advice" aria-labelledby="guard-retry-title"><h3 id="guard-retry-title">'+esc(battleText('guardRetry.title'))+'</h3><p>'+esc(battleText('guardRetry.tip'))+'</p><div>'+btn(LosI18n.t('nav.skills'),'tab:skills',false,'primary')+btn(LosI18n.t('nav.inventory'),'tab:inventory')+btn(battleText('guardRetry.close'),'guardRetryDismiss')+'</div></aside>';
 }
+const starterHasWolf=()=>Object.keys(s.pets).some(id=>G.petSpecies(s,id)==='wolf');
 function starterWolfGoal(selected){
- if(s.starterWolfPending!==true||s.zone!==0||s.kills<1||s.bosses.includes('guard')||selected?.id==='wolf'||Object.keys(s.pets).length>=G.PET_LIMIT)return '';
+ if(s.starterWolfPending!==true||starterHasWolf()||s.zone!==0||s.kills<1||s.bosses.includes('guard')||selected?.id==='wolf'||Object.keys(s.pets).length>=G.PET_LIMIT)return '';
  const wolf=G.enemies.find(e=>e.id==='wolf');
  return '<p class="starter-field-goal">'+esc(battleText('starter.wolfGoal',{name:displayEnemy(wolf)}))+'</p>';
 }
-function worldField(){const es=worldEnemies(s.zone),e=es.find(a=>a.id===enemySelected)||es[0];return '<div class="panel world-hunt">'+huntBanner()+guardRetryAdvice()+starterWolfGoal(e)+'<div class="era-tools">'+btn('Бестиарий','infoOpen:bestiary')+btn('Избранное','infoOpen:favzones')+infoHelpButton('hunt')+'</div>'+'<div class="world-enemies" style="--world-cols:'+Math.min(3,Math.max(1,es.length))+'">'+es.map(a=>'<button type="button" class="world-enemy '+(a.boss?'world-boss':'')+(a.id===e?.id?' world-chosen':'')+'" data-act="enemyPick:'+a.id+'" aria-pressed="'+(a.id===e?.id)+'"><span class="world-enemy-art">'+enemyArt(a,'portrait')+'</span><b>'+esc(displayEnemy(a))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+a.lv+(a.boss?' · '+battleText('boss'):a.pet?' · '+battleText('cardLabel'):'')+'</small></button>').join('')+'</div>'+(e?worldEnemyDetail(e):'<small>'+uiLabel("Нет противников.")+'</small>')+'<div class="world-controls">'+btn(battleText(s.auto?'fieldRepeatOn':'fieldRepeatOff'),'auto',!!s.run,s.auto?'selected':'')+btn(resourceArt('potions','mini')+' '+s.potions,'potion',!s.potions||s.hp>=G.maxHp(s))+btn('Автоохота','era:farm')+btn('Журнал','infoOpen:eventlog')+'</div>'+(s.farmReason?'<small class="danger">'+esc(LosI18n.message(s.farmReason))+'</small>':'')+'</div>';}
+function starterGuardFieldGoal(selected){
+ // The Guardian's Lv. 5 is its level; the Forest already admits level-1 heroes.
+ // Suppress this once the first progression problem no longer applies.
+ if(s.fight||s.run||s.zone!==0||s.lv>8||s.bosses.includes('guard')||s.guardRetryAdvice==='visible'||
+    !starterHasWolf())return '';
+ const last=G.rewardReport(s)?.last;
+ if(last?.starterWolf&&rewardVisible(last))return '';
+ return '<aside class="starter-guard-goal">'+starterGuardGoal()+
+  (selected?.id==='guard'?'':btn(battleText('starter.guardSelect'),'enemyPick:guard'))+'</aside>';
+}
+function worldField(){const es=worldEnemies(s.zone),e=es.find(a=>a.id===enemySelected)||es[0];return '<div class="panel world-hunt">'+huntBanner()+guardRetryAdvice()+starterWolfGoal(e)+starterGuardFieldGoal(e)+'<div class="era-tools">'+btn('Бестиарий','infoOpen:bestiary')+btn('Избранное','infoOpen:favzones')+infoHelpButton('hunt')+'</div>'+'<div class="world-enemies" style="--world-cols:'+Math.min(3,Math.max(1,es.length))+'">'+es.map(a=>'<button type="button" class="world-enemy '+(a.boss?'world-boss':'')+(a.id===e?.id?' world-chosen':'')+'" data-act="enemyPick:'+a.id+'" aria-pressed="'+(a.id===e?.id)+'"><span class="world-enemy-art">'+enemyArt(a,'portrait')+'</span><b>'+esc(displayEnemy(a))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+a.lv+(a.boss?' · '+battleText('boss'):a.pet?' · '+battleText('cardLabel'):'')+'</small></button>').join('')+'</div>'+(e?worldEnemyDetail(e):'<small>'+uiLabel("Нет противников.")+'</small>')+'<div class="world-controls">'+btn(battleText(s.auto?'fieldRepeatOn':'fieldRepeatOff'),'auto',!!s.run,s.auto?'selected':'')+btn(resourceArt('potions','mini')+' '+s.potions,'potion',!s.potions||s.hp>=G.maxHp(s))+btn('Автоохота','era:farm')+btn('Журнал','infoOpen:eventlog')+'</div>'+(s.farmReason?'<small class="danger">'+esc(LosI18n.message(s.farmReason))+'</small>':'')+'</div>';}
 
 function regionPicker(city=false){return worldRegionPicker(city);}
 /* R12.6 compact battle bar */

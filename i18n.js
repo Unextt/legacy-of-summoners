@@ -775,6 +775,14 @@
     "Импортировать профиль? Сохранения прежних версий остаются на устройстве. Если новый профиль уже есть, будет сохранена его резервная копия.",
     "Import this profile? Older saves remain on the device. If a current profile exists, a backup will be kept."
   ],
+  "migration.recoverChanged": [
+    "Профиль или резервная копия изменились. Обнови игру, прежде чем продолжать.",
+    "The profile or backup changed. Reload the game before continuing."
+  ],
+  "migration.recoverSuccess": [
+    "Профиль восстановлен из проверенной копии.",
+    "The profile was restored from the verified backup."
+  ],
   "migration.recoverFail": [
     "Нет доступа к копии. Проверь место или импортируй файл.",
     "Cannot access the backup. Check free space or import a file."
@@ -13801,6 +13809,9 @@
   "migration.currentActive": ["Заверши текущий бой, выйди из подземелья или останови офлайн-охоту перед импортом.", "Finish the current fight, leave the dungeon, or stop offline hunting before importing."],
   "migration.currentChanged": ["Сохранение изменилось в другом окне. Обнови игру, затем повтори импорт.", "The save changed in another window. Reload the game before importing again."],
   "migration.fileSuccess": ["Сохранение загружено.", "Save loaded."],
+  "confirm.safe.recover.title": ["Восстановить проверенную копию?", "Restore this verified backup?"],
+  "confirm.safe.recover.body": ["Вернётся прогресс из копии. Опыт и добыча за время после неё не будут начислены повторно.", "The backup’s progress will be restored. Time since then won’t earn XP or loot again."],
+  "confirm.safe.recover.accept": ["Восстановить профиль", "Restore profile"],
   "confirm.safe.reset.title": ["Начать игру заново?", "Start a new game?"],
   "confirm.safe.reset.body": ["Текущий герой и его прогресс будут удалены с этого устройства. Отмени, если хочешь сначала сохранить копию.", "This hero and its progress will be deleted from this device. Cancel to export a backup first."],
   "confirm.safe.reset.accept": ["Удалить героя", "Delete hero"],
@@ -13846,6 +13857,9 @@
     "Эволюционировать сейчас? Поздняя эволюция даёт дополнительные JP.",
     "Evolve now? Evolving later grants extra JP."
   ],
+  "confirm.safe.career.title": ["Подтвердить выбор?", "Confirm your choice?"],
+  "confirm.safe.career.failed": ["Не удалось сохранить выбор. Обнови игру и попробуй снова.", "The choice wasn’t saved. Reload the game and try again."],
+  "confirm.safe.career.accept": ["Подтвердить", "Confirm"],
   "confirm.path": [
     "Выбрать профессию {name}? В этой версии смена необратима.",
     "Choose {name} as your profession? This choice is permanent in this version."
@@ -19032,6 +19046,10 @@
   "battle.ui.starter.wolfGoal": [
     "Дальше: {name}. Победи его в обычном бою, чтобы получить спутника.",
     "Next: {name}. Win a normal fight to recruit a companion."
+  ],
+  "battle.ui.starter.guardSelect": [
+    "Выбрать стража",
+    "Select guardian"
   ],
   "battle.ui.starter.guardGoal": [
     "Следующая цель: {name} (ур. {level}).",

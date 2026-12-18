@@ -3,26 +3,34 @@ const safeConfirmText=(id,values)=>LosI18n.t('confirm.safe.'+id,values);
 function ordinaryDungeonRun(state){
  return !!state?.run&&Object.hasOwn(G.dungeons,state.run.id)&&!G.Rifts.active(state);
 }
+// A career is permanent. Never silently accept a choice when native dialogs are blocked.
+function confirmCareer(action,id){
+ if(!s||s.fight||safeConfirmState||picking||infoStack.length||tab!=='skills'||!['path','spec'].includes(action))return;
+ const option=[...app.querySelectorAll('button.profession-pick:not(:disabled)')].find(b=>b.dataset.act===action+':'+id);
+ if(option)showSafeConfirm({kind:'career',profile:s,trigger:option.dataset.act,action,id,path:s.path});
+}
 function safeConfirmValid(q){
  if(!q||s!==q.profile)return false;
  if(q.kind==='import')return !s||!s.fight&&!s.run&&!s.offlineTarget;
+ if(q.kind==='recover')return !s;
  if(!s)return false;
+ if(q.kind==='career')return !s.fight&&s.path===q.path&&!s.spec&&(q.action==='path'?!s.path&&Object.hasOwn(G.paths,q.id):G.paths[s.path]?.specs.includes(q.id));
  return q.kind==='reset'?!s.fight:ordinaryDungeonRun(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
 }
 const safeConfirmPausesBattle=()=>safeConfirmState?.kind==='leaveDungeon'&&safeConfirmValid(safeConfirmState);
 function safeConfirmView(){
  const q=safeConfirmState;
  if(!q)return '';
- const kind=q.kind,importing=kind==='import',replace=importing&&q.expected!==null;
- const body=safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
- const summary=importing?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
+ const kind=q.kind,importing=kind==='import',recovering=kind==='recover',replace=importing&&q.expected!==null;
+ const body=kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+
   '<section class="inv-sheet info-sheet" role="alertdialog" aria-modal="true" aria-labelledby="safe-confirm-title" aria-describedby="safe-confirm-copy">'+
    '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(kind+'.title'))+'</h2></div>'+
    '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(kind+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,importing&&!replace?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(kind+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
@@ -30,7 +38,7 @@ function triggerSafeConfirm(kind,trigger){
 }
 function showSafeConfirm(q){
  if(safeConfirmState||!safeConfirmValid(q))return;
- if(q.kind==='import'){clearTimeout(messageTimer);message='';}
+ if(q.kind==='import'||q.kind==='recover'){clearTimeout(messageTimer);message='';}
  safeConfirmState=q;resetBattleClock();render();
  document.querySelector('.safe-confirm-actions [data-act="safeConfirm:cancel"]')?.focus({preventScroll:true});
 }
@@ -42,6 +50,13 @@ function finishSafeConfirm(action){
  if(q.kind==='import'){
   if(action==='cancel')message=LosI18n.t('migration.cancel');
   else if(safeConfirmValid(q))done=applyMigration(q.raw,q.expected!==null,false,q.expected);
+ }else if(q.kind==='recover'){
+  if(action==='accept'&&safeConfirmValid(q))done=applyVerifiedRecovery(q);
+ }else if(q.kind==='career'){
+  if(action==='accept'&&safeConfirmValid(q)){
+   done=rootsPersist(()=>q.action==='path'?G.changePath(s,q.id):G.specialize(s,q.id),journal.read);
+   if(!done&&!storeOk)message=safeConfirmText('career.failed');
+  }
  }else if(action==='accept'&&safeConfirmValid(q)){
   done=q.kind==='reset'?resetCurrentHero():rootsPersist(()=>G.retreat(s),journal.read);
  }
@@ -49,7 +64,8 @@ function finishSafeConfirm(action){
  if(!done){
   [...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===q.trigger&&!b.disabled)?.focus({preventScroll:true});
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
- else if(q.kind==='import')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
+ else if(q.kind==='career')app.querySelector('[data-act="era:growth:job"]')?.focus({preventScroll:true});
+ else if(q.kind==='import'||q.kind==='recover')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
 }
 function safeConfirmKeydown(e){
  if(!safeConfirmState||!['Escape','Tab'].includes(e.key))return false;

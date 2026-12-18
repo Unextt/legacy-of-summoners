@@ -69,13 +69,16 @@ export function createJournal(game,key,storage){
   function candidate(){
     try{const bytes=storage().getItem(backup);return read(bytes)?bytes:null}catch{return null}
   }
-  function recover(expected,now){
+  function recover(expected,now,confirmed){
     const db=storage(),raw=candidate(),restored=read(raw);
-    if(!restored||read(expected)||db.getItem(key)!==expected)return false;
+    if(!restored||confirmed!==undefined&&raw!==confirmed||read(expected)||db.getItem(key)!==expected)return false;
     restored.offlineStamp=Math.max(now,restored.offlineStamp||0);
     const bytes=JSON.stringify(restored);
     if(!read(bytes)||db.getItem(key)!==expected||db.getItem(backup)!==raw)return false;
-    db.setItem(key,bytes);return db.getItem(key)===bytes;
+    db.setItem(key,bytes);
+    if(db.getItem(key)!==bytes)return false;
+    // The preview may open only the exact profile this recovery committed.
+    return confirmed===undefined?true:bytes;
   }
   return {read,write,candidate,recover,backup,get backupOk(){return backupOk}};
 }

@@ -30,7 +30,9 @@ function petIndividualText(id){const v=petIndividual[id];const a=LosI18n.t('petS
 let s=null,tab='hunt',message='',storeOk=true,picking=false,forgeKey=null,inventoryPage='gear',gearPage=0,petSelected=null,worldPage="field",shopPage="shop",regionOpen=false,petCatalogOpen=false,gearFilter="all",lastPaint=0,messageTimer=0;const app=document.querySelector('#app'),nav=document.querySelector('#nav');const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let offlineReport=null,offlineLootExpanded=false,hiddenCheckpoint=false;
 function hasOfflineActivity(r){return !!r&&(r.simulated>0||['kills','gold','jp','xp','levels','crystals','souls','potions','gear','cards','market','sold','farmLevels','farmXpDelta','auraChests'].some(k=>Number.isFinite(r[k])&&r[k]>0)||Object.values(r.echo||{}).some(n=>Number.isFinite(n)&&n>0)||!!r.questsReady?.length);}
-function restoreOffline(resume=false){try{const raw=localStorage.getItem(KEY),loaded=journal.read(raw);
+function restoreOffline(resume=false,recovered){try{const raw=localStorage.getItem(KEY);
+if(recovered!==undefined&&raw!==recovered)return;
+const loaded=journal.read(raw);
 if(!loaded){if(raw!==null)storeOk=false;return;}
 if(resume&&raw!==storageBytes){storeOk=false;message='Профиль обновлён в другом окне. Открой игру заново.';return;}const now=Date.now(),target=loaded.offlineTarget,elapsed=now-(loaded.offlineStamp??now);if(resume&&s&&!target&&elapsed<5000){save();return;}if(G.Roots.active(loaded)||!resume&&!target&&!loaded.run&&!loaded.fight&&G.DungeonRetry.pending(loaded)){worldPage='dungeon';tab='hunt';}else if(G.Rifts.active(loaded)||loaded.rifts.last){worldPage='rifts';tab='hunt';}const paused=!target&&!G.Rifts.active(loaded)&&{fight:loaded.fight,run:loaded.run,auto:loaded.auto};
 if(resume&&s)G.meterResume(s,loaded);

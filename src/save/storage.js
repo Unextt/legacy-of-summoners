@@ -9,12 +9,29 @@ function legacyRaw(){try{
 function initialMigrationView(){const raw=legacyRaw(),q=raw===null?null:MIG.decode(G,raw);let damaged=false;try{damaged=localStorage.getItem(KEY)!==null&&!s;}catch{damaged=true;}
  return '<section class="panel"><h3>'+esc(LosI18n.t('migration.heading'))+'</h3>'+(!s&&journal.candidate()?btn(LosI18n.t('migration.recover'),'recoverVerified',false,'full'):'')+(damaged?'<p class="danger">'+esc(LosI18n.t('migration.damaged'))+'</p>':'')+(q?.ok?'<small>'+esc(LosI18n.t('migration.detected',{name:q.state.name,level:q.state.lv}))+'</small>'+btn(LosI18n.t('migration.transfer'),'migrateLegacy',damaged,'primary full'):q?'<small>'+esc(migrationMessage(q))+'</small>':'<small>'+esc(LosI18n.t('migration.noFile'))+'</small>')+btn(LosI18n.t('migration.importFile'),'importInitial',false,'full')+'<input id="file" type="file" accept="application/json,.json" hidden>'+(message?'<p class="danger">'+esc(message)+'</p>':'')+'</section>';}
 function recoverVerified(){
+  if(s||safeConfirmState)return;
   try{
-    const before=localStorage.getItem(KEY);
-    if(journal.read(before)||!confirm(LosI18n.t('migration.confirmRecover')))return;
-    if(!journal.recover(before,Date.now()))throw Error('recovery');
-    restoreOffline();render();
+    const expected=localStorage.getItem(KEY),raw=journal.candidate(),backup=journal.read(raw);
+    if(journal.read(expected)){message=LosI18n.t('migration.recoverChanged');render();return;}
+    if(!backup)throw Error('recovery backup unavailable');
+    showSafeConfirm({kind:'recover',trigger:'recoverVerified',profile:s,expected,raw,
+      name:Array.from(backup.name).slice(0,48).join(''),level:backup.lv});
   }catch{message=LosI18n.t('migration.recoverFail');render()}
+}
+function applyVerifiedRecovery(q){
+  try{
+    if(localStorage.getItem(KEY)!==q.expected||localStorage.getItem(journal.backup)!==q.raw){
+      message=LosI18n.t('migration.recoverChanged');return false;
+    }
+    const recovered=journal.recover(q.expected,Date.now(),q.raw);
+    if(!recovered)throw Error('recovery');
+    restoreOffline(false,recovered);
+    if(!s||!storeOk){
+      if(localStorage.getItem(KEY)!==recovered){message=LosI18n.t('migration.recoverChanged');return false;}
+      throw Error('recovery could not load');
+    }
+    message=LosI18n.t('migration.recoverSuccess');return true;
+  }catch{message=LosI18n.t('migration.recoverFail');return false;}
 }
 function applyMigration(raw,replace=false,legacyCopy=false,expected){
  const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy,expected});

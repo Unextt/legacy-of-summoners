@@ -52,3 +52,24 @@ for(const changed of [key,j.backup]){
  if(changed!==key)assert.equal(db.get(key),'{');
 }
 console.log('PASS conflicts during recovery of primary and backup');
+
+// A confirmed backup is a byte-for-byte review, not permission to load whatever
+// happens to be the newest verified profile when the dialog is accepted.
+{
+ const alternate=json({...raw,name:'Concurrent backup',gold:raw.gold+1});
+ map.set(key,'{');map.set(j.backup,alternate);
+ assert.equal(j.recover('{',T+3000,valid),false);
+ assert.equal(map.get(key),'{');assert.equal(map.get(j.backup),alternate);
+ map.set(j.backup,valid);map.set(key,alternate);
+ assert.equal(j.recover('{',T+3000,valid),false);
+ assert.equal(map.get(key),alternate);assert.equal(map.get(j.backup),valid);
+ map.set(key,'{');storage.fail=key;
+ assert.throws(()=>j.recover('{',T+3000,valid),/quota/);
+ assert.equal(map.get(key),'{');assert.equal(map.get(j.backup),valid);
+ storage.fail=null;
+ const recovered=j.recover('{',T+3000,valid);
+ assert.equal(typeof recovered,'string');assert.equal(map.get(key),recovered);
+ assert.equal(map.get(j.backup),valid);assert.equal(j.read(recovered).name,raw.name);
+ assert.equal(j.recover('{',T+3000,valid),false);
+}
+console.log('PASS reviewed backup identity, quota rollback and exact recovery receipt');

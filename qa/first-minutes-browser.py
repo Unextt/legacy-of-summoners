@@ -81,7 +81,35 @@ def verify(p, width, lang, race):
     guard=p.locator("#loot-panel .starter-field-goal")
     assert guard.is_visible() and "5" in guard.inner_text()
     assert ("страж" if lang=="ru" else "Guardian") in guard.inner_text()
-    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    continued=p.locator(".starter-guard-goal")
+    assert not continued.count(), "the active loot panel already tells the player about the Guardian"
+    p.evaluate("()=>{s.rewardMeta.notify='off';render()}")
+    assert not guard.count() and continued.is_visible()
+    p.evaluate("()=>{s.rewardMeta.notify='all';render()}")
+    tap(p, "rewardDismiss")
+    assert continued.is_visible() and not guard.count()
+    p.evaluate("()=>{s.starterWolfPending=true;render()}")
+    assert p.locator(".world-hunt .starter-field-goal").count()==1, "an independently tamed wolf isn't an unfinished objective"
+    p.evaluate("()=>{delete s.starterWolfPending;render()}")
+    assert p.evaluate("save()")
+    p.reload()
+    p.wait_for_selector(".starter-guard-goal")
+    assert p.evaluate("s.lv<5&&document.documentElement.scrollWidth<=innerWidth+1")
+    p.evaluate("()=>{s.guardRetryAdvice='visible';render()}")
+    assert p.locator(".guard-retry-advice").is_visible() and not continued.count()
+    p.evaluate("()=>{delete s.guardRetryAdvice;s.lv=10;render()}")
+    assert not continued.count(), "veteran same wolf is not an onboarding recipient"
+    p.evaluate("()=>{s.lv=2;render()}")
+    tap(p, "tab:inventory")
+    assert not continued.count()
+    tap(p, "tab:hunt")
+    continued.locator('[data-act="enemyPick:guard"]').tap()
+    assert p.evaluate("enemySelected==='guard'&&!s.fight")
+    tap(p, "fight:guard")
+    assert not continued.count() and p.evaluate("s.fight.id==='guard'&&s.lv<5")
+    # Start with the real world action. Control boss HP to check the victory predicate, not balance.
+    p.evaluate("()=>{s.fight.hp=1;s.fight.heroNext=.25;s.fight.enemyNext=30;G.tick(s,()=>.5,.25);render()}")
+    assert p.evaluate("!s.fight&&s.bosses.includes('guard')") and not continued.count()
     # Same entry and buttons with pre-feature V9 shape; never infer eligibility from kills/hero level.
     p.evaluate("""()=>{s=G.load(JSON.stringify(G.fresh('Pre-feature QA')));enemySelected='rat';render()}""")
     tap(p, "fight:rat")
@@ -97,6 +125,7 @@ try:
             options = {"executable_path": os.environ["CHROME"]} if engine == "chromium" and os.getenv("CHROME") else {}
             with getattr(pw, engine).launch(**options) as browser:
                 for width, lang, race in [(320, "ru","shadow"), (393, "ru","wild"), (430, "en","dawn")]:
+                    if os.getenv("ONLY_WIDTH") and width!=int(os.environ["ONLY_WIDTH"]): continue
                     with browser.new_context(**{**pw.devices["iPhone 13"],
                         "viewport":{"width":width,"height":852}, "service_workers":"block"}) as ctx:
                         verify(ctx.new_page(), width, lang, race)
