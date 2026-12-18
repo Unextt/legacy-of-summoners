@@ -45,7 +45,42 @@ def check_name(name):
         raise ValueError("Unsupported catalog path: " + repr(name))
 
 
-def catalog_payload(root):
+SAVE_SCRIPT = "yandex-save-lab.js"
+SAVE_HEADER = '''<style>
+#catalog-save { position:relative; margin:0 auto 6px; max-width:860px; padding:8px 12px; background:#1b222d;
+   color:#f0f3f6; border:1px solid #485363; border-radius:8px; line-height:1.35; }
+#catalog-save p { margin:2px 0 6px; font-size:14px; }
+#catalog-save .catalog-save-choices { display:flex; flex-wrap:wrap; gap:5px; }
+#catalog-save button { min-height:44px; padding:4px 8px; }
+#catalog-save[data-mode="dialog"],#catalog-save[data-mode="lobby"] { position:fixed; z-index:9999; inset:0;
+   max-width:none; margin:0; border-radius:0; display:flex; flex-direction:column; justify-content:center;
+   align-items:center; background:#171d29; text-align:center; }
+#catalog-save[data-mode="dialog"] p,#catalog-save[data-mode="lobby"] p { max-width:40em; }
+#catalog-save[data-mode="dialog"] .catalog-save-choices,#catalog-save[data-mode="lobby"] .catalog-save-choices { justify-content:center; }
+</style><script id="catalog-yandex-sdk" async src="/sdk.js"></script>'''
+SAVE_BOOT = '<script src="yandex-save-lab.js" defer></script>'
+
+
+def plug_catalog_save(html, root):
+    journal = (root / "src/save/journal.mjs").read_text(encoding="utf-8").replace("export function ", "function ", 1)
+    if html.count(journal) != 1:
+        raise ValueError("Catalog UI journal does not match canonical source")
+    ui_marker = "const G=Game,KEY='legacy-summoners-v014';"
+    start = html.rfind("<script>", 0, html.index(ui_marker))
+    end = html.index("</script>", html.index(ui_marker))
+    if start < 0:
+        raise ValueError("Missing game UI script")
+    ui = html[start + len("<script>"):end]
+    ui = replace_once(ui, journal, "")
+    ui = replace_once(ui, ui_marker, "const G=Game,KEY=window.LosCatalog.key;")
+    ui = replace_once(ui, "const OLD='legacy-summoners-v0131',ORIGINAL='legacy-summoners-v1',NEW='legacy-summoners-v014'",
+                      "const OLD=window.LosCatalog.key+'-legacy-v0131',ORIGINAL=window.LosCatalog.key+'-legacy-v1',NEW=window.LosCatalog.key")
+    ui = replace_once(ui, "if(s&&!document.hidden){", "if(s&&!document.hidden&&!window.LosCatalog.isPaused()){")
+    gated = ('<script>'+journal+'</script><script type="text/plain" id="catalog-game-ui">'+ui+'</script>'+SAVE_BOOT)
+    return replace_once(html[:start]+gated+html[end + len("</script>"):], "</head>", SAVE_HEADER+"</head>")
+
+
+def catalog_payload(root, cloud_save=False):
     worker = (root / "sw.js").read_text(encoding="utf-8")
     entries = json.loads(re.search(r"^const ENTRIES = (\[.*\]);$", worker, re.M)[1])
     payload = {}
@@ -62,7 +97,7 @@ def catalog_payload(root):
             html = data.decode("utf-8")
             html = replace_once(html, '<link rel="manifest" href="manifest.webmanifest">', "")
             html = replace_once(html, '<script src="pwa.js" defer></script>', "")
-            html = replace_once(html, "</head>", sdk + "</head>")
+            html = plug_catalog_save(html, root) if cloud_save else replace_once(html, "</head>", sdk + "</head>")
             data = html.encode("utf-8")
             name = "index.html"
         folded = name.lower()
@@ -70,6 +105,10 @@ def catalog_payload(root):
             raise ValueError("Duplicate or excluded catalog path: " + name)
         seen.add(folded)
         payload[name] = data
+    if cloud_save:
+        if SAVE_SCRIPT in seen:
+            raise ValueError("Catalog bridge collision")
+        payload[SAVE_SCRIPT] = (root / "tools" / SAVE_SCRIPT).read_bytes()
     if not {"index.html", "ASSET-CREDITS.md"} <= payload.keys():
         raise ValueError("No entry point or attribution in catalog package")
     if sum(map(len, payload.values())) > BUDGET:
@@ -136,12 +175,15 @@ def verify_zip(path, payload):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify", action="store_true", help="read and check an existing ZIP, without overwriting it")
+    p.add_argument("--cloud-save", action="store_true", help="opt in to the local catalog save lab")
     p.add_argument("archive", type=Path)
     args = p.parse_args()
-    payload = catalog_payload(Path("."))
+    payload = catalog_payload(Path("."), args.cloud_save)
     if not args.verify:
         build_zip(args.archive, payload)
-    print(json.dumps(verify_zip(args.archive, payload), ensure_ascii=False, sort_keys=True))
+    report = verify_zip(args.archive, payload)
+    report["mode"] = "cloud-save-lab" if args.cloud_save else "standalone-catalog-lab"
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
 
 
 if __name__ == "__main__":
