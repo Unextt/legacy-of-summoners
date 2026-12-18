@@ -1,0 +1,31 @@
+{
+  "base": "491eae1a77915e81e94e703a1d840d4e68e9be84",
+  "runtimeCommit": "4695ca236f1adf7b8c6cf1a545033e6d37aaaad5",
+  "runtimeSha256": "388fee307ba7d61d2be509ba316c1ba096d78f3df56bebdfae3b8470177f5db1",
+  "cache": {
+    "entries": 1339,
+    "bytes": 87623060,
+    "suffix": "2802f52f8cf207f8",
+    "builtFiles": 1341
+  },
+  "evidence": {
+    "npmCheck": true,
+    "fast": true,
+    "newDungeons": 11,
+    "testedPools": 66,
+    "activeOldRunsContinueExactly": 11,
+    "independentOutsideParityCases": 21,
+    "independentFateWitnesses": 30,
+    "independentFateModels": 19,
+    "independentCombatPairs": 108,
+    "mobileAllNewDetails": ["Chromium 393 RU"],
+    "mobileRepresentativeWholeRuns": ["Chromium 320 EN", "WebKit 320 EN", "WebKit 393 RU"],
+    "coldOffline": ["Chromium", "WebKit"]
+  },
+  "bounds": [
+    "Synthetic local profiles; no real user data",
+    "Not full class or difficulty acceptance",
+    "Physical iPhone/Safari not tested",
+    "Special keyed expeditions unchanged except for explanatory text"
+  ]
+}
