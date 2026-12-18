@@ -55,7 +55,7 @@ button.atlas-pin{position:absolute;z-index:1;transform:translate(-50%,-50%);disp
 .atlas-pin.locked .atlas-pin-art{filter:saturate(.25) brightness(.65)}.atlas-pin.locked b,.atlas-pin.locked small{color:#d5d0c3}
 .atlas-pin.here .atlas-pin-art{box-shadow:0 0 0 2px #e7ae4c,0 0 13px #e7ae4c}.atlas-pin.chosen{z-index:2}.atlas-pin.chosen .atlas-pin-art{border-color:#fff0b0;outline:2px solid #fff0b0;outline-offset:2px}.atlas-pin.chosen b{color:#fff6c4}
 .atlas-legend{display:flex;justify-content:center;margin:3px 0}.atlas-legend small{font-size:10px;color:#ada99a}.atlas-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:6px}.atlas-list button{display:flex;align-items:center;text-align:left;gap:4px;min-height:44px;padding:4px;font-size:11px;min-width:0}.atlas-list button span{min-width:0;overflow-wrap:anywhere}.atlas-list img{width:25px;height:25px;object-fit:cover;flex-shrink:0}
-.atlas-region-detail{margin-top:5px}.atlas-region-detail .world-map-preview{min-height:64px}.atlas-region-detail .world-map-preview h3{margin:0;font-size:14px}.atlas-region-detail .world-map-preview small{font-size:11px}.city-atlas-open{margin-left:auto;min-height:36px;flex-shrink:0}
+.atlas-region-detail{margin-top:5px}.atlas-region-detail .world-map-preview{min-height:64px}.atlas-region-detail .world-map-preview h3{margin:0;font-size:14px}.atlas-region-detail .world-map-preview small{font-size:11px}.city-atlas-open{margin-left:auto;min-width:44px;min-height:44px;flex-shrink:0}
 @media(max-width:350px){.atlas-toolbar button.atlas-tool{font-size:10px;padding:4px}.atlas-pin b{font-size:9px}.atlas-pin .atlas-pin-art{width:30px;height:30px}}
 
 /* MAP.3: painted biome relief + engraved destination icons; fixed hit areas. */
@@ -109,3 +109,6 @@ button.atlas-site{position:absolute;z-index:3;transform:translate(-50%,-50%);wid
 .world-region-direct .world-map-label svg{width:15px;height:15px;flex-shrink:0}
 .world-region-direct .world-region-main{min-height:44px}
 @media(max-width:350px){.world-region-direct .world-region-main>.world-map-label{padding:4px 5px;font-size:11px;gap:3px}.world-region-direct .world-map-label svg{width:13px;height:13px}}
+
+/* Keep the exit in the same position and size in help, item details and the forge. */
+.inv-sheet .inv-sheet-head .sheet-close{margin-inline-start:auto;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;font-size:20px;line-height:1}

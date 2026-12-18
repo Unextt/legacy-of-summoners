@@ -141,7 +141,12 @@ function paintBattleVfx(events){
 }
 function toggleVfx(){vfxEnabled=!vfxEnabled;try{localStorage.setItem('summoners-vfx-enabled-v0131',vfxEnabled?'1':'0')}catch{}vfxClear();render();}
 window.addEventListener('scroll',vfxPosition,{passive:true});window.addEventListener('resize',vfxPosition);vfxMotion.addEventListener('change',vfxClear);
-function pendingLootView(){const p=s.pendingLoot;if(!p)return s.echo.reserve?'<section class="panel loot-panel" role="status"><b>Добыча эпохи ждёт в резерве</b>'+btn('Открыть сумку','echoMode:relic')+'</section>':'';const g=G.gearFor(p.model),q=G.rarityOf(p.item,g);return `<section class="panel loot-panel" role="status"><h3>Ценная добыча в резерве</h3><div class="row">${gearArt(p.model,q)}<b style="color:${G.rarityColors[q]}">${esc(displayGearName(p.model))} · ${G.rarityNames[q]}</b></div>${lootProfile(g)}${lootLines(p.item,g,p.item.lines||[])}<small>Предмет сохранён. Освободи ячейку, чтобы забрать его. Новые бои приостановлены.</small><div class="grid">${btn('Инвентарь','tab:inventory')}${btn('Забрать','claimPending',!!s.fight||s.owned.length>=G.ITEM_LIMIT)}</div></section>`;}
+function pendingLootView(){
+ const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,p=s.pendingLoot;
+ if(!p)return s.echo.reserve?'<section class="panel loot-panel" role="status"><b>'+tr('Добыча эпохи ждёт в резерве','Echo loot is held in reserve')+'</b>'+btn(tr('Открыть сумку','Open bag'),'echoMode:relic')+'</section>':'';
+ const g=G.gearFor(p.model),q=G.rarityOf(p.item,g);
+ return `<section class="panel loot-panel" role="status"><h3>${tr('Ценная добыча в резерве','Valuable loot held in reserve')}</h3><div class="row">${gearArt(p.model,q)}<b style="color:${G.rarityColors[q]}">${esc(displayGearName(p.model))} · ${esc(displayName('rarity',q))}</b></div>${lootProfile(g)}${lootLines(p.item,g,p.item.lines||[])}<small>${tr('Предмет сохранён. Освободи ячейку, чтобы забрать его. Новые бои приостановлены.','Your item is safe. Free up a bag slot to claim it. New battles are paused.')}</small><div class="grid">${btn('Инвентарь','tab:inventory')}${btn('Забрать','claimPending',!!s.fight||s.owned.length>=G.ITEM_LIMIT)}</div></section>`;
+}
 function raceSelectionIcon(k){const icons={shadow:['moon','#b7a1db'],dawn:['sun','#e2c17c'],wild:['leaf','#87b18c']};const [name,color]=icons[k];return pngArt('assets/ui12/race-'+k+'.webp',art(name,color,'portrait'),'portrait');}
 function raceSelectionView(){
  const entries=Object.entries(G.races);

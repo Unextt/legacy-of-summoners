@@ -50,13 +50,14 @@ function eraHero(){
  const huntTab=tab==='hunt',skillsTab=tab==='skills',petsTab=tab==='pets';
  const money=(id,value)=>resourceArt(id,'mini')+' '+value;
  const stat=(label,value)=>'<span>'+label+' <b>'+value+'</b></span>';
- const vitality=s.stabilizer?'Стабилизатор '+Math.ceil(s.stabilizer)+'с':s.stamina>=5?'+20% EXP и JP':'Обычный опыт';
+ const ru=LosI18n.language==='ru';
+ const vitality=s.stabilizer?(ru?'Стабилизатор ':'Stabilizer ')+Math.ceil(s.stabilizer)+(ru?' с':' s'):s.stamina>=5?(ru?'+20% EXP и JP':'+20% EXP and JP'):(ru?'Обычный опыт':'Standard EXP');
  const context=huntTab?
-  stat('HP',Math.ceil(s.hp)+'/'+G.maxHp(s))+stat('MP',Math.floor(s.mp)+'/'+G.maxMp(s))+stat('Выносл.',Math.floor(s.stamina)+'/100'):
-  skillsTab?stat('JP',s.jp)+stat('JLv',s.jlv+'/'+G.jobCap(s))+stat('Кубы навыков',s.skillCubes):
+  stat('HP',Math.ceil(s.hp)+'/'+G.maxHp(s))+stat('MP',Math.floor(s.mp)+'/'+G.maxMp(s))+stat(ru?'Выносл.':'Stamina',Math.floor(s.stamina)+'/100'):
+  skillsTab?stat('JP',s.jp)+stat('JLv',s.jlv+'/'+G.jobCap(s))+stat(ru?'Кубы навыков':'Skill cubes',s.skillCubes):
   petsTab?'':
-  tab==='shop'?'':stat('Золото',money('gold',s.gold))+stat('Кристаллы',money('crystal',s.crystals))+stat('Души',money('souls',s.souls));
- return '<header class="era-hero"><div class="era-id"><div class="era-face">'+heroArt('portrait')+'</div><div><h1>'+esc(s.name)+'</h1><small>'+esc(G.profession(s))+'</small></div>'+heroLevelBadge(s.lv)+btn('Герой ›','infoOpen:hero')+'</div>'+
+  tab==='shop'?'':stat(ru?'Золото':'Gold',money('gold',s.gold))+stat(ru?'Кристаллы':'Crystals',money('crystal',s.crystals))+stat(ru?'Души':'Souls',money('souls',s.souls));
+ return '<header class="era-hero"><div class="era-id"><div class="era-face">'+heroArt('portrait')+'</div><div><h1>'+esc(s.name)+'</h1><small>'+esc(displayProfession(s))+'</small></div>'+heroLevelBadge(s.lv)+btn('Герой ›','infoOpen:hero')+'</div>'+
   (context?'<div class="era-metrics">'+context+'</div>':'')+
   (huntTab?'<div class="era-exp"><small>EXP '+(s.lv===G.MAX_LEVEL?'MAX':s.xp+' / '+G.need(s))+'</small>'+bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')+'<small>'+vitality+'</small></div>':'')+
   (!storeOk?'<p class="danger">'+uiLabel("Сохранение недоступно. Экспортируй прогресс.")+'</p>':'')+'</header>';

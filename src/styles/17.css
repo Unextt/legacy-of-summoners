@@ -46,3 +46,5 @@ body[data-ui21-section="warehouse"] .warehouse-actions button[data-act$=":out"]:
 .inv-forge .forge-upgrade-actions button:not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
 .inv-forge .forge-upgrade-actions button.primary:not(:disabled){background-position:center 25%}
 @media(max-width:350px){.ui21-market-nav button,.ui21-wallet b{font-size:10px}.ui21-wallet .art{width:14px;height:14px}}
+
+.inv-forge .forge-next-stat{display:block;overflow-wrap:anywhere}

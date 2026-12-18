@@ -551,3 +551,7 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 /* V0.27.1: leave the rarity frame and slot badges fixed; center only the item artwork. */
 .inv-cell>img.item-frame-art,.inv-detail-art>img.item-frame-art{position:absolute!important;left:50%!important;top:50%!important;width:89%!important;height:auto!important;aspect-ratio:1/1;box-sizing:border-box;padding:0!important;border:0!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain;object-position:center;transform:translate(calc(-50% + var(--item-center-x,0%)),calc(-50% + var(--item-center-y,0%)))!important;pointer-events:none}
 .ui21-hero-aura>img{object-position:center bottom}
+
+/* Keep the in-panel taming help target reachable on narrow touch displays. */
+#ui21Taming .info-help{flex:0 0 44px;min-width:44px;width:44px}
+.job-step-note{display:block;margin:3px 0}
