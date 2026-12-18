@@ -1,0 +1,44 @@
+{
+  "base": "07736816dd9180a2e594fdac24b1c68465c4e697",
+  "runtimeCommit": "5b7d50f58288910ce155c4b2430ad9b23df6f820",
+  "runtimeSha256": "89b87fccd93933593428e50f7f2a9fdf006fad7a4929cbb2e032ec906699fa12",
+  "pwa": {
+    "cacheEntries": 1339,
+    "cacheBytes": 87617800,
+    "cacheSuffix": "0512f58791cb0b47",
+    "builtFiles": 1341
+  },
+  "passed": [
+    "npm run build",
+    "npm run check",
+    "node qa/frost-pilot.cjs",
+    "node qa/roots-pilot.cjs",
+    "node qa/crypt-pilot.cjs",
+    "node qa/dungeon-roots-parity.cjs",
+    "node qa/frost-balance.cjs BASE_HTML summoners-v010c-demo.html",
+    "QA_FROST_PETS=1 node qa/frost-balance.cjs BASE_HTML summoners-v010c-demo.html",
+    "MATRIX=320:en,393:ru,430:ru python qa/frost-pilot-browser.py",
+    "MATRIX=393:ru python qa/deep-crypt-browser.py"
+  ],
+  "parityCases": 15,
+  "simulationCasesPerBuild": 144,
+  "mobileFrostCases": [
+    "Chromium 320 EN, 393 RU (two reserves), 430 RU",
+    "WebKit 320 EN, 393 RU (two reserves), 430 RU"
+  ],
+  "preparedManual": {
+    "clearsBefore": 25,
+    "clearsAfter": 24,
+    "attemptsPerBuild": 36,
+    "clearMedianSecondsBefore": 80.75,
+    "clearMedianSecondsAfter": 82.5,
+    "wantedRingOnCandidateClears": 24,
+    "wantedRingOnMatchedHunt": 5
+  },
+  "bounds": [
+    "Synthetic legal fixtures, not a population-wide balance conclusion",
+    "FATE witnesses test the old deterministic path, not a statistical validation of the 3% configured source",
+    "Physical iPhone/Safari not tested",
+    "No remote refs or deployments changed in this implementation checkout"
+  ]
+}
