@@ -18706,6 +18706,18 @@
     "Тяжёлая атака прервана",
     "Heavy attack interrupted"
   ],
+  "battle.ui.guardRetry.title": [
+    "Лесной страж оказался сильнее?",
+    "Forest Guardian too strong?"
+  ],
+  "battle.ui.guardRetry.tip": [
+    "Прокачай боевые навыки и улучши оружие и броню перед новой попыткой.",
+    "Upgrade your combat skills, weapon, and armor before trying again."
+  ],
+  "battle.ui.guardRetry.close": [
+    "Понятно",
+    "Got it"
+  ],
   "battle.ui.starter.tap": [
     "Герой атакует сам. Нажми навык для усиленного удара.",
     "Your hero attacks automatically. Tap the skill for a stronger hit."

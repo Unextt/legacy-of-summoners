@@ -1,0 +1,19 @@
+{
+  "base": "8dba5acc539cbd09f6602c1db4aebcda65e58ba5",
+  "runtimeSha256": "842954cd1ef394d61dc6cf401b8d8067251dc950e735b06d1cc15ccb56430c54",
+  "cacheSuffix": "0d4a5af93cadd8de",
+  "cacheFiles": 1339,
+  "scope": "owner-only playtest",
+  "result": {
+    "buildAndCache": "PASS",
+    "browser": "Chromium and WebKit at 320px RU, 393px RU, 430px EN via packaged app",
+    "cases": [
+      "first normal Guard loss shows advice",
+      "both shortcuts work",
+      "layout does not clip",
+      "visible and dismissed state persists after reload",
+      "other loss, retreat, repeat and previously cleared Guard do not show advice"
+    ]
+  },
+  "physicalDeviceTested": false
+}
