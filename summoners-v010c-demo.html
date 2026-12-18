@@ -4943,13 +4943,17 @@ const Roots=(()=>{
   2:Object.freeze({level:10,min:6,max:10,hp:2.2,attack:1.75})
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
- const recoverAt=55,recoverHp=20,recoverTime=3;
+ const recoverAt=55,recoverHp=20,recoverTime=3,heavyAt=55,heavyTime=2.5,heavyPower=1.8;
  const policies=Object.freeze({
   roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
   crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
-   rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'})
+   rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'}),
+  frostDungeon:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.frostDungeon.entryLv,min:30,max:40,hp:1,attack:1})}),
+   rooms:Object.freeze(['rage','heavy',null]),planKey:'frostPlan',keepRare:true})
  });
  const supports=id=>Object.hasOwn(policies,id);
+ const hasContract=run=>!!run&&Object.keys(policies).some(id=>run[id]!==undefined);
+ const keepsRare=id=>!!(supports(id)&&policies[id].keepRare);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
  const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
  const isSlot=slot=>slots.includes(slot);
@@ -4990,6 +4994,7 @@ const Roots=(()=>{
   s.fight.hp=s.fight.maxHp=roomStats(s,e).hp;
   if(modifier(s)==='bark')s.fight.rootsLayers=barkLayers;
   if(modifier(s)==='recover')s.fight.dungeonRecovery={phase:'ready'};
+  if(modifier(s)==='heavy')s.fight.dungeonHeavy='ready';
  }
  function directDamage(s,n){
   const f=s.fight;
@@ -5014,9 +5019,16 @@ const Roots=(()=>{
  function recoveryInterrupt(s){
   if(modifier(s)==='recover'&&s.fight.dungeonRecovery.phase==='casting')s.fight.dungeonRecovery={phase:'stopped'};
  }
- // Keep the V9 Roots keys and old loot-report format. The same one-item
- // reserve now serves the second dungeon, explicitly tagged to its policy.
- const rewardDungeon=p=>p?.dungeon===undefined?'roots':p.dungeon==='crypt'?'crypt':null;
+ // Trigger the regular heavy-attack warning once. A standard interrupt clears
+ // the telegraph, not the spent marker, so neither a reload nor stun can re-arm it.
+ function heavyWarn(s){
+  const f=s.fight;
+  if(f.dungeonHeavy!=='ready'||f.hp*100>f.maxHp*heavyAt)return false;
+  f.dungeonHeavy='spent';f.telegraph=heavyTime;return true;
+ }
+ // Keep the V9 Roots keys and bought/rolled items unchanged. The shared
+ // one-item reserve identifies the source for any dungeon other than Roots.
+ const rewardDungeon=p=>p?.dungeon===undefined?'roots':supports(p.dungeon)&&p.dungeon!=='roots'?p.dungeon:null;
  const rewardTag=(p,id)=>({tier:p.tier,slot:p.slot,...(id==='roots'?{}:{dungeon:id})});
  const rewardMatches=(model,p)=>validPlan(p,rewardDungeon(p))&&models(p.tier,p.slot,rewardDungeon(p)).includes(model);
  function award(s,run,e,f,rng,luck){
@@ -5052,15 +5064,15 @@ const Roots=(()=>{
   }
   if(x.rootsPrize!==undefined){
    const p=x.rootsPrize,a=p?.item,id=rewardDungeon(p);
-   if(!p||!rewardMatches(p.model,p)||!allowed(s,p.tier,id)||!obj(a)||!Number.isInteger(a.rarity)||a.rarity<0||a.rarity>3||
+   if(!p||!rewardMatches(p.model,p)||!allowed(s,p.tier,id)||!obj(a)||!Number.isInteger(a.rarity)||a.rarity<0||a.rarity>(keepsRare(id)?5:3)||
       a.affix!=='plain'||a.plus!==0||a.grade!==1||a.broken!==false||!Array.isArray(a.stones)||a.stones.length||
       !Array.isArray(a.lines)||a.temper!==0||a.proposal!==undefined||a.awaken!==undefined||!Loot32.valid(a,gear[p.model]))return false;
    s.rootsPrize={...rewardTag(p,id),model:p.model,item:{...blankItem(),rarity:a.rarity,mastery:{},lines:a.lines.map(l=>({key:l.key,roll:l.roll})),temper:0}};
   }
   const run=x.run;
-  if(run?.roots===undefined&&run?.crypt===undefined)return true; // legacy dungeon saves retain their old load behavior
+  if(!hasContract(run))return true; // legacy dungeon saves retain their old load behavior
   const p=contract(run),id=run.id;
-  if(!p||run.kind!==undefined||(id==='roots'?run.crypt:run.roots)!==undefined||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
+  if(!p||run.kind!==undefined||Object.keys(policies).some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
      !Number.isInteger(run.room)||run.room<0||run.room>=policies[id].rooms.length)return false;
   const d=dungeons[id],level=run.entryLevel;
   const early=Number.isInteger(level)&&level>=d.entryLv&&level<zones[d.zone].lv&&level<=s.lv;
@@ -5068,7 +5080,8 @@ const Roots=(()=>{
   s.run={id,room:run.room,...(early?{entryLevel:level}:{}),[id]:{tier:p.tier,slot:p.slot}};
   const f=x.fight;
   if(f===null)return true;
-  const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery;
+  const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;
+  if(mod==='heavy'?(!['ready','spent'].includes(heavy)||!bounded(f.telegraph,heavyTime)||heavy==='ready'&&f.telegraph!==0):heavy!==undefined)return false;
   if(mod==='recover'?!obj(q)||!['ready','casting','stopped','healed'].includes(q.phase)||
     (q.phase==='casting'?(!Number.isFinite(q.end)||q.end<=f.elapsed||q.end>f.elapsed+recoverTime):q.end!==undefined):q!==undefined)return false;
   if(!obj(f)||!FateCombat.valid(f)||f.id!==e.id||f.tame!==false||f.mirror!==false||f.dom||f.elite||f.echoMeeting||
@@ -5081,7 +5094,7 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,supports,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 function equipBossCard(s,id){if(s.fight||s.run||id!==null&&(!Object.hasOwn(bossCards,id)||!s.bossCards.includes(id)))return false;s.bossCard=id;syncUp(s);return true;}
 function questAvailable(s,id){
@@ -7717,7 +7730,7 @@ const rewardMaterials=['potions',...Object.keys(materials),'mirror','petPowder']
 function rewardSnapshot(s){return {xp:xpTotal(s),lv:s.lv,echo:{...s.echo.received},chests:{...s.echo.chests},auraChests:s.aura?.chests||0,echoItems:{...s.echo.items},echoReserve:s.echo.reserve,echoConverted:Echo.takeConverted(s),echoCards:Object.fromEntries(Object.entries(s.echo.cards).map(([k,a])=>[k,[...a]])),riftStones:new Set(s.rifts.stones.map(x=>x.id)),values:Object.fromEntries([...rewardCurrencies,...rewardMaterials].map(k=>[k,s[k]||0])),cards:{...s.cards},skillCards:Object.fromEntries(Object.entries(s.skillCards).map(([k,a])=>[k,a[0]])),bossCards:new Set(s.bossCards),bossCopies:{...s.bossCollection.copies},pets:new Set(Object.keys(s.pets)),keys:{...s.keys}};}
 function rewardReport(s){return rewardReports.get(s)||null;}
 function clearRewardReport(s){rewardReports.delete(s);}
-function recordReward(s,before,e,f,gearDrop,refund,wasRun,wasAuto){const after=rewardSnapshot(s),values=Object.fromEntries(rewardCurrencies.map(k=>[k,after.values[k]-before.values[k]]));values.xp=after.xp-before.xp;values.levels=after.lv-before.lv;const items=[];const add=(type,id,count,status='kept')=>{if(count>0)items.push({type,id,count,status});};for(const k of rewardMaterials)add('resource',k,after.values[k]-before.values[k]);for(const k of Object.keys(pets)){let enhanced=0;for(let q=1;q<=3;q++){const n=Math.max(0,(after.echoCards[k]?.[q-1]||0)-(before.echoCards[k]?.[q-1]||0)-(refund&&k===e.pet&&f.echoTameRank===q?1:0));enhanced+=n;add('echoCard',k+'~'+q,n);}add('card',k,after.cards[k]-before.cards[k]-(refund&&k===e.pet?1:0)-enhanced);}for(const k of Object.keys(skills))add('skill',k,after.skillCards[k]-before.skillCards[k]);for(const k of after.bossCards)add('boss',k,before.bossCards.has(k)?(after.bossCopies[k]||0)-(before.bossCopies[k]||0):1);for(const k of after.pets)if(!before.pets.has(k))add('pet',petSpecies(s,k),1);for(const k of Object.keys(after.keys))add('key',k,after.keys[k]-before.keys[k]);for(const k of Object.keys(Echo.chest))add('chest',k,after.chests[k]-before.chests[k]);add('auraChest','elemental',after.auraChests-before.auraChests);for(const [id,x] of Object.entries(after.echoItems))if(!Object.hasOwn(before.echoItems,id))add('echoItem',x.model,1);if(after.echoReserve&&after.echoReserve!==before.echoReserve)add('echoItem',after.echoReserve.model,1,'pending');for(const x of after.echoConverted)add('echoItem',x.model,1,x.status);add('echoEssence','essence',after.echo.essence-before.echo.essence);for(const x of s.rifts.stones)if(!before.riftStones.has(x.id))items.push({type:'riftStone',id:x.theme+'~'+x.tier+'~'+x.rarity,count:1,status:'kept',stoneId:x.id});if(f.companionDrop)add('companion',f.companionDrop,1);if(gearDrop)items.push({type:'gear',id:gearDrop.model,count:1,status:gearDrop.status,rarity:gearDrop.rarity,...(gearDrop.roots?{roots:gearDrop.roots}:{})});if(refund)add(f.echoTameRank?'echoCard':'card',f.echoTameRank?e.pet+'~'+f.echoTameRank:e.pet,1,'returned');const rift=wasRun?.kind==='rift'?rewardRift(wasRun.stone):null,mode=wasAuto&&(rift||!wasRun&&!e.boss&&!f.tame)?'auto':'manual';const echo=Object.fromEntries(Object.entries(after.echo).map(([k,n])=>[k,n-before.echo[k]]));const last={enemy:e.id,mode,values,items,echo,...(f.starterWolf?{starterWolf:f.starterWolf}:{}),...(f.dom?{dom:rewardDom(f.dom)}:{}),elite:!!f.elite,tame:!!f.tame,dungeon:wasRun?.id||null,cleared:!!wasRun&&!s.run,...(rift?{rift}:{})};let prev=rewardReports.get(s),session=prev?.session||null;if(mode==='auto'){const offline=offlineRewardStates.has(s);if(!session||(rift?!session.rift||session.offline!==offline:session.rift||session.enemy!==e.id))session={enemy:e.id,wins:0,values:Object.fromEntries(Object.keys(values).map(k=>[k,0])),items:[],...(rift?{rift:true,offline}:{})};session.wins++;for(const k of Object.keys(values))session.values[k]+=values[k];for(const x of items){const old=session.items.find(a=>a.type===x.type&&a.id===x.id&&a.status===x.status&&a.rarity===x.rarity&&a.stoneId===x.stoneId);if(old)old.count+=x.count;else session.items.push({...x});}}if(!f.dom&&!rift)guildRecord(s,last,e);rememberReward(s,last);rewardReports.set(s,{last,session});if(!f.dom&&!rift)reactToReward(s,last,before,e);}
+function recordReward(s,before,e,f,gearDrop,refund,wasRun,wasAuto){const after=rewardSnapshot(s),values=Object.fromEntries(rewardCurrencies.map(k=>[k,after.values[k]-before.values[k]]));values.xp=after.xp-before.xp;values.levels=after.lv-before.lv;const items=[];const add=(type,id,count,status='kept')=>{if(count>0)items.push({type,id,count,status});};for(const k of rewardMaterials)add('resource',k,after.values[k]-before.values[k]);for(const k of Object.keys(pets)){let enhanced=0;for(let q=1;q<=3;q++){const n=Math.max(0,(after.echoCards[k]?.[q-1]||0)-(before.echoCards[k]?.[q-1]||0)-(refund&&k===e.pet&&f.echoTameRank===q?1:0));enhanced+=n;add('echoCard',k+'~'+q,n);}add('card',k,after.cards[k]-before.cards[k]-(refund&&k===e.pet?1:0)-enhanced);}for(const k of Object.keys(skills))add('skill',k,after.skillCards[k]-before.skillCards[k]);for(const k of after.bossCards)add('boss',k,before.bossCards.has(k)?(after.bossCopies[k]||0)-(before.bossCopies[k]||0):1);for(const k of after.pets)if(!before.pets.has(k))add('pet',petSpecies(s,k),1);for(const k of Object.keys(after.keys))add('key',k,after.keys[k]-before.keys[k]);for(const k of Object.keys(Echo.chest))add('chest',k,after.chests[k]-before.chests[k]);add('auraChest','elemental',after.auraChests-before.auraChests);for(const [id,x] of Object.entries(after.echoItems))if(!Object.hasOwn(before.echoItems,id))add('echoItem',x.model,1);if(after.echoReserve&&after.echoReserve!==before.echoReserve)add('echoItem',after.echoReserve.model,1,'pending');for(const x of after.echoConverted)add('echoItem',x.model,1,x.status);add('echoEssence','essence',after.echo.essence-before.echo.essence);for(const x of s.rifts.stones)if(!before.riftStones.has(x.id))items.push({type:'riftStone',id:x.theme+'~'+x.tier+'~'+x.rarity,count:1,status:'kept',stoneId:x.id});if(f.companionDrop)add('companion',f.companionDrop,1);if(gearDrop)items.push({type:'gear',id:gearDrop.model,count:1,status:gearDrop.status,rarity:gearDrop.rarity,...(gearDrop.roots?{roots:gearDrop.roots}:{})});if(gearDrop?.rare)items.push({type:'gear',id:gearDrop.rare.model,count:1,status:gearDrop.rare.status,rarity:gearDrop.rare.rarity});if(refund)add(f.echoTameRank?'echoCard':'card',f.echoTameRank?e.pet+'~'+f.echoTameRank:e.pet,1,'returned');const rift=wasRun?.kind==='rift'?rewardRift(wasRun.stone):null,mode=wasAuto&&(rift||!wasRun&&!e.boss&&!f.tame)?'auto':'manual';const echo=Object.fromEntries(Object.entries(after.echo).map(([k,n])=>[k,n-before.echo[k]]));const last={enemy:e.id,mode,values,items,echo,...(f.starterWolf?{starterWolf:f.starterWolf}:{}),...(f.dom?{dom:rewardDom(f.dom)}:{}),elite:!!f.elite,tame:!!f.tame,dungeon:wasRun?.id||null,cleared:!!wasRun&&!s.run,...(rift?{rift}:{})};let prev=rewardReports.get(s),session=prev?.session||null;if(mode==='auto'){const offline=offlineRewardStates.has(s);if(!session||(rift?!session.rift||session.offline!==offline:session.rift||session.enemy!==e.id))session={enemy:e.id,wins:0,values:Object.fromEntries(Object.keys(values).map(k=>[k,0])),items:[],...(rift?{rift:true,offline}:{})};session.wins++;for(const k of Object.keys(values))session.values[k]+=values[k];for(const x of items){const old=session.items.find(a=>a.type===x.type&&a.id===x.id&&a.status===x.status&&a.rarity===x.rarity&&a.stoneId===x.stoneId);if(old)old.count+=x.count;else session.items.push({...x});}}if(!f.dom&&!rift)guildRecord(s,last,e);rememberReward(s,last);rewardReports.set(s,{last,session});if(!f.dom&&!rift)reactToReward(s,last,before,e);}
 function reactToReward(s,last,before,e){
  if(offlineRewardStates.has(s))return;
  const pet=last.items.find(x=>x.type==='pet'&&x.status==='kept'),rare=last.items.find(x=>x.status==='kept'&&isValuableReward(x));
@@ -7731,7 +7744,21 @@ function reactToReward(s,last,before,e){
 const CITY_POTION_DROP=.12;
 // Same reward path for online and offline victories; exposed for deterministic QA.
 function battleGearReward(s,e,f,rewardRun,heroLevel,rng,luck=Echo.lootBias(s,e,f)){
- const targeted=Roots.award(s,rewardRun,e,f,rng,luck);if(targeted)return targeted;
+ const targeted=Roots.award(s,rewardRun,e,f,rng,luck);
+ if(targeted){
+  // When the dungeon already had a legitimate FATE chance, preserve the
+  // old source/level/sequence and bag rules. The separately promised standard
+  // slot is never replaced by a unique of the wrong slot.
+  if(Roots.keepsRare(rewardRun.id)){
+   const fate=fateSelect(s,'dungeon',e.lv,rewardRun.id,s.kills,heroLevel,luck);
+   if(fate){
+    const id=grantGear(s,fate.id,rng,true,{...e,kind:'dungeon',luck,relevant:heroLevel-e.lv<=14});
+    targeted.rare={model:fate.id,status:id?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};
+    if(id)note(s,'Добыча: '+gearFor(id).name);
+   }
+  }
+  return targeted;
+ }
  if(Roots.active(s)&&s.pendingLoot)return null;
  const fateSource=fateBattleSource(e,f,rewardRun,dungeons),fateEvent=rewardRun?.id||e.id,fate=fateSource&&fateSelect(s,fateSource,e.lv,fateEvent,s.kills,heroLevel,luck);
  const source={...e,kind:fateSource|| (f.elite?'elite':rewardRun?'dungeon':'normal'),luck,relevant:heroLevel-e.lv<=14};let rewardGear=null;
@@ -7778,7 +7805,7 @@ const foundBefore=s.echo.received.relic+s.echo.received.chest+s.echo.received.ca
 Echo.reward(s,e,f,wasRun);
 const auraSource=f.echoMeeting?'rare':e.boss?'boss':f.elite?'elite':wasRun?'dungeon':'normal';
 if(Aura.drop(s.aura,auraSource,rewardBefore.lv,e.lv,f.tame,fateEntropy(s,auraSource,e.lv,e.id,s.kills,'aura-chest')))note(s,'Добыча: '+Aura.chest.name);
-if((rewardGear?.rarity>=2&&rewardGear.status!=='full')||s.echo.received.relic+s.echo.received.chest+s.echo.received.card>foundBefore)City.event(s,'rare',e.zone);
+if((rewardGear?.rarity>=2&&rewardGear.status!=='full')||(rewardGear?.rare?.rarity>=2&&rewardGear.rare.status!=='full')||s.echo.received.relic+s.echo.received.chest+s.echo.received.card>foundBefore)City.event(s,'rare',e.zone);
 City.scan(s);starterWolfReward(s,e,f,rewardRun);recordReward(s,rewardBefore,e,f,rewardGear,rewardRefund,rewardRun,rewardAuto);vfxEvent(s,f,'result',{clip:rewardReport(s).last.items.some(isValuableReward)?'loot':'win',auto:rewardAuto});if(maybeEncounter(s,e,f,wasRun,rng))return;if((s.pendingLoot||s.echo.reserve)&&s.auto){stopFarm(s,'Забери ценную добычу');return;}if(!wasRun&&s.auto&&!e.boss&&!f.tame&&!f.elite){if(s.farm.enabled){const reason=farmStopReason(s);if(reason)stopFarm(s,reason);else start(s,e.id);}else if(s.hp>maxHp(s)*.35)start(s,e.id);}}
 function rollEnemyDamage(s,raw,magic,rng){const f=s.fight;if(!f)return {n:0,crit:false};const r=enemyRules[f.id],q=Rifts.rules(s),roll=rng(),chance=criticalStats(s),crit=roll<chance.crit;
 const armor=f.dom?(magic?83:98):(magic?(q?.resist??r[2]):(q?.armor??r[1]));
@@ -7928,7 +7955,10 @@ Echo.petTick(s,f,dt,rng);if(s.fight!==f)return;
 if(f.r13Bite?.length){f.r13BiteNext-=dt;while(f.r13Bite.length&&f.r13BiteNext<=1e-8){const index=4-f.r13Bite.length,bite=f.r13Bite.shift();const before=f.hp;f.hp=Math.max(0,f.hp-bite);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);vfxEvent(s,f,'hit',{source:'pet',speciesId:'cerberus',skillId:'petcast',target:'enemy',amount:before-f.hp,crit:meterStart(s).biteCrit===true,hitIndex:index});f.r13BiteNext+=.25;note(s,'Тройной укус '+index+'/3: '+bite);if(!f.hp){win(s,rng);return;}}}if(f.effects.bleed>0){f.bleedNext-=dt;if(f.bleedNext<=0){f.bleedNext=1;const before=f.hp,bonus=f.rangerBonus||0;f.rangerBonus=0;f.hp=Math.max(0,f.hp-bonus-Math.max(2,Math.floor((p?.lv||1)*1.5),f.legendBleedUntil>=f.elapsed?Math.max(f.legendBleedPower||0,s.spec==='ranger'?Math.ceil(attack(s)*.12):0):0));vfxEvent(s,f,'bleed',{source:'status',target:'enemy',amount:before-f.hp});if(!f.hp){win(s,rng);return;}}}
 if(f.effects.r13Bless>0&&f.r13BlessBudget>0){f.r13BlessNext-=dt;if(f.r13BlessNext<=0){f.r13BlessNext=1;const heal=Math.min(f.r13BlessBudget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget-=heal;if(heal>0)vfxEvent(s,f,'heal',{source:'pet',speciesId:'seraph',skillId:'petcast',target:'hero',amount:heal});}}
 burstTick(f,dt);racialTick(s,dt,rng);if(s.fight!==f)return;identityTick(s,f,dt,rng);if(s.fight!==f)return;const recovered=Roots.recoveryTick(s);if(recovered)vfxEvent(s,f,'heal',{source:'enemy',target:'enemy',amount:recovered});if(f.effects.stun>0)return;
-if(e.boss||meeting?.heavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*1.9,true,false,null,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s);return;}}}else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
+const dungeonHeavy=Roots.modifier(s)==='heavy';
+if(e.boss||meeting?.heavy||dungeonHeavy){if(f.telegraph>0){f.telegraph=Math.max(0,f.telegraph-dt);if(!f.telegraph){const d=damageHero(s,rift?Rifts.hit(s,rift.atk*1.9*(1-namedBonus(s,'riftHeavy')/100),true,rng,false):e.atk*(dungeonHeavy?Roots.heavyPower:1.9),true,false,null,true);note(s,`Тяжёлая атака: ${d} урона`);f.bossNext=rift?.boss&&f.riftPhase?8-f.riftPhase:8;if(s.hp<=0){defeat(s);return;}}}else if(dungeonHeavy){
+ if(Roots.heavyWarn(s)){note(s,'Враг готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}
+}else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 f.enemyNext-=dt*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
 function cast(s,k,rng=Math.random){rng=Rifts.random(s,rng);const f=s.fight,a=racialSkill(s,k),lv=s.skill[k];if(!f||!a||!lv||!canLearn(s,k)||((a.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!s.pets[s.activePet])||!ready(f,k)||s.mp<skillMp(s,k))return false;const preMana=s.mp;s.mp-=skillMp(s,k);f.cd[k]=a.cd;Echo.cooldown(s,k);if(a.cast){const plan=speedPlan(a.cast,combatTraits(s).castSpeed,f.castCredit||0);f.castCredit=plan.credit;f.casting={key:k,left:plan.time,preMana};note(s,`Подготовка: ${a.name}`);vfxEvent(s,f,'castStart',{source:'hero',skillId:k,target:'hero'});}else resolve(s,k,rng,preMana);return true;}
@@ -7980,7 +8010,7 @@ base.run=null;base.up=base.items[base.weapon].plus;base.fight=null;base.auto=fal
 base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
 if(x.legendTalents===undefined&&x.run?.kind==='rift'&&obj(x.fight?.cd))for(const k of Object.keys(skills))if(skills[k].legend&&!Object.hasOwn(x.fight.cd,k))x.fight.cd[k]=0;
 if(!Rifts.resume(base,x.run,x.fight)||base.offlineTarget===':rift'&&!Rifts.active(base)&&!Rifts.offlineReady(base))return null;
-if(!Dominion.restore(base,x.dominion)||(x.run?.roots!==undefined||x.run?.crypt!==undefined)&&base.fight||!Roots.load(base,x))return null;
+if(!Dominion.restore(base,x.dominion)||Roots.hasContract(x.run)&&base.fight||!Roots.load(base,x))return null;
 return base;}
 FateCombat.bind({equipped,gearFor,maxHp,maxMp,Rifts,Echo});
 return {LivingWorld,Roots,Dominion,Aura,WorldChat,WorldEconomy,CardLink,Companions,Loot32,WorldArena,FateCombat,FateCatalog,FateEffects,FateChances,fateCandidates,fatePick,fateSelect,fateBattleSource,City,Echo,Rifts,BossCollection,BossSignature,CITY_POTION_DROP,awPools:AW2.pools,awCapacity:AW2.capacity,awDirectedQuote:(s,id,i,k)=>AW2.directedQuote(s,awAccess,id,i,k,'D1'),awDirected:(s,id,i,k)=>AW2.directed(s,awAccess,id,i,k,'D1'),aw,awQuote:(s,id,a,l,c)=>AW2.quote(s,awAccess,id,a,l,c),awTransact:(s,id,a,l,r,c)=>AW2.transact(s,awAccess,id,a,l,r,c),awDecide:(s,id,a)=>AW2.decide(s,awAccess,id,a),burstEligible,growthCatalog,growthQuote,growthTrain,growthEffects,growthSpeedValue,growthInterval,growthRegenRates,growthLifeRates,growthHealBonus,growthDamageRates,growthGuardBonus,racialSkill,raceSlots,Legend,meterResume,battleReport,resetBattleSeries,meterAcceptDuel,vfxObserve,vfxDrain,guildContracts,guildStatus,guildAccept,guildClaim,buyerOrderSpecs,buyerOrder,sellBuyerOrder,getBattleCues,individualPetSkills,PM,Talent,combatTraits,hitChance,castTime,speedPlan,traitRates,traitCaps,masteryItem,masterySources,legendAutoEligible,legendAutoOrder,configureCombatAuto,combatAutoActive,combatAutoCast,encounterNames,encounterKind,encounterQuote,encounterEliteHp, encounterAccept,encounterSkip,encounterDismiss,skillPreview,stoneFamilies,stoneQualityNames,stoneId,stoneRanks,stoneLevels,stoneValue,stoneBonus,stoneCaps,stoneCraftQuote,stoneCraft,stoneCanSocket,stoneDropPick,salvageQuote,salvage,reforgeQuote,reforge,transferQuote,transfer,stoneExchange,setCatalog,namedCatalog,setFamily,setCounts,setBonus,namedBonus,bonusEquip,equipPreview,rarityNames,rarityColors,rarityOf,rollRarity,rarityBonus,claimPendingLoot,canSellGear,salePrice,setFavorite,bulkEligible,manualBulkEligible,bulkSellGear,bulkSalvageQuote,bulkSalvage,rewardReport,clearRewardReport,isValuableReward,OFFLINE_LIMIT,TRADE_OFFLINE_LIMIT,farmDefaults,farmActive,farmStopReason,configureFarm,offlineHuntReason,startOfflineHunt,checkpoint,settleOffline,MAX_LEVEL,skillMaxRank,skillRankLevel,skillRankCap,skillCanTrain,skillLearnCost,skillJob,jobCap,pathLevel,pathJob,specLevel,specJob,petEvolveLevel,ITEM_LIMIT,gearModel,gearFor,sellGear,rankSets,regionCatalog,STAMINA_MAX,MARKET_PERIOD,WAREHOUSE_LIMIT,tradeGoods,storageGoods,premium,goodsCount,warehouseUsed,warehouseMove,marketQuote,marketBuy,marketPost,marketCancel,marketCollect,soulExchange,villageRest,cities,dungeons,quests,bossCards,bossBonus,equipBossCard,questAvailable,acceptQuest,claimQuest,dungeonOpen,enterDungeon,nextRoom,retreat,PET_LIMIT,petMeta,petShopQuote,petSpecies,petDef,newPet,petStageCap,petNeed,petGain,grantPet,petRole,beltSlots,assignPet,setPetFavorite,releasePet,evolvePet,petTrainCap,petCanTrain,petTrainCost,trainPet,petEnchantChance,enchantPet,petGearCost,improvePetGear,petAttack,petSkillPower,petBonus,tamingChance,trainTaming,slots,materials,stoneTypes,affixes,blankItem,equipped,itemBonus,gearBonus,socketCount,grantGear,forgeQuote,enchant,repair,gradeCost,improve,socket,unsocket,cardRank,skillMp,giveSkillCard,equipCard,combineCard,races,paths,specs,jobCost,jobMilestone,trainToMilestone,trainJob,changePath,specialize,profession,canLearn,petPower,enemies,zones,pets,gear,skills,petRules,enemyRules,battleInterval,stats,ready,ceilTime,petCast,maxHp,maxMp,need,attack,def,fresh,note,gain,openZone,start,tick,cast,learn,potion,buy,equip,upgrade,load};})();
@@ -8351,6 +8381,42 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "roots.ui.recover.healed": [
     "Призрак восстановил здоровье",
     "Ghost recovered health"
+  ],
+  "roots.ui.prepFrost": [
+    "Совет: с ур. 40, с улучшенной экипировкой, щитом и зельями.",
+    "Recommended: Lv. 40+, with upgraded gear, a shield and potions."
+  ],
+  "roots.ui.chosenLevels": [
+    "Гарантированная награда: {slot} (ур. {levels}).",
+    "Guaranteed reward: {slot} (Lv. {levels})."
+  ],
+  "roots.ui.rareAlso": [
+    "Уникальная вещь может выпасть дополнительно.",
+    "A unique item can drop in addition to this reward."
+  ],
+  "roots.ui.heavy": [
+    "Тяжёлая атака.",
+    "Heavy attack."
+  ],
+  "roots.ui.heavyDesc": [
+    "При здоровье ≤{at}% враг один раз готовит тяжёлый удар. Прерви его или используй щит.",
+    "At ≤{at}% HP, the enemy winds up one heavy attack. Interrupt it or use a shield."
+  ],
+  "roots.ui.heavyTip": [
+    "Прибереги прерывание или щит.",
+    "Save an interrupt or a shield."
+  ],
+  "roots.ui.heavyReady": [
+    "Тяжёлый удар при HP врага ≤{at}%",
+    "Heavy attack at enemy HP ≤{at}%"
+  ],
+  "roots.ui.heavySpent": [
+    "Повторного тяжёлого удара не будет.",
+    "The heavy attack will not repeat."
+  ],
+  "log.extra.dungeonHeavy": [
+    "Враг готовит тяжёлую атаку!",
+    "The enemy is preparing a heavy attack!"
   ],
   "app.title": [
     "Наследие призывателей",
@@ -31271,7 +31337,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   const dictionaries=Object.freeze(Object.fromEntries(languages.map((lang,i)=>[lang,Object.freeze(Object.fromEntries(Object.entries(PAIRS).map(([key,row])=>[key,row[i]])))])));
   const placeholders=text=>[...text.matchAll(/\{([a-zA-Z][\w]*)\}/g)].map(m=>m[1]).sort();
   // Render saved Russian system messages without changing saves or combat rules.
-  const messageKeys=new Map([["Сохранение недоступно. Обнови страницу.","message.0"],["Покупка или продажа недоступна.","message.1"],["Не удалось сохранить сделку. Изменения отменены.","message.2"],["Офлайн-охота остановлена","message.3"],["Не удалось сохранить остановку. Не закрывай игру.","message.4"],["Свойство пробуждено","message.5"],["Пробуждение недоступно","message.6"],["Проверь здоровье, добычу и условия входа","message.7"],["Встреча принята","message.8"],["Встреча пропущена","message.9"],["Освободи ячейку инвентаря.","message.10"],["Предложение изменилось. Проверь цену.","message.13"],["Товар куплен","message.14"],["Лот выставлен","message.15"],["Лот возвращён","message.16"],["Выручка получена","message.17"],["Ресурсы перемещены","message.18"],["Обмен выполнен","message.19"],["Герой восстановлен","message.20"],["Выбранная карта или приручение недоступны.","message.21"],["Контракт принят","message.22"],["Награда получена","message.23"],["Оплата получена","message.24"],["Покупка совершена","message.25"],["Покупка недоступна.","message.26"],["Предмет продан","message.27"],["Предмет разобран","message.28"],["Свойство изменено","message.29"],["Заточка перенесена","message.30"],["Камень создан","message.31"],["Камни обменяны","message.32"],["Предмет улучшен","message.33"],["Предмет восстановлен","message.34"],["Камень установлен","message.35"],["Уровень профессии повышен","message.36"],["Пассивный навык улучшен","message.37"],["Талант улучшен","message.38"],["Таланты сброшены","message.39"],["Навык улучшен","message.40"],["Сначала заверши бой или останови офлайн-охоту.","message.41"],["Аура изменена","message.42"],["Получен сундук стихий","message.43"],["Защита питомца изменена","message.44"],["Питомец отпущен","message.45"],["Профиль обновлён в другом окне. Открой игру заново.","message.46"],["Изменение не сохранено. Ресурсы возвращены.","message.47"],["Не удалось подтвердить сохранение.","message.48"],["Награда недоступна. Проверь условия и место в сумке.","message.49"],["Сохранение занято. Повтори попытку.","message.50"],["Не удалось сохранить. Золото и свойства не изменены.","message.51"],["Результат сохранён","message.52"],["Сохранение разлома недоступно. Обнови страницу.","message.53"],["Не удалось проверить сохранение. Освободи место и открой игру снова.","message.54"],["Не удалось сохранить чат.","message.55"],["Сохранение недоступно.","message.56"],["Не удалось сохранить поединок.","message.57"],["Титул изменён","message.59"],["Инвентарь заполнен: добыча продана.","log.0"],["Ценная добыча сохранена отдельно. Освободи место в сумке.","log.1"],["Неудача. Предмет сохранён.","log.2"],["Объединение карт не удалось.","log.3"],["Тяжёлая атака прервана!","log.4"],["Боевой разгон","log.5"],["Неудача. Донор сохранён.","log.6"],["Неудача. Донор израсходован.","log.7"],["Дубликат карты максимального ранга продан.","log.8"],["Ты отступил в лагерь.","log.9"],["Комната очищена. Можно перейти дальше.","log.10"],["Найден ключ скрытого подземелья.","log.11"],["Промах героя","log.12"],["Уклонение от атаки","log.13"],["Вторая жизнь: реликвия спасла от смертельного удара","log.14"],["Сокровищница добавлена к итоговой добыче","log.15"],["Из разлома выходит второй противник","log.16"],["Добыча: зелье","log.17"],["Добыча: куб заточки","log.18"],["Получены кристаллы","log.19"],["Приручение не удалось. Карта сохранена.","log.20"],["Приручение не удалось. Карта израсходована.","log.21"],["Добыча: куб защиты","log.22"],["Добыча: куб навыков","log.23"],["Усилитель добычи: дополнительный куб атаки","log.24"],["Редкая добыча: бонус золота и куб навыков","log.25"],["Босс готовит тяжёлую атаку!","log.26"],["Забери ценную добычу","log.27"],["Низкое здоровье","log.28"],["Мало маны","log.29"],["Зелья закончились","log.30"],["Инвентарь заполнен","log.31"],["Обнаружена случайная встреча","log.32"],["Не удалось начать бой","log.33"],["Поражение","log.34"],["Засада","log.71"],["Железный покров","log.72"],["Морозный покров","log.73"],["Звёздный импульс","log.74"],["Пикирование","log.75"],["Рунный барьер","log.76"],["Благословение","log.77"],["Дыхание древних","log.78"],["Выбери доступного обычного противника","log.extra.0"],["Сначала выйди из подземелья","log.extra.1"],["Сначала заверши текущий бой","log.extra.2"],["Восстанови здоровье","log.extra.3"],["Получены кристаллы шопа","log.extra.4"]]);
+  const messageKeys=new Map([["Сохранение недоступно. Обнови страницу.","message.0"],["Покупка или продажа недоступна.","message.1"],["Не удалось сохранить сделку. Изменения отменены.","message.2"],["Офлайн-охота остановлена","message.3"],["Не удалось сохранить остановку. Не закрывай игру.","message.4"],["Свойство пробуждено","message.5"],["Пробуждение недоступно","message.6"],["Проверь здоровье, добычу и условия входа","message.7"],["Встреча принята","message.8"],["Встреча пропущена","message.9"],["Освободи ячейку инвентаря.","message.10"],["Предложение изменилось. Проверь цену.","message.13"],["Товар куплен","message.14"],["Лот выставлен","message.15"],["Лот возвращён","message.16"],["Выручка получена","message.17"],["Ресурсы перемещены","message.18"],["Обмен выполнен","message.19"],["Герой восстановлен","message.20"],["Выбранная карта или приручение недоступны.","message.21"],["Контракт принят","message.22"],["Награда получена","message.23"],["Оплата получена","message.24"],["Покупка совершена","message.25"],["Покупка недоступна.","message.26"],["Предмет продан","message.27"],["Предмет разобран","message.28"],["Свойство изменено","message.29"],["Заточка перенесена","message.30"],["Камень создан","message.31"],["Камни обменяны","message.32"],["Предмет улучшен","message.33"],["Предмет восстановлен","message.34"],["Камень установлен","message.35"],["Уровень профессии повышен","message.36"],["Пассивный навык улучшен","message.37"],["Талант улучшен","message.38"],["Таланты сброшены","message.39"],["Навык улучшен","message.40"],["Сначала заверши бой или останови офлайн-охоту.","message.41"],["Аура изменена","message.42"],["Получен сундук стихий","message.43"],["Защита питомца изменена","message.44"],["Питомец отпущен","message.45"],["Профиль обновлён в другом окне. Открой игру заново.","message.46"],["Изменение не сохранено. Ресурсы возвращены.","message.47"],["Не удалось подтвердить сохранение.","message.48"],["Награда недоступна. Проверь условия и место в сумке.","message.49"],["Сохранение занято. Повтори попытку.","message.50"],["Не удалось сохранить. Золото и свойства не изменены.","message.51"],["Результат сохранён","message.52"],["Сохранение разлома недоступно. Обнови страницу.","message.53"],["Не удалось проверить сохранение. Освободи место и открой игру снова.","message.54"],["Не удалось сохранить чат.","message.55"],["Сохранение недоступно.","message.56"],["Не удалось сохранить поединок.","message.57"],["Титул изменён","message.59"],["Инвентарь заполнен: добыча продана.","log.0"],["Ценная добыча сохранена отдельно. Освободи место в сумке.","log.1"],["Неудача. Предмет сохранён.","log.2"],["Объединение карт не удалось.","log.3"],["Тяжёлая атака прервана!","log.4"],["Боевой разгон","log.5"],["Неудача. Донор сохранён.","log.6"],["Неудача. Донор израсходован.","log.7"],["Дубликат карты максимального ранга продан.","log.8"],["Ты отступил в лагерь.","log.9"],["Комната очищена. Можно перейти дальше.","log.10"],["Найден ключ скрытого подземелья.","log.11"],["Промах героя","log.12"],["Уклонение от атаки","log.13"],["Вторая жизнь: реликвия спасла от смертельного удара","log.14"],["Сокровищница добавлена к итоговой добыче","log.15"],["Из разлома выходит второй противник","log.16"],["Добыча: зелье","log.17"],["Добыча: куб заточки","log.18"],["Получены кристаллы","log.19"],["Приручение не удалось. Карта сохранена.","log.20"],["Приручение не удалось. Карта израсходована.","log.21"],["Добыча: куб защиты","log.22"],["Добыча: куб навыков","log.23"],["Усилитель добычи: дополнительный куб атаки","log.24"],["Редкая добыча: бонус золота и куб навыков","log.25"],["Босс готовит тяжёлую атаку!","log.26"],["Враг готовит тяжёлую атаку!","log.extra.dungeonHeavy"],["Забери ценную добычу","log.27"],["Низкое здоровье","log.28"],["Мало маны","log.29"],["Зелья закончились","log.30"],["Инвентарь заполнен","log.31"],["Обнаружена случайная встреча","log.32"],["Не удалось начать бой","log.33"],["Поражение","log.34"],["Засада","log.71"],["Железный покров","log.72"],["Морозный покров","log.73"],["Звёздный импульс","log.74"],["Пикирование","log.75"],["Рунный барьер","log.76"],["Благословение","log.77"],["Дыхание древних","log.78"],["Выбери доступного обычного противника","log.extra.0"],["Сначала выйди из подземелья","log.extra.1"],["Сначала заверши текущий бой","log.extra.2"],["Восстанови здоровье","log.extra.3"],["Получены кристаллы шопа","log.extra.4"]]);
   const messagePrefixes=[["Добыча: камень разлома «","log.53"],["Автоохота остановлена: ","log.51"],["Фильтр добычи: продано ","log.52"],["Разобрано предметов: ","message.12"],["Зачарование питомца: ","log.42"],["Подземелье пройдено: ","log.50"],["Награда за задание: ","log.45"],["Приручение успешно: ","log.64"],["Продано предметов: ","message.11"],["Предмет повреждён: ","log.36"],["Уровень профессии: ","log.38"],["Задание выполнено: ","log.44"],["Случайная встреча: ","log.59"],["Редкий противник: ","log.60"],["Критический удар: ","log.66"],["Получено наград: ","message.58"],["Добыча получена: ","log.35"],["Новая профессия: ","log.39"],["Питомец отпущен: ","log.41"],["Аукцион: продано ","log.70"],["Специализация: ","log.40"],["Получен титул: ","log.43"],["Открыт разлом «","log.54"],["Порча разлома: ","log.55"],["Разлом закрыт: ","log.57"],["Новый уровень: ","log.58"],["Тяжёлая атака: ","log.67"],["Пустая карта: ","log.63"],["Карта навыка: ","log.65"],["Карта босса: ","log.48"],["Тройной укус ","log.69"],["Приручение: ","log.61"],["Подготовка: ","log.68"],["Спутники · ","log.56"],["Дубликат: ","log.47"],["Добыча: ","log.46"],["Карта ","log.37"],["Вход: ","log.49"],["Бой: ","log.62"]];
   const messageNames=new Map(Object.entries(PAIRS).filter(([key])=>/\.(?:name)$/.test(key)).map(([key,[ru,en]])=>[ru,en]));
   function translateMessage(value,locale,t){
@@ -32569,8 +32635,8 @@ function heavyAttackHint(profile,paused){
   const named=(line,k,action=false)=>({text:battleText('heavy.'+line,{name:displaySkillName(profile,k)}),key:action?k:null});
   const counter=known.find(([k])=>can(k))?.[0];
   if(counter)return named('interrupt',counter,true);
-  // The Forest Guardian is reachable before the interrupt; use real mitigation or healing instead.
-  if(f.id==='guard'&&!profile.run&&!f.dom){
+  // The early Guardian and the authored dungeon strike support other ways to respond.
+  if(f.id==='guard'&&!profile.run&&!f.dom||f.dungeonHeavy==='spent'&&G.Roots.modifier(profile)==='heavy'){
     if(f.shield<=0&&can('ward'))return named('shield','ward');
     if(!f.effects.weak&&!f.racial?.poison&&can('curse'))return named('weaken','curse');
     if(profile.potions>0&&f.potionCd<=0)return {text:battleText('heavy.potion')};
@@ -32998,36 +33064,54 @@ const rootsSlotName=slot=>displayName('slot',slot);
 function rootsChoice(label,act,on,off=false){
  return '<button type="button" class="'+(on?'selected':'')+'" data-act="'+act+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'>'+esc(label)+'</button>';
 }
+const rootsSlotActs={roots:'rootsSlot',crypt:'cryptSlot',frostDungeon:'frostSlot'};
+const rootsModNames={bark:'bark',rage:'rage',recover:'recovery',heavy:'heavy'};
+const rootsModTips={bark:'barkTip',rage:'rageTip',recover:'recoverTip',heavy:'heavyTip'};
+function rootsMechanic(id){
+ const D=G.Roots;
+ const values={
+  bark:{hits:D.barkLayers,cut:D.barkCut},rage:{at:D.rageAt,bonus:D.rageBonus},
+  recover:{at:D.recoverAt,hp:D.recoverHp,seconds:D.recoverTime},
+  heavy:{at:D.heavyAt}
+ };
+ return '<small><b>'+esc(rootsText(rootsModNames[id]))+'</b> '+esc(rootsText(id+'Desc',values[id]))+'</small>';
+}
 function rootsPreview(id='roots'){
- const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,crypt=id==='crypt';
- const values={hits:D.barkLayers,cut:D.barkCut,at:D.rageAt,bonus:D.rageBonus};
- const [first,second]=D.levels(p.tier,p.slot,id);
+ const D=G.Roots,p=D.plan(s,id),locked=!!s.run||!!s.fight,level=D.tiers[2].level,standard=id==='roots',crypt=id==='crypt';
+ const levels=D.levels(p.tier,p.slot,id),[first,second]=levels;
+ const mods=standard?['bark','rage']:crypt?['bark','recover']:['rage','heavy'];
  return '<section class="info-block roots-preview" aria-label="'+esc(rootsText('options'))+'"><h3>'+esc(rootsText('options'))+'</h3>'+
- (!crypt?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
+ (standard?'<div class="roots-choices" style="--roots-columns:2" role="group" aria-label="'+esc(rootsText('difficulty'))+'">'+
  [1,2].map(t=>rootsChoice(rootsTierName(t),'rootsTier:'+t,t===p.tier,locked||!D.allowed(s,t))).join('')+'</div>'+
  '<small>'+esc(!D.allowed(s,2)?rootsText('unlock',{level}):p.tier===2?
  rootsText('scaling',{hp:Math.round((D.tiers[2].hp-1)*100),atk:Math.round((D.tiers[2].attack-1)*100)}):rootsText('standard'))+'</small>':'')+
- '<small class="roots-recommendation">'+esc(rootsText(crypt?'prepCrypt':p.tier===1?'prep1':'prep2'))+'</small>'+
+ '<small class="roots-recommendation">'+esc(rootsText(standard?p.tier===1?'prep1':'prep2':crypt?'prepCrypt':'prepFrost'))+'</small>'+
  '<div class="roots-choices" role="group" aria-label="'+esc(rootsText('slot'))+'">'+
- D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(crypt?'cryptSlot:':'rootsSlot:')+slot,slot===p.slot,locked)).join('')+'</div>'+
- '<p class="roots-reward-prompt">'+esc(rootsText(second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second}))+'</p>'+
+ D.slots.map(slot=>rootsChoice(rootsSlotName(slot),rootsSlotActs[id]+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
+ '<p class="roots-reward-prompt">'+esc(rootsText(levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
  '<small>'+esc(rootsText('random'))+'</small>'+
- '<div class="roots-mechanics"><small><b>'+esc(rootsText('bark'))+'</b> '+esc(rootsText('barkDesc',{hits:values.hits,cut:values.cut}))+'</small>'+
- '<small><b>'+esc(rootsText(crypt?'recovery':'rage'))+'</b> '+esc(crypt?rootsText('recoverDesc',{at:D.recoverAt,hp:D.recoverHp,seconds:D.recoverTime}):
- rootsText('rageDesc',{at:values.at,bonus:values.bonus}))+'</small></div></section>'+
+ (D.keepsRare(id)?'<small>'+esc(rootsText('rareAlso'))+'</small>':'')+
+ '<div class="roots-mechanics">'+mods.map(rootsMechanic).join('')+'</div></section>'+
  (s.rootsPrize?rootsRewardPanel(true):'');
 }
 function rootsRunLabel(){
  const D=G.Roots,p=D.contract(s.run);
  if(!p)return '';
- const id=D.modifier(s),name=id==='bark'?'bark':id==='recover'?'recovery':'rage',tip=id==='bark'?'barkTip':id==='recover'?'recoverTip':'rageTip';
- return '<small class="roots-run-choice">'+esc(s.run.id==='crypt'?rootsText('contractSlot',{slot:rootsSlotName(p.slot)}):
- rootsText('contract',{tier:rootsTierName(p.tier),slot:rootsSlotName(p.slot)}))+'</small>'+
- (id?'<small class="roots-run-mod">'+esc(rootsText(name)+' '+rootsText(tip))+'</small>':'');
+ const id=D.modifier(s);
+ return '<small class="roots-run-choice">'+esc(s.run.id==='roots'?
+ rootsText('contract',{tier:rootsTierName(p.tier),slot:rootsSlotName(p.slot)}):rootsText('contractSlot',{slot:rootsSlotName(p.slot)}))+'</small>'+
+ (id?'<small class="roots-run-mod">'+esc(rootsText(rootsModNames[id])+' '+rootsText(rootsModTips[id]))+'</small>':'');
 }
 function rootsBattleStatus(){
  const D=G.Roots,id=D.modifier(s),f=s.fight;
  if(!id)return '';
+ if(id==='heavy'){
+  // While preparing, the normal large combat cue and suggested controls suffice.
+  if(f.telegraph>0)return '';
+  const ready=f.dungeonHeavy==='ready';
+  return '<div class="roots-status" data-roots-mod="heavy" data-dungeon-heavy="'+f.dungeonHeavy+'"><b>'+
+   esc(rootsText(ready?'heavyReady':'heavySpent',{at:D.heavyAt}))+'</b></div>';
+ }
  const recovery=id==='recover'?f.dungeonRecovery:null;
  const active=id==='bark'?f.rootsLayers>0:id==='recover'?recovery.phase==='casting':D.enraged(s);
  const title=id==='bark'?(active?rootsText('layers',{left:f.rootsLayers,max:D.barkLayers}):rootsText('barkGone')):
@@ -33045,7 +33129,7 @@ function rootsRewardPanel(pendingOnly=false){
  if(!x)return '';
  const model=x.model||x.id,q=p?p.item.rarity:x.rarity,dungeon=G.Roots.rewardDungeon(p||x.roots);
  return '<section class="panel roots-reward" data-roots-reward="'+(p?'pending':'kept')+'"><h3>'+esc(rootsText('targetReward'))+'</h3>'+
- '<div class="roots-reward-item">'+gearArt(model,q)+'<div><b>'+esc(displayGearName(model))+'</b><small>'+esc(displayName('rarity',q)+' · '+rootsSlotName(G.gear[model].slot))+(dungeon==='crypt'?' · '+esc(displayName('dungeon',dungeon)):'')+'</small></div></div>'+
+ '<div class="roots-reward-item">'+gearArt(model,q)+'<div><b>'+esc(displayGearName(model))+'</b><small>'+esc(displayName('rarity',q)+' · '+rootsSlotName(G.gear[model].slot))+(dungeon&&dungeon!=='roots'?' · '+esc(displayName('dungeon',dungeon)):'')+'</small></div></div>'+
  '<small>'+esc(rootsText(p?'reserved':'inBag'))+'</small>'+
  (p?btn(rootsText('claim'),'rootsClaim',s.owned.length>=G.ITEM_LIMIT,'primary full'):'')+'</section>';
 }
@@ -33060,8 +33144,9 @@ function rootsPersist(change,restore=G.load){
 }
 function rootsAction(k,v){
  const D=G.Roots,active=D.active(s);
- if(k==='rootsSlot'||k==='cryptSlot'||k==='rootsTier'){
-  const id=k==='cryptSlot'?'crypt':'roots',tier=k==='rootsTier';
+ const tier=k==='rootsTier',planDungeon=Object.keys(rootsSlotActs).find(id=>rootsSlotActs[id]===k);
+ if(planDungeon||tier){
+  const id=planDungeon||'roots';
   if(infoStack.at(-1)==='dungeon/'+id)rootsPersist(()=>D.select(s,tier?'tier':'slot',tier?Number(v):v,id));
  }else if(k==='rootsClaim'){
   if(rootsPersist(()=>D.claim(s))){G.clearRewardReport(s);message=rootsText('claimed');}

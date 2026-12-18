@@ -59,6 +59,6 @@ base.run=null;base.up=base.items[base.weapon].plus;base.fight=null;base.auto=fal
 base.hp=Math.min(maxHp(base),base.hp);base.mp=Math.min(maxMp(base),base.mp);
 if(x.legendTalents===undefined&&x.run?.kind==='rift'&&obj(x.fight?.cd))for(const k of Object.keys(skills))if(skills[k].legend&&!Object.hasOwn(x.fight.cd,k))x.fight.cd[k]=0;
 if(!Rifts.resume(base,x.run,x.fight)||base.offlineTarget===':rift'&&!Rifts.active(base)&&!Rifts.offlineReady(base))return null;
-if(!Dominion.restore(base,x.dominion)||(x.run?.roots!==undefined||x.run?.crypt!==undefined)&&base.fight||!Roots.load(base,x))return null;
+if(!Dominion.restore(base,x.dominion)||Roots.hasContract(x.run)&&base.fight||!Roots.load(base,x))return null;
 return base;}
 export { load };

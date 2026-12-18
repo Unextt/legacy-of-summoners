@@ -41,8 +41,8 @@ function heavyAttackHint(profile,paused){
   const named=(line,k,action=false)=>({text:battleText('heavy.'+line,{name:displaySkillName(profile,k)}),key:action?k:null});
   const counter=known.find(([k])=>can(k))?.[0];
   if(counter)return named('interrupt',counter,true);
-  // The Forest Guardian is reachable before the interrupt; use real mitigation or healing instead.
-  if(f.id==='guard'&&!profile.run&&!f.dom){
+  // The early Guardian and the authored dungeon strike support other ways to respond.
+  if(f.id==='guard'&&!profile.run&&!f.dom||f.dungeonHeavy==='spent'&&G.Roots.modifier(profile)==='heavy'){
     if(f.shield<=0&&can('ward'))return named('shield','ward');
     if(!f.effects.weak&&!f.racial?.poison&&can('curse'))return named('weaken','curse');
     if(profile.potions>0&&f.potionCd<=0)return {text:battleText('heavy.potion')};

@@ -17,13 +17,17 @@ const Roots=(()=>{
   2:Object.freeze({level:10,min:6,max:10,hp:2.2,attack:1.75})
  });
  const rooms=Object.freeze(['bark','rage',null]), barkLayers=3,barkCut=45,rageAt=35,rageBonus=40;
- const recoverAt=55,recoverHp=20,recoverTime=3;
+ const recoverAt=55,recoverHp=20,recoverTime=3,heavyAt=55,heavyTime=2.5,heavyPower=1.8;
  const policies=Object.freeze({
   roots:Object.freeze({tiers,rooms,planKey:'rootsPlan'}),
   crypt:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.crypt.entryLv,min:6,max:10,hp:1,attack:1})}),
-   rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'})
+   rooms:Object.freeze(['bark','recover',null]),planKey:'cryptPlan'}),
+  frostDungeon:Object.freeze({tiers:Object.freeze({1:Object.freeze({level:dungeons.frostDungeon.entryLv,min:30,max:40,hp:1,attack:1})}),
+   rooms:Object.freeze(['rage','heavy',null]),planKey:'frostPlan',keepRare:true})
  });
  const supports=id=>Object.hasOwn(policies,id);
+ const hasContract=run=>!!run&&Object.keys(policies).some(id=>run[id]!==undefined);
+ const keepsRare=id=>!!(supports(id)&&policies[id].keepRare);
  const ordinary=(g,k)=>!!g&&k!=='twig'&&!g.dropOnly&&!g.fate;
  const tierId=(tier,id='roots')=>supports(id)&&Number.isInteger(tier)&&Object.hasOwn(policies[id].tiers,tier);
  const isSlot=slot=>slots.includes(slot);
@@ -64,6 +68,7 @@ const Roots=(()=>{
   s.fight.hp=s.fight.maxHp=roomStats(s,e).hp;
   if(modifier(s)==='bark')s.fight.rootsLayers=barkLayers;
   if(modifier(s)==='recover')s.fight.dungeonRecovery={phase:'ready'};
+  if(modifier(s)==='heavy')s.fight.dungeonHeavy='ready';
  }
  function directDamage(s,n){
   const f=s.fight;
@@ -88,9 +93,16 @@ const Roots=(()=>{
  function recoveryInterrupt(s){
   if(modifier(s)==='recover'&&s.fight.dungeonRecovery.phase==='casting')s.fight.dungeonRecovery={phase:'stopped'};
  }
- // Keep the V9 Roots keys and old loot-report format. The same one-item
- // reserve now serves the second dungeon, explicitly tagged to its policy.
- const rewardDungeon=p=>p?.dungeon===undefined?'roots':p.dungeon==='crypt'?'crypt':null;
+ // Trigger the regular heavy-attack warning once. A standard interrupt clears
+ // the telegraph, not the spent marker, so neither a reload nor stun can re-arm it.
+ function heavyWarn(s){
+  const f=s.fight;
+  if(f.dungeonHeavy!=='ready'||f.hp*100>f.maxHp*heavyAt)return false;
+  f.dungeonHeavy='spent';f.telegraph=heavyTime;return true;
+ }
+ // Keep the V9 Roots keys and bought/rolled items unchanged. The shared
+ // one-item reserve identifies the source for any dungeon other than Roots.
+ const rewardDungeon=p=>p?.dungeon===undefined?'roots':supports(p.dungeon)&&p.dungeon!=='roots'?p.dungeon:null;
  const rewardTag=(p,id)=>({tier:p.tier,slot:p.slot,...(id==='roots'?{}:{dungeon:id})});
  const rewardMatches=(model,p)=>validPlan(p,rewardDungeon(p))&&models(p.tier,p.slot,rewardDungeon(p)).includes(model);
  function award(s,run,e,f,rng,luck){
@@ -126,15 +138,15 @@ const Roots=(()=>{
   }
   if(x.rootsPrize!==undefined){
    const p=x.rootsPrize,a=p?.item,id=rewardDungeon(p);
-   if(!p||!rewardMatches(p.model,p)||!allowed(s,p.tier,id)||!obj(a)||!Number.isInteger(a.rarity)||a.rarity<0||a.rarity>3||
+   if(!p||!rewardMatches(p.model,p)||!allowed(s,p.tier,id)||!obj(a)||!Number.isInteger(a.rarity)||a.rarity<0||a.rarity>(keepsRare(id)?5:3)||
       a.affix!=='plain'||a.plus!==0||a.grade!==1||a.broken!==false||!Array.isArray(a.stones)||a.stones.length||
       !Array.isArray(a.lines)||a.temper!==0||a.proposal!==undefined||a.awaken!==undefined||!Loot32.valid(a,gear[p.model]))return false;
    s.rootsPrize={...rewardTag(p,id),model:p.model,item:{...blankItem(),rarity:a.rarity,mastery:{},lines:a.lines.map(l=>({key:l.key,roll:l.roll})),temper:0}};
   }
   const run=x.run;
-  if(run?.roots===undefined&&run?.crypt===undefined)return true; // legacy dungeon saves retain their old load behavior
+  if(!hasContract(run))return true; // legacy dungeon saves retain their old load behavior
   const p=contract(run),id=run.id;
-  if(!p||run.kind!==undefined||(id==='roots'?run.crypt:run.roots)!==undefined||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
+  if(!p||run.kind!==undefined||Object.keys(policies).some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
      !Number.isInteger(run.room)||run.room<0||run.room>=policies[id].rooms.length)return false;
   const d=dungeons[id],level=run.entryLevel;
   const early=Number.isInteger(level)&&level>=d.entryLv&&level<zones[d.zone].lv&&level<=s.lv;
@@ -142,7 +154,8 @@ const Roots=(()=>{
   s.run={id,room:run.room,...(early?{entryLevel:level}:{}),[id]:{tier:p.tier,slot:p.slot}};
   const f=x.fight;
   if(f===null)return true;
-  const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery;
+  const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;
+  if(mod==='heavy'?(!['ready','spent'].includes(heavy)||!bounded(f.telegraph,heavyTime)||heavy==='ready'&&f.telegraph!==0):heavy!==undefined)return false;
   if(mod==='recover'?!obj(q)||!['ready','casting','stopped','healed'].includes(q.phase)||
     (q.phase==='casting'?(!Number.isFinite(q.end)||q.end<=f.elapsed||q.end>f.elapsed+recoverTime):q.end!==undefined):q!==undefined)return false;
   if(!obj(f)||!FateCombat.valid(f)||f.id!==e.id||f.tame!==false||f.mirror!==false||f.dom||f.elite||f.echoMeeting||
@@ -155,6 +168,6 @@ const Roots=(()=>{
   s.fight=f;
   return true;
  }
- return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,supports,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
+ return Object.freeze({slots,tiers,rooms,barkLayers,barkCut,rageAt,rageBonus,recoverAt,recoverHp,recoverTime,heavyAt,heavyTime,heavyPower,heavyWarn,supports,hasContract,keepsRare,contract,models,levels,allowed,plan,select,active,canEnter,modifier,roomStats,start,directDamage,enraged,attackFactor,recoveryTick,recoveryInterrupt,rewardDungeon,rewardMatches,award,claim,load});
 })();
 export { Roots };
