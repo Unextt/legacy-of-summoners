@@ -8,16 +8,16 @@
     "Legacy of Summoners"
   ],
   "app.gameTitle": [
-    "Наследие призывателей — V0.36 RC2",
-    "Legacy of Summoners — V0.36 RC2"
+    "Наследие призывателей — R1.4",
+    "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36 · Владыки Вечности",
-    "V0.36 · Lords of Eternity"
+    "V0.36.1 · Классы и экипировка",
+    "V0.36.1 · Classes and Gear"
   ],
   "app.candidate": [
-    "Кандидат для проверки · V0.36 RC2",
-    "Release candidate · V0.36 RC2"
+    "Обновление R1.4",
+    "R1.4 update"
   ],
   "app.era": [
     "Новая эра",
