@@ -671,6 +671,14 @@
     "Лицензия",
     "License"
   ],
+  "about.fullCredits": [
+    "Авторы и лицензии",
+    "Credits and licenses"
+  ],
+  "about.graphicsAudio": [
+    "Графика и звук",
+    "Artwork and audio"
+  ],
   "save.heading": [
     "Сохранение",
     "Save"

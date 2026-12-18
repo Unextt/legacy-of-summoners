@@ -87,3 +87,5 @@ body[data-ui21-section="rifts"] .rift-actions button.selected:not(:disabled){bac
 .roots-reward-item{display:flex;align-items:center;gap:7px;min-width:0}
 .roots-reward-item>div:last-child{min-width:0;overflow-wrap:anywhere}
 .roots-reward-item small,.roots-loot-label{display:block}
+
+.about-credits pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:0;font:inherit;line-height:1.55}
