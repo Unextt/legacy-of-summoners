@@ -1,6 +1,6 @@
 
 function marketAtomic(change,success){const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно. Обнови страницу.');if(!change()){message='Покупка или продажа недоступна.';return false;}if(!save())throw Error('Не удалось сохранить сделку. Изменения отменены.');message=success;return true;}catch(error){s=JSON.parse(before);message=error.message;return false;}}
-function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(k==='lootForge'){lootAct(rest);return;}if(k==='invOpen'||k==='invClose')lootForgeState=null;if(k==='era'){eraAction(...rest);return;}
+function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');if(s&&rootsAction(k,v))return;if(k==='lootForge'){lootAct(rest);return;}if(k==='invOpen'||k==='invClose')lootForgeState=null;if(k==='era'){eraAction(...rest);return;}
 if(k==='pulsePage'&&infoStack.at(-1)==='meter'){
  if(v==='reset'){G.resetBattleSeries(s);pulsePage='series'}
  else if(['current','last','series'].includes(v))pulsePage=v;

@@ -3,6 +3,126 @@
   'use strict';
   const KEY='summoners-ui-language-v037';
   const PAIRS={
+  "roots.ui.options": [
+    "Подготовка к походу",
+    "Prepare the run"
+  ],
+  "roots.ui.difficulty": [
+    "Сложность",
+    "Difficulty"
+  ],
+  "roots.ui.slot": [
+    "Слот награды",
+    "Reward slot"
+  ],
+  "roots.ui.tier1": [
+    "Обычная",
+    "Standard"
+  ],
+  "roots.ui.tier2": [
+    "Усиленная",
+    "Hard"
+  ],
+  "roots.ui.unlock": [
+    "Усиленная: пройди подземелье и достигни ур. {level}.",
+    "Hard: clear the dungeon and reach Lv. {level}."
+  ],
+  "roots.ui.scaling": [
+    "Усиленная: здоровье врагов +{hp}%, атака +{atk}%.",
+    "Hard: enemies gain {hp}% health and {atk}% attack."
+  ],
+  "roots.ui.standard": [
+    "Обычная: прежние здоровье и атака врагов.",
+    "Standard: original enemy health and attack."
+  ],
+  "roots.ui.prep1": [
+    "Совет: с ур. 5, с питомцем, бронёй и зельями.",
+    "Recommended: Lv. 5+, with a pet, armor and potions."
+  ],
+  "roots.ui.prep2": [
+    "Совет: возьми зелья и улучши экипировку перед входом.",
+    "Bring potions and upgrade gear before entering."
+  ],
+  "roots.ui.chosen": [
+    "За полную победу: {slot}, ур. {levels}.",
+    "Full clear reward: {slot}, Lv. {levels}."
+  ],
+  "roots.ui.random": [
+    "Вещь, редкость и свойства случайны. Выбор сохраняется на следующие походы.",
+    "The item, rarity and affixes are random. Your choice is remembered."
+  ],
+  "roots.ui.bark": [
+    "Броня.",
+    "Armor."
+  ],
+  "roots.ui.rage": [
+    "Ярость.",
+    "Rage."
+  ],
+  "roots.ui.barkDesc": [
+    "Первые {hits} прямых попадания слабее на {cut}%. Тики не снимают слои.",
+    "The first {hits} direct hits deal {cut}% less damage. Damage over time does not remove layers."
+  ],
+  "roots.ui.rageDesc": [
+    "При HP ≤{at}% обычные удары сильнее на {bonus}%.",
+    "At ≤{at}% HP, basic attacks deal {bonus}% more damage."
+  ],
+  "roots.ui.contract": [
+    "{tier} · добыча: {slot}",
+    "{tier} · reward: {slot}"
+  ],
+  "roots.ui.barkTip": [
+    "Сбей броню быстрыми прямыми ударами.",
+    "Break armor with quick direct hits."
+  ],
+  "roots.ui.rageTip": [
+    "Прибереги щит, ослабление или сильный удар.",
+    "Save a shield, a weaken effect or a burst hit."
+  ],
+  "roots.ui.layers": [
+    "Слои брони: {left}/{max}",
+    "Armor layers: {left}/{max}"
+  ],
+  "roots.ui.barkGone": [
+    "Броня сбита",
+    "Armor broken"
+  ],
+  "roots.ui.burstNow": [
+    "Теперь удары наносят полный урон.",
+    "Hits now deal full damage."
+  ],
+  "roots.ui.raging": [
+    "Ярость · +{bonus}% к обычным ударам",
+    "Rage · basic attacks +{bonus}%"
+  ],
+  "roots.ui.rageSoon": [
+    "Ярость при HP врага ≤{at}%",
+    "Rage at enemy HP ≤{at}%"
+  ],
+  "roots.ui.targetReward": [
+    "Выбранная добыча",
+    "Selected loot"
+  ],
+  "roots.ui.reserved": [
+    "В сумке нет места. Освободи слот и забери вещь до следующего похода.",
+    "Your bag is full. Free a slot and claim the item before your next run."
+  ],
+  "roots.ui.inBag": [
+    "Получено в сумку.",
+    "Collected to your bag."
+  ],
+  "roots.ui.claim": [
+    "Забрать выбранную вещь",
+    "Claim selected item"
+  ],
+  "roots.ui.claimed": [
+    "Выбранная вещь добавлена в сумку.",
+    "The selected item is in your bag."
+  ],
+  "roots.ui.saveError": [
+    "Не удалось сохранить поход. Обнови страницу.",
+    "Could not save your run. Reload the page."
+  ],
   "app.title": [
     "Наследие призывателей",
     "Legacy of Summoners"

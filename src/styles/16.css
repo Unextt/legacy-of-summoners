@@ -70,3 +70,20 @@ body[data-ui21-section="rifts"] .rift-detail .ui21-rift-detail-title h3{color:#e
 body[data-ui21-section="rifts"] .rift-actions button:not(.primary):not(:disabled){background-image:var(--ui21-sprite);background-size:100% 500%;background-position:center 0%;background-repeat:no-repeat}
 body[data-ui21-section="rifts"] .rift-actions button.selected:not(:disabled){background-position:center 50%}
 @media(max-width:350px){.ui21-world-summary small,.ui21-world-rewards small{font-size:10px}.ui21-rift-cover h2{font-size:16px}}
+
+/* A compact two-step choice and status for the Old Roots pilot. */
+.roots-preview{display:grid;gap:7px;min-width:0}
+.roots-preview h3,.roots-preview p,.roots-reward h3{margin:0}
+.roots-choices{display:grid;grid-template-columns:repeat(var(--roots-columns,3),minmax(0,1fr));gap:5px}
+.roots-choices button{min-width:0;min-height:44px;padding:4px 5px}
+.roots-reward-prompt{font-weight:650;overflow-wrap:anywhere}
+.roots-mechanics{display:grid;gap:4px}
+.roots-mechanics b{color:var(--gold,#ebc481)}
+.roots-run-choice,.roots-run-mod{display:block;margin:4px 0}
+.roots-status{display:grid;gap:2px;min-width:0;margin:4px 0;padding:5px 8px;border-left:2px solid currentColor}
+.roots-status.is-active{color:var(--gold,#ebc481)}
+.roots-status small{overflow-wrap:anywhere}
+.roots-reward{display:grid;gap:6px;min-width:0}
+.roots-reward-item{display:flex;align-items:center;gap:7px;min-width:0}
+.roots-reward-item>div:last-child{min-width:0;overflow-wrap:anywhere}
+.roots-reward-item small,.roots-loot-label{display:block}

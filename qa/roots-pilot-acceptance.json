@@ -1,0 +1,54 @@
+{
+  "base": "4b42abc7d4bf9bb5485070fa36d9c763650408bf",
+  "testedGameplayCommit": "08b24f175d3383e0e89de09bba7cd65e6c597ba6",
+  "htmlSha256": "16957e4cb72a77d3b790e5eb4ea4c93f193ebb6948e1da8aa3d9bab938286d89",
+  "cache": "beacfc8dc3b00d74",
+  "commands": [
+    "node qa/roots-pilot.cjs",
+    "node qa/dungeon-roots-parity.cjs",
+    "node qa/roots-economy.cjs",
+    "MATRIX=320:en,393:ru,430:ru python qa/roots-pilot-browser.py",
+    "QA_BASE=4b42abc7d4bf9bb5485070fa36d9c763650408bf python qa/playtest-pwa-upgrade.py"
+  ],
+  "exactNonPilotParity": {
+    "realBattles": 9,
+    "scenarios": [
+      "hunt: wolf",
+      "field boss: warden",
+      "dungeon: crypt"
+    ]
+  },
+  "browserCases": {
+    "roots-pinned-chromium": [
+      "PASS chromium 320px en: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow",
+      "PASS chromium full inventory: tier-2 belt reserve survived reload; one claim after freeing a slot",
+      "PASS chromium 393px ru: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow"
+    ],
+    "roots-pinned-resume-chromium": [
+      "PASS chromium 430px ru: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow"
+    ],
+    "roots-pinned-resume-webkit": [
+      "PASS webkit 430px ru: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow"
+    ],
+    "roots-pinned-webkit": [
+      "PASS webkit 320px en: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow",
+      "PASS webkit full inventory: tier-2 belt reserve survived reload; one claim after freeing a slot",
+      "PASS webkit 393px ru: catalog→roots, effects, tier gates, persisted/locked slot, retreat, award once, ordinary dungeon and no overflow"
+    ]
+  },
+  "pwaAcceptance": [
+    "chromium old save loaded: 50e9e77e736577df",
+    "chromium separate origin: no inherited save and fresh tester isolated",
+    "chromium old→candidate, old cache retired after real boot: beacfc8dc3b00d74",
+    "chromium PASS cold offline with unchanged profile; production and tester origins isolated.",
+    "webkit old save loaded: 50e9e77e736577df",
+    "webkit separate origin: no inherited save and fresh tester isolated",
+    "webkit old→candidate, old cache retired after real boot: beacfc8dc3b00d74",
+    "webkit PASS cold offline with unchanged profile; production and tester origins isolated."
+  ],
+  "limitations": [
+    "Browser device emulation, no physical iPhone",
+    "Synthetic profiles and combat fixture for browser UI",
+    "No release balance extrapolation beyond the two pilot tiers"
+  ]
+}
