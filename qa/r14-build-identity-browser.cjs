@@ -41,7 +41,7 @@ let browser,offline=false,denied=0;
  await page.waitForFunction(()=>typeof s!=='undefined'&&s?.name==='R1.4 Browser QA');
  const read=()=>page.evaluate(({staff,wings})=>({
   rank:G.Talent.spent(s),staffEquipped:s.weapon===staff,wingEquipped:s.echo.worn.wing===wings,
-  talentHasCopy:talentTreeView().includes('продлевает горение на тик')&&talentTreeView().includes('каждый третий тик'),
+  talentHasCopy:talentTreeView().includes('+1 тик (до 5)')&&talentTreeView().includes('Каждый третий тик'),
   staffHasCopy:fateEffectLabel(G.gearFor(staff)).includes('+12%'),
   wingsHaveCopy:typeof echoWingStats(G.Echo.catalog['w5-2'])==='string',
  }),{staff,wings});
@@ -64,7 +64,7 @@ let browser,offline=false,denied=0;
   for(const lang of ['ru','en']){
    await page.evaluate(lang=>{LosI18n.setLanguage(lang);render();},lang);
    const sheet=page.locator('.info-sheet .technique-info');await sheet.waitFor();
-   const txt=await sheet.innerText();assert(txt.includes(lang==='en'?'Before impact: target already burning':'Условие до попадания: цель уже горит'),txt);
+   const txt=await sheet.innerText();assert(txt.includes(lang==='en'?'If before impact target already burning':'Если до попадания цель уже горит'),txt);
    assert(txt.includes(lang==='en'?'Rank 10':'Ранг 10'),txt);
    assert(await sheet.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'technique horizontal overflow at '+width+' '+lang);
   }

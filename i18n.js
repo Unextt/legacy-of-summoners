@@ -12,12 +12,12 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.1 · Классы и экипировка",
-    "V0.36.1 · Classes and Gear"
+    "V0.36.2 · Классы и экипировка",
+    "V0.36.2 · Classes and Gear"
   ],
   "app.candidate": [
-    "Обновление R1.4",
-    "R1.4 update"
+    "Обновление R1.4.1",
+    "R1.4.1 update"
   ],
   "app.era": [
     "Новая эра",
@@ -5104,348 +5104,348 @@
     "Errand: Irion"
   ],
   "skill.bolt.desc": [
-    "Магический урон",
-    "Magic damage"
+    "Магический удар.",
+    "Magic hit."
   ],
   "skill.drain.desc": [
-    "Урон и лечение",
-    "Damage and healing"
+    "Магический удар лечит героя.",
+    "A magic hit heals you."
   ],
   "skill.curse.desc": [
-    "Ослабляет атаки врага на 6 сек.",
-    "Weakens enemy attacks for 6 sec."
+    "Враг наносит меньше урона.",
+    "The enemy deals less damage."
   ],
   "skill.ward.desc": [
-    "Поглощает урон на 6 сек.",
-    "Absorbs damage for 6 sec."
+    "Щит поглощает урон.",
+    "A shield absorbs damage."
   ],
   "skill.stun.desc": [
-    "Прерывает тяжёлую атаку и оглушает",
-    "Interrupts a heavy attack and stuns"
+    "Оглушает и сбивает тяжёлую атаку.",
+    "Stuns and interrupts heavy attacks."
   ],
   "skill.arcane.desc": [
-    "Сильный магический удар",
-    "Powerful magic strike"
+    "Магический удар.",
+    "Magic hit."
   ],
   "skill.cleave.desc": [
-    "Физический удар",
-    "Physical strike"
+    "Физический удар.",
+    "Physical hit."
   ],
   "skill.bond.desc": [
-    "Усиливает атаки питомца на 8 сек.",
-    "Boosts pet attacks for 8 sec."
+    "Урон питомцев +40% на время связи.",
+    "Bond boosts pet damage by 40%."
   ],
   "skill.calamity.desc": [
-    "Мощный магический удар",
-    "Powerful magic strike"
+    "Магический удар. Часть сопротивления врага добавляется к урону.",
+    "Magic hit. Part of the enemy’s resistance adds to its damage."
   ],
   "skill.renewal.desc": [
-    "Восстанавливает HP",
-    "Restores HP"
+    "Восстанавливает здоровье и часть маны.",
+    "Restores health and some mana."
   ],
   "skill.bastion.desc": [
-    "Мощный защитный щит",
-    "Powerful protective shield"
+    "Щит на 8 с. Новый, более сильный щит получает +6% прочности.",
+    "8s shield. A new, stronger shield absorbs 6% more."
   ],
   "skill.frenzy.desc": [
-    "Физический удар с повышенным множителем",
-    "Physical strike with an increased multiplier"
+    "Физический удар.",
+    "Physical hit."
   ],
   "skill.huntcall.desc": [
-    "Удар питомца и усиление его атак",
-    "Pet strike and attack boost"
+    "Удар питомца, затем связь на 10 с. Боевой питомец также защищает от обычных ударов.",
+    "Pet strike, then 10s of bond. An offensive pet also guards against basic attacks."
   ],
   "skill.spiritward.desc": [
-    "Лечение и щит при призванном питомце",
-    "Healing and shield with a summoned pet"
+    "Лечит героя и даёт щит на 6 с.",
+    "Heals you and shields you for 6s."
   ],
   "skill.sig_pyro.desc": [
-    "Наносит магический урон и поджигает цель, не сбивая более сильное горение.",
-    "Deals magic damage and ignites the target without overwriting a stronger burn."
+    "Магический удар и 3 тика горения. Не сбивает более сильное горение.",
+    "Magic hit and 3 burn ticks. Keeps a stronger burn."
   ],
   "skill.sig_frostseer.desc": [
-    "Урон и оглушение",
-    "Damage and stun"
+    "Магический удар, оглушение и сбивание тяжёлой атаки. Обычный враг затем замедлен.",
+    "Magic hit, stun and heavy attack interrupt. Also slows regular enemies."
   ],
   "skill.sig_bloodsage.desc": [
-    "Урон и лечение",
-    "Damage and healing"
+    "Магический удар лечит героя. Дополнительное лечение зависит от фактического урона.",
+    "Magic hit heals you. Extra healing is based on damage actually dealt."
   ],
   "skill.sig_assassin.desc": [
-    "Физический удар",
-    "Physical strike"
+    "Физический удар. На 8% сильнее, если у цели меньше 35% здоровья.",
+    "Physical hit. 8% more raw damage if the target has less than 35% health."
   ],
   "skill.sig_templar.desc": [
-    "Защитный щит",
-    "Protective shield"
+    "Щит на 8 с. Новый, более сильный щит получает +5% прочности.",
+    "8s shield. A new, stronger shield absorbs 5% more."
   ],
   "skill.sig_ranger.desc": [
-    "Урон и кровотечение",
-    "Damage and bleeding"
+    "Физический удар и кровотечение. По уже кровоточащей цели удар на 5% сильнее.",
+    "Physical hit and bleed. Deals 5% more raw damage to a bleeding target."
   ],
   "skill.sig_dragonmaster.desc": [
-    "Мощная атака питомца",
-    "Powerful pet attack"
+    "Удар питомца, затем связь на 4 с. Боевой питомец также даёт щит.",
+    "Pet strike, then 4s of bond. An offensive pet also grants a shield."
   ],
   "skill.sig_wardenpet.desc": [
-    "Восстанавливает HP",
-    "Restores HP"
+    "Лечит героя. Если здоровье восстановилось, питомец поглощает часть обычных ударов.",
+    "Heals you. If health was restored, your pet absorbs part of incoming basic hits."
   ],
   "skill.sig_soulbinder.desc": [
-    "Усиливает питомца",
-    "Strengthens the pet"
+    "Усиливает питомца и возвращает ману. Боевой питомец усиливает следующий прямой удар и лечит им.",
+    "Buffs your pet and restores mana. An offensive pet’s next direct hit is stronger and heals you."
   ],
   "skill.astral.desc": [
-    "Наносит мощный магический урон.",
-    "Deals powerful magic damage."
+    "Магический удар.",
+    "Magic hit."
   ],
   "skill.onslaught.desc": [
-    "Наносит мощный физический урон.",
-    "Deals powerful physical damage."
+    "Физический удар.",
+    "Physical hit."
   ],
   "skill.pack.desc": [
-    "Приказывает призванному питомцу нанести мощный удар.",
-    "Commands the summoned pet to deliver a powerful strike."
+    "Удар питомца.",
+    "Pet strike."
   ],
   "skill.legend_chaos_1.desc": [
-    "магический удар, ослабление. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, weaken. Scalable effects are boosted by class charges."
+    "Магический удар. Враг наносит меньше урона.",
+    "Magic hit. The enemy deals less damage."
   ],
   "skill.legend_chaos_2.desc": [
-    "магический удар, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, restore mana. Scalable effects are boosted by class charges."
+    "Магический удар и возврат маны.",
+    "Magic hit and mana restored."
   ],
   "skill.legend_chaos_3.desc": [
-    "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, burn. Scalable effects are boosted by class charges."
+    "Магический удар и горение.",
+    "Magic hit and burn."
   ],
   "skill.legend_oracle_1.desc": [
-    "щит, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
-    "shield, restore mana. Scalable effects are boosted by class charges."
+    "Даёт щит и возвращает ману.",
+    "Shields you and restores mana."
   ],
   "skill.legend_oracle_2.desc": [
-    "магический удар, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, restore mana. Scalable effects are boosted by class charges."
+    "Магический удар и возврат маны.",
+    "Magic hit and mana restored."
   ],
   "skill.legend_oracle_3.desc": [
-    "исцеление, щит, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
-    "heal, shield, restore mana. Scalable effects are boosted by class charges."
+    "Лечит, даёт щит и возвращает ману.",
+    "Heals, shields and restores mana."
   ],
   "skill.legend_pyro_1.desc": [
-    "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, burn. Scalable effects are boosted by class charges."
+    "Магический удар. Поджигает цель.",
+    "Magic hit. Sets the target on fire."
   ],
   "skill.legend_pyro_2.desc": [
-    "Наносит магический удар и превращает 90% оставшегося горения в прямой урон до защиты цели.",
-    "Deals magic damage and converts 90% of the remaining burn into direct damage before mitigation."
+    "Магический удар. Снимает горение и сразу наносит 90% его оставшегося урона до защиты.",
+    "Magic hit. Consumes the burn for 90% of its remaining damage before mitigation."
   ],
   "skill.legend_pyro_3.desc": [
-    "магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, burn. Scalable effects are boosted by class charges."
+    "Магический удар и горение.",
+    "Magic hit and burn."
   ],
   "skill.legend_frostseer_1.desc": [
-    "магический удар, замедление. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, slow. Scalable effects are boosted by class charges."
+    "Магический удар и замедление атак врага.",
+    "Magic hit and slower enemy attacks."
   ],
   "skill.legend_frostseer_2.desc": [
-    "магический удар, прерывание тяжёлой атаки, замедление. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, interrupt heavy attack, slow. Scalable effects are boosted by class charges."
+    "Магический удар, оглушение и замедление. Сбивает тяжёлую атаку.",
+    "Magic hit, stun and slow. Interrupts heavy attacks."
   ],
   "skill.legend_frostseer_3.desc": [
-    "магический удар, дополнительный урон по замедленной цели, замедление. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, bonus damage to slowed targets, slow. Scalable effects are boosted by class charges."
+    "Магический удар. Наносит дополнительный урон уже замедленной цели, затем замедляет врага.",
+    "Magic hit. Deals extra damage to an already slowed target, then slows it."
   ],
   "skill.legend_bloodsage_1.desc": [
-    "магический удар, вампиризм. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, life steal. Scalable effects are boosted by class charges."
+    "Магический удар. Лечит на долю нанесённого урона.",
+    "Magic hit. Heals for part of the damage dealt."
   ],
   "skill.legend_bloodsage_2.desc": [
-    "расход части HP, магический удар, горение. Эффект усиливается текущими классовыми зарядами.",
-    "spend part of HP, magic strike, burn. Scalable effects are boosted by class charges."
+    "Тратит здоровье, не убивая героя. Магический удар поджигает цель.",
+    "Spends health without killing you. The magic hit burns the target."
   ],
   "skill.legend_bloodsage_3.desc": [
-    "магический удар, вампиризм, исцеление. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, life steal, heal. Scalable effects are boosted by class charges."
+    "Магический удар. Лечит на долю урона и дополнительно восстанавливает здоровье.",
+    "Magic hit. Heals for part of the damage, then restores extra health."
   ],
   "skill.legend_guardian_1.desc": [
-    "физический удар, щит. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, shield. Scalable effects are boosted by class charges."
+    "Физический удар и щит.",
+    "Physical hit and shield."
   ],
   "skill.legend_guardian_2.desc": [
-    "щит, ослабление. Эффект усиливается текущими классовыми зарядами.",
-    "shield, weaken. Scalable effects are boosted by class charges."
+    "Даёт щит и снижает урон врага.",
+    "Shields you and lowers enemy damage."
   ],
   "skill.legend_guardian_3.desc": [
-    "щит, физический удар, исцеление. Эффект усиливается текущими классовыми зарядами.",
-    "shield, physical strike, heal. Scalable effects are boosted by class charges."
+    "Даёт щит, наносит физический урон и лечит героя.",
+    "Shields you, deals physical damage and heals you."
   ],
   "skill.legend_ravager_1.desc": [
-    "физический удар, ускорение автоатаки героя. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, accelerate hero's next basic attack. Scalable effects are boosted by class charges."
+    "Физический удар и ускорение следующей автоатаки.",
+    "Physical hit and a faster next basic attack."
   ],
   "skill.legend_ravager_2.desc": [
-    "расход части HP, физический удар, вампиризм. Эффект усиливается текущими классовыми зарядами.",
-    "spend part of HP, physical strike, life steal. Scalable effects are boosted by class charges."
+    "Тратит здоровье, не убивая героя. Часть урона от удара возвращает здоровье.",
+    "Spends health without killing you. Heals for part of the hit’s damage."
   ],
   "skill.legend_ravager_3.desc": [
-    "физический удар, дополнительный урон по цели ниже 40% HP. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, bonus damage against targets below 40% HP. Scalable effects are boosted by class charges."
+    "Физический удар. При здоровье цели не выше 40% наносит второй удар.",
+    "Physical hit. Hits again if the target has 40% health or less."
   ],
   "skill.legend_assassin_1.desc": [
-    "физический удар, ускорение автоатаки героя. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, accelerate hero's next basic attack. Scalable effects are boosted by class charges."
+    "Физический удар и ускорение следующей автоатаки.",
+    "Physical hit and a faster next basic attack."
   ],
   "skill.legend_assassin_2.desc": [
-    "физический удар, кровотечение. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, bleeding. Scalable effects are boosted by class charges."
+    "Физический удар и кровотечение.",
+    "Physical hit and bleed."
   ],
   "skill.legend_assassin_3.desc": [
-    "физический удар, дополнительный урон по цели ниже 40% HP. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, bonus damage against targets below 40% HP. Scalable effects are boosted by class charges."
+    "Физический удар. При здоровье цели не выше 40% наносит второй удар.",
+    "Physical hit. Hits again if the target has 40% health or less."
   ],
   "skill.legend_templar_1.desc": [
-    "щит, исцеление. Эффект усиливается текущими классовыми зарядами.",
-    "shield, heal. Scalable effects are boosted by class charges."
+    "Даёт щит и лечит героя.",
+    "Shields and heals you."
   ],
   "skill.legend_templar_2.desc": [
-    "физический удар, дополнительный урон при наличии щита. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, bonus damage while shielded. Scalable effects are boosted by class charges."
+    "Физический удар. Второй удар, если у героя есть щит.",
+    "Physical hit. Hits again if you have a shield."
   ],
   "skill.legend_templar_3.desc": [
-    "физический удар, щит, ослабление. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, shield, weaken. Scalable effects are boosted by class charges."
+    "Физический удар, щит и снижение урона врага.",
+    "Physical hit, shield and lower enemy damage."
   ],
   "skill.legend_ranger_1.desc": [
-    "физический удар. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike. Scalable effects are boosted by class charges."
+    "Физический удар.",
+    "Physical hit."
   ],
   "skill.legend_ranger_2.desc": [
-    "физический удар, кровотечение, замедление. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, bleeding, slow. Scalable effects are boosted by class charges."
+    "Физический удар, кровотечение и замедление атак врага.",
+    "Physical hit, bleed and slower enemy attacks."
   ],
   "skill.legend_ranger_3.desc": [
-    "физический удар, кровотечение. Эффект усиливается текущими классовыми зарядами.",
-    "physical strike, bleeding. Scalable effects are boosted by class charges."
+    "Физический удар и кровотечение.",
+    "Physical hit and bleed."
   ],
   "skill.legend_beast_1.desc": [
-    "усиление связи, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
-    "bond boost, accelerate pet's next attack. Scalable effects are boosted by class charges."
+    "Усиливает питомцев и приближает автоатаку основного.",
+    "Buffs your pets and speeds up the primary pet’s next basic attack."
   ],
   "skill.legend_beast_2.desc": [
-    "удар питомца, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
-    "pet strike, accelerate pet's next attack. Scalable effects are boosted by class charges."
+    "Удар питомца и ускорение его следующей автоатаки.",
+    "Pet strike and a faster next basic attack."
   ],
   "skill.legend_beast_3.desc": [
-    "удар питомца, усиление связи, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
-    "pet strike, bond boost, accelerate pet's next attack. Scalable effects are boosted by class charges."
+    "Удар питомца, усиление и ускорение его следующей автоатаки.",
+    "Pet strike, a pet buff and a faster next basic attack."
   ],
   "skill.legend_spirit_1.desc": [
-    "исцеление, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
-    "heal, restore mana. Scalable effects are boosted by class charges."
+    "Лечит героя и возвращает ману.",
+    "Heals you and restores mana."
   ],
   "skill.legend_spirit_2.desc": [
-    "щит, ослабление. Эффект усиливается текущими классовыми зарядами.",
-    "shield, weaken. Scalable effects are boosted by class charges."
+    "Даёт щит и снижает урон врага.",
+    "Shields you and lowers enemy damage."
   ],
   "skill.legend_spirit_3.desc": [
-    "исцеление, щит, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
-    "heal, shield, accelerate pet's next attack. Scalable effects are boosted by class charges."
+    "Лечит, даёт щит и приближает автоатаку основного питомца.",
+    "Heals, shields and speeds up the primary pet’s next basic attack."
   ],
   "skill.legend_dragonmaster_1.desc": [
-    "удар питомца, горение. Эффект усиливается текущими классовыми зарядами.",
-    "pet strike, burn. Scalable effects are boosted by class charges."
+    "Удар питомца поджигает цель.",
+    "A pet strike sets the target on fire."
   ],
   "skill.legend_dragonmaster_2.desc": [
-    "удар питомца, горение. Эффект усиливается текущими классовыми зарядами.",
-    "pet strike, burn. Scalable effects are boosted by class charges."
+    "Удар питомца поджигает цель.",
+    "A pet strike sets the target on fire."
   ],
   "skill.legend_dragonmaster_3.desc": [
-    "удар питомца, усиление связи, щит. Эффект усиливается текущими классовыми зарядами.",
-    "pet strike, bond boost, shield. Scalable effects are boosted by class charges."
+    "Удар питомца, усиление питомцев и щит героя.",
+    "Pet strike, a pet buff and a shield for you."
   ],
   "skill.legend_wardenpet_1.desc": [
-    "удар питомца, защита стаи. Эффект усиливается текущими классовыми зарядами.",
-    "pet strike, pack guard. Scalable effects are boosted by class charges."
+    "Удар питомца. Защита стаи поглощает часть обычных ударов по герою.",
+    "Pet strike. Pack guard absorbs part of basic hits against you."
   ],
   "skill.legend_wardenpet_2.desc": [
-    "защита стаи, щит. Эффект усиливается текущими классовыми зарядами.",
-    "pack guard, shield. Scalable effects are boosted by class charges."
+    "Щит и защита стаи от обычных ударов.",
+    "Shield and pack guard against basic attacks."
   ],
   "skill.legend_wardenpet_3.desc": [
-    "исцеление, защита стаи, удар питомца. Эффект усиливается текущими классовыми зарядами.",
-    "heal, pack guard, pet strike. Scalable effects are boosted by class charges."
+    "Лечит героя, даёт защиту от обычных ударов и приказывает питомцу атаковать.",
+    "Heals you, guards against basic attacks and orders your pet to strike."
   ],
   "skill.legend_soulbinder_1.desc": [
-    "усиление связи, восстановление маны, ускорение атаки питомца. Эффект усиливается текущими классовыми зарядами.",
-    "bond boost, restore mana, accelerate pet's next attack. Scalable effects are boosted by class charges."
+    "Усиливает питомцев, возвращает ману и приближает автоатаку основного питомца.",
+    "Buffs your pets, restores mana and speeds up your primary pet’s next basic attack."
   ],
   "skill.legend_soulbinder_2.desc": [
-    "щит, защита стаи, исцеление. Эффект усиливается текущими классовыми зарядами.",
-    "shield, pack guard, heal. Scalable effects are boosted by class charges."
+    "Щит, защита от обычных ударов и лечение.",
+    "Shield, guard against basic attacks and healing."
   ],
   "skill.legend_soulbinder_3.desc": [
-    "магический удар, удары призванных питомцев, восстановление маны. Эффект усиливается текущими классовыми зарядами.",
-    "magic strike, summoned pet strikes, restore mana. Scalable effects are boosted by class charges."
+    "Магический удар, затем удары призванных питомцев. Второй бьёт на 60% своей силы для этого навыка.",
+    "Magic hit, then your pets strike. Your second pet uses 60% of its power for this skill."
   ],
   "racial.shadow.bolt.desc": [
-    "Магический урон",
-    "Magic damage"
+    "Магический удар.",
+    "Magic hit."
   ],
   "racial.shadow.drain.desc": [
-    "Наносит магический урон и восстанавливает 65% от нанесённого урона до усилений и лимитов.",
-    "Deals magic damage and restores 65% of damage dealt before healing bonuses and caps."
+    "Магический удар лечит на 65% от нанесённого цели урона.",
+    "A magic hit heals you for 65% of damage dealt."
   ],
   "racial.shadow.curse.desc": [
-    "Снижает урон врага и усиливает следующий прямой удар",
-    "Reduces enemy damage and boosts the next direct strike"
+    "Враг наносит на 28% меньше урона. Следующий прямой удар героя на 5% сильнее до защиты.",
+    "Enemy deals 28% less damage. Your next direct hit gains 5% raw damage."
   ],
   "racial.shadow.ward.desc": [
-    "Поглощает урон",
-    "Absorbs damage"
+    "Щит на 6 с, если он сильнее текущего.",
+    "6s shield if stronger than your current shield."
   ],
   "racial.shadow.stun.desc": [
-    "Оглушает и прерывает тяжёлую атаку",
-    "Stuns and interrupts heavy attacks"
+    "Оглушает и сбивает тяжёлую атаку.",
+    "Stuns and interrupts heavy attacks."
   ],
   "racial.dawn.bolt.desc": [
-    "Урон и ослабление следующей обычной атаки",
-    "Damage and weakens the next basic attack"
+    "Магический удар. Ослабляет следующую обычную атаку врага на 8% на 3 с.",
+    "Magic hit. Weakens the enemy’s next basic attack by 8% for 3s."
   ],
   "racial.dawn.drain.desc": [
-    "Магический удар и лечение героя",
-    "Magic strike and hero healing"
+    "Магический удар и лечение героя.",
+    "Magic hit and healing for you."
   ],
   "racial.dawn.curse.desc": [
-    "Снижает урон врага",
-    "Reduces enemy damage"
+    "Враг наносит на 26% меньше урона.",
+    "Enemy deals 26% less damage."
   ],
   "racial.dawn.ward.desc": [
-    "Усиленный щит",
-    "Enhanced shield"
+    "Щит на 6 с, если он сильнее текущего.",
+    "6s shield if stronger than your current shield."
   ],
   "racial.dawn.stun.desc": [
-    "Оглушает и ослабляет следующую обычную атаку",
-    "Stuns and weakens the next basic attack"
+    "Сбивает тяжёлую атаку, оглушает и ослабляет следующий обычный удар на 10%.",
+    "Interrupts heavy attacks, stuns and weakens the next basic hit by 10%."
   ],
   "racial.wild.bolt.desc": [
-    "Физический урон",
-    "Physical damage"
+    "Физический удар.",
+    "Physical hit."
   ],
   "racial.wild.drain.desc": [
-    "Физический удар, мгновенное и постепенное лечение",
-    "Physical strike, instant and gradual healing"
+    "Физический удар. Лечит героя сразу и ещё 3 раза, раз в секунду.",
+    "Physical hit. Heals you now and three more times, once per second."
   ],
   "racial.wild.curse.desc": [
-    "Яд и снижение урона врага, пока действует яд",
-    "Poison and reduced enemy damage while poisoned"
+    "Яд наносит урон раз в секунду. Пока цель отравлена, её урон на 28% ниже без другого ослабления.",
+    "Poison hits once per second; a poisoned enemy without another weaken effect deals 28% less damage."
   ],
   "racial.wild.ward.desc": [
-    "Щит и ускорение атак",
-    "Shield and accelerated attacks"
+    "Щит на 6 с и ускорение обычных атак на 5 с.",
+    "6s shield and 5s of faster basic attacks."
   ],
   "racial.wild.stun.desc": [
-    "Прерывание и замедление обычного врага",
-    "Interrupts and slows a regular enemy"
+    "Оглушает и сбивает тяжёлую атаку. После оглушения замедляет обычного врага на 3 с.",
+    "Stuns and interrupts heavy attacks. Regular enemies stay slowed for 3s after the stun."
   ],
   "path.mage.desc": [
     "Магическая атака и мана",
@@ -5524,135 +5524,135 @@
     "Instability"
   ],
   "identity.chaos.desc": [
-    "Три магических попадания усиливают следующий магический удар на 12%.",
-    "Three magic hits boost the next magic strike by 12%."
+    "После 3 магических попаданий героя: +12% урона следующему магическому удару.",
+    "After 3 hero magic hits: +12% damage to your next magic hit."
   ],
   "identity.oracle.name": [
     "Предвидение",
     "Foresight"
   ],
   "identity.oracle.desc": [
-    "Три применения навыков возвращают 3% максимальной маны.",
-    "Three skill uses restore 3% of maximum mana."
+    "Каждые 3 навыка возвращают 3% макс. маны.",
+    "Every 3 skill uses restore 3% max mana."
   ],
   "identity.pyro.name": [
     "Жар",
     "Heat"
   ],
   "identity.pyro.desc": [
-    "Четыре магических попадания воспламеняют цель на три тика горения.",
-    "Four magic hits ignite the target for three burn ticks."
+    "3 тика горения после 4 магических попаданий героя. Более сильное горение остаётся.",
+    "3 burn ticks after 4 hero magic hits. A stronger burn stays active."
   ],
   "identity.frostseer.name": [
     "Иней",
     "Frost"
   ],
   "identity.frostseer.desc": [
-    "Три магических попадания замедляют врага на 3 с, босса — на 1 с.",
-    "Three magic hits slow the enemy for 3 sec., or a boss for 1 sec."
+    "После 3 магических попаданий героя: замедление на 3 с (босс: 1 с).",
+    "After 3 hero magic hits: slow for 3s (boss: 1s)."
   ],
   "identity.bloodsage.name": [
     "Кровавый долг",
     "Blood Debt"
   ],
   "identity.bloodsage.desc": [
-    "Четыре попадания при HP ниже 75% восстанавливают до 3% максимального HP.",
-    "Four hits while below 75% HP restore up to 3% of maximum HP."
+    "После 4 попаданий героя при HP <75%: восстановить 3% макс. HP.",
+    "After 4 hero hits while below 75% HP: heal for 3% max HP."
   ],
   "identity.guardian.name": [
     "Контратака",
     "Counterattack"
   ],
   "identity.guardian.desc": [
-    "Три заблокированных обычных удара усиливают следующую физическую атаку на 15%.",
-    "Three blocked basic hits boost the next physical attack by 15%."
+    "После 3 обычных ударов, поглощённых защитой: +15% урона следующему физ. удару.",
+    "After absorbing 3 basic hits: +15% damage to your next physical hit."
   ],
   "identity.ravager.name": [
     "Ярость",
     "Rage"
   ],
   "identity.ravager.desc": [
-    "Три обычных удара, нанёсших герою урон, усиливают следующую физическую атаку на 12%.",
-    "Three basic hits that damage the hero boost the next physical attack by 12%."
+    "После 3 обычных ударов врага, нанёсших урон: +12% урона следующему физ. удару.",
+    "After 3 damaging enemy basic hits: +12% damage to your next physical hit."
   ],
   "identity.assassin.name": [
     "Метка смерти",
     "Death Mark"
   ],
   "identity.assassin.desc": [
-    "Два физических крита создают метку. Следующий физический удар по цели с HP не выше 40% усилен на 18%.",
-    "Two physical critical hits create a mark. The next physical hit against a target at or below 40% HP is boosted by 18%."
+    "2 физических крита дают метку: +18% урона следующему физ. удару по цели с HP ≤40%.",
+    "2 physical crits mark the target: +18% damage to the next physical hit at ≤40% target HP."
   ],
   "identity.templar.name": [
     "Свет воздаяния",
     "Retributive Light"
   ],
   "identity.templar.desc": [
-    "Три обычных удара, поглощённых щитом, восстанавливают щит до 5% максимального HP на 4 с.",
-    "Three basic hits absorbed by a shield restore a shield up to 5% of maximum HP for 4 sec."
+    "После 3 обычных ударов, поглощённых защитой: щит на 5% макс. HP (4 с, если сильнее).",
+    "After absorbing 3 basic hits: shield for 5% max HP (4s, if stronger)."
   ],
   "identity.ranger.name": [
     "След добычи",
     "Trail of Prey"
   ],
   "identity.ranger.desc": [
-    "Четыре физических попадания вызывают кровотечение на 5 с, не сокращая уже действующее.",
-    "Four physical hits cause bleeding for 5 sec. without shortening existing bleeding."
+    "После 4 физических попаданий героя: кровотечение на 5 с. Текущее не сокращается.",
+    "After 4 hero physical hits: bleed for 5s without shortening an existing bleed."
   ],
   "identity.beast.name": [
     "Инстинкт стаи",
     "Pack Instinct"
   ],
   "identity.beast.desc": [
-    "Четыре попадания питомцев ускоряют ближайшую автоатаку основного питомца.",
-    "Four pet hits accelerate the primary pet's next basic attack."
+    "После 4 попаданий питомцев: автоатака основного питомца не позже чем через 0,25 с.",
+    "After 4 pet hits: the primary pet’s next basic attack is due within 0.25s."
   ],
   "identity.spirit.name": [
     "Свет духа",
     "Spirit Light"
   ],
   "identity.spirit.desc": [
-    "Три попадания питомцев исцеляют героя на 2% максимального HP и дают щит на 3% HP.",
-    "Three pet hits heal the hero for 2% of maximum HP and grant a shield equal to 3% of HP."
+    "После 3 попаданий питомцев: лечение на 2% и щит на 3% макс. HP (4 с, если сильнее).",
+    "After 3 pet hits: heal for 2% and shield for 3% max HP (4s, if stronger)."
   ],
   "identity.dragonmaster.name": [
     "Драконье пламя",
     "Dragon Flame"
   ],
   "identity.dragonmaster.desc": [
-    "Три попадания питомцев под действием связи усиливают следующий удар питомца на 15%.",
-    "Three pet hits while bonded boost the next pet strike by 15%."
+    "После 3 попаданий питомцев под связью: +15% урона следующему удару питомца.",
+    "After 3 pet hits under Bond: +15% damage to the next pet hit."
   ],
   "identity.wardenpet.name": [
     "Сплочённость",
     "Unity"
   ],
   "identity.wardenpet.desc": [
-    "Три обычных удара по хозяину с активным питомцем создают дополнительную защиту стаи на 5% максимального HP.",
-    "Three basic hits on the hero with an active pet grant extra pack guard equal to 5% of maximum HP."
+    "С питомцем после 3 обычных ударов врага с уроном или поглощением: защита стаи на 5% макс. HP (4 с).",
+    "With a pet, after 3 damaging or absorbed enemy basic hits: pack guard for 5% max HP (4s)."
   ],
   "identity.soulbinder.name": [
     "Резонанс душ",
     "Soul Resonance"
   ],
   "identity.soulbinder.desc": [
-    "Чередование попаданий героя и питомцев накапливает резонанс. Четыре заряда возвращают 2% маны с одним или 4% с двумя призванными питомцами.",
-    "Alternating hero and pet hits builds resonance. Four charges restore 2% mana with one pet or 4% with two summoned pets."
+    "4 смены между попаданиями героя и питомцев возвращают 2% макс. маны (4% с двумя питомцами).",
+    "4 switches between hero and pet hits restore 2% max mana (4% with two pets)."
   ],
   "skill.effect.magicDamage": [
     "Магический урон до защиты и крита",
-    "Magic damage before mitigation and crit"
+    "Raw magic damage"
   ],
   "skill.effect.physicalDamage": [
     "Физический урон до защиты и крита",
-    "Physical damage before mitigation and crit"
+    "Raw physical damage"
   ],
   "skill.effect.actualLeech": [
-    "Лечение от фактического урона",
-    "Healing from actual damage"
+    "Лечение от нанесённого урона",
+    "Heal from damage dealt"
   ],
   "skill.effect.baseHealCap": [
-    "Предел базового лечения",
+    "Базовое лечение: предел",
     "Base healing cap"
   ],
   "skill.effect.selfHeal": [
@@ -5660,7 +5660,7 @@
     "Self-healing boost"
   ],
   "skill.effect.enemyWeak": [
-    "Снижение урона врага",
+    "Урон врага: снижение",
     "Enemy damage reduction"
   ],
   "skill.effect.duration": [
@@ -5668,16 +5668,16 @@
     "Duration"
   ],
   "skill.effect.nextDirect": [
-    "Следующий прямой удар героя: бонус",
-    "Next direct hero strike: bonus"
+    "Следующий прямой удар: бонус",
+    "Next direct hit bonus"
   ],
   "skill.effect.shieldUpTo": [
     "Щит до",
     "Shield up to"
   ],
   "skill.effect.strongerShieldDuration": [
-    "Длительность нового, более сильного щита",
-    "New stronger shield duration"
+    "Новый щит: длительность",
+    "New shield duration"
   ],
   "skill.effect.regularStun": [
     "Оглушение обычной цели",
@@ -5692,16 +5692,16 @@
     "Interrupts heavy attack"
   ],
   "skill.effect.resistPassive": [
-    "Добавка от сопротивления цели (пассив)",
-    "Bonus from target resistance (passive)"
+    "Пассив: доля сопротивления врага к урону",
+    "Passive: enemy resistance added as damage"
   ],
   "skill.effect.petAttackBoost": [
     "Усиление атак питомца",
     "Pet attack boost"
   ],
   "skill.effect.resistDamage": [
-    "Дополнительный урон до защиты: доля сопротивления цели",
-    "Pre-mitigation bonus damage: share of target resistance"
+    "Доля сопротивления врага к урону",
+    "Enemy resistance added as damage"
   ],
   "skill.effect.healUpTo": [
     "Лечение до",
@@ -5716,8 +5716,8 @@
     "Stun"
   ],
   "skill.effect.calculatedLeech": [
-    "Лечение от рассчитанного урона (до ограничения HP цели)",
-    "Healing from calculated damage (before target HP cap)"
+    "Лечение от урона до ограничения здоровьем цели",
+    "Heal from damage before target health cap"
   ],
   "skill.effect.bleed": [
     "Кровотечение",
@@ -5728,32 +5728,32 @@
     "Bleed damage per tick"
   ],
   "skill.effect.fullCharge": [
-    "При полном классовом ресурсе: усиление масштабируемых эффектов",
-    "Full class resource: scalable effect boost"
+    "Усиление при максимуме зарядов",
+    "Bonus at full class charges"
   ],
   "skill.effect.manaRestore": [
-    "Возврат MP",
-    "MP restored"
+    "Восстановление маны",
+    "Mana restored"
   ],
   "skill.effect.burnTick": [
-    "Горение за тик",
-    "Burn damage per tick"
+    "Горение за 1 с",
+    "Burn damage per second"
   ],
   "skill.effect.igniteMax": [
-    "Доля оставшегося горения до защиты цели",
-    "Share of remaining burn before mitigation"
+    "Остаток горения в прямой урон",
+    "Remaining burn converted to direct damage"
   ],
   "skill.effect.regularSlow": [
-    "Замедление обычной цели",
-    "Slow (regular target)"
+    "Частота обычных атак: снижение",
+    "Basic attack frequency reduced"
   ],
   "skill.effect.slowedDamage": [
-    "Доп. урон по замедленной цели",
-    "Bonus damage to slowed target"
+    "Урон по уже замедленной цели",
+    "Extra damage if already slowed"
   ],
   "skill.effect.lastHitHeal": [
-    "Лечение от последнего попадания",
-    "Healing from last hit"
+    "Лечение от урона последнего удара",
+    "Healing from last hit’s damage"
   ],
   "skill.effect.healCap": [
     "Предел лечения",
@@ -5764,16 +5764,16 @@
     "HP cost"
   ],
   "skill.effect.nextHeroAttack": [
-    "Ускоряет ближайшую автоатаку героя",
-    "Accelerates next hero basic attack"
+    "Автоатака героя не позже чем через",
+    "Next hero basic attack within"
   ],
   "skill.effect.execute": [
-    "Доп. урон при HP цели ≤ 40%",
-    "Bonus damage at target HP ≤ 40%"
+    "Второй удар при HP цели ≤40%",
+    "Second hit at target HP ≤40%"
   ],
   "skill.effect.shieldDamage": [
-    "Доп. урон при щите",
-    "Bonus damage while shielded"
+    "Второй удар, если есть щит",
+    "Second hit with a shield"
   ],
   "skill.effect.petDamage": [
     "Урон питомца",
@@ -5788,12 +5788,12 @@
     "Time until next pet attack (max)"
   ],
   "skill.effect.packGuard": [
-    "Защита стаи",
-    "Pack guard"
+    "Запас защиты стаи",
+    "Pack guard pool"
   ],
   "skill.effect.guardDuration": [
-    "Длительность защиты",
-    "Guard duration"
+    "Защита стаи: длительность",
+    "Pack guard duration"
   ],
   "skill.effect.manaRefundCap": [
     "Возврат MP (не выше 50% расхода)",
@@ -5868,52 +5868,52 @@
     "Shield"
   ],
   "skill.effect.healGuard": [
-    "Запас защиты после фактического лечения",
-    "Guard reserve after actual healing"
+    "Запас защиты, если вылечился",
+    "Guard pool after effective healing"
   ],
   "skill.effect.basicAbsorb": [
-    "Поглощение обычного удара до",
-    "Basic hit absorption up to"
+    "Обычный удар: поглощение до",
+    "Basic hit absorbed up to"
   ],
   "skill.effect.nextPetDirect": [
-    "Бонус следующего прямого удара питомца",
-    "Next direct pet strike bonus"
+    "Следующий прямой удар питомца: бонус",
+    "Next direct pet hit bonus"
   ],
   "skill.effect.thisHitHeal": [
-    "Лечение от фактического урона этого удара",
-    "Healing from this hit's actual damage"
+    "Лечение от урона этого удара",
+    "Heal from this hit’s damage"
   ],
   "skill.effect.echoWindow": [
-    "Окно эха",
-    "Echo window"
+    "Время на усиленный удар",
+    "Time to land the boosted hit"
   ],
   "skill.effect.nextEnemyBasic": [
-    "Следующая обычная атака врага: снижение",
-    "Next enemy basic attack: reduction"
+    "Обычная атака врага: снижение",
+    "Enemy’s next basic hit reduced"
   ],
   "skill.effect.lightMark": [
     "Метка света",
     "Light mark"
   ],
   "skill.effect.healTick": [
-    "Дополнительное лечение за тик",
-    "Extra healing per tick"
+    "Доп. лечение за 1 с",
+    "Extra healing per second"
   ],
   "skill.effect.secondTicks": [
-    "Число тиков (раз в секунду)",
-    "Ticks (one per second)"
+    "Срабатываний (раз в секунду)",
+    "Number of ticks (once per second)"
   ],
   "skill.effect.poisonTick": [
-    "Урон яда за тик",
-    "Poison damage per tick"
+    "Яд за 1 с",
+    "Poison damage per second"
   ],
   "skill.effect.poisonWeak": [
-    "Снижение урона врага во время яда без другого ослабления",
-    "Enemy damage reduction while poisoned without other weaken"
+    "Урон отравленного врага: снижение без ослабления",
+    "Poisoned enemy’s damage reduced if not weakened"
   ],
   "skill.effect.attackSpeedBonus": [
-    "Прибавка к бонусу скорости атаки (до общего лимита)",
-    "Attack speed bonus increase (up to shared cap)"
+    "Бонус скорости атаки",
+    "Attack speed bonus"
   ],
   "skill.effect.haste": [
     "Ускорение",
@@ -5932,8 +5932,32 @@
     "Healing from damage dealt"
   ],
   "skill.effect.finisherBonus": [
-    "Доп. бонус по цели ≤ 40% HP",
-    "Extra bonus at target HP ≤ 40%"
+    "Бонус удара при HP цели ≤40%",
+    "Hit bonus at target HP ≤40%"
+  ],
+  "skill.ui.slowDuration": [
+    "Замедление: обычный враг / босс",
+    "Slow: regular enemy / boss"
+  ],
+  "skill.ui.stunDuration": [
+    "Оглушение: обычный враг / босс",
+    "Stun: regular enemy / boss"
+  ],
+  "skill.ui.noChange": [
+    "Не меняется",
+    "Unchanged"
+  ],
+  "skill.ui.linkTrigger": [
+    "Сначала примени навык другой группы. В течение 6 с заверши связку умением с картой.",
+    "Use a skill from a different group first. Within 6s, finish the link with the carded skill."
+  ],
+  "skill.ui.linkCooldown": [
+    "У всех связок общий откат: 10 с.",
+    "All links share a 10s cooldown."
+  ],
+  "skill.ui.cardSame": [
+    "Прочие эффекты не меняются.",
+    "Other effects are unchanged."
   ],
   "skill.ui.rank": [
     "Ранг {rank}/{max}",
@@ -5952,20 +5976,20 @@
     "Instant"
   ],
   "skill.ui.req": [
-    "Требования: ур. {lv}",
-    "Requirements: Lv. {lv}"
+    "С ур. {lv}",
+    "From Lv. {lv}"
   ],
   "skill.ui.jobReq": [
-    " · уровень профессии {lv}",
-    " · Job level {lv}"
+    " · JLv {lv}",
+    " · JLv {lv}"
   ],
   "skill.ui.petReq": [
     " · призванный питомец",
     " · summoned pet"
   ],
   "skill.ui.calc": [
-    "Расчёт без временных усилений; лечение — до недостающего HP.",
-    "Calculated without temporary buffs; healing capped by missing HP."
+    "Без временных усилений. Лечение не выше недостающего HP.",
+    "Without temporary boosts. Healing cannot exceed missing HP."
   ],
   "skill.ui.preview": [
     "Первый ранг (предпросмотр)",
@@ -6016,12 +6040,12 @@
     "· not equipped"
   ],
   "skill.ui.cardBonus": [
-    "Карта +1: −1 MP до талантов, +0,25 эффективного ранга.",
-    "Card +1: −1 MP before talents, +0.25 effective rank."
+    "Каждый +1 карты: −1 MP до талантов и +¼ ранга к силе навыка. Приёмы открываются только за JP.",
+    "Per +1 card: −1 MP before talents and +¼ rank of skill power. Only JP unlocks techniques."
   ],
   "skill.ui.compare": [
-    "Без карты / с +{rank}",
-    "Without card / with +{rank}"
+    "Эффект карты +{rank}",
+    "Card +{rank} effects"
   ],
   "skill.ui.without": [
     "Без",
@@ -6048,8 +6072,8 @@
     "Combine · {chance}%"
   ],
   "skill.ui.combineRule": [
-    "Объединение: 2 свободные карты + 1 куб навыков. При неудаче обе карты расходуются.",
-    "Combine: 2 spare cards + 1 skill cube. On failure, both cards are consumed."
+    "Нужны 2 свободные карты и 1 куб навыков. При неудаче всё расходуется.",
+    "Uses 2 spare cards and 1 skill cube. On failure, both cards and the cube are lost."
   ],
   "skill.ui.seconds": [
     " с",
@@ -11652,8 +11676,8 @@
     "Stats"
   ],
   "guide.hero.desc": [
-    "Атака — урон до защиты и критического удара. Защита снижает физический урон, сопротивление — магический. HP — здоровье, MP — мана. Базовый шанс критического удара до 35%, камни добавляют до 3 п. п.; другие бонусы учитываются отдельно. Базовый множитель 1,65. Точность уменьшает штраф обычных атак против более сильных и элитных врагов. Уклонение не действует на тяжёлые атаки босса. Скорость атаки сокращает интервал ударов (до +175%, временно +300%); скорость колдовства — подготовку навыка (до +75%, временно +100%). Откат считается отдельно. Шаг боя 0,25 с. Навыки и питомцы не используют проверку попадания обычной атаки. В разломах действуют дополнительные модификаторы. «Критический шанс» повышает шанс, «Удача» — множитель критического удара.",
-    "Attack is damage before defense and critical hits. Defense reduces physical damage; resistance reduces magical damage. HP is health; MP is mana. Base critical chance is capped at 35%; stones add up to 3 percentage points, with other bonuses calculated separately. Base multiplier is 1.65. Accuracy reduces the basic attack penalty against stronger and elite enemies. Evasion does not apply to heavy boss attacks. Attack speed reduces attack intervals (up to +175%, temporarily +300%); cast speed reduces skill preparation (up to +75%, temporarily +100%). Cooldowns are separate. Combat ticks every 0.25 seconds. Skills and pets do not use the basic attack hit check. Additional modifiers apply in rifts. Critical chance raises the chance; Luck raises the critical damage multiplier."
+    "Защита снижает физический урон, сопротивление — магический. HP — здоровье, MP — мана. Базовый шанс крита до 35%, общий до 75%. Камни и вещи прибавляют шанс: например, камень с +3% даёт 35% → 38%. Базовый критический урон ×1,65, общий до ×2,8. Точность помогает обычным атакам попадать по сильным врагам. От тяжёлых атак босса не уклониться. Скорость атаки сокращает интервал ударов, скорость колдовства — подготовку. Откат считается отдельно. Навыки и питомцы не используют проверку попадания обычной атаки. В разломах есть свои модификаторы.",
+    "Defense reduces physical damage; resistance reduces magic damage. HP is health; MP is mana. Base crit chance caps at 35%; total crit chance caps at 75%. Stones and gear add directly to that chance: a stone with +3% takes 35% to 38%. Critical damage starts at ×1.65 and caps at ×2.8. Accuracy helps basic attacks hit stronger enemies. Heavy boss attacks cannot be dodged. Attack speed shortens time between basic attacks; cast speed shortens preparation. Cooldowns are separate. Skills and pets do not use the basic attack hit check. Rifts have their own modifiers."
   ],
   "guide.belt.name": [
     "Пояс и единство",
@@ -11716,24 +11740,24 @@
     "Soul stones"
   ],
   "guide.stones.desc": [
-    "10 типов, 6 качеств. Синтез: 3 одинаковых камня предыдущего качества и золото. Обмен: 2 камня на 1 другого типа того же качества за 40–240 золота. Требования по качеству: R1/2/3/4/5/7, ур. 1/20/30/80/100/150. Оружие и броня: 2 гнезда; остальные вещи: 1. Извлечение за 15 золота уничтожает камень. Особые свойства ограничены общими пределами. Камни дают до 3 п. п. шанса критического удара сверх базового. Повреждённая вещь не даёт бонусов.",
-    "10 types, 6 qualities. Synthesize using 3 identical stones of the previous quality and gold. Exchange 2 stones for 1 of another type at the same quality for 40–240 gold. Quality requirements: R1/2/3/4/5/7, levels 1/20/30/80/100/150. Weapons and armor have 2 sockets; other gear has 1. Extraction costs 15 gold and destroys the stone. Special effects are subject to global caps. Stones grant up to 3 percentage points of critical chance above the base. Broken gear grants no bonuses."
+    "10 типов, 6 качеств. Синтез: 3 одинаковых камня предыдущего качества и золото. Обмен: 2 камня на 1 другого типа того же качества за 40–240 золота. Требования по качеству: R1/2/3/4/5/7, ур. 1/20/30/80/100/150. Оружие и броня: 2 гнезда; остальные вещи: 1. Извлечение за 15 золота уничтожает камень. Бонус к шансу крита прибавляется напрямую (например, +3%: 35% → 38%). Общий предел шанса крита — 75%. Повреждённая вещь не даёт бонусов.",
+    "10 types, 6 qualities. Synthesize using 3 identical stones of the previous quality and gold. Exchange 2 stones for 1 of another type at the same quality for 40–240 gold. Quality requirements: R1/2/3/4/5/7, levels 1/20/30/80/100/150. Weapons and armor have 2 sockets; other gear has 1. Extraction costs 15 gold and destroys the stone. Crit chance bonuses add directly (for example, +3% takes 35% to 38%). Total crit chance caps at 75%. Broken gear grants no bonuses."
   ],
   "guide.cards.name": [
     "Карты навыков",
     "Skill cards"
   ],
   "guide.cards.desc": [
-    "Надетая карта снижает расход маны на свой ранг (минимум 1 MP) и прибавляет 0,25 эффективного ранга навыка за каждый +1. Откат и подготовка не меняются. Объединение: 2 свободные карты одного навыка и ранга, 1 куб. Шансы +1→+2: 85%, +2→+3: 65%, +3→+4: 45%, +4→+5: 30%. При неудаче карты и куб расходуются.",
-    "An equipped card reduces MP cost by its rank (minimum 1 MP) and adds 0.25 effective skill ranks per +1. Cooldown and cast time are unchanged. Combine 2 unequipped cards for the same skill and rank with 1 cube. Chances: +1→+2 85%, +2→+3 65%, +3→+4 45%, +4→+5 30%. Failure consumes both cards and the cube."
+    "Карта снижает расход маны и усиливает навык, но не открывает приёмы за JP. Примени навык другой группы, затем в течение 6 с — навык с картой: сработает связка. Общий откат связок — 10 с. В окне навыка видно, что даёт каждый +1…+5. Объединение: 2 свободные одинаковые карты и 1 куб. Шансы: 85% / 65% / 45% / 30%. При неудаче всё расходуется.",
+    "Cards lower mana cost and boost skill power, but cannot unlock JP techniques. Use a skill from a different group, then a carded skill within 6s to trigger a link. Links share a 10s cooldown. Open a skill to compare cards +1 to +5. Combine 2 identical spare cards and 1 cube: 85% / 65% / 45% / 30% success. Failure consumes all materials."
   ],
   "guide.boss.name": [
     "Карты боссов",
     "Boss cards"
   ],
   "guide.boss.desc": [
-    "Все полученные карты постоянно усиливают героя. Одна активная карта даёт дополнительную характеристику и эффект один раз за бой (кроме приручения). Полные комплекты дают постоянные +2,5–3,5%. Ранги I–V: 0/2/5/10/18 дубликатов сверх первой карты. Лишние копии продаются автоматически. Гарантия выпадения считается отдельно для каждого босса и отключается на ранге V. Точные значения — в каталоге.",
-    "Every collected card permanently strengthens the hero. One active card grants an additional stat and a once-per-battle effect (excluding taming). Complete sets permanently grant +2.5–3.5%. Ranks I–V: 0/2/5/10/18 duplicates beyond the first card. Excess copies are sold automatically. Guaranteed drops are tracked separately for each boss and cease at rank V. See the catalog for exact values."
+    "Каждая найденная карта даёт постоянный бонус. Активированная карта даёт ещё один параметр и эффект раз за бой, кроме приручения. Полный комплект постоянно усиливает свой параметр на 2,5–3,5%. Ранги I–V: 0/2/5/10/18 дубликатов. После V лишние копии продаются, гарантия выпадения отключается.",
+    "Each collected card grants a permanent bonus. Equip one for an extra stat and a once-per-fight effect, except when taming. A complete set permanently boosts its stat by 2.5–3.5%. Ranks I–V need 0/2/5/10/18 duplicates. At rank V, extra copies sell automatically and drop protection ends."
   ],
   "guide.hunt.name": [
     "Охота и бой",
@@ -18004,6 +18028,20 @@
     "Закрыть справку",
     "Close dialog"
   ],
+  "hero.stat.health": ["HP", "HP"],
+  "hero.stat.mana": ["MP", "MP"],
+  "hero.stat.leech": ["Вампиризм", "Lifesteal"],
+  "hero.stat.leechCap": ["Вампиризм лечит от нанесённого урона, не более {value} HP за секунду. Условные эффекты не включены.", "Lifesteal heals from damage dealt, up to {value} HP per second. Conditional effects are excluded."],
+  "hero.stat.skillHeal": ["Бонус лечения навыками", "Skill healing bonus"],
+  "hero.stat.flatMagic": ["К магическому урону", "Flat magic damage bonus"],
+  "hero.stat.magicPen": ["Маг. пробивание", "Magic penetration"],
+  "hero.stat.direct": ["Бонус прямого урона", "Direct damage bonus"],
+  "hero.stat.ordinaryGuard": ["Защита от обычных ударов", "Normal hit reduction"],
+  "hero.stat.combatNote": ["Без временных усилений. Попадание зависит от противника.", "Temporary buffs excluded. Hit chance depends on the enemy."],
+  "hero.stat.companions": ["Питомцы", "Companions"],
+  "hero.stat.petPower": ["Множитель урона питомца", "Pet damage multiplier"],
+  "hero.stat.petNote": ["Без временных эффектов и бонусов отдельных атак.", "Excludes temporary and attack-specific bonuses."],
+  "hero.stat.artifacts": ["Реликвия и крылья", "Relic and wings"],
   "hero.stat.overview": [
     "Основные характеристики",
     "Core stats"
@@ -20753,256 +20791,256 @@
     "Guardian Bark"
   ],
   "boss.signature.guard.desc": [
-    "Щит 6% от максимального HP в начале боя на 8 с.",
-    "At the start of battle, gain a shield for 6% of max HP for 8 s."
+    "Щит 6% макс. HP на 8 с в начале боя.",
+    "At combat start: shield for 6% max HP for 8 s."
   ],
   "boss.signature.warden.name": [
     "Печать склепа",
     "Crypt Seal"
   ],
   "boss.signature.warden.desc": [
-    "Первый обычный удар врага ослаблен на 18%.",
-    "Reduces the enemy's first basic hit by 18%."
+    "Первый полученный обычный удар: −18% урона.",
+    "First basic hit taken: −18% damage."
   ],
   "boss.signature.dragon.name": [
     "Пепельное пламя",
     "Ashen Flame"
   ],
   "boss.signature.dragon.desc": [
-    "После 3 попаданий наносит дополнительный урон: 22% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 3 hits, deal bonus damage equal to 22% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 3-м попадании героя: доп. урон — 22% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero hit 3: bonus damage equal to 22% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.rootking.name": [
     "Живые корни",
     "Living Roots"
   ],
   "boss.signature.rootking.desc": [
-    "После 6 с боя восстанавливает 6% максимального HP при наличии недостающего HP.",
-    "After 6 s of combat, restore 6% of max HP if any health is missing."
+    "С 6-й секунды боя при HP ниже 95%: вернуть 6% макс. HP.",
+    "From 6 s into combat, below 95% HP: restore 6% max HP."
   ],
   "boss.signature.cryptlord.name": [
     "Покров гробницы",
     "Tomb Ward"
   ],
   "boss.signature.cryptlord.desc": [
-    "Первый магический входящий удар ослаблен на 22%.",
-    "Reduces the first incoming magic hit by 22%."
+    "Первый полученный магический удар: −22% урона.",
+    "First magic hit taken: −22% damage."
   ],
   "boss.signature.ashlord.name": [
     "Пепельный разлом",
     "Ashen Rift"
   ],
   "boss.signature.ashlord.desc": [
-    "После 2 магических попаданий наносит дополнительный урон: 24% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 2 magic hits, deal bonus damage equal to 24% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 2-м магическом попадании героя: доп. урон — 24% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero magic hit 2: bonus damage equal to 24% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.nightlord.name": [
     "Кровь короля",
     "King's Blood"
   ],
   "boss.signature.nightlord.desc": [
-    "При HP не выше 35% восстанавливает 7% максимального HP.",
-    "At 35% HP or lower, restore 7% of max HP."
+    "При HP ≤35%: вернуть 7% макс. HP.",
+    "At ≤35% HP: restore 7% max HP."
   ],
   "boss.signature.voidlord.name": [
     "Разрыв пустоты",
     "Void Rupture"
   ],
   "boss.signature.voidlord.desc": [
-    "Первая тяжёлая атака босса ослаблена на 23%.",
-    "Reduces the boss's first heavy attack by 23%."
+    "Первая тяжёлая магическая атака: −23% полученного урона.",
+    "First heavy magic hit taken: −23% damage."
   ],
   "boss.signature.mistking.name": [
     "Туманный покров",
     "Mist Ward"
   ],
   "boss.signature.mistking.desc": [
-    "Первый обычный удар врага ослаблен на 23%.",
-    "Reduces the enemy's first basic hit by 23%."
+    "Первый полученный обычный удар: −23% урона.",
+    "First basic hit taken: −23% damage."
   ],
   "boss.signature.mistDungeonBoss.name": [
     "Дыхание тумана",
     "Mist Breath"
   ],
   "boss.signature.mistDungeonBoss.desc": [
-    "При MP не выше 40% восстанавливает 10% максимального MP.",
-    "At 40% MP or lower, restore 10% of max MP."
+    "При MP ≤40%: вернуть 10% макс. MP.",
+    "At ≤40% MP: restore 10% max MP."
   ],
   "boss.signature.ironking.name": [
     "Железная броня",
     "Iron Armor"
   ],
   "boss.signature.ironking.desc": [
-    "Первая тяжёлая атака босса ослаблена на 28%.",
-    "Reduces the boss's first heavy attack by 28%."
+    "Первая тяжёлая магическая атака: −28% полученного урона.",
+    "First heavy magic hit taken: −28% damage."
   ],
   "boss.signature.ironDungeonBoss.name": [
     "Рунная стена",
     "Runic Wall"
   ],
   "boss.signature.ironDungeonBoss.desc": [
-    "При HP не выше 50% создаёт щит 8% максимального HP на 6 с.",
-    "At 50% HP or lower, gain a shield for 8% of max HP for 6 s."
+    "При HP ≤50%: щит на 8% макс. HP на 6 с.",
+    "At ≤50% HP: shield for 8% max HP for 6 s."
   ],
   "boss.signature.frostking.name": [
     "Ледяная хватка",
     "Ice Grip"
   ],
   "boss.signature.frostking.desc": [
-    "Через 4 с боя замедляет обычные атаки небосса на 15% на 4 с; тяжёлые атаки не прерывает.",
-    "After 4 s of combat, slows a non-boss enemy's basic attacks by 15% for 4 s. Does not interrupt heavy attacks."
+    "Через 4 с: обычные атаки врага медленнее на 15% на 4 с. На боссов не действует.",
+    "After 4 s: enemy basic attacks 15% slower for 4 s. Does not affect bosses."
   ],
   "boss.signature.frostDungeonBoss.name": [
     "Зимняя печать",
     "Winter Seal"
   ],
   "boss.signature.frostDungeonBoss.desc": [
-    "Первый магический входящий удар ослаблен на 28%.",
-    "Reduces the first incoming magic hit by 28%."
+    "Первый полученный магический удар: −28% урона.",
+    "First magic hit taken: −28% damage."
   ],
   "boss.signature.starking.name": [
     "Звёздный источник",
     "Star Spring"
   ],
   "boss.signature.starking.desc": [
-    "При MP не выше 35% восстанавливает 12% максимального MP.",
-    "At 35% MP or lower, restore 12% of max MP."
+    "При MP ≤35%: вернуть 12% макс. MP.",
+    "At ≤35% MP: restore 12% max MP."
   ],
   "boss.signature.starDungeonBoss.name": [
     "Падение звезды",
     "Falling Star"
   ],
   "boss.signature.starDungeonBoss.desc": [
-    "После 3 магических попаданий наносит дополнительный урон: 30% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 3 magic hits, deal bonus damage equal to 30% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 3-м магическом попадании героя: доп. урон — 30% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero magic hit 3: bonus damage equal to 30% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.sunking.name": [
     "Клинок рассвета",
     "Dawn Blade"
   ],
   "boss.signature.sunking.desc": [
-    "После 2 физических попаданий наносит дополнительный урон: 28% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 2 physical hits, deal bonus damage equal to 28% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 2-м физическом попадании героя: доп. урон — 28% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero physical hit 2: bonus damage equal to 28% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.sunlandDungeonBoss.name": [
     "Золотой покров",
     "Golden Ward"
   ],
   "boss.signature.sunlandDungeonBoss.desc": [
-    "Щит 7% от максимального HP в начале боя на 8 с.",
-    "At the start of battle, gain a shield for 7% of max HP for 8 s."
+    "Щит 7% макс. HP на 8 с в начале боя.",
+    "At combat start: shield for 7% max HP for 8 s."
   ],
   "boss.signature.glassking.name": [
     "Хрустальный отблеск",
     "Crystal Glint"
   ],
   "boss.signature.glassking.desc": [
-    "Первый критический удар наносит дополнительный урон: 20% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "The first critical hit deals bonus damage equal to 20% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "При первом крите героя: доп. урон — 20% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On the hero’s first critical hit: bonus damage equal to 20% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.glassDungeonBoss.name": [
     "Зеркало пустыни",
     "Desert Mirror"
   ],
   "boss.signature.glassDungeonBoss.desc": [
-    "Первый магический входящий удар ослаблен на 30%.",
-    "Reduces the first incoming magic hit by 30%."
+    "Первый полученный магический удар: −30% урона.",
+    "First magic hit taken: −30% damage."
   ],
   "boss.signature.moonking.name": [
     "Лунное обновление",
     "Lunar Renewal"
   ],
   "boss.signature.moonking.desc": [
-    "При HP не выше 40% восстанавливает 8% максимального HP.",
-    "At 40% HP or lower, restore 8% of max HP."
+    "При HP ≤40%: вернуть 8% макс. HP.",
+    "At ≤40% HP: restore 8% max HP."
   ],
   "boss.signature.moonlandDungeonBoss.name": [
     "Серебряный прилив",
     "Silver Tide"
   ],
   "boss.signature.moonlandDungeonBoss.desc": [
-    "После 8 с боя восстанавливает 12% максимального MP при наличии недостающего MP.",
-    "After 8 s of combat, restore 12% of max MP if any mana is missing."
+    "С 8-й секунды боя при MP ниже 95%: вернуть 12% макс. MP.",
+    "From 8 s into combat, below 95% MP: restore 12% max MP."
   ],
   "boss.signature.celestialking.name": [
     "Небесная молния",
     "Celestial Lightning"
   ],
   "boss.signature.celestialking.desc": [
-    "После 4 магических попаданий наносит дополнительный урон: 35% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 4 magic hits, deal bonus damage equal to 35% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 4-м магическом попадании героя: доп. урон — 35% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero magic hit 4: bonus damage equal to 35% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.celestialDungeonBoss.name": [
     "Крылья хранителя",
     "Guardian Wings"
   ],
   "boss.signature.celestialDungeonBoss.desc": [
-    "Первая тяжёлая атака босса ослаблена на 32%.",
-    "Reduces the boss's first heavy attack by 32%."
+    "Первая тяжёлая магическая атака: −32% полученного урона.",
+    "First heavy magic hit taken: −32% damage."
   ],
   "boss.signature.abyssking.name": [
     "Гнев бездны",
     "Abyssal Wrath"
   ],
   "boss.signature.abyssking.desc": [
-    "При HP врага не выше 25% попадание наносит дополнительный урон: 35% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "A hit against an enemy at 25% HP or lower deals bonus damage equal to 35% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "Если после попадания героя у врага осталось ≤25% базового HP: доп. урон — 35% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "If a hero hit leaves the enemy at ≤25% of base HP: bonus damage equal to 35% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.abysslandDungeonBoss.name": [
     "Кровавый обет",
     "Blood Oath"
   ],
   "boss.signature.abysslandDungeonBoss.desc": [
-    "При HP не выше 35% создаёт щит 9% максимального HP на 6 с.",
-    "At 35% HP or lower, gain a shield for 9% of max HP for 6 s."
+    "При HP ≤35%: щит на 9% макс. HP на 6 с.",
+    "At ≤35% HP: shield for 9% max HP for 6 s."
   ],
   "boss.signature.voidking.name": [
     "Пустотная рана",
     "Void Wound"
   ],
   "boss.signature.voidking.desc": [
-    "После 5 магических попаданий наносит дополнительный урон: 38% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 5 magic hits, deal bonus damage equal to 38% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 5-м магическом попадании героя: доп. урон — 38% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero magic hit 5: bonus damage equal to 38% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.signature.voidlandDungeonBoss.name": [
     "Печать небытия",
     "Seal of Nothingness"
   ],
   "boss.signature.voidlandDungeonBoss.desc": [
-    "Первый обычный удар врага ослаблен на 30%.",
-    "Reduces the enemy's first basic hit by 30%."
+    "Первый полученный обычный удар: −30% урона.",
+    "First basic hit taken: −30% damage."
   ],
   "boss.signature.eternalking.name": [
     "Последний час",
     "Final Hour"
   ],
   "boss.signature.eternalking.desc": [
-    "Спасает от одного смертельного удара, если до удара было не менее 20% HP; оставляет 1 HP.",
-    "Survive one lethal hit if you had at least 20% HP before the hit. Leaves you at 1 HP."
+    "Смертельный удар оставит 1 HP, если перед ударом было ≥20% HP.",
+    "A lethal hit leaves 1 HP if you had ≥20% HP before the hit."
   ],
   "boss.signature.eternalDungeonBoss.name": [
     "Пески вечности",
     "Sands of Eternity"
   ],
   "boss.signature.eternalDungeonBoss.desc": [
-    "После 10 с боя восстанавливает 8% максимального HP при наличии недостающего HP.",
-    "After 10 s of combat, restore 8% of max HP if any health is missing."
+    "С 10-й секунды боя при HP ниже 95%: вернуть 8% макс. HP.",
+    "From 10 s into combat, below 95% HP: restore 8% max HP."
   ],
   "boss.signature.hiddenVoidBoss.name": [
     "Скрытая завеса",
     "Hidden Veil"
   ],
   "boss.signature.hiddenVoidBoss.desc": [
-    "При HP не выше 30% восстанавливает 10% максимального HP.",
-    "At 30% HP or lower, restore 10% of max HP."
+    "При HP ≤30%: вернуть 10% макс. HP.",
+    "At ≤30% HP: restore 10% max HP."
   ],
   "boss.signature.eternalTrialBoss.name": [
     "Воля титана",
     "Titan's Will"
   ],
   "boss.signature.eternalTrialBoss.desc": [
-    "После 4 попаданий по боссу наносит дополнительный урон: 40% атаки, не более 2% начального HP врага (минимум 1 ед.).",
-    "After 4 hits on a boss, deal bonus damage equal to 40% of attack. Bonus damage is capped at 2% of the enemy's starting HP, with a minimum of 1."
+    "На 4-м попадании героя по боссу: доп. урон — 40% от атаки героя (до 2% базового HP врага, минимум 1).",
+    "On hero hit 4 against a boss: bonus damage equal to 40% of hero attack (cap: 2% of enemy base HP, minimum 1)."
   ],
   "boss.set.guard": [
     "Хранители древнего леса",
@@ -21082,19 +21120,19 @@
   ],
   "boss.ui.passive": [
     "Действует без активации.",
-    "Active without equipping the card."
+    "Works without equipping."
   ],
   "boss.ui.notOwned": [
     "Будет действовать после получения.",
     "Applies once acquired."
   ],
   "boss.ui.acquiredSet": [
-    "Действует",
-    "Active"
+    "Действует: полный комплект",
+    "Full bonus active"
   ],
   "boss.ui.unacquiredSet": [
-    "Не собран",
-    "Incomplete"
+    "Бонус за полный комплект",
+    "Bonus needs full set"
   ],
   "boss.ui.sets": [
     "Комплекты {count}/{total}",

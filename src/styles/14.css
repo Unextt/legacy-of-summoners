@@ -494,6 +494,12 @@ body[data-ui21-section]:not([data-ui21-section="combat"]):not([data-ui21-section
 .ui21-hero-dossier .ui21-stat-grid b{font-size:14px;line-height:1.3}
 .ui21-hero-dossier .ui21-stat-grid[data-group="core"]>div:first-child b{color:#f2a4a4}
 .ui21-hero-dossier .ui21-stat-grid[data-group="core"]>div:nth-child(2) b{color:#a8cdf5}
+.ui21-hero-dossier .ui21-stat-fold{min-width:0;border:1px solid #62543e;border-radius:6px;padding:0 6px;background:#171e26}
+.ui21-hero-dossier .ui21-stat-fold>summary{min-height:44px;box-sizing:border-box;align-content:center;color:#e5c892;font-weight:650;font-size:13px;padding:4px;cursor:pointer;overflow-wrap:anywhere}
+.ui21-hero-dossier .ui21-stat-fold>summary:focus-visible{outline:2px solid #e5c892;outline-offset:-2px;border-radius:4px}
+.ui21-hero-dossier .ui21-stat-fold[open]{padding-bottom:6px}
+.ui21-hero-dossier .ui21-stat-note{display:block;font-size:11px;line-height:1.35;margin:5px 2px 0;overflow-wrap:anywhere}
+.ui21-hero-dossier .ui21-stat-grid small{overflow-wrap:anywhere}
 .ui21-hero-dossier .info-actions button{min-height:44px;min-width:0}
 @media(min-width:375px){.ui21-hero-dossier .ui21-stat-grid:not([data-group="core"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){.inv-equipped .inv-equip-grid.ui21-paper-doll{gap:3px 4px;grid-template-columns:48px minmax(0,1fr) 48px}.ui21-hero-profile>img{height:110px}.ui21-hero-dossier .ui21-hero-profile{grid-template-columns:76px minmax(0,1fr)}}

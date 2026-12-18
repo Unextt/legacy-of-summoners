@@ -111,19 +111,27 @@ function growthRegenRates(s){const c=growthCaps[GROWTH_CANDIDATE],e=growthEffect
 
 const growthPetAction=new WeakSet();
 function growthAsPet(s,fn){const had=growthPetAction.has(s);growthPetAction.add(s);try{return fn();}finally{if(!had)growthPetAction.delete(s);}}
-function growthHeroDamage(s,raw,magic,rng){const e=growthEffects(s),f=s.fight,armor=Rifts.rules(s)?.resist??enemyRules[f.id][2];
+function growthDamageRates(s){const e=growthEffects(s);return {direct:Math.min(8,e.directPower),magicPen:Math.min(10,e.magicPen)};}
+function growthHeroDamage(s,raw,magic,rng){const e=growthDamageRates(s),f=s.fight,armor=Rifts.rules(s)?.resist??enemyRules[f.id][2];
  if(f.racial?.expose>0){raw*=1+f.racial.expose;f.racial.expose=0;}
- return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+Math.min(8,e.directPower)/100)+(magic?armor*Math.min(10,e.magicPen)/100:0),magic,rng);}
-function growthLife(s,actual){const f=s.fight,e=growthEffects(s),H=maxHp(s),itemLife=Loot32.stat(s,'leech'),fateLife=FateCombat.leech(s);if(!f||s.hp<=0||actual<=0||!(e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife))return;
+ return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+e.direct/100)+(magic?armor*e.magicPen/100:0),magic,rng);}
+// Effective rates for the current state; without a fight only permanent sources apply.
+function growthLifeRates(s){
+ const item=Loot32.stat(s,'leech'),fate=FateCombat.leech(s),raw=growthEffects(s).lifesteal+aw(s).lifesteal/100+fate+item;
+ return {percent:Math.min(fate?10:6,raw),hpRatio:(fate?.004:.003)+.002*item/Loot32.stats.leech.cap};
+}
+function growthLife(s,actual){const f=s.fight;if(!f||s.hp<=0||actual<=0)return;const {percent,hpRatio}=growthLifeRates(s);if(!percent)return;const H=maxHp(s);
  const t=Math.floor(f.elapsed+1e-8);if(f.growthLifeSecond!==t){f.growthLifeSecond=t;f.growthLifeUsed=0;}
  // Artifact leech raises the tiny per-second budget as well as the nominal
  // percent. The artifact source remains capped; even Fate cannot exceed 0.6% HP/s.
- const budget=H*((fateLife?.004:.003)+.002*itemLife/Loot32.stats.leech.cap);
- const heal=Math.max(0,Math.min(actual*Math.min(fateLife?10:6,e.lifesteal+aw(s).lifesteal/100+fateLife+itemLife)/100,budget-(f.growthLifeUsed||0),H-s.hp));
+ const budget=H*hpRatio;
+ const heal=Math.max(0,Math.min(actual*percent/100,budget-(f.growthLifeUsed||0),H-s.hp));
  s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;
 }
-function growthOwnHeal(s,n){return n*(1+(Math.min(10,growthEffects(s).healPower+Loot32.stat(s,'heal'))+Talent.effect(s,'heal'))/100);}
-function growthGuard(s,dmg,minimum){return Math.max(minimum,Math.floor(dmg*(1-(Math.min(8,growthEffects(s).ordinaryGuard+aw(s).guard)+Talent.effect(s,'guard'))/100)));}
+function growthHealBonus(s){return Math.min(10,growthEffects(s).healPower+Loot32.stat(s,'heal'))+Talent.effect(s,'heal');}
+function growthOwnHeal(s,n){return n*(1+growthHealBonus(s)/100);}
+function growthGuardBonus(s){return Math.min(8,growthEffects(s).ordinaryGuard+aw(s).guard)+Talent.effect(s,'guard');}
+function growthGuard(s,dmg,minimum){return Math.max(minimum,Math.floor(dmg*(1-growthGuardBonus(s)/100)));}
 
 function burstEligible(s){if(s.lv<120||!['ravager','assassin','ranger'].includes(s.spec)||!s.fight)return false;
  const trained=Object.entries(s.growthMastery||{}).some(([k,n])=>n>=3&&growthCatalog[k]?.group==='spec'&&growthCatalog[k].id===s.spec&&growthCatalog[k].stat==='attackSpeed');
@@ -334,4 +342,4 @@ function identityTick(s,f,dt,rng){f.identitySlow=Math.max(0,(f.identitySlow||0)-
   }
  }}
 
-export { Legend, racialSkill, growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, burstOnHit, passiveEnabled, raceState, growthRegenRates, growthOwnHeal, raceSlots, growthPetAction, growthHeroDamage, growthLife, growthGuard, identityBefore, growthAsPet, identityAfter, racialResolve, growthRegen, growthInterval, burstTick, racialTick, identityTick, growthValid, burstEligible, growthCatalog, growthQuote, growthTrain };
+export { Legend, racialSkill, growthEffects, secondary, RACE_CANDIDATE, growthSpeed, growthSpeedValue, burstOnHit, passiveEnabled, raceState, growthRegenRates, growthLifeRates, growthHealBonus, growthDamageRates, growthGuardBonus, growthOwnHeal, raceSlots, growthPetAction, growthHeroDamage, growthLife, growthGuard, identityBefore, growthAsPet, identityAfter, racialResolve, growthRegen, growthInterval, burstTick, racialTick, identityTick, growthValid, burstEligible, growthCatalog, growthQuote, growthTrain };

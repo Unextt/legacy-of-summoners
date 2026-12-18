@@ -393,6 +393,7 @@ body.art-entry .race-entry>p{margin:8px 0;line-height:1.35}
 .echo-combat .battle-skill{isolation:isolate}
 .echo-combat .battle-skill[data-cd]::after{content:"";position:absolute;inset:2px;z-index:1;border-radius:5px;background:conic-gradient(#10151dbb 0turn var(--cooldown,0turn),transparent var(--cooldown,0turn) 1turn);pointer-events:none}
 .echo-combat .battle-skill .battle-cd,.echo-combat .battle-skill .battle-mp,.echo-combat .battle-skill .battle-auto-dot{z-index:2}
+.echo-combat .battle-card-link{position:absolute;z-index:2;top:17px;right:2px;padding:0 3px;border-radius:3px;background:#102e24ed;color:#d3f8dc;font-size:9px;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none}
 body.v019-active .echo-combat .battle-skill:not(:disabled){box-shadow:inset 0 0 5px #e8c47777,0 0 4px #bda05a44}
 body.v019-active .echo-combat .battle-skill.battle-auto-selected:not(:disabled){box-shadow:inset 0 0 6px #80c68e88,0 0 4px #80c68e55}
 
