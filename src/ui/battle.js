@@ -28,6 +28,33 @@ function sceneBackdrop(e){
   const fallback=pngArt(old,'','portrait');
   return '<div class="scene-backdrop" data-atmos="'+v019Atmos(id,zone)+'" aria-hidden="true">'+pngArt(path,fallback,'portrait')+worldLayer(failedArt.has(path)?old:path,.55)+'</div>';
 }
+// Only the combat timer can be cancelled. Other boss effects and animations are not casts.
+function heavyAttackHint(profile,paused){
+  const f=profile.fight;
+  if(!f?.telegraph||paused||f.casting)return null;
+  const learned=k=>profile.skill[k]>0&&G.canLearn(profile,k);
+  const known=Object.entries(G.skills).filter(([k,a])=>learned(k)&&
+    (k==='stun'||(a.legend?a.legend.some(([op])=>op==='interrupt'):a.effect==='control')));
+  const speed=G.combatTraits(profile).castSpeed;
+  const fits=k=>{const base=G.skills[k].cast;return !base||Math.ceil(G.speedPlan(base,speed,f.castCredit||0).time*4-1e-8)/4<=f.telegraph+1e-8;};
+  const can=k=>learned(k)&&G.ready(f,k)&&profile.mp>=G.skillMp(profile,k)&&fits(k);
+  const named=(line,k,action=false)=>({text:battleText('heavy.'+line,{name:displaySkillName(profile,k)}),key:action?k:null});
+  const counter=known.find(([k])=>can(k))?.[0];
+  if(counter)return named('interrupt',counter,true);
+  // The Forest Guardian is reachable before the interrupt; use real mitigation or healing instead.
+  if(f.id==='guard'&&!profile.run&&!f.dom){
+    if(f.shield<=0&&can('ward'))return named('shield','ward');
+    if(!f.effects.weak&&!f.racial?.poison&&can('curse'))return named('weaken','curse');
+    if(profile.potions>0&&f.potionCd<=0)return {text:battleText('heavy.potion')};
+    if(can('drain'))return named('heal','drain');
+  }
+  const fallback=known[0]?.[0];
+  if(!fallback)return null;
+  if(f.cd[fallback]>0)return named('cooldown',fallback);
+  if(profile.mp<G.skillMp(profile,fallback))return named('mana',fallback);
+  if(!fits(fallback))return {text:battleText('heavy.late')};
+  return null;
+}
 function compactCombat(){
   const f=s.fight,e=G.enemies.find(a=>a.id===f.id),second=G.Echo.secondaryPet(s),primary=s.activePet,interval=G.battleInterval(s),hpCap=G.maxHp(s),paused=battlePaused();
   const challenge=rift.rules(s);
@@ -35,10 +62,11 @@ function compactCombat(){
   const kind=f.elite?'rare':e.boss?'boss':'normal',w=f.telegraph?'danger-alert':'';
   const enemyInterval=challenge?.interval??G.enemyRules[e.id][0];
   const timing=(left,total,cls)=>`<div class="battle-timing"><small>${LosI18n.t('ui.fragment.6')}${G.ceilTime(Math.max(0,left))}${LosI18n.t('ui.fragment.7')}</small>${bar(total-Math.max(0,left),total,cls)}</div>`;
-  const skillButtons=Object.entries(G.skills).filter(([k])=>s.skill[k]&&G.canLearn(s,k)).map(([k,a])=>battleSkillButton(k,a)).join('');
+  const hint=heavyAttackHint(s,paused);
+  const skillButtons=Object.entries(G.skills).filter(([k])=>s.skill[k]&&G.canLearn(s,k)).map(([k,a])=>battleSkillButton(k,a,k===hint?.key)).join('');
   const pets=[primary,second].flatMap((id,i)=>id?[echoPetSkillButton(id,i+1),...(G.Echo.petQuality(s,id).rank===3?[echoPetSkillButton(id,i+1,true)]:[])]:[]).join('');
   const casting=f.casting?`${esc(displaySkillName(s,f.casting.key))} · ${G.ceilTime(f.casting.left)}${LosI18n.t('ui.fragment.7')}`:'';
-  const status=`<div class="echo-casting ${w}">${f.telegraph?`<b>${LosI18n.t('ui.fragment.8')}${G.ceilTime(f.telegraph)}${LosI18n.t('ui.fragment.7')}</b>`:''}${casting?`<span>${casting}</span>`:''}</div>`;
+  const status=`<div class="echo-casting ${w}">${f.telegraph?`<b>${LosI18n.t('ui.fragment.8')}${G.ceilTime(f.telegraph)}${LosI18n.t('ui.fragment.7')}</b>`:''}${hint?`<span class="heavy-attack-hint">${esc(hint.text)}</span>`:''}${casting?`<span>${casting}</span>`:''}</div>`;
   const settings=paused?`<section class="echo-battle-menu"><div class="echo-pause" role="status">${uiLabel("Бой на паузе · время боя остановлено.")}</div><div class="echo-actions">${challenge||f.dom?'':btn(battleText(s.auto?'repeatOn':'repeatOff'),'auto',!!s.run||!!f.elite)}${btn(battleText('autoProfile',{profile:pulseProfileLabel(s.combatAuto.active||'farm')}),'infoOpen:autoskills')}${btn('Автоохота','tab:settings')}${primary?btn(battleText(s.petMode==='auto'?'petsAuto':'petsManual'),'petmode'):''}</div>${challenge?riftMode():!f.dom&&!e.boss&&!f.tame&&!f.elite&&!s.run?offlineHuntControl(e.id):''}</section>`:'';
   return `<section class="panel combat-panel combat-${kind} echo-combat scene-pilot"><div class="battle-title"><h2>${esc(title)}</h2>${btn('DPS '+pulseFormat(G.battleReport(s).current?.dps),'infoOpen:meter',false,'pulse-dps')}<small>${paused?battleText('paused'):''}${G.ceilTime(f.elapsed)}${LosI18n.t('ui.fragment.7')}</small></div>${f.dom?'<div class="echo-pause" role="status">'+esc(battleText('dominion.'+f.dom.trait))+'</div>':''}<div class="battle-progress"><span>${LosI18n.t('ui.fragment.9')}${s.lv===G.MAX_LEVEL?100:Math.floor(s.xp/G.need(s)*100)}%</span>${bar(s.lv===G.MAX_LEVEL?1:s.xp,s.lv===G.MAX_LEVEL?1:G.need(s),'xp')}<span>${LosI18n.t('ui.fragment.10')}${Math.floor(s.stamina)}/100</span></div>${s.run?battleRoomStrip():''}<div class="combat">${sceneBackdrop(e)}<div class="center battle-side battle-hero"><div class="echo-portraits">${echoBattlePet(primary,1)}<div class="big battle-portrait aura-render ${failedArt.has(sceneHeroPath())?'scene-fallback':'scene-full'}${primary||second?' scene-with-pets':''}"${weaponAuraAttributes(weaponAuraLevel(s))} data-vfx="hero">${auraLayer(s.aura.worn)}${sceneHeroArt()}</div>${echoBattlePet(second,2)}</div><div class="battle-name"><b>${esc(s.name)}</b><small>${LosI18n.t('ui.fragment.11')}${s.lv}</small></div>${battleVitals(battleText('health'),s.hp,hpCap,'hp')}${battleVitals(battleText('mana'),Math.floor(s.mp),G.maxMp(s),'mp')}${timing(f.heroNext,interval,'mp')}</div><div class="center battle-side battle-enemy"><div class="echo-portraits"><div class="big battle-portrait ${e.boss?'boss-frame':f.elite?'rare-frame':''}" data-vfx="enemy">${enemyArt(e,'portrait')}</div></div><div class="battle-name"><b>${esc(displayBattleEnemy(e,f.dom))}</b><small>${LosI18n.t('ui.fragment.11')}${f.dom?150:challenge?.lv??e.lv}</small></div>${battleVitals(battleText('health'),f.hp,f.maxHp||e.hp,'hp')}${timing(f.enemyNext,enemyInterval,'enemy-time')}</div></div><div class="combat-traits"><span>${uiLabel("Попадание")} <b>${infoNum(G.hitChance(s,e,!!f.elite))}%</b></span><span>${uiLabel("Уклонение")} <b>${infoNum(Math.max(0,G.combatTraits(s).evasion-(challenge?.aff.accuracy||0)))}%</b></span></div>${status}${battleStatusView()}<div class="battle-skill-bar legend-battle-bar" aria-label="${battleText('skills')}"><div class="legend-hero-skills" role="group" aria-label="${battleText('heroSkills')}">${skillButtons}</div>${pets?`<div class="legend-pet-skills" role="group" aria-label="${battleText('petSkills')}"><small>${uiLabel("Питомцы")}</small>${pets}</div>`:''}</div><div class="battle-actions">${btn(resourceArt('potions','mini')+' '+battleText('potion',{count:s.potions})+(f.potionCd?' · '+G.ceilTime(f.potionCd)+LosI18n.t('ui.fragment.7'):''),'potion',paused||!s.potions||s.hp>=hpCap||f.potionCd>0)}${btn('Отступить',challenge?'riftQuit':'retreat',paused)}${btn(paused?(LosI18n.language==='ru'?'Продолжить бой':'Resume battle'):(LosI18n.language==='ru'?'Настройки':'Settings'),'echoBattleOptions',false,paused?'selected':'')}</div></section>${settings}<section class="echo-battle-journal">${btn('Журнал боя','echoBattleLog',false,battleLog===f?'selected':'')}${battleLog===f?`<div class="panel log">${s.log.map(t=>`<div>${esc(LosI18n.message(t))}</div>`).join('')}</div>`:''}</section>`;
 }

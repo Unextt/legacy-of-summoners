@@ -18706,6 +18706,38 @@
     "Тяжёлая атака прервана",
     "Heavy attack interrupted"
   ],
+  "battle.ui.heavy.interrupt": [
+    "Прерви: «{name}»",
+    "Interrupt: {name}"
+  ],
+  "battle.ui.heavy.shield": [
+    "Защита: «{name}»",
+    "Shield: {name}"
+  ],
+  "battle.ui.heavy.weaken": [
+    "Ослабь удар: «{name}»",
+    "Weaken the hit: {name}"
+  ],
+  "battle.ui.heavy.heal": [
+    "Для лечения: «{name}»",
+    "To heal: {name}"
+  ],
+  "battle.ui.heavy.potion": [
+    "После удара зелье восстановит HP",
+    "Use a potion to recover HP after the hit"
+  ],
+  "battle.ui.heavy.cooldown": [
+    "«{name}»: перезарядка",
+    "{name}: on cooldown"
+  ],
+  "battle.ui.heavy.mana": [
+    "«{name}»: мало маны",
+    "{name}: not enough mana"
+  ],
+  "battle.ui.heavy.late": [
+    "Поздно прерывать эту атаку",
+    "Too late to interrupt this attack"
+  ],
   "battle.ui.effects": [
     "Активные эффекты, горизонтальная прокрутка",
     "Active effects, scroll horizontally"

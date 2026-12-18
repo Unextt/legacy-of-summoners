@@ -1,0 +1,60 @@
+{
+  "base": "eac40a1255612775e59731ebf6b43c6ad507f586",
+  "packageSha256": {
+    "summoners-v010c-demo.html": "f7b8b31c88329a7383afbf2cd2de9c2758d60535f02bfc908d6db721dd75c579",
+    "i18n.js": "52964d91e04a543a82ba19dd92911948c8a9bd1e2eca3b717d458421f64b1f76",
+    "sw.js": "c14f9f88df89f395fd2a7d83c403ca4098c33d0951f86ccbcb3bf44e5b8bb6ef"
+  },
+  "build": "npm run build; npm run check",
+  "wolf": {
+    "runner": "qa/onboarding-wolf-browser.py",
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "checks": [
+      "launcher and new hero",
+      "ordinary wolf combat using real damage and controls",
+      "one starter reward",
+      "saved recruited pet after reload",
+      "no duplication",
+      "older profile not opted in"
+    ]
+  },
+  "heavy": {
+    "runner": "qa/r14-heavy-attack-browser.cjs",
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "checks": [
+      "ordinary Forest Guardian windup from fight UI",
+      "real mitigation and recovery",
+      "actual Warden attack interrupted",
+      "no highlight if unavailable",
+      "no viewport clipping"
+    ]
+  },
+  "offline": {
+    "cacheEntries": 1339,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "verified": "a ready worker controlled the package, network probe failed after disconnecting origin, cold launch preserved synthetic beginner save"
+  },
+  "limits": [
+    "mobile emulation only; no physical iPhone",
+    "focused acceptance, not full game QA"
+  ]
+}

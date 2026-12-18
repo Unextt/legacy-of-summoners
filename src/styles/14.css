@@ -278,8 +278,10 @@ body.collection-fx-paused .pet-frame-art,body.collection-fx-paused .item-frame-a
 .battle-stable .echo-combat .battle-vital-label{height:24px;min-height:24px;align-items:center;overflow:hidden;font-variant-numeric:tabular-nums}
 .battle-stable .echo-combat .battle-timing small{height:14px;line-height:14px;font-variant-numeric:tabular-nums}
 .battle-stable .echo-combat .battle-progress{flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.battle-stable .echo-combat .echo-casting{height:30px;min-height:30px;flex:none;display:grid;align-content:center;gap:0;line-height:13px;overflow:hidden}
+.battle-stable .echo-combat .echo-casting{height:30px;min-height:30px;flex:none;display:grid;align-content:center;gap:0;padding-block:1px;line-height:13px;overflow:hidden}
 .battle-stable .echo-combat .echo-casting>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.echo-combat .heavy-attack-hint{font-weight:600}
+.echo-combat .battle-skill.battle-heavy-counter{outline:2px solid #f5d485;outline-offset:-2px}
 .battle-stable .echo-combat .echo-casting:empty{visibility:hidden}
 .battle-stable .echo-combat .effect-line.battle-status-list{height:38px;min-height:38px;flex:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;align-items:center;scrollbar-width:none}
 .battle-stable .echo-combat .battle-status-list::-webkit-scrollbar{display:none}
