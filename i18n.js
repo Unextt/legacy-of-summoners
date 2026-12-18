@@ -18706,6 +18706,18 @@
     "Тяжёлая атака прервана",
     "Heavy attack interrupted"
   ],
+  "battle.ui.starter.tap": [
+    "Герой атакует сам. Нажми навык для усиленного удара.",
+    "Your hero attacks automatically. Tap the skill for a stronger hit."
+  ],
+  "battle.ui.starter.wolfGoal": [
+    "Дальше: {name}. Победи его в обычном бою, чтобы получить спутника.",
+    "Next: {name}. Win a normal fight to recruit a companion."
+  ],
+  "battle.ui.starter.guardGoal": [
+    "Следующая цель: {name} (ур. {level}).",
+    "Next goal: {name} (Lv. {level})."
+  ],
   "battle.ui.heavy.interrupt": [
     "Прерви: «{name}»",
     "Interrupt: {name}"

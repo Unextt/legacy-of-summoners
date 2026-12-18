@@ -563,3 +563,10 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 /* Keep the in-panel taming help target reachable on narrow touch displays. */
 #ui21Taming .info-help{flex:0 0 44px;min-width:44px;width:44px}
 .job-step-note{display:block;margin:3px 0}
+
+/* Optional first battle: keep the original action, cost and cooldown on a named touch target. */
+.battle-starter-help{font-size:11px;color:#d9ceaf}
+.echo-combat .battle-skill.battle-starter-skill{grid-column:1/-1;grid-template-columns:42px minmax(0,1fr) 40px;column-gap:4px;padding:0 6px!important}
+.echo-combat .battle-skill.battle-starter-skill>.battle-starter-skill-name{font-size:13px;font-weight:650;text-align:left;justify-self:start;z-index:2;overflow-wrap:anywhere}
+.echo-combat .battle-skill.battle-starter-skill>.battle-mp{position:static;white-space:nowrap;grid-column:3}
+.starter-field-goal{font-size:12px;color:#e8d5a5;margin:4px 0}

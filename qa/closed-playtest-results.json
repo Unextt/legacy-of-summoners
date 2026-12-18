@@ -1,0 +1,63 @@
+{
+  "sourceBase": "36d179a5cd939c30a6d41dc0a0532bb1214f07eb",
+  "publicUpgradeBase": "eac40a1255612775e59731ebf6b43c6ad507f586",
+  "artifacts": {
+    "summoners-v010c-demo.html": "4b22271190131533c3cf08d9081a180ad1cf68789a95f86538f56e0d8b77d312",
+    "i18n.js": "4b2a90cf78b63190e47bf2baf306c0a0e6fc14243999c7d47125530b31231f71",
+    "sw.js": "abb64ec2c4bede09f57439b29b6ff138e7893baed4811e300058022338157a58"
+  },
+  "engineSha256": "6699ca624bb604e7e1ee6a0d9d094526365e0e595a08a15d4e1aeef65e34f5c5",
+  "pwaCache": {
+    "entries": 1339,
+    "newSuffix": "36f76cffe34a3822"
+  },
+  "mobile": {
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "checks": [
+      "existing starting skill via tap",
+      "wolf waypoint persists across reload",
+      "wolf recruits in normal combat",
+      "guide to the first boss",
+      "old profiles do not get guide",
+      "no overflow"
+    ]
+  },
+  "upgrade": {
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "checks": [
+      "synthetic profile retained",
+      "previous cache survives old game",
+      "new worker activated",
+      "cold offline after real network failure",
+      "separate origin starts fresh"
+    ]
+  },
+  "balance": {
+    "humanData": false,
+    "guardLevel5WithWolfWins": 13,
+    "guardLevel5Sample": 36,
+    "guardLevel7PreparedRetryWins": 21,
+    "guardLevel7SelectedEarlyFailures": 21,
+    "wardenLevel10CarefulNoProfessionOrEnhancementWins": 8,
+    "wardenLevel10WarriorPreparedWins": 36,
+    "wardenLevel10SummonerPreparedWins": 35,
+    "wardenLevel10SamplePerArm": 36
+  },
+  "limitations": [
+    "Physical iPhone and Android pending",
+    "Yandex lab uses local SDK contract, not production cloud/storage",
+    "No actual participant recruited",
+    "Main/PWA public release untouched"
+  ]
+}
