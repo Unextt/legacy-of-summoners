@@ -579,6 +579,7 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 
 .safe-confirm-overlay .info-sheet{max-width:430px}
 .safe-confirm-overlay #safe-confirm-copy p+p{margin-top:5px}
+.save-import-profile{overflow-wrap:anywhere}
 .safe-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .safe-confirm-actions button{min-height:44px}
 .safe-confirm-actions .safe-confirm-destructive{border-color:#b56b67;color:#ffceca;background:#482c30}

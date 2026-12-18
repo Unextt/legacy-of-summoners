@@ -1289,6 +1289,7 @@ body[data-ui21-section="skills"] .aw-growth{border-color:#6e668b}
 
 .safe-confirm-overlay .info-sheet{max-width:430px}
 .safe-confirm-overlay #safe-confirm-copy p+p{margin-top:5px}
+.save-import-profile{overflow-wrap:anywhere}
 .safe-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .safe-confirm-actions button{min-height:44px}
 .safe-confirm-actions .safe-confirm-destructive{border-color:#b56b67;color:#ffceca;background:#482c30}
@@ -22086,6 +22087,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   "confirm.safe.leaveDungeon.body": ["Прогресс этого похода сбросится. Уже полученная добыча останется.", "This run’s progress will be lost. Loot you already earned stays with you."],
   "confirm.safe.leaveDungeon.key": ["Потраченный ключ не вернётся.", "The spent key will not be refunded."],
   "confirm.safe.leaveDungeon.accept": ["Покинуть", "Leave dungeon"],
+  "confirm.safe.import.title": ["Загрузить сохранение?", "Load this save?"],
+  "confirm.safe.import.body": ["Этот профиль откроется на устройстве. Старые сохранения других версий не изменятся.", "This profile will open on this device. Saves from earlier game versions will not change."],
+  "confirm.safe.import.replace": ["Профиль на этом устройстве будет заменён. Если прежний профиль читается, игра оставит его копию.", "The save on this device will be replaced. A backup of your current profile will be kept if it passes validation."],
+  "confirm.safe.import.profile": ["{name} · уровень {level}", "{name} · level {level}"],
+  "confirm.safe.import.accept": ["Загрузить", "Load save"],
+  "confirm.safe.import.replaceAccept": ["Заменить профиль", "Replace profile"],
+  "migration.currentActive": ["Заверши текущий бой, выйди из подземелья или останови офлайн-охоту перед импортом.", "Finish the current fight, leave the dungeon, or stop offline hunting before importing."],
+  "migration.currentChanged": ["Сохранение изменилось в другом окне. Обнови игру, затем повтори импорт.", "The save changed in another window. Reload the game before importing again."],
+  "migration.fileSuccess": ["Сохранение загружено.", "Save loaded."],
   "confirm.safe.reset.title": ["Начать игру заново?", "Start a new game?"],
   "confirm.safe.reset.body": ["Текущий герой и его прогресс будут удалены с этого устройства. Отмени, если хочешь сначала сохранить копию.", "This hero and its progress will be deleted from this device. Cancel to export a backup first."],
   "confirm.safe.reset.accept": ["Удалить героя", "Delete hero"],
@@ -31903,28 +31913,48 @@ function decode(G,raw){
  const state=createJournal(G,NEW,()=>null).read(JSON.stringify(p));return state?{ok:true,state,legacy:!wrapped}:{ok:false,reason:'invalid'};
  }catch{return {ok:false,reason:'invalid'};}
 }
-function commit(G,storage,raw,now,{replace=false,legacyCopy=false}={}){
+function commit(G,storage,raw,now,{replace=false,legacyCopy=false,expected}={}){
  const q=decode(G,raw);if(!q.ok)return q;
  if(!Number.isSafeInteger(now)||now<0)return {ok:false,reason:'clock'};
+ let previous=null,bytes=null,previousBackup=null,wrote=false,backed=false;
+ const abort=reason=>{
+  // Only restore values we can still identify as our own; never overwrite a
+  // newer write made in another window while this request was in progress.
+  try{
+   if(wrote&&storage.getItem(NEW)===bytes){
+    if(previous===null)storage.removeItem(NEW);else storage.setItem(NEW,previous);
+   }
+   if(backed&&storage.getItem(NEW)===previous&&storage.getItem(BACKUP)===previous){
+    if(previousBackup===null)storage.removeItem(BACKUP);else storage.setItem(BACKUP,previousBackup);
+   }
+  }catch{}
+  return {ok:false,reason};
+ };
  try{
- const previous=storage.getItem(NEW);
- if(legacyCopy){const source=storage.getItem(OLD),expected=source===null?storage.getItem(ORIGINAL):JSON.stringify({format:LEGACY,payload:JSON.parse(source)});if(expected!==raw)return {ok:false,reason:'sourceChanged'};}
+ previous=storage.getItem(NEW);
+ if(expected!==undefined&&previous!==expected)return {ok:false,reason:'sourceChanged'};
+ if(legacyCopy){const source=storage.getItem(OLD),legacy=source===null?storage.getItem(ORIGINAL):JSON.stringify({format:LEGACY,payload:JSON.parse(source)});if(legacy!==raw)return {ok:false,reason:'sourceChanged'};}
  if(previous!==null&&!replace)return {ok:false,reason:'exists'};
  const state=q.state;state.offlineTarget=null;
  // Old elapsed time is never simulated by the new rules; settle legacy hunts before migration.
  // Preserve a future checkpoint rather than rewinding time after clock changes.
  state.offlineStamp=Math.max(now,state.offlineStamp??0);state.livingWorld=G.LivingWorld.advance(state.livingWorld,now);state.worldChat=G.WorldChat.advance(state.worldChat,state.livingWorld,now);const prevEconomy=state.worldEconomy;state.worldEconomy=G.WorldEconomy.advance(prevEconomy,state.livingWorld,now);const linked=G.WorldEconomy.linkChat(state.worldEconomy,prevEconomy,state.worldChat,state.livingWorld,now);state.worldEconomy=linked.economy;state.worldChat=linked.chat;
- const bytes=JSON.stringify(state);if(!G.load(bytes))return {ok:false,reason:'invalid'};
- let verified=false;
- try{verified=previous!==null&&!!createJournal(G,NEW,()=>null).read(previous)}catch{}
- if(verified){storage.setItem(BACKUP,previous);if(storage.getItem(BACKUP)!==previous)return {ok:false,reason:'storage'};}
- // localStorage setItem is atomic on quota failure. The original key is never written.
+ bytes=JSON.stringify(state);const journal=createJournal(G,NEW,()=>null);
+ if(!journal.read(bytes))return {ok:false,reason:'invalid'};
  if(storage.getItem(NEW)!==previous)return {ok:false,reason:'sourceChanged'};
- storage.setItem(NEW,bytes);
- if(storage.getItem(NEW)!==bytes)return {ok:false,reason:'storage'};
+ if(previous!==null&&journal.read(previous)){
+  previousBackup=storage.getItem(BACKUP);
+  if(storage.getItem(NEW)!==previous)return {ok:false,reason:'sourceChanged'};
+  storage.setItem(BACKUP,previous);backed=true;
+  if(storage.getItem(BACKUP)!==previous)return abort('storage');
+ }
+ // Native setItem is atomic on quota failure. The original legacy key is never written.
+ if(storage.getItem(NEW)!==previous)return abort('sourceChanged');
+ storage.setItem(NEW,bytes);wrote=true;
+ if(storage.getItem(NEW)!==bytes)return abort('sourceChanged');
  try{storage.setItem(NEW+'-verified',bytes)}catch{}
- return {ok:true,state,legacy:q.legacy};
- }catch{return {ok:false,reason:'storage'};}
+ return {ok:true,state,bytes,legacy:q.legacy};
+ }catch{return abort('storage');}
 }
 return {OLD,ORIGINAL,NEW,FORMAT,DEV,BACKUP,decode,commit};
 })();
@@ -31945,7 +31975,62 @@ function recoverVerified(){
     restoreOffline();render();
   }catch{message=LosI18n.t('migration.recoverFail');render()}
 }
-function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy});if(!q.ok){message=migrationMessage(q);return false;}s=q.state;storageBytes=localStorage.getItem(KEY);storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';message=LosI18n.t('migration.success');return true;}
+function applyMigration(raw,replace=false,legacyCopy=false,expected){
+ const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy,expected});
+ if(!q.ok){message=expected!==undefined&&q.reason==='sourceChanged'?LosI18n.t('migration.currentChanged'):migrationMessage(q);return false;}
+ s=q.state;storageBytes=q.bytes;storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';
+ if(expected!==undefined){infoStack=[];infoReturn=null;worldPage='field';message=LosI18n.t('migration.fileSuccess');}
+ else message=LosI18n.t('migration.success');
+ return true;
+}
+let saveImportPicker=null;
+const saveImportBusy=()=>!!saveImportPicker||safeConfirmState?.kind==='import';
+function cancelSaveImport(input){
+ if(!saveImportPicker||input&&saveImportPicker.input!==input)return false;
+ saveImportPicker=null;picking=false;
+ return true;
+}
+function startSaveImport(trigger){
+ if(safeConfirmState||saveImportPicker?.reading)return;
+ if(s&&(s.fight||s.run||s.offlineTarget)){message=LosI18n.t('migration.currentActive');render();return;}
+ const input=document.querySelector('#file');
+ if(!input)return;
+ try{
+  const expected=localStorage.getItem(KEY);
+  if(s&&expected!==storageBytes){message=LosI18n.t('migration.currentChanged');render();return;}
+  saveImportPicker={input,expected,trigger,profile:s,reading:false};
+  picking=true;input.value='';input.click();
+ }catch{
+  cancelSaveImport();
+  message=migrationMessage({reason:'storage'});render();
+ }
+}
+async function readSaveImport(input){
+ const q=saveImportPicker,file=input.files?.[0];
+ if(!q||q.input!==input||q.reading)return;
+ if(!file){cancelSaveImport(input);return;}
+ q.reading=true;input.value='';
+ try{
+  const raw=await file.text();
+  if(saveImportPicker!==q)return;
+  if(s!==q.profile||localStorage.getItem(KEY)!==q.expected){
+   message=LosI18n.t('migration.currentChanged');
+  }else{
+   const checked=MIG.decode(G,raw);
+   if(!checked.ok)message=migrationMessage(checked);
+   else{
+    cancelSaveImport(input);
+    showSafeConfirm({kind:'import',trigger:q.trigger,profile:q.profile,expected:q.expected,raw,
+      name:Array.from(checked.state.name).slice(0,48).join(''),level:checked.state.lv});
+    return;
+   }
+  }
+ }catch{
+  if(saveImportPicker!==q)return;
+  message=migrationMessage({reason:'invalid'});
+ }
+ cancelSaveImport(input);render();
+}
 
 restoreOffline();
 
@@ -33381,26 +33466,33 @@ function ordinaryDungeonRun(state){
  return !!state?.run&&Object.hasOwn(G.dungeons,state.run.id)&&!G.Rifts.active(state);
 }
 function safeConfirmValid(q){
- if(!q||!s||s!==q.profile)return false;
+ if(!q||s!==q.profile)return false;
+ if(q.kind==='import')return !s||!s.fight&&!s.run&&!s.offlineTarget;
+ if(!s)return false;
  return q.kind==='reset'?!s.fight:ordinaryDungeonRun(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
 }
 const safeConfirmPausesBattle=()=>safeConfirmState?.kind==='leaveDungeon'&&safeConfirmValid(safeConfirmState);
 function safeConfirmView(){
  const q=safeConfirmState;
  if(!q)return '';
- const kind=q.kind,body=safeConfirmText(kind+'.body'),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const kind=q.kind,importing=kind==='import',replace=importing&&q.expected!==null;
+ const body=safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const summary=importing?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+
   '<section class="inv-sheet info-sheet" role="alertdialog" aria-modal="true" aria-labelledby="safe-confirm-title" aria-describedby="safe-confirm-copy">'+
    '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(kind+'.title'))+'</h2></div>'+
-   '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy"><p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
+   '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(kind+'.accept'),'safeConfirm:accept',false,'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(kind+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,importing&&!replace?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
- const q={kind,trigger,profile:s,run:s.run,room:s.run?.room,fight:s.fight};
- if(!safeConfirmValid(q))return;
+ showSafeConfirm({kind,trigger,profile:s,run:s.run,room:s.run?.room,fight:s.fight});
+}
+function showSafeConfirm(q){
+ if(safeConfirmState||!safeConfirmValid(q))return;
+ if(q.kind==='import'){clearTimeout(messageTimer);message='';}
  safeConfirmState=q;resetBattleClock();render();
  document.querySelector('.safe-confirm-actions [data-act="safeConfirm:cancel"]')?.focus({preventScroll:true});
 }
@@ -33409,13 +33501,17 @@ function finishSafeConfirm(action){
  if(!q||!['accept','cancel'].includes(action))return;
  safeConfirmState=null;resetBattleClock();
  let done=false;
- if(action==='accept'&&safeConfirmValid(q)){
+ if(q.kind==='import'){
+  if(action==='cancel')message=LosI18n.t('migration.cancel');
+  else if(safeConfirmValid(q))done=applyMigration(q.raw,q.expected!==null,false,q.expected);
+ }else if(action==='accept'&&safeConfirmValid(q)){
   done=q.kind==='reset'?resetCurrentHero():rootsPersist(()=>G.retreat(s),journal.read);
  }
  render();
  if(!done){
   [...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===q.trigger&&!b.disabled)?.focus({preventScroll:true});
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
+ else if(q.kind==='import')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
 }
 function safeConfirmKeydown(e){
  if(!safeConfirmState||!['Escape','Tab'].includes(e.key))return false;
@@ -34294,7 +34390,10 @@ function smoothSync(now=performance.now()){
 }
 vfxMotion.addEventListener('change',()=>smoothSync());
 
-function render(){if(safeConfirmState&&!safeConfirmValid(safeConfirmState))safeConfirmState=null;diagnostics?.paint();const section=!s?'entry':tab==='hunt'?(s.fight||s.run?'combat':worldPage):tab==='shop'?shopPage:tab;if(document.body.dataset.ui21Section!==section)document.body.dataset.ui21Section=section;document.body.classList.toggle('collection-fx-off',!collectionFxEnabled);if(battleOptions&&battleOptions!==s?.fight)battleOptions=null;document.body.classList.toggle('battle-stable',!!s&&!!s.fight&&tab==='hunt');document.body.classList.toggle('trade-compact',!!s&&tab==='shop'&&['shop','market','warehouse'].includes(shopPage)&&!s.fight&&!s.run&&storeOk);document.body.classList.toggle('inv-tab',!!s&&tab==='inventory');document.body.classList.toggle('inv-dialog-open',!!s&&tab==='inventory'&&inventoryPage==='gear'&&!!invSelected&&!!s.items[invSelected]);const delta=collectBattleVfx();runtime.observe(s,delta);document.body.classList.toggle('art-entry',!s);if(!s){idlePaint=null;smoothStop();infoStack=[];infoInert();nav.hidden=true;nav.style.display='none';app.innerHTML=`<div class="panel hero race-entry"><img class="menu-emblem" src="assets/r11art/menu-logo.webp" width="384" height="384" alt=""><h1>${LosI18n.t('app.title')}</h1><p>${LosI18n.t('entry.subtitle')}</p>${LosI18n.control()}<form id="create"><input maxlength="20" name="name" aria-label="${LosI18n.t('entry.name')}" placeholder="${LosI18n.t('entry.name')}" autocomplete="off">${raceSelectionView()}<button class="primary full" style="margin-top:12px">${LosI18n.t('entry.begin')}</button></form><p><small>${document.title.split(" — ").at(-1)} · ${LosI18n.t('app.era')}</small></p></div>`+initialMigrationView();window.WorldFX?.sync();return;}if(nav.hidden)nav.hidden=false;if(nav.style.display!=='flex')nav.style.display='flex';paintScreen((s.fight&&tab==='hunt'?'':header())+(!(s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+ ((s.fight||s.run)&&tab!=='hunt'?`<div class="panel row battle-resume"><small>${battlePaused()?LosI18n.t('battle.paused'):s.fight?LosI18n.t('battle.running'):LosI18n.t('battle.run')}</small>${btn(LosI18n.t('battle.return'),'tab:hunt')}</div>`:'')+({hunt,inventory,pets,skills,shop,settings}[tab]())+((s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+(message?`<p class="toast">${esc(LosI18n.message(message))}</p>`:'')+infoSheet()+safeConfirmView());const alertKey=s.fight||s.run?'':eraNavAlerts();
+function render(){if(safeConfirmState&&!safeConfirmValid(safeConfirmState))safeConfirmState=null;diagnostics?.paint();const section=!s?'entry':tab==='hunt'?(s.fight||s.run?'combat':worldPage):tab==='shop'?shopPage:tab;if(document.body.dataset.ui21Section!==section)document.body.dataset.ui21Section=section;document.body.classList.toggle('collection-fx-off',!collectionFxEnabled);if(battleOptions&&battleOptions!==s?.fight)battleOptions=null;document.body.classList.toggle('battle-stable',!!s&&!!s.fight&&tab==='hunt');document.body.classList.toggle('trade-compact',!!s&&tab==='shop'&&['shop','market','warehouse'].includes(shopPage)&&!s.fight&&!s.run&&storeOk);document.body.classList.toggle('inv-tab',!!s&&tab==='inventory');document.body.classList.toggle('inv-dialog-open',!!s&&tab==='inventory'&&inventoryPage==='gear'&&!!invSelected&&!!s.items[invSelected]);const delta=collectBattleVfx();runtime.observe(s,delta);document.body.classList.toggle('art-entry',!s);if(!s){const draft=app.querySelector('#create'),name=draft?.elements.name?.value,race=draft?.querySelector('input[name="race"]:checked')?.value;
+idlePaint=null;smoothStop();infoStack=[];nav.hidden=true;nav.style.display='none';app.innerHTML=`<div class="panel hero race-entry"><img class="menu-emblem" src="assets/r11art/menu-logo.webp" width="384" height="384" alt=""><h1>${LosI18n.t('app.title')}</h1><p>${LosI18n.t('entry.subtitle')}</p>${LosI18n.control()}<form id="create"><input maxlength="20" name="name" aria-label="${LosI18n.t('entry.name')}" placeholder="${LosI18n.t('entry.name')}" autocomplete="off">${raceSelectionView()}<button class="primary full" style="margin-top:12px">${LosI18n.t('entry.begin')}</button></form><p><small>${document.title.split(" — ").at(-1)} · ${LosI18n.t('app.era')}</small></p></div>`+initialMigrationView()+safeConfirmView();
+const next=app.querySelector('#create');if(next&&name!==undefined){next.elements.name.value=name;for(const option of next.querySelectorAll('input[name="race"]'))option.checked=option.value===race;}
+infoInert();window.WorldFX?.sync();return;}if(nav.hidden)nav.hidden=false;if(nav.style.display!=='flex')nav.style.display='flex';paintScreen((s.fight&&tab==='hunt'?'':header())+(!(s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+ ((s.fight||s.run)&&tab!=='hunt'?`<div class="panel row battle-resume"><small>${battlePaused()?LosI18n.t('battle.paused'):s.fight?LosI18n.t('battle.running'):LosI18n.t('battle.run')}</small>${btn(LosI18n.t('battle.return'),'tab:hunt')}</div>`:'')+({hunt,inventory,pets,skills,shop,settings}[tab]())+((s.fight&&tab==='hunt')?pendingLootView()+reportView():'')+(message?`<p class="toast">${esc(LosI18n.message(message))}</p>`:'')+infoSheet()+safeConfirmView());const alertKey=s.fight||s.run?'':eraNavAlerts();
 if(nav.dataset.locale!==LosI18n.language||nav.dataset.current!==tab||nav.dataset.alerts!==alertKey||!nav.firstChild){nav.dataset.locale=LosI18n.language;nav.dataset.current=tab;nav.dataset.alerts=alertKey;updateMarkup(nav,tabs.map(([id,i])=>btn('<b>'+ui12NavIcon(id,i)+'</b>'+esc(LosI18n.t('nav.'+id)),'tab:'+id,false,(tab===id?'selected ':'')+(alertKey.includes(id)?'era-ready':''))).join(''));}const combat=app.querySelector('.echo-combat');if(combat){const available=Math.max(0,Math.floor(nav.getBoundingClientRect().top-combat.getBoundingClientRect().top-window.scrollY-53));const value=available+'px';if(app.style.getPropertyValue('--echo-battle-min')!==value)app.style.setProperty('--echo-battle-min',value);}infoInert();paintBattleVfx(delta);smoothSync();arenaReplayPaint();arenaReplaySync();window.WorldFX?.sync();}
 /* Locale change is presentation-only; preserve the unfinished hero form. */
 LosI18n.subscribe(()=>{
@@ -34362,11 +34461,11 @@ case 'buyerSell':if(tab==='shop'&&shopPage==='market'&&G.sellBuyerOrder(s,rest[0
 case 'petcast':G.petCast(s);break;case 'petmode':s.petMode=s.petMode==='auto'?'manual':'auto';break;case 'retreat':G.retreat(s);break;case 'auto':if(!s.run&&!s.fight?.elite&&!s.fight?.dom){s.auto=!s.auto;if(s.auto){G.clearRewardReport(s);rewardExpanded=false;s.farmReason='';}}break;case 'buy':if(infoStack.at(-1)==='trade/buy:'+v){if(G.buy(s,v))message='Покупка совершена';else message='Покупка недоступна.';}break;case 'equip':G.equip(s,v);break;case 'sellGear':if(G.canSellGear(s,v)&&confirm(LosI18n.t('confirm.sell',{item:invName(v),gold:G.salePrice(s,v)}))){if(G.sellGear(s,v)){message='Предмет продан';if(invSelected===v){invSelected=null;invForge=false;}}}break;case 'invpage':if(['gear','cards','materials','echo','rifts'].includes(v)){inventoryPage=v;invSelected=null;invForge=false;invBulk=false;invMarked.clear();}break;case 'gearPage':gearPage+=v==='next'?1:-1;break;case 'forge':if(s.owned.includes(v)){forgeKey=v;invSelected=v;invForge=true;forgeMode='upgrade';forgeDonorPage=0;}break;case 'forgeMode':if(['upgrade','stones','reforge','transfer','salvage'].includes(v)){forgeMode=v;forgeDonorPage=0;}break;case 'forgeDonor':forgeDonorPage+=v==='next'?1:-1;break;case 'salvage':{const q=G.salvageQuote(s,v);if(q&&confirm(LosI18n.t('confirm.salvage',{item:displayGearName(v),material:displayMaterial(q.mat),count:q.count}))){if(G.salvage(s,v)){invSelected=null;invForge=false;message='Предмет разобран';}}break;}case 'reforge':{const q=G.reforgeQuote(s,rest[0],rest[1]);if(q&&confirm(LosI18n.t('confirm.reforge',{gold:q.gold}))){if(G.reforge(s,rest[0],rest[1]))message='Свойство изменено';}break;}case 'transfer':{const q=G.transferQuote(s,rest[0],rest[1]);if(q&&confirm(LosI18n.t('confirm.transfer',{rank:q.plus,gold:q.gold}))){if(G.transfer(s,rest[0],rest[1]))message='Заточка перенесена';}break;}case 'stoneQuality':if(Number.isInteger(+v)&&+v>=0&&+v<6)stoneQ=+v;break;case 'stoneFamily':if(G.stoneFamilies.some(a=>a[0]===v))stoneFamily=v;break;case 'stoneSource':if(G.stoneFamilies.some(a=>a[0]===v))stoneSource=v;break;case 'stoneExchangeToggle':stoneExchangeOpen=!stoneExchangeOpen;break;case 'stoneCraft':{const q=G.stoneCraftQuote(s,v);if(q&&(G.stoneTypes[v].quality<3||confirm(LosI18n.t('confirm.craftStone',{stone:displayMaterial(v),base:displayMaterial(q.from),gold:q.gold})))&&G.stoneCraft(s,v))message='Камень создан';break;}case 'stoneExchange':{const [from,to]=rest;if(G.stoneTypes[from]&&G.stoneTypes[to]&&(G.stoneTypes[from].quality<2||confirm(LosI18n.t('confirm.exchangeStone',{from:displayMaterial(from),to:displayMaterial(to)})))&&G.stoneExchange(s,from,to))message='Камни обменяны';break;}case 'enchant':{let [id,mode]=rest;
  const ancient=mode==='ancient'||mode==='both',q=G.forgeQuote(s,id,ancient);
  if(q?.risk&&!['both','protect'].includes(mode)&&!confirm(LosI18n.t('confirm.enchant',{item:invName(id),gold:q.cost,chance:Math.round(q.chance*100)})))return;
- if(G.enchant(s,id,Math.random,mode==='protect'||mode==='both',mode==='ancient'||mode==='both'))message=s.log[0];break;}case 'improve':if(G.improve(s,v))message='Предмет улучшен';break;case 'repair':if(G.repair(s,v))message='Предмет восстановлен';break;case 'socket':if(G.socket(s,rest[0],rest[1]))message='Камень установлен';break;case 'unsocket':if(s.items[rest[0]]?.stones[Number(rest[1])]&&confirm(LosI18n.t('confirm.unsocket',{stone:displayMaterial(s.items[rest[0]].stones[Number(rest[1])])})))G.unsocket(s,rest[0],Number(rest[1]));break;case 'cardEquip':G.equipCard(s,rest[0],Number(rest[1]));break;case 'cardCombine':if(G.combineCard(s,rest[0],Number(rest[1])))message=s.log[0];break;case 'upgrade':G.upgrade(s);break;case 'pet':G.assignPet(s,v,'active');break;case 'petSelect':petSelected=v;break;case 'petRole':G.assignPet(s,rest[0],rest[1]);break;case 'petEvolve':if(confirm(LosI18n.t('confirm.evolve')))G.evolvePet(s,v);break;case 'petTrain':G.trainPet(s,rest[0],rest[1]);break;case 'compGear':G.Companions.change(s,...rest);break;case 'petGear':G.improvePetGear(s,rest[0],rest[1]);break;case 'tamingTrain':G.trainTaming(s);break;case 'petEnchant':if(confirm(LosI18n.t(rest[2]==='protect'?'confirm.petEnchantProtected':'confirm.petEnchant',{gold:100*(s.pets[rest[0]].plus+1),chance:Math.round(G.petEnchantChance(s.pets[rest[0]])*100)})))G.enchantPet(s,rest[0],rest[1],Math.random,rest[2]==='protect');break;case 'jobStep':if(G.trainToMilestone(s))message=LosI18n.language==='en'?'Job milestone reached':'Ступень профессии освоена';break;case 'job':if(G.trainJob(s))message='Уровень профессии повышен';break;case 'path':if(confirm(LosI18n.t('confirm.path',{name:Object.hasOwn(G.paths,v)?displayName('path',v):undefined})))G.changePath(s,v);break;case 'spec':if(confirm(LosI18n.t('confirm.spec',{name:Object.hasOwn(G.specs,v)?displayName('spec',v):undefined})))G.specialize(s,v);break;case 'pmTrain':if(G.PM.train(s,v))message='Пассивный навык улучшен';break;case 'pmMilestone':if(G.PM.train(s,v,true))message=LosI18n.language==='ru'?'Освоена ступень мастерства':'Mastery milestone unlocked';break;case 'talentTrain':if(G.Talent.train(s,v))message='Талант улучшен';break;case 'talentReset':if(G.Talent.spent(s)&&confirm(LosI18n.t('confirm.talents',{jp:G.Talent.refund(s)}))&&G.Talent.reset(s))message='Таланты сброшены';break;case 'learn':if(G.learn(s,v))message='Навык улучшен';break;case 'export':{if(s.fight||s.run||s.offlineTarget){message='Сначала заверши бой или останови офлайн-охоту.';break;}let u=URL.createObjectURL(new Blob([JSON.stringify({format:MIG.FORMAT,payload:s},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='summoners-v014-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);break}case 'import':picking=true;document.querySelector('#file').click();return;}save();render();if(['tab','world','shopPage','invpage','zone','fight','tame','tameMirror','dungeon','nextRoom','domHome','domPage','domTier','domBack','domDetail','domFight'].includes(k))window.scrollTo(0,k==='tab'&&!s.fight&&!s.run?(era().positions.get(tab)||0):0);if(k==='invOpen'||k==='forge'||k==='invForgeBack')document.querySelector('.inv-sheet-head button')?.focus({preventScroll:true});if(k==='invClose'&&invReturnAction){[...document.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===invReturnAction)?.focus({preventScroll:true});invReturnAction=null;}if(k==='petSelect')document.getElementById('petDetail')?.scrollIntoView({block:'start'});if(message){clearTimeout(messageTimer);messageTimer=setTimeout(()=>{message='';if(!picking)render()},2200);}}
+ if(G.enchant(s,id,Math.random,mode==='protect'||mode==='both',mode==='ancient'||mode==='both'))message=s.log[0];break;}case 'improve':if(G.improve(s,v))message='Предмет улучшен';break;case 'repair':if(G.repair(s,v))message='Предмет восстановлен';break;case 'socket':if(G.socket(s,rest[0],rest[1]))message='Камень установлен';break;case 'unsocket':if(s.items[rest[0]]?.stones[Number(rest[1])]&&confirm(LosI18n.t('confirm.unsocket',{stone:displayMaterial(s.items[rest[0]].stones[Number(rest[1])])})))G.unsocket(s,rest[0],Number(rest[1]));break;case 'cardEquip':G.equipCard(s,rest[0],Number(rest[1]));break;case 'cardCombine':if(G.combineCard(s,rest[0],Number(rest[1])))message=s.log[0];break;case 'upgrade':G.upgrade(s);break;case 'pet':G.assignPet(s,v,'active');break;case 'petSelect':petSelected=v;break;case 'petRole':G.assignPet(s,rest[0],rest[1]);break;case 'petEvolve':if(confirm(LosI18n.t('confirm.evolve')))G.evolvePet(s,v);break;case 'petTrain':G.trainPet(s,rest[0],rest[1]);break;case 'compGear':G.Companions.change(s,...rest);break;case 'petGear':G.improvePetGear(s,rest[0],rest[1]);break;case 'tamingTrain':G.trainTaming(s);break;case 'petEnchant':if(confirm(LosI18n.t(rest[2]==='protect'?'confirm.petEnchantProtected':'confirm.petEnchant',{gold:100*(s.pets[rest[0]].plus+1),chance:Math.round(G.petEnchantChance(s.pets[rest[0]])*100)})))G.enchantPet(s,rest[0],rest[1],Math.random,rest[2]==='protect');break;case 'jobStep':if(G.trainToMilestone(s))message=LosI18n.language==='en'?'Job milestone reached':'Ступень профессии освоена';break;case 'job':if(G.trainJob(s))message='Уровень профессии повышен';break;case 'path':if(confirm(LosI18n.t('confirm.path',{name:Object.hasOwn(G.paths,v)?displayName('path',v):undefined})))G.changePath(s,v);break;case 'spec':if(confirm(LosI18n.t('confirm.spec',{name:Object.hasOwn(G.specs,v)?displayName('spec',v):undefined})))G.specialize(s,v);break;case 'pmTrain':if(G.PM.train(s,v))message='Пассивный навык улучшен';break;case 'pmMilestone':if(G.PM.train(s,v,true))message=LosI18n.language==='ru'?'Освоена ступень мастерства':'Mastery milestone unlocked';break;case 'talentTrain':if(G.Talent.train(s,v))message='Талант улучшен';break;case 'talentReset':if(G.Talent.spent(s)&&confirm(LosI18n.t('confirm.talents',{jp:G.Talent.refund(s)}))&&G.Talent.reset(s))message='Таланты сброшены';break;case 'learn':if(G.learn(s,v))message='Навык улучшен';break;case 'export':{if(s.fight||s.run||s.offlineTarget){message='Сначала заверши бой или останови офлайн-охоту.';break;}let u=URL.createObjectURL(new Blob([JSON.stringify({format:MIG.FORMAT,payload:s},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='summoners-v014-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);break}case 'import':startSaveImport(k);return;}save();render();if(['tab','world','shopPage','invpage','zone','fight','tame','tameMirror','dungeon','nextRoom','domHome','domPage','domTier','domBack','domDetail','domFight'].includes(k))window.scrollTo(0,k==='tab'&&!s.fight&&!s.run?(era().positions.get(tab)||0):0);if(k==='invOpen'||k==='forge'||k==='invForgeBack')document.querySelector('.inv-sheet-head button')?.focus({preventScroll:true});if(k==='invClose'&&invReturnAction){[...document.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===invReturnAction)?.focus({preventScroll:true});invReturnAction=null;}if(k==='petSelect')document.getElementById('petDetail')?.scrollIntoView({block:'start'});if(message){clearTimeout(messageTimer);messageTimer=setTimeout(()=>{message='';if(!picking)render()},2200);}}
 // iOS can ignore viewport maximum-scale; suppress multi-touch zoom only in the game.
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
-document.addEventListener('keydown',e=>{if(!document.body.classList.contains('inv-dialog-open'))return;if(e.key==='Escape'){e.preventDefault();act('invClose');}else if(e.key==='Tab'){const q=[...document.querySelectorAll('.inv-sheet button:not(:disabled), .inv-sheet select:not(:disabled)')];if(q.length&&(e.shiftKey&&document.activeElement===q[0]||!e.shiftKey&&document.activeElement===q.at(-1))){e.preventDefault();(e.shiftKey?q.at(-1):q[0]).focus();}}});document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!s&&b?.dataset.act==='recoverVerified'){recoverVerified();return;}if(b&&!b.disabled&&b.dataset.act==='migrateLegacy'&&!s){const raw=legacyRaw();if(raw&&confirm(LosI18n.t('migration.confirmCopy')))applyMigration(raw,false,true);render();return;}if(b&&!b.disabled&&b.dataset.act==='importInitial'&&!s){picking=true;document.querySelector('#file').click();return;}if(b&&!b.disabled&&s){if(b.dataset.act==='soundToggle'){toggleSound();return;}if(b.dataset.act==='vfxToggle'){toggleVfx();return;}if(b.dataset.act==='collectionFxToggle'){toggleCollectionFx();return;}const combat=!!s.fight;act(b.dataset.act);if(!combat&&!s?.fight)sound('click')}});document.addEventListener('submit',e=>{if(e.target.id==='worldChatForm'){e.preventDefault();if(!s||infoStack.at(-1)!=='worldchat')return;const input=e.target.elements.chatMessage;const next=G.WorldChat.send(s.worldChat,s.livingWorld,Date.now(),input.value,s);if(!next){message=LosI18n.t('chat.ui.cooldown');render();return;}if(worldChatChange(next))input.value='';render();return;}if(e.target.id==='create'){e.preventDefault();try{if(localStorage.getItem(KEY)!==null){message=LosI18n.t('entry.existing');render();return;}}catch{message=LosI18n.t('entry.storage');render();return;}const data=new FormData(e.target);s=G.fresh(data.get('name'),data.get('race'),{starterWolf:true});tab='hunt';worldPage='field';save();render()}});document.addEventListener('cancel',e=>{if(e.target.id==='file')picking=false});document.addEventListener('change',async e=>{if(s&&e.target.matches('select[data-rift]')){act((e.target.dataset.rift==='filter'?'riftFilter:':'riftSort:')+e.target.value);return;}if(s&&e.target.matches('select[data-inv]')){act((e.target.dataset.inv==='slot'?'invSlot:':'invSort:')+e.target.value);return;}if(e.target.id==='file'&&e.target.files[0]){picking=false;const raw=await e.target.files[0].text(),q=MIG.decode(G,raw);if(!q.ok)message=migrationMessage(q);else if(confirm(LosI18n.t('migration.confirmImport')))applyMigration(raw,true);else message=LosI18n.t('migration.cancel');render()}});let last=performance.now(),saveElapsed=0,carry=0;setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;if(s&&!document.hidden){if(battlePaused()||safeConfirmPausesBattle()||!storeOk&&(rift.active(s)||s.fight?.dom||G.Roots.active(s))){carry=0;}else{carry+=dt;while(carry>=.25){const before=s.kills,was=!!s.fight;
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('inv-dialog-open'))return;if(e.key==='Escape'){e.preventDefault();act('invClose');}else if(e.key==='Tab'){const q=[...document.querySelectorAll('.inv-sheet button:not(:disabled), .inv-sheet select:not(:disabled)')];if(q.length&&(e.shiftKey&&document.activeElement===q[0]||!e.shiftKey&&document.activeElement===q.at(-1))){e.preventDefault();(e.shiftKey?q.at(-1):q[0]).focus();}}});document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(safeConfirmState){if(b&&!b.disabled&&b.dataset.act.startsWith('safeConfirm:'))finishSafeConfirm(b.dataset.act.split(':')[1]);return;}if(saveImportPicker?.reading)return;if(saveImportPicker&&b&&!['import','importInitial'].includes(b.dataset.act))cancelSaveImport();if(!s&&b?.dataset.act==='recoverVerified'){recoverVerified();return;}if(b&&!b.disabled&&b.dataset.act==='migrateLegacy'&&!s){const raw=legacyRaw();if(raw&&confirm(LosI18n.t('migration.confirmCopy')))applyMigration(raw,false,true);render();return;}if(b&&!b.disabled&&b.dataset.act==='importInitial'&&!s){startSaveImport('importInitial');return;}if(b&&!b.disabled&&s){if(b.dataset.act==='soundToggle'){toggleSound();return;}if(b.dataset.act==='vfxToggle'){toggleVfx();return;}if(b.dataset.act==='collectionFxToggle'){toggleCollectionFx();return;}const combat=!!s.fight;act(b.dataset.act);if(!combat&&!s?.fight)sound('click')}});document.addEventListener('submit',e=>{if(safeConfirmState||saveImportPicker?.reading){e.preventDefault();return;}if(saveImportPicker)cancelSaveImport();if(e.target.id==='worldChatForm'){e.preventDefault();if(!s||infoStack.at(-1)!=='worldchat')return;const input=e.target.elements.chatMessage;const next=G.WorldChat.send(s.worldChat,s.livingWorld,Date.now(),input.value,s);if(!next){message=LosI18n.t('chat.ui.cooldown');render();return;}if(worldChatChange(next))input.value='';render();return;}if(e.target.id==='create'){e.preventDefault();try{if(localStorage.getItem(KEY)!==null){message=LosI18n.t('entry.existing');render();return;}}catch{message=LosI18n.t('entry.storage');render();return;}const data=new FormData(e.target);s=G.fresh(data.get('name'),data.get('race'),{starterWolf:true});tab='hunt';worldPage='field';save();render()}});document.addEventListener('cancel',e=>{if(e.target.id==='file')cancelSaveImport(e.target)});document.addEventListener('change',async e=>{if(s&&e.target.matches('select[data-rift]')){act((e.target.dataset.rift==='filter'?'riftFilter:':'riftSort:')+e.target.value);return;}if(s&&e.target.matches('select[data-inv]')){act((e.target.dataset.inv==='slot'?'invSlot:':'invSort:')+e.target.value);return;}if(e.target.id==='file')await readSaveImport(e.target)});let last=performance.now(),saveElapsed=0,carry=0;setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;if(saveImportBusy()){carry=0;return;}if(s&&!document.hidden){if(battlePaused()||safeConfirmPausesBattle()||!storeOk&&(rift.active(s)||s.fight?.dom||G.Roots.active(s))){carry=0;}else{carry+=dt;while(carry>=.25){const before=s.kills,was=!!s.fight;
 const run=s.run,room=run?.room,prior=rift.active(s),priorDom=!!s.fight?.dom,priorRoots=G.Roots.active(s);
 G.tick(s,Math.random,.25);
 if(((prior||rift.active(s)||priorRoots)&&(run!==s.run||room!==s.run?.room||was!==!!s.fight)||priorDom&&!s.fight)&&!save()){
@@ -34375,5 +34474,5 @@ if(((prior||rift.active(s)||priorRoots)&&(run!==s.run||room!==s.run?.room||was!=
   message=priorRoots?rootsText('saveError'):priorDom?'Сохранение Вечности недоступно. Обнови страницу.':'Сохранение разлома недоступно. Обнови страницу.';
   carry=0;
   break;
-}if(s.kills>before||priorDom&&!s.fight&&!s.log[0]?.startsWith('Поражение.'))sound('win');else if(was&&!s.fight&&s.log[0]?.startsWith('Поражение.'))sound('loss');carry-=.25;}}saveElapsed+=dt;if(saveElapsed>=1){save();saveElapsed=0;}if(!picking&&(s.fight||now-lastPaint>=1000)){render();lastPaint=now;} }},250);document.addEventListener('visibilitychange',()=>{smoothStop();if(vfxState)G.vfxObserve(vfxState,false);vfxState=null;vfxFight=null;vfxClear();last=performance.now();carry=0;lastPaint=0;if(document.hidden){hiddenCheckpoint=save();}else if(s){if(storeOk)restoreOffline(true);hiddenCheckpoint=false;render()}});window.addEventListener('pagehide',()=>{smoothStop();if(!hiddenCheckpoint)hiddenCheckpoint=save()});window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden&&hiddenCheckpoint&&s){if(storeOk)restoreOffline(true);hiddenCheckpoint=false;render()}});render();
+}if(s.kills>before||priorDom&&!s.fight&&!s.log[0]?.startsWith('Поражение.'))sound('win');else if(was&&!s.fight&&s.log[0]?.startsWith('Поражение.'))sound('loss');carry-=.25;}}saveElapsed+=dt;if(saveElapsed>=1){save();saveElapsed=0;}if(!picking&&(s.fight||now-lastPaint>=1000)){render();lastPaint=now;} }},250);document.addEventListener('visibilitychange',()=>{smoothStop();if(vfxState)G.vfxObserve(vfxState,false);vfxState=null;vfxFight=null;vfxClear();last=performance.now();carry=0;lastPaint=0;if(saveImportBusy()){hiddenCheckpoint=false;return;}if(document.hidden){hiddenCheckpoint=save();}else if(s){if(storeOk)restoreOffline(true);hiddenCheckpoint=false;render()}});window.addEventListener('pagehide',()=>{smoothStop();if(!hiddenCheckpoint&&!saveImportBusy())hiddenCheckpoint=save()});window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden&&hiddenCheckpoint&&s&&!saveImportBusy()){if(storeOk)restoreOffline(true);hiddenCheckpoint=false;render()}});render();
 </script><script src="pwa.js" defer></script></body></html>

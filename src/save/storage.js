@@ -16,7 +16,62 @@ function recoverVerified(){
     restoreOffline();render();
   }catch{message=LosI18n.t('migration.recoverFail');render()}
 }
-function applyMigration(raw,replace=false,legacyCopy=false){const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy});if(!q.ok){message=migrationMessage(q);return false;}s=q.state;storageBytes=localStorage.getItem(KEY);storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';message=LosI18n.t('migration.success');return true;}
+function applyMigration(raw,replace=false,legacyCopy=false,expected){
+ const q=MIG.commit(G,localStorage,raw,Date.now(),{replace,legacyCopy,expected});
+ if(!q.ok){message=expected!==undefined&&q.reason==='sourceChanged'?LosI18n.t('migration.currentChanged'):migrationMessage(q);return false;}
+ s=q.state;storageBytes=q.bytes;storeOk=true;offlineReport=null;invReset();inventoryPage='gear';regionOpen=false;forgeKey=null;petSelected=null;tab='hunt';
+ if(expected!==undefined){infoStack=[];infoReturn=null;worldPage='field';message=LosI18n.t('migration.fileSuccess');}
+ else message=LosI18n.t('migration.success');
+ return true;
+}
+let saveImportPicker=null;
+const saveImportBusy=()=>!!saveImportPicker||safeConfirmState?.kind==='import';
+function cancelSaveImport(input){
+ if(!saveImportPicker||input&&saveImportPicker.input!==input)return false;
+ saveImportPicker=null;picking=false;
+ return true;
+}
+function startSaveImport(trigger){
+ if(safeConfirmState||saveImportPicker?.reading)return;
+ if(s&&(s.fight||s.run||s.offlineTarget)){message=LosI18n.t('migration.currentActive');render();return;}
+ const input=document.querySelector('#file');
+ if(!input)return;
+ try{
+  const expected=localStorage.getItem(KEY);
+  if(s&&expected!==storageBytes){message=LosI18n.t('migration.currentChanged');render();return;}
+  saveImportPicker={input,expected,trigger,profile:s,reading:false};
+  picking=true;input.value='';input.click();
+ }catch{
+  cancelSaveImport();
+  message=migrationMessage({reason:'storage'});render();
+ }
+}
+async function readSaveImport(input){
+ const q=saveImportPicker,file=input.files?.[0];
+ if(!q||q.input!==input||q.reading)return;
+ if(!file){cancelSaveImport(input);return;}
+ q.reading=true;input.value='';
+ try{
+  const raw=await file.text();
+  if(saveImportPicker!==q)return;
+  if(s!==q.profile||localStorage.getItem(KEY)!==q.expected){
+   message=LosI18n.t('migration.currentChanged');
+  }else{
+   const checked=MIG.decode(G,raw);
+   if(!checked.ok)message=migrationMessage(checked);
+   else{
+    cancelSaveImport(input);
+    showSafeConfirm({kind:'import',trigger:q.trigger,profile:q.profile,expected:q.expected,raw,
+      name:Array.from(checked.state.name).slice(0,48).join(''),level:checked.state.lv});
+    return;
+   }
+  }
+ }catch{
+  if(saveImportPicker!==q)return;
+  message=migrationMessage({reason:'invalid'});
+ }
+ cancelSaveImport(input);render();
+}
 
 restoreOffline();
 
