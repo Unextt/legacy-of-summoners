@@ -1,0 +1,99 @@
+{
+  "stage": "R1.4 isolated progression lab",
+  "runtimeCommit": "98c9c784f2a098ca2915d3d7445ed4c0feb2d7bb",
+  "base": "2a07a6cc86b9f3c8d79df29e67afece465e21f83",
+  "htmlSha256": "74b1bd6780d08d9c6ee951127fc56525fd588ee17b52378f0f829a1e4adf4b93",
+  "cacheSuffix": "def9a25d9abc35c6",
+  "package": {
+    "manifestEntries": 1339,
+    "packagedFiles": 1341,
+    "offline": [
+      "Chromium",
+      "WebKit 26.0"
+    ],
+    "viewportWidths": [
+      320,
+      393,
+      430
+    ],
+    "languages": [
+      "ru",
+      "en"
+    ],
+    "networkProof": "independent failed origin request, then new page and cached navigation"
+  },
+  "targeted": {
+    "paths": 3,
+    "specializations": 15,
+    "activeSkillRiders": 45,
+    "pairedCastConditions": 360,
+    "conditionalSignatures": 15,
+    "modifiedTalentOpeners": 45,
+    "modifiedTalentCapstones": 45,
+    "unchangedIntermediateTalentNodes": 90,
+    "allTalentRankPurchaseChecks": 540,
+    "racePathPairings": 9,
+    "matchedEncounters": 132,
+    "compatibility": {
+      "oldSpecSaves": 15,
+      "arenaDuels": 45,
+      "offlineHunts": 15,
+      "dungeons": 18,
+      "riftTiers": 8
+    }
+  },
+  "pyroFrostking": {
+    "bossHP": 112132,
+    "seconds": [
+      71.5,
+      55.75
+    ],
+    "periodicDamage": [
+      8105,
+      23808
+    ],
+    "periodicSharePct": [
+      7.23,
+      21.23
+    ],
+    "minMana": [
+      25.89,
+      147.99
+    ],
+    "candidateWithoutMeteor": {
+      "seconds": 65,
+      "periodicSharePct": 20.16
+    },
+    "sequence": "fixed 0.5; two additional seeded sequences ~18% periodic damage on candidate"
+  },
+  "candidateAssassin80": {
+    "scenario": "equal-cost sustain and crit gear; each group three Frostking encounters",
+    "chancePct": [
+      35,
+      57.76
+    ],
+    "critMultiplier": [
+      1.65,
+      2.035
+    ],
+    "meanRolledHeroHit": [
+      1934,
+      2592
+    ],
+    "meanVictorySeconds": [
+      52.42,
+      39.5
+    ],
+    "glasskingWins": [
+      0,
+      0
+    ]
+  },
+  "limitations": [
+    "not a full campaign or FULL QA",
+    "physical iPhone not tested",
+    "3 known 180-second Eternity King timeouts under both versions; diagnostic 45-fight wins 9→17 and defeats 33→25",
+    "endgame build economy and actual players require playtesting",
+    "no deployment, user save edits or main/release changes"
+  ]
+}

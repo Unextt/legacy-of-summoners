@@ -6,7 +6,9 @@ const asset=p=>assert(files.has(p)&&fs.existsSync(p),String(p));
 const seen=new Set(),counts={};
 for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests','specs','paths','tradeGoods','bossCards','guildContracts','Echo','Rifts']){
  if(name==='skills'){
-  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend))),JSON.stringify(stable.skills),'legacy skills');
+  // Pilot 2a07a6c corrected only the Meteor description in this legacy catalog.
+  const expected={...stable.skills,sig_pyro:{...stable.skills.sig_pyro,desc:'Наносит магический урон и поджигает цель, не сбивая более сильное горение.'}};
+  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.skills).filter(([,a])=>!a.legend))),JSON.stringify(expected),'legacy skills including corrected Meteor text');
   assert.equal(Object.keys(G.skills).filter(k=>G.skills[k].legend).length,45);
  }else if(name==='gear'){
   assert.equal(JSON.stringify(Object.fromEntries(Object.entries(G.gear).filter(([,g])=>!g.fate&&!g.art32))),JSON.stringify(stable.gear),'legacy gear');
@@ -24,6 +26,13 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
    return {...e,hp:Math.ceil(e.hp*f),riftHp:e.hp};
   });
   assert.deepEqual(JSON.parse(JSON.stringify(G.enemies)),JSON.parse(JSON.stringify(expected)),'R1.3 enemy balance');
+ }else if(name==='Echo'){
+  // Stats and role labels were deliberately redesigned for the 8 wing shapes.
+  // Pin their verified data and still require byte-identical old catalog metadata.
+  const expected=JSON.parse(JSON.stringify(stable.Echo)),wings=Object.entries(G.Echo.catalog).filter(([id])=>/^w[0-5]-[0-7]$/.test(id)).map(([id,v])=>[id,v.stats,v.role]);
+  assert.equal(wings.length,48);assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(wings)).digest('hex'),'f48458c5f2a7a0994dbf735a267f5b9a7117b4cd192863c349b7696d66731544','wing budget and bilingual role data');
+  for(const [id,stats,role] of wings)Object.assign(expected.catalog[id],{stats,role});
+  assert.equal(JSON.stringify(G.Echo),JSON.stringify(expected),'only approved wing stats and roles changed');
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }
