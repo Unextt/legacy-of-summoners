@@ -881,6 +881,9 @@ button,select,.inv-cell{touch-action:manipulation}
 .city-emblem {display:inline-block;width:34px;height:34px;flex-shrink:0;vertical-align:middle;background-image:var(--city-emblem);background-size:600% 600%;background-position:var(--city-x) var(--city-y)}
 .city-heraldry.city-emblem {width:44px;height:44px;border:0;border-radius:0;background-color:transparent}
 .city-title-mark.city-emblem {border:0;background-color:transparent}
+.city-title-mark.city-title-inline {min-width:0;width:22px;height:22px}
+.city-title-current .city-active-title {min-width:0;flex:1;overflow-wrap:anywhere}
+.city-title-current button {flex:none;white-space:nowrap}
 .city-rank-mark {height:auto;padding:2px;line-height:1;font-size:10px}
 .city-icon-mini {width:22px;height:22px;margin-right:2px}
 .city-standing b {display:flex;align-items:center}
@@ -19485,8 +19488,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "High quality, minimum roll in range."
   ],
   "ui.label.380": [
-    "◆ Уникальный эффект",
-    "◆ Unique effect"
+    "Уникальный эффект",
+    "Unique effect"
   ],
   "ui.label.381": [
     "Сравнение условных эффектов",
@@ -22225,6 +22228,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Продать камень за {gold} золота?",
     "Sell the rift stone for {gold} gold?"
   ],
+  "confirm.safe.sell.title": ["Продажа предмета", "Sell item"],
+  "confirm.safe.sell.accept": ["Продать", "Sell"],
+  "confirm.safe.bulkSell.title": ["Продажа предметов", "Sell items"],
+  "confirm.safe.bulkSell.accept": ["Продать", "Sell"],
+  "confirm.safe.bulkSalvage.title": ["Разбор предметов", "Salvage items"],
+  "confirm.safe.bulkSalvage.accept": ["Разобрать", "Salvage"],
+  "confirm.safe.leaveRift.title": ["Выход из разлома", "Leave the rift"],
+  "confirm.safe.leaveRift.accept": ["Покинуть разлом", "Leave the rift"],
+  "confirm.safe.transaction.changed": ["Предметы или условия изменились. Проверь выбор и попробуй снова.", "The items or terms have changed. Check your selection and try again."],
+  "confirm.safe.transaction.failed": ["Не удалось сохранить действие. Обнови игру, затем попробуй снова.", "The action wasn’t saved. Reload the game and try again."],
   "confirm.leaveRift": [
     "Покинуть разлом? Потраченный камень и награда за прохождение будут потеряны.",
     "Leave the rift? The consumed stone and completion reward will be lost."
@@ -33082,6 +33095,38 @@ function invRankArrow(delta){return delta?'<span class="inv-rank-delta '+(delta>
 function invRankNote(g,current){if(!current)return '';const d=gearRankDelta(g,current);return LosI18n.t('inventory.ui.wornRank',{rank:gearDisplayRank(current)})+(d?' · '+(d>0?'▲ +':'▼ −')+Math.abs(d):LosI18n.t('inventory.ui.sameRank'));}
 function invReset(){invSlot='all';invSort='new';invSelected=null;invForge=false;invBulk=false;invMarked.clear();invReturnAction=null;gearFilter='all';gearPage=0;}
 function invFiltered(){const worn=G.equipped(s);let ids=s.owned.filter(k=>(gearFilter==='all'||gearFilter==='sets'&&!!G.setFamily(k)||gearFilter==='unique'&&!!G.gearFor(k).fate||gearFilter==='equipped'&&worn.includes(k)||gearFilter==='spare'&&!worn.includes(k)||gearFilter==='favorite'&&s.items[k].favorite===true)&&(invSlot==='all'||G.gearFor(k).slot===invSlot));if(invSort==='new')ids.reverse();else if(invSort==='rarity')ids.sort((a,b)=>G.rarityOf(s.items[b],G.gearFor(b))-G.rarityOf(s.items[a],G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv);else if(invSort==='rank')ids.sort((a,b)=>gearDisplayRank(G.gearFor(b))-gearDisplayRank(G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='level')ids.sort((a,b)=>G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='name')ids.sort((a,b)=>G.gearFor(a).name.localeCompare(G.gearFor(b).name,'ru'));return ids;}
+const invConfirmKind={sellGear:'sell',invSellMarked:'bulkSell',invSalvageMarked:'bulkSalvage'};
+function inventoryQuote(action,ids){
+ if(!ids.length||new Set(ids).size!==ids.length)return null;
+ const kind=invConfirmKind[action],one=kind==='sell';
+ if(one?ids.length!==1||!G.canSellGear(s,ids[0]):!invBulk||invMarked.size!==ids.length||!ids.every(id=>invMarked.has(id)&&G.manualBulkEligible(s,id)))return null;
+ const count=ids.length;
+ const values=kind==='bulkSalvage'?G.bulkSalvageQuote(s,ids):{gold:ids.reduce((sum,id)=>sum+G.salePrice(s,id),0)};
+ if(!values||kind==='bulkSell'&&!Number.isSafeInteger(s.gold+values.gold))return null;
+ const params=kind==='bulkSalvage'?{count,loot:Object.entries(values).map(([m,n])=>displayMaterial(m)+' ×'+n).join(', ')}:
+  one?{item:invName(ids[0]),gold:values.gold}:{count,gold:values.gold};
+ return {params,stamp:JSON.stringify([values,ids.map(id=>s.items[id])])};
+}
+function confirmInventory(action,trigger,id){
+ if(!s||tab!=='inventory'||inventoryPage!=='gear'||infoStack.length||picking||!Object.hasOwn(invConfirmKind,action))return;
+ const ids=id?[id]:[...invMarked],q=inventoryQuote(action,ids);
+ if(q)showSafeConfirm({kind:'inventory',profile:s,trigger,action,ids,...q});
+}
+function applyInventoryConfirm(q){
+ if(inventoryQuote(q.action,q.ids)?.stamp!==q.stamp){message=safeConfirmText('transaction.changed');return false;}
+ const single=q.action==='sellGear',salvage=q.action==='invSalvageMarked';
+ if(!rootsPersist(()=>single?G.sellGear(s,q.ids[0]):salvage?G.bulkSalvage(s,q.ids):G.bulkSellGear(s,q.ids),journal.read)){
+  message=safeConfirmText('transaction.failed');return false;
+ }
+ if(single){
+  message='Предмет продан';
+  if(invSelected===q.ids[0]){invSelected=null;invForge=false;}
+ }else{
+  message=(salvage?'Разобрано предметов: ':'Продано предметов: ')+q.ids.length;
+  invMarked.clear();invBulk=false;
+ }
+ return true;
+}
 function invPrune(){for(const id of invMarked)if(!G.manualBulkEligible(s,id))invMarked.delete(id);if(invSelected&&!s.owned.includes(invSelected)){invSelected=null;invForge=false;}}
 function invCellLabel(k,g,a,worn,mark,delta){
  const t=(key,values)=>LosI18n.t('inventory.ui.'+key,values);
@@ -33177,7 +33222,7 @@ function fateEffectLabel(g){if(g.fate.effect==='shieldReceived')return LosI18n.t
 function fateItemPanel(k){
  const g=G.gearFor(k),a=s.items[k];if(!g?.fate||!a)return '';
  const f=g.fate,source={elite:LosI18n.t('inventory.ui.eliteSource'),boss:LosI18n.t('battle.ui.profile.boss'),dungeon:'Подземелья',rift:'Разломы'}[f.source];
- return '<section class="item-stat-section fate-item-panel"><h3>'+uiLabel("◆ Уникальный эффект")+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(LosI18n.language==='en'?'The unique effect uses part of this item’s power. A random property has half the value of the same roll on a standard item.':'Часть силы вложена в уникальный эффект. Случайное свойство даёт половину значения такого же броска у обычного предмета.')+'</small><small>'+esc(uiLabel(source))+' · '+petLevelText(g.lv)+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('inventory.ui.effectWorn'))+'</small></section>';
+ return '<section class="item-stat-section fate-item-panel"><h3>'+art('star','#e5c486')+' '+esc(LosI18n.t('ui.label.380'))+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(LosI18n.language==='en'?'The unique effect uses part of this item’s power. A random property has half the value of the same roll on a standard item.':'Часть силы вложена в уникальный эффект. Случайное свойство даёт половину значения такого же броска у обычного предмета.')+'</small><small>'+esc(uiLabel(source))+' · '+petLevelText(g.lv)+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('inventory.ui.effectWorn'))+'</small></section>';
 }
 function fateCompare(k){
  const g=G.gearFor(k);if(!g||G.equipped(s).includes(k))return '';
@@ -33287,7 +33332,7 @@ const cityParcelIcons={supplies:20,gear:21,stones:22,pets:23,forge:24,study:25,b
 const cityIcons={supplies:'potions',forge:'armorCubes',stones:'ruby',study:'skillCubes',boost:'stamina',pets:'cardWolf',treasure:'hiddenKey',wing:'crystal',gear:'cubes',choice:'crystal'};
 const cityChoiceName=k=>(Object.hasOwn(G.City.parcelKinds,k)||k==='wing'||k==='choice')?LosI18n.t('city.parcel.'+k):'';
 const cityBonus=t=>Object.entries(t.bonus).map(([k,n])=>LosI18n.t('city.bonus.'+k)+' +'+n+'%').join(' · ');
-const cityBonusLine=()=>{const t=G.City.active(s);return t?'<small class="city-active-title">◆ '+esc(LosI18n.t('city.title.'+s.cityStory.active))+' · '+esc(cityBonus(t))+'</small>':'';};
+const cityBonusLine=()=>{const t=G.City.active(s);return t?'<small class="city-active-title">'+cityPrism(t,true)+' '+esc(LosI18n.t('city.title.'+s.cityStory.active))+' · '+esc(cityBonus(t))+'</small>':'';};
 function citySelect(id,label,selected,options){
  return '<label class="city-select"><span class="sr-only">'+esc(label)+'</span><select id="'+id+'" aria-label="'+esc(label)+'">'+options.map(([k,n])=>'<option value="'+esc(String(k))+'"'+(String(k)===String(selected)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
 }
@@ -33297,9 +33342,10 @@ function cityEmblem(index,extra=''){
  const a=R10eAssets.cityEmblem(index);
  return a?'<span class="city-emblem '+extra+'" aria-hidden="true" style="--city-emblem:url('+a.path+');--city-x:'+a.x+'%;--city-y:'+a.y+'%"></span>':'';
 }
-function cityPrism(t){
- const k=Object.keys(t.bonus)[0],i={physical:28,boss:29,magic:30,hp:31,pet:32,petXp:32,gold:33,jp:34,xp:34};
- return cityEmblem(i[k]??35,'city-title-mark');
+function cityPrism(t,compact=false){
+ // Title marks are not currencies. The gold bonus stays visible as text.
+ const k=Object.keys(t.bonus)[0],i={physical:28,boss:29,magic:30,hp:31,pet:32,petXp:32,jp:34,xp:34};
+ return cityEmblem(i[k]??35,'city-title-mark'+(compact?' city-title-inline':''));
 }
 function cityPrize(k){return k?'<span class="city-prize">'+(Object.hasOwn(cityParcelIcons,k)?cityEmblem(cityParcelIcons[k],'city-icon-mini'):resourceArt(cityIcons[k],'mini'))+esc(cityChoiceName(k))+'</span>':'';}
 function cityChoose(action,disabled){
@@ -33342,7 +33388,8 @@ function cityReputation(i,rank){
   const r=n+1,reward=G.City.rankReward(i,r),got=s.cityStory.ranks[i+':'+r],open=rank>=r;
   const action='cityRank:'+i+':'+r;
   const merchant=r===2?'<small>'+uiLabel("У торговца откроется региональный товар.")+'</small>':'';
-  const description=r===3?'◆ '+esc(LosI18n.t('city.title.region-'+i)):cityPrize(reward);
+  const titleId='region-'+i;
+  const description=r===3?'<span class="city-title-reward">'+cityPrism(G.City.titles[titleId],true)+' '+esc(LosI18n.t('city.title.'+titleId))+'</span>':cityPrize(reward);
   return '<article class="city-rank"><span class="city-rank-mark">'+cityEmblem(14+r)+cityRoman[r]+'</span><div><h3>'+esc(LosI18n.t('city.rank.'+r))+'</h3><small>'+ LosI18n.t('city.ui.rep',{value:G.City.thresholds[r]})+(got?' · '+LosI18n.t('city.ui.claimed'):open?' · '+LosI18n.t('city.ui.ready'):'')+'</small><div>'+description+'</div>'+merchant+
   (open&&!got?(reward==='choice'?cityChoose(action,busy):btn('Забрать награду',action,busy)): '')+'</div></article>';
  }).join('')+'</section>';
@@ -33572,23 +33619,27 @@ function safeConfirmValid(q){
  if(q.kind==='import')return !s||!s.fight&&!s.run&&!s.offlineTarget;
  if(q.kind==='recover')return !s;
  if(!s)return false;
+ if(q.kind==='inventory')return tab==='inventory'&&inventoryPage==='gear';
+ if(q.kind==='leaveRift')return G.Rifts.active(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
  if(q.kind==='career')return !s.fight&&s.path===q.path&&!s.spec&&(q.action==='path'?!s.path&&Object.hasOwn(G.paths,q.id):G.paths[s.path]?.specs.includes(q.id));
  return q.kind==='reset'?!s.fight:ordinaryDungeonRun(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
 }
-const safeConfirmPausesBattle=()=>safeConfirmState?.kind==='leaveDungeon'&&safeConfirmValid(safeConfirmState);
+const safeConfirmPausesBattle=()=>['leaveDungeon','leaveRift'].includes(safeConfirmState?.kind)&&safeConfirmValid(safeConfirmState);
+const riftExitPending=()=>safeConfirmState?.kind==='leaveRift'&&safeConfirmValid(safeConfirmState);
 function safeConfirmView(){
  const q=safeConfirmState;
  if(!q)return '';
  const kind=q.kind,importing=kind==='import',recovering=kind==='recover',replace=importing&&q.expected!==null;
- const body=kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const label=kind==='inventory'?invConfirmKind[q.action]:kind;
+ const body=kind==='inventory'?LosI18n.t('confirm.'+label,q.params):kind==='leaveRift'?LosI18n.t('confirm.leaveRift'):kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+
   '<section class="inv-sheet info-sheet" role="alertdialog" aria-modal="true" aria-labelledby="safe-confirm-title" aria-describedby="safe-confirm-copy">'+
-   '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(kind+'.title'))+'</h2></div>'+
+   '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(label+'.title'))+'</h2></div>'+
    '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(kind+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
@@ -33610,6 +33661,13 @@ function finishSafeConfirm(action){
   else if(safeConfirmValid(q))done=applyMigration(q.raw,q.expected!==null,false,q.expected);
  }else if(q.kind==='recover'){
   if(action==='accept'&&safeConfirmValid(q))done=applyVerifiedRecovery(q);
+ }else if(q.kind==='inventory'){
+  if(action==='accept'&&safeConfirmValid(q))done=applyInventoryConfirm(q);
+ }else if(q.kind==='leaveRift'){
+  if(action==='accept'&&safeConfirmValid(q)){
+   done=rootsPersist(()=>G.retreat(s),journal.read);
+   if(done)window.scrollTo(0,0);else message=safeConfirmText('transaction.failed');
+  }
  }else if(q.kind==='career'){
   if(action==='accept'&&safeConfirmValid(q)){
    done=rootsPersist(()=>q.action==='path'?G.changePath(s,q.id):G.specialize(s,q.id),journal.read);
@@ -33622,6 +33680,8 @@ function finishSafeConfirm(action){
  if(!done){
   [...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===q.trigger&&!b.disabled)?.focus({preventScroll:true});
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
+ else if(q.kind==='inventory')(app.querySelector('[data-act="invBulk"]')||nav.querySelector('[data-act="tab:inventory"]'))?.focus({preventScroll:true});
+ else if(q.kind==='leaveRift')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
  else if(q.kind==='career')app.querySelector('[data-act="era:growth:job"]')?.focus({preventScroll:true});
  else if(q.kind==='import'||q.kind==='recover')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
 }
@@ -33847,9 +33907,9 @@ function riftAction(k,v,rest){
     },
     riftNext:()=>rift.begin(s),
     riftChoice:()=>rift.choose(s,v==='yes'),
-    riftQuit:()=>rift.active(s)&&confirm(LosI18n.t('confirm.leaveRift'))&&G.retreat(s),
     riftDismiss:()=>{state.last=null;return true;}
   };
+  if(k==='riftQuit'){triggerSafeConfirm('leaveRift',k);return true;}
   if(k==='riftOpen'){tab='hunt';worldPage='rifts';riftPage=0;}
   else if(k==='riftPick'){riftSelection=id;riftForge=null;}
   else if(k==='riftPage'){riftPage+=v==='next'?1:-1;riftSelection=null;riftForge=null;}
@@ -33857,7 +33917,7 @@ function riftAction(k,v,rest){
   else if(k==='riftSort'){riftSort=v;riftSelection=null;riftPage=0;riftForge=null;}
   else if(k==='riftQuote'){riftSelection=id;riftForge=rest[1];}
   else if(Object.hasOwn(action,k)&&riftAtomic(action[k])){
-    if(k==='riftEnter'||k==='riftQuit')window.scrollTo(0,0);
+    if(k==='riftEnter')window.scrollTo(0,0);
     if(k==='riftForge')riftForge=null;
   }
   render();
@@ -34564,7 +34624,7 @@ case 'domConfirm':if(domPage===3&&domDetail?.kind==='item'&&domMarkReady(domDeta
  else message='Пробуждение недоступно';
 }break;
 case 'domFight':if(!G.Dominion.enter(s,rest[0],+rest[1],+rest[2]))message='Проверь здоровье, добычу и условия входа';else{G.clearRewardReport(s);rewardExpanded=false;domDetail=null;domChoice=null;}break;
-case 'combatAuto':G.configureCombatAuto(s,v);break;case 'previewCard':if(Number.isInteger(+v)&&+v>=1&&+v<=5)previewCardRank=+v;break;case 'encounterAccept':if(G.encounterAccept(s))message='Встреча принята';break;case 'encounterSkip':if(G.encounterSkip(s))message='Встреча пропущена';break;case 'encounterDismiss':G.encounterDismiss(s);break;case 'claimPending':if(!G.claimPendingLoot(s))message='Освободи ячейку инвентаря.';break;case 'lootNotify':if(['all','rare','off'].includes(v))s.rewardMeta.notify=v;break;case 'lootHistory':historyExpanded=!historyExpanded;historyPage=0;break;case 'lootPage':historyPage+=v==='next'?1:-1;break;case 'rewardDismiss':G.clearRewardReport(s);rewardExpanded=false;break;case 'rewardExpand':rewardExpanded=!rewardExpanded;break;case 'jump':document.getElementById(v)?.scrollIntoView({block:'start'});return;case 'regionToggle':regionOpen=!regionOpen;break;case 'petCatalog':infoAction('infoOpen','petbook');return;case 'gearFilter':if(['all','equipped','spare','favorite','unique','sets'].includes(v)){gearFilter=v;gearPage=0;}break;case 'invSlot':if(v==='all'||Object.hasOwn(G.slots,v)){invSlot=v;gearPage=0;}break;case 'invSort':if(['new','rank','level','name','rarity'].includes(v)){invSort=v;gearPage=0;}break;case 'invOpen':if(s.owned.includes(v)){invSelected=v;invForge=false;invReturnAction='invOpen:'+v;}break;case 'invClose':invSelected=null;invForge=false;break;case 'invForgeBack':invForge=false;break;case 'invFavorite':if(s.items[v]){G.setFavorite(s,v,!s.items[v].favorite);invMarked.delete(v);}break;case 'invBulk':invBulk=!invBulk;invMarked.clear();invSelected=null;break;case 'invMark':if(invBulk&&G.manualBulkEligible(s,v)){if(invMarked.has(v))invMarked.delete(v);else invMarked.add(v);}break;case 'invMarkPage':if(invBulk)for(const id of invFiltered().slice(gearPage*INV_PAGE,(gearPage+1)*INV_PAGE))if(G.bulkEligible(s,id))invMarked.add(id);break;case 'invMarkAll':if(invBulk)for(const id of s.owned)if(G.manualBulkEligible(s,id))invMarked.add(id);break;case 'invUnmark':invMarked.clear();break;case 'invSellMarked':{const ids=[...invMarked];if(invBulk&&ids.length&&ids.every(id=>G.manualBulkEligible(s,id))&&confirm(LosI18n.t('confirm.bulkSell',{count:ids.length,gold:ids.reduce((n,id)=>n+G.salePrice(s,id),0)}))){if(G.bulkSellGear(s,ids)){message='Продано предметов: '+ids.length;invMarked.clear();invBulk=false;}}break;}case 'invSalvageMarked':{const ids=[...invMarked],q=G.bulkSalvageQuote(s,ids);if(invBulk&&q&&confirm(LosI18n.t('confirm.bulkSalvage',{count:ids.length,loot:Object.entries(q).map(([m,n])=>displayMaterial(m)+' ×'+n).join(', ')}))){if(G.bulkSalvage(s,ids)){message='Разобрано предметов: '+ids.length;invMarked.clear();invBulk=false;}}break;}case 'offlineDismiss':offlineReport=null;offlineLootExpanded=false;break;case 'offlineLootToggle':offlineLootExpanded=!offlineLootExpanded;break;case 'farmSet':{const [key,value]=rest;const val=key==='skills'?value:value==='true'?true:value==='false'?false:Number(value);G.configureFarm(s,key,val);break;}case 'shopPage':shopPage=v;break;case 'marketBuy':{const [key,price,cycle,seller]=rest,q=G.marketQuote(s,key);if(!q||infoStack.at(-1)!=='trade/marketBuy:'+key||rest.length!==4||q.price!==Number(price)||q.cycle!==Number(cycle)||(q.sellerId||'legacy')!==seller){message='Предложение изменилось. Проверь цену.';render();return;}marketAtomic(()=>G.marketBuy(s,key),'Товар куплен');render();return;}case 'marketPost':{
+case 'combatAuto':G.configureCombatAuto(s,v);break;case 'previewCard':if(Number.isInteger(+v)&&+v>=1&&+v<=5)previewCardRank=+v;break;case 'encounterAccept':if(G.encounterAccept(s))message='Встреча принята';break;case 'encounterSkip':if(G.encounterSkip(s))message='Встреча пропущена';break;case 'encounterDismiss':G.encounterDismiss(s);break;case 'claimPending':if(!G.claimPendingLoot(s))message='Освободи ячейку инвентаря.';break;case 'lootNotify':if(['all','rare','off'].includes(v))s.rewardMeta.notify=v;break;case 'lootHistory':historyExpanded=!historyExpanded;historyPage=0;break;case 'lootPage':historyPage+=v==='next'?1:-1;break;case 'rewardDismiss':G.clearRewardReport(s);rewardExpanded=false;break;case 'rewardExpand':rewardExpanded=!rewardExpanded;break;case 'jump':document.getElementById(v)?.scrollIntoView({block:'start'});return;case 'regionToggle':regionOpen=!regionOpen;break;case 'petCatalog':infoAction('infoOpen','petbook');return;case 'gearFilter':if(['all','equipped','spare','favorite','unique','sets'].includes(v)){gearFilter=v;gearPage=0;}break;case 'invSlot':if(v==='all'||Object.hasOwn(G.slots,v)){invSlot=v;gearPage=0;}break;case 'invSort':if(['new','rank','level','name','rarity'].includes(v)){invSort=v;gearPage=0;}break;case 'invOpen':if(s.owned.includes(v)){invSelected=v;invForge=false;invReturnAction='invOpen:'+v;}break;case 'invClose':invSelected=null;invForge=false;break;case 'invForgeBack':invForge=false;break;case 'invFavorite':if(s.items[v]){G.setFavorite(s,v,!s.items[v].favorite);invMarked.delete(v);}break;case 'invBulk':invBulk=!invBulk;invMarked.clear();invSelected=null;break;case 'invMark':if(invBulk&&G.manualBulkEligible(s,v)){if(invMarked.has(v))invMarked.delete(v);else invMarked.add(v);}break;case 'invMarkPage':if(invBulk)for(const id of invFiltered().slice(gearPage*INV_PAGE,(gearPage+1)*INV_PAGE))if(G.bulkEligible(s,id))invMarked.add(id);break;case 'invMarkAll':if(invBulk)for(const id of s.owned)if(G.manualBulkEligible(s,id))invMarked.add(id);break;case 'invUnmark':invMarked.clear();break;case 'invSellMarked':case 'invSalvageMarked':confirmInventory(k,a);return;case 'offlineDismiss':offlineReport=null;offlineLootExpanded=false;break;case 'offlineLootToggle':offlineLootExpanded=!offlineLootExpanded;break;case 'farmSet':{const [key,value]=rest;const val=key==='skills'?value:value==='true'?true:value==='false'?false:Number(value);G.configureFarm(s,key,val);break;}case 'shopPage':shopPage=v;break;case 'marketBuy':{const [key,price,cycle,seller]=rest,q=G.marketQuote(s,key);if(!q||infoStack.at(-1)!=='trade/marketBuy:'+key||rest.length!==4||q.price!==Number(price)||q.cycle!==Number(cycle)||(q.sellerId||'legacy')!==seller){message='Предложение изменилось. Проверь цену.';render();return;}marketAtomic(()=>G.marketBuy(s,key),'Товар куплен');render();return;}case 'marketPost':{
  const goods=G.tradeGoods[rest[0]],price=Math.floor(goods.base*Number(rest[1])/100);
  if(!confirm(LosI18n.t('confirm.list',{item:LosI18n.message(goods.name),price:price,fee:Math.max(1,Math.ceil(price*.05)),tax:Math.ceil(price*.05)})))return;
  }marketAtomic(()=>G.marketPost(s,rest[0],Number(rest[1])),'Лот выставлен');render();return;case 'marketCancel':if(!confirm(LosI18n.t('confirm.cancel')))return;marketAtomic(()=>G.marketCancel(s,Number(v)),'Лот возвращён');render();return;case 'marketCollect':marketAtomic(()=>G.marketCollect(s),'Выручка получена');render();return;case 'warehouse':if(G.warehouseMove(s,rest[0],Number(rest[1]),rest[2]==='in'))message='Ресурсы перемещены';break;case 'soulExchange':if(G.soulExchange(s))message='Обмен выполнен';break;case 'villageRest':if(G.villageRest(s))message='Герой восстановлен';break;case 'tab':
@@ -34573,7 +34633,7 @@ case 'combatAuto':G.configureCombatAuto(s,v);break;case 'previewCard':if(Number.
  tab=v;regionOpen=false;invSelected=null;invForge=false;invBulk=false;invMarked.clear();break;case 'guardRetryDismiss':if(s.guardRetryAdvice==='visible')s.guardRetryAdvice='seen';break;case 'world':if(v==='dominion'){domPage=-1;domDetail=null;domChoice=null;}if(v==='rifts'){riftPage=0;riftForge=null;}worldPage=v;regionOpen=false;dungeonPage=0;break;case 'dungeon':if(G.enterDungeon(s,v)){worldPage='dungeon';infoStack=[];infoReturn=null;}break;case 'nextRoom':if(G.nextRoom(s))G.clearRewardReport(s);break;case 'bossEquip':G.equipBossCard(s,v);break;case 'bossUnequip':G.equipBossCard(s,null);break;case 'zone':if(!s.fight&&!s.run&&G.openZone(s,+v)){s.zone=+v;enemySelected=null;dungeonPage=0;}regionOpen=false;break;case 'fight':if(G.start(s,v)){G.clearRewardReport(s);rewardExpanded=false;s.farmReason='';}break;case 'tameQuality':chooseTameCard(rest[0],Number(rest[1]));render();return;case 'tame':case 'tameMirror':{const [id,q]=rest,e=G.enemies.find(x=>x.id===id);const rank=q===undefined?(e?.pet?tameChoice(e.pet):-1):Number(q);if(rank>=0&&G.start(s,id,true,k==='tameMirror',rank)){G.clearRewardReport(s);rewardExpanded=false;}else message='Выбранная карта или приручение недоступны.';break;}case 'cast':G.cast(s,v);break;case 'potion':G.potion(s);break;case 'guildAccept':if(infoStack.at(-1)==='guild'||inCity()&&cityPage==='guild'){cityAtomic(()=>G.guildAccept(s,v),()=>{message='Контракт принят';});return;}break;
 case 'guildClaim':if(infoStack.at(-1)==='guild'||inCity()&&cityPage==='guild'){cityAtomic(()=>G.guildClaim(s,v),()=>{message='Награда получена';});return;}break;
 case 'buyerSell':if(tab==='shop'&&shopPage==='market'&&G.sellBuyerOrder(s,rest[0],Number(rest[1])))message='Оплата получена';break;
-case 'petcast':G.petCast(s);break;case 'petmode':s.petMode=s.petMode==='auto'?'manual':'auto';break;case 'retreat':G.retreat(s);break;case 'auto':if(!s.run&&!s.fight?.elite&&!s.fight?.dom){s.auto=!s.auto;if(s.auto){G.clearRewardReport(s);rewardExpanded=false;s.farmReason='';}}break;case 'buy':if(infoStack.at(-1)==='trade/buy:'+v){if(G.buy(s,v))message='Покупка совершена';else message='Покупка недоступна.';}break;case 'equip':G.equip(s,v);break;case 'sellGear':if(G.canSellGear(s,v)&&confirm(LosI18n.t('confirm.sell',{item:invName(v),gold:G.salePrice(s,v)}))){if(G.sellGear(s,v)){message='Предмет продан';if(invSelected===v){invSelected=null;invForge=false;}}}break;case 'invpage':if(['gear','cards','materials','echo','rifts'].includes(v)){inventoryPage=v;invSelected=null;invForge=false;invBulk=false;invMarked.clear();}break;case 'gearPage':gearPage+=v==='next'?1:-1;break;case 'forge':if(s.owned.includes(v)){forgeKey=v;invSelected=v;invForge=true;forgeMode='upgrade';forgeDonorPage=0;}break;case 'forgeMode':if(['upgrade','stones','reforge','transfer','salvage'].includes(v)){forgeMode=v;forgeDonorPage=0;}break;case 'forgeDonor':forgeDonorPage+=v==='next'?1:-1;break;case 'salvage':{const q=G.salvageQuote(s,v);if(q&&confirm(LosI18n.t('confirm.salvage',{item:displayGearName(v),material:displayMaterial(q.mat),count:q.count}))){if(G.salvage(s,v)){invSelected=null;invForge=false;message='Предмет разобран';}}break;}case 'reforge':{const q=G.reforgeQuote(s,rest[0],rest[1]);if(q&&confirm(LosI18n.t('confirm.reforge',{gold:q.gold}))){if(G.reforge(s,rest[0],rest[1]))message='Свойство изменено';}break;}case 'transfer':{const q=G.transferQuote(s,rest[0],rest[1]);if(q&&confirm(LosI18n.t('confirm.transfer',{rank:q.plus,gold:q.gold}))){if(G.transfer(s,rest[0],rest[1]))message='Заточка перенесена';}break;}case 'stoneQuality':if(Number.isInteger(+v)&&+v>=0&&+v<6)stoneQ=+v;break;case 'stoneFamily':if(G.stoneFamilies.some(a=>a[0]===v))stoneFamily=v;break;case 'stoneSource':if(G.stoneFamilies.some(a=>a[0]===v))stoneSource=v;break;case 'stoneExchangeToggle':stoneExchangeOpen=!stoneExchangeOpen;break;case 'stoneCraft':{const q=G.stoneCraftQuote(s,v);if(q&&(G.stoneTypes[v].quality<3||confirm(LosI18n.t('confirm.craftStone',{stone:displayMaterial(v),base:displayMaterial(q.from),gold:q.gold})))&&G.stoneCraft(s,v))message='Камень создан';break;}case 'stoneExchange':{const [from,to]=rest;if(G.stoneTypes[from]&&G.stoneTypes[to]&&(G.stoneTypes[from].quality<2||confirm(LosI18n.t('confirm.exchangeStone',{from:displayMaterial(from),to:displayMaterial(to)})))&&G.stoneExchange(s,from,to))message='Камни обменяны';break;}case 'enchant':{let [id,mode]=rest;
+case 'petcast':G.petCast(s);break;case 'petmode':s.petMode=s.petMode==='auto'?'manual':'auto';break;case 'retreat':G.retreat(s);break;case 'auto':if(!s.run&&!s.fight?.elite&&!s.fight?.dom){s.auto=!s.auto;if(s.auto){G.clearRewardReport(s);rewardExpanded=false;s.farmReason='';}}break;case 'buy':if(infoStack.at(-1)==='trade/buy:'+v){if(G.buy(s,v))message='Покупка совершена';else message='Покупка недоступна.';}break;case 'equip':G.equip(s,v);break;case 'sellGear':confirmInventory(k,a,v);return;case 'invpage':if(['gear','cards','materials','echo','rifts'].includes(v)){inventoryPage=v;invSelected=null;invForge=false;invBulk=false;invMarked.clear();}break;case 'gearPage':gearPage+=v==='next'?1:-1;break;case 'forge':if(s.owned.includes(v)){forgeKey=v;invSelected=v;invForge=true;forgeMode='upgrade';forgeDonorPage=0;}break;case 'forgeMode':if(['upgrade','stones','reforge','transfer','salvage'].includes(v)){forgeMode=v;forgeDonorPage=0;}break;case 'forgeDonor':forgeDonorPage+=v==='next'?1:-1;break;case 'salvage':{const q=G.salvageQuote(s,v);if(q&&confirm(LosI18n.t('confirm.salvage',{item:displayGearName(v),material:displayMaterial(q.mat),count:q.count}))){if(G.salvage(s,v)){invSelected=null;invForge=false;message='Предмет разобран';}}break;}case 'reforge':{const q=G.reforgeQuote(s,rest[0],rest[1]);if(q&&confirm(LosI18n.t('confirm.reforge',{gold:q.gold}))){if(G.reforge(s,rest[0],rest[1]))message='Свойство изменено';}break;}case 'transfer':{const q=G.transferQuote(s,rest[0],rest[1]);if(q&&confirm(LosI18n.t('confirm.transfer',{rank:q.plus,gold:q.gold}))){if(G.transfer(s,rest[0],rest[1]))message='Заточка перенесена';}break;}case 'stoneQuality':if(Number.isInteger(+v)&&+v>=0&&+v<6)stoneQ=+v;break;case 'stoneFamily':if(G.stoneFamilies.some(a=>a[0]===v))stoneFamily=v;break;case 'stoneSource':if(G.stoneFamilies.some(a=>a[0]===v))stoneSource=v;break;case 'stoneExchangeToggle':stoneExchangeOpen=!stoneExchangeOpen;break;case 'stoneCraft':{const q=G.stoneCraftQuote(s,v);if(q&&(G.stoneTypes[v].quality<3||confirm(LosI18n.t('confirm.craftStone',{stone:displayMaterial(v),base:displayMaterial(q.from),gold:q.gold})))&&G.stoneCraft(s,v))message='Камень создан';break;}case 'stoneExchange':{const [from,to]=rest;if(G.stoneTypes[from]&&G.stoneTypes[to]&&(G.stoneTypes[from].quality<2||confirm(LosI18n.t('confirm.exchangeStone',{from:displayMaterial(from),to:displayMaterial(to)})))&&G.stoneExchange(s,from,to))message='Камни обменяны';break;}case 'enchant':{let [id,mode]=rest;
  const ancient=mode==='ancient'||mode==='both',q=G.forgeQuote(s,id,ancient);
  if(q?.risk&&!['both','protect'].includes(mode)&&!confirm(LosI18n.t('confirm.enchant',{item:invName(id),gold:q.cost,chance:Math.round(q.chance*100)})))return;
  if(G.enchant(s,id,Math.random,mode==='protect'||mode==='both',mode==='ancient'||mode==='both'))message=s.log[0];break;}case 'improve':if(G.improve(s,v))message='Предмет улучшен';break;case 'repair':if(G.repair(s,v))message='Предмет восстановлен';break;case 'socket':if(G.socket(s,rest[0],rest[1]))message='Камень установлен';break;case 'unsocket':if(s.items[rest[0]]?.stones[Number(rest[1])]&&confirm(LosI18n.t('confirm.unsocket',{stone:displayMaterial(s.items[rest[0]].stones[Number(rest[1])])})))G.unsocket(s,rest[0],Number(rest[1]));break;case 'cardEquip':G.equipCard(s,rest[0],Number(rest[1]));break;case 'cardCombine':if(G.combineCard(s,rest[0],Number(rest[1])))message=s.log[0];break;case 'upgrade':G.upgrade(s);break;case 'pet':G.assignPet(s,v,'active');break;case 'petSelect':petSelected=v;break;case 'petRole':G.assignPet(s,rest[0],rest[1]);break;case 'petEvolve':if(confirm(LosI18n.t('confirm.evolve')))G.evolvePet(s,v);break;case 'petTrain':G.trainPet(s,rest[0],rest[1]);break;case 'compGear':G.Companions.change(s,...rest);break;case 'petGear':G.improvePetGear(s,rest[0],rest[1]);break;case 'tamingTrain':G.trainTaming(s);break;case 'petEnchant':if(confirm(LosI18n.t(rest[2]==='protect'?'confirm.petEnchantProtected':'confirm.petEnchant',{gold:100*(s.pets[rest[0]].plus+1),chance:Math.round(G.petEnchantChance(s.pets[rest[0]])*100)})))G.enchantPet(s,rest[0],rest[1],Math.random,rest[2]==='protect');break;case 'jobStep':if(G.trainToMilestone(s))message=LosI18n.language==='en'?'Job milestone reached':'Ступень профессии освоена';break;case 'job':if(G.trainJob(s))message='Уровень профессии повышен';break;case 'path':case 'spec':confirmCareer(k,v);return;case 'pmTrain':if(G.PM.train(s,v))message='Пассивный навык улучшен';break;case 'pmMilestone':if(G.PM.train(s,v,true))message=LosI18n.language==='ru'?'Освоена ступень мастерства':'Mastery milestone unlocked';break;case 'talentTrain':if(G.Talent.train(s,v))message='Талант улучшен';break;case 'talentReset':if(G.Talent.spent(s)&&confirm(LosI18n.t('confirm.talents',{jp:G.Talent.refund(s)}))&&G.Talent.reset(s))message='Таланты сброшены';break;case 'learn':if(G.learn(s,v))message='Навык улучшен';break;case 'export':{if(s.fight||s.run||s.offlineTarget){message='Сначала заверши бой или останови офлайн-охоту.';break;}let u=URL.createObjectURL(new Blob([JSON.stringify({format:MIG.FORMAT,payload:s},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='summoners-v014-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);break}case 'import':startSaveImport(k);return;}save();render();if(['tab','world','shopPage','invpage','zone','fight','tame','tameMirror','dungeon','nextRoom','domHome','domPage','domTier','domBack','domDetail','domFight'].includes(k))window.scrollTo(0,k==='tab'&&!s.fight&&!s.run?(era().positions.get(tab)||0):0);if(k==='invOpen'||k==='forge'||k==='invForgeBack')document.querySelector('.inv-sheet-head button')?.focus({preventScroll:true});if(k==='invClose'&&invReturnAction){[...document.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===invReturnAction)?.focus({preventScroll:true});invReturnAction=null;}if(k==='petSelect')document.getElementById('petDetail')?.scrollIntoView({block:'start'});if(message){clearTimeout(messageTimer);messageTimer=setTimeout(()=>{message='';if(!picking)render()},2200);}}
@@ -34589,5 +34649,5 @@ if(((prior||rift.active(s)||priorRoots)&&(run!==s.run||room!==s.run?.room||was!=
   message=priorRoots?rootsText('saveError'):priorDom?'Сохранение Вечности недоступно. Обнови страницу.':'Сохранение разлома недоступно. Обнови страницу.';
   carry=0;
   break;
-}if(s.kills>before||priorDom&&!s.fight&&!s.log[0]?.startsWith('Поражение.'))sound('win');else if(was&&!s.fight&&s.log[0]?.startsWith('Поражение.'))sound('loss');carry-=.25;}}saveElapsed+=dt;if(saveElapsed>=1){save();saveElapsed=0;}if(!picking&&(s.fight||now-lastPaint>=1000)){render();lastPaint=now;} }},250);document.addEventListener('visibilitychange',()=>{smoothStop();if(vfxState)G.vfxObserve(vfxState,false);vfxState=null;vfxFight=null;vfxClear();last=performance.now();carry=0;lastPaint=0;if(saveImportBusy()){hiddenCheckpoint=false;return;}if(document.hidden){hiddenCheckpoint=save();}else if(s){if(storeOk)restoreOffline(true);hiddenCheckpoint=false;render()}});window.addEventListener('pagehide',()=>{smoothStop();if(!hiddenCheckpoint&&!saveImportBusy())hiddenCheckpoint=save()});window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden&&hiddenCheckpoint&&s&&!saveImportBusy()){if(storeOk)restoreOffline(true);hiddenCheckpoint=false;render()}});render();
+}if(s.kills>before||priorDom&&!s.fight&&!s.log[0]?.startsWith('Поражение.'))sound('win');else if(was&&!s.fight&&s.log[0]?.startsWith('Поражение.'))sound('loss');carry-=.25;}}saveElapsed+=dt;if(saveElapsed>=1){save();saveElapsed=0;}if(!picking&&(s.fight||now-lastPaint>=1000)){render();lastPaint=now;} }},250);document.addEventListener('visibilitychange',()=>{smoothStop();if(vfxState)G.vfxObserve(vfxState,false);vfxState=null;vfxFight=null;vfxClear();last=performance.now();carry=0;lastPaint=0;if(saveImportBusy()){hiddenCheckpoint=false;return;}if(document.hidden){hiddenCheckpoint=save();}else if(s){if(storeOk){if(riftExitPending())save();else restoreOffline(true);}hiddenCheckpoint=false;render()}});window.addEventListener('pagehide',()=>{smoothStop();if(!hiddenCheckpoint&&!saveImportBusy())hiddenCheckpoint=save()});window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden&&hiddenCheckpoint&&s&&!saveImportBusy()){if(storeOk){if(riftExitPending())save();else restoreOffline(true);}hiddenCheckpoint=false;render()}});render();
 </script><script src="pwa.js" defer></script></body></html>

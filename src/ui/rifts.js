@@ -117,9 +117,9 @@ function riftAction(k,v,rest){
     },
     riftNext:()=>rift.begin(s),
     riftChoice:()=>rift.choose(s,v==='yes'),
-    riftQuit:()=>rift.active(s)&&confirm(LosI18n.t('confirm.leaveRift'))&&G.retreat(s),
     riftDismiss:()=>{state.last=null;return true;}
   };
+  if(k==='riftQuit'){triggerSafeConfirm('leaveRift',k);return true;}
   if(k==='riftOpen'){tab='hunt';worldPage='rifts';riftPage=0;}
   else if(k==='riftPick'){riftSelection=id;riftForge=null;}
   else if(k==='riftPage'){riftPage+=v==='next'?1:-1;riftSelection=null;riftForge=null;}
@@ -127,7 +127,7 @@ function riftAction(k,v,rest){
   else if(k==='riftSort'){riftSort=v;riftSelection=null;riftPage=0;riftForge=null;}
   else if(k==='riftQuote'){riftSelection=id;riftForge=rest[1];}
   else if(Object.hasOwn(action,k)&&riftAtomic(action[k])){
-    if(k==='riftEnter'||k==='riftQuit')window.scrollTo(0,0);
+    if(k==='riftEnter')window.scrollTo(0,0);
     if(k==='riftForge')riftForge=null;
   }
   render();

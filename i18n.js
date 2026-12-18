@@ -11148,8 +11148,8 @@
     "High quality, minimum roll in range."
   ],
   "ui.label.380": [
-    "◆ Уникальный эффект",
-    "◆ Unique effect"
+    "Уникальный эффект",
+    "Unique effect"
   ],
   "ui.label.381": [
     "Сравнение условных эффектов",
@@ -13888,6 +13888,16 @@
     "Продать камень за {gold} золота?",
     "Sell the rift stone for {gold} gold?"
   ],
+  "confirm.safe.sell.title": ["Продажа предмета", "Sell item"],
+  "confirm.safe.sell.accept": ["Продать", "Sell"],
+  "confirm.safe.bulkSell.title": ["Продажа предметов", "Sell items"],
+  "confirm.safe.bulkSell.accept": ["Продать", "Sell"],
+  "confirm.safe.bulkSalvage.title": ["Разбор предметов", "Salvage items"],
+  "confirm.safe.bulkSalvage.accept": ["Разобрать", "Salvage"],
+  "confirm.safe.leaveRift.title": ["Выход из разлома", "Leave the rift"],
+  "confirm.safe.leaveRift.accept": ["Покинуть разлом", "Leave the rift"],
+  "confirm.safe.transaction.changed": ["Предметы или условия изменились. Проверь выбор и попробуй снова.", "The items or terms have changed. Check your selection and try again."],
+  "confirm.safe.transaction.failed": ["Не удалось сохранить действие. Обнови игру, затем попробуй снова.", "The action wasn’t saved. Reload the game and try again."],
   "confirm.leaveRift": [
     "Покинуть разлом? Потраченный камень и награда за прохождение будут потеряны.",
     "Leave the rift? The consumed stone and completion reward will be lost."

@@ -13,6 +13,38 @@ function invRankArrow(delta){return delta?'<span class="inv-rank-delta '+(delta>
 function invRankNote(g,current){if(!current)return '';const d=gearRankDelta(g,current);return LosI18n.t('inventory.ui.wornRank',{rank:gearDisplayRank(current)})+(d?' · '+(d>0?'▲ +':'▼ −')+Math.abs(d):LosI18n.t('inventory.ui.sameRank'));}
 function invReset(){invSlot='all';invSort='new';invSelected=null;invForge=false;invBulk=false;invMarked.clear();invReturnAction=null;gearFilter='all';gearPage=0;}
 function invFiltered(){const worn=G.equipped(s);let ids=s.owned.filter(k=>(gearFilter==='all'||gearFilter==='sets'&&!!G.setFamily(k)||gearFilter==='unique'&&!!G.gearFor(k).fate||gearFilter==='equipped'&&worn.includes(k)||gearFilter==='spare'&&!worn.includes(k)||gearFilter==='favorite'&&s.items[k].favorite===true)&&(invSlot==='all'||G.gearFor(k).slot===invSlot));if(invSort==='new')ids.reverse();else if(invSort==='rarity')ids.sort((a,b)=>G.rarityOf(s.items[b],G.gearFor(b))-G.rarityOf(s.items[a],G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv);else if(invSort==='rank')ids.sort((a,b)=>gearDisplayRank(G.gearFor(b))-gearDisplayRank(G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='level')ids.sort((a,b)=>G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='name')ids.sort((a,b)=>G.gearFor(a).name.localeCompare(G.gearFor(b).name,'ru'));return ids;}
+const invConfirmKind={sellGear:'sell',invSellMarked:'bulkSell',invSalvageMarked:'bulkSalvage'};
+function inventoryQuote(action,ids){
+ if(!ids.length||new Set(ids).size!==ids.length)return null;
+ const kind=invConfirmKind[action],one=kind==='sell';
+ if(one?ids.length!==1||!G.canSellGear(s,ids[0]):!invBulk||invMarked.size!==ids.length||!ids.every(id=>invMarked.has(id)&&G.manualBulkEligible(s,id)))return null;
+ const count=ids.length;
+ const values=kind==='bulkSalvage'?G.bulkSalvageQuote(s,ids):{gold:ids.reduce((sum,id)=>sum+G.salePrice(s,id),0)};
+ if(!values||kind==='bulkSell'&&!Number.isSafeInteger(s.gold+values.gold))return null;
+ const params=kind==='bulkSalvage'?{count,loot:Object.entries(values).map(([m,n])=>displayMaterial(m)+' ×'+n).join(', ')}:
+  one?{item:invName(ids[0]),gold:values.gold}:{count,gold:values.gold};
+ return {params,stamp:JSON.stringify([values,ids.map(id=>s.items[id])])};
+}
+function confirmInventory(action,trigger,id){
+ if(!s||tab!=='inventory'||inventoryPage!=='gear'||infoStack.length||picking||!Object.hasOwn(invConfirmKind,action))return;
+ const ids=id?[id]:[...invMarked],q=inventoryQuote(action,ids);
+ if(q)showSafeConfirm({kind:'inventory',profile:s,trigger,action,ids,...q});
+}
+function applyInventoryConfirm(q){
+ if(inventoryQuote(q.action,q.ids)?.stamp!==q.stamp){message=safeConfirmText('transaction.changed');return false;}
+ const single=q.action==='sellGear',salvage=q.action==='invSalvageMarked';
+ if(!rootsPersist(()=>single?G.sellGear(s,q.ids[0]):salvage?G.bulkSalvage(s,q.ids):G.bulkSellGear(s,q.ids),journal.read)){
+  message=safeConfirmText('transaction.failed');return false;
+ }
+ if(single){
+  message='Предмет продан';
+  if(invSelected===q.ids[0]){invSelected=null;invForge=false;}
+ }else{
+  message=(salvage?'Разобрано предметов: ':'Продано предметов: ')+q.ids.length;
+  invMarked.clear();invBulk=false;
+ }
+ return true;
+}
 function invPrune(){for(const id of invMarked)if(!G.manualBulkEligible(s,id))invMarked.delete(id);if(invSelected&&!s.owned.includes(invSelected)){invSelected=null;invForge=false;}}
 function invCellLabel(k,g,a,worn,mark,delta){
  const t=(key,values)=>LosI18n.t('inventory.ui.'+key,values);
@@ -108,7 +140,7 @@ function fateEffectLabel(g){if(g.fate.effect==='shieldReceived')return LosI18n.t
 function fateItemPanel(k){
  const g=G.gearFor(k),a=s.items[k];if(!g?.fate||!a)return '';
  const f=g.fate,source={elite:LosI18n.t('inventory.ui.eliteSource'),boss:LosI18n.t('battle.ui.profile.boss'),dungeon:'Подземелья',rift:'Разломы'}[f.source];
- return '<section class="item-stat-section fate-item-panel"><h3>'+uiLabel("◆ Уникальный эффект")+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(LosI18n.language==='en'?'The unique effect uses part of this item’s power. A random property has half the value of the same roll on a standard item.':'Часть силы вложена в уникальный эффект. Случайное свойство даёт половину значения такого же броска у обычного предмета.')+'</small><small>'+esc(uiLabel(source))+' · '+petLevelText(g.lv)+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('inventory.ui.effectWorn'))+'</small></section>';
+ return '<section class="item-stat-section fate-item-panel"><h3>'+art('star','#e5c486')+' '+esc(LosI18n.t('ui.label.380'))+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(LosI18n.language==='en'?'The unique effect uses part of this item’s power. A random property has half the value of the same roll on a standard item.':'Часть силы вложена в уникальный эффект. Случайное свойство даёт половину значения такого же броска у обычного предмета.')+'</small><small>'+esc(uiLabel(source))+' · '+petLevelText(g.lv)+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('inventory.ui.effectWorn'))+'</small></section>';
 }
 function fateCompare(k){
  const g=G.gearFor(k);if(!g||G.equipped(s).includes(k))return '';

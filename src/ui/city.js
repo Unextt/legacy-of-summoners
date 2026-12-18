@@ -6,7 +6,7 @@ const cityParcelIcons={supplies:20,gear:21,stones:22,pets:23,forge:24,study:25,b
 const cityIcons={supplies:'potions',forge:'armorCubes',stones:'ruby',study:'skillCubes',boost:'stamina',pets:'cardWolf',treasure:'hiddenKey',wing:'crystal',gear:'cubes',choice:'crystal'};
 const cityChoiceName=k=>(Object.hasOwn(G.City.parcelKinds,k)||k==='wing'||k==='choice')?LosI18n.t('city.parcel.'+k):'';
 const cityBonus=t=>Object.entries(t.bonus).map(([k,n])=>LosI18n.t('city.bonus.'+k)+' +'+n+'%').join(' · ');
-const cityBonusLine=()=>{const t=G.City.active(s);return t?'<small class="city-active-title">◆ '+esc(LosI18n.t('city.title.'+s.cityStory.active))+' · '+esc(cityBonus(t))+'</small>':'';};
+const cityBonusLine=()=>{const t=G.City.active(s);return t?'<small class="city-active-title">'+cityPrism(t,true)+' '+esc(LosI18n.t('city.title.'+s.cityStory.active))+' · '+esc(cityBonus(t))+'</small>':'';};
 function citySelect(id,label,selected,options){
  return '<label class="city-select"><span class="sr-only">'+esc(label)+'</span><select id="'+id+'" aria-label="'+esc(label)+'">'+options.map(([k,n])=>'<option value="'+esc(String(k))+'"'+(String(k)===String(selected)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
 }
@@ -16,9 +16,10 @@ function cityEmblem(index,extra=''){
  const a=R10eAssets.cityEmblem(index);
  return a?'<span class="city-emblem '+extra+'" aria-hidden="true" style="--city-emblem:url('+a.path+');--city-x:'+a.x+'%;--city-y:'+a.y+'%"></span>':'';
 }
-function cityPrism(t){
- const k=Object.keys(t.bonus)[0],i={physical:28,boss:29,magic:30,hp:31,pet:32,petXp:32,gold:33,jp:34,xp:34};
- return cityEmblem(i[k]??35,'city-title-mark');
+function cityPrism(t,compact=false){
+ // Title marks are not currencies. The gold bonus stays visible as text.
+ const k=Object.keys(t.bonus)[0],i={physical:28,boss:29,magic:30,hp:31,pet:32,petXp:32,jp:34,xp:34};
+ return cityEmblem(i[k]??35,'city-title-mark'+(compact?' city-title-inline':''));
 }
 function cityPrize(k){return k?'<span class="city-prize">'+(Object.hasOwn(cityParcelIcons,k)?cityEmblem(cityParcelIcons[k],'city-icon-mini'):resourceArt(cityIcons[k],'mini'))+esc(cityChoiceName(k))+'</span>':'';}
 function cityChoose(action,disabled){
@@ -61,7 +62,8 @@ function cityReputation(i,rank){
   const r=n+1,reward=G.City.rankReward(i,r),got=s.cityStory.ranks[i+':'+r],open=rank>=r;
   const action='cityRank:'+i+':'+r;
   const merchant=r===2?'<small>'+uiLabel("У торговца откроется региональный товар.")+'</small>':'';
-  const description=r===3?'◆ '+esc(LosI18n.t('city.title.region-'+i)):cityPrize(reward);
+  const titleId='region-'+i;
+  const description=r===3?'<span class="city-title-reward">'+cityPrism(G.City.titles[titleId],true)+' '+esc(LosI18n.t('city.title.'+titleId))+'</span>':cityPrize(reward);
   return '<article class="city-rank"><span class="city-rank-mark">'+cityEmblem(14+r)+cityRoman[r]+'</span><div><h3>'+esc(LosI18n.t('city.rank.'+r))+'</h3><small>'+ LosI18n.t('city.ui.rep',{value:G.City.thresholds[r]})+(got?' · '+LosI18n.t('city.ui.claimed'):open?' · '+LosI18n.t('city.ui.ready'):'')+'</small><div>'+description+'</div>'+merchant+
   (open&&!got?(reward==='choice'?cityChoose(action,busy):btn('Забрать награду',action,busy)): '')+'</div></article>';
  }).join('')+'</section>';

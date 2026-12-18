@@ -14,23 +14,27 @@ function safeConfirmValid(q){
  if(q.kind==='import')return !s||!s.fight&&!s.run&&!s.offlineTarget;
  if(q.kind==='recover')return !s;
  if(!s)return false;
+ if(q.kind==='inventory')return tab==='inventory'&&inventoryPage==='gear';
+ if(q.kind==='leaveRift')return G.Rifts.active(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
  if(q.kind==='career')return !s.fight&&s.path===q.path&&!s.spec&&(q.action==='path'?!s.path&&Object.hasOwn(G.paths,q.id):G.paths[s.path]?.specs.includes(q.id));
  return q.kind==='reset'?!s.fight:ordinaryDungeonRun(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
 }
-const safeConfirmPausesBattle=()=>safeConfirmState?.kind==='leaveDungeon'&&safeConfirmValid(safeConfirmState);
+const safeConfirmPausesBattle=()=>['leaveDungeon','leaveRift'].includes(safeConfirmState?.kind)&&safeConfirmValid(safeConfirmState);
+const riftExitPending=()=>safeConfirmState?.kind==='leaveRift'&&safeConfirmValid(safeConfirmState);
 function safeConfirmView(){
  const q=safeConfirmState;
  if(!q)return '';
  const kind=q.kind,importing=kind==='import',recovering=kind==='recover',replace=importing&&q.expected!==null;
- const body=kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const label=kind==='inventory'?invConfirmKind[q.action]:kind;
+ const body=kind==='inventory'?LosI18n.t('confirm.'+label,q.params):kind==='leaveRift'?LosI18n.t('confirm.leaveRift'):kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+
   '<section class="inv-sheet info-sheet" role="alertdialog" aria-modal="true" aria-labelledby="safe-confirm-title" aria-describedby="safe-confirm-copy">'+
-   '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(kind+'.title'))+'</h2></div>'+
+   '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(label+'.title'))+'</h2></div>'+
    '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(kind+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
@@ -52,6 +56,13 @@ function finishSafeConfirm(action){
   else if(safeConfirmValid(q))done=applyMigration(q.raw,q.expected!==null,false,q.expected);
  }else if(q.kind==='recover'){
   if(action==='accept'&&safeConfirmValid(q))done=applyVerifiedRecovery(q);
+ }else if(q.kind==='inventory'){
+  if(action==='accept'&&safeConfirmValid(q))done=applyInventoryConfirm(q);
+ }else if(q.kind==='leaveRift'){
+  if(action==='accept'&&safeConfirmValid(q)){
+   done=rootsPersist(()=>G.retreat(s),journal.read);
+   if(done)window.scrollTo(0,0);else message=safeConfirmText('transaction.failed');
+  }
  }else if(q.kind==='career'){
   if(action==='accept'&&safeConfirmValid(q)){
    done=rootsPersist(()=>q.action==='path'?G.changePath(s,q.id):G.specialize(s,q.id),journal.read);
@@ -64,6 +75,8 @@ function finishSafeConfirm(action){
  if(!done){
   [...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===q.trigger&&!b.disabled)?.focus({preventScroll:true});
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
+ else if(q.kind==='inventory')(app.querySelector('[data-act="invBulk"]')||nav.querySelector('[data-act="tab:inventory"]'))?.focus({preventScroll:true});
+ else if(q.kind==='leaveRift')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
  else if(q.kind==='career')app.querySelector('[data-act="era:growth:job"]')?.focus({preventScroll:true});
  else if(q.kind==='import'||q.kind==='recover')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
 }
