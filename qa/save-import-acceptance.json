@@ -1,0 +1,25 @@
+{
+  "base": "9e0f072ca0d495e106da2426a5950350f8203445",
+  "runtimeCommit": "17dd310eed1f00a58025f8603ecf01bcf077ad00",
+  "runtimeSha256": "08a8b516111545b7b8c48a51643970a914f6c1ac321f97e4984a766f855b2b65",
+  "gameplayScriptSha256Unchanged": "abf295b53b8e163050e140e923e09b6a914a2a2397a60603f17200d51d02e4d7",
+  "cache": {
+    "entries": 1339,
+    "bytes": 87641562,
+    "suffix": "71b7686da5b35319",
+    "builtFiles": 1341
+  },
+  "evidence": {
+    "npmCheck": true,
+    "faultInjection": true,
+    "sandboxNoAllowModals": ["Chromium 320 EN, 393 RU, 430 RU", "WebKit 320 EN, 393 RU, 430 RU"],
+    "topLevel": ["Chromium 393 RU", "WebKit 393 RU"],
+    "previousInGameDialogRegression": ["Chromium 393 RU", "WebKit 393 RU"],
+    "verifiedWaitMillisecondsBeforeReplacing": 2400
+  },
+  "bounds": [
+    "Synthetic local files only",
+    "No native confirmation for either file import path",
+    "Physical iPhone/Safari not directly tested"
+  ]
+}
