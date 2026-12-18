@@ -120,19 +120,19 @@ function lootState(id){
 }
 function lootProfile(g){
  if(!g.profile)return '';
- const L=G.Loot32,d=L.stats[g.profile];
- return '<small>'+esc(displayName('lootStat',g.profile))+' +'+infoNum(L.signature(g))+'% · '+LosI18n.t('gear.ui.signature')+'</small>';
+ const L=G.Loot32;
+ return '<small>'+esc(displayName('lootStat',g.profile))+' '+esc(lootStatValue(g.profile,L.signature(g)))+' · '+LosI18n.t('gear.ui.signature')+'</small>';
 }
 const lootFocusLabel=()=>LosI18n.language==='ru'?'Главное свойство':'Primary affix';
 function lootText(a,g,l,i){
- return (i===0?lootFocusLabel()+': ':'')+displayName('lootStat',l.key)+' +'+infoNum(G.Loot32.value(a,g,l,i))+'%';
+ return (i===0?lootFocusLabel()+': ':'')+displayName('lootStat',l.key)+' '+lootStatValue(l.key,G.Loot32.value(a,g,l,i));
 }
 function lootLines(a,g,lines){
  if(!lines.length)return '';
  const L=G.Loot32;
  return '<div class="item-property-grid">'+lines.map((l,i)=>{
   const d=L.stats[l.key],n=L.value(a,g,l,i),min=L.value(a,g,{...l,roll:d.minRoll},i),max=L.value(a,g,{...l,roll:d.maxRoll},i),range=(LosI18n.language==='ru'?'Диапазон':'Range')+' '+infoNum(min)+'–'+infoNum(max)+'%';
-  return '<div class="item-property-row"><span>'+esc(displayName('lootStat',l.key))+'<small>'+(i===0?esc(lootFocusLabel())+' · ':'')+esc(range)+'</small></span><b class="'+(a.broken?'':'inv-up')+'">+'+infoNum(n)+'%</b></div>';
+  return '<div class="item-property-row"><span>'+esc(displayName('lootStat',l.key))+'<small>'+(i===0?esc(lootFocusLabel())+' · ':'')+esc(range)+'</small></span><b class="'+(a.broken?'':'inv-up')+'">'+esc(lootStatValue(l.key,n))+'</b></div>';
  }).join('')+'</div>';
 }
 function lootForge(id){
