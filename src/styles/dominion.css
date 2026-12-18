@@ -122,3 +122,9 @@
 #app .dom-entry b{font-size:14px;color:var(--theme-accent,#e2bf83);line-height:1.2}
 #app .dom-entry small{font-size:11px;color:var(--theme-muted,#c5bdaf);line-height:1.2;overflow-wrap:anywhere}
 #app .dom-entry i{font:24px/1 Georgia,serif;text-align:center;color:var(--theme-accent,#e2bf83)}
+
+#app .dom-guide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;padding:8px;border-color:var(--theme-accent,#b99760)}
+#app .dom-guide h3,#app .dom-guide p{margin:0;overflow-wrap:anywhere}
+#app .dom-guide p{font-size:12px;margin-top:3px}
+#app .dom-guide button{min-height:44px;max-width:180px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){#app .dom-guide{grid-template-columns:minmax(0,1fr)}#app .dom-guide button{max-width:none}}

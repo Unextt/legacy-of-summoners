@@ -23029,6 +23029,58 @@
     "Владыки Вечности",
     "Lords of Eternity"
   ],
+  "dominion.guide.max": [
+    "{level}-й уровень: путь к Владыкам",
+    "Level {level}: the road to the Lords"
+  ],
+  "dominion.guide.open": [
+    "Владыки Вечности открыты",
+    "Lords of Eternity unlocked"
+  ],
+  "dominion.guide.trial": [
+    "Пройди «Испытание вечности», чтобы открыть Земли и Владык.",
+    "Complete the Trial of Eternity to unlock the Lands and the Lords."
+  ],
+  "dominion.guide.trialButton": [
+    "К Испытанию вечности",
+    "Open the Trial of Eternity"
+  ],
+  "dominion.guide.key": [
+    "Победи босса подземелья «{dungeon}» и получи ключ к Испытанию вечности.",
+    "Defeat the boss of {dungeon} to get the key to the Trial of Eternity."
+  ],
+  "dominion.guide.keyButton": [
+    "К подземелью за ключом",
+    "Open the key dungeon"
+  ],
+  "dominion.guide.boss": [
+    "Продолжи основной путь: победи «{boss}». Это откроет дорогу к Испытанию вечности.",
+    "Continue the campaign: defeat {boss} to advance toward the Trial of Eternity."
+  ],
+  "dominion.guide.campaign": [
+    "Открой последний регион на карте, чтобы добраться до Испытания вечности.",
+    "Unlock the final region on the map to reach the Trial of Eternity."
+  ],
+  "dominion.guide.mapButton": [
+    "Открыть карту",
+    "Open the map"
+  ],
+  "dominion.guide.land": [
+    "Пройди первые две Земли Вечности. Тогда в Пантеоне станет доступен первый Владыка.",
+    "Clear the first two Lands of Eternity to unlock the first Lord in the Pantheon."
+  ],
+  "dominion.guide.landButton": [
+    "К бою: {land}",
+    "Open encounter: {land}"
+  ],
+  "dominion.guide.lord": [
+    "Первый Владыка, Пожиратель душ, доступен в Пантеоне.",
+    "The first Lord, the Soul Eater, is available in the Pantheon."
+  ],
+  "dominion.guide.lordButton": [
+    "К Пожирателю душ",
+    "Open the Soul Eater"
+  ],
   "dominion.ui.endgameZones": [
     "Эндгейм · Земли, Пантеон, Бездна",
     "Endgame · Lands, Pantheon, Abyss"

@@ -2114,6 +2114,12 @@ html[data-game-theme][data-game-theme] #app .game-theme-pref select:focus-visibl
 #app .dom-entry b{font-size:14px;color:var(--theme-accent,#e2bf83);line-height:1.2}
 #app .dom-entry small{font-size:11px;color:var(--theme-muted,#c5bdaf);line-height:1.2;overflow-wrap:anywhere}
 #app .dom-entry i{font:24px/1 Georgia,serif;text-align:center;color:var(--theme-accent,#e2bf83)}
+
+#app .dom-guide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;padding:8px;border-color:var(--theme-accent,#b99760)}
+#app .dom-guide h3,#app .dom-guide p{margin:0;overflow-wrap:anywhere}
+#app .dom-guide p{font-size:12px;margin-top:3px}
+#app .dom-guide button{min-height:44px;max-width:180px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){#app .dom-guide{grid-template-columns:minmax(0,1fr)}#app .dom-guide button{max-width:none}}
 </style><style id="locale-style">/* Locale selector uses existing panel colors and keeps the mobile tap target. */
 .los-language-pref{margin:8px 0 12px;min-width:0}
 .los-language-pref .world-setting{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -31369,6 +31375,58 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Владыки Вечности",
     "Lords of Eternity"
   ],
+  "dominion.guide.max": [
+    "{level}-й уровень: путь к Владыкам",
+    "Level {level}: the road to the Lords"
+  ],
+  "dominion.guide.open": [
+    "Владыки Вечности открыты",
+    "Lords of Eternity unlocked"
+  ],
+  "dominion.guide.trial": [
+    "Пройди «Испытание вечности», чтобы открыть Земли и Владык.",
+    "Complete the Trial of Eternity to unlock the Lands and the Lords."
+  ],
+  "dominion.guide.trialButton": [
+    "К Испытанию вечности",
+    "Open the Trial of Eternity"
+  ],
+  "dominion.guide.key": [
+    "Победи босса подземелья «{dungeon}» и получи ключ к Испытанию вечности.",
+    "Defeat the boss of {dungeon} to get the key to the Trial of Eternity."
+  ],
+  "dominion.guide.keyButton": [
+    "К подземелью за ключом",
+    "Open the key dungeon"
+  ],
+  "dominion.guide.boss": [
+    "Продолжи основной путь: победи «{boss}». Это откроет дорогу к Испытанию вечности.",
+    "Continue the campaign: defeat {boss} to advance toward the Trial of Eternity."
+  ],
+  "dominion.guide.campaign": [
+    "Открой последний регион на карте, чтобы добраться до Испытания вечности.",
+    "Unlock the final region on the map to reach the Trial of Eternity."
+  ],
+  "dominion.guide.mapButton": [
+    "Открыть карту",
+    "Open the map"
+  ],
+  "dominion.guide.land": [
+    "Пройди первые две Земли Вечности. Тогда в Пантеоне станет доступен первый Владыка.",
+    "Clear the first two Lands of Eternity to unlock the first Lord in the Pantheon."
+  ],
+  "dominion.guide.landButton": [
+    "К бою: {land}",
+    "Open encounter: {land}"
+  ],
+  "dominion.guide.lord": [
+    "Первый Владыка, Пожиратель душ, доступен в Пантеоне.",
+    "The first Lord, the Soul Eater, is available in the Pantheon."
+  ],
+  "dominion.guide.lordButton": [
+    "К Пожирателю душ",
+    "Open the Soul Eater"
+  ],
   "dominion.ui.endgameZones": [
     "Эндгейм · Земли, Пантеон, Бездна",
     "Endgame · Lands, Pantheon, Abyss"
@@ -33967,9 +34025,38 @@ function domAwakening(d){const list=G.Dominion.slots(s);return `<div class="dom-
 function domEquipArt(m){return `<span class="dom-equip-art${m.rarity===null?'':' dom-framed inv-q'+m.rarity}">${m.art}</span>`}
 function domEquipTile(k,d){const m=domItemInfo(k);return `<button type="button" class="dom-equip ${d.marks[k]?'is-done':''} ${m.rarity===null?'':'inv-q'+m.rarity}" data-act="domDetail:item:${G.Dominion.slots(s).indexOf(k)}" aria-label="${esc(m.name+' · '+domMarkText(d.marks[k],m.pet))}">${domEquipArt(m)}<b>${esc(m.name)}</b><small>${d.marks[k]?esc(domMarkText(d.marks[k],m.pet)):LosI18n.t('dominion.ui.noProperty')}</small></button>`}
 function domItemDetail(d,k){const m=domItemInfo(k),current=d.marks[k],choice=domChoice;return `<div class="dom-detail"><div class="dom-item-profile">${domEquipArt(m)}<div><small>${m.pet?LosI18n.t('dominion.ui.petGear'):LosI18n.t('dominion.ui.heroGear')}</small><h3>${esc(m.name)}</h3><span>${esc(domMarkText(current,m.pet))}</span></div></div><div class="dom-stock">${resourceArt('ancient','tile')}<div><small>${uiLabel("Древние кубы")}</small><b>${s.ancient}</b></div><span>${uiLabel("Стоимость: 5")}</span></div><h3>${uiLabel("Выбрать свойство")}</h3><div class="dom-options">${['strike','guard'].map(v=>`<button type="button" class="dom-option ${v===choice?'selected':''}" data-act="domPick:${v}" aria-pressed="${v===choice}" ${v===current?'disabled':''}>${resourceArt(v==='strike'?'cubes':'armorCubes','tile')}<span><b>${esc(domMarkText(v,m.pet))}</b><small>${v===current?LosI18n.t('dominion.ui.currentAffix'):v===choice?LosI18n.t('dominion.ui.selectedAffix'):LosI18n.t('dominion.ui.eternity')}</small></span></button>`).join('')}</div><p class="dom-hint">${m.pet?LosI18n.t('dominion.ui.sharedAffix'):LosI18n.t('dominion.ui.combatOnly')}${LosI18n.t('ui.fragment.55')}</p>${domButton(choice?(current?LosI18n.t('dominion.ui.replace'):LosI18n.t('dominion.ui.awaken')):LosI18n.t('dominion.ui.chooseAffix'),'domConfirm',!domMarkReady(k,choice),'dom-primary dom-wide')}${s.ancient<5?'<small>'+uiLabel("Не хватает древних кубов.")+'</small>':''}</div>`}
-function dominionView(){const D=G.Dominion,d=D.get(s),t=domTier,home=domPage===-1;let detail=domDetail;if(detail?.kind==='item'&&!D.slots(s).includes(detail.key))detail=domDetail=null;const titles=[LosI18n.t('dominion.ui.landsTitle'),LosI18n.t('dominion.ui.pantheon'),LosI18n.t('dominion.ui.abyss'),LosI18n.t('dominion.ui.awakening')];let out=`<section class="panel dominion-ui" data-ui-window="dominion"><div class="dom-title">${!home?domButton('‹',detail?'domBack':'domHome',false,'dom-arrow',detail?LosI18n.t('dominion.ui.backToList'):LosI18n.t('dominion.ui.backToLords')):''}<h2>${home?LosI18n.t('dominion.ui.lords'):titles[domPage]}</h2></div>`;if(!D.open(s))return out+'<p class="dom-hint">'+uiLabel("Достигни 150 уровня и пройди «Испытание вечности».")+'</p></section>';if(home)return out+domNav(true,d)+'<small class="dom-footnote">'+uiLabel("Испытания продолжаются только в игре. Победы и бои сохраняются.")+'</small></section>';if(detail){out+=detail.kind==='land'?domLandDetail(d,detail.i,t):detail.kind==='lord'?domLordDetail(d,detail.i,t):domItemDetail(d,detail.key);return out+'</section>'}out+=domNav(false,d);if(domPage<2)out+=domTierBar(d,t);if((s.auto||s.offlineTarget)&&domPage<3)out+='<p class="dom-hint">'+uiLabel("Останови автоматическую охоту.")+'</p>';out+=[domLands,domPantheon,domAbyss,domAwakening][domPage](d,t);return out+'</section>'}
+function domGuideStep(){
+ if(s.lv!==G.MAX_LEVEL||s.fight||s.run)return null;
+ const D=G.Dominion,T=(key,v)=>LosI18n.t('dominion.guide.'+key,v);
+ if(!D.open(s)){
+  const trial='eternalTrial',source=G.dungeons[trial].requires;
+  if(G.dungeonOpen(s,trial))return {key:'trial',body:T('trial'),button:T('trialButton'),act:'infoOpen:dungeon/'+trial};
+  if(G.dungeonOpen(s,source))return {key:'key',body:T('key',{dungeon:displayName('dungeon',source)}),button:T('keyButton'),act:'infoOpen:dungeon/'+source};
+  const gate=G.zones.slice(0,G.dungeons[source].zone+1).find(z=>z.requires&&!s.bosses.includes(z.requires));
+  return {key:'campaign',body:gate?T('boss',{boss:displayName('enemy',gate.requires)}):T('campaign'),button:T('mapButton'),act:'infoOpen:worldmap'};
+ }
+ const d=D.get(s);
+ if(d.lords[0]>=1)return null;
+ const i=!d.lands[0]?0:!d.lands[1]?1:-1;
+ if(i>=0)return {key:'land',body:T('land'),button:T('landButton',{land:displayName('zone',i)}),act:'domGuideTarget',target:{kind:'land',i}};
+ return {key:'lord',body:T('lord'),button:T('lordButton'),act:'domGuideTarget',target:{kind:'lord',i:0}};
+}
+function domGuide(){
+ const p=domGuideStep();
+ if(!p)return '';
+ const title=LosI18n.t('dominion.guide.'+(['land','lord'].includes(p.key)?'open':'max'),{level:G.MAX_LEVEL});
+ return `<section class="panel dom-guide" data-dom-guide="${p.key}" aria-labelledby="dom-guide-title"><div><h3 id="dom-guide-title">${esc(title)}</h3><p>${esc(p.body)}</p></div>${btn(esc(p.button),p.act,false,'primary')}</section>`;
+}
+function domGuideTarget(){
+ const p=domGuideStep();
+ if(tab!=='hunt'||infoStack.length||!p?.target)return;
+ worldPage='dominion';domPage=p.target.kind==='land'?0:1;domTier=1;domDetail=p.target;domChoice=null;
+ render();window.scrollTo(0,0);
+ app.querySelector('.dominion-ui button[data-act="domBack"]')?.focus({preventScroll:true});
+}
+function dominionView(){const D=G.Dominion,d=D.get(s),t=domTier,home=domPage===-1;let detail=domDetail;if(detail?.kind==='item'&&!D.slots(s).includes(detail.key))detail=domDetail=null;const titles=[LosI18n.t('dominion.ui.landsTitle'),LosI18n.t('dominion.ui.pantheon'),LosI18n.t('dominion.ui.abyss'),LosI18n.t('dominion.ui.awakening')];let out=`<section class="panel dominion-ui" data-ui-window="dominion"><div class="dom-title">${!home?domButton('‹',detail?'domBack':'domHome',false,'dom-arrow',detail?LosI18n.t('dominion.ui.backToList'):LosI18n.t('dominion.ui.backToLords')):''}<h2>${home?LosI18n.t('dominion.ui.lords'):titles[domPage]}</h2></div>`;if(!D.open(s))return out+(domGuide()||'<p class="dom-hint">'+uiLabel("Достигни 150 уровня и пройди «Испытание вечности».")+'</p>')+'</section>';if(home)return out+domGuide()+domNav(true,d)+'<small class="dom-footnote">'+uiLabel("Испытания продолжаются только в игре. Победы и бои сохраняются.")+'</small></section>';if(detail){out+=detail.kind==='land'?domLandDetail(d,detail.i,t):detail.kind==='lord'?domLordDetail(d,detail.i,t):domItemDetail(d,detail.key);return out+'</section>'}out+=domNav(false,d);if(domPage<2)out+=domTierBar(d,t);if((s.auto||s.offlineTarget)&&domPage<3)out+='<p class="dom-hint">'+uiLabel("Останови автоматическую охоту.")+'</p>';out+=[domLands,domPantheon,domAbyss,domAwakening][domPage](d,t);return out+'</section>'}
 function domEntry(){return `<button type="button" class="dom-entry full" data-act="world:dominion">${domImage(domRegionPath(13),'dom-entry-art')}<span><b>${uiLabel("Владыки Вечности")}</b><small>${G.Dominion.open(s)?LosI18n.t('dominion.ui.endgameZones'):LosI18n.t('dominion.ui.eternityTrial')}</small></span><i aria-hidden="true">›</i></button>`}
-function hunt(){return `${!s.fight&&!s.run?worldShortcuts():''}${!s.fight&&!inCity()?encounterView()+rewardView()+(!s.run&&worldPage==='dungeon'?dungeonRetryView()+rootsRewardPanel():'')+(G.battleReport(s).last?btn('Последний бой · DPS '+pulseFormat(G.battleReport(s).last.dps),'infoOpen:meter',false,'full pulse-last'):''):''}${s.fight?compactCombat():s.run?runView():`<div class="panel grid section-tabs world-section-tabs">${[['field','Охота'],['city',(LosI18n.language==='ru'?'Города':'Cities')+cityBadge(cityReadyQuests().length)],['dungeon','Подземелья'],['boss',LosI18n.t('ui.fragment.12')],['rifts','Разломы']].map(([id,n])=>btn(n,'world:'+id,false,worldPage===id?'selected':'')).join('')}</div>${s.lv===150&&worldPage!=="dominion"?domEntry():""}${({dominion:dominionView,field,city:cityView,dungeon:dungeonView,boss:bossCardView,rifts:riftPageView}[worldPage]||field)()}`}${s.fight&&G.rewardReport(s)?.last.mode==='auto'?rewardView():''}${s.fight||(!s.run&&worldPage==='dungeon')?'':`<div class="era-tools">${btn('Журнал событий','infoOpen:eventlog')}${btn('Статистика боя','infoOpen:meter')}</div>`}`}
+function hunt(){return `${!s.fight&&!s.run?worldShortcuts():''}${!s.fight&&!inCity()?encounterView()+rewardView()+(!s.run&&worldPage==='dungeon'?dungeonRetryView()+rootsRewardPanel():'')+(G.battleReport(s).last?btn('Последний бой · DPS '+pulseFormat(G.battleReport(s).last.dps),'infoOpen:meter',false,'full pulse-last'):''):''}${s.fight?compactCombat():s.run?runView():`<div class="panel grid section-tabs world-section-tabs">${[['field','Охота'],['city',(LosI18n.language==='ru'?'Города':'Cities')+cityBadge(cityReadyQuests().length)],['dungeon','Подземелья'],['boss',LosI18n.t('ui.fragment.12')],['rifts','Разломы']].map(([id,n])=>btn(n,'world:'+id,false,worldPage===id?'selected':'')).join('')}</div>${s.lv===G.MAX_LEVEL&&worldPage!=="dominion"?domGuide()+domEntry():""}${({dominion:dominionView,field,city:cityView,dungeon:dungeonView,boss:bossCardView,rifts:riftPageView}[worldPage]||field)()}`}${s.fight&&G.rewardReport(s)?.last.mode==='auto'?rewardView():''}${s.fight||(!s.run&&worldPage==='dungeon')?'':`<div class="era-tools">${btn('Журнал событий','infoOpen:eventlog')}${btn('Статистика боя','infoOpen:meter')}</div>`}`}
 function petCardBag(){const rows=petSpeciesOrder().flatMap(k=>G.Echo.cardCounts(s,k).map((count,q)=>({k,count,q})).filter(a=>a.count>0));return '<section class="panel petcard-bag"><h2>'+uiLabel("Карты существ")+'</h2><div class="petcard-bag-grid">'+rows.map(({k,count,q})=>'<div class="petcard-bag-cell" data-rarity="'+petTierRank(k)+'" data-card-quality="'+q+'">'+qualityCardArt(k,q,'portrait')+'<b>'+esc(displayName('pet',k))+'</b><small class="card-quality-label">'+battleText('card.'+q)+' · '+count+''+LosI18n.t('ui.fragment.38')+'</small><small>'+LosI18n.t('ui.fragment.56')+''+esc(displayPetTier(k))+'</small></div>').join('')+'</div>'+(!rows.length?'<p class="muted">'+uiLabel("Нет пустых карт.")+'</p>':'')+'<small>'+uiLabel("Качество карты влияет на таланты. Редкость относится к виду.")+'</small></section>';}
 // LEGEND.6: ownership is determined by class, not whether the skill is unlocked.
 function skillCardOwner(a,G){return a.spec?(G.specs[a.spec]?.name||a.spec):a.path?(G.paths[a.path]?.name||a.path):'Общие';}
@@ -34607,6 +34694,7 @@ if(auraAction(k,v))return;if(petReleaseAction(k,v))return;if(echoAction(k,v,rest
  }
  return;
 }if(bossCatalogAction(k,v))return;if(petBookAction(k,v))return;if(k==='catalogPage'){catalogMove(rest[0],rest[1]);return;}if(['infoOpen','infoBack','infoClose'].includes(k)){infoAction(k,v);return;}if(worldUiAction(k,v)){render();if(k==='bestiaryPage'||k==='bestiaryFilter'){const body=document.querySelector('.info-body');if(body)body.scrollTop=0;}return;}if(k==='favTravel'||k==='bestiaryTravel'){const best=k==='bestiaryTravel',e=best?G.enemies.find(a=>a.id===v&&!a.dungeonOnly):null,i=best?e?.zone:Number(v);if(!Number.isInteger(i)||!G.openZone(s,i)||s.fight||s.run||(best?infoStack.at(-1)!=='monster/'+v:infoStack.at(-1)!=='favzones'||!worldFavorites().includes(i)))return;infoStack=[];infoReturn=null;s.zone=i;enemySelected=best?e.id:null;worldPage='field';tab='hunt';dungeonPage=0;save();render();window.scrollTo(0,0);return;}if(k==='mapZoom'||k==='mapFit'||k==='mapCenter'||k==='mapList'||k==='mapRifts'){if(infoStack.at(-1)!=='worldmap')return;if(k==='mapZoom'){const before=atlasZoom;atlasAdjust(atlasZoom*(v==='in'?1.25:0.8));if(before<1.8&&atlasZoom>=1.8)atlasFocus(mapSelected??s.zone);return;}if(k==='mapFit'){atlasAdjust(1);return;}if(k==='mapCenter'){mapSelected=s.zone;render();atlasFocus(s.zone);return;}if(k==='mapList'){atlasList=!atlasList;render();return;}if(s.fight||s.run||s.lv<G.Rifts.unlock)return;infoStack=[];infoReturn=null;tab='hunt';worldPage='rifts';riftPage=0;riftForge=null;render();window.scrollTo(0,0);return;}if(k==='mapPick'){const i=Number(v);if(Number.isInteger(i)&&G.zones[i]&&infoStack.at(-1)==='worldmap'){mapSelected=i;render();}return;}if(k==='enemyPick'){if(!s.fight&&!s.run&&worldEnemies(s.zone).some(e=>e.id===v)){enemySelected=v;render();}return;}if(k==='mapTravel'||k==='mapCity'){const i=Number(v);if(infoStack.at(-1)!=='worldmap'||!Number.isInteger(i)||!G.zones[i]||!G.openZone(s,i)||s.fight||s.run)return;infoStack=[];infoReturn=null;tab='hunt';worldPage=k==='mapCity'?'city':'field';if(k==='mapCity'){cityViewed=i;cityPage='quests';}k='zone';v=String(i);}message='';if(k==='offlineStart'){const previousPause=battleOptions;battleOptions=null;resetBattleClock();const ok=launchOfflineHunt(v);if(!ok&&previousPause===s.fight){battleOptions=previousPause;save();}render();if(ok)window.scrollTo(0,0);clearTimeout(messageTimer);messageTimer=setTimeout(()=>{message='';if(!picking)render()},4000);return;}if(k==='offlineStop'){const prev={farm:s.farm,auto:s.auto};s.farm={...s.farm,offline:false};s.auto=false;if(save())message='Офлайн-охота остановлена';else{Object.assign(s,prev);message='Не удалось сохранить остановку. Не закрывай игру.';}render();return;}switch(k){
+case 'domGuideTarget':domGuideTarget();return;
 case 'domHome':domPage=-1;domDetail=null;domChoice=null;break;
 case 'domPage':if(Number.isInteger(+v)&&+v>=0&&+v<=3){domPage=+v;domDetail=null;domChoice=null;}break;
 case 'domTier':if(Number.isInteger(+v)){domTier=Math.min(5,Math.max(1,+v));domDetail=null;domChoice=null;}break;
