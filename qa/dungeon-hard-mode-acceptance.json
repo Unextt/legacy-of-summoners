@@ -1,0 +1,57 @@
+{
+  "baseCommit": "2d0246c0b79b0e9d878f8c7d3ede313e0565d8e2",
+  "runtimeCommit": "b2a6b5fc378dc31f84544067bcf438e6b89aa32b",
+  "baselineHtmlSha256": "08a8b516111545b7b8c48a51643970a914f6c1ac321f97e4984a766f855b2b65",
+  "htmlSha256": "3fc5d859c781747a593160e40c3a15675c9085f04a0c27e7d572814f7ada1d79",
+  "gameScriptSha256": "a676531e6591df0381027a4cbd06af0afe748c9023464734b56405372021776f",
+  "serviceWorkerCache": "716be55044a508bc",
+  "cacheEntries": 1339,
+  "normalAndLegacyRootTiers": 14,
+  "newHardTiers": 13,
+  "verifiedNewSlotPools": 78,
+  "keyedUnchanged": [
+    "hiddenCrypt",
+    "hiddenAsh",
+    "hiddenVoid",
+    "eternalTrial"
+  ],
+  "unchangedFieldFights": 14,
+  "unchangedServiceScenarios": 4,
+  "preservedFateWitnesses": {
+    "mistDungeon": "fate_hero_armor_01",
+    "ironDungeon": "fate_hero_weapon_02",
+    "frostDungeon": "fate_hero_weapon_02",
+    "starDungeon": "fate_hero_head_03",
+    "sunlandDungeon": "fate_hero_armor_05",
+    "glassDungeon": "fate_hero_weapon_06",
+    "moonlandDungeon": "fate_hero_weapon_06",
+    "celestialDungeon": "fate_hero_head_08",
+    "abysslandDungeon": "fate_hero_armor_09",
+    "voidlandDungeon": "fate_hero_weapon_10",
+    "eternalDungeon": "fate_hero_head_12"
+  },
+  "functionalTests": [
+    "qa/dungeon-hard-mode.cjs",
+    "qa/roots-pilot.cjs",
+    "qa/crypt-pilot.cjs",
+    "qa/frost-pilot.cjs",
+    "qa/regional-dungeons.cjs",
+    "qa/save-import-atomic.cjs",
+    "qa/dungeon-retry.cjs"
+  ],
+  "oldMobileFlowsAt393Ru": [
+    "qa/deep-crypt-browser.py",
+    "qa/frost-pilot-browser.py",
+    "qa/regional-dungeon-browser.py"
+  ],
+  "offlineUpgrade": {
+    "baselineCache": "71b7686da5b35319",
+    "passed": [
+      "chromium",
+      "webkit"
+    ],
+    "profileRetained": true,
+    "coldEntryWithoutOrigin": true
+  },
+  "limitations": "All synthetic. Engine and embedded real journal. Fixtures use staging for functional victories; tactical variant never forces HP. No physical device or exhaustive live progression."
+}
