@@ -28,6 +28,7 @@ function sceneBackdrop(e){
   const fallback=pngArt(old,'','portrait');
   return '<div class="scene-backdrop" data-atmos="'+v019Atmos(id,zone)+'" aria-hidden="true">'+pngArt(path,fallback,'portrait')+worldLayer(failedArt.has(path)?old:path,.55)+'</div>';
 }
+const battleCanAfford=(profile,cost)=>profile.mp>=cost||G.petEvolutionCanAfford?.(profile,cost)===true;
 // Only the combat timer can be cancelled. Other boss effects and animations are not casts.
 function heavyAttackHint(profile,paused){
   const f=profile.fight;
@@ -37,7 +38,7 @@ function heavyAttackHint(profile,paused){
     (k==='stun'||(a.legend?a.legend.some(([op])=>op==='interrupt'):a.effect==='control')));
   const speed=G.combatTraits(profile).castSpeed;
   const fits=k=>{const base=G.skills[k].cast;return !base||Math.ceil(G.speedPlan(base,speed,f.castCredit||0).time*4-1e-8)/4<=f.telegraph+1e-8;};
-  const can=k=>learned(k)&&G.ready(f,k)&&profile.mp>=G.skillMp(profile,k)&&fits(k);
+  const can=k=>learned(k)&&G.ready(f,k)&&battleCanAfford(profile,G.skillMp(profile,k))&&fits(k);
   const named=(line,k,action=false)=>({text:battleText('heavy.'+line,{name:displaySkillName(profile,k)}),key:action?k:null});
   const counter=known.find(([k])=>can(k))?.[0];
   if(counter)return named('interrupt',counter,true);
@@ -51,7 +52,7 @@ function heavyAttackHint(profile,paused){
   const fallback=known[0]?.[0];
   if(!fallback)return null;
   if(f.cd[fallback]>0)return named('cooldown',fallback);
-  if(profile.mp<G.skillMp(profile,fallback))return named('mana',fallback);
+  if(!battleCanAfford(profile,G.skillMp(profile,fallback)))return named('mana',fallback);
   if(!fits(fallback))return {text:battleText('heavy.late')};
   return null;
 }

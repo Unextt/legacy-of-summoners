@@ -1,3 +1,4 @@
+import { PetEvolution } from '../pets/evolution.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { gearFor } from '../data/catalog.mjs';
 import { equipped } from '../data/equipment.mjs';
@@ -23,7 +24,7 @@ function speedPlan(base,pct,credit=0){if(!pct)return {time:base,credit:0};const 
 function castTime(s,k){const a=racialSkill(s,k);if(!a?.cast)return 0;return growthSpeed()?Math.max(.25,tickBase(a.cast)/(1+combatTraits(s).castSpeed/100)):tickBase(a.cast)/(1+combatTraits(s).castSpeed/100);}
 function autoHit(s,e,rng){const f=s.fight,chance=hitChance(s,e,!!f.elite);if(chance<100&&rng()*100>=chance){note(s,'Промах героя');vfxEvent(s,f,'miss',{target:'enemy'});return 0;}const n=damageEnemy(s,attack(s),s.path!=='warrior',rng,undefined,undefined,true);if(n>0&&f.hp>0)burstOnHit(s);if(n>0&&passiveEnabled()&&s.race==='wild'&&raceState(f).passiveCd<=0){raceState(f).passiveHaste=4;raceState(f).passiveCd=12;}return n;}
 function ordinaryEnemyHit(s,e,rng){const q=Rifts.rules(s),dodge=combatTraits(s).evasion-(q?.aff.accuracy||0);
-if(dodge>0&&rng()*100<dodge){note(s,'Уклонение от атаки');FateCombat.dodge(s,s.fight);const shield=s.fight.shield;Echo.wingAct(s,'dodge');if(s.fight.shield>shield)vfxEvent(s,s.fight,'shield',{target:'hero',amount:s.fight.shield-shield});vfxEvent(s,s.fight,'dodge',{source:'enemy',target:'hero'});return 0;}
-if(q)return damageHero(s,Rifts.hit(s,q.atk,q.magic,rng,true),q.magic,true);
-return damageHero(s,e.atk*(Echo.meetings[s.fight.echoMeeting]?.atk??(s.fight.elite?(e.lv<=15?1.65:1.35):1)),e.id==='shade',true);}
+if(dodge>0&&rng()*100<dodge){note(s,'Уклонение от атаки');FateCombat.dodge(s,s.fight);const shield=s.fight.shield;Echo.wingAct(s,'dodge');if(s.fight.shield>shield)vfxEvent(s,s.fight,'shield',{target:'hero',amount:s.fight.shield-shield});vfxEvent(s,s.fight,'dodge',{source:'enemy',target:'hero'});const q=PetEvolution.ensure(s);if(q?.k==='griffin')q.height=s.fight.elapsed+8;return 0;}
+if(q)return damageHero(s,Rifts.hit(s,q.atk,q.magic,rng,true),q.magic,true,null,false,rng);
+return damageHero(s,e.atk*(Echo.meetings[s.fight.echoMeeting]?.atk??(s.fight.elite?(e.lv<=15?1.65:1.35):1)),e.id==='shade',true,null,false,rng);}
 export { normalInterval, combatTraits, tickBase, castTime, speedPlan, autoHit, ordinaryEnemyHit, hitChance };

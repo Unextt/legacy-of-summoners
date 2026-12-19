@@ -1,0 +1,34 @@
+{
+  "base": "7166c033a0578198cd7e71afe1cd42705cb7e17e",
+  "version": "V0.36.3",
+  "cache": "41c7466aaa93d78f",
+  "targeted": {
+    "species": 28,
+    "stage1Modes": 56,
+    "stage2Modes": 56,
+    "stage2EdgeCases": 3,
+    "progressionPreserved": true
+  },
+  "browser": {
+    "coldReloadCombat": [
+      "cerberus",
+      "skel"
+    ],
+    "pwaUpdateFrom": "V0.36.2",
+    "fullCacheReadback": 1339,
+    "coldOffline": true,
+    "exactProtectedProfile": true
+  },
+  "oldRegression": {
+    "command": "node qa/v020-arena.cjs",
+    "baselineExit": 1,
+    "candidateExit": 1,
+    "error": "R1.3 must preserve the R1.2 battle scheduler",
+    "candidateBattleLoopEqualsCurrentBase": true
+  },
+  "constraints": [
+    "Synthetic profiles only",
+    "No real iPhone or public environment tested",
+    "No deployment"
+  ]
+}

@@ -9,6 +9,11 @@ function confirmCareer(action,id){
  const option=[...app.querySelectorAll('button.profession-pick:not(:disabled)')].find(b=>b.dataset.act===action+':'+id);
  if(option)showSafeConfirm({kind:'career',profile:s,trigger:option.dataset.act,action,id,path:s.path});
 }
+function confirmPetEvolution(id){
+ if(!s||safeConfirmState||picking||infoStack.length||tab!=='pets'||petSelected!==id||petPanel().pane!=='growth'||!petEvolutionReady(s,id))return;
+ const p=s.pets[id];
+ showSafeConfirm({kind:'petEvolve',profile:s,trigger:'petEvolve:'+id,id,stage:p.stage,level:p.lv});
+}
 function safeConfirmValid(q){
  if(!q||s!==q.profile)return false;
  if(q.kind==='import')return !s||!s.fight&&!s.run&&!s.offlineTarget;
@@ -16,6 +21,7 @@ function safeConfirmValid(q){
  if(!s)return false;
  if(q.kind==='inventory')return tab==='inventory'&&inventoryPage==='gear';
  if(q.kind==='leaveRift')return G.Rifts.active(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
+ if(q.kind==='petEvolve')return tab==='pets'&&petPanel().pane==='growth'&&petSelected===q.id&&petEvolutionReady(s,q.id)&&s.pets[q.id].stage===q.stage&&s.pets[q.id].lv===q.level;
  if(q.kind==='career')return !s.fight&&s.path===q.path&&!s.spec&&(q.action==='path'?!s.path&&Object.hasOwn(G.paths,q.id):G.paths[s.path]?.specs.includes(q.id));
  return q.kind==='reset'?!s.fight:ordinaryDungeonRun(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
 }
@@ -26,7 +32,7 @@ function safeConfirmView(){
  if(!q)return '';
  const kind=q.kind,importing=kind==='import',recovering=kind==='recover',replace=importing&&q.expected!==null;
  const label=kind==='inventory'?invConfirmKind[q.action]:kind;
- const body=kind==='inventory'?LosI18n.t('confirm.'+label,q.params):kind==='leaveRift'?LosI18n.t('confirm.leaveRift'):kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const body=kind==='inventory'?LosI18n.t('confirm.'+label,q.params):kind==='leaveRift'?LosI18n.t('confirm.leaveRift'):kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):kind==='petEvolve'?safeConfirmText('petEvolve.body',{name:displayName('pet',G.petSpecies(s,q.id)),current:petEvolutionStages[q.stage],next:petEvolutionStages[q.stage+1],jp:Math.max(0,q.level-G.petEvolveLevel(s.pets[q.id]))}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+
@@ -34,7 +40,7 @@ function safeConfirmView(){
    '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(label+'.title'))+'</h2></div>'+
    '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||kind==='petEvolve'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
@@ -63,6 +69,11 @@ function finishSafeConfirm(action){
    done=rootsPersist(()=>G.retreat(s),journal.read);
    if(done)window.scrollTo(0,0);else message=safeConfirmText('transaction.failed');
   }
+ }else if(q.kind==='petEvolve'){
+  if(action==='accept'&&safeConfirmValid(q)){
+   done=rootsPersist(()=>G.evolvePet(s,q.id),journal.read);
+   if(!done)message=safeConfirmText('transaction.failed');
+  }
  }else if(q.kind==='career'){
   if(action==='accept'&&safeConfirmValid(q)){
    done=rootsPersist(()=>q.action==='path'?G.changePath(s,q.id):G.specialize(s,q.id),journal.read);
@@ -77,6 +88,7 @@ function finishSafeConfirm(action){
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
  else if(q.kind==='inventory')(app.querySelector('[data-act="invBulk"]')||nav.querySelector('[data-act="tab:inventory"]'))?.focus({preventScroll:true});
  else if(q.kind==='leaveRift')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
+ else if(q.kind==='petEvolve')app.querySelector('#pet-evolution-title')?.focus({preventScroll:true});
  else if(q.kind==='career')app.querySelector('[data-act="era:growth:job"]')?.focus({preventScroll:true});
  else if(q.kind==='import'||q.kind==='recover')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
 }

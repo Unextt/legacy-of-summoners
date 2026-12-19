@@ -16,11 +16,19 @@
 .ui3-farm-note small{display:block;padding-bottom:5px;line-height:1.35}
 .ui3-save-panel p,.ui3-display-panel p{margin:4px 0!important}
 .ui3-save-panel .grid{margin-top:4px!important;gap:4px}
-.ui3-evolution-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:2px 0 4px}
-.ui3-evolution-step{display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid #4d4b44;border-radius:6px;background:#171e26;min-width:0;padding:3px 1px;font-size:10px;line-height:1.15}
-.ui3-evolution-step>.art{width:24px;height:24px;flex-shrink:0;margin:0;object-fit:contain}
-.ui3-evolution-step.current{border-color:#d5b16b;color:#ffe1a3;background:#342e26}
-.ui3-evolution-step.done{color:#a6d9af}.ui3-evolution-step.future{color:#a9b5b9}
+.pet-evo-skill{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin:2px 0 5px}
+.pet-evo-skill>small{font-size:11px}
+.pet-evo-effects{display:grid;gap:3px;list-style:none;padding:0;margin:0}
+.pet-evo-effects>li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:5px;border:1px solid #4d554c;border-radius:6px;padding:4px 5px;background:#171e26;color:#d9e3df;min-width:0;font-size:12px;line-height:1.3}
+.pet-evo-effects>li[aria-current=step]{border-color:#d5b16b;background:#342e26;color:#f2e8d5}
+.pet-evo-past .pet-evo-rank{color:#a6d9af}
+.pet-evo-rank{display:flex;align-items:center;gap:4px;font-size:12px}
+.pet-evo-rank>.art{width:24px;height:24px;flex-shrink:0;margin:0;object-fit:contain}
+.pet-evo-tag{display:block;color:#f1d39b;font-size:10px;line-height:1.2;margin-bottom:1px}
+.pet-evo-effects>li>div{min-width:0;overflow-wrap:anywhere}
+.pet-evo-note{margin:4px 0;font-size:11px;line-height:1.3;color:#b9c9c1}
+.pet-evo-book{margin:4px 0 6px}
+.pet-evo-book .pet-evo-effects>li{grid-template-columns:26px minmax(0,1fr)}
 .ui3-evolution-action{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1fr);align-items:center;gap:4px}
 .ui3-evolution-action>small{font-size:11px;line-height:1.35}
 .ui3-evolution-action>button{min-height:44px;min-width:44px;padding:4px 2px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
