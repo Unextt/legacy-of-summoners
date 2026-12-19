@@ -1,0 +1,56 @@
+/* V15. Transient materials on the battlefield; no filters or effects on HUD. */
+.hero-material-six .h6-end{transform:translate(var(--h6-x),var(--h6-y))}
+.hero-material-six .h6-face{transform:scaleX(var(--h6-dir))}
+.hero-six-motion .h6-discharge{animation:h6-discharge 249ms cubic-bezier(.16,.66,.28,1) both}
+.hero-six-motion .h6-vital{animation:h6-vital 354ms cubic-bezier(.16,.58,.23,1) both}
+.hero-six-motion .h6-thrust{animation:h6-thrust 245ms cubic-bezier(.17,.58,.28,1) both}
+.hero-six-motion .h6-hammer{animation:h6-hammer 260ms cubic-bezier(.23,.6,.35,1) both}
+.hero-six-motion .h6-thread{animation:h6-thread-fade 330ms ease-out both}
+.hero-six-motion .h6-thread-line{stroke-dasharray:100;animation:h6-thread-flow 186ms cubic-bezier(.17,.55,.29,1) both}
+.hero-six-motion .h6-thread-lift{animation:h6-thread-lift 240ms ease-out 105ms both}
+.hero-six-motion .h6-wild-travel{animation:h6-wild-travel 153ms cubic-bezier(.23,.49,.73,.96) both}
+.hero-six-motion .h6-wild-impact{animation:h6-wild-impact 163ms ease-out var(--h6-land) both}
+.hero-six-still :is(.h6-thread,.h6-wild-travel){display:none}
+.hero-six-still :is(.h6-discharge,.h6-vital,.h6-thrust,.h6-hammer,.h6-thread-lift,.h6-wild-impact){opacity:.82}
+@keyframes h6-discharge{
+ 0%{opacity:0;transform:translate(-9px,-8px) scale(.7)}
+ 24%{opacity:.98;transform:translate(0,0) scale(1)}
+ 51%{opacity:.78}
+ 100%{opacity:0;transform:translate(2px,2px) scale(1.09)}
+}
+@keyframes h6-vital{
+ 0%{opacity:0;transform:translate(0,11px) scale(.69,.75)}
+ 22%{opacity:.94;transform:translate(0,5px) scale(.93,.94)}
+ 61%{opacity:.86}
+ 100%{opacity:0;transform:translate(0,-14px) scale(1.1,1.05)}
+}
+@keyframes h6-thrust{
+ 0%{opacity:0;transform:translate(-23px,6px) scale(.66,.62)}
+ 26%{opacity:1;transform:translate(0,0) scale(1)}
+ 63%{opacity:.7}
+ 100%{opacity:0;transform:translate(12px,-3px) scale(1.02,.82)}
+}
+@keyframes h6-hammer{
+ 0%{opacity:0;transform:translate(3px,-15px) rotate(-35deg) scale(.71)}
+ 25%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+ 66%{opacity:.67}
+ 100%{opacity:0;transform:translate(-8px,11px) rotate(14deg) scale(1.01,.92)}
+}
+@keyframes h6-thread-fade{0%{opacity:0}20%{opacity:.91}61%{opacity:.83}100%{opacity:0}}
+@keyframes h6-thread-flow{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
+@keyframes h6-thread-lift{
+ 0%{opacity:0;transform:scale(.62)}
+ 28%{opacity:.98;transform:translate(1px,-1px) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-8px) scale(1.22)}
+}
+@keyframes h6-wild-travel{
+ 0%{opacity:0;transform:translate(var(--h6-sx),var(--h6-sy)) rotate(var(--h6-angle)) scale(.64)}
+ 22%{opacity:.95}
+ 90%{opacity:.78;transform:translate(var(--h6-x),var(--h6-y)) rotate(var(--h6-angle)) scale(1)}
+ 100%{opacity:0;transform:translate(var(--h6-x),var(--h6-y)) rotate(var(--h6-angle)) scale(.85)}
+}
+@keyframes h6-wild-impact{
+ 0%{opacity:0;transform:translate(-6px,3px) rotate(13deg) scale(.69)}
+ 28%{opacity:.94;transform:translate(0,0) rotate(0) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-3px) rotate(-8deg) scale(1.04)}
+}

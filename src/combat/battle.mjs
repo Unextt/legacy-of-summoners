@@ -142,15 +142,39 @@ function vfxEvent(s,f,type,detail={}){
  if(q.events.length>=32)q.events.shift();
  q.events.push(event);
 }
+// Observation only: some completed active skills restore MP or change combat
+// timing/status without an existing hit/shield event. Snapshot only while the
+// live UI is observing: do not touch cooldowns, RNG, saved fight data or log.
+function visualAbilitySnapshot(s,f){
+ const r=f.racial||{};
+ return [s.mp,f.packWard||0,f.packWardLeft||0,f.huntWard||0,f.huntWardLeft||0,
+   f.identityBurn||0,f.identityBurnDmg||0,f.identitySlow||0,r.slow||0,
+   r.poison||0,r.poisonDmg||0,r.haste||0,r.hot||0,f.heroNext,f.petNext];
+}
+function visualAbilityDiff(s,f,prior){
+ const q=visualAbilitySnapshot(s,f);
+ return {
+  mana:Math.max(0,q[0]-prior[0]),
+  protection:q[1]>prior[1]||q[1]>0&&q[2]>prior[2]||q[3]>prior[3]||q[3]>0&&q[4]>prior[4],
+  burn:q[5]>prior[5]||q[5]>0&&q[6]>prior[6],
+  slow:q[7]>prior[7]||q[8]>prior[8],
+  poison:q[9]>prior[9]||q[9]>0&&q[10]>prior[10],
+  renewal:q[12]>prior[12],
+  tempo:q[11]>prior[11]||q[13]<prior[13],
+  petTempo:q[14]<prior[14]
+ };
+}
 function vfxAction(s,f,context,fn,success){
  if(!f)return fn();
+ const visualBefore=context.heroAction&&vfxObservers.has(s)&&!offlineRewardStates.has(s)?visualAbilitySnapshot(s,f):null;
  const m=meterStart(s),previous=m.context,hp=s.hp,enemyHp=f.hp,shield=f.shield,ward=f.effects.ward,telegraph=f.telegraph,effects={...f.effects},fateLifeBefore=f.growthLifeUsed||0,fateLifeSecond=f.growthLifeSecond;
  m.context=context;
  try{
   const result=fn();
   if(success(result)){
    const {rng:actionRng,heroAction,paid,started,...cueContext}=context;
-   vfxEvent(s,f,'skill',{...cueContext,target:context.source});
+   const abilityVisual=visualBefore&&s.fight===f?visualAbilityDiff(s,f,visualBefore):null;
+   vfxEvent(s,f,'skill',{...cueContext,target:context.source,...(abilityVisual?{abilityVisual}:{})});
    if(s.fight===f){
     const lifeGain=Math.max(0,(f.growthLifeUsed||0)-(f.growthLifeSecond===fateLifeSecond?fateLifeBefore:0));FateCombat.support(s,f,hp+lifeGain,shield,context.skillId!=='drain',context.source==='pet'?s.activePet:context.source==='pet2'?Echo.secondaryPet(s):null);
     Echo.wingAct(s,'action',{...context,hp,shield,telegraph,bond:effects.bond||0,weak:effects.weak||0,leech:lifeGain,hit:f.hp<enemyHp});

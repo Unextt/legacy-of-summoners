@@ -1,0 +1,32 @@
+/* Preview v14: stage-clipped glass, steel and ember effects. Opacity/transform
+   only; a short SVG per confirmed cast, no extra loop, blur or HUD indicator. */
+.hero-material-fx .hm-end{transform:translate(var(--hm-x),var(--hm-y))}
+.hero-material-fx .hm-plane{transform:scaleX(var(--hm-dir))}
+.hero-material-fx .hm-meteor-travel{animation:hm-meteor-fall 167ms cubic-bezier(.39,.1,.76,.76) both}
+.hero-material-fx .hm-meteor-heat{animation:hm-meteor-heat 172ms ease-out var(--hm-land) both}
+.hero-material-fx .hm-cinder{animation:hm-cinder 205ms cubic-bezier(.06,.48,.3,1) var(--hm-land) both}
+.hero-material-fx .hm-cleave-motion{animation:hm-cleave-edge 238ms cubic-bezier(.18,.62,.31,1) both}
+.hero-material-fx .hm-bastion-build{animation:hm-bastion-build 350ms cubic-bezier(.18,.58,.35,1) both}
+@keyframes hm-meteor-fall{
+ 0%{transform:translate(var(--hm-start-x),var(--hm-start-y)) rotate(var(--hm-angle)) scale(.5);opacity:0}
+ 14%{opacity:.94}
+ 87%{transform:translate(var(--hm-x),var(--hm-y)) rotate(var(--hm-angle)) scale(1);opacity:1}
+ 100%{transform:translate(var(--hm-x),var(--hm-y)) rotate(var(--hm-angle)) scale(.72);opacity:0}
+}
+@keyframes hm-meteor-heat{0%{opacity:0;transform:scale(.45)}18%{opacity:.95;transform:scale(.82)}100%{opacity:0;transform:scale(1.19)}}
+@keyframes hm-cinder{0%{opacity:0;transform:scale(.6)}16%{opacity:.97}100%{opacity:0;transform:translate(var(--hm-dx),var(--hm-dy)) rotate(var(--hm-rz)) scale(.58)}}
+@keyframes hm-cleave-edge{
+ 0%{opacity:0;transform:translate(-9px,7px) rotate(34deg) scale(.71)}
+ 24%{opacity:.98;transform:translate(0,0) rotate(1deg) scale(1)}
+ 73%{opacity:.53}
+ 100%{opacity:0;transform:translate(6px,-3px) rotate(-8deg) scale(1.04)}
+}
+@keyframes hm-bastion-build{
+ 0%{opacity:0;transform:translate(-6px,3px) scale(.43,.64)}
+ 24%{opacity:.91;transform:translate(0,0) scale(1,1)}
+ 58%{opacity:.84;transform:translate(0,0) scale(1,1)}
+ 100%{opacity:0;transform:translate(3px,-1px) scale(1.02,1.02)}
+}
+.hero-material-still :is(.hm-meteor-heat,.hm-cinder,.hm-cleave-motion,.hm-bastion-build){animation:none}
+.hero-material-still .hm-meteor-cinders{display:none}
+.hero-material-still .hm-meteor-heat,.hero-material-still .hm-cleave-motion,.hero-material-still .hm-bastion-build{opacity:.85}

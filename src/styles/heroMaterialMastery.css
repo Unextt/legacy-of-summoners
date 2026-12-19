@@ -1,0 +1,59 @@
+/* V18. Compact materials on confirmed casts: transformations/opacity only. */
+.hero-material-mastery .h18-end{transform:translate(var(--h18-x),var(--h18-y))}
+.hero-material-mastery .h18-face{transform:scaleX(var(--h18-dir))}
+.hero-mastery-motion .h18-rift{animation:h18-rift 303ms cubic-bezier(.15,.55,.31,1) both}
+.hero-mastery-motion .h18-oracle-ward{animation:h18-oracle-ward 335ms cubic-bezier(.16,.55,.27,1) both}
+.hero-mastery-motion .h18-oracle-mana{animation:h18-oracle-mana 318ms ease-out both}
+.hero-mastery-motion .h18-arrow-flight{animation:h18-fly 129ms cubic-bezier(.21,.56,.64,.92) both}
+.hero-mastery-motion .h18-arrow-contact{animation:h18-arrow-contact 151ms ease-out var(--h18-land) both}
+.hero-mastery-motion .h18-rebound{animation:h18-rebound 239ms cubic-bezier(.16,.64,.27,1) both}
+.hero-mastery-motion .h18-breath{animation:h18-breath 343ms cubic-bezier(.18,.58,.33,1) both}
+.hero-mastery-motion .h18-unity{animation:h18-unity 338ms cubic-bezier(.21,.58,.33,1) both}
+.hero-mastery-still :is(.h18-rift,.h18-oracle-ward,.h18-oracle-mana,.h18-arrow-contact,.h18-rebound,.h18-breath,.h18-unity){opacity:.83}
+@keyframes h18-rift{
+ 0%{opacity:0;transform:rotate(-8deg) scale(.35,.76)}
+ 24%{opacity:.99;transform:rotate(0) scale(1,1)}
+ 66%{opacity:.79;transform:rotate(1deg) scale(.9,1)}
+ 100%{opacity:0;transform:translate(1px,0) rotate(4deg) scale(.21,1.08)}
+}
+@keyframes h18-oracle-ward{
+ 0%{opacity:0;transform:translate(-5px,-5px) scale(.66,.65)}
+ 29%{opacity:.9;transform:translate(0,0) scale(1)}
+ 66%{opacity:.81;transform:translate(3px,1px) scale(1,1)}
+ 100%{opacity:0;transform:translate(7px,3px) scale(1.05,1.04)}
+}
+@keyframes h18-oracle-mana{
+ 0%{opacity:0;transform:translate(0,10px) scale(.66)}
+ 27%{opacity:.98;transform:translate(0,0) scale(1)}
+ 66%{opacity:.68}
+ 100%{opacity:0;transform:translate(0,-17px) scale(.79,1)}
+}
+@keyframes h18-fly{
+ 0%{opacity:0;transform:translate(var(--h18-sx),var(--h18-sy)) rotate(var(--h18-angle)) scale(.72,.79)}
+ 23%{opacity:.94}
+ 87%{opacity:.93;transform:translate(var(--h18-x),var(--h18-y)) rotate(var(--h18-angle)) scale(1)}
+ 100%{opacity:0;transform:translate(var(--h18-x),var(--h18-y)) rotate(var(--h18-angle)) scale(.83)}
+}
+@keyframes h18-arrow-contact{
+ 0%{opacity:0;transform:translate(-5px,2px) scale(.66)}
+ 24%{opacity:.99;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(8px,-2px) scale(1.08,.96)}
+}
+@keyframes h18-rebound{
+ 0%{opacity:0;transform:translate(-12px,12px) rotate(12deg) scale(.57,.74)}
+ 24%{opacity:.97;transform:translate(0,0) rotate(0) scale(1)}
+ 65%{opacity:.74}
+ 100%{opacity:0;transform:translate(5px,-8px) rotate(-12deg) scale(1.03,.86)}
+}
+@keyframes h18-breath{
+ 0%{opacity:0;transform:translate(-6px,9px) scale(.61,.71)}
+ 24%{opacity:.98;transform:translate(0,2px) scale(.93,.94)}
+ 60%{opacity:.84}
+ 100%{opacity:0;transform:translate(7px,-11px) scale(1.14,1.06)}
+}
+@keyframes h18-unity{
+ 0%{opacity:0;transform:translate(-3px,8px) rotate(-10deg) scale(.55)}
+ 23%{opacity:.97;transform:translate(0,1px) rotate(-2deg) scale(.91)}
+ 62%{opacity:.79;transform:translate(2px,-3px) rotate(1deg) scale(1)}
+ 100%{opacity:0;transform:translate(6px,-9px) rotate(4deg) scale(1.05,.96)}
+}

@@ -1,0 +1,73 @@
+/* V26 racial materials only. Arena clipped, single finite SVG per act. */
+.hero-material-races .h26-end{transform:translate(var(--h26-x),var(--h26-y))}
+.hero-material-races .h26-face{transform:scaleX(var(--h26-dir))}
+.hero-races-motion .h26-judgment{animation:h26-judgment 297ms cubic-bezier(.15,.55,.31,1) both}
+.hero-races-motion .h26-rake{animation:h26-rake 268ms cubic-bezier(.14,.55,.34,1) both}
+.hero-races-motion :is(.h26-barrier,.h26-bark){animation:h26-ward 335ms cubic-bezier(.17,.57,.30,1) both}
+.hero-races-motion .h26-cloak{animation:h26-cloak 334ms cubic-bezier(.22,.62,.27,1) both}
+.hero-races-motion .h26-stride{animation:h26-stride 303ms ease-out both}
+.hero-races-motion .h26-binding-l{animation:h26-left 296ms ease-out both}
+.hero-races-motion .h26-binding-r{animation:h26-right 296ms ease-out both}
+.hero-races-motion .h26-interrupt{animation:h26-crack 245ms ease-out 26ms both}
+.hero-races-motion .h26-glare{animation:h26-glare 293ms cubic-bezier(.15,.53,.30,1) both}
+.hero-races-motion :is(.h26-roots,.h26-root-break){animation:h26-roots 291ms cubic-bezier(.19,.62,.31,1) both}
+.hero-races-still .h26-end{opacity:.83}
+@keyframes h26-judgment{
+ 0%{opacity:0;transform:translate(11px,-23px) scale(.57,.74)}
+ 29%{opacity:.98;transform:translate(1px,-1px) scale(.96)}
+ 62%{opacity:.79;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(-3px,5px) scale(.98,1.08)}
+}
+@keyframes h26-rake{
+ 0%{opacity:0;transform:translate(-17px,8px) rotate(8deg) scale(.70,.71)}
+ 24%{opacity:.98;transform:translate(-1px,1px) rotate(0) scale(.97)}
+ 67%{opacity:.72;transform:translate(3px,-1px) rotate(-1deg) scale(1)}
+ 100%{opacity:0;transform:translate(13px,-7px) rotate(-4deg) scale(1.09,.92)}
+}
+@keyframes h26-ward{
+ 0%{opacity:0;transform:translate(-4px,9px) scale(.68,.53)}
+ 25%{opacity:.98;transform:translate(0,1px) scale(.97)}
+ 62%{opacity:.79;transform:translate(1px,0) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-4px) scale(1.07,1.03)}
+}
+@keyframes h26-cloak{
+ 0%{opacity:0;transform:translate(-7px,-4px) rotate(10deg) scale(.65,.68)}
+ 26%{opacity:.95;transform:translate(0,-1px) rotate(0) scale(.96)}
+ 63%{opacity:.78;transform:translate(2px,0) rotate(-1deg) scale(1)}
+ 100%{opacity:0;transform:translate(7px,4px) rotate(-8deg) scale(1.06,1.01)}
+}
+@keyframes h26-stride{
+ 0%{opacity:0;transform:translate(-8px,2px) scale(.63)}
+ 29%{opacity:.96;transform:translate(0,0) scale(.97)}
+ 61%{opacity:.71;transform:translate(3px,-2px) scale(1)}
+ 100%{opacity:0;transform:translate(9px,-7px) scale(1.08,.96)}
+}
+@keyframes h26-left{
+ 0%{opacity:0;transform:translate(6px,1px) rotate(4deg) scale(.8)}
+ 23%{opacity:.98;transform:translate(0,0) rotate(0) scale(.98)}
+ 63%{opacity:.76;transform:translate(-4px,1px) rotate(-3deg) scale(1)}
+ 100%{opacity:0;transform:translate(-10px,4px) rotate(-10deg) scale(1.07)}
+}
+@keyframes h26-right{
+ 0%{opacity:0;transform:translate(-5px,0) rotate(4deg) scale(.8)}
+ 23%{opacity:.98;transform:translate(0,0) rotate(0) scale(.98)}
+ 63%{opacity:.76;transform:translate(4px,-1px) rotate(-3deg) scale(1)}
+ 100%{opacity:0;transform:translate(10px,-4px) rotate(-10deg) scale(1.07)}
+}
+@keyframes h26-crack{
+ 0%{opacity:0;transform:scale(.62)}
+ 23%{opacity:.94;transform:scale(.95)}
+ 100%{opacity:0;transform:scale(1.19,1.1)}
+}
+@keyframes h26-glare{
+ 0%{opacity:0;transform:translate(-3px,1px) scale(.61,.53)}
+ 26%{opacity:.93;transform:translate(0,0) scale(.95)}
+ 62%{opacity:.74;transform:scale(1)}
+ 100%{opacity:0;transform:translate(1px,0) scale(1.14,.91)}
+}
+@keyframes h26-roots{
+ 0%{opacity:0;transform:translate(0,6px) scale(.76,.55)}
+ 28%{opacity:.98;transform:translate(0,0) scale(.97,.92)}
+ 64%{opacity:.79;transform:scale(1)}
+ 100%{opacity:0;transform:translate(2px,2px) scale(1.08,.97)}
+}

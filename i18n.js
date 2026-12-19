@@ -300,8 +300,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.3 · Эволюции питомцев",
-    "V0.36.3 · Pet Evolutions"
+    "V0.36.4 · Боевые эффекты",
+    "V0.36.4 · Combat Effects"
   ],
   "app.candidate": [
     "Обновление R1.4.1",

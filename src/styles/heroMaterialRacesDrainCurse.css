@@ -1,0 +1,51 @@
+.hero-race-dc-still .h26dc-anchor{opacity:.86}
+.hero-race-dc-still .h26dc-bloodShards{display:none}
+.hero-race-dc-motion :is(.h26dc-bloodCut,.h26dc-dawnHit,.h26dc-leafHit){animation:h26dc-impact 239ms cubic-bezier(.15,.55,.31,1) both}
+.hero-race-dc-motion :is(.h26dc-blood,.h26dc-bloodArrival){animation:h26dc-drop 245ms cubic-bezier(.16,.55,.32,1) both}
+.hero-race-dc-motion .h26dc-bloodArrival{animation-delay:127ms}
+.hero-race-dc-motion .h26dc-stream path{stroke-dasharray:29 101;animation:h26dc-stream 170ms ease-out both}
+.hero-race-dc-motion .h26dc-bloom{animation:h26dc-bloom 331ms cubic-bezier(.16,.55,.34,1) both}
+.hero-race-dc-motion .h26dc-breathe{animation:h26dc-breathe 347ms cubic-bezier(.16,.56,.31,1) both}
+.hero-race-dc-motion :is(.h26dc-fracture,.h26dc-justice,.h26dc-thorn){animation:h26dc-lock 351ms cubic-bezier(.15,.55,.32,1) both}
+.hero-race-dc-motion .h26dc-fracture{--h26dc-start-x:-6px;--h26dc-start-y:-8px;--h26dc-rot:-12deg}
+.hero-race-dc-motion .h26dc-justice{--h26dc-start-x:0px;--h26dc-start-y:-15px;--h26dc-rot:0deg}
+.hero-race-dc-motion .h26dc-thorn{--h26dc-start-x:2px;--h26dc-start-y:10px;--h26dc-rot:5deg}
+@keyframes h26dc-impact{
+ 0%{opacity:0;transform:translate(-9px,4px) scale(.63,.74)}
+ 23%{opacity:.97;transform:translate(0,0) scale(1)}
+ 62%{opacity:.75;transform:translate(1px,0) scale(1)}
+ 100%{opacity:0;transform:translate(6px,-3px) scale(1.08,1.02)}
+}
+@keyframes h26dc-drop{
+ 0%{opacity:0;transform:translate(5px,-5px) scale(.51,.64)}
+ 23%{opacity:.96;transform:translate(0,0) scale(.98,1)}
+ 67%{opacity:.73;transform:translate(0,2px) scale(1.02,.92)}
+ 100%{opacity:0;transform:translate(0,4px) scale(1.06,.87)}
+}
+@keyframes h26dc-stream{
+ 0%{opacity:0;stroke-dashoffset:31}
+ 22%{opacity:.92}
+ 75%{opacity:.91}
+ 100%{opacity:0;stroke-dashoffset:-98}
+}
+@keyframes h26dc-bloom{
+ 0%{opacity:0;transform:translate(0,-7px) scale(.64,.62)}
+ 23%{opacity:.97;transform:translate(0,0) scale(.98,1)}
+ 66%{opacity:.74;transform:translate(0,1px) scale(1)}
+ 100%{opacity:0;transform:translate(0,5px) scale(1.10,1.02)}
+}
+@keyframes h26dc-breathe{
+ 0%{opacity:0;transform:translate(-4px,9px) rotate(12deg) scale(.63,.58)}
+ 24%{opacity:.97;transform:translate(0,0) rotate(0) scale(1)}
+ 66%{opacity:.78;transform:translate(1px,-1px) rotate(-1deg) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-7px) rotate(-6deg) scale(1.05,1.02)}
+}
+@keyframes h26dc-lock{
+ 0%{opacity:0;transform:translate(var(--h26dc-start-x),var(--h26dc-start-y)) rotate(var(--h26dc-rot)) scale(.63,.74)}
+ 23%{opacity:.96;transform:translate(0,0) rotate(0) scale(1)}
+ 68%{opacity:.80;transform:translate(0,0) rotate(0) scale(1)}
+ 100%{opacity:0;transform:translate(0,2px) rotate(0) scale(1.04,.98)}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero-material-races-drain-curse *{animation:none}
+}

@@ -1,0 +1,60 @@
+/* V22. Retina-friendly geometry, no image filter, model or persistent HUD. */
+.hero-material-ascents .h22-end{transform:translate(var(--h22-x),var(--h22-y))}
+.hero-material-ascents .h22-face{transform:scaleX(var(--h22-dir))}
+.hero-ascents-motion .h22-zero-center{animation:h22-zero-center 276ms cubic-bezier(.16,.56,.31,1) both}
+.hero-ascents-motion .h22-zero-break{animation:h22-zero-break 276ms ease-out 29ms both}
+.hero-ascents-motion :is(.h22-feast-travel,.h22-prism-flight,.h22-will-flight){animation:h22-flight 155ms cubic-bezier(.27,.44,.68,.88) both}
+.hero-ascents-motion :is(.h22-feast-return,.h22-prism-land,.h22-will-land){animation:h22-impact 183ms ease-out var(--h22-land) both}
+.hero-ascents-motion .h22-feast-hit{animation:h22-feast-hit 217ms cubic-bezier(.16,.61,.31,1) both}
+.hero-ascents-motion .h22-execute{animation:h22-execute 253ms cubic-bezier(.16,.59,.28,1) both}
+.hero-ascents-motion .h22-beast-call{animation:h22-beast-call 342ms cubic-bezier(.2,.52,.33,1) both}
+.hero-ascents-motion .h22-will-ward{animation:h22-will-ward 265ms cubic-bezier(.2,.55,.31,1) both}
+.hero-ascents-motion .h22-will-trace{animation:h22-beast-call 262ms ease-out both}
+.hero-ascents-still .h22-end{opacity:.83}
+@keyframes h22-zero-center{
+ 0%{opacity:0;transform:translate(0,5px) scale(.54,.65)}
+ 23%{opacity:.95;transform:translate(0,0) scale(1)}
+ 62%{opacity:.76;transform:translate(0,0) scale(.94,.99)}
+ 100%{opacity:0;transform:translate(0,2px) scale(.82,1.05)}
+}
+@keyframes h22-zero-break{
+ 0%{opacity:0;transform:rotate(-5deg) scale(.57)}
+ 24%{opacity:.87;transform:rotate(0) scale(.94)}
+ 61%{opacity:.69}
+ 100%{opacity:0;transform:rotate(8deg) scale(1.25,1.15)}
+}
+@keyframes h22-flight{
+ 0%{opacity:0;transform:translate(var(--h22-sx),var(--h22-sy)) rotate(var(--h22-angle)) scale(.64,.68)}
+ 22%{opacity:.97}
+ 88%{opacity:.92;transform:translate(var(--h22-x),var(--h22-y)) rotate(var(--h22-angle)) scale(1)}
+ 100%{opacity:0;transform:translate(var(--h22-x),var(--h22-y)) rotate(var(--h22-angle)) scale(.84)}
+}
+@keyframes h22-impact{
+ 0%{opacity:0;transform:translate(-3px,5px) scale(.63)}
+ 24%{opacity:.97;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(4px,-5px) scale(1.13,1.05)}
+}
+@keyframes h22-feast-hit{
+ 0%{opacity:0;transform:translate(0,3px) rotate(-17deg) scale(.63)}
+ 27%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 62%{opacity:.78}
+ 100%{opacity:0;transform:translate(4px,1px) rotate(19deg) scale(1.11,1.03)}
+}
+@keyframes h22-execute{
+ 0%{opacity:0;transform:translate(5px,-12px) rotate(-16deg) scale(.57,.71)}
+ 24%{opacity:.97;transform:translate(0,0) rotate(0) scale(1)}
+ 63%{opacity:.78;transform:translate(-2px,2px) rotate(1deg) scale(1)}
+ 100%{opacity:0;transform:translate(-6px,9px) rotate(8deg) scale(.91,1.11)}
+}
+@keyframes h22-beast-call{
+ 0%{opacity:0;transform:translate(-5px,6px) scale(.56)}
+ 25%{opacity:.94;transform:translate(0,1px) scale(.94)}
+ 61%{opacity:.75;transform:translate(3px,-2px) scale(1)}
+ 100%{opacity:0;transform:translate(6px,-6px) scale(1.13,1.06)}
+}
+@keyframes h22-will-ward{
+ 0%{opacity:0;transform:translate(-6px,5px) scale(.58,.68)}
+ 24%{opacity:.93;transform:translate(0,0) scale(.96)}
+ 62%{opacity:.79;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-3px) scale(1.05,1.03)}
+}

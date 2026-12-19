@@ -9,6 +9,8 @@ function vfxClear(){
  for(const n of vfxNodes.values())n.remove();
  for(const a of vfxReactions.values())a.cancel();
  vfxReactions.clear();
+ shadowPilotClear();
+ heroAbilityClear();
 }
 function collectBattleVfx(){
  const prior=vfxFight;
@@ -130,6 +132,7 @@ function paintBattleVfx(events){
  document.body.classList.toggle('v019-active',vfxVisible());
  if(!vfxVisible())return;
  for(const e of events){
+  shadowPilotEvent(e);
   const label=pulseText(e);
   if(e.type==='bossInterrupt')vfxNodes.get('enemycast-1')?.remove();
   if(label)vfxLabel(e.target,...label);
@@ -137,6 +140,7 @@ function paintBattleVfx(events){
   if(['hit','bossImpact','skill','miss','dodge'].includes(e.type))pulseReact(vfxAnchor(e.source),'attack');
   if(['hit','bossImpact','bossInterrupt','heal','absorb'].includes(e.type))pulseReact(vfxAnchor(e.target),e.type,e.crit||e.type==='bossInterrupt');
  }
+ heroAbilityPaint(events);
  vfxPosition();
 }
 function toggleVfx(){vfxEnabled=!vfxEnabled;try{localStorage.setItem('summoners-vfx-enabled-v0131',vfxEnabled?'1':'0')}catch{}vfxClear();render();}

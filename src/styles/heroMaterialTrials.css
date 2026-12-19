@@ -1,0 +1,64 @@
+/* V19. Stage-clipped material; decoration only, no hit/ward logic or HUD. */
+.hero-material-trials .h19-end{transform:translate(var(--h19-x),var(--h19-y))}
+.hero-material-trials .h19-face{transform:scaleX(var(--h19-dir))}
+.hero-trials-motion .h19-rime-l,.hero-trials-motion .h19-brace-l{animation:h19-lift-left 300ms cubic-bezier(.15,.55,.31,1) both}
+.hero-trials-motion .h19-rime-r,.hero-trials-motion .h19-brace-r{animation:h19-lift-right 304ms cubic-bezier(.15,.55,.31,1) 23ms both}
+.hero-trials-motion .h19-rime-bed,.hero-trials-motion .h19-brace-bed,.hero-trials-motion .h19-briar-bed{animation:h19-seam 290ms ease-out both}
+.hero-trials-motion .h19-vortex{animation:h19-vortex 278ms cubic-bezier(.17,.57,.29,1) both}
+.hero-trials-motion .h19-briar-l{animation:h19-briar-left 302ms cubic-bezier(.17,.58,.29,1) both}
+.hero-trials-motion .h19-briar-r{animation:h19-briar-right 302ms cubic-bezier(.17,.58,.29,1) both}
+.hero-trials-motion .h19-smash{animation:h19-smash 253ms cubic-bezier(.19,.62,.31,1) both}
+.hero-trials-motion .h19-smash-seam{animation:h19-seam 214ms ease-out 59ms both}
+.hero-trials-motion .h19-ray{animation:h19-ray-fade 234ms ease-out var(--h19-delay) both}
+.hero-trials-motion .h19-ray path{stroke-dasharray:100;animation:h19-ray-flow 172ms cubic-bezier(.16,.51,.28,1) var(--h19-delay) both}
+.hero-trials-motion .h19-unison{animation:h19-unison 216ms ease-out var(--h19-unison) both}
+.hero-trials-still .h19-end{opacity:.83}
+@keyframes h19-lift-left{
+ 0%{opacity:0;transform:translate(-9px,12px) rotate(-8deg) scale(.71,.63)}
+ 25%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 66%{opacity:.83}
+ 100%{opacity:0;transform:translate(-2px,2px) rotate(-2deg) scale(1.02)}
+}
+@keyframes h19-lift-right{
+ 0%{opacity:0;transform:translate(9px,12px) rotate(8deg) scale(.72,.63)}
+ 26%{opacity:.97;transform:translate(0,0) rotate(0) scale(1)}
+ 66%{opacity:.83}
+ 100%{opacity:0;transform:translate(2px,2px) rotate(2deg) scale(1.02)}
+}
+@keyframes h19-seam{
+ 0%{opacity:0;transform:translate(0,4px) scale(.64,.74)}
+ 24%{opacity:.98;transform:translate(0,0) scale(1)}
+ 65%{opacity:.72}
+ 100%{opacity:0;transform:translate(0,2px) scale(1.1,.94)}
+}
+@keyframes h19-vortex{
+ 0%{opacity:0;transform:translate(-6px,9px) rotate(-55deg) scale(.62)}
+ 23%{opacity:.98;transform:translate(0,0) rotate(-12deg) scale(.94)}
+ 61%{opacity:.82;transform:translate(0,-2px) rotate(13deg) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-6px) rotate(36deg) scale(1.08)}
+}
+@keyframes h19-briar-left{
+ 0%{opacity:0;transform:translate(-15px,3px) rotate(9deg) scale(.7)}
+ 27%{opacity:.98;transform:translate(2px,0) rotate(-2deg) scale(1)}
+ 66%{opacity:.83;transform:translate(2px,0) rotate(0) scale(1)}
+ 100%{opacity:0;transform:translate(0,2px) rotate(4deg) scale(1.01)}
+}
+@keyframes h19-briar-right{
+ 0%{opacity:0;transform:translate(15px,3px) rotate(-9deg) scale(.7)}
+ 27%{opacity:.98;transform:translate(-2px,0) rotate(2deg) scale(1)}
+ 66%{opacity:.83;transform:translate(-2px,0) rotate(0) scale(1)}
+ 100%{opacity:0;transform:translate(0,2px) rotate(-4deg) scale(1.01)}
+}
+@keyframes h19-smash{
+ 0%{opacity:0;transform:translate(-7px,-16px) rotate(-18deg) scale(.69)}
+ 28%{opacity:.99;transform:translate(0,0) rotate(0) scale(1)}
+ 63%{opacity:.78}
+ 100%{opacity:0;transform:translate(5px,8px) rotate(9deg) scale(1.054,.94)}
+}
+@keyframes h19-ray-fade{0%{opacity:0}18%{opacity:.88}58%{opacity:.81}100%{opacity:0}}
+@keyframes h19-ray-flow{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
+@keyframes h19-unison{
+ 0%{opacity:0;transform:scale(.62)}
+ 24%{opacity:.97;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(2px,-4px) scale(1.14)}
+}

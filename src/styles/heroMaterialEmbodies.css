@@ -1,0 +1,70 @@
+/* V23. A single clipped SVG per verified material, no extra gameplay cues. */
+.hero-material-embodies .h23-end{transform:translate(var(--h23-x),var(--h23-y))}
+.hero-material-embodies .h23-origin{transform:translate(var(--h23-sx),var(--h23-sy))}
+.hero-material-embodies .h23-face{transform:scaleX(var(--h23-dir))}
+.hero-embodies-motion .h23-mana-flight{animation:h23-flight 148ms cubic-bezier(.27,.44,.68,.88) both}
+.hero-embodies-motion .h23-mana-return{animation:h23-return 142ms cubic-bezier(.27,.44,.68,.88) 142ms both}
+.hero-embodies-motion .h23-mana-land{animation:h23-mana-land 171ms ease-out var(--h23-land) both}
+.hero-embodies-motion .h23-mana-home{animation:h23-rise 137ms ease-out 254ms both}
+.hero-embodies-motion .h23-mana-solo,.hero-embodies-motion .h23-resonance-mana{animation:h23-rise 290ms ease-out both}
+.hero-embodies-motion .h23-rite,.hero-embodies-motion .h23-brand{animation:h23-settle 303ms cubic-bezier(.16,.56,.31,1) both}
+.hero-embodies-motion :is(.h23-rite-embers,.h23-brand-embers){animation:h23-embers 248ms ease-out 42ms both}
+.hero-embodies-motion .h23-stone-l{animation:h23-stone-l 305ms cubic-bezier(.17,.56,.31,1) both}
+.hero-embodies-motion .h23-stone-r{animation:h23-stone-r 310ms cubic-bezier(.17,.56,.31,1) 19ms both}
+.hero-embodies-motion :is(.h23-stone-bed,.h23-stone-weak,.h23-resonance){animation:h23-settle 316ms cubic-bezier(.17,.56,.31,1) both}
+.hero-embodies-motion .h23-rush{animation:h23-rush 253ms cubic-bezier(.16,.61,.29,1) both}
+.hero-embodies-motion .h23-rush-tail{animation:h23-embers 202ms ease-out 26ms both}
+.hero-embodies-still :is(.h23-end,.h23-origin){opacity:.83}
+@keyframes h23-flight{
+ 0%{opacity:0;transform:translate(var(--h23-sx),var(--h23-sy)) rotate(var(--h23-angle)) scale(.61,.67)}
+ 22%{opacity:.98}
+ 88%{opacity:.91;transform:translate(var(--h23-x),var(--h23-y)) rotate(var(--h23-angle)) scale(1)}
+ 100%{opacity:0;transform:translate(var(--h23-x),var(--h23-y)) rotate(var(--h23-angle)) scale(.86)}
+}
+@keyframes h23-return{
+ 0%{opacity:0;transform:translate(var(--h23-x),var(--h23-y)) rotate(var(--h23-backAngle)) scale(.64)}
+ 24%{opacity:.90}
+ 88%{opacity:.79;transform:translate(var(--h23-sx),var(--h23-sy)) rotate(var(--h23-backAngle)) scale(.87)}
+ 100%{opacity:0;transform:translate(var(--h23-sx),var(--h23-sy)) rotate(var(--h23-backAngle)) scale(.72)}
+}
+@keyframes h23-mana-land{
+ 0%{opacity:0;transform:translate(-3px,4px) scale(.65)}
+ 22%{opacity:.98;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(4px,-4px) scale(1.13,1.05)}
+}
+@keyframes h23-rise{
+ 0%{opacity:0;transform:translate(0,7px) scale(.58)}
+ 24%{opacity:.94;transform:translate(0,2px) scale(.93)}
+ 61%{opacity:.73;transform:translate(1px,-1px) scale(1)}
+ 100%{opacity:0;transform:translate(2px,-9px) scale(1.1,1.07)}
+}
+@keyframes h23-settle{
+ 0%{opacity:0;transform:translate(-3px,8px) rotate(7deg) scale(.63,.67)}
+ 24%{opacity:.97;transform:translate(0,1px) rotate(0) scale(.95,.97)}
+ 62%{opacity:.78;transform:translate(0,0) rotate(-1deg) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-6px) rotate(-4deg) scale(1.09,1.04)}
+}
+@keyframes h23-embers{
+ 0%{opacity:0;transform:translate(0,5px) scale(.68)}
+ 23%{opacity:.86;transform:translate(0,1px) scale(.96)}
+ 62%{opacity:.62}
+ 100%{opacity:0;transform:translate(2px,-8px) scale(1.1,.94)}
+}
+@keyframes h23-stone-l{
+ 0%{opacity:0;transform:translate(-8px,11px) rotate(-8deg) scale(.70,.65)}
+ 25%{opacity:.94;transform:translate(0,0) rotate(0) scale(1)}
+ 63%{opacity:.78}
+ 100%{opacity:0;transform:translate(-2px,2px) rotate(-3deg) scale(1.03)}
+}
+@keyframes h23-stone-r{
+ 0%{opacity:0;transform:translate(8px,11px) rotate(8deg) scale(.70,.65)}
+ 25%{opacity:.94;transform:translate(0,0) rotate(0) scale(1)}
+ 63%{opacity:.78}
+ 100%{opacity:0;transform:translate(2px,2px) rotate(3deg) scale(1.03)}
+}
+@keyframes h23-rush{
+ 0%{opacity:0;transform:translate(-10px,8px) rotate(7deg) scale(.65,.73)}
+ 24%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 60%{opacity:.81;transform:translate(2px,-1px) rotate(-2deg) scale(1)}
+ 100%{opacity:0;transform:translate(7px,-4px) rotate(-7deg) scale(1.06,.92)}
+}

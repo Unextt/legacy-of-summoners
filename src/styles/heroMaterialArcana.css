@@ -1,0 +1,52 @@
+/* V21. Transient authored materials on verified positive cast outcomes. */
+.hero-material-arcana .h21-end{transform:translate(var(--h21-x),var(--h21-y))}
+.hero-material-arcana .h21-face{transform:scaleX(var(--h21-dir))}
+.hero-arcana-motion :is(.h21-astral-ray,.h21-rain-flight,.h21-pack-fly){animation:h21-flight 155ms cubic-bezier(.27,.44,.68,.88) both}
+.hero-arcana-motion .h21-step-drift{animation:h21-flight 122ms cubic-bezier(.24,.56,.67,.91) both}
+.hero-arcana-motion :is(.h21-astral-land,.h21-rain-land,.h21-pack-land){animation:h21-impact 182ms ease-out var(--h21-land) both}
+.hero-arcana-motion .h21-step-cut{animation:h21-step-cut 183ms ease-out var(--h21-land) both}
+.hero-arcana-motion .h21-sun{animation:h21-sun 308ms cubic-bezier(.16,.55,.31,1) both}
+.hero-arcana-motion .h21-spirit-heal{animation:h21-spirit-heal 350ms cubic-bezier(.16,.58,.31,1) both}
+.hero-arcana-motion .h21-spirit-ward{animation:h21-spirit-ward 344ms cubic-bezier(.17,.57,.33,1) both}
+.hero-arcana-motion .h21-spirit-pet{animation:h21-spirit-pet 324ms ease-out both}
+.hero-arcana-still .h21-end{opacity:.83}
+@keyframes h21-flight{
+ 0%{opacity:0;transform:translate(var(--h21-sx),var(--h21-sy)) rotate(var(--h21-angle)) scale(.64,.68)}
+ 22%{opacity:.97}
+ 88%{opacity:.92;transform:translate(var(--h21-x),var(--h21-y)) rotate(var(--h21-angle)) scale(1)}
+ 100%{opacity:0;transform:translate(var(--h21-x),var(--h21-y)) rotate(var(--h21-angle)) scale(.84)}
+}
+@keyframes h21-impact{
+ 0%{opacity:0;transform:translate(-3px,3px) scale(.63)}
+ 24%{opacity:.97;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(4px,-3px) scale(1.13,1.05)}
+}
+@keyframes h21-step-cut{
+ 0%{opacity:0;transform:translate(-9px,5px) rotate(8deg) scale(.65,.62)}
+ 26%{opacity:.92;transform:translate(0,0) rotate(0) scale(1)}
+ 100%{opacity:0;transform:translate(7px,-4px) rotate(-8deg) scale(1.05,.87)}
+}
+@keyframes h21-sun{
+ 0%{opacity:0;transform:translate(0,-7px) rotate(-9deg) scale(.56)}
+ 25%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 60%{opacity:.83;transform:translate(0,0) rotate(3deg) scale(1)}
+ 100%{opacity:0;transform:translate(0,4px) rotate(16deg) scale(1.13)}
+}
+@keyframes h21-spirit-heal{
+ 0%{opacity:0;transform:translate(0,11px) scale(.60,.65)}
+ 24%{opacity:.94;transform:translate(0,3px) scale(.93,.97)}
+ 62%{opacity:.76;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(0,-11px) scale(1.13,1.06)}
+}
+@keyframes h21-spirit-ward{
+ 0%{opacity:0;transform:translate(-4px,7px) scale(.62,.71)}
+ 24%{opacity:.94;transform:translate(0,1px) scale(.94,.96)}
+ 62%{opacity:.79;transform:translate(1px,0) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-3px) scale(1.08,1.02)}
+}
+@keyframes h21-spirit-pet{
+ 0%{opacity:0;transform:translate(0,5px) scale(.59)}
+ 24%{opacity:.95;transform:translate(0,0) scale(.91)}
+ 62%{opacity:.78;transform:translate(2px,-3px) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-9px) scale(1.05,.99)}
+}

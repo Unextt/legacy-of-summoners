@@ -1,0 +1,55 @@
+.hero-final-summoner-still .h25s-placement{opacity:.83}
+.hero-final-summoner-motion .h25s-rake{animation:h25s-rake 255ms cubic-bezier(.14,.46,.31,1) both}
+.hero-final-summoner-motion .h25s-packHit{animation:h25s-pounce 272ms cubic-bezier(.14,.46,.31,1) both}
+.hero-final-summoner-motion :is(.h25s-frenzy,.h25s-packHeal,.h25s-mend){animation:h25s-breathe 323ms ease-out both}
+.hero-final-summoner-motion .h25s-dew{animation:h25s-breathe 284ms ease-out both}
+.hero-final-summoner-motion .h25s-seedbed{animation:h25s-bed 355ms cubic-bezier(.20,.53,.27,1) both}
+.hero-final-summoner-motion .h25s-seed{animation:h25s-seed 335ms cubic-bezier(.16,.56,.31,1) 23ms both}
+.hero-final-summoner-motion .h25s-packWard{animation:h25s-shell 307ms cubic-bezier(.16,.56,.31,1) both}
+.hero-final-summoner-motion .h25s-lock{animation:h25s-shell 362ms cubic-bezier(.16,.56,.31,1) both}
+.hero-final-summoner-motion .h25s-braid{animation:h25s-braid 285ms ease-out 14ms both}
+@keyframes h25s-rake{
+ 0%{opacity:0;transform:translate(-9px,7px) rotate(7deg) scale(.71,.63)}
+ 24%{opacity:.98;transform:translate(0,0) rotate(0) scale(.99)}
+ 62%{opacity:.77;transform:translate(1px,-1px) scale(1)}
+ 100%{opacity:0;transform:translate(7px,-4px) rotate(-5deg) scale(1.09,.98)}
+}
+@keyframes h25s-pounce{
+ 0%{opacity:0;transform:translate(-13px,3px) scale(.63,.78)}
+ 25%{opacity:.98;transform:translate(0,0) scale(1)}
+ 64%{opacity:.77;transform:translate(2px,0) scale(1)}
+ 100%{opacity:0;transform:translate(7px,0) scale(1.10,.99)}
+}
+@keyframes h25s-breathe{
+ 0%{opacity:0;transform:translate(0,9px) scale(.63,.73)}
+ 24%{opacity:.94;transform:translate(0,1px) scale(.97)}
+ 67%{opacity:.74;transform:translate(0,-2px) scale(1)}
+ 100%{opacity:0;transform:translate(0,-7px) scale(1.06,1.08)}
+}
+@keyframes h25s-bed{
+ 0%{opacity:0;transform:translate(0,8px) scale(.57,.74)}
+ 23%{opacity:.92;transform:translate(0,0) scale(1)}
+ 64%{opacity:.76;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(0,-2px) scale(1.05,1)}
+}
+@keyframes h25s-seed{
+ 0%{opacity:0;transform:translate(0,10px) scale(.63,.53)}
+ 25%{opacity:.93;transform:translate(0,0) scale(1)}
+ 66%{opacity:.82;transform:translate(0,-2px) scale(1.02)}
+ 100%{opacity:0;transform:translate(0,-6px) scale(1.04,1.08)}
+}
+@keyframes h25s-shell{
+ 0%{opacity:0;transform:translate(-4px,5px) scale(.61,.70)}
+ 23%{opacity:.94;transform:translate(0,0) scale(1)}
+ 64%{opacity:.8;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(2px,-3px) scale(1.04,1.05)}
+}
+@keyframes h25s-braid{
+ 0%{opacity:.11;transform:scaleX(1.19)}
+ 26%{opacity:.96;transform:scaleX(1)}
+ 78%{opacity:.86;transform:scaleX(1)}
+ 100%{opacity:.43;transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero-material-final-summoner .h25s-placement *{animation:none}
+}

@@ -1,0 +1,70 @@
+/* V24, all markers finite, clipped to the illustrated battle stage. */
+.hero-material-vows .h24-end{transform:translate(var(--h24-x),var(--h24-y))}
+.hero-material-vows .h24-home{transform:translate(var(--h24-gx),var(--h24-gy))}
+.hero-material-vows .h24-face{transform:scaleX(var(--h24-dir))}
+.hero-vows-motion .h24-weft-left{animation:h24-open-l 301ms cubic-bezier(.15,.55,.31,1) both}
+.hero-vows-motion .h24-weft-right{animation:h24-open-r 305ms cubic-bezier(.15,.55,.31,1) both}
+.hero-vows-motion .h24-chaos-home{animation:h24-rise 236ms ease-out 105ms both}
+.hero-vows-motion .h24-chaos-mana,.hero-vows-motion .h24-citadel-heal{animation:h24-rise 311ms ease-out both}
+.hero-vows-motion .h24-kindle,.hero-vows-motion .h24-warden-mark{animation:h24-kindle 292ms cubic-bezier(.16,.56,.31,1) both}
+.hero-vows-motion .h24-kindle-sparks{animation:h24-embers 249ms ease-out 32ms both}
+.hero-vows-motion .h24-citadel-body,.hero-vows-motion .h24-warden-ward{animation:h24-shell 347ms cubic-bezier(.17,.56,.31,1) both}
+.hero-vows-motion .h24-citadel-hit{animation:h24-impact 279ms ease-out both}
+.hero-vows-motion .h24-ravage{animation:h24-ravage 263ms cubic-bezier(.15,.58,.31,1) both}
+.hero-vows-motion .h24-beast-flight{animation:h24-flight 156ms cubic-bezier(.27,.44,.68,.88) both}
+.hero-vows-motion .h24-beast-hit{animation:h24-impact 196ms ease-out var(--h24-land) both}
+.hero-vows-motion .h24-beast-ready{animation:h24-rise 282ms ease-out both}
+.hero-vows-still :is(.h24-end,.h24-home){opacity:.83}
+@keyframes h24-open-l{
+ 0%{opacity:0;transform:translate(6px,3px) rotate(9deg) scale(.67,.76)}
+ 24%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 62%{opacity:.78;transform:translate(-3px,-1px) rotate(-2deg) scale(1)}
+ 100%{opacity:0;transform:translate(-9px,0) rotate(-8deg) scale(1.09,1.04)}
+}
+@keyframes h24-open-r{
+ 0%{opacity:0;transform:translate(-6px,-3px) rotate(-9deg) scale(.67,.76)}
+ 24%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 62%{opacity:.78;transform:translate(3px,1px) rotate(2deg) scale(1)}
+ 100%{opacity:0;transform:translate(9px,0) rotate(8deg) scale(1.09,1.04)}
+}
+@keyframes h24-rise{
+ 0%{opacity:0;transform:translate(0,8px) scale(.59)}
+ 24%{opacity:.94;transform:translate(0,2px) scale(.93)}
+ 60%{opacity:.75;transform:translate(1px,-1px) scale(1)}
+ 100%{opacity:0;transform:translate(3px,-8px) scale(1.1,1.07)}
+}
+@keyframes h24-kindle{
+ 0%{opacity:0;transform:translate(-4px,8px) rotate(10deg) scale(.63,.67)}
+ 24%{opacity:.98;transform:translate(0,1px) rotate(0) scale(.95,.97)}
+ 62%{opacity:.79;transform:translate(0,0) rotate(-1deg) scale(1)}
+ 100%{opacity:0;transform:translate(4px,-6px) rotate(-6deg) scale(1.09,1.06)}
+}
+@keyframes h24-embers{
+ 0%{opacity:0;transform:translate(0,5px) scale(.65)}
+ 22%{opacity:.90;transform:translate(0,1px) scale(.95)}
+ 61%{opacity:.68}
+ 100%{opacity:0;transform:translate(3px,-9px) scale(1.12,.94)}
+}
+@keyframes h24-shell{
+ 0%{opacity:0;transform:translate(-8px,8px) scale(.57,.74)}
+ 23%{opacity:.94;transform:translate(0,1px) scale(.94,.96)}
+ 62%{opacity:.78;transform:translate(1px,0) scale(1)}
+ 100%{opacity:0;transform:translate(4px,-3px) scale(1.07,1.03)}
+}
+@keyframes h24-ravage{
+ 0%{opacity:0;transform:translate(-7px,-14px) rotate(-17deg) scale(.65,.71)}
+ 24%{opacity:.98;transform:translate(0,0) rotate(0) scale(1)}
+ 62%{opacity:.79;transform:translate(1px,2px) rotate(1deg) scale(1)}
+ 100%{opacity:0;transform:translate(7px,8px) rotate(10deg) scale(1.07,.95)}
+}
+@keyframes h24-flight{
+ 0%{opacity:0;transform:translate(var(--h24-sx),var(--h24-sy)) rotate(var(--h24-angle)) scale(.64,.67)}
+ 22%{opacity:.97}
+ 88%{opacity:.92;transform:translate(var(--h24-x),var(--h24-y)) rotate(var(--h24-angle)) scale(1)}
+ 100%{opacity:0;transform:translate(var(--h24-x),var(--h24-y)) rotate(var(--h24-angle)) scale(.84)}
+}
+@keyframes h24-impact{
+ 0%{opacity:0;transform:translate(-5px,4px) scale(.63)}
+ 24%{opacity:.97;transform:translate(0,0) scale(1)}
+ 100%{opacity:0;transform:translate(4px,-4px) scale(1.13,1.05)}
+}
