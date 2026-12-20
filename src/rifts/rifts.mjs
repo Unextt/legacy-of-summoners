@@ -1,7 +1,7 @@
 import { Aura } from '../items/aura.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
-import { fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
+import { fateSelect, fateEntropy, FateCatalog, fatePick } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
 import { grantGear, dropQuality, lootPoolPick } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
@@ -26,7 +26,7 @@ const Rifts = (() => {
   const version = 2, scenarioVersion = 1, legendNeeded = 3, legendMarkCap = 4;
   // Only new ordinary runs adopt the balance revision. In-progress snapshots
   // (including the decision and wager) must retain their exact combat rules.
-  const guardianBalanceVersion = 1, forestGuardian = enemies.find(e=>e.id==='guard');
+  const guardianBalanceVersion = 1, namedRewardsVersion = 1, forestGuardian = enemies.find(e=>e.id==='guard');
   const firstGuardianRules = enemyRules[forestGuardian.id];
   const legendary = Object.freeze(Object.fromEntries([
     ['echo','ice',['armor','heavy'],'armor'],
@@ -287,11 +287,19 @@ const Rifts = (() => {
   // Only restore the ordinary replacement-stone roll on living VII at cap;
   // VIII keeps its higher equipment band and its separate exclusives.
   const lateReturn=(hero,tier,practice)=>hero===levels.at(-1)&&tier===6&&!practice;
+  function namedRewardPlan(s,x,tier=x?.tier,entryLevel=s.lv){
+    if(!x?.legend||!Object.hasOwn(legendary,x.legend)||!validInt(tier,0,7)||stake(s,x,tier,entryLevel).practice)return null;
+    // Entry stays open; reward bands still follow the selected tier and cannot
+    // jump more than eight levels ahead of the hero at admission.
+    const level=Math.min(tier===0?forestGuardian.lv:levels[tier],entryLevel+8);
+    return {level,rarity:tier>=6?4:tier>=3?3:2,late:entryLevel===levels.at(-1)&&tier>=6};
+  }
   function lootPreview(s,x,tier=x?.tier){
     const q=stake(s,x,tier);
     if(!q)return null;
     const lv=levels[tier],relevant=relevanceFor(s.lv,lv)>.5&&!q.practice;
-    return {equipment:relevant,echo:relevant&&tier>=1,returnStone:!x.legend&&(s.lv-lv<=12||lateReturn(s.lv,tier,q.practice)),practice:q.practice};
+    const named=namedRewardPlan(s,x,tier);
+    return {equipment:!!named||relevant,...(named?{named}:{}),echo:relevant&&tier>=1,returnStone:!x.legend&&(s.lv-lv<=12||lateReturn(s.lv,tier,q.practice)),practice:q.practice};
   }
   function entryReason(s,x,tier=x?.tier){
     if(!x||x.stored)return 'Камень должен лежать в сумке';
@@ -308,7 +316,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto,namedRewards:namedRewardsVersion}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -656,6 +664,21 @@ const Rifts = (() => {
       if(fate&&!loot.gear){const model=fate.id,before=s.gold,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,sequence,'affix'),true,{...e,lv,boss:false,kind:'rift',luck});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':s.gold>before?'sold':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
     return loot;
   }
+  function namedGearReward(s,e,x,plan,event,sequence,luck,rolledFate){
+    const roll=salt=>fateEntropy(s,'rift',plan.level,event,sequence,salt);
+    let fate=rolledFate?.level<=plan.level?rolledFate:null;
+    // Keep normal FATE drops intact. At the cap, add a separate 5% chance
+    // for an eligible uncraftable base instead of increasing all drop tables.
+    if(!fate&&plan.late&&roll('named-fate-chance')<.05)
+      fate=fatePick(FateCatalog,'rift',plan.level,'hero',roll('named-fate-model'));
+    const candidates=Object.keys(gear).filter(k=>k!=='twig'&&!gear[k].dropOnly&&!gear[k].fate&&gear[k].lv<=plan.level);
+    const top=Math.max(...candidates.map(k=>gear[k].lv));
+    const model=fate?.id??lootPoolPick(candidates.filter(k=>gear[k].lv===top),roll('named-base'));
+    if(!model)return {};
+    const before=s.gold,id=grantGear(s,model,()=>roll('named-affix'),true,
+      {...e,lv:plan.level,boss:false,kind:'rift',luck,rarityFloor:plan.rarity});
+    return {gear:model,gearStatus:id?'kept':s.pendingLoot?'pending':s.gold>before?'sold':'full',gearRarity:dropQuality.get(s)??0};
+  }
   function finish(s,e){
     const run=s.run,state=s.rifts,x=run.stone,modern=run.ruleset===version,lv=modern?recommended(x):legacyLevels[x.tier],rng=generator(mix(x.seed^0xa951));
     const base=k=>modern&&x.tier===0?({xp:25,gold:12,jp:10})[k]:interpolate(lv,bossAnchors,b=>b[k]);
@@ -688,8 +711,10 @@ const Rifts = (() => {
     }
     const species=[...new Set(themes[x.theme].mobs.map(id=>enemies.find(a=>a.id===id)).filter(a=>!modern||a.lv<=lv+4).map(a=>a.pet).filter(Boolean))];
     if(species.length&&rng()<.16*factor&&!practice){loot.pet=pick(species,rng);s.cards[loot.pet]++;}
+    const named=run.namedRewards===namedRewardsVersion?namedRewardPlan(s,x,x.tier,run.levelAtEntry):null;
+    if(named)Object.assign(loot,namedGearReward(s,e,x,named,x.theme+':'+x.id+':'+x.seed,state.wins+1,lootLuck,fate));
     if(relevance>.5&&!practice){
-      Object.assign(loot,gearReward(s,e,x,lv,lootFactor,rng,fate,state.wins+1,lootLuck));
+      if(!named)Object.assign(loot,gearReward(s,e,x,lv,lootFactor,rng,fate,state.wins+1,lootLuck));
       const beforeConversion=Echo.lastConverted(s);
       const exclusive=x.tier>=4&&x.rarity>=2&&rng()<.035*lootFactor;
       if(exclusive){
@@ -858,6 +883,7 @@ const Rifts = (() => {
       !validInt(run.room,0,rooms(run).length-1))return false;
     s.run=run;
     const row=current(s);
+    if(run.namedRewards!==undefined&&(run.namedRewards!==namedRewardsVersion||run.ruleset!==version||run.scenario!==scenarioVersion||!run.stone.legend))return false;
     if(run.guardianBalance!==undefined&&(run.guardianBalance!==guardianBalanceVersion||run.ruleset!==version||run.stone.legend))return false;
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
     if(run.scenario!==undefined){

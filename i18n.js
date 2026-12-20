@@ -230,6 +230,7 @@
     "Именные",
     "Named"
   ],
+  "rift.ui.namedGearFloor": ["Гарант. снаряжение: {rarity}+", "Guaranteed gear: {rarity}+"],
   "rift.ui.legendShortcutReady": [
     "Камень готов к получению",
     "Stone ready to claim"

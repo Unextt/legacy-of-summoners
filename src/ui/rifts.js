@@ -97,7 +97,8 @@ function riftLootGlance(s,x,tier,stage){
   if(practice)rows.push('<span class="rift-loot-empty">'+esc(riftText('practiceWarning'))+'</span>');
   else {
     rows.push('<span data-rift-cubes>'+esc(riftText(riftLegendKey(x)?'glanceNamedCubes':'glanceCubes',{count:stage.safeCubes}))+'</span>');
-    if(loot?.equipment)rows.push('<span>'+esc(riftText('glanceGear'))+'</span>');
+    if(loot?.named)rows.push('<span data-rift-named-loot>'+esc(riftText('namedGearFloor',{rarity:displayName('rarity',loot.named.rarity)}))+'</span>');
+    else if(loot?.equipment)rows.push('<span>'+esc(riftText('glanceGear'))+'</span>');
     if(loot?.echo)rows.push('<span>'+esc(riftText('glanceEcho'))+'</span>');
     if(loot?.returnStone)rows.push('<span>'+esc(riftText('glanceNewStone'))+'</span>');
   }
@@ -133,8 +134,10 @@ function riftDetail(x,trade,chooser='',stockCount=0){
     (eligible.length?'<details data-ui-detail="rift-forge-'+x.id+'"'+(q?' open':'')+'><summary>'+uiLabel("Перековка")+'</summary><p class="rift-mechanic-note">'+esc(riftText('forgeNote'))+'</p><div class="rift-actions">'+eligible.map(k=>btn(riftText(k),'riftQuote:'+x.id+':'+k,false,k===riftForge?'selected':'')).join('')+'</div>'+
       (q?'<div class="rift-preview"><b>'+esc(displayName('rarity',q.out.rarity))+esc(riftText('lootBonus',{bonus:rift.bonus(forged)}))+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+(forged.rarity!==q.out.rarity?'<p>'+esc(riftText('forgeTierLimit',{tier:runTier,rarity:displayName('rarity',forged.rarity)}))+'</p>':'')+riftModifiers(forged)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
     '<div class="rift-actions rift-stone-management">'+moves+'</div>';
+  const namedLoot=runPicker&&named&&!practice?rift.lootPreview(s,x,tier)?.named:null;
   const facts=!runPicker?'':'<div class="rift-quick-facts"'+(practice?' data-rift-practice':'')+'><span'+(profile.level>s.lv?' class="rift-quick-warning"':'')+'>'+esc(riftText(profile.level>s.lv?'compactHard':'compactLevel',{level:profile.level}))+'</span>'+
-    '<span>'+esc(riftText(practice?'compactPractice':named?'compactNamedLoot':'compactLoot',{count:stake.safeCubes}))+'</span></div>';
+    '<span>'+esc(riftText(practice?'compactPractice':named?'compactNamedLoot':'compactLoot',{count:stake.safeCubes}))+'</span>'+
+    (namedLoot?'<span class="rift-named-label">'+esc(riftText('namedGearFloor',{rarity:displayName('rarity',namedLoot.rarity)}))+'</span>':'')+'</div>';
   return '<article class="rift-detail'+(named?' rift-named-detail':'')+'" data-rift-stone-id="'+x.id+'"'+(runPicker?' data-rift-jump="setup" tabindex="-1"':'')+'>'+title+
     (runPicker?'<fieldset class="rift-tier-picker"><legend>'+esc(riftText('chooseTier'))+'</legend><div class="rift-tier-grid">'+riftTierNames.map((n,i)=>riftTierButton(n,i,tier)).join('')+'</div></fieldset>'+facts:'')+entrance+
     (runPicker&&reason?'<small class="rift-entry-note">'+esc(riftEntryMessage(reason))+'</small>':'')+

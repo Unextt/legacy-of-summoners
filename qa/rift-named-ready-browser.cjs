@@ -41,6 +41,18 @@ const tap=(p,a)=>p.locator('button[data-act="'+a+'"]').first().tap();
   await claim.tap();
   assert.equal((await show())[0],'none');
   assert.equal(await p.evaluate(()=>s.rifts.stones.filter(x=>x.legend).length),1);
+  if(process.env.QA_NAMED_LOOT==='1'){
+   const label=p.locator('.rift-named-detail .rift-quick-facts .rift-named-label');
+   await tap(p,'riftTier:0');
+   assert.match(await label.innerText(),lang==='ru'?/Редкий\+/:/Rare\+/);
+   await tap(p,'riftTier:3');
+   assert.match(await label.innerText(),lang==='ru'?/Эпический\+/:/Epic\+/);
+   await p.evaluate(()=>{s.lv=150;s.hp=G.maxHp(s);s.mp=G.maxMp(s);if(!save())throw Error('fixture save');render()});
+   await tap(p,'riftTier:6');
+   assert.match(await label.innerText(),lang==='ru'?/Легендарный\+/:/Legendary\+/);
+   await tap(p,'riftTier:0');
+   assert.equal(await label.count(),0,'practice does not promise equipment');
+  }
   await p.reload();await tap(p,'infoOpen:worldmap');await tap(p,'mapRifts');await shortcut.waitFor();assert.equal((await show())[0],'none');
   await p.evaluate(()=>{
    s.rifts.legendActs=['forest','ice','fire'];s.rifts.stones.find(x=>x.legend).stored=true;render()
