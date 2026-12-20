@@ -73,7 +73,12 @@ const Loot32=(()=>{
   }
   return true;
  }
+ function canReforgeLine(a,index){
+  return Array.isArray(a.lines)&&Number.isInteger(index)&&index>=0&&index<a.lines.length&&(a.reforgeLine===undefined||a.reforgeLine===index);
+ }
  function valid(a,g){
+  if(a.reforgeLine!==undefined&&(!canReforgeLine(a,a.reforgeLine)||!Number.isSafeInteger(a.temper)||a.temper<1||
+    a.proposal&&a.lines.some((l,i)=>i!==a.reforgeLine&&(l.key!==a.proposal[i]?.key||l.roll!==a.proposal[i]?.roll))))return false;
   if(a.proposal!==undefined&&(a.broken||a.awaken?.pending||!size(a,g)))return false;
   if(a.lines===undefined)return (a.temper===undefined||Number.isSafeInteger(a.temper)&&a.temper>0)&&
    (a.proposal===undefined||a.temper>0&&validLines(a,g,a.proposal));
@@ -100,35 +105,25 @@ const Loot32=(()=>{
  function quote(s,id,mode,index=0,locks=[],family='any'){
   const a=s.items?.[id],g=gearFor(id);
   if(!g||!a||!s.owned.includes(id)||s.fight||s.run||a.broken||a.proposal||a.awaken?.pending||
-   !['swap','roll','all'].includes(mode)||!Array.isArray(locks)||!Number.isInteger(index)||!size(a,g)||gearModel(id)==='twig'||
-   family!=='any'&&!Object.hasOwn(R.families,family)||a.temper>=Number.MAX_SAFE_INTEGER)return null;
-  const q=size(a,g),indices=Array.from({length:q},(_,i)=>i);
-  if(!a.lines&&mode!=='all'||locks.length>Math.min(2,q-1)||new Set(locks).size!==locks.length||
-   locks.some(i=>!indices.includes(i))||!indices.includes(index)||mode!=='all'&&(locks.length||family!=='any'&&mode==='roll')||
-   !a.lines&&locks.length)return null;
-  const keys=(a.lines||[]).map(l=>l.key),reserved=mode==='all'?locks.map(i=>keys[i]):keys;
-  const pool=available(g,reserved);
-  if(mode==='swap'&&!pool.length||family!=='any'&&!pool.some(k=>R.stats[k].family===family))return null;
-  const scale=(1+Math.min(8,a.temper||0)*.125)*(1+locks.length*.75)*(family==='any'?1:1.55);
-  const gold=Math.ceil((45+g.rank*35)*(1+.22*q)*scale*(mode==='all'?1.5:mode==='roll'?.8:1));
-  return {gold,count:1+locks.length+(mode==='all'?1:0),mat:g.slot==='weapon'?'cubes':'armorCubes'};
+   !['swap','roll'].includes(mode)||!Array.isArray(locks)||locks.length||!canReforgeLine(a,index)||!size(a,g)||
+   gearModel(id)==='twig'||family!=='any'&&(mode==='roll'||!Object.hasOwn(R.families,family))||a.temper>=Number.MAX_SAFE_INTEGER)return null;
+  const pool=available(g,a.lines.map(l=>l.key));
+  if(mode==='swap'&&(!pool.length||family!=='any'&&!pool.some(k=>R.stats[k].family===family)))return null;
+  const scale=(1+Math.min(8,a.temper||0)*.125)*(family==='any'?1:1.55);
+  const gold=Math.ceil((45+g.rank*35)*(1+.22*size(a,g))*scale*(mode==='roll'?.8:1));
+  return {gold,count:1,mat:g.slot==='weapon'?'cubes':'armorCubes'};
  }
  function offer(s,id,mode,index=0,locks=[],family='any'){
   const p=quote(s,id,mode,index,locks,family);if(!p||s.gold<p.gold||s[p.mat]<p.count)return false;
-  const a=s.items[id],g=gearFor(id),rng=random([s.name,id,a.temper||0,g.lv,mode,index,locks.join(','),family].join('|'));
-  const proposal=Array.from({length:size(a,g)},(_,i)=>a.lines?.[i]?{...a.lines[i]}:null);
-  const keys=mode==='all'?locks.map(i=>proposal[i].key):proposal.map(l=>l.key);
-  for(let i=0;i<proposal.length;i++){
-   if(mode==='all'?locks.includes(i):i!==index)continue;
-   const key=mode==='roll'?proposal[i].key:choose(g,keys,rng,family);
-   keys.push(key);
-   let roll=60+Math.floor(rng()*41);
-   if(mode==='roll'&&roll===proposal[i].roll)roll=60+(roll-59)%41;
-   proposal[i]={key,roll};
-  }
+  const a=s.items[id],g=gearFor(id),rng=random([s.name,id,a.temper||0,g.lv,mode,index,'',family].join('|'));
+  const proposal=a.lines.map(l=>({...l}));
+  const key=mode==='roll'?proposal[index].key:choose(g,a.lines.map(l=>l.key),rng,family);
+  let roll=60+Math.floor(rng()*41);
+  if(mode==='roll'&&roll===proposal[index].roll)roll=60+(roll-59)%41;
+  proposal[index]={key,roll};
   if(!validLines(a,g,proposal))return false;
   s.gold-=p.gold;s[p.mat]-=p.count;
-  a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
+  a.reforgeLine=index;a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
  }
  // An exact key costs the same resources as one ordinary swap plus two
  // marks. Its value and the persisted decision use the ordinary proposal.
@@ -150,7 +145,7 @@ const Loot32=(()=>{
   const proposal=a.lines.map((l,i)=>i===index?{key,roll:60+Math.floor(rng()*41)}:{...l});
   if(!validLines(a,g,proposal))return false;
   s.gold-=cost.gold;s[cost.mat]-=cost.count;s.rifts.legendMarks-=cost.marks;
-  a.temper++;a.proposal=proposal;return true;
+  a.reforgeLine=index;a.temper++;a.proposal=proposal;return true;
  }
  function decide(s,id,accept){
   const a=s.items[id];if(s.run||s.fight||!s.owned.includes(id)||!a?.proposal||typeof accept!=='boolean')return false;

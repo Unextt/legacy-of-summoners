@@ -151,7 +151,7 @@ function fateCompare(k){
 
 let lootForgeState=null;
 function lootState(id){
- if(lootForgeState?.id!==id)lootForgeState={id,mode:'all',index:0,locks:[],family:'any',exactKey:''};
+ if(lootForgeState?.id!==id)lootForgeState={id,mode:'roll',index:null,family:'any',exactKey:''};
  return lootForgeState;
 }
 function lootProfile(g){
@@ -176,43 +176,54 @@ function lootForge(id){
  const button=(label,action,off=false,on=false)=>btn(label,'lootForge:'+action,off,on?'selected':'');
  if(a.proposal)return '<h3>'+uiLabel("Предложение кузнеца")+'</h3>'+lootLines(a,g,a.proposal)+'<small>'+uiLabel("Цена уже уплачена. Отказ сохранит старые свойства.")+'</small><div class="inv-actions">'+button('Принять','take')+button(LosI18n.t('forge.ui.keep'),'keep')+'</div><h3>'+uiLabel("Сейчас")+'</h3>'+(a.lines?lootLines(a,g,lines):itemPropertyRowsBase(id));
  if(a.awaken?.pending)return '<small>'+uiLabel("Сначала заверши пробуждение в кузнице.")+'</small>';if(!q||G.gearModel(id)==='twig')return '<small>'+uiLabel("У предмета нет случайных свойств. Заточка и улучшение доступны отдельно.")+'</small>';
- const {mode,index,locks,family,exactKey}=state,exact=mode==='exact';
+ if(!a.lines)return '<small>'+esc(LosI18n.t('forge.ui.singleLegacy'))+'</small>'+itemPropertyRowsBase(id);
+ const fixed=a.reforgeLine,{mode,family,exactKey}=state,index=fixed??state.index,exact=mode==='exact';
+ const selected=Number.isInteger(index)&&!!lines[index];
+ const oneRule='<small class="forge-one-rule">'+esc(fixed===undefined?LosI18n.t('forge.ui.singleChoose'):LosI18n.t('forge.ui.singleFixed',{property:displayName('lootStat',lines[fixed].key)}))+'</small>';
  const exactKeys=exact?L.exactKeys(s,id,index):[];
  const marks=s.rifts?.legendMarks??0;
- const price=exact?L.exactQuote(s,id,index,exactKey):L.quote(s,id,mode,index,locks,family);
- const modeTabs=[['all',LosI18n.t('forge.ui.all')],['swap',LosI18n.t('forge.ui.swap')],['roll',LosI18n.t('forge.ui.value')]];
+ const price=!selected?null:exact?L.exactQuote(s,id,index,exactKey):L.quote(s,id,mode,index,[],family);
+ const modeTabs=[['roll',LosI18n.t('forge.ui.value')],['swap',LosI18n.t('forge.ui.swap')]];
  const exactFields=exact?'<small>'+esc(LosI18n.t('forge.legend.note',{level:L.exactLevel}))+'</small>'+
   '<label><small>'+esc(LosI18n.t('forge.legend.property'))+'</small><select class="full" data-loot-exact aria-label="'+
   esc(LosI18n.t('forge.legend.property'))+'"><option value="">'+esc(LosI18n.t('forge.legend.placeholder'))+'</option>'+
   exactKeys.map(key=>'<option value="'+esc(key)+'"'+(exactKey===key?' selected':'')+'>'+esc(displayName('lootStat',key))+'</option>').join('')+
   '</select></label><small>'+esc(LosI18n.t('forge.legend.balance',{owned:marks,cost:L.exactMarks}))+'</small>':'';
- const controls=lines.map((l,i)=>button((mode==='all'?(locks.includes(i)?LosI18n.t('forge.ui.lock'):''):i===index?'✓ ':'')+lootText(a,g,l,i),'line:'+i,mode==='all'&&!locks.includes(i)&&locks.length>=Math.min(2,q-1),mode==='all'?locks.includes(i):i===index)).join('');
- return '<h3>'+LosI18n.t('ui.fragment.80')+''+q+''+LosI18n.t('ui.fragment.47')+'</h3>'+(a.lines?'<div class="forge-tabs">'+modeTabs.map(([m,t])=>button(t,'mode:'+m,false,mode===m)).join('')+'</div>'+(L.exactKeys(s,id,0).length?button(LosI18n.t('forge.legend.mode'),'mode:exact',false,exact):'')+'<small>'+(mode==='all'?LosI18n.t('forge.ui.chooseLock'):LosI18n.t('forge.ui.chooseLine'))+'</small><div class="info-list">'+controls+'</div>':'<small>'+uiLabel("Прежние свойства останутся до принятия нового набора.")+'</small>'+itemPropertyRowsBase(id))+
- (exact?exactFields:mode==='roll'?'':'<h3>'+uiLabel("Направление")+'</h3><div class="inv-actions">'+['any',...Object.keys(L.families)].map(k=>button(LosI18n.t('forge.ui.'+k),'family:'+k,false,family===k)).join('')+'</div><small>'+uiLabel("72% попыток направлены в выбранную группу, пока есть подходящие свойства.")+'</small>')+
+ const controls=lines.map((l,i)=>button((i===index?'✓ ':'')+esc(lootText(a,g,l,i)),'line:'+i,fixed!==undefined&&i!==fixed,i===index)).join('');
+ return '<h3>'+LosI18n.t('ui.fragment.80')+''+q+''+LosI18n.t('ui.fragment.47')+'</h3>'+oneRule+
+ '<div class="info-list">'+controls+'</div>'+
+ (selected?'<div class="forge-tabs">'+modeTabs.map(([m,t])=>button(t,'mode:'+m,false,mode===m)).join('')+'</div>'+
+ (L.exactKeys(s,id,index).length?button(LosI18n.t('forge.legend.mode'),'mode:exact',false,exact):''):'')+
+ (!selected?'':exact?exactFields:mode==='roll'?'':'<h3>'+uiLabel("Направление")+'</h3><div class="inv-actions">'+['any',...Object.keys(L.families)].map(k=>button(LosI18n.t('forge.ui.'+k),'family:'+k,false,family===k)).join('')+'</div><small>'+uiLabel("72% попыток направлены в выбранную группу, пока есть подходящие свойства.")+'</small>')+
  '<small>'+uiLabel("Оплата за попытку. Результат можно отклонить. Камни, заточка, пробуждение и особые эффекты сохраняются.")+'</small>'+
- (price?button(LosI18n.t(exact?'forge.legend.offer':'forge.ui.offer',{gold:price.gold,material:displayMaterial(price.mat),count:price.count,marks:price.marks}),'offer',s.gold<price.gold||s[price.mat]<price.count||exact&&marks<price.marks):exact?'':'<small>'+uiLabel("Сейчас недоступно. Проверь закрепления и направление.")+'</small>');
+ (price?button(LosI18n.t(exact?'forge.legend.offer':'forge.ui.offer',{gold:price.gold,material:displayMaterial(price.mat),count:price.count,marks:price.marks}),'offer',s.gold<price.gold||s[price.mat]<price.count||exact&&marks<price.marks):!selected||exact?'':'<small>'+esc(LosI18n.t('forge.ui.singleUnavailable'))+'</small>');
 }
 function lootAct([op,arg]){
  const id=invSelected;
  if(!id||!s.items[id]||!invForge||forgeMode!=='reforge'||s.fight||s.run)return;
- const t=lootState(id),L=G.Loot32;
+ const t=lootState(id),L=G.Loot32,item=s.items[id],fixed=item.reforgeLine,index=fixed??t.index;
  if(op==='mode'){
-  if(arg==='exact'&&!L.exactKeys(s,id,0).length)return;
-  if(!['all','roll','swap','exact'].includes(arg))return;
-  Object.assign(t,{mode:arg,index:0,locks:[],family:'any',exactKey:''});
+  if(!['roll','swap','exact'].includes(arg)||!item.lines?.[index]||arg==='exact'&&!L.exactKeys(s,id,index).length)return;
+  Object.assign(t,{mode:arg,family:'any',exactKey:''});
  }
- if(op==='exactKey'&&t.mode==='exact')t.exactKey=L.exactKeys(s,id,t.index).includes(arg)?arg:'';
+ if(op==='exactKey'&&t.mode==='exact')t.exactKey=L.exactKeys(s,id,index).includes(arg)?arg:'';
  if(op==='family')t.family=arg;
- if(op==='line'){const i=Number(arg);if(t.mode==='all')t.locks=t.locks.includes(i)?t.locks.filter(j=>j!==i):[...t.locks,i];else t.index=i;}
+ if(op==='line'){
+  const i=Number(arg);
+  if(!Number.isInteger(i)||!item.lines?.[i]||fixed!==undefined&&i!==fixed)return;
+  t.index=i;t.exactKey='';
+  if(t.mode==='exact'&&!L.exactKeys(s,id,i).length)t.mode='roll';
+ }
  if(op==='offer'){
+  if(!item.lines?.[index])return;
   if(t.mode==='exact'){
-   const cost=L.exactQuote(s,id,t.index,t.exactKey);
-   if(cost)showSafeConfirm({kind:'riftExact',profile:s,trigger:'lootForge:offer',id,item:s.items[id],index:t.index,key:t.exactKey,cost});
+   const cost=L.exactQuote(s,id,index,t.exactKey);
+   if(cost)showSafeConfirm({kind:'riftExact',profile:s,trigger:'lootForge:offer',id,item,index,key:t.exactKey,cost});
    return;
   }
-  const args=[s,id,t.mode,t.index,t.locks,t.family],p=L.quote(...args);
-  if(!p||!confirm(LosI18n.t('confirm.awaken',{gold:p.gold,material:displayMaterial(p.mat),count:p.count})))return;
-  marketAtomic(()=>L.offer(...args),'Результат сохранён');
+  const cost=L.quote(s,id,t.mode,index,[],t.family);
+  if(cost)showSafeConfirm({kind:'lootLine',profile:s,trigger:'lootForge:offer',id,item,index,mode:t.mode,family:t.family,cost});
+  return;
  }
  if(op==='take'||op==='keep'){marketAtomic(()=>L.decide(s,id,op==='take'),op==='take'?LosI18n.t('forge.ui.applied'):LosI18n.t('forge.ui.unchanged'));lootForgeState=null;}
  render();

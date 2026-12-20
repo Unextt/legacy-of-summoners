@@ -113,8 +113,10 @@ async function run(){
   focusRows.push({key,oldApplied,raw,applied,liveBefore:val(A,old),liveAfter:val(G,t)});
  }
  const q=fixture(G);const copy=structuredClone(q.items[id].lines);
- assert(G.Loot32.offer(q,id,'all',0,[0],'magic'));
- assert.deepEqual(plain(q.items[id].proposal[0]),plain(copy[0]));
+ assert.equal(G.Loot32.offer(q,id,'all',0,[0],'magic'),false);
+ assert(G.Loot32.offer(q,id,'roll',1));
+ assert.equal(q.items[id].reforgeLine,1);
+ assert.deepEqual(plain(q.items[id].proposal.filter((_,i)=>i!==1)),plain(copy.filter((_,i)=>i!==1)));
  assert(G.Loot32.decide(q,id,false));assert.deepEqual(plain(q.items[id].lines),plain(copy));
  // Same models, item rarity, plus, grades, normalized rolls, set and build;
  // only which properties the player selected differs.

@@ -38,7 +38,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),Quiet) as server:
                 p.locator(('.safe-confirm-actions ' if act.startswith('safeConfirm:') else '')+'[data-act="'+act+'"]').first.tap(timeout=6500)
             def open_forge(pending=False):
                 tap('tab:inventory');tap('invOpen:'+id);tap('forge:'+id)
-                if not pending:tap('forgeMode:reforge');tap('lootForge:mode:exact')
+                if not pending:tap('forgeMode:reforge');tap('lootForge:line:2');tap('lootForge:mode:exact')
             def inspect():
                 return p.evaluate("""id=>{
                     const a=s.items[id],stored=JSON.parse(localStorage.getItem(KEY));

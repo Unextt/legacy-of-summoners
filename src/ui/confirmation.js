@@ -19,11 +19,11 @@ function safeConfirmValid(q){
  if(q.kind==='import')return !s||!s.fight&&!s.run&&!s.offlineTarget;
  if(q.kind==='recover')return !s;
  if(!s)return false;
- if(q.kind==='riftExact'){
-  const r=G.Loot32.exactQuote(s,q.id,q.index,q.key);
+ if(q.kind==='riftExact'||q.kind==='lootLine'){
+  const r=q.kind==='riftExact'?G.Loot32.exactQuote(s,q.id,q.index,q.key):G.Loot32.quote(s,q.id,q.mode,q.index,[],q.family);
   return tab==='inventory'&&inventoryPage==='gear'&&invSelected===q.id&&invForge&&forgeMode==='reforge'&&
    s.items[q.id]===q.item&&r&&r.gold===q.cost.gold&&r.count===q.cost.count&&r.mat===q.cost.mat&&r.marks===q.cost.marks&&
-   s.gold>=r.gold&&s[r.mat]>=r.count&&(s.rifts?.legendMarks??0)>=r.marks;
+   s.gold>=r.gold&&s[r.mat]>=r.count&&(s.rifts?.legendMarks??0)>=(r.marks??0);
  }
  if(q.kind==='inventory')return tab==='inventory'&&inventoryPage==='gear';
  if(q.kind==='sellRift')return !s.fight&&!s.run&&rift.stone(s,q.stone.id)===q.stone&&!q.stone.training&&!q.stone.stored&&rift.salePrice(q.stone)===q.gold;
@@ -42,15 +42,18 @@ function safeConfirmView(){
  const body=kind==='inventory'?LosI18n.t('confirm.'+label,q.params):kind==='sellRift'?LosI18n.t('confirm.sellRift',{gold:q.gold}):kind==='leaveRift'?LosI18n.t(q.run.phase==='surge'?'confirm.leaveRiftSurge':'confirm.leaveRift'):kind==='career'?LosI18n.t('confirm.'+q.action,{name:displayName(q.action,q.id)}):kind==='riftExact'?safeConfirmText('riftExact.body',{
   oldProperty:displayName('lootStat',q.item.lines[q.index].key),property:displayName('lootStat',q.key),gold:q.cost.gold,
   material:displayMaterial(q.cost.mat),count:q.cost.count,marks:q.cost.marks
+ }):kind==='lootLine'?safeConfirmText('lootLine.body',{
+  property:displayName('lootStat',q.item.lines[q.index].key),gold:q.cost.gold,material:displayMaterial(q.cost.mat),count:q.cost.count
  }):kind==='petEvolve'?safeConfirmText('petEvolve.body',{name:displayName('pet',G.petSpecies(s,q.id)),current:petEvolutionStages[q.stage],next:petEvolutionStages[q.stage+1],jp:Math.max(0,q.level-G.petEvolveLevel(s.pets[q.id]))}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ const locksLine=(kind==='riftExact'||kind==='lootLine')&&q.item.reforgeLine===undefined;
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+
   '<section class="inv-sheet info-sheet" role="alertdialog" aria-modal="true" aria-labelledby="safe-confirm-title" aria-describedby="safe-confirm-copy">'+
    '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(label+'.title'))+'</h2></div>'+
-   '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+'</div>'+
+   '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+(locksLine?'<p>'+esc(safeConfirmText('lootLine.lock'))+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||kind==='petEvolve'||kind==='riftExact'||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||kind==='petEvolve'||(kind==='riftExact'||kind==='lootLine')||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
@@ -74,6 +77,8 @@ function finishSafeConfirm(action){
   if(action==='accept'&&safeConfirmValid(q))done=applyVerifiedRecovery(q);
  }else if(q.kind==='inventory'){
   if(action==='accept'&&safeConfirmValid(q))done=applyInventoryConfirm(q);
+ }else if(q.kind==='lootLine'){
+  if(action==='accept'&&safeConfirmValid(q))done=marketAtomic(()=>G.Loot32.offer(s,q.id,q.mode,q.index,[],q.family),LosI18n.t('forge.ui.singleSaved'));
  }else if(q.kind==='riftExact'){
   if(action==='accept'&&safeConfirmValid(q))done=marketAtomic(()=>G.Loot32.exactOffer(s,q.id,q.index,q.key),LosI18n.t('forge.legend.saved'));
  }else if(q.kind==='sellRift'){
@@ -101,7 +106,7 @@ function finishSafeConfirm(action){
   [...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===q.trigger&&!b.disabled)?.focus({preventScroll:true});
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
  else if(q.kind==='inventory')(app.querySelector('[data-act="invBulk"]')||nav.querySelector('[data-act="tab:inventory"]'))?.focus({preventScroll:true});
- else if(q.kind==='riftExact')app.querySelector('[data-act="lootForge:take"]')?.focus({preventScroll:true});
+ else if(q.kind==='riftExact'||q.kind==='lootLine')app.querySelector('[data-act="lootForge:take"]')?.focus({preventScroll:true});
  else if(q.kind==='leaveRift')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
  else if(q.kind==='petEvolve')app.querySelector('#pet-evolution-title')?.focus({preventScroll:true});
  else if(q.kind==='career')app.querySelector('[data-act="era:growth:job"]')?.focus({preventScroll:true});

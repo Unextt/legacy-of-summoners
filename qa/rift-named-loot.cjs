@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {GAME,loadEngine,get}=require('./merge-pwa-fixture.cjs');
-const A=loadEngine(get(process.env.RIFT_NAMED_LOOT_BASE||'8f70dbf8118134e469e7781546f3da4b9f24ab09'));
+const base=process.env.RIFT_NAMED_LOOT_BASE||require('node:child_process').execFileSync('git',['log','--format=%H','--fixed-strings','--grep=Show when a named Rift stone can be claimed','-1'],{encoding:'utf8'}).trim();
+const A=loadEngine(get(base));
 const B=loadEngine(fs.readFileSync(GAME));
 const rng=()=>.37,restore=(G,s)=>{const a=G.load(JSON.stringify(s));assert(a,'save rejected');return a};
 const plain=v=>JSON.parse(JSON.stringify(v));

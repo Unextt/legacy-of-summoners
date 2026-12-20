@@ -419,6 +419,15 @@
     "Предложение сохранено",
     "Offer saved"
   ],
+  "forge.ui.singleChoose": ["Выбери одну строку. После первой оплаты менять можно будет только её.", "Pick one line. After the first payment, only that line can be reforged."],
+  "forge.ui.singleFixed": ["Для перековки закреплено: {property}. Остальные свойства не меняются.", "Reforge line: {property}. Other properties cannot be changed."],
+  "forge.ui.singleLegacy": ["У старого предмета нет отдельных строк для перековки. Его свойства сохранены.", "This legacy item has no separate reforge lines. Its properties are preserved."],
+  "forge.ui.singleUnavailable": ["Для этой строки и направления нет подходящей замены.", "No eligible replacement for this line and focus."],
+  "forge.ui.singleSaved": ["Предложение сохранено.", "Proposal saved."],
+  "confirm.safe.lootLine.title": ["Перековать строку?", "Reforge this line?"],
+  "confirm.safe.lootLine.body": ["Свойство: {property}. Цена: {gold} золота и {material} ×{count}. Результат можно отклонить.", "Property: {property}. Cost: {gold} gold and {material} ×{count}. You can decline the result."],
+  "confirm.safe.lootLine.lock": ["После оплаты эта строка закрепится навсегда, даже если ты отклонишь результат.", "After payment, this line is locked in permanently, even if you decline the result."],
+  "confirm.safe.lootLine.accept": ["Оплатить попытку", "Pay for attempt"],
   "confirm.safe.riftExact.title": [
     "Точная замена свойства",
     "Exact property replacement"
