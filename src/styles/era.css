@@ -21,7 +21,8 @@ body:not(.battle-stable) #app :is(.era-tabs,.era-tools,.era-id,.era-audio,.era-t
  font-size:12px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;
  border-radius:7px;border:1px solid #65543d;
 }
-#nav .era-ready:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;background:#8ce4c2;border:1px solid #30271e;border-radius:50%}
+.rift-shortcuts .era-ready{position:relative}
+#nav .era-ready:after,.rift-shortcuts .era-ready:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;background:#8ce4c2;border:1px solid #30271e;border-radius:50%}
 body:not(.battle-stable) #app button:focus-visible, #nav button:focus-visible{outline:2px solid #a1e8e4;outline-offset:-3px}
 #app .era-hero{margin:0 0 7px;padding:7px 9px;border-top-color:#a6895a}
 .era-id{display:grid;grid-template-columns:46px minmax(0,1fr) auto 66px;align-items:center;gap:7px}

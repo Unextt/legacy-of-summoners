@@ -230,6 +230,10 @@
     "Именные",
     "Named"
   ],
+  "rift.ui.legendShortcutReady": [
+    "Камень готов к получению",
+    "Stone ready to claim"
+  ],
   "rift.ui.autoSettings": [
     "Автобой и офлайн",
     "Auto battle and offline"

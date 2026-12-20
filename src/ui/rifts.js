@@ -161,6 +161,9 @@ function riftQueueView(){
     (!state.queuePaused?btn(riftText('pauseQueue'),'riftQueueControl:pause',!storeOk):'')+'</div>'+
     (state.queuePaused?'<small>'+esc(riftText('queuePaused'))+'</small>':'')+(reason?'<small>'+esc(riftEntryMessage(reason))+'</small>':'')+'</section>';
 }
+function riftLegendClaimable(p,full=s.rifts.stones.filter(x=>!x.stored).length>=rift.capacity){
+  return !!(p?.ready&&!p.held&&storeOk&&!s.fight&&!s.run&&!full&&s.rifts.seq<Number.MAX_SAFE_INTEGER);
+}
 function riftLegendHall(p){
   if(!p||!rift.legendary)return '';
   const count=riftText('legendCount',{count:p.count,needed:p.needed});
@@ -182,14 +185,14 @@ function riftLegendHall(p){
     (acts?'<small class="rift-legend-acts">'+esc(riftText('legendActs',{acts}))+'</small>':'')+
     '<div class="rift-legend-cards" role="group" aria-label="'+esc(riftText('legendList'))+'">'+cards+'</div>'+
     (selected?'<div class="rift-legend-card" id="rift-legend-preview" data-rift-scenario-card="'+esc(selected)+'"><strong>'+esc(riftLegendName(selected))+'</strong><small>'+esc(riftLegendScenario(selected))+'</small>'+
-      (p.ready&&!p.held?btn(esc(riftText('legendClaim',{name:riftLegendName(selected)})),'riftLegendClaim:'+selected,!storeOk||full,'full primary'):'')+'</div>':'')+
+      (p.ready&&!p.held?btn(esc(riftText('legendClaim',{name:riftLegendName(selected)})),'riftLegendClaim:'+selected,!riftLegendClaimable(p,full),'full primary'):'')+'</div>':'')+
     '<details data-ui-detail="rift-legend-marks"><summary>'+esc(marks)+'</summary><p>'+esc(riftText('markHelp'))+'</p></details></section>';
 }
 function riftPageView(){
   const state=s.rifts,completed=riftTierNames.filter((_,i)=>state.completed&(1<<i)).length,legend=rift.legendProgress?.(s);
-  const shortcut=(key,label)=>'<button type="button" class="'+(riftHallPane===key?'selected':'')+'" data-act="riftJump:'+key+'" aria-expanded="'+(riftHallPane===key)+'">'+esc(label)+'</button>';
+  const shortcut=(key,label,ready=false)=>'<button type="button" class="'+(riftHallPane===key?'selected ':'')+(ready?'era-ready':'')+'" data-act="riftJump:'+key+'" aria-expanded="'+(riftHallPane===key)+'"'+(ready?' aria-label="'+esc(label+' · '+riftText('legendShortcutReady'))+'"':'')+'>'+esc(label)+'</button>';
   const shortcuts=shortcut('queue',riftText('queueShortcut',{count:state.queue.length}))+
-    (legend?shortcut('legend',riftText('legendShortcut')):'')+
+    (legend?shortcut('legend',riftText('legendShortcut'),riftLegendClaimable(legend)):'')+
     shortcut('extras',riftText('extrasShortcut'));
   const starter=!state.starterClaimed&&!state.stones.length;
   return riftResult()+'<section class="panel rift-panel rift-hall-intro"><header class="ui21-rift-cover"><span aria-hidden="true" class="world-layer" data-src="assets/battle-scene/backgrounds/dungeon/crypt.webp" data-align="0.5"></span><h2>'+uiLabel("Разломы Вечности")+'</h2></header>'+
