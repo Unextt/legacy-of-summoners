@@ -227,8 +227,8 @@
     "Queue {count}/3"
   ],
   "rift.ui.legendShortcut": [
-    "Именные {count}/{needed}",
-    "Named {count}/{needed}"
+    "Именные",
+    "Named"
   ],
   "rift.ui.autoSettings": [
     "Автобой и офлайн",
@@ -247,8 +247,8 @@
     "Can be stored, but not queued, sold, or reforged."
   ],
   "rift.ui.legendCount": [
-    "Темы: {count}/{needed}",
-    "Themes: {count}/{needed}"
+    "Победы в разных темах: {count} из {needed}",
+    "Wins in different themes: {count} of {needed}"
   ],
   "rift.ui.markCount": [
     "Метки: {count}/{max}",
@@ -723,8 +723,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.10 · Экран разломов",
-    "V0.36.10 · Rift screen"
+    "V0.36.11 · Перековка камней",
+    "V0.36.11 · Rift stone reforging"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -20123,10 +20123,6 @@
     "На низком здоровье Хранитель усиливает атаки.",
     "The guardian’s attacks grow stronger at low health."
   ],
-  "rift.ui.stoneGrade": [
-    "{rarity} · ранг камня {grade}",
-    "{rarity} · stone rank {grade}"
-  ],
   "rift.ui.chooseTier": [
     "Ступень забега",
     "Run tier"
@@ -20135,7 +20131,6 @@
   "rift.ui.practiceWarning": ["Войти можно. Без ставки, оружейных кубов и редких случайных наград.", "Entry stays open. No wager, weapon cubes, or rare random rewards."],
   "rift.ui.sortRecent": ["Сначала новые", "Newest first"],
   "rift.ui.previewCubes": ["Оружейные кубы за победу: ×{count} без риска", "Weapon cubes on victory: ×{count} without a wager"],
-  "rift.ui.forgeCurrentRank": ["Ранг камня: {grade}.", "Stone rank: {grade}."],
   "rift.ui.trainingStone": ["Тренировочный камень: нельзя продать или перековать.", "Training stone: cannot be sold or reforged."],
   "rift.ui.recommendedLevel": [
     "Ориентир силы: ур. {level} · базовый бонус добычи +{bonus}%",
@@ -20225,17 +20220,13 @@
     "Первая победа на каждой ступени даёт древние кубы и, если есть следующая ступень, новый камень.",
     "The first win on each tier gives ancient cubes and, if there is another tier, a new stone."
   ],
-  "rift.ui.raiseGrade": [
-    "Поднять ранг камня",
-    "Raise stone rank"
-  ],
-  "rift.ui.lowerGrade": [
-    "Снизить ранг камня",
-    "Lower stone rank"
+  "rift.ui.forgeTierLimit": [
+    "На ступени {tier} камень действует как {rarity}. Ниже — свойства для этой ступени.",
+    "On tier {tier}, this stone counts as {rarity}. The effects below are for that tier."
   ],
   "rift.ui.forgeNote": [
-    "Перековка меняет камень. Ступень забега ты по-прежнему выбираешь отдельно.",
-    "Reforging changes the stone. You still pick the run tier separately."
+    "Редкость можно повышать до мифической. Ступень забега выбирается отдельно.",
+    "Upgrade rarity up to Mythic. Choose the run tier separately."
   ],
   "rift.ui.decisionTitle": [
     "Хранитель повержен",

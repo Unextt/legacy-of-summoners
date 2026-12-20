@@ -1,0 +1,15 @@
+{
+  "base": "33da4d90f0bbf2544e4afc21b7882fd2bff611ae",
+  "tested_game": "381f2630152f75aa767bd4d36ec31c9eec543a38",
+  "build": "V0.36.10",
+  "kernel_sha256_unchanged": "058a4ef2c21c65196ba4669e8e15880a3a3213f083c2fae497b60de96c04330e",
+  "commands_passed": ["npm run build", "npm run check", "node qa/rift-eight.cjs", "git diff --check"],
+  "browser": {
+    "engine": "Chrome, Sites managed preview; synthetic saves only",
+    "desktop": ["Map to Rifts and first starter stone", "Level-one VIII entry remains enabled", "Enqueue VIII, inspect queue and remove", "Eight named stones and Glass preview", "Expand and collapse route"],
+    "narrow_frame_widths": [320, 393, 430],
+    "narrow_visible_widths_with_classic_scrollbar": [305, 378, 415],
+    "narrow": ["Switch between ordinary and named stones", "Select VIII", "No horizontal overflow", "Tier targets at least 44 px", "Tier fieldset starts 5 px under the selector", "Route collapsed by default", "Open button on-screen"],
+    "limitations": "Browser interactions measured before final named art tone change; the final build re-passed checks and Rift scenario regression. No physical iPhone, separate WebKit or offline cold launch in this change."
+  }
+}

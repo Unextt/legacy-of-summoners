@@ -193,12 +193,11 @@ const Rifts = (() => {
   function quote(s,id,mode){
     const x=stone(s,id);
     if(!x||x.stored||x.training||x.legend||s.run||s.fight)return null;
-    if(!['reroll','rarity','up','down'].includes(mode)||mode==='rarity'&&(x.rarity>=5||x.rarity>=x.tier+2)||
-      mode==='up'&&x.tier===7||mode==='down'&&(x.tier===0||x.rarity>x.tier+1)||
-      mode==='reroll'&&!x.rarity)return null;
-    const rarity=x.rarity+(mode==='rarity'?1:0),tier=x.tier+(mode==='up'?1:mode==='down'?-1:0);
+    if(mode!=='reroll'&&mode!=='rarity'||mode==='rarity'&&x.rarity>=5||mode==='reroll'&&!x.rarity)return null;
+    // Keep the historical tier for old queues and prices, not as a crafting gate.
+    const rarity=x.rarity+(mode==='rarity'?1:0),tier=x.tier;
     const seed=mix(x.seed^mix(x.id+rarity*163+tier*733+0x196a));
-    const material=mode==='rarity'?'armorCubes':'cubes',count=mode==='down'?1:1+rarity;
+    const material=mode==='rarity'?'armorCubes':'cubes',count=1+rarity;
     const gold=50+45*tier+55*rarity;
     return {out:{...x,rarity,tier,seed},material,count,gold,can:s.gold>=gold&&s[material]>=count};
   }
@@ -797,9 +796,9 @@ const Rifts = (() => {
     }
     return used;
   }
-  function validStone(x,seq){
+  function validStone(x,seq,inRun=false){
     return x&&validInt(x.id,1,seq-1)&&validInt(x.seed,1,0xffffffff)&&validInt(x.tier,0,7)&&
-      validInt(x.rarity,0,Math.min(5,x.tier+2))&&Object.hasOwn(themes,x.theme)&&typeof x.stored==='boolean'&&(x.training===undefined||x.training===true&&x.rarity===0)&&
+      validInt(x.rarity,0,inRun?Math.min(5,x.tier+2):5)&&Object.hasOwn(themes,x.theme)&&typeof x.stored==='boolean'&&(x.training===undefined||x.training===true&&x.rarity===0)&&
       (x.legend===undefined||typeof x.legend==='string'&&Object.hasOwn(legendary,x.legend)&&!x.training&&x.rarity===0&&x.theme===legendary[x.legend].theme);
   }
   function restore(raw){
@@ -844,7 +843,7 @@ const Rifts = (() => {
     if(run?.kind!=='rift')return true;
     if(run.ruleset!==undefined&&(run.ruleset!==version||!validInt(run.levelAtEntry,1,s.lv))||
       (run.phase!==undefined&&(run.ruleset!==version||!['decision','surge'].includes(run.phase)))||
-      !validStone(run.stone,s.rifts.seq)||run.stone.stored||stone(s,run.stone.id)||
+      !validStone(run.stone,s.rifts.seq,true)||run.stone.stored||stone(s,run.stone.id)||
       !validInt(run.rng,0,0xffffffff)||!bounded(run.elapsed,Number.MAX_SAFE_INTEGER)||
       !validInt(run.boon,0,2)||!validInt(run.risk,0,2)||!validInt(run.kills,0,12)||
       !validInt(run.room,0,rooms(run).length-1))return false;

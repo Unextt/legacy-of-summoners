@@ -1,7 +1,7 @@
 
 const riftText=(key,values)=>LosI18n.t('rift.ui.'+key,values);
 const riftExclusiveArt={riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'};
-const riftForgeModes=['reroll','rarity','up','down'];
+const riftForgeModes=['reroll','rarity'];
 const riftTierNames=['I','II','III','IV','V','VI','VII','VIII'];
 let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null,riftLegendPreview=null,riftHallPane=null;
 function riftOpenWorld(id){
@@ -111,6 +111,7 @@ function riftDetail(x,trade,chooser='',stockCount=0){
   const profile=rift.profile(x,runPicker?tier:x.tier),preview={...x,tier,rarity:profile.rarity??x.rarity},runTier=riftTierBadge(tier),queuedTier=riftTierBadge(state.queueTiers?.[x.id]??x.tier);
   const eligible=named?[]:riftForgeModes.filter(k=>rift.quote(s,x.id,k));
   const q=eligible.includes(riftForge)?rift.quote(s,x.id,riftForge):null;
+  const forged=q&&(runPicker?{...q.out,tier,rarity:rift.profile(q.out,tier).rarity}:q.out);
   const moves=x.stored?btn('Забрать','riftMove:'+x.id+':bag',busy||!storeOk||state.stones.filter(y=>!y.stored).length>=rift.capacity):
     btn('На склад','riftMove:'+x.id+':store',busy||!storeOk||state.stones.filter(y=>y.stored).length>=rift.capacity)+(x.training||named?'':btn(riftText('sell',{gold:rift.salePrice(x)}),'riftSell:'+x.id,busy||!storeOk));
   const mods=rift.modifiers(runPicker?preview:x).length;
@@ -129,8 +130,8 @@ function riftDetail(x,trade,chooser='',stockCount=0){
     riftProfileView(profile,!!named)+(mods?riftModifiers(runPicker?preview:x):'')+'</details>';
   const management=(named?'<small class="rift-entry-note rift-named-label">'+esc(riftText('namedRules'))+'</small>':'')+
     (x.training?'<small>'+esc(riftText('trainingStone'))+'</small>':'')+
-    (eligible.length?'<details data-ui-detail="rift-forge-'+x.id+'"'+(q?' open':'')+'><summary>'+uiLabel("Перековка")+'</summary><p class="rift-mechanic-note">'+esc(riftText('forgeCurrentRank',{grade:riftTierBadge(x.tier)}))+' '+esc(riftText('forgeNote'))+'</p><div class="rift-actions">'+eligible.map(k=>btn(riftText(k==='up'?'raiseGrade':k==='down'?'lowerGrade':k),'riftQuote:'+x.id+':'+k,false,k===riftForge?'selected':'')).join('')+'</div>'+
-      (q?'<div class="rift-preview"><b>'+esc(riftText('stoneGrade',{grade:riftTierBadge(q.out.tier),rarity:displayName('rarity',q.out.rarity)}))+riftText('lootBonus',{bonus:rift.bonus(q.out)})+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+riftModifiers(q.out)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
+    (eligible.length?'<details data-ui-detail="rift-forge-'+x.id+'"'+(q?' open':'')+'><summary>'+uiLabel("Перековка")+'</summary><p class="rift-mechanic-note">'+esc(riftText('forgeNote'))+'</p><div class="rift-actions">'+eligible.map(k=>btn(riftText(k),'riftQuote:'+x.id+':'+k,false,k===riftForge?'selected':'')).join('')+'</div>'+
+      (q?'<div class="rift-preview"><b>'+esc(displayName('rarity',q.out.rarity))+esc(riftText('lootBonus',{bonus:rift.bonus(forged)}))+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+(forged.rarity!==q.out.rarity?'<p>'+esc(riftText('forgeTierLimit',{tier:runTier,rarity:displayName('rarity',forged.rarity)}))+'</p>':'')+riftModifiers(forged)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
     '<div class="rift-actions rift-stone-management">'+moves+'</div>';
   const facts=!runPicker?'':'<div class="rift-quick-facts"'+(practice?' data-rift-practice':'')+'><span'+(profile.level>s.lv?' class="rift-quick-warning"':'')+'>'+esc(riftText(profile.level>s.lv?'compactHard':'compactLevel',{level:profile.level}))+'</span>'+
     '<span>'+esc(riftText(practice?'compactPractice':named?'compactNamedLoot':'compactLoot',{count:stake.safeCubes}))+'</span></div>';
@@ -188,7 +189,7 @@ function riftPageView(){
   const state=s.rifts,completed=riftTierNames.filter((_,i)=>state.completed&(1<<i)).length,legend=rift.legendProgress?.(s);
   const shortcut=(key,label)=>'<button type="button" class="'+(riftHallPane===key?'selected':'')+'" data-act="riftJump:'+key+'" aria-expanded="'+(riftHallPane===key)+'">'+esc(label)+'</button>';
   const shortcuts=shortcut('queue',riftText('queueShortcut',{count:state.queue.length}))+
-    (legend?shortcut('legend',riftText('legendShortcut',{count:legend.count,needed:legend.needed})):'')+
+    (legend?shortcut('legend',riftText('legendShortcut')):'')+
     shortcut('extras',riftText('extrasShortcut'));
   const starter=!state.starterClaimed&&!state.stones.length;
   return riftResult()+'<section class="panel rift-panel rift-hall-intro"><header class="ui21-rift-cover"><span aria-hidden="true" class="world-layer" data-src="assets/battle-scene/backgrounds/dungeon/crypt.webp" data-align="0.5"></span><h2>'+uiLabel("Разломы Вечности")+'</h2></header>'+
@@ -363,7 +364,7 @@ function riftAction(k,v,rest){
   else if(k==='riftPage'){riftPage+=v==='next'?1:-1;riftSelection=null;riftForge=null;}
   else if(k==='riftFilter'){riftFilter=v;riftSelection=null;riftPage=0;riftForge=null;}
   else if(k==='riftSort'){riftSort=v;riftSelection=null;riftPage=0;riftForge=null;}
-  else if(k==='riftQuote'){riftSelection=id;riftForge=rest[1];}
+  else if(k==='riftQuote'){if(riftForgeModes.includes(rest[1])&&rift.quote(s,id,rest[1])){riftSelection=id;riftForge=rest[1];}}
   else if(Object.hasOwn(action,k)&&riftAtomic(action[k])){
     if(k==='riftEnter'||k==='riftLegendChoose'||k==='riftDecision'||k==='riftQueueControl'&&v==='resume')window.scrollTo(0,0);
     if(k==='riftForge')riftForge=null;
