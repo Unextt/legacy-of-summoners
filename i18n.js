@@ -179,6 +179,17 @@
     "Другие камни",
     "Other stones"
   ],
+  "rift.ui.pickStone": ["Камень разлома", "Rift stone"],
+  "rift.ui.routeAndLoot": ["Маршрут и добыча", "Route and loot"],
+  "rift.ui.manageStone": ["Управление камнем", "Manage stone"],
+  "rift.ui.extrasShortcut": ["Настройки", "Settings"],
+  "rift.ui.hallSections": ["Разделы разломов", "Rift sections"],
+  "rift.ui.emptyQueue": ["Очередь пуста. Добавь камень из карточки выше.", "The queue is empty. Add a stone from the card above."],
+  "rift.ui.compactLevel": ["Ориентир: ур. {level}", "Suggested: Lv. {level}"],
+  "rift.ui.compactHard": ["Сложно · ур. {level}", "Hard · Lv. {level}"],
+  "rift.ui.compactPractice": ["Тренировка · без кубов", "Practice · no cubes"],
+  "rift.ui.compactLoot": ["Кубы ×{count} за победу", "Cubes ×{count} on victory"],
+  "rift.ui.compactNamedLoot": ["Кубы ×{count} · без ставки", "Cubes ×{count} · no wager"],
   "rift.ui.glanceTitle": [
     "За победу",
     "On victory"
@@ -712,8 +723,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.9 · Именные разломы",
-    "V0.36.9 · Named Rifts"
+    "V0.36.10 · Экран разломов",
+    "V0.36.10 · Rift screen"
   ],
   "app.candidate": [
     "Обновление R1.4.1",

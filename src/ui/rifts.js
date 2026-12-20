@@ -3,10 +3,10 @@ const riftText=(key,values)=>LosI18n.t('rift.ui.'+key,values);
 const riftExclusiveArt={riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'};
 const riftForgeModes=['reroll','rarity','up','down'];
 const riftTierNames=['I','II','III','IV','V','VI','VII','VIII'];
-let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null,riftLegendPreview=null;
+let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null,riftLegendPreview=null,riftHallPane=null;
 function riftOpenWorld(id){
   if(s.run||s.fight)return false;
-  infoStack=[];infoReturn=null;tab='hunt';worldPage='rifts';regionOpen=false;riftPage=0;riftForge=null;
+  infoStack=[];infoReturn=null;tab='hunt';worldPage='rifts';regionOpen=false;riftPage=0;riftForge=null;riftHallPane=null;
   const x=rift.stone(s,id);
   if(x&&!x.stored){
     riftSelection=id;riftFilter='all';
@@ -36,8 +36,9 @@ function riftProfileView(p,named=false){
     (named?'':'<p class="rift-mechanic-note">'+esc(riftText('mechanic.'+p.mechanic+'.description'))+'</p>');
 }
 function riftArt(x){
-  return '<span class="rift-icon" aria-hidden="true">'+echoArt(['r0-5','r1-5','r2-5','r3-5','r4-5','r5-5'][x.rarity],'relic',x.rarity)+
-    '<img class="rift-frame" src="assets/collection-frames/item-'+(x.rarity+1)+'.webp" alt=""></span>';
+  const tone=riftLegendKey(x)?4:x.rarity;
+  return '<span class="rift-icon" aria-hidden="true">'+echoArt(['r0-5','r1-5','r2-5','r3-5','r4-5','r5-5'][tone],'relic',tone)+
+    '<img class="rift-frame" src="assets/collection-frames/item-'+(tone+1)+'.webp" alt=""></span>';
 }
 function riftModifiers(x){
   const mods=rift.modifiers(x);
@@ -55,22 +56,36 @@ function riftScenarioMark(s,tier){
   return riftText('scenarioMarkWin');
 }
 function riftStoneTitle(x){const key=riftLegendKey(x);return key?riftLegendName(key):displayName('rift',x.theme);}
+function riftHallStock(){
+  const rows=s.rifts.stones.filter(x=>!x.stored).sort((a,b)=>b.rarity-a.rarity||b.id-a.id);
+  const x=rows.find(y=>y.id===riftSelection)||rows[0];
+  const label=y=>riftStoneTitle(y)+' · '+(riftLegendKey(y)?riftText('namedStone'):displayName('rarity',y.rarity));
+  const counts=new Map();
+  for(const y of rows)counts.set(label(y),(counts.get(label(y))||0)+1);
+  const variants=new Map();
+  const chooser=x?'<select class="rift-stone-select" data-rift="pick" aria-label="'+esc(riftText('pickStone'))+'">'+rows.map(y=>{
+    const name=label(y),number=(variants.get(name)||0)+1;
+    variants.set(name,number);
+    return '<option value="'+y.id+'"'+(y===x?' selected':'')+'>'+esc(name+(counts.get(name)>1?' #'+number:''))+'</option>';
+  }).join('')+'</select>':'';
+  return '<section class="panel rift-panel rift-hall-stock" data-rift-jump="stock" tabindex="-1">'+
+    (x?riftDetail(x,false,chooser,rows.length):'<p class="rift-empty">'+esc(riftText('sources'))+'</p>')+'</section>';
+}
 function riftStock(stored=false,trade=false){
-  const rows=riftStockRows(stored),pages=Math.max(1,Math.ceil(rows.length/6)),hall=!stored&&!trade;
+  if(!stored&&!trade)return riftHallStock();
+  const rows=riftStockRows(stored),pages=Math.max(1,Math.ceil(rows.length/6));
   riftPage=Math.max(0,Math.min(pages-1,riftPage));
   const visible=rows.slice(riftPage*6,riftPage*6+6);
   const x=visible.find(y=>y.id===riftSelection)||visible[0],detail=x?riftDetail(x,trade):'';
   const heading='<div class="row"><h2>'+esc(riftText(stored?'storage':'stock'))+'</h2><small>'+s.rifts.stones.filter(x=>x.stored===stored).length+'/'+rift.capacity+'</small></div>';
-  const list='<div class="rift-bag-browser"'+(hall?' data-rift-jump="stock" tabindex="-1"':'')+'>'+
-    (hall&&visible.length?'<h3>'+esc(riftText('browseStones'))+'</h3>':'')+
+  const list='<div class="rift-bag-browser">'+
     '<div class="rift-filters"><label>'+uiLabel("Редкость")+'<select data-rift="filter"><option value="all">'+uiLabel("Все")+'</option>'+G.rarityNames.map((n,i)=>'<option value="'+i+'"'+(String(i)===riftFilter?' selected':'')+'>'+esc(displayName('rarity',i))+'</option>').join('')+
     '</select></label><label>'+uiLabel("Сортировка")+'<select data-rift="sort"><option value="rarity"'+(riftSort==='rarity'?' selected':'')+'>'+uiLabel("По редкости")+'</option><option value="recent"'+(riftSort==='recent'?' selected':'')+'>'+esc(riftText('sortRecent'))+'</option></select></label></div>'+
     (visible.length?'<div class="rift-grid">'+visible.map(y=>btn(riftArt(y)+'<span><b>'+esc(riftStoneTitle(y))+'</b><small'+(riftLegendKey(y)?' class="rift-named-label"':' style="color:'+G.rarityColors[y.rarity]+'"')+'>'+
       esc(riftLegendKey(y)?riftText('namedStone'):displayName('rarity',y.rarity))+'</small></span>',
       'riftPick:'+y.id,false,'rift-stone'+(y===x?' selected':'')+(riftLegendKey(y)?' rift-named-stone':''))).join('')+'</div>':'<p class="muted">'+esc(riftText(stored||s.rifts.stones.some(y=>!y.stored)?'empty':'sources'))+'</p>')+
     (pages>1?'<div class="rift-pager">'+btn('Назад','riftPage:prev',!riftPage)+'<small>'+(riftPage+1)+' / '+pages+'</small>'+btn('Далее','riftPage:next',riftPage===pages-1)+'</div>':'')+'</div>';
-  return '<section class="panel rift-panel'+(hall?' rift-hall-stock':'')+'">'+heading+
-    (hall?detail+list:list+detail)+'</section>';
+  return '<section class="panel rift-panel">'+heading+list+detail+'</section>';
 }
 function riftEntryMessage(reason){
   const key=({'Камень должен лежать в сумке':'mustCarry','Сначала завершите текущую вылазку':'finishRun','Сначала заберите добычу из резерва':'claimLoot','Восстановите здоровье в лагере':'healCamp','Выберите ступень разлома':'selectTierError'})[reason];
@@ -89,7 +104,7 @@ function riftLootGlance(s,x,tier,stage){
   if(riftLegendKey(x))rows.push('<span data-rift-scenario-mark>'+esc(riftScenarioMark(s,tier))+'</span>');
   return '<div class="rift-loot-glance"><small>'+esc(riftText('glanceTitle'))+'</small><div>'+rows.join('')+'</div></div>';
 }
-function riftDetail(x,trade){
+function riftDetail(x,trade,chooser='',stockCount=0){
   const state=s.rifts,tier=riftTier??riftDefaultTier(),named=riftLegendKey(x);
   const reason=rift.entryReason(s,x,tier),pending=state.queue.includes(x.id),busy=!!(s.run||s.fight),runPicker=!trade&&!x.stored;
   const stake=runPicker?rift.stake(s,x,tier):null,practice=stake?.practice;
@@ -99,27 +114,32 @@ function riftDetail(x,trade){
   const moves=x.stored?btn('Забрать','riftMove:'+x.id+':bag',busy||!storeOk||state.stones.filter(y=>!y.stored).length>=rift.capacity):
     btn('На склад','riftMove:'+x.id+':store',busy||!storeOk||state.stones.filter(y=>y.stored).length>=rift.capacity)+(x.training||named?'':btn(riftText('sell',{gold:rift.salePrice(x)}),'riftSell:'+x.id,busy||!storeOk));
   const mods=rift.modifiers(runPicker?preview:x).length;
-  return '<article class="rift-detail'+(named?' rift-named-detail':'')+'" data-rift-stone-id="'+x.id+'"'+(runPicker?' data-rift-jump="setup" tabindex="-1"':'')+'><div class="row ui21-rift-detail-title">'+riftArt(x)+'<div><h3>'+esc(riftStoneTitle(x))+'</h3><small>'+
-    (named?esc(riftText('namedStone'))+' · '+esc(displayName('rift',x.theme)):esc(displayName('rarity',x.rarity)))+'</small></div></div>'+
-    (named?'<p class="rift-mechanic-note" data-rift-scenario-summary>'+esc(riftLegendScenario(named))+'</p>':'')+
-    (runPicker?'<fieldset class="rift-tier-picker"><legend>'+esc(riftText('chooseTier'))+'</legend><div class="rift-tier-grid">'+riftTierNames.map((n,i)=>riftTierButton(n,i,tier)).join('')+'</div></fieldset>'+
-    '<div class="rift-fitness'+(profile.level>s.lv||practice?' rift-fitness-warning':'')+'"'+(practice?' data-rift-practice':'')+'>'+
-      '<span>'+esc(riftText(practice?'practiceLevel':'recommendedLevel',{level:profile.level,bonus:rift.bonus(preview)}))+'</span>'+
-      (profile.level>s.lv?'<small>'+esc(riftText('levelWarning',{level:s.lv}))+'</small>':'')+riftLootGlance(s,x,tier,stake)+'</div>':'')+
-    (x.stored?'':'<div class="rift-actions'+(runPicker?' rift-primary-actions':'')+'">'+
+  const stoneColor=named?'#c9a570':G.rarityColors[x.rarity];
+  const title='<div class="row ui21-rift-detail-title'+(chooser?' rift-chooser':'')+'"'+(chooser?' style="--rift-stone-color:'+stoneColor+'"':'')+'>'+riftArt(x)+'<div>'+
+    (chooser?'<div class="rift-picker-caption"><span>'+esc(riftText('pickStone'))+'</span><span>'+stockCount+'/'+rift.capacity+'</span></div>':'')+
+    '<h3>'+esc(riftStoneTitle(x))+'</h3><small>'+
+    (named?esc(riftText('namedStone'))+' · '+esc(displayName('rift',x.theme)):esc(displayName('rarity',x.rarity)))+'</small></div>'+chooser+'</div>';
+  const entrance=x.stored?'':'<div class="rift-actions'+(runPicker?' rift-primary-actions':'')+'">'+
       (trade?btn(riftText('toRifts'),'riftOpen:'+x.id,busy,'primary'):btn(riftText('enterTier',{tier:runTier}),'riftEnter:'+x.id+':'+tier,!storeOk||!!reason,'primary')+
-        (named?'':btn(riftText(pending?'unqueue':'queueTier',{tier:runTier}),'riftQueue:'+x.id+':'+tier,!storeOk||(pending?busy:!!reason||state.queue.length>=3))))+'</div>')+
-    (runPicker&&reason?'<small class="rift-entry-note">'+esc(riftEntryMessage(reason))+'</small>':'')+
-    (runPicker&&pending?'<small class="rift-entry-note">'+esc(riftText('queuedTier',{tier:queuedTier}))+'</small>':'')+
-    (runPicker&&!named&&!pending&&!reason&&state.queue.length>=3?'<small class="rift-entry-note">'+esc(riftText('queueFull'))+'</small>':'')+
-    (named?'<small class="rift-entry-note rift-named-label">'+esc(riftText('namedRules'))+'</small>':'')+
-    '<details class="rift-route-details" data-ui-detail="rift-mods-'+x.id+'"><summary>'+esc(riftText('routeDetails',{count:mods}))+'</summary>'+
+        (named?'':btn(riftText(pending?'unqueue':'queueTier',{tier:runTier}),'riftQueue:'+x.id+':'+tier,!storeOk||(pending?busy:!!reason||state.queue.length>=3))))+'</div>';
+  const route='<details class="rift-route-details" data-ui-detail="rift-mods-'+x.id+'"><summary>'+esc(riftText(runPicker?'routeAndLoot':'routeDetails',{count:mods}))+'</summary>'+
+    (named?'<p class="rift-mechanic-note" data-rift-scenario-summary>'+esc(riftLegendScenario(named))+'</p>':'')+
+    (runPicker?'<p>'+esc(riftText(practice?'practiceWarning':'recommendedLevel',{level:profile.level,bonus:rift.bonus(preview)}))+'</p>'+riftLootGlance(s,x,tier,stake):'')+
     (runPicker&&preview.rarity!==x.rarity?'<small>'+esc(riftText('effectiveRarity',{rarity:displayName('rarity',preview.rarity)}))+'</small>':'')+
-    riftProfileView(profile,!!named)+(mods?riftModifiers(runPicker?preview:x):'')+'</details>'+
+    riftProfileView(profile,!!named)+(mods?riftModifiers(runPicker?preview:x):'')+'</details>';
+  const management=(named?'<small class="rift-entry-note rift-named-label">'+esc(riftText('namedRules'))+'</small>':'')+
     (x.training?'<small>'+esc(riftText('trainingStone'))+'</small>':'')+
     (eligible.length?'<details data-ui-detail="rift-forge-'+x.id+'"'+(q?' open':'')+'><summary>'+uiLabel("Перековка")+'</summary><p class="rift-mechanic-note">'+esc(riftText('forgeCurrentRank',{grade:riftTierBadge(x.tier)}))+' '+esc(riftText('forgeNote'))+'</p><div class="rift-actions">'+eligible.map(k=>btn(riftText(k==='up'?'raiseGrade':k==='down'?'lowerGrade':k),'riftQuote:'+x.id+':'+k,false,k===riftForge?'selected':'')).join('')+'</div>'+
       (q?'<div class="rift-preview"><b>'+esc(riftText('stoneGrade',{grade:riftTierBadge(q.out.tier),rarity:displayName('rarity',q.out.rarity)}))+riftText('lootBonus',{bonus:rift.bonus(q.out)})+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+riftModifiers(q.out)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
-    '<div class="rift-actions rift-stone-management">'+moves+'</div></article>';
+    '<div class="rift-actions rift-stone-management">'+moves+'</div>';
+  const facts=!runPicker?'':'<div class="rift-quick-facts"'+(practice?' data-rift-practice':'')+'><span'+(profile.level>s.lv?' class="rift-quick-warning"':'')+'>'+esc(riftText(profile.level>s.lv?'compactHard':'compactLevel',{level:profile.level}))+'</span>'+
+    '<span>'+esc(riftText(practice?'compactPractice':named?'compactNamedLoot':'compactLoot',{count:stake.safeCubes}))+'</span></div>';
+  return '<article class="rift-detail'+(named?' rift-named-detail':'')+'" data-rift-stone-id="'+x.id+'"'+(runPicker?' data-rift-jump="setup" tabindex="-1"':'')+'>'+title+
+    (runPicker?'<fieldset class="rift-tier-picker"><legend>'+esc(riftText('chooseTier'))+'</legend><div class="rift-tier-grid">'+riftTierNames.map((n,i)=>riftTierButton(n,i,tier)).join('')+'</div></fieldset>'+facts:'')+entrance+
+    (runPicker&&reason?'<small class="rift-entry-note">'+esc(riftEntryMessage(reason))+'</small>':'')+
+    (runPicker&&pending?'<small class="rift-entry-note">'+esc(riftText('queuedTier',{tier:queuedTier}))+'</small>':'')+
+    (runPicker&&!named&&!pending&&!reason&&state.queue.length>=3?'<small class="rift-entry-note">'+esc(riftText('queueFull'))+'</small>':'')+
+    (runPicker?'<div class="rift-card-tools">'+route+'<details data-ui-detail="rift-manage-'+x.id+'"><summary>'+esc(riftText('manageStone'))+'</summary>'+management+'</details></div>':route+management)+'</article>';
 }
 function riftCanPauseQueueAfter(){
   return rift.active(s)&&!s.run.stone.legend&&s.rifts.auto&&s.rifts.queue.length>0;
@@ -166,19 +186,22 @@ function riftLegendHall(p){
 }
 function riftPageView(){
   const state=s.rifts,completed=riftTierNames.filter((_,i)=>state.completed&(1<<i)).length,legend=rift.legendProgress?.(s);
-  const shortcuts=(state.stones.some(x=>!x.stored)?btn(riftText('browseStones'),'riftJump:stock',false):'')+
-    (state.queue.length?btn(riftText('queueShortcut',{count:state.queue.length}),'riftJump:queue'): '')+
-    (legend?btn(riftText('legendShortcut',{count:legend.count,needed:legend.needed}),'riftJump:legend',false,legend.ready&&!legend.held?'selected':''):'');
-  return riftResult()+'<section class="panel rift-panel rift-hall-intro"><header class="ui21-rift-cover"><span aria-hidden="true" class="world-layer" data-src="assets/battle-scene/backgrounds/dungeon/crypt.webp" data-align="0.5"></span><h2>'+uiLabel("Разломы Вечности")+'</h2><small>'+esc(riftText('anyLevel'))+'</small></header>'+
-    (state.stones.some(y=>!y.stored)||legend?'<div class="rift-shortcuts">'+shortcuts+'</div>':'')+
-    (!state.starterClaimed&&!state.stones.length?'<div class="rift-starter"><small>'+esc(riftText('starterHint'))+'</small>'+btn(riftText('claimStarter'),'riftStarter',!storeOk,'primary')+'</div>':'')+'</section>'+
-    riftStock()+riftQueueView()+riftLegendHall(legend)+'<section class="panel rift-panel rift-hall-extras">'+
+  const shortcut=(key,label)=>'<button type="button" class="'+(riftHallPane===key?'selected':'')+'" data-act="riftJump:'+key+'" aria-expanded="'+(riftHallPane===key)+'">'+esc(label)+'</button>';
+  const shortcuts=shortcut('queue',riftText('queueShortcut',{count:state.queue.length}))+
+    (legend?shortcut('legend',riftText('legendShortcut',{count:legend.count,needed:legend.needed})):'')+
+    shortcut('extras',riftText('extrasShortcut'));
+  const starter=!state.starterClaimed&&!state.stones.length;
+  return riftResult()+'<section class="panel rift-panel rift-hall-intro"><header class="ui21-rift-cover"><span aria-hidden="true" class="world-layer" data-src="assets/battle-scene/backgrounds/dungeon/crypt.webp" data-align="0.5"></span><h2>'+uiLabel("Разломы Вечности")+'</h2></header>'+
+    (starter?'<div class="rift-starter"><small>'+esc(riftText('starterHint'))+'</small>'+btn(riftText('claimStarter'),'riftStarter',!storeOk,'primary')+'</div>':'')+'</section>'+
+    (starter?'':riftStock())+'<div class="rift-shortcuts" role="group" aria-label="'+esc(riftText('hallSections'))+'">'+shortcuts+'</div>'+
+    (riftHallPane==='queue'?(riftQueueView()||'<section class="panel rift-panel rift-queue" data-rift-jump="queue" tabindex="-1"><small>'+esc(riftText('emptyQueue'))+'</small></section>'):'')+
+    (riftHallPane==='legend'?riftLegendHall(legend):'')+
+    (riftHallPane==='extras'?'<section class="panel rift-panel rift-hall-extras" data-rift-jump="extras" tabindex="-1"><details data-ui-detail="rift-auto-settings"><summary>'+esc(riftText('autoSettings'))+'</summary>'+riftMode()+'</details>'+
     '<details data-ui-detail="rift-progress"><summary>'+uiLabel("Освоение")+'</summary>'+
     '<div class="ui21-world-summary ui21-rift-summary" aria-label="'+esc(riftText('progress'))+'"><span><b>'+completed+'/'+riftTierNames.length+'</b><small>'+esc(riftText('tiersCleared'))+'</small></span><span><b>'+state.queue.length+'/3</b><small>'+esc(riftText('queueLabel'))+'</small></span><span><b>'+state.wins+'</b><small>'+uiLabel("Побед")+'</small></span></div>'+
     '<p>'+esc(riftText('record',{wins:state.wins,losses:state.losses,tier:state.highest>=0?riftTierBadge(state.highest):'—'}))+'</p>'+
     (Object.entries(state.best).map(([k,n])=>'<small>'+esc(riftText('tierName',{tier:riftTierBadge(+k)}))+' · '+Math.ceil(n)+''+LosI18n.t('ui.fragment.7')+'</small>').join(' · ')||'<small>'+esc(riftText('firstWin'))+'</small>')+
-    '</details><details data-ui-detail="rift-auto-settings"><summary>'+esc(riftText('autoSettings'))+'</summary>'+riftMode()+'</details>'+
-    '<details data-ui-detail="rift-help"><summary>'+uiLabel("Как работают разломы")+'</summary><p>'+esc(riftText('setupHelp'))+'</p><p>'+esc(riftText('safeHelp'))+'</p><p>'+esc(riftText('queueHelp'))+'</p></details></section>';
+    '</details><details data-ui-detail="rift-help"><summary>'+uiLabel("Как работают разломы")+'</summary><p>'+esc(riftText('anyLevel'))+'</p><p>'+esc(riftText('setupHelp'))+'</p><p>'+esc(riftText('safeHelp'))+'</p><p>'+esc(riftText('queueHelp'))+'</p></details></section>':'');
 }
 function riftLegendRunStatus(){
   const p=rift.legendStatus?.(s);
@@ -259,7 +282,7 @@ function riftAtomic(change){
   return false;
 }
 function riftJump(area,focus=false){
-  if(!['setup','queue','legend','stock'].includes(area))return;
+  if(!['setup','queue','legend','stock','extras'].includes(area))return;
   const target=app.querySelector('[data-rift-jump="'+area+'"]');
   if(focus)target?.focus({preventScroll:true});
   target?.scrollIntoView({block:'start'});
@@ -309,7 +332,15 @@ function riftAction(k,v,rest){
     riftNext:()=>rift.begin(s),
     riftChoice:()=>rift.choose(s,v==='yes')
   };
-  if(k==='riftJump'){if(atHall)riftJump(v,true);return true;}
+  if(k==='riftJump'){
+    if(atHall&&['queue','legend','extras'].includes(v)){
+      riftHallPane=riftHallPane===v?null:v;
+      render();
+      if(riftHallPane)riftJump(v,true);
+      else app.querySelector('[data-act="riftJump:'+v+'"]')?.focus({preventScroll:true});
+    }
+    return true;
+  }
   if(k==='riftLegendPreview'){
     if(atHall&&Object.hasOwn(rift.legendary??{},v)&&v!==riftLegendPreview){
       riftLegendPreview=v;
@@ -328,7 +359,7 @@ function riftAction(k,v,rest){
   if(k==='riftOpen'){if(riftOpenWorld(id))window.scrollTo(0,0);}
   else if(k==='riftDismiss'){if(atHall)riftHiddenResult=state.last;}
   else if(k==='riftTier'){if(atHall&&validTier(id)){riftTier=id;checkEntry=true;}}
-  else if(k==='riftPick'){if(rift.stone(s,id)){riftSelection=id;riftForge=null;if(atHall)go='setup';}}
+  else if(k==='riftPick'){if(rift.stone(s,id)&&(!atHall||!rift.stone(s,id).stored)){riftSelection=id;riftForge=null;}}
   else if(k==='riftPage'){riftPage+=v==='next'?1:-1;riftSelection=null;riftForge=null;}
   else if(k==='riftFilter'){riftFilter=v;riftSelection=null;riftPage=0;riftForge=null;}
   else if(k==='riftSort'){riftSort=v;riftSelection=null;riftPage=0;riftForge=null;}
@@ -344,6 +375,7 @@ function riftAction(k,v,rest){
   }
   render();
   if(go)riftJump(go,true);
+  else if(k==='riftPick'&&atHall)app.querySelector('.rift-stone-select')?.focus({preventScroll:true});
   else if(checkEntry){
     const row=app.querySelector('.rift-primary-actions')?.getBoundingClientRect();
     const dock=nav.hidden?innerHeight:Math.min(innerHeight,nav.getBoundingClientRect().top);
