@@ -1,0 +1,228 @@
+{
+  "base": "e12d23e41886e81fd93ccdf42b3c38149c6bd003",
+  "tested": "8e7c42bf8868cfead7345a78e274485aec0f4720",
+  "reproducedBefore": "V0.36.18: a dismissed report reappears after a resume that reconstructs the saved profile",
+  "kernelByteIdentical": true,
+  "staticCheck": "npm run check: passed",
+  "uiCommand": "node qa/rift-result-dismiss.cjs <engine>",
+  "bulkCommand": "node qa/ios-inventory-actions.cjs <engine>",
+  "offlineCommand": "RIFT_PWA_IOS_HOME=1 RIFT_PWA_OLD_HEAD=e12d23e41886e81fd93ccdf42b3c38149c6bd003 RIFT_PWA_OLD_VERSION=V0.36.17 node qa/rift-pilot-pwa.cjs <engine>",
+  "result": [
+    {
+      "engine": "chromium",
+      "w": 393,
+      "lang": "ru",
+      "standalone": true,
+      "closed": true,
+      "resume": true,
+      "reload": true,
+      "rewardsPreserved": true,
+      "nextResultVisible": true
+    },
+    {
+      "engine": "chromium",
+      "w": 320,
+      "lang": "ru",
+      "standalone": true,
+      "closed": true,
+      "resume": true,
+      "reload": true,
+      "rewardsPreserved": true,
+      "nextResultVisible": true
+    },
+    {
+      "engine": "chromium",
+      "w": 430,
+      "lang": "en",
+      "standalone": false,
+      "closed": true,
+      "resume": true,
+      "reload": true,
+      "rewardsPreserved": true,
+      "nextResultVisible": true
+    },
+    {
+      "engine": "webkit",
+      "w": 393,
+      "lang": "ru",
+      "standalone": true,
+      "closed": true,
+      "resume": true,
+      "reload": true,
+      "rewardsPreserved": true,
+      "nextResultVisible": true
+    },
+    {
+      "engine": "webkit",
+      "w": 320,
+      "lang": "ru",
+      "standalone": true,
+      "closed": true,
+      "resume": true,
+      "reload": true,
+      "rewardsPreserved": true,
+      "nextResultVisible": true
+    },
+    {
+      "engine": "webkit",
+      "w": 430,
+      "lang": "en",
+      "standalone": false,
+      "closed": true,
+      "resume": true,
+      "reload": true,
+      "rewardsPreserved": true,
+      "nextResultVisible": true
+    }
+  ],
+  "inventory": [
+    {
+      "engine": "chromium",
+      "w": 393,
+      "lang": "ru",
+      "standalone": true,
+      "metrics": {
+        "peak": 0,
+        "gap": 5,
+        "moved": true,
+        "mode": "static",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 348
+      }
+    },
+    {
+      "engine": "chromium",
+      "w": 320,
+      "lang": "ru",
+      "standalone": true,
+      "metrics": {
+        "peak": 0,
+        "gap": 5,
+        "moved": true,
+        "mode": "static",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 388
+      }
+    },
+    {
+      "engine": "chromium",
+      "w": 430,
+      "lang": "en",
+      "standalone": true,
+      "metrics": {
+        "peak": 0,
+        "gap": 5,
+        "moved": true,
+        "mode": "static",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 355
+      }
+    },
+    {
+      "engine": "chromium",
+      "w": 393,
+      "lang": "ru",
+      "standalone": false,
+      "metrics": {
+        "peak": 68.609375,
+        "gap": -327.765625,
+        "moved": false,
+        "mode": "sticky",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 369
+      }
+    },
+    {
+      "engine": "webkit",
+      "w": 393,
+      "lang": "ru",
+      "standalone": true,
+      "metrics": {
+        "peak": 0,
+        "gap": 5,
+        "moved": true,
+        "mode": "static",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 343
+      }
+    },
+    {
+      "engine": "webkit",
+      "w": 320,
+      "lang": "ru",
+      "standalone": true,
+      "metrics": {
+        "peak": 0,
+        "gap": 5,
+        "moved": true,
+        "mode": "static",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 383
+      }
+    },
+    {
+      "engine": "webkit",
+      "w": 430,
+      "lang": "en",
+      "standalone": true,
+      "metrics": {
+        "peak": 0,
+        "gap": 5,
+        "moved": true,
+        "mode": "static",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 350
+      }
+    },
+    {
+      "engine": "webkit",
+      "w": 393,
+      "lang": "ru",
+      "standalone": false,
+      "metrics": {
+        "peak": 65,
+        "gap": -322.609375,
+        "moved": false,
+        "mode": "sticky",
+        "reachable": true,
+        "visibleNav": true,
+        "marked": 3,
+        "max": 364
+      }
+    }
+  ],
+  "offline": [
+    {
+      "engine": "chromium",
+      "originCut": true,
+      "old": "V0.36.17",
+      "version": "V0.36.19",
+      "count": 1339,
+      "oldProfileRetained": true
+    },
+    {
+      "engine": "webkit",
+      "originCut": true,
+      "old": "V0.36.17",
+      "version": "V0.36.19",
+      "count": 1339,
+      "oldProfileRetained": true
+    }
+  ],
+  "physicalIphoneTested": false,
+  "publicVersionChanged": false
+}
