@@ -115,7 +115,7 @@ async function run(){
  const q=fixture(G);const copy=structuredClone(q.items[id].lines);
  assert.equal(G.Loot32.offer(q,id,'all',0,[0],'magic'),false);
  assert(G.Loot32.offer(q,id,'roll',1));
- assert.equal(q.items[id].reforgeLine,1);
+ assert.equal(q.items[id].replaceLine,undefined);
  assert.deepEqual(plain(q.items[id].proposal.filter((_,i)=>i!==1)),plain(copy.filter((_,i)=>i!==1)));
  assert(G.Loot32.decide(q,id,false));assert.deepEqual(plain(q.items[id].lines),plain(copy));
  // Same models, item rarity, plus, grades, normalized rolls, set and build;

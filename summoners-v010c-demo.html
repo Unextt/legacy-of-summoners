@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.15</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.16</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
 :root{color-scheme:dark;--bg:#14171d;--panel:#20252d;--line:#434037;--gold:#dcc18c;--muted:#a5adb9;--green:#87bd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ede9e0;font:15px/1.45 system-ui,-apple-system,sans-serif}main{max-width:560px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 12px calc(88px + env(safe-area-inset-bottom))}h1,h2,h3,p{margin:0}h1{font:600 24px Georgia,serif;color:var(--gold)}h2{font:600 21px Georgia,serif;color:var(--gold);margin:0 0 12px}h3{font-size:15px}.muted,small{color:var(--muted)}small{font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stack{display:grid;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar{height:8px;background:#11151b;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;border-radius:10px}.hp{background:#bd5e65}.mp{background:#648ed1}.xp{background:#c3a771}.pet{background:#78ac91}.number{font-variant-numeric:tabular-nums}button,input{font:inherit}button{min-height:44px;background:#353a43;border:1px solid #67604e;color:#f2e7ce;border-radius:9px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button.primary{background:#6b5636;border-color:#b89a65}button.selected{border-color:var(--gold);color:var(--gold)}input{width:100%;background:#13171c;border:1px solid #62616a;border-radius:8px;padding:12px;color:white;font-size:16px}.enemy{width:100%;text-align:left;background:#272c34}.enemy span{display:block;color:var(--muted);font-size:12px}.big{font-size:42px;text-align:center;line-height:1.4}.center{text-align:center}.combat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.log{font-size:12px;max-height:154px;overflow:auto;color:#c6c7cb}.log div{padding:3px 0;border-bottom:1px solid #333842}nav{position:fixed;bottom:0;left:0;right:0;background:#1a1e25;border-top:1px solid #504b41;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px}nav button{font-size:11px;flex:1;max-width:91px;min-height:52px;padding:5px 2px;background:transparent;border-color:transparent}nav button b{display:block;font-size:19px}nav button.selected{background:#302e28}.tag{color:var(--gold);font-size:12px}.hero{padding:28px 14px;text-align:center}.hero p{margin:12px 0 20px}.currency{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 8px;color:var(--gold);font-size:13px}.toast{color:#d8b67e;font-size:12px}.item{padding:10px 0;border-bottom:1px solid #3b4048}.item:last-child{border:0}.full{width:100%}.danger{color:#e6a1a1}.battle-status{padding:9px;margin:6px 0;background:#171b22;border-radius:8px;color:#dfc899;font-size:13px}.danger-alert{background:#562c30;color:#ffd9c8;border:1px solid #c76a63}.effect-line{min-height:24px;color:#a6c5a9;font-size:12px;margin:5px 0}.pet-tools{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}button:focus-visible{outline:2px solid #ead3a2}@media(prefers-reduced-motion:no-preference){.fill{transition:width .15s}} .race-picker{border:1px solid var(--line);border-radius:8px;text-align:left;margin:12px 0;padding:8px}.race-choice{display:flex;align-items:center;gap:12px;padding:8px;min-height:44px}.race-choice input{width:20px;height:20px;flex-shrink:0;accent-color:#c3a771}.race-choice small{display:block}.race-choice b{font-size:14px}.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry p{margin:4px 0}.entry button{margin-top:5px;width:100%}
 /* R10a: mobile UI shell, no external assets */
 :root{--bg:#101319;--panel:#1b222b;--line:#36404a;--gold:#e5c992;--muted:#aeb8c7;--green:#92c7a6;--nav:#171d25;--surface:#242d38;--text:#f2eee6}
@@ -4682,12 +4682,25 @@ const Loot32=(()=>{
   }
   return true;
  }
- function canReforgeLine(a,index){
-  return Array.isArray(a.lines)&&Number.isInteger(index)&&index>=0&&index<a.lines.length&&(a.reforgeLine===undefined||a.reforgeLine===index);
+ const hasLine=(a,index)=>Array.isArray(a.lines)&&Number.isInteger(index)&&index>=0&&index<a.lines.length;
+ function canReforgeLine(a,index,mode){
+  return hasLine(a,index)&&(mode==='roll'||a.replaceLine===undefined||a.replaceLine===index);
+ }
+ // The previous test build used one field for two actions. Only a paid
+ // proposal with a changed property type proves which action was used.
+ function migrateReforge(a){
+  const i=a.reforgeLine;
+  if(i===undefined)return;
+  if(a.proposal&&a.proposal[i].key!==a.lines[i].key)a.replaceLine=i;
+  delete a.reforgeLine;
  }
  function valid(a,g){
-  if(a.reforgeLine!==undefined&&(!canReforgeLine(a,a.reforgeLine)||!Number.isSafeInteger(a.temper)||a.temper<1||
+  const validLock=i=>hasLine(a,i)&&Number.isSafeInteger(a.temper)&&a.temper>0;
+  if(a.reforgeLine!==undefined&&(a.replaceLine!==undefined||!validLock(a.reforgeLine)||
     a.proposal&&a.lines.some((l,i)=>i!==a.reforgeLine&&(l.key!==a.proposal[i]?.key||l.roll!==a.proposal[i]?.roll))))return false;
+  if(a.replaceLine!==undefined&&(!validLock(a.replaceLine)||a.proposal&&(
+    a.lines.some((l,i)=>i!==a.replaceLine&&l.key!==a.proposal[i]?.key)||
+    a.lines.filter((l,i)=>l.key!==a.proposal[i]?.key||l.roll!==a.proposal[i]?.roll).length>1)))return false;
   if(a.proposal!==undefined&&(a.broken||a.awaken?.pending||!size(a,g)))return false;
   if(a.lines===undefined)return (a.temper===undefined||Number.isSafeInteger(a.temper)&&a.temper>0)&&
    (a.proposal===undefined||a.temper>0&&validLines(a,g,a.proposal));
@@ -4714,7 +4727,7 @@ const Loot32=(()=>{
  function quote(s,id,mode,index=0,locks=[],family='any'){
   const a=s.items?.[id],g=gearFor(id);
   if(!g||!a||!s.owned.includes(id)||s.fight||s.run||a.broken||a.proposal||a.awaken?.pending||
-   !['swap','roll'].includes(mode)||!Array.isArray(locks)||locks.length||!canReforgeLine(a,index)||!size(a,g)||
+   !['swap','roll'].includes(mode)||!Array.isArray(locks)||locks.length||!canReforgeLine(a,index,mode)||!size(a,g)||
    gearModel(id)==='twig'||family!=='any'&&(mode==='roll'||!Object.hasOwn(R.families,family))||a.temper>=Number.MAX_SAFE_INTEGER)return null;
   const pool=available(g,a.lines.map(l=>l.key));
   if(mode==='swap'&&(!pool.length||family!=='any'&&!pool.some(k=>R.stats[k].family===family)))return null;
@@ -4732,7 +4745,8 @@ const Loot32=(()=>{
   proposal[index]={key,roll};
   if(!validLines(a,g,proposal))return false;
   s.gold-=p.gold;s[p.mat]-=p.count;
-  a.reforgeLine=index;a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
+  if(mode==='swap')a.replaceLine=index;
+  a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
  }
  // An exact key costs the same resources as one ordinary swap plus two
  // marks. Its value and the persisted decision use the ordinary proposal.
@@ -4754,14 +4768,14 @@ const Loot32=(()=>{
   const proposal=a.lines.map((l,i)=>i===index?{key,roll:60+Math.floor(rng()*41)}:{...l});
   if(!validLines(a,g,proposal))return false;
   s.gold-=cost.gold;s[cost.mat]-=cost.count;s.rifts.legendMarks-=cost.marks;
-  a.reforgeLine=index;a.temper++;a.proposal=proposal;return true;
+  a.replaceLine=index;a.temper++;a.proposal=proposal;return true;
  }
  function decide(s,id,accept){
   const a=s.items[id];if(s.run||s.fight||!s.owned.includes(id)||!a?.proposal||typeof accept!=='boolean')return false;
   if(accept){a.lines=a.proposal;a.affix='plain';a.mastery={};}
   delete a.proposal;syncUp(s);return true;
  }
- return Object.freeze({...R,seedItem,value,valid,item,stat,totals,quote,offer,decide,exactLevel,exactMarks,exactKeys,exactQuote,exactOffer});
+ return Object.freeze({...R,seedItem,value,valid,migrateReforge,item,stat,totals,quote,offer,decide,exactLevel,exactMarks,exactKeys,exactQuote,exactOffer});
 })();
 
 function masteryRoll(q,g,roll,seq,k){let n=(Math.floor(roll*4294967296)^Math.imul(seq,2654435761))>>>0;for(const c of k)n=(Math.imul(n,16777619)^c.charCodeAt(0))>>>0;return rollProperties(q,g.slot,()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;});}
@@ -9947,7 +9961,7 @@ if(!['auto','manual'].includes(base.petMode)||!openZone(base,base.zone))return n
 if(x.version<4){base.items=Object.fromEntries(base.owned.map(k=>[k,blankItem('plain',k===base.weapon?Math.min(20,Math.floor(base.up)):0)]));base.extraGear={head:null,feet:null,ring:null,belt:null};base.skillCards=fresh('x').skillCards;base.skillEquipped={};}
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!obj(base.items)||!obj(base.extraGear)||!obj(base.skillCards)||!obj(base.skillEquipped)||new Set(base.owned).size!==base.owned.length||!base.owned.includes(base.weapon)||base.armor&&!base.owned.includes(base.armor)||gearFor(base.weapon).slot!=='weapon'||base.armor&&gearFor(base.armor).slot!=='armor')return null;
 for(const k of Object.keys(materials))if(!Number.isSafeInteger(base[k])||base[k]<0)return null;
-for(const k of base.owned){const a=base.items[k];if(!obj(a)||!Number.isInteger(a.plus)||a.plus<0||a.plus>20||!Number.isInteger(a.grade)||a.grade<1||a.grade>10||typeof a.broken!=='boolean'||!Object.hasOwn(affixes,a.affix)||!Array.isArray(a.stones)||a.stones.length>socketCount(k)||!a.stones.every(st=>Object.hasOwn(stoneTypes,st)&&gearFor(k).rank>=stoneTypes[st].minRank&&base.lv>=stoneTypes[st].minLv))return null;if(!Loot32.valid(a,gearFor(k)))return null;if(gearFor(k).fate&&a.rarity!==gearFor(k).fate.rarity)return null;if(a.favorite!==true)delete a.favorite;masteryLoad(a,gearFor(k));if(!AW2.validState(gearFor(k).slot,a.awaken)||a.awaken&&!['weapon','armor','head','feet'].includes(gearFor(k).slot))return null;}
+for(const k of base.owned){const a=base.items[k];if(!obj(a)||!Number.isInteger(a.plus)||a.plus<0||a.plus>20||!Number.isInteger(a.grade)||a.grade<1||a.grade>10||typeof a.broken!=='boolean'||!Object.hasOwn(affixes,a.affix)||!Array.isArray(a.stones)||a.stones.length>socketCount(k)||!a.stones.every(st=>Object.hasOwn(stoneTypes,st)&&gearFor(k).rank>=stoneTypes[st].minRank&&base.lv>=stoneTypes[st].minLv))return null;if(!Loot32.valid(a,gearFor(k)))return null;Loot32.migrateReforge(a);if(gearFor(k).fate&&a.rarity!==gearFor(k).fate.rarity)return null;if(a.favorite!==true)delete a.favorite;masteryLoad(a,gearFor(k));if(!AW2.validState(gearFor(k).slot,a.awaken)||a.awaken&&!['weapon','armor','head','feet'].includes(gearFor(k).slot))return null;}
 if(Object.keys(base.items).some(k=>!base.owned.includes(k)))return null;if(x.pendingLoot!==undefined){const p=x.pendingLoot,a=p?.item;if(!p||!Object.hasOwn(gear,p.model)||!obj(a)||a.proposal||!Loot32.valid(a,gear[p.model])||!rarityValid(a.rarity)||gear[p.model].fate&&a.rarity!==gear[p.model].fate.rarity||!Object.hasOwn(affixes,a.affix)||a.plus!==0||a.grade!==1||a.broken!==false||!Array.isArray(a.stones)||a.stones.length||!(rarityOf(a,gear[p.model])>=1||gear[p.model].dropOnly||a.affix!=='plain'))return null;base.pendingLoot={model:p.model,item:masteryLoad({...blankItem(a.affix),rarity:a.rarity,mastery:a.mastery,...(a.lines?{lines:a.lines,temper:a.temper}:{})},gear[p.model])};}if(x.version<8)base.itemSeq=1;if(!nonneg(base.itemSeq)||base.itemSeq<1||base.owned.some(k=>k.includes("~")&&Number(k.split("~")[1])>=base.itemSeq))return null;if(base.lv<gearFor(base.weapon).lv||base.armor&&base.lv<gearFor(base.armor).lv)return null;
 for(const k of Object.keys(base.extraGear))if(!['head','feet','ring','belt'].includes(k)||base.extraGear[k]!==null&&(!base.owned.includes(base.extraGear[k])||gearFor(base.extraGear[k]).slot!==k||base.lv<gearFor(base.extraGear[k]).lv))return null;
 for(const k of Object.keys(skills)){if(skills[k].legend&&!Object.hasOwn(base.skillCards,k))base.skillCards[k]=[0,0,0,0,0];const a=base.skillCards[k],r=base.skillEquipped[k]??0;if(!Array.isArray(a)||a.length!==5||!a.every(n=>Number.isSafeInteger(n)&&n>=0)||!Number.isInteger(r)||r<0||r>5||r>0&&!base.skill[k])return null;}
@@ -10591,14 +10605,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Предложение сохранено",
     "Offer saved"
   ],
-  "forge.ui.singleChoose": ["Выбери одну строку. После первой оплаты менять можно будет только её.", "Pick one line. After the first payment, only that line can be reforged."],
-  "forge.ui.singleFixed": ["Для перековки закреплено: {property}. Остальные свойства не меняются.", "Reforge line: {property}. Other properties cannot be changed."],
+  "forge.ui.freeValues": ["Можно перебросить значение любой строки. Тип свойства не изменится.", "Reroll the value of any line without changing the property type."],
+  "forge.ui.singleChoose": ["Выбери свойство для замены. После первой оплаты менять тип можно будет только в этой строке.", "Choose a property. After the first payment, only its line can change type."],
+  "forge.ui.singleFixed": ["Тип можно менять только у свойства «{property}». Значения можно перебрасывать у всех.", "Only {property} can change type. Any property can have its value rerolled."],
   "forge.ui.singleLegacy": ["У старого предмета нет отдельных строк для перековки. Его свойства сохранены.", "This legacy item has no separate reforge lines. Its properties are preserved."],
   "forge.ui.singleUnavailable": ["Для этой строки и направления нет подходящей замены.", "No eligible replacement for this line and focus."],
   "forge.ui.singleSaved": ["Предложение сохранено.", "Proposal saved."],
   "confirm.safe.lootLine.title": ["Перековать строку?", "Reforge this line?"],
   "confirm.safe.lootLine.body": ["Свойство: {property}. Цена: {gold} золота и {material} ×{count}. Результат можно отклонить.", "Property: {property}. Cost: {gold} gold and {material} ×{count}. You can decline the result."],
-  "confirm.safe.lootLine.lock": ["После оплаты эта строка закрепится навсегда, даже если ты отклонишь результат.", "After payment, this line is locked in permanently, even if you decline the result."],
+  "confirm.safe.lootLine.lock": ["После оплаты менять тип можно будет только в этой строке, даже если отклонить результат.", "After payment, only this line can change type, even if you decline the result."],
   "confirm.safe.lootLine.accept": ["Оплатить попытку", "Pay for attempt"],
   "confirm.safe.riftExact.title": [
     "Точная замена свойства",
@@ -35906,9 +35921,9 @@ function lootForge(id){
  if(a.proposal)return '<h3>'+uiLabel("Предложение кузнеца")+'</h3>'+lootLines(a,g,a.proposal)+'<small>'+uiLabel("Цена уже уплачена. Отказ сохранит старые свойства.")+'</small><div class="inv-actions">'+button('Принять','take')+button(LosI18n.t('forge.ui.keep'),'keep')+'</div><h3>'+uiLabel("Сейчас")+'</h3>'+(a.lines?lootLines(a,g,lines):itemPropertyRowsBase(id));
  if(a.awaken?.pending)return '<small>'+uiLabel("Сначала заверши пробуждение в кузнице.")+'</small>';if(!q||G.gearModel(id)==='twig')return '<small>'+uiLabel("У предмета нет случайных свойств. Заточка и улучшение доступны отдельно.")+'</small>';
  if(!a.lines)return '<small>'+esc(LosI18n.t('forge.ui.singleLegacy'))+'</small>'+itemPropertyRowsBase(id);
- const fixed=a.reforgeLine,{mode,family,exactKey}=state,index=fixed??state.index,exact=mode==='exact';
+ const {mode,family,exactKey}=state,fixed=a.replaceLine,restricted=mode!=='roll'&&fixed!==undefined,index=restricted?fixed:state.index,exact=mode==='exact';
  const selected=Number.isInteger(index)&&!!lines[index];
- const oneRule='<small class="forge-one-rule">'+esc(fixed===undefined?LosI18n.t('forge.ui.singleChoose'):LosI18n.t('forge.ui.singleFixed',{property:displayName('lootStat',lines[fixed].key)}))+'</small>';
+ const oneRule='<small class="forge-one-rule">'+esc(mode==='roll'?LosI18n.t('forge.ui.freeValues'):fixed===undefined?LosI18n.t('forge.ui.singleChoose'):LosI18n.t('forge.ui.singleFixed',{property:displayName('lootStat',lines[fixed].key)}))+'</small>';
  const exactKeys=exact?L.exactKeys(s,id,index):[];
  const marks=s.rifts?.legendMarks??0;
  const price=!selected?null:exact?L.exactQuote(s,id,index,exactKey):L.quote(s,id,mode,index,[],family);
@@ -35918,11 +35933,11 @@ function lootForge(id){
   esc(LosI18n.t('forge.legend.property'))+'"><option value="">'+esc(LosI18n.t('forge.legend.placeholder'))+'</option>'+
   exactKeys.map(key=>'<option value="'+esc(key)+'"'+(exactKey===key?' selected':'')+'>'+esc(displayName('lootStat',key))+'</option>').join('')+
   '</select></label><small>'+esc(LosI18n.t('forge.legend.balance',{owned:marks,cost:L.exactMarks}))+'</small>':'';
- const controls=lines.map((l,i)=>button((i===index?'✓ ':'')+esc(lootText(a,g,l,i)),'line:'+i,fixed!==undefined&&i!==fixed,i===index)).join('');
+ const controls=lines.map((l,i)=>button((i===index?'✓ ':'')+esc(lootText(a,g,l,i)),'line:'+i,restricted&&i!==fixed,i===index)).join('');
  return '<h3>'+LosI18n.t('ui.fragment.80')+''+q+''+LosI18n.t('ui.fragment.47')+'</h3>'+oneRule+
  '<div class="info-list">'+controls+'</div>'+
- (selected?'<div class="forge-tabs">'+modeTabs.map(([m,t])=>button(t,'mode:'+m,false,mode===m)).join('')+'</div>'+
- (L.exactKeys(s,id,index).length?button(LosI18n.t('forge.legend.mode'),'mode:exact',false,exact):''):'')+
+ '<div class="forge-tabs">'+modeTabs.map(([m,t])=>button(t,'mode:'+m,false,mode===m)).join('')+'</div>'+
+ (lines.some((_,i)=>L.exactKeys(s,id,i).length)?button(LosI18n.t('forge.legend.mode'),'mode:exact',false,exact):'')+
  (!selected?'':exact?exactFields:mode==='roll'?'':'<h3>'+uiLabel("Направление")+'</h3><div class="inv-actions">'+['any',...Object.keys(L.families)].map(k=>button(LosI18n.t('forge.ui.'+k),'family:'+k,false,family===k)).join('')+'</div><small>'+uiLabel("72% попыток направлены в выбранную группу, пока есть подходящие свойства.")+'</small>')+
  '<small>'+uiLabel("Оплата за попытку. Результат можно отклонить. Камни, заточка, пробуждение и особые эффекты сохраняются.")+'</small>'+
  (price?button(LosI18n.t(exact?'forge.legend.offer':'forge.ui.offer',{gold:price.gold,material:displayMaterial(price.mat),count:price.count,marks:price.marks}),'offer',s.gold<price.gold||s[price.mat]<price.count||exact&&marks<price.marks):!selected||exact?'':'<small>'+esc(LosI18n.t('forge.ui.singleUnavailable'))+'</small>');
@@ -35930,18 +35945,17 @@ function lootForge(id){
 function lootAct([op,arg]){
  const id=invSelected;
  if(!id||!s.items[id]||!invForge||forgeMode!=='reforge'||s.fight||s.run)return;
- const t=lootState(id),L=G.Loot32,item=s.items[id],fixed=item.reforgeLine,index=fixed??t.index;
+ const t=lootState(id),L=G.Loot32,item=s.items[id],fixed=item.replaceLine,restricted=t.mode!=='roll'&&fixed!==undefined,index=restricted?fixed:t.index;
  if(op==='mode'){
-  if(!['roll','swap','exact'].includes(arg)||!item.lines?.[index]||arg==='exact'&&!L.exactKeys(s,id,index).length)return;
+  if(!['roll','swap','exact'].includes(arg)||!item.lines?.length||arg==='exact'&&!item.lines.some((_,i)=>L.exactKeys(s,id,i).length))return;
   Object.assign(t,{mode:arg,family:'any',exactKey:''});
  }
  if(op==='exactKey'&&t.mode==='exact')t.exactKey=L.exactKeys(s,id,index).includes(arg)?arg:'';
  if(op==='family')t.family=arg;
  if(op==='line'){
   const i=Number(arg);
-  if(!Number.isInteger(i)||!item.lines?.[i]||fixed!==undefined&&i!==fixed)return;
+  if(!Number.isInteger(i)||!item.lines?.[i]||restricted&&i!==fixed)return;
   t.index=i;t.exactKey='';
-  if(t.mode==='exact'&&!L.exactKeys(s,id,i).length)t.mode='roll';
  }
  if(op==='offer'){
   if(!item.lines?.[index])return;
@@ -36330,7 +36344,7 @@ function safeConfirmView(){
  }):kind==='lootLine'?safeConfirmText('lootLine.body',{
   property:displayName('lootStat',q.item.lines[q.index].key),gold:q.cost.gold,material:displayMaterial(q.cost.mat),count:q.cost.count
  }):kind==='petEvolve'?safeConfirmText('petEvolve.body',{name:displayName('pet',G.petSpecies(s,q.id)),current:petEvolutionStages[q.stage],next:petEvolutionStages[q.stage+1],jp:Math.max(0,q.level-G.petEvolveLevel(s.pets[q.id]))}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
- const locksLine=(kind==='riftExact'||kind==='lootLine')&&q.item.reforgeLine===undefined;
+ const locksLine=(kind==='riftExact'||kind==='lootLine'&&q.mode==='swap')&&q.item.replaceLine===undefined;
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+

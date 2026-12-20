@@ -45,7 +45,7 @@ function safeConfirmView(){
  }):kind==='lootLine'?safeConfirmText('lootLine.body',{
   property:displayName('lootStat',q.item.lines[q.index].key),gold:q.cost.gold,material:displayMaterial(q.cost.mat),count:q.cost.count
  }):kind==='petEvolve'?safeConfirmText('petEvolve.body',{name:displayName('pet',G.petSpecies(s,q.id)),current:petEvolutionStages[q.stage],next:petEvolutionStages[q.stage+1],jp:Math.max(0,q.level-G.petEvolveLevel(s.pets[q.id]))}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
- const locksLine=(kind==='riftExact'||kind==='lootLine')&&q.item.reforgeLine===undefined;
+ const locksLine=(kind==='riftExact'||kind==='lootLine'&&q.mode==='swap')&&q.item.replaceLine===undefined;
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
   '<button class="inv-backdrop" type="button" data-act="safeConfirm:cancel" tabindex="-1" aria-label="'+esc(safeConfirmText('cancel'))+'"></button>'+

@@ -73,12 +73,25 @@ const Loot32=(()=>{
   }
   return true;
  }
- function canReforgeLine(a,index){
-  return Array.isArray(a.lines)&&Number.isInteger(index)&&index>=0&&index<a.lines.length&&(a.reforgeLine===undefined||a.reforgeLine===index);
+ const hasLine=(a,index)=>Array.isArray(a.lines)&&Number.isInteger(index)&&index>=0&&index<a.lines.length;
+ function canReforgeLine(a,index,mode){
+  return hasLine(a,index)&&(mode==='roll'||a.replaceLine===undefined||a.replaceLine===index);
+ }
+ // The previous test build used one field for two actions. Only a paid
+ // proposal with a changed property type proves which action was used.
+ function migrateReforge(a){
+  const i=a.reforgeLine;
+  if(i===undefined)return;
+  if(a.proposal&&a.proposal[i].key!==a.lines[i].key)a.replaceLine=i;
+  delete a.reforgeLine;
  }
  function valid(a,g){
-  if(a.reforgeLine!==undefined&&(!canReforgeLine(a,a.reforgeLine)||!Number.isSafeInteger(a.temper)||a.temper<1||
+  const validLock=i=>hasLine(a,i)&&Number.isSafeInteger(a.temper)&&a.temper>0;
+  if(a.reforgeLine!==undefined&&(a.replaceLine!==undefined||!validLock(a.reforgeLine)||
     a.proposal&&a.lines.some((l,i)=>i!==a.reforgeLine&&(l.key!==a.proposal[i]?.key||l.roll!==a.proposal[i]?.roll))))return false;
+  if(a.replaceLine!==undefined&&(!validLock(a.replaceLine)||a.proposal&&(
+    a.lines.some((l,i)=>i!==a.replaceLine&&l.key!==a.proposal[i]?.key)||
+    a.lines.filter((l,i)=>l.key!==a.proposal[i]?.key||l.roll!==a.proposal[i]?.roll).length>1)))return false;
   if(a.proposal!==undefined&&(a.broken||a.awaken?.pending||!size(a,g)))return false;
   if(a.lines===undefined)return (a.temper===undefined||Number.isSafeInteger(a.temper)&&a.temper>0)&&
    (a.proposal===undefined||a.temper>0&&validLines(a,g,a.proposal));
@@ -105,7 +118,7 @@ const Loot32=(()=>{
  function quote(s,id,mode,index=0,locks=[],family='any'){
   const a=s.items?.[id],g=gearFor(id);
   if(!g||!a||!s.owned.includes(id)||s.fight||s.run||a.broken||a.proposal||a.awaken?.pending||
-   !['swap','roll'].includes(mode)||!Array.isArray(locks)||locks.length||!canReforgeLine(a,index)||!size(a,g)||
+   !['swap','roll'].includes(mode)||!Array.isArray(locks)||locks.length||!canReforgeLine(a,index,mode)||!size(a,g)||
    gearModel(id)==='twig'||family!=='any'&&(mode==='roll'||!Object.hasOwn(R.families,family))||a.temper>=Number.MAX_SAFE_INTEGER)return null;
   const pool=available(g,a.lines.map(l=>l.key));
   if(mode==='swap'&&(!pool.length||family!=='any'&&!pool.some(k=>R.stats[k].family===family)))return null;
@@ -123,7 +136,8 @@ const Loot32=(()=>{
   proposal[index]={key,roll};
   if(!validLines(a,g,proposal))return false;
   s.gold-=p.gold;s[p.mat]-=p.count;
-  a.reforgeLine=index;a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
+  if(mode==='swap')a.replaceLine=index;
+  a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
  }
  // An exact key costs the same resources as one ordinary swap plus two
  // marks. Its value and the persisted decision use the ordinary proposal.
@@ -145,14 +159,14 @@ const Loot32=(()=>{
   const proposal=a.lines.map((l,i)=>i===index?{key,roll:60+Math.floor(rng()*41)}:{...l});
   if(!validLines(a,g,proposal))return false;
   s.gold-=cost.gold;s[cost.mat]-=cost.count;s.rifts.legendMarks-=cost.marks;
-  a.reforgeLine=index;a.temper++;a.proposal=proposal;return true;
+  a.replaceLine=index;a.temper++;a.proposal=proposal;return true;
  }
  function decide(s,id,accept){
   const a=s.items[id];if(s.run||s.fight||!s.owned.includes(id)||!a?.proposal||typeof accept!=='boolean')return false;
   if(accept){a.lines=a.proposal;a.affix='plain';a.mastery={};}
   delete a.proposal;syncUp(s);return true;
  }
- return Object.freeze({...R,seedItem,value,valid,item,stat,totals,quote,offer,decide,exactLevel,exactMarks,exactKeys,exactQuote,exactOffer});
+ return Object.freeze({...R,seedItem,value,valid,migrateReforge,item,stat,totals,quote,offer,decide,exactLevel,exactMarks,exactKeys,exactQuote,exactOffer});
 })();
 
 function masteryRoll(q,g,roll,seq,k){let n=(Math.floor(roll*4294967296)^Math.imul(seq,2654435761))>>>0;for(const c of k)n=(Math.imul(n,16777619)^c.charCodeAt(0))>>>0;return rollProperties(q,g.slot,()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;});}

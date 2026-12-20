@@ -49,7 +49,7 @@ for(const model of ['void_blade','void_ring','celestial_armor']){
  const paidAgain=[paid[0]-second.gold,paid[1]-(second.mat==='cubes'?second.count:0),paid[2]-(second.mat==='armorCubes'?second.count:0),0,paid[4]+1];
  assert.deepEqual(costs(s,id),paidAgain);
  assert(L.decide(s,id,true));assert(!L.decide(s,id,true));assert(!L.exactOffer(s,id,index,k));
- assert.deepEqual(s.items[id],{...initial,lines:accepted,temper:2,reforgeLine:index});
+ assert.deepEqual(s.items[id],{...initial,lines:accepted,temper:2,replaceLine:index});
  assert.deepEqual(costs(reload(s),id),paidAgain);
 }
 for(const [what,edit] of [
