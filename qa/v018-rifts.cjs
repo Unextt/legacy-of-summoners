@@ -1,8 +1,12 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {G,A,builds,make,stone,seed}=require('./v018-rifts-balance.cjs');
-const {T,protectedState,loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
-const R=G.Rifts,F=G.Echo;
+const {A,builds,make,stone,seed}=require('./v018-rifts-balance.cjs');
+const {T,protectedState,loadEngine,GAME,get}=require('./merge-pwa-fixture.cjs');
+// Keep the old 512-route/54-modifier contract pinned to the live legacy
+// build. The current build is exercised by the mandatory expedition suite
+// below, including resume of an actual old mid-fight state.
+const legacyRef='be9b8e115c54a694bfff7ca4624dbd065ec33d1c',legacySource=get(legacyRef);
+const G=loadEngine(legacySource), R=G.Rifts,F=G.Echo;
 const plain=x=>JSON.parse(JSON.stringify(x));
 const load=s=>G.load(JSON.stringify(s));
 const enter=(s,x)=>assert(R.enter(s,x.id));
@@ -141,7 +145,7 @@ assert(load(G.fresh('Новый герой')));
  assert(totalXp(G,remote)<totalXp(G,clone),'R1.3 offline XP must be lower than online XP');
  // Independently replay the same saved fight in offline-reward mode to compare exact XP,
  // including per-award rounding and changes in level. Instrument only this test VM.
- const source=fs.readFileSync(GAME,'utf8');
+ const source=legacySource.toString('utf8');
  assert(source.includes('return {LivingWorld'),'offline QA instrumentation anchor');
  const QA=loadEngine(source.replace('return {LivingWorld','return {LivingWorld,offlineRewardStates'));
  const replay=QA.load(JSON.stringify(s));assert(replay);
@@ -242,3 +246,5 @@ for(const [id,seedCode] of singleModSeeds){
  }
 }
 console.log(JSON.stringify({result:'PASS',routes:512,mods:seen.size,individualModifierChecks:singleModSeeds.size,types:Object.keys(R.themes).length,bosses:32,assets:new Set(riftArt).size,migrations:builds.length,sale:true,forge:true,save:true,offline:true}));
+
+require('./rift-expedition-regression.cjs');

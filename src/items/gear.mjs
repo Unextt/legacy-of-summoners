@@ -130,12 +130,34 @@ const Loot32=(()=>{
   s.gold-=p.gold;s[p.mat]-=p.count;
   a.temper=(a.temper||0)+1;a.proposal=proposal;return true;
  }
+ // An exact key costs the same resources as one ordinary swap plus two
+ // marks. Its value and the persisted decision use the ordinary proposal.
+ const exactLevel=135,exactMarks=2;
+ function exactKeys(s,id,index){
+  const a=s.items?.[id],g=gearFor(id);
+  if(!Number.isInteger(index)||!g||g.lv<exactLevel||!a?.lines||!valid(a,g)||!quote(s,id,'swap',index))return [];
+  return available(g,a.lines.map(l=>l.key));
+ }
+ function exactQuote(s,id,index,key){
+  if(!exactKeys(s,id,index).includes(key))return null;
+  return {...quote(s,id,'swap',index),marks:exactMarks};
+ }
+ function exactOffer(s,id,index,key){
+  const cost=exactQuote(s,id,index,key),marks=s.rifts?.legendMarks??0;
+  if(!cost||!Number.isInteger(marks)||marks<cost.marks||marks>4||s.gold<cost.gold||s[cost.mat]<cost.count)return false;
+  const a=s.items[id],g=gearFor(id);
+  const rng=random([s.name,id,a.temper,g.lv,'exact',index,key].join('|'));
+  const proposal=a.lines.map((l,i)=>i===index?{key,roll:60+Math.floor(rng()*41)}:{...l});
+  if(!validLines(a,g,proposal))return false;
+  s.gold-=cost.gold;s[cost.mat]-=cost.count;s.rifts.legendMarks-=cost.marks;
+  a.temper++;a.proposal=proposal;return true;
+ }
  function decide(s,id,accept){
   const a=s.items[id];if(s.run||s.fight||!s.owned.includes(id)||!a?.proposal||typeof accept!=='boolean')return false;
   if(accept){a.lines=a.proposal;a.affix='plain';a.mastery={};}
   delete a.proposal;syncUp(s);return true;
  }
- return Object.freeze({...R,seedItem,value,valid,item,stat,totals,quote,offer,decide});
+ return Object.freeze({...R,seedItem,value,valid,item,stat,totals,quote,offer,decide,exactLevel,exactMarks,exactKeys,exactQuote,exactOffer});
 })();
 
 function masteryRoll(q,g,roll,seq,k){let n=(Math.floor(roll*4294967296)^Math.imul(seq,2654435761))>>>0;for(const c of k)n=(Math.imul(n,16777619)^c.charCodeAt(0))>>>0;return rollProperties(q,g.slot,()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;});}

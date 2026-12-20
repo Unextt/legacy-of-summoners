@@ -335,9 +335,9 @@ save:['Сохранения и обновления','Прогресс хран�
    const stones=s.rifts.stones.filter(x=>!x.stored),selected=m?stones.find(x=>x.theme===m.id):stones.length===1?stones[0]:null;
    const mod=gmMatch(q,Object.entries(Rifts.mods).map(([k,v])=>[k,v.name]));
    if(mod)return [mod.name+': '+Rifts.mods[mod.id].text+'.'];
-   if(selected){const a=Rifts.themes[selected.theme];return [a.name+': ступень '+(selected.tier+1)+', рекомендованный уровень '+Rifts.recommended(selected)+', добыча +'+Rifts.bonus(selected)+'%. '+(Rifts.entryReason(s,selected)||'Можно открыть.'),'Свойства: '+(Rifts.modifiers(selected).map(x=>x.name+' ('+x.text+')').join('; ')||'нет')+'.'];}
-   if(m){const a=Rifts.themes[m.id];return [a.name+': ступень '+(a.tier+1)+', уровень '+Rifts.levels[a.tier]+'. Фаза босса: '+Rifts.phaseNames[a.phase]+'.','Камня этой темы сейчас в сумке нет. Камни добываются в боях, за прохождение подземелий и в событиях.'];}
-   return ['Разломы открываются с '+Rifts.unlock+' ур. Ступени: '+Rifts.levels.map((n,i)=>(i+1)+' — ур. '+n).join(', ')+'. У тебя открыто '+Math.max(0,Rifts.unlockedTier(s)+1)+' ступеней; побед '+s.rifts.wins+'.','Камней в сумке '+stones.length+'/'+Rifts.capacity+'. Есть очередь до 3 разломов, перековка, отдельный автобой и офлайн-режим. Назови тему камня для точной подсказки.'];
+   if(selected){const a=Rifts.themes[selected.theme];return [a.name+': ранг камня '+(selected.tier+1)+'. Ступень I–VIII выбирается при входе; уровень героя не ограничивает выбор. '+(Rifts.entryReason(s,selected)||'Камень в сумке. Можно открыть.'),'Свойства: '+(Rifts.modifiers(selected).map(x=>x.name+' ('+x.text+')').join('; ')||'нет')+'.'];}
+   if(m){const a=Rifts.themes[m.id];return [a.name+': '+zones[a.zones[0]].name+'. Камень задаёт врагов, а ступень I–VIII выбирается при входе.','Камня этой темы сейчас в сумке нет. Камни добываются в боях, за прохождение подземелий и в событиях.'];}
+   return ['Разломы доступны на любом уровне. Камень задаёт врагов и механику, ступень I–VIII ты выбираешь сам; указанная сила — лишь ориентир. Побед '+s.rifts.wins+'.','Камней в сумке '+stones.length+'/'+Rifts.capacity+'. Есть очередь до 3 разломов, перековка, отдельный автобой и офлайн-режим. Назови тему камня для точной подсказки.'];
   }
   if(d==='quest'){
    const entries=Object.entries(quests).map(([k,v])=>[k,v.name]),m=gmMatch(q,entries)||gmMatch(context,entries);

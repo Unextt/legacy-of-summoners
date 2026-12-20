@@ -1,4 +1,4 @@
-// Closed A/B: purely presentational, intentionally not a saved setting.
+// Shadow Impulse and the companion glow are independent presentation paths.
 const shadowPilotEnabled=true;
 const shadowPilotSVG='http://www.w3.org/2000/svg';
 let shadowPilotBolt=null,shadowPilotBoltTimer=0,shadowPilotHalo=null;
@@ -62,7 +62,7 @@ function shadowPilotBoltFX(){
 function shadowPilotEvent(e){
  if(!shadowPilotEnabled)return;
  if(e.type==='skill'&&e.source==='pet'&&e.skillId==='petcast')shadowPilotPetGlow();
- else if(s.race==='shadow'&&e.type==='hit'&&e.source==='hero'&&e.target==='enemy'&&e.skillId==='bolt'&&e.amount>0)shadowPilotBoltFX();
+ else if(heroSkillFxEnabled&&s.race==='shadow'&&e.type==='hit'&&e.source==='hero'&&e.target==='enemy'&&e.skillId==='bolt'&&e.amount>0)shadowPilotBoltFX();
 }
 // Do not draw at stale anchors when the browser moves or resizes the scene.
 if(shadowPilotEnabled){

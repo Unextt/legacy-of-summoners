@@ -7,11 +7,19 @@ const journal=sha=>new Function(get(sha,'src/save/journal.mjs').toString().repla
 const A=engine(base),B=engine(head),R12=engine('aba3f1ca7a80095e99dce5e67d9099214d2c0db0'),oldJournal=journal(base),createJournal=journal(head);
 const same=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('mismatch')};
 const ok=x=>{if(!x)throw Error('invalid fixture')};
+// This general save test uses out-of-rift fixtures. The versioned Rift save
+// fields are explicitly asserted before comparison to the historical decoder.
+const outsideRiftLegacyShape=current=>{
+ const copy=JSON.parse(JSON.stringify(current));
+ const {completed,starterClaimed,refillPending,queuePaused,queueTiers,legendMarks,legendActs,...rift}=copy.rifts;
+ same(completed,0);same(starterClaimed,false);same(refillPending,false);same(queuePaused,false);same(queueTiers,{});same(legendMarks,0);same(legendActs,[]);
+ copy.rifts=rift;return copy;
+};
 let levels=0;
 for(let lv=1;lv<=150;lv++){
  const s=A.fresh('QA',Object.keys(A.races)[lv%3]);s.lv=lv;
  const x=JSON.stringify(s),a=A.load(x),b=B.load(x);
- ok(a&&b);same(a,b);same(A.stats(a),B.stats(b));same(A.maxHp(a),B.maxHp(b));same(A.maxMp(a),B.maxMp(b));
+ ok(a&&b);same(a,outsideRiftLegacyShape(b));same(A.stats(a),B.stats(b));same(A.maxHp(a),B.maxHp(b));same(A.maxMp(a),B.maxMp(b));
  same(A.need(a),B.need(b));same(A.stats(a).interval,B.battleInterval(b));levels++;
 }
 const rich=make(A,150,builds[10],2,10);
@@ -30,9 +38,10 @@ for(const slot of Object.keys(A.Companions.slots)){
  rich.companions.bag[id]=1;ok(A.Companions.change(rich,rich.activePet,slot,id));
 }
 A.checkpoint(rich,T);const saved=JSON.stringify(rich);
-const newer=B.load(saved);ok(newer&&A.load(saved));same(A.load(saved),newer);
+const newer=B.load(saved);ok(newer&&A.load(saved));same(A.load(saved),outsideRiftLegacyShape(newer));
 for(const k of ['echo','aura','companions','legendTalents','pets','items','owned','bossCards'])same(rich[k],newer[k]);
 same(A.load(JSON.stringify(newer)),newer);
+same(B.load(JSON.stringify(newer)),newer);
 const fast=make(A,150,builds[6],2,6);
 for(const id of A.equipped(fast))if(['weapon','ring','feet'].includes(A.gearFor(id).slot)){
  fast.items[id].mastery={attackSpeed:5};fast.items[id].rarity=5;

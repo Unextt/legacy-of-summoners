@@ -34,6 +34,15 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   for(const [id,stats,role] of wings)Object.assign(expected.catalog[id],{stats,role});
   for(const [i,value] of [14,19,24,30].entries())Object.assign(expected.effects['tempo'+i],{value,desc:'Сокращает восстановление навыка профессии или специализации раз в 12 с'});
   assert.equal(JSON.stringify(G.Echo),JSON.stringify(expected),'only approved wing stats, roles and profession tempo relic changed');
+ }else if(name==='Rifts'){
+  const legacy=JSON.parse(JSON.stringify(stable.Rifts)),current=JSON.parse(JSON.stringify(G.Rifts));
+  const {unlock,levels,surgeDuration,...staticContent}=current;
+  const {unlock:legacyUnlock,levels:legacyLevels,...expectedContent}=legacy;
+  assert.equal(legacyUnlock,18);
+  assert.deepEqual(legacyLevels,[18,30,50,80,110,135,150,150]);
+  assert.deepEqual(staticContent,expectedContent,'rift themes, enemies, modifiers and capacity stay intact');
+  assert.equal(unlock,1);assert.deepEqual(levels,[1,12,30,50,80,110,135,150]);
+  assert.equal(surgeDuration,30);
  }else assert.equal(JSON.stringify(G[name]),JSON.stringify(stable[name]),name);
  counts[name]=keys(G[name]).length;
 }

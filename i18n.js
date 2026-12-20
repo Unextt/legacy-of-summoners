@@ -3,6 +3,250 @@
   'use strict';
   const KEY='summoners-ui-language-v037';
   const PAIRS={
+  "rift.ui.legendManual": [
+    "Выключить автобой и автонавыки",
+    "Turn off auto battle and auto-cast"
+  ],
+  "rift.ui.browseStones": [
+    "Другие камни",
+    "Other stones"
+  ],
+  "rift.ui.glanceTitle": [
+    "За победу",
+    "On victory"
+  ],
+  "rift.ui.glanceCubes": [
+    "Оружейные кубы ×{count} без риска",
+    "Weapon cubes ×{count}, no wager"
+  ],
+  "rift.ui.glanceGear": [
+    "Шанс снаряжения",
+    "Chance at equipment"
+  ],
+  "rift.ui.glanceEcho": [
+    "Шанс добычи Эха",
+    "Chance at Echo loot"
+  ],
+  "rift.ui.glanceNewStone": [
+    "Шанс нового камня",
+    "Chance at a new stone"
+  ],
+  "rift.ui.glanceMark": [
+    "Метка за особую цель",
+    "Mark for the manual objective"
+  ],
+  "rift.ui.queueFull": [
+    "Очередь заполнена: 3 из 3.",
+    "The queue is full: 3 of 3."
+  ],
+  "rift.ui.routeDetails": [
+    "Маршрут и модификаторы ({count})",
+    "Route and modifiers ({count})"
+  ],
+  "rift.ui.queueShortcut": [
+    "Очередь {count}/3",
+    "Queue {count}/3"
+  ],
+  "rift.ui.legendShortcut": [
+    "Именные {count}/{needed}",
+    "Named {count}/{needed}"
+  ],
+  "rift.ui.autoSettings": [
+    "Автобой и офлайн",
+    "Auto battle and offline"
+  ],
+  "rift.ui.namedStone": [
+    "Именной камень",
+    "Named stone"
+  ],
+  "rift.ui.namedStones": [
+    "Именные камни",
+    "Named stones"
+  ],
+  "rift.ui.namedRules": [
+    "Можно хранить. Без очереди, продажи и перековки.",
+    "Can be stored, but not queued, sold, or reforged."
+  ],
+  "rift.ui.legendCount": [
+    "Темы: {count}/{needed}",
+    "Themes: {count}/{needed}"
+  ],
+  "rift.ui.markCount": [
+    "Метки: {count}/{max}",
+    "Marks: {count}/{max}"
+  ],
+  "rift.ui.legendEarn": [
+    "Победи в разломах {needed} разных тем без режима тренировки, чтобы выбрать именной камень.",
+    "Win in rifts of {needed} different themes outside practice mode to choose a named stone."
+  ],
+  "rift.ui.legendReady": [
+    "Можно взять один именной камень. Выбери в списке.",
+    "You can claim one named stone. Pick one below."
+  ],
+  "rift.ui.legendHeld": [
+    "У тебя уже есть именной камень в сумке или на складе.",
+    "You already have a named stone in your bag or storage."
+  ],
+  "rift.ui.legendActs": [
+    "Пройдено: {acts}",
+    "Completed: {acts}"
+  ],
+  "rift.ui.legendList": [
+    "Варианты именных камней",
+    "Named stone options"
+  ],
+  "rift.ui.legendClaim": [
+    "Взять: {name}",
+    "Claim: {name}"
+  ],
+  "rift.ui.markHelp": [
+    "На 150-м уровне за цель именного камня на VII–VIII и победу без автобоя у хранителя дают метку. Две метки и обычные материалы позволяют выбрать конкретное свойство в кузнице.",
+    "At level 150, complete the named stone’s objective on VII–VIII and beat the guardian without auto battle to earn a mark. Spend two marks and regular materials to select an affix in the forge."
+  ],
+  "rift.ui.legendChooseTitle": [
+    "Выбор перед хранителем",
+    "Choose before the guardian"
+  ],
+  "rift.ui.legendChooseHint": [
+    "Выбор сохранится до боя. Автобой возьмёт безопасный вариант без метки.",
+    "Your choice is saved before the fight. Auto battle takes the safe option without a mark."
+  ],
+  "rift.ui.legendChoiceEarn": [
+    "Метка за цель и победу. На хранителе отключи автобой и автонавыки.",
+    "Earn a mark for the objective and victory. Disable auto battle and auto-cast for the guardian."
+  ],
+  "rift.ui.legendChoicePractice": [
+    "Метка доступна только при входе на 150-м уровне на VII–VIII.",
+    "Earn marks only when entering tier VII–VIII at level 150."
+  ],
+  "rift.ui.legendObjective": [
+    "{name}: {count}/{target}",
+    "{name}: {count}/{target}"
+  ],
+  "rift.ui.markAward": [
+    "Метка разлома ×{count}",
+    "Rift mark ×{count}"
+  ],
+  "rift.ui.legend.echo.name": [
+    "Расколотое эхо",
+    "Shattered Echo"
+  ],
+  "rift.ui.legend.echo.hint": [
+    "Выбери: разбить защиту или выдержать тяжёлый удар.",
+    "Choose: break the protection or face a heavy attack."
+  ],
+  "rift.ui.legend.echo.armor.title": [
+    "Расколоть защиту",
+    "Break the protection"
+  ],
+  "rift.ui.legend.echo.armor.description": [
+    "Четыре прямых попадания снимают защиту. Засчитывается не чаще одного удара за 0,4 с; пока защита держится, прямой урон вдвое ниже.",
+    "Four direct hits break the protection. One hit counts every 0.4 s; direct damage is halved until it breaks."
+  ],
+  "rift.ui.legend.echo.heavy.title": [
+    "Встретить тяжёлый удар",
+    "Face the heavy attack"
+  ],
+  "rift.ui.legend.echo.heavy.description": [
+    "Прерви ранний тяжёлый удар или переживи его. Урон этого удара выше на 10%.",
+    "Interrupt the early heavy attack or survive it. This hit deals 10% more damage."
+  ],
+  "rift.ui.legend.duet.name": [
+    "Два удара",
+    "Two Strikes"
+  ],
+  "rift.ui.legend.duet.hint": [
+    "Строй ритм обычных атак и навыков. Питомец не обязателен.",
+    "Find a rhythm with attacks and skills. No companion required."
+  ],
+  "rift.ui.legend.duet.alternating.title": [
+    "Чередование",
+    "Alternation"
+  ],
+  "rift.ui.legend.duet.alternating.description": [
+    "Дважды переключись между обычной атакой героя и атакующим навыком. До этого прямой урон снижен на 45%.",
+    "Switch twice between a basic hero attack and a damaging skill. Direct damage is reduced by 45% until then."
+  ],
+  "rift.ui.legend.duet.cadence.title": [
+    "Размеренный ритм",
+    "Steady cadence"
+  ],
+  "rift.ui.legend.duet.cadence.description": [
+    "Два навыка героя должны нанести урон с интервалом от 2 с. До этого прямой урон снижен на 45%.",
+    "Land two damaging hero skills at least 2 seconds apart. Direct damage is reduced by 45% until then."
+  ],
+  "rift.ui.legend.borrowed.name": [
+    "Заёмное время",
+    "Borrowed Time"
+  ],
+  "rift.ui.legend.borrowed.hint": [
+    "Возьми ману сейчас в обмен на более опасный ранний удар или откажись.",
+    "Take mana now in exchange for a stronger early attack, or decline."
+  ],
+  "rift.ui.legend.borrowed.borrow.title": [
+    "Взять ману взаймы",
+    "Borrow mana"
+  ],
+  "rift.ui.legend.borrowed.borrow.description": [
+    "В начале боя вернётся до 40% максимальной маны. Прерви ранний тяжёлый удар (+25% урона) или переживи его.",
+    "Recover up to 40% of max mana when the fight begins. Interrupt or survive the early heavy attack (+25% damage)."
+  ],
+  "rift.ui.legend.borrowed.decline.title": [
+    "Не брать в долг",
+    "Decline the loan"
+  ],
+  "rift.ui.legend.borrowed.decline.description": [
+    "Обычный бой, без маны в долг и без метки за этот выбор.",
+    "Fight as usual: no borrowed mana and no mark for this choice."
+  ],
+  "rift.ui.legendBagFull": [
+    "Освободи место в сумке и выбери именной камень.",
+    "Free up space in your bag, then choose a named stone."
+  ],
+  "rift.ui.glanceNamedCubes": [
+    "Оружейные кубы ×{count}",
+    "Weapon cubes ×{count}"
+  ],
+  "forge.legend.mode": [
+    "Точная замена",
+    "Exact replacement"
+  ],
+  "forge.legend.property": [
+    "Новое свойство",
+    "New property"
+  ],
+  "forge.legend.placeholder": [
+    "Выбери свойство",
+    "Choose a property"
+  ],
+  "forge.legend.note": [
+    "Для предметов от {level} уровня. Меняется одно свойство, его значение случайно.",
+    "For gear level {level} and above. Replaces one property; its value is rolled."
+  ],
+  "forge.legend.balance": [
+    "Метки разлома: {owned}. Нужно: {cost}.",
+    "Rift marks: {owned}. Required: {cost}."
+  ],
+  "forge.legend.offer": [
+    "{gold} зол. · {count} × {material} · метки разлома ×{marks}",
+    "{gold} gold · {count} × {material} · {marks} Rift marks"
+  ],
+  "forge.legend.saved": [
+    "Предложение сохранено",
+    "Offer saved"
+  ],
+  "confirm.safe.riftExact.title": [
+    "Точная замена свойства",
+    "Exact property replacement"
+  ],
+  "confirm.safe.riftExact.body": [
+    "Заменить «{oldProperty}» на «{property}»? Цена попытки: {gold} золота, {count} × {material}, метки разлома ×{marks}. Значение случайно. При отказе оплата не возвращается.",
+    "Replace {oldProperty} with {property}? This attempt costs {gold} gold, {count} × {material}, and {marks} Rift marks. The value is rolled. Declining the offer does not refund the cost."
+  ],
+  "confirm.safe.riftExact.accept": [
+    "Создать предложение",
+    "Create offer"
+  ],
   "roots.ui.options": [
     "Подготовка к походу",
     "Prepare the run"
@@ -300,8 +544,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.4 · Боевые эффекты",
-    "V0.36.4 · Combat Effects"
+    "V0.36.7 · Именные разломы",
+    "V0.36.7 · Named Rifts"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -582,6 +826,10 @@
   "settings.battleFx": [
     "Боевые эффекты: {state}",
     "Battle effects: {state}"
+  ],
+  "settings.skillFx": [
+    "Анимации навыков",
+    "Skill animations"
   ],
   "settings.collectionFx": [
     "Эффекты коллекций: {state}",
@@ -13894,6 +14142,9 @@
   "confirm.safe.bulkSell.accept": ["Продать", "Sell"],
   "confirm.safe.bulkSalvage.title": ["Разбор предметов", "Salvage items"],
   "confirm.safe.bulkSalvage.accept": ["Разобрать", "Salvage"],
+  "confirm.safe.sellRift.title": ["Продажа камня разлома", "Sell rift stone"],
+  "confirm.safe.sellRift.accept": ["Продать", "Sell"],
+  "confirm.leaveRiftSurge": ["Покинуть усиленный бой? Основная добыча сохранится, но ставка на оружейные кубы сгорит.", "Leave the empowered fight? You keep the main loot, but forfeit the weapon cubes."],
   "confirm.safe.leaveRift.title": ["Выход из разлома", "Leave the rift"],
   "confirm.safe.leaveRift.accept": ["Покинуть разлом", "Leave the rift"],
   "confirm.safe.transaction.changed": ["Предметы или условия изменились. Проверь выбор и попробуй снова.", "The items or terms have changed. Check your selection and try again."],
@@ -19637,6 +19888,228 @@
     "Хранитель разлома",
     "Rift Guardian"
   ],
+  "rift.ui.tierName": [
+    "Ступень {tier}",
+    "Tier {tier}"
+  ],
+  "rift.ui.actLabel": [
+    "Акт разлома",
+    "Rift act"
+  ],
+  "rift.ui.guardianLabel": [
+    "Хранитель",
+    "Guardian"
+  ],
+  "rift.ui.firstEnemy": [
+    "Первый враг",
+    "First enemy"
+  ],
+  "rift.ui.stoneMechanic": [
+    "Механика",
+    "Mechanic"
+  ],
+  "rift.ui.mechanic.exposure.title": [
+    "Натиск",
+    "Onslaught"
+  ],
+  "rift.ui.mechanic.exposure.description": [
+    "Хранитель раньше готовит тяжёлые удары.",
+    "The guardian winds up heavy attacks sooner."
+  ],
+  "rift.ui.mechanic.ward.title": [
+    "Барьер",
+    "Barrier"
+  ],
+  "rift.ui.mechanic.ward.description": [
+    "Хранитель выставляет щит при смене фаз.",
+    "The guardian raises a shield during phase changes."
+  ],
+  "rift.ui.mechanic.frenzy.title": [
+    "Ярость",
+    "Frenzy"
+  ],
+  "rift.ui.mechanic.frenzy.description": [
+    "Хранитель становится опаснее по мере потери здоровья.",
+    "The guardian grows more dangerous as its health drops."
+  ],
+  "rift.ui.mechanic.exposure.risk": [
+    "Жди тяжёлый удар раньше обычного.",
+    "Expect a heavy attack sooner than usual."
+  ],
+  "rift.ui.mechanic.ward.risk": [
+    "Хранитель начинает бой со щитом.",
+    "The guardian starts the fight with a shield."
+  ],
+  "rift.ui.mechanic.frenzy.risk": [
+    "На низком здоровье Хранитель усиливает атаки.",
+    "The guardian’s attacks grow stronger at low health."
+  ],
+  "rift.ui.stoneGrade": [
+    "{rarity} · ранг камня {grade}",
+    "{rarity} · stone rank {grade}"
+  ],
+  "rift.ui.chooseTier": [
+    "Ступень забега",
+    "Run tier"
+  ],
+  "rift.ui.practiceLevel": ["Тренировка · ориентир силы: ур. {level}", "Practice run · power guide: Lv. {level}"],
+  "rift.ui.practiceWarning": ["Войти можно. Без ставки, оружейных кубов и редких случайных наград.", "Entry stays open. No wager, weapon cubes, or rare random rewards."],
+  "rift.ui.sortRecent": ["Сначала новые", "Newest first"],
+  "rift.ui.previewCubes": ["Оружейные кубы за победу: ×{count} без риска", "Weapon cubes on victory: ×{count} without a wager"],
+  "rift.ui.forgeCurrentRank": ["Ранг камня: {grade}.", "Stone rank: {grade}."],
+  "rift.ui.trainingStone": ["Тренировочный камень: нельзя продать или перековать.", "Training stone: cannot be sold or reforged."],
+  "rift.ui.recommendedLevel": [
+    "Ориентир силы: ур. {level} · базовый бонус добычи +{bonus}%",
+    "Power guide: Lv. {level} · base loot bonus +{bonus}%"
+  ],
+  "rift.ui.levelWarning": [
+    "Твой уровень {level}. Войти можно, но бой будет сложным.",
+    "You are level {level}. You can enter, but expect a tough fight."
+  ],
+  "rift.ui.effectiveRarity": [
+    "На этой ступени камень действует как: {rarity}",
+    "On this tier, the stone counts as: {rarity}"
+  ],
+  "rift.ui.enterTier": [
+    "Открыть · {tier}",
+    "Open · {tier}"
+  ],
+  "rift.ui.queueTier": [
+    "В очередь · {tier}",
+    "Queue · {tier}"
+  ],
+  "rift.ui.queuedTier": [
+    "В очереди: ступень {tier}",
+    "Queued: tier {tier}"
+  ],
+  "rift.ui.queueLabel": [
+    "Очередь",
+    "Queue"
+  ],
+  "rift.ui.removeQueued": [
+    "Убрать",
+    "Remove"
+  ],
+  "rift.ui.startQueue": [
+    "Запустить очередь",
+    "Start queue"
+  ],
+  "rift.ui.resumeQueue": [
+    "Продолжить очередь",
+    "Resume queue"
+  ],
+  "rift.ui.pauseQueue": [
+    "Пауза очереди",
+    "Pause queue"
+  ],
+  "rift.ui.queuePaused": [
+    "На паузе",
+    "Paused"
+  ],
+  "rift.ui.tiersCleared": [
+    "Ступеней пройдено",
+    "Tiers cleared"
+  ],
+  "rift.ui.anyLevel": [
+    "Любой уровень · восемь ступеней",
+    "Any level · eight tiers"
+  ],
+  "rift.ui.starterHint": [
+    "Возьми первый камень бесплатно.",
+    "Claim your first stone for free."
+  ],
+  "rift.ui.claimStarter": [
+    "Взять первый камень",
+    "Claim first stone"
+  ],
+  "rift.ui.setupHelp": [
+    "Камень задаёт акт, врагов и механику. Ступень выбираешь отдельно: I–VIII доступны на любом уровне. Камень расходуется при входе.",
+    "The stone sets the act, enemies and mechanic. Pick any run tier from I to VIII at any level. Opening a rift consumes the stone."
+  ],
+  "rift.ui.safeHelp": [
+    "После победы основная добыча уже у тебя. Оружейные кубы можно забрать сразу или удвоить за победу в усиленном бою.",
+    "The main loot is yours after victory. Bank your weapon cubes or double them by winning the empowered fight."
+  ],
+  "rift.ui.queueHelp": [
+    "Автобой забирает безопасную награду. Очередь хранит до трёх камней со своими ступенями. После поражения её можно продолжить. Офлайн до 2 ч.",
+    "Auto battle takes the safe reward. The queue remembers up to three stones and their tiers. Resume it after a defeat. Offline play lasts up to 2 hours."
+  ],
+  "rift.ui.firstWin": [
+    "Первая победа на каждой ступени даёт древние кубы и, если есть следующая ступень, новый камень.",
+    "The first win on each tier gives ancient cubes and, if there is another tier, a new stone."
+  ],
+  "rift.ui.raiseGrade": [
+    "Поднять ранг камня",
+    "Raise stone rank"
+  ],
+  "rift.ui.lowerGrade": [
+    "Снизить ранг камня",
+    "Lower stone rank"
+  ],
+  "rift.ui.forgeNote": [
+    "Перековка меняет камень. Ступень забега ты по-прежнему выбираешь отдельно.",
+    "Reforging changes the stone. You still pick the run tier separately."
+  ],
+  "rift.ui.decisionTitle": [
+    "Хранитель повержен",
+    "Guardian defeated"
+  ],
+  "rift.ui.decisionIntro": [
+    "Основная добыча уже получена. На кону только оружейные кубы.",
+    "Your main loot is secured. Only weapon cubes are at stake."
+  ],
+  "rift.ui.safeLabel": [
+    "Без риска",
+    "Safe reward"
+  ],
+  "rift.ui.safePayout": [
+    "Оружейные кубы: ×{count} сразу.",
+    "Weapon cubes: ×{count} now."
+  ],
+  "rift.ui.bankReward": [
+    "Забрать кубы",
+    "Bank the cubes"
+  ],
+  "rift.ui.riskLabel": [
+    "Усиленный бой",
+    "Empowered fight"
+  ],
+  "rift.ui.riskPayout": [
+    "Оружейные кубы: ×{count} за победу за {duration} с. Не успеешь или проиграешь — без кубов.",
+    "Weapon cubes: ×{count} if you win within {duration}s. Lose or run out of time and get none."
+  ],
+  "rift.ui.riskReward": [
+    "Рискнуть кубами",
+    "Wager the cubes"
+  ],
+  "rift.ui.surgeTime": [
+    "До конца ставки: {seconds} с",
+    "Wager time left: {seconds}s"
+  ],
+  "rift.ui.surging": [
+    "Ставка",
+    "Wager"
+  ],
+  "rift.ui.result.banked": [
+    "Кубы забраны без риска.",
+    "Cubes banked safely."
+  ],
+  "rift.ui.result.won": [
+    "Ставка выиграна: оружейные кубы удвоены.",
+    "Wager won: weapon cubes doubled."
+  ],
+  "rift.ui.result.lost": [
+    "Ставка проиграна. Основная добыча сохранена, оружейные кубы не получены.",
+    "Wager lost. You keep the main loot, but earn no weapon cubes."
+  ],
+  "rift.ui.selectTierError": [
+    "Выберите ступень разлома",
+    "Choose a rift tier"
+  ],
+  "rift.ui.saveError": [
+    "Не удалось сохранить разлом. Открой игру заново.",
+    "Could not save your rift. Reopen the game."
+  ],
   "rift.ui.stock": [
     "Камни разломов",
     "Rift stones"
@@ -19946,8 +20419,8 @@
     "Awakening Spark"
   ],
   "loot.ui.stone": [
-    "Камень разлома: {name} · {rarity} · ступень {tier}",
-    "Rift stone: {name} · {rarity} · tier {tier}"
+    "Камень разлома: {name} · {rarity} · {mechanic}",
+    "Rift stone: {name} · {rarity} · {mechanic}"
   ],
   "loot.ui.duplicate": [
     "Дубликат продан",

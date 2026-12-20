@@ -3,6 +3,22 @@
 const heroFxProfiles=Object.freeze({...heroFxMage,...heroFxWarrior,...heroFxSummoner});
 const heroAbilityMarks=[];
 const heroAbilityNS='http://www.w3.org/2000/svg';
+const heroSkillFxKey='summoners-skill-visuals-v0364';
+let heroSkillFxEnabled=true;
+try{heroSkillFxEnabled=localStorage.getItem(heroSkillFxKey)!=='0';}catch{}
+function heroSkillFxSetting(){
+ const label=LosI18n.t('settings.skillFx');
+ const state=LosI18n.t(heroSkillFxEnabled?'common.on':'common.off');
+ return '<button class="full" type="button" data-act="skillFxToggle" aria-label="'+esc(label)+'" aria-pressed="'+heroSkillFxEnabled+'">'+esc(label+': '+state)+'</button>';
+}
+function toggleHeroSkillFx(){
+ heroSkillFxEnabled=!heroSkillFxEnabled;
+ try{localStorage.setItem(heroSkillFxKey,heroSkillFxEnabled?'1':'0');}catch{}
+ if(!heroSkillFxEnabled){heroAbilityClear();shadowPilotClearBolt();}
+ const restoreFocus=document.activeElement?.dataset.act==='skillFxToggle';
+ render();
+ if(restoreFocus)app.querySelector('[data-act="skillFxToggle"]')?.focus({preventScroll:true});
+}
 function heroAbilityRemove(mark){
  clearTimeout(mark.timer);mark.node.remove();
  const i=heroAbilityMarks.indexOf(mark);if(i!==-1)heroAbilityMarks.splice(i,1);
@@ -116,7 +132,7 @@ function heroAbilityFX(id,profile,fx,matching,visualDelta,race=null){
  heroAbilityMarks.push(mark);
 }
 function heroAbilityPaint(events){
- if(!shadowPilotEnabled||!events.length)return;
+ if(!shadowPilotEnabled||!heroSkillFxEnabled||!events.length)return;
  if(shadowPilotBolt)heroAbilityLimit(1);
  const seen=new Set();
  for(const e of events){

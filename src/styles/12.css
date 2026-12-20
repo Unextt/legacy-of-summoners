@@ -7,6 +7,7 @@
 .ui3-farm>small{font-size:11px;line-height:1.35}
 .ui3-farm-choices{grid-template-columns:repeat(var(--farm-cols),minmax(0,1fr));gap:3px}
 .ui3-farm-toggles,.ui3-farm-skills,.ui3-display-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.ui3-display-toggles>[data-act="skillFxToggle"]{grid-column:1/-1}
 .ui3-farm button,.ui3-display-toggles button{min-height:44px;min-width:44px;padding:4px 3px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .ui3-farm-choices button{font-size:11px;padding:3px 1px}
 .ui3-farm-note{border:1px solid #4d4b44;border-radius:6px;padding:0 6px}
