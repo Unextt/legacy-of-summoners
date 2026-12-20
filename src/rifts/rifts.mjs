@@ -24,6 +24,10 @@ const Rifts = (() => {
   // with no ruleset marker must retain their exact old health and room layout.
   const levels = [1, 12, 30, 50, 80, 110, 135, 150];
   const version = 2, scenarioVersion = 1, legendNeeded = 3, legendMarkCap = 4;
+  // Only new ordinary runs adopt the balance revision. In-progress snapshots
+  // (including the decision and wager) must retain their exact combat rules.
+  const guardianBalanceVersion = 1, forestGuardian = enemies.find(e=>e.id==='guard');
+  const firstGuardianRules = enemyRules[forestGuardian.id];
   const legendary = Object.freeze(Object.fromEntries([
     ['echo','ice',['armor','heavy'],'armor'],
     ['duet','forest',['alternating','cadence'],'alternating'],
@@ -270,7 +274,7 @@ const Rifts = (() => {
     if(!x||!Object.hasOwn(themes,x.theme)||!validInt(tier,0,7))return null;
     const selected=forTier(x,tier),rows=x.legend&&Object.hasOwn(legendary,x.legend)?scenarioRoute(selected):route(selected,true);
     return {act:x.theme,actNumber:themes[x.theme].zones[0]+1,enemy:rows.at(-1).enemy,
-      firstEnemy:rows[0].enemy,mechanic:mechanic(x),tier,level:recommended(selected),rarity:selected.rarity};
+      firstEnemy:rows[0].enemy,mechanic:mechanic(x),tier,level:!x.legend&&tier===0?forestGuardian.lv:recommended(selected),rarity:selected.rarity};
   }
   function stake(s,x,tier=x?.tier,entryLevel=s.lv){
     if(!x||!validInt(tier,0,7))return null;
@@ -304,7 +308,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -345,10 +349,13 @@ const Rifts = (() => {
     const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure',sanctuaryKeeper:'ward'})[form];
     const id=authored?null:form?scenarioMechanic??null:mechanic(x),phase=authored||form&&!scenarioMechanic?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
     const surge=modern&&run.phase==='surge';
+    const revised=run.guardianBalance===guardianBalanceVersion;
+    const firstGuardian=revised&&boss&&x.tier===0;
+    const earlySurge=surge&&revised;
     const rules=enemyRules[row.enemy];
     const profile=boss?bossAnchors:normalAnchors;
-    const health=modern&&x.tier===0?(boss?64:37):interpolate(lv,profile,e=>e.riftHp??e.hp)*(boss?.68:elite?1.55:1.02);
-    const attack=modern&&x.tier===0?(boss?5:3):interpolate(lv,profile,e=>e.atk)*(boss?.72:elite?1.12:.9);
+    const health=firstGuardian?forestGuardian.hp:modern&&x.tier===0?(boss?64:37):interpolate(lv,profile,e=>e.riftHp??e.hp)*(boss?.68:elite?1.55:1.02);
+    const attack=firstGuardian?forestGuardian.atk:modern&&x.tier===0?(boss?5:3):interpolate(lv,profile,e=>e.atk)*(boss?.72:elite?1.12:.9);
     const difficulty=1+(x.tier===7?.22:0)+x.rarity*.04;
     const endgame=x.tier>=6?Math.max(0,x.rarity-2):0;
     const healthScale=difficulty+endgame*(boss?.14:elite?.07:.04);
@@ -363,12 +370,12 @@ const Rifts = (() => {
       relayFirst:[.61,.80,.94],relaySecond:[.68,.82,.92],relayThird:[.75,.85,.90],
       sanctuaryWatch:[1.06,.92,.95],sanctuaryKeeper:[.78,.82,1],
       glassKeeper:[.65,.90,1],floodWave:[.58,.81,.94],floodKeeper:[1.04,.87,.96]})[form]??[1,1,1];
-    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),
-      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1)*life)),
+    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),...(earlySurge?{earlySurge}:{}),
+      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?(earlySurge?.40:.22):1)*life)),
       atk:attack*attackScale*(1+extra/100)*(surge?1.12:1)*force,
-      interval:Math.max(.85,(modern&&x.tier===0?(boss?2.45:2.6):rules[0])*cadence/(1+(aff.haste||0)/100)),
-      armor:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][1]))*(1+(aff.armor||0)/100),
-      resist:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][2]))*(1+(aff.resist||0)/100),
+      interval:Math.max(.85,(firstGuardian?firstGuardianRules[0]:modern&&x.tier===0?(boss?2.45:2.6):rules[0])*cadence/(1+(aff.haste||0)/100)),
+      armor:(firstGuardian?firstGuardianRules[1]:modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][1]))*(1+(aff.armor||0)/100),
+      resist:(firstGuardian?firstGuardianRules[2]:modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][2]))*(1+(aff.resist||0)/100),
       magic:['curse','venom'].includes(phase)&&(/witch|mage|wraith|seer|shade/i.test(target.id)||boss)};
   }
   const rulesCache=new WeakMap();
@@ -459,7 +466,7 @@ const Rifts = (() => {
       if(choice==='heavy'||choice==='borrow')f.bossNext=1.5;
       if(choice==='borrow')s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.40));
     }
-    if(q.surge)f.bossNext=q.mechanic==='frenzy'?3:4;
+    if(q.surge)f.bossNext=q.earlySurge?.75:q.mechanic==='frenzy'?3:4;
     if(q.form==='glassKeeper')f.enemyNext=1;
     if(q.form==='floodKeeper')note(s,'Прилив: атаки хранителя учащаются');
     if(q.form==='echo')f.bossNext=4;
@@ -520,11 +527,13 @@ const Rifts = (() => {
       if(q.mechanic==='ward'&&f.riftPulse===8&&(f.riftShield<=0||f.hp<=f.maxHp*.85||f.elapsed>=4)){
         f.riftPulse=battleLimit;
         if(f.riftShield>0&&f.hp>f.maxHp*.85){
-          f.bossNext=0;
-          note(s,'Печать уцелела: Хранитель готовит удар');
+          if(!q.earlySurge){
+            f.bossNext=0;
+            note(s,'Печать уцелела: Хранитель готовит удар');
+          }else note(s,'Печать рассеялась');
         }else note(s,'Печать разбита');
         f.riftShield=0;
-        if(!f.telegraph)f.bossNext=7;
+        if(!q.earlySurge&&!f.telegraph)f.bossNext=7;
       }
       return false;
     }
@@ -849,6 +858,7 @@ const Rifts = (() => {
       !validInt(run.room,0,rooms(run).length-1))return false;
     s.run=run;
     const row=current(s);
+    if(run.guardianBalance!==undefined&&(run.guardianBalance!==guardianBalanceVersion||run.ruleset!==version||run.stone.legend))return false;
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
     if(run.scenario!==undefined){
       if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||

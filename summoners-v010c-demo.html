@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.11</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.12</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
 :root{color-scheme:dark;--bg:#14171d;--panel:#20252d;--line:#434037;--gold:#dcc18c;--muted:#a5adb9;--green:#87bd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ede9e0;font:15px/1.45 system-ui,-apple-system,sans-serif}main{max-width:560px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 12px calc(88px + env(safe-area-inset-bottom))}h1,h2,h3,p{margin:0}h1{font:600 24px Georgia,serif;color:var(--gold)}h2{font:600 21px Georgia,serif;color:var(--gold);margin:0 0 12px}h3{font-size:15px}.muted,small{color:var(--muted)}small{font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stack{display:grid;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar{height:8px;background:#11151b;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;border-radius:10px}.hp{background:#bd5e65}.mp{background:#648ed1}.xp{background:#c3a771}.pet{background:#78ac91}.number{font-variant-numeric:tabular-nums}button,input{font:inherit}button{min-height:44px;background:#353a43;border:1px solid #67604e;color:#f2e7ce;border-radius:9px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button.primary{background:#6b5636;border-color:#b89a65}button.selected{border-color:var(--gold);color:var(--gold)}input{width:100%;background:#13171c;border:1px solid #62616a;border-radius:8px;padding:12px;color:white;font-size:16px}.enemy{width:100%;text-align:left;background:#272c34}.enemy span{display:block;color:var(--muted);font-size:12px}.big{font-size:42px;text-align:center;line-height:1.4}.center{text-align:center}.combat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.log{font-size:12px;max-height:154px;overflow:auto;color:#c6c7cb}.log div{padding:3px 0;border-bottom:1px solid #333842}nav{position:fixed;bottom:0;left:0;right:0;background:#1a1e25;border-top:1px solid #504b41;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px}nav button{font-size:11px;flex:1;max-width:91px;min-height:52px;padding:5px 2px;background:transparent;border-color:transparent}nav button b{display:block;font-size:19px}nav button.selected{background:#302e28}.tag{color:var(--gold);font-size:12px}.hero{padding:28px 14px;text-align:center}.hero p{margin:12px 0 20px}.currency{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 8px;color:var(--gold);font-size:13px}.toast{color:#d8b67e;font-size:12px}.item{padding:10px 0;border-bottom:1px solid #3b4048}.item:last-child{border:0}.full{width:100%}.danger{color:#e6a1a1}.battle-status{padding:9px;margin:6px 0;background:#171b22;border-radius:8px;color:#dfc899;font-size:13px}.danger-alert{background:#562c30;color:#ffd9c8;border:1px solid #c76a63}.effect-line{min-height:24px;color:#a6c5a9;font-size:12px;margin:5px 0}.pet-tools{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}button:focus-visible{outline:2px solid #ead3a2}@media(prefers-reduced-motion:no-preference){.fill{transition:width .15s}} .race-picker{border:1px solid var(--line);border-radius:8px;text-align:left;margin:12px 0;padding:8px}.race-choice{display:flex;align-items:center;gap:12px;padding:8px;min-height:44px}.race-choice input{width:20px;height:20px;flex-shrink:0;accent-color:#c3a771}.race-choice small{display:block}.race-choice b{font-size:14px}.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry p{margin:4px 0}.entry button{margin-top:5px;width:100%}
 /* R10a: mobile UI shell, no external assets */
 :root{--bg:#101319;--panel:#1b222b;--line:#36404a;--gold:#e5c992;--muted:#aeb8c7;--green:#92c7a6;--nav:#171d25;--surface:#242d38;--text:#f2eee6}
@@ -7609,6 +7609,10 @@ const Rifts = (() => {
   // with no ruleset marker must retain their exact old health and room layout.
   const levels = [1, 12, 30, 50, 80, 110, 135, 150];
   const version = 2, scenarioVersion = 1, legendNeeded = 3, legendMarkCap = 4;
+  // Only new ordinary runs adopt the balance revision. In-progress snapshots
+  // (including the decision and wager) must retain their exact combat rules.
+  const guardianBalanceVersion = 1, forestGuardian = enemies.find(e=>e.id==='guard');
+  const firstGuardianRules = enemyRules[forestGuardian.id];
   const legendary = Object.freeze(Object.fromEntries([
     ['echo','ice',['armor','heavy'],'armor'],
     ['duet','forest',['alternating','cadence'],'alternating'],
@@ -7855,7 +7859,7 @@ const Rifts = (() => {
     if(!x||!Object.hasOwn(themes,x.theme)||!validInt(tier,0,7))return null;
     const selected=forTier(x,tier),rows=x.legend&&Object.hasOwn(legendary,x.legend)?scenarioRoute(selected):route(selected,true);
     return {act:x.theme,actNumber:themes[x.theme].zones[0]+1,enemy:rows.at(-1).enemy,
-      firstEnemy:rows[0].enemy,mechanic:mechanic(x),tier,level:recommended(selected),rarity:selected.rarity};
+      firstEnemy:rows[0].enemy,mechanic:mechanic(x),tier,level:!x.legend&&tier===0?forestGuardian.lv:recommended(selected),rarity:selected.rarity};
   }
   function stake(s,x,tier=x?.tier,entryLevel=s.lv){
     if(!x||!validInt(tier,0,7))return null;
@@ -7889,7 +7893,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -7930,10 +7934,13 @@ const Rifts = (() => {
     const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure',sanctuaryKeeper:'ward'})[form];
     const id=authored?null:form?scenarioMechanic??null:mechanic(x),phase=authored||form&&!scenarioMechanic?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
     const surge=modern&&run.phase==='surge';
+    const revised=run.guardianBalance===guardianBalanceVersion;
+    const firstGuardian=revised&&boss&&x.tier===0;
+    const earlySurge=surge&&revised;
     const rules=enemyRules[row.enemy];
     const profile=boss?bossAnchors:normalAnchors;
-    const health=modern&&x.tier===0?(boss?64:37):interpolate(lv,profile,e=>e.riftHp??e.hp)*(boss?.68:elite?1.55:1.02);
-    const attack=modern&&x.tier===0?(boss?5:3):interpolate(lv,profile,e=>e.atk)*(boss?.72:elite?1.12:.9);
+    const health=firstGuardian?forestGuardian.hp:modern&&x.tier===0?(boss?64:37):interpolate(lv,profile,e=>e.riftHp??e.hp)*(boss?.68:elite?1.55:1.02);
+    const attack=firstGuardian?forestGuardian.atk:modern&&x.tier===0?(boss?5:3):interpolate(lv,profile,e=>e.atk)*(boss?.72:elite?1.12:.9);
     const difficulty=1+(x.tier===7?.22:0)+x.rarity*.04;
     const endgame=x.tier>=6?Math.max(0,x.rarity-2):0;
     const healthScale=difficulty+endgame*(boss?.14:elite?.07:.04);
@@ -7948,12 +7955,12 @@ const Rifts = (() => {
       relayFirst:[.61,.80,.94],relaySecond:[.68,.82,.92],relayThird:[.75,.85,.90],
       sanctuaryWatch:[1.06,.92,.95],sanctuaryKeeper:[.78,.82,1],
       glassKeeper:[.65,.90,1],floodWave:[.58,.81,.94],floodKeeper:[1.04,.87,.96]})[form]??[1,1,1];
-    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),
-      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1)*life)),
+    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),...(earlySurge?{earlySurge}:{}),
+      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?(earlySurge?.40:.22):1)*life)),
       atk:attack*attackScale*(1+extra/100)*(surge?1.12:1)*force,
-      interval:Math.max(.85,(modern&&x.tier===0?(boss?2.45:2.6):rules[0])*cadence/(1+(aff.haste||0)/100)),
-      armor:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][1]))*(1+(aff.armor||0)/100),
-      resist:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][2]))*(1+(aff.resist||0)/100),
+      interval:Math.max(.85,(firstGuardian?firstGuardianRules[0]:modern&&x.tier===0?(boss?2.45:2.6):rules[0])*cadence/(1+(aff.haste||0)/100)),
+      armor:(firstGuardian?firstGuardianRules[1]:modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][1]))*(1+(aff.armor||0)/100),
+      resist:(firstGuardian?firstGuardianRules[2]:modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][2]))*(1+(aff.resist||0)/100),
       magic:['curse','venom'].includes(phase)&&(/witch|mage|wraith|seer|shade/i.test(target.id)||boss)};
   }
   const rulesCache=new WeakMap();
@@ -8044,7 +8051,7 @@ const Rifts = (() => {
       if(choice==='heavy'||choice==='borrow')f.bossNext=1.5;
       if(choice==='borrow')s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.40));
     }
-    if(q.surge)f.bossNext=q.mechanic==='frenzy'?3:4;
+    if(q.surge)f.bossNext=q.earlySurge?.75:q.mechanic==='frenzy'?3:4;
     if(q.form==='glassKeeper')f.enemyNext=1;
     if(q.form==='floodKeeper')note(s,'Прилив: атаки хранителя учащаются');
     if(q.form==='echo')f.bossNext=4;
@@ -8105,11 +8112,13 @@ const Rifts = (() => {
       if(q.mechanic==='ward'&&f.riftPulse===8&&(f.riftShield<=0||f.hp<=f.maxHp*.85||f.elapsed>=4)){
         f.riftPulse=battleLimit;
         if(f.riftShield>0&&f.hp>f.maxHp*.85){
-          f.bossNext=0;
-          note(s,'Печать уцелела: Хранитель готовит удар');
+          if(!q.earlySurge){
+            f.bossNext=0;
+            note(s,'Печать уцелела: Хранитель готовит удар');
+          }else note(s,'Печать рассеялась');
         }else note(s,'Печать разбита');
         f.riftShield=0;
-        if(!f.telegraph)f.bossNext=7;
+        if(!q.earlySurge&&!f.telegraph)f.bossNext=7;
       }
       return false;
     }
@@ -8434,6 +8443,7 @@ const Rifts = (() => {
       !validInt(run.room,0,rooms(run).length-1))return false;
     s.run=run;
     const row=current(s);
+    if(run.guardianBalance!==undefined&&(run.guardianBalance!==guardianBalanceVersion||run.ruleset!==version||run.stone.legend))return false;
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
     if(run.scenario!==undefined){
       if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||
@@ -34900,12 +34910,7 @@ const infoNum=n=>LosI18n.formatNumber(Number(n),{maximumFractionDigits:2});
 const infoSigned=n=>(n>0?'+':'')+infoNum(n);
 const percentPair=(a,b)=>infoNum(a)+'% → '+infoNum(b)+'%';
 const percentExample=(n,base=10)=>LosI18n.t('stone.effect.percentExample',{example:percentPair(base,base+n)});
-function lootStatValue(key,n){
- const bases={crit:10,accuracy:85,evasion:0};
- if(Object.hasOwn(bases,key))return percentExample(n,bases[key]);
- if(key==='critMult')return LosI18n.t('stone.effect.percentExample',{example:percentPair(165,165+n)});
- return infoSigned(n)+'%';
-}
+const percentBonus=n=>infoSigned(n)+'%';
 function infoValues(x,mode=3){const t=G.stats(x,mode);return {atk:t.atk,def:t.def,hp:G.maxHp(x,mode),mp:G.maxMp(x),resist:t.resist};}
 function infoUnity(x,id,role){if(!x.pets[id])return {stat:null,value:0};const stat=G.petMeta[G.petSpecies(x,id)].unity;const z={...x,activePet:role==='active'?id:null,petBelt:role==='belt'?[id]:[]};return {stat,value:G.petBonus(z,stat)};}
 function infoBeltTotals(x){const z={...x,activePet:null};return Object.fromEntries(['atk','def','hp'].map(k=>[k,G.petBonus(z,k)]));}
@@ -34924,7 +34929,7 @@ function infoDelta(v){return Object.entries(v).filter(([,n])=>n!==0).map(([k,n])
 /* R12.3: equipment collection overview and actual change in combat values. */
 const equipmentEffectNames={atk:'Базовая атака',def:'Защита и сопротивление',hp:'Базовый HP',petPct:'Атакующая сила питомца',magic:'Магический урон до защиты',riftHeavy:'Снижение урона тяжёлых атак хранителей разломов'};
 const effectLabel=(stat,n)=>equipmentEffectNames[stat]+' '+infoSigned(n)+(stat==='petPct'||stat==='riftHeavy'?'%':'');
-function setTierRows(family,count){return family.tiers.map(t=>'<div class="info-row set-tier '+(count>=t.count?'set-active':'set-inactive')+'"><span>'+(count>=t.count?'✓ ':'○ ')+t.count+(LosI18n.language==='ru'?' шт. · ':' pieces · ')+esc(G.Loot32.stats[t.stat]?displayName('lootStat',t.stat):uiLabel(equipmentEffectNames[t.stat]))+'</span><b>'+(G.Loot32.stats[t.stat]?esc(lootStatValue(t.stat,t.value)):infoSigned(t.value))+'</b></div>').join('');}
+function setTierRows(family,count){return family.tiers.map(t=>'<div class="info-row set-tier '+(count>=t.count?'set-active':'set-inactive')+'"><span>'+(count>=t.count?'✓ ':'○ ')+t.count+(LosI18n.language==='ru'?' шт. · ':' pieces · ')+esc(G.Loot32.stats[t.stat]?displayName('lootStat',t.stat):uiLabel(equipmentEffectNames[t.stat]))+'</span><b>'+(G.Loot32.stats[t.stat]?esc(percentBonus(t.value)):infoSigned(t.value))+'</b></div>').join('');}
 function equipmentEffectView(){const counts=G.setCounts(s),named=G.equipped(s).filter(k=>G.namedCatalog[G.gearModel(k)]&&!s.items[k]?.broken);return '<small>'+uiLabel("Засчитываются разные надетые исправные слоты одного семейства. Бонусы 2/4/6 складываются. Атака и HP до общих множителей; защита учитывается и в сопротивлении.")+'</small>'+Object.entries(counts).map(([id,count])=>'<div class="info-block"><h3>'+esc(displayName('set',id))+' · '+count+''+LosI18n.t('ui.fragment.38')+'</h3>'+setTierRows(G.setCatalog[id],count)+'</div>').join('')+(Object.keys(counts).length?'':'<p class="muted">'+uiLabel("Нет надетых частей комплекта.")+'</p>')+named.map(k=>{const a=G.namedCatalog[G.gearModel(k)];return '<div class="info-block"><h3>'+esc(displayName('named',G.gearModel(k)))+'</h3><small>'+esc(displayGearName(k))+'</small>'+Object.entries(a.effects).map(([st,n])=>infoRow(equipmentEffectNames[st],'+'+infoNum(n)+(st==='petPct'?'%':''))).join('')+'</div>';}).join('')+btn('Все 12 комплектов','infoOpen:setCatalog',false,'full');}
 function equipmentCatalogView(){const counts=G.setCounts(s);return Object.values(G.setCatalog).map(f=>'<div class="info-block"><h3>'+esc(displayName('set',f.id))+' · ур. '+f.lv+' · '+(counts[f.id]||0)+'/6</h3>'+setTierRows(f,counts[f.id]||0)+'</div>').join('');}
 function equipmentItemInfo(k){const id=G.setFamily(k),unique=G.namedCatalog[G.gearModel(k)],counts=G.setCounts(s);let body='';if(id){const f=G.setCatalog[id];body+='<div class="info-block set-item"><h3>'+esc(displayName('set',f.id))+' · '+(counts[id]||0)+''+LosI18n.t('ui.fragment.38')+'</h3>'+setTierRows(f,counts[id]||0)+'</div>';}if(unique){body+='<div class="info-block set-item"><h3>'+esc(displayName('named',G.gearModel(k)))+'</h3>'+Object.entries(unique.effects).map(([st,n])=>infoRow(equipmentEffectNames[st],'+'+infoNum(n)+(st==='petPct'?'%':''))).join('')+'<small>'+uiLabel("Только пока вещь надета и исправна.")+'</small></div>';}const preview=G.equipPreview(s,k);if(preview&&!G.equipped(s).includes(k)){const a=infoValues(s),b=infoValues(preview),d=Object.fromEntries(Object.keys(a).map(st=>[st,b[st]-a[st]]));const es=['atk','def','hp','petPct','magic'].map(st=>[st,G.bonusEquip(preview,st)-G.bonusEquip(s,st)]).filter(([,n])=>n);if(es.length||id||unique){const changed=Object.keys({...counts,...G.setCounts(preview)}).filter(st=>(counts[st]||0)!==(G.setCounts(preview)[st]||0));body+='<div class="info-block set-item"><h3>'+uiLabel("Комплекты и особые эффекты")+'</h3>'+changed.map(st=>'<small>'+esc(displayName('set',st))+' '+(counts[st]||0)+' → '+(G.setCounts(preview)[st]||0)+''+LosI18n.t('ui.fragment.38')+'</small>').join('')+es.map(([st,n])=>'<small>'+esc('Изменение эффектов: '+effectLabel(st,n))+'</small>').join('')+'</div>';}}return body;}
@@ -35450,7 +35455,7 @@ function echoWingAction(model){
 function echoWingStats(model){
   const stats=G.Echo.wingBonuses(s,model.id);
   if(!Object.keys(stats).length)return `<small>${LosI18n.t('ui.fragment.24')}${model.level}${LosI18n.t('ui.fragment.25')}</small>`;
-  return `<small>${esc(model.role[LosI18n.language==='ru'?0:1])}</small>${echoWingAction(model)}<div class="echo-pairs">${Object.entries(stats).map(([k,n])=>infoRow(k==='hp'?LosI18n.t('battle.ui.health'):k==='crit'?displayName('lootStat','crit'):k==='leech'?uiLabel('Вампиризм'):uiLabel(echoStats[k]),['evasion','accuracy','crit'].includes(k)?percentExample(n,k==='accuracy'?85:k==='evasion'?0:10):`+${infoNum(n)}${echoUnit(k)}`)).join('')}</div>`;
+  return `<small>${esc(model.role[LosI18n.language==='ru'?0:1])}</small>${echoWingAction(model)}<div class="echo-pairs">${Object.entries(stats).map(([k,n])=>infoRow(k==='hp'?LosI18n.t('battle.ui.health'):k==='crit'?displayName('lootStat','crit'):k==='leech'?uiLabel('Вампиризм'):uiLabel(echoStats[k]),echoUnit(k)?percentBonus(n):infoSigned(n))).join('')}</div>`;
 }
 const echoConditionKeys=Object.freeze({"в первые 12 с боя":"echo.ui.condition.0","против босса или редкого противника":"echo.ui.condition.1","с призванным питомцем":"echo.ui.condition.2","при мане героя от 50%":"echo.ui.condition.3","при здоровье героя от 70%":"echo.ui.condition.4","при здоровье героя до 25%":"echo.ui.condition.5","при здоровье героя до 15%":"echo.ui.condition.6","при здоровье героя до 60%":"echo.ui.condition.7"});
 const echoRarity=tier=>displayName('rarity',tier);
@@ -35790,7 +35795,7 @@ function itemPropertyRows(k){
  const a=s.items[k],g=G.gearFor(k),core=lootProfile(g),lines=lootLines(a,g,a.lines||[]);
  const aw=(a.awaken?.lines||[]).map((l,i)=>'<small>'+esc(awText(l))+(i>=G.awCapacity(a.plus)?LosI18n.t('forge.ui.inactive'):'')+'</small>').join('');return (core||lines?'<section class="item-stat-section"><h3>'+uiLabel("Свойства")+'</h3>'+core+lines+'</section>':'')+(!a.lines&&(Object.keys(a.mastery||{}).length||a.affix!=='plain')?itemPropertyRowsBase(k):'')+(aw?'<details class="mastery-details"><summary>'+LosI18n.t('ui.fragment.70')+''+a.awaken.lines.length+'</summary>'+aw+'</details>':'');
 }
-function itemPropertyRowsBase(k){const a=s.items[k],g=G.gearFor(k),rows=[],labels={atk:'Атака',def:'Защита',hp:LosI18n.t('battle.ui.health'),...masteryTraitNames};for(const st of Object.keys(labels)){const aff=['atk','def','hp'].includes(st)?(G.affixes[a.affix]?.[st]||0):0,extra=G.masteryItem(a,g,st),q=['atk','def','hp'].includes(st)?G.rarityBonus(a,g,st):0;if(aff)rows.push([labels[st],aff,'Свойство',st]);if(extra)rows.push([labels[st],extra,'Доп. свойство',st]);if(q)rows.push([labels[st],q,'Редкость',st]);}for(const stone of a.stones){const st=G.stoneTypes[stone]?.stat;if(st)rows.push([displayMaterial(stone),G.stoneValue(stone,g.rank),'Камень',st]);}return '<section class="item-stat-section"><h3>'+uiLabel("Дополнительные свойства")+'</h3>'+(rows.length?'<div class="item-property-grid">'+rows.map(([name,v,source,st])=>itemPropertyRow(uiLabel(name),LosI18n.t('inventory.ui.'+({Свойство:'property','Доп. свойство':'extra',Редкость:'rarity',Камень:'socket'})[source]),source==='Камень'&&stoneProbability(st,v)?stoneProbability(st,v):Object.hasOwn(masteryTraitNames,st)&&['accuracy','evasion'].includes(st)?percentExample(v,st==='accuracy'?85:0):infoSigned(v)+(Object.hasOwn(masteryTraitNames,st)||source==='Камень'&&stonePercent(st)?'%':''),a.broken)).join('')+'</div>':'<small>'+uiLabel("Нет дополнительных свойств")+'</small>')+(a.broken&&rows.length?'<small>'+uiLabel("Предмет повреждён: бонусы отключены.")+'</small>':'')+'</section>';}
+function itemPropertyRowsBase(k){const a=s.items[k],g=G.gearFor(k),rows=[],labels={atk:'Атака',def:'Защита',hp:LosI18n.t('battle.ui.health'),...masteryTraitNames};for(const st of Object.keys(labels)){const aff=['atk','def','hp'].includes(st)?(G.affixes[a.affix]?.[st]||0):0,extra=G.masteryItem(a,g,st),q=['atk','def','hp'].includes(st)?G.rarityBonus(a,g,st):0;if(aff)rows.push([labels[st],aff,'Свойство',st]);if(extra)rows.push([labels[st],extra,'Доп. свойство',st]);if(q)rows.push([labels[st],q,'Редкость',st]);}for(const stone of a.stones){const st=G.stoneTypes[stone]?.stat;if(st)rows.push([displayMaterial(stone),G.stoneValue(stone,g.rank),'Камень',st]);}return '<section class="item-stat-section"><h3>'+uiLabel("Дополнительные свойства")+'</h3>'+(rows.length?'<div class="item-property-grid">'+rows.map(([name,v,source,st])=>itemPropertyRow(uiLabel(name),LosI18n.t('inventory.ui.'+({Свойство:'property','Доп. свойство':'extra',Редкость:'rarity',Камень:'socket'})[source]),Object.hasOwn(masteryTraitNames,st)||source==='Камень'&&stonePercent(st)?percentBonus(v):infoSigned(v),a.broken)).join('')+'</div>':'<small>'+uiLabel("Нет дополнительных свойств")+'</small>')+(a.broken&&rows.length?'<small>'+uiLabel("Предмет повреждён: бонусы отключены.")+'</small>':'')+'</section>';}
 function itemHeroComparison(k){return itemHeroComparisonBase(k)+fateCompare(k);}
 function itemHeroComparisonBase(k){const preview=G.equipPreview(s,k),worn=G.equipped(s).includes(k);if(worn)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Этот предмет уже надет.")+'</small></section>';if(!preview)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Сравнение полного эффекта недоступно: предмет повреждён или не подходит по уровню.")+'</small></section>';const values=x=>{const z=G.stats(x),v=infoValues(x);return {...v,leech:Math.min(6,G.growthEffects(x).lifesteal+G.aw(x).lifesteal/100+G.Loot32.stat(x,'leech')),regen:G.growthRegenRates(x).mp,heal:Math.min(10,G.growthEffects(x).healPower+G.Loot32.stat(x,'heal'))+G.Talent.effect(x,'heal'),petPct:100*(G.petPower(x)-1),accuracy:z.accuracy,evasion:z.evasion,attackSpeed:z.attackSpeed,castSpeed:z.castSpeed,crit:z.crit*100,critMult:z.critMult*100};},before=values(s),after=values(preview),names={petPct:LosI18n.t('inventory.ui.petPower'),leech:'Вампиризм',regen:LosI18n.t('inventory.ui.manaRegen'),heal:LosI18n.t('inventory.ui.skillHealing'),...infoStatNames,hp:LosI18n.t('battle.ui.health'),mp:LosI18n.t('battle.ui.mana'),...masteryTraitNames,crit:LosI18n.t('inventory.ui.criticalChance'),critMult:LosI18n.t('inventory.ui.criticalPower')},rows=Object.keys(before).filter(st=>Math.abs(after[st]-before[st])>1e-8),percent=st=>Object.hasOwn(masteryTraitNames,st)||['petPct','leech','heal','crit','critMult'].includes(st);return '<section class="item-stat-section"><h3>'+uiLabel("Если надеть · итог героя")+'</h3>'+(rows.length?'<div class="item-hero-grid">'+rows.map(st=>{const d=after[st]-before[st],u=percent(st)?'%':'';return '<div class="item-hero-row"><span>'+esc(uiLabel(names[st]))+'<small>'+esc(infoNum(before[st])+u+' → '+infoNum(after[st])+u)+'</small></span><b class="'+(d>0?'inv-up':'inv-down')+'">'+esc(percent(st)?(d>0?'▲':'▼'):(d>0?'▲ ':'▼ ')+infoSigned(d))+'</b></div>';}).join('')+'</div>':'<small>'+uiLabel("Характеристики героя не изменятся.")+'</small>')+'<small>'+uiLabel("Итог с лимитами. Условные эффекты показаны отдельно.")+'</small></section>';}
 const DEV_ART={"shadow:bolt":"SA03-35","shadow:drain":"SA03-41","shadow:curse":"SA03-16","shadow:ward":"SA03-15","shadow:stun":"SA03-40","dawn:bolt":"SA03-36","dawn:drain":"SA03-33","dawn:curse":"SA03-09","dawn:ward":"SA03-11","dawn:stun":"SA03-47","wild:bolt":"SA03-22","wild:drain":"SA03-17","wild:curse":"SA03-08","wild:ward":"SA03-25","wild:stun":"SA03-18","innate:shadow":"SA03-10","innate:dawn":"SA03-29","innate:wild":"SA03-31","race_shadow_0":"SA02-20","race_shadow_1":"SA03-34","race_shadow_2":"SA02-41","race_shadow_3":"SA03-43","race_dawn_0":"SA03-48","race_dawn_1":"SA02-09","race_dawn_2":"SA02-11","race_dawn_3":"SA02-33","race_wild_0":"SA03-14","race_wild_1":"SA02-17","race_wild_2":"SA03-07","race_wild_3":"SA02-22","path_mage_0":"SA03-38","path_mage_1":"SA03-20","path_mage_2":"SA03-19","path_warrior_0":"SA03-13","path_warrior_1":"SA03-24","path_warrior_2":"SA03-12","path_summoner_0":"SA02-14","path_summoner_1":"SA02-31","path_summoner_2":"SA03-32","spec_chaos_0":"SA03-50","spec_oracle_0":"SA02-38","spec_pyro_0":"SA03-03","spec_frostseer_0":"SA03-02","spec_bloodsage_0":"SA03-45","spec_guardian_0":"SA03-39","spec_ravager_0":"SA03-42","spec_assassin_0":"SA02-43","spec_templar_0":"SA02-48","spec_ranger_0":"SA03-37","spec_beast_0":"SA03-21","spec_spirit_0":"SA02-29","spec_dragonmaster_0":"SA03-30","spec_wardenpet_0":"SA02-24","spec_soulbinder_0":"SA02-35"};const DEV_ART_ENABLED=true;
@@ -35845,18 +35850,18 @@ function lootState(id){
 function lootProfile(g){
  if(!g.profile)return '';
  const L=G.Loot32;
- return '<small>'+esc(displayName('lootStat',g.profile))+' '+esc(lootStatValue(g.profile,L.signature(g)))+' · '+LosI18n.t('gear.ui.signature')+'</small>';
+ return '<small>'+esc(displayName('lootStat',g.profile))+' '+esc(percentBonus(L.signature(g)))+' · '+LosI18n.t('gear.ui.signature')+'</small>';
 }
 const lootFocusLabel=()=>LosI18n.language==='ru'?'Главное свойство':'Primary affix';
 function lootText(a,g,l,i){
- return (i===0?lootFocusLabel()+': ':'')+displayName('lootStat',l.key)+' '+lootStatValue(l.key,G.Loot32.value(a,g,l,i));
+ return (i===0?lootFocusLabel()+': ':'')+displayName('lootStat',l.key)+' '+percentBonus(G.Loot32.value(a,g,l,i));
 }
 function lootLines(a,g,lines){
  if(!lines.length)return '';
  const L=G.Loot32;
  return '<div class="item-property-grid">'+lines.map((l,i)=>{
   const d=L.stats[l.key],n=L.value(a,g,l,i),min=L.value(a,g,{...l,roll:d.minRoll},i),max=L.value(a,g,{...l,roll:d.maxRoll},i),range=(LosI18n.language==='ru'?'Диапазон':'Range')+' '+infoNum(min)+'–'+infoNum(max)+'%';
-  return itemPropertyRow(displayName('lootStat',l.key),(i===0?lootFocusLabel()+' · ':'')+range,lootStatValue(l.key,n),a.broken);
+  return itemPropertyRow(displayName('lootStat',l.key),(i===0?lootFocusLabel()+' · ':'')+range,percentBonus(n),a.broken);
  }).join('')+'</div>';
 }
 function lootForge(id){
@@ -37263,7 +37268,7 @@ function basicShop(){if(s.run)return `<div class="panel"><h2>${uiLabel("Мага
   return open+`<h3 class="economy-section-title">${uiLabel("Карты существ")}</h3><div class="economy-goods" id="pet-merchant-goods">${cards.items.map(k=>item(LosI18n.t('trade.ui.card',{name:displayName('pet',k)}),LosI18n.t('trade.ui.oneTame'),'buy:card:'+k,G.petShopQuote(s,k).price+' 🪙',!!s.fight||s.gold<G.petShopQuote(s,k).price)).join('')}</div>${catalogPager(cards)}<small>${uiLabel("Новые карты открываются по мере развития. Все виды и условия получения — в Книге призывателя.")}</small>`+btn('Книга призывателя','infoOpen:petbook',false,'full')+'</div>';
  }
  const equipment=catalogModel('equipment',Object.entries(G.gear).filter(([k,g])=>k!=='twig'&&!g.dropOnly&&g.lv<=s.lv+10&&(!era().gearType||era().gearType==='all'||g.slot===era().gearType)));
- return open+`<div class="row era-stock"><h3>${uiLabel("Экипировка")}</h3>${eraSelect('gearType','Тип экипировки',{all:'Все типы',...G.slots})}</div><div class="economy-goods">${!equipment.total?'<small>'+LosI18n.t('ui.fragment.159')+''+(s.lv+10)+'</small>':''}${equipment.items.map(([k,g])=>item(displayGearName(k),'R'+gearDisplayRank(g)+' · ур. '+g.lv+' · '+displayName('slot',g.slot)+(g.profile?' · '+displayName('lootStat',g.profile)+' '+lootStatValue(g.profile,G.Loot32.signature(g)):''),'buy:'+k,g.price+' 🪙',!!s.fight||s.owned.length>=G.ITEM_LIMIT||s.gold<g.price||s.lv<g.lv)).join('')}</div>${catalogPager(equipment)}</div>`;
+ return open+`<div class="row era-stock"><h3>${uiLabel("Экипировка")}</h3>${eraSelect('gearType','Тип экипировки',{all:'Все типы',...G.slots})}</div><div class="economy-goods">${!equipment.total?'<small>'+LosI18n.t('ui.fragment.159')+''+(s.lv+10)+'</small>':''}${equipment.items.map(([k,g])=>item(displayGearName(k),'R'+gearDisplayRank(g)+' · ур. '+g.lv+' · '+displayName('slot',g.slot)+(g.profile?' · '+displayName('lootStat',g.profile)+' '+percentBonus(G.Loot32.signature(g)):''),'buy:'+k,g.price+' 🪙',!!s.fight||s.owned.length>=G.ITEM_LIMIT||s.gold<g.price||s.lv<g.lv)).join('')}</div>${catalogPager(equipment)}</div>`;
 }
 const tradeTraderKeys=Object.freeze({"Арвен":"trade.ui.trader.0","Мира":"trade.ui.trader.1","Торн":"trade.ui.trader.2","Элинар":"trade.ui.trader.3","Кассий":"trade.ui.trader.4","Руна":"trade.ui.trader.5"});
 const tradeTraderName=name=>Object.hasOwn(tradeTraderKeys,name)?LosI18n.t(tradeTraderKeys[name]):name;

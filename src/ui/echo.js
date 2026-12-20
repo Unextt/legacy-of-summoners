@@ -25,7 +25,7 @@ function echoWingAction(model){
 function echoWingStats(model){
   const stats=G.Echo.wingBonuses(s,model.id);
   if(!Object.keys(stats).length)return `<small>${LosI18n.t('ui.fragment.24')}${model.level}${LosI18n.t('ui.fragment.25')}</small>`;
-  return `<small>${esc(model.role[LosI18n.language==='ru'?0:1])}</small>${echoWingAction(model)}<div class="echo-pairs">${Object.entries(stats).map(([k,n])=>infoRow(k==='hp'?LosI18n.t('battle.ui.health'):k==='crit'?displayName('lootStat','crit'):k==='leech'?uiLabel('Вампиризм'):uiLabel(echoStats[k]),['evasion','accuracy','crit'].includes(k)?percentExample(n,k==='accuracy'?85:k==='evasion'?0:10):`+${infoNum(n)}${echoUnit(k)}`)).join('')}</div>`;
+  return `<small>${esc(model.role[LosI18n.language==='ru'?0:1])}</small>${echoWingAction(model)}<div class="echo-pairs">${Object.entries(stats).map(([k,n])=>infoRow(k==='hp'?LosI18n.t('battle.ui.health'):k==='crit'?displayName('lootStat','crit'):k==='leech'?uiLabel('Вампиризм'):uiLabel(echoStats[k]),echoUnit(k)?percentBonus(n):infoSigned(n))).join('')}</div>`;
 }
 const echoConditionKeys=Object.freeze({"в первые 12 с боя":"echo.ui.condition.0","против босса или редкого противника":"echo.ui.condition.1","с призванным питомцем":"echo.ui.condition.2","при мане героя от 50%":"echo.ui.condition.3","при здоровье героя от 70%":"echo.ui.condition.4","при здоровье героя до 25%":"echo.ui.condition.5","при здоровье героя до 15%":"echo.ui.condition.6","при здоровье героя до 60%":"echo.ui.condition.7"});
 const echoRarity=tier=>displayName('rarity',tier);

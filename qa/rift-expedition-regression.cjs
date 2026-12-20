@@ -87,7 +87,7 @@ for(const lv of band)for(const t of tierIds){
  const selling=clone(G,s);
  assert(!R.sell(selling,x.id)&&!R.forge(selling,x.id,'rarity'),'starter must not be a trade or craft resource');
  assert(R.enter(s,x.id,0));
- const opener=nativeRoute(G,s);assert(opener.won,'unseeded starter must be beatable with the standard initial profile');
+ const opener=nativeRoute(G,s);assert(!opener.won&&opener.status==='Поражение','the bare L1 profile must no longer farm I');
  report('starter real route',opener);
  assert(!R.claimStarter(s),'repeat after exit');
 }
@@ -171,11 +171,11 @@ for(const [lv,t] of [[15,1],[50,3],[150,6],[150,7]]){
 }
 
 {
- const s=G.fresh('First true wager','shadow'),x=R.claimStarter(s);
+ const s=prep(G,5),x=R.claimStarter(s);
  assert(R.enter(s,x.id,0));
  const out=nativeRoute(G,s,{wager:true});
  assert.equal(s.rifts.wins,1);assert.equal(s.rewardMeta.wins,1);
- assert.equal(out.last?.wager,'won');report('starter real wager',{seconds:out.t,cubes:out.last.loot.cubes});
+ assert.equal(out.last?.wager,'won');report('prepared real wager',{seconds:out.t,cubes:out.last.loot.cubes});
 }
 {
  let s=prep(G,150);
