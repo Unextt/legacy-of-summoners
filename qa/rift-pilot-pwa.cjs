@@ -28,7 +28,7 @@ const saved=p=>p.evaluate(()=>[s.name,s.lv,s.gold,s.jp,s.cubes,s.weapon,s.hp,s.m
  l.transform=(file,data)=>l.old&&file==='i18n.js'?oldI18n:data;
  try{
   const c=await b.newContext({...devices['iPhone 15'],viewport:{width:393,height:852},locale:'ru-RU'});
-  await c.addInitScript(()=>{const t=window.setInterval.bind(window);window.setInterval=(cb,ms,...a)=>ms===250?0:t(cb,ms,...a)});
+  await c.addInitScript(home=>{if(home)Object.defineProperty(navigator,'standalone',{value:true});const t=window.setInterval.bind(window);window.setInterval=(cb,ms,...a)=>ms===250?0:t(cb,ms,...a)},process.env.RIFT_PWA_IOS_HOME==='1');
   let p=await c.newPage();
   await p.goto(l.url);await ready(p);
   console.log('cached baseline');
@@ -63,6 +63,10 @@ const saved=p=>p.evaluate(()=>[s.name,s.lv,s.gold,s.jp,s.cubes,s.weapon,s.hp,s.m
   await p.close();p=await c.newPage();await p.goto(l.url+GAME);
   await p.waitForFunction(()=>typeof s!=='undefined'&&!!s);
   assert.deepEqual(await saved(p),snapshot);
+  if(process.env.RIFT_PWA_IOS_HOME==='1')assert(await p.evaluate(()=>{
+   const rect=nav.getBoundingClientRect();
+   return getComputedStyle(nav).position==='relative'&&Math.abs(rect.bottom-innerHeight)<=1&&nav.children.length===6;
+  }));
   console.log(JSON.stringify({engine:eng,originCut:true,old:old.version,version:next.version,count:next.count,oldProfileRetained:true}));
   await c.close();
  }finally{await b.close();l.close();}

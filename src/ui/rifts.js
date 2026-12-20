@@ -363,7 +363,7 @@ function riftAction(k,v,rest){
       showSafeConfirm({kind:'sellRift',trigger:k+':'+id,profile:s,stone:x,gold:rift.salePrice(x)});
     return true;
   }
-  if(k==='riftOpen'){if(riftOpenWorld(id))window.scrollTo(0,0);}
+  if(k==='riftOpen'){if(riftOpenWorld(id))gameScroller.scrollTo(0,0);}
   else if(k==='riftDismiss'){if(atHall)riftHiddenResult=state.last;}
   else if(k==='riftTier'){if(atHall&&validTier(id)){riftTier=id;checkEntry=true;}}
   else if(k==='riftPick'){if(rift.stone(s,id)&&(!atHall||!rift.stone(s,id).stored)){riftSelection=id;riftForge=null;}}
@@ -372,7 +372,7 @@ function riftAction(k,v,rest){
   else if(k==='riftSort'){riftSort=v;riftSelection=null;riftPage=0;riftForge=null;}
   else if(k==='riftQuote'){if(riftForgeModes.includes(rest[1])&&rift.quote(s,id,rest[1])){riftSelection=id;riftForge=rest[1];}}
   else if(Object.hasOwn(action,k)&&riftAtomic(action[k])){
-    if(k==='riftEnter'||k==='riftLegendChoose'||k==='riftDecision'||k==='riftQueueControl'&&v==='resume')window.scrollTo(0,0);
+    if(k==='riftEnter'||k==='riftLegendChoose'||k==='riftDecision'||k==='riftQueueControl'&&v==='resume')gameScroller.scrollTo(0,0);
     if(k==='riftForge')riftForge=null;
     if(k==='riftLegendClaim'&&claimed){
       riftSelection=claimed.id;riftForge=null;riftFilter='all';

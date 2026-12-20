@@ -86,7 +86,7 @@ function finishSafeConfirm(action){
  }else if(q.kind==='leaveRift'){
   if(action==='accept'&&safeConfirmValid(q)){
    done=rootsPersist(()=>G.retreat(s),journal.read);
-   if(done)window.scrollTo(0,0);else message=safeConfirmText('transaction.failed');
+   if(done)gameScroller.scrollTo(0,0);else message=safeConfirmText('transaction.failed');
   }
  }else if(q.kind==='petEvolve'){
   if(action==='accept'&&safeConfirmValid(q)){

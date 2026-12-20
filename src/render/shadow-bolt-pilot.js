@@ -66,6 +66,6 @@ function shadowPilotEvent(e){
 }
 // Do not draw at stale anchors when the browser moves or resizes the scene.
 if(shadowPilotEnabled){
- window.addEventListener('scroll',shadowPilotClear,{passive:true});
+ gameScroller.addEventListener('scroll',shadowPilotClear,{passive:true});
  window.addEventListener('resize',shadowPilotClear);
 }

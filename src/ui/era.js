@@ -28,14 +28,14 @@ function eraAction(key,value){
   document.querySelector('.inv-bag')?.scrollIntoView({block:'start'});return;
  }
  if(key==='bag'){
-  inventoryPage='cards';act('tab:inventory');window.scrollTo(0,0);return;
+  inventoryPage='cards';act('tab:inventory');gameScroller.scrollTo(0,0);return;
  }
  if(key==='farm'){
-  era().more='farm';act('tab:settings');window.scrollTo(0,0);return;
+  era().more='farm';act('tab:settings');gameScroller.scrollTo(0,0);return;
  }
  if(key==='field'){
   if(!s.run&&!s.fight)worldPage='field';
-  act('tab:hunt');window.scrollTo(0,0);return;
+  act('tab:hunt');gameScroller.scrollTo(0,0);return;
  }
  if(key==='skillCardFilter'&&['all','own','foreign'].includes(value)){era().skillCardFilter=value;render();return;}
  if(key==='roster'){
@@ -44,7 +44,7 @@ function eraAction(key,value){
  }else if(['more','market','goods','growth'].includes(key)){
   era()[key]=value;
  }else return;
- render();window.scrollTo(0,0);
+ render();gameScroller.scrollTo(0,0);
 }
 function eraHero(){
  const huntTab=tab==='hunt',skillsTab=tab==='skills',petsTab=tab==='pets';

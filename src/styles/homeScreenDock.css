@@ -1,0 +1,13 @@
+/* iOS Home Screen only: the dock occupies a row and never participates in scrolling. */
+html.home-screen-dock{height:100%;overflow:hidden;overscroll-behavior:none}
+html.home-screen-dock body{
+ height:100%;height:100dvh;min-height:0;overflow:hidden;
+ display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)
+}
+html.home-screen-dock body>#app{
+ grid-area:1/1;width:100%;min-height:0;margin:0 auto;
+ overflow:auto;overscroll-behavior:contain;
+}
+html.home-screen-dock body:not(.art-entry)>#app{padding-bottom:8px}
+html.home-screen-dock body:is(.info-dialog-open,.inv-dialog-open)>#app{overflow:hidden}
+html.home-screen-dock #nav{grid-area:2/1;position:relative;inset:auto}

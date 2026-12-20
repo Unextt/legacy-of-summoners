@@ -1,7 +1,7 @@
 /* R10f.4: shell only; never reads or writes gameplay state. */
 (() => {
   'use strict';
-  const BUILD = 'V0.36.16';
+  const BUILD = 'V0.36.17';
   const status = document.getElementById('pwa-status');
   const retry = document.getElementById('pwa-retry');
   let lastStatus=['pwa.checking',false,{}];

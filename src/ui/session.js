@@ -28,6 +28,11 @@ function petIndividualCd(id,mode){const v=petIndividual[id];return mode==='auto'
 function petIndividualCdText(id){const v=petIndividual[id];return v.autoCd===v.manualCd?petText('cd',{n:v.autoCd}):petText('autoCd',{n:v.autoCd})+' / '+petText('manualCd',{n:v.manualCd});}
 function petIndividualText(id){const v=petIndividual[id];const a=LosI18n.t('petSkill.'+id+'.auto'),m=LosI18n.t('petSkill.'+id+'.manual');return G.petMeta[id]?.source?m:v.auto===v.manual?a:uiLabel('Авто: ')+a+' '+uiLabel('Ручной: ')+m;}
 let s=null,tab='hunt',message='',storeOk=true,picking=false,forgeKey=null,inventoryPage='gear',gearPage=0,petSelected=null,worldPage="field",shopPage="shop",regionOpen=false,petCatalogOpen=false,gearFilter="all",lastPaint=0,messageTimer=0;const app=document.querySelector('#app'),nav=document.querySelector('#nav');const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// iOS Home Screen windows can misplace fixed/sticky layers during root scrolling.
+const homeScreenDock=navigator.standalone===true;
+if(homeScreenDock)document.documentElement.classList.add('home-screen-dock');
+const gameScroller=homeScreenDock?app:window;
+const gameScrollY=()=>homeScreenDock?app.scrollTop:window.scrollY;
 let offlineReport=null,offlineLootExpanded=false,hiddenCheckpoint=false;
 function hasOfflineActivity(r){return !!r&&(r.simulated>0||['kills','gold','jp','xp','levels','crystals','souls','potions','gear','cards','market','sold','farmLevels','farmXpDelta','auraChests'].some(k=>Number.isFinite(r[k])&&r[k]>0)||Object.values(r.echo||{}).some(n=>Number.isFinite(n)&&n>0)||!!r.questsReady?.length);}
 function restoreOffline(resume=false,recovered){try{const raw=localStorage.getItem(KEY);

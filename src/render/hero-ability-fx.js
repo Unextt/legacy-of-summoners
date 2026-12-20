@@ -148,6 +148,6 @@ function heroAbilityPaint(events){
  }
 }
 if(shadowPilotEnabled){
- window.addEventListener('scroll',heroAbilityClear,{passive:true});
+ gameScroller.addEventListener('scroll',heroAbilityClear,{passive:true});
  window.addEventListener('resize',heroAbilityClear);
 }

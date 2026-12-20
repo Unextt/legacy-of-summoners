@@ -144,7 +144,7 @@ function paintBattleVfx(events){
  vfxPosition();
 }
 function toggleVfx(){vfxEnabled=!vfxEnabled;try{localStorage.setItem('summoners-vfx-enabled-v0131',vfxEnabled?'1':'0')}catch{}vfxClear();render();}
-window.addEventListener('scroll',vfxPosition,{passive:true});window.addEventListener('resize',vfxPosition);vfxMotion.addEventListener('change',vfxClear);
+gameScroller.addEventListener('scroll',vfxPosition,{passive:true});window.addEventListener('resize',vfxPosition);vfxMotion.addEventListener('change',vfxClear);
 function pendingLootView(){
  const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,p=s.pendingLoot;
  if(!p)return s.echo.reserve?'<section class="panel loot-panel" role="status"><b>'+tr('Добыча эпохи ждёт в резерве','Echo loot is held in reserve')+'</b>'+btn(tr('Открыть сумку','Open bag'),'echoMode:relic')+'</section>':'';
