@@ -1,0 +1,125 @@
+{
+  "base": "d28e1a6adbb4447c91e45466b03d03bd533fde93",
+  "tested": "54d907531f1ec9efd850b76f084bfd5f1000f25a",
+  "report": "iPhone Home Screen: bottom nav missing in Rifts while game remains interactive",
+  "hypothesis": "iOS standalone positioning affected by scrolling; exact physical trigger not reproduced",
+  "webkitIssue": "https://bugs.webkit.org/show_bug.cgi?id=301172",
+  "kernelByteIdentical": true,
+  "staticCheck": "npm run check: passed",
+  "uiCommand": "node qa/ios-home-nav.cjs <engine>",
+  "offlineCommand": "RIFT_PWA_IOS_HOME=1 RIFT_PWA_OLD_VERSION=V0.36.16 RIFT_PWA_OLD_HEAD=d28e1a6adbb4447c91e45466b03d03bd533fde93 node qa/rift-pilot-pwa.cjs <engine>",
+  "kernelChecks": [
+    "qa/forge-one-line.cjs (with .14/.15 commit refs)",
+    "qa/rift-named-loot.cjs"
+  ],
+  "ui": [
+    {
+      "engine": "chromium",
+      "w": 320,
+      "lang": "ru",
+      "standalone": true,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "chromium",
+      "w": 393,
+      "lang": "ru",
+      "standalone": true,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "chromium",
+      "w": 430,
+      "lang": "en",
+      "standalone": true,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "chromium",
+      "w": 393,
+      "lang": "ru",
+      "standalone": false,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "webkit",
+      "w": 320,
+      "lang": "ru",
+      "standalone": true,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "webkit",
+      "w": 393,
+      "lang": "ru",
+      "standalone": true,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "webkit",
+      "w": 430,
+      "lang": "en",
+      "standalone": true,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    },
+    {
+      "engine": "webkit",
+      "w": 393,
+      "lang": "ru",
+      "standalone": false,
+      "rifts": true,
+      "scrollRestore": true,
+      "resize": true,
+      "resumeEvents": true,
+      "reload": true
+    }
+  ],
+  "offline": [
+    {
+      "engine": "chromium",
+      "originCut": true,
+      "old": "V0.36.16",
+      "version": "V0.36.17",
+      "count": 1339,
+      "oldProfileRetained": true
+    },
+    {
+      "engine": "webkit",
+      "originCut": true,
+      "old": "V0.36.16",
+      "version": "V0.36.17",
+      "count": 1339,
+      "oldProfileRetained": true
+    }
+  ],
+  "physicalIphoneTested": false,
+  "publicVersionChanged": false
+}
