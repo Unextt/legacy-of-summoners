@@ -23,12 +23,13 @@ const Rifts = (() => {
   // Difficulty depends on the selected tier, never on the hero. Saved battles
   // with no ruleset marker must retain their exact old health and room layout.
   const levels = [1, 12, 30, 50, 80, 110, 135, 150];
-  const version = 2, legendNeeded = 3, legendMarkCap = 4;
+  const version = 2, scenarioVersion = 1, legendNeeded = 3, legendMarkCap = 4;
   const legendary = Object.freeze(Object.fromEntries([
     ['echo','ice',['armor','heavy'],'armor'],
     ['duet','forest',['alternating','cadence'],'alternating'],
-    ['borrowed','fire',['borrow','decline'],'decline']
-  ].map(([id,theme,options,safe])=>[id,Object.freeze({id,theme,options:Object.freeze(options),safe})])));
+    ['borrowed','fire',['borrow','decline'],'decline'],
+    ['reverse','swamp',[],null]
+  ].map(([id,theme,options,safe])=>[id,Object.freeze({id,theme,options:Object.freeze(options),safe,scenario:true})])));
   const lootBonus = [10, 20, 40, 80, 150, 250];
   const modCounts = [[0,0],[1,1],[2,3],[3,4],[5,6],[6,8]];
   const themes = Object.fromEntries([
@@ -220,15 +221,36 @@ const Rifts = (() => {
     rows.push({kind:'boss',enemy:pick(theme.bosses,rng)});
     return rows;
   }
+  // Only stamped runs use these routes. The old .7 choice encounters share
+  // the existing food/loot/seed snapshot and never adopt new rooms on import.
+  function scenarioRoute(x){
+    const from = id => themes[id], theme=from(x.theme), rng=generator(mix(x.seed^0x45e9));
+    const first=pick(theme.bosses,rng), mob=()=>pick(theme.mobs,rng);
+    const row=(kind,enemy,form)=>({kind,enemy,form});
+    if(x.legend==='echo')return [row('elite',first,'keeper'),row('boss',pick(from('necro').bosses,rng),'echo')];
+    if(x.legend==='duet')return [row('elite',first,'keeperFirst'),row('boss',pick(from('crypt').bosses,rng),'keeperSecond')];
+    if(x.legend==='borrowed'){
+      const vanguard=mob(),reinforcements=theme.mobs.filter(id=>id!==vanguard);
+      return [row('normal',vanguard,'wave'),row('normal',reinforcements.length?pick(reinforcements,rng):vanguard,'wave'),row('boss',first,'waveFinal')];
+    }
+    if(x.legend==='reverse')return [row('elite',first,'pursuit'),row('normal',mob(),'wave'),row('boss',first,'return')];
+    return null;
+  }
   const routeCache=new WeakMap();
   function rooms(run){
-    if(!routeCache.has(run))routeCache.set(run,route(run.stone,run.ruleset===version));
+    if(!routeCache.has(run))routeCache.set(run,run.scenario===scenarioVersion&&Object.hasOwn(legendary,run.stone.legend)?
+      scenarioRoute(run.stone):route(run.stone,run.ruleset===version));
     return routeCache.get(run);
   }
   const current = s=>active(s)?rooms(s.run)[s.run.room]:null;
+  function scenarioStatus(s){
+    const run=s.run;
+    if(!active(s)||run.scenario!==scenarioVersion)return null;
+    return {key:run.stone.legend,stage:run.room+1,total:rooms(run).length,form:current(s).form};
+  }
   function profile(x,tier=x?.tier){
     if(!x||!Object.hasOwn(themes,x.theme)||!validInt(tier,0,7))return null;
-    const selected=forTier(x,tier),rows=route(selected,true);
+    const selected=forTier(x,tier),rows=x.legend&&Object.hasOwn(legendary,x.legend)?scenarioRoute(selected):route(selected,true);
     return {act:x.theme,actNumber:themes[x.theme].zones[0]+1,enemy:rows.at(-1).enemy,
       firstEnemy:rows[0].enemy,mechanic:mechanic(x),tier,level:recommended(selected),rarity:selected.rarity};
   }
@@ -264,7 +286,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -295,11 +317,13 @@ const Rifts = (() => {
   }
   function fightRules(run,row){
     const x=run.stone,modern=run.ruleset===version,lv=modern?recommended(x):legacyLevels[x.tier],aff=Object.fromEntries(modifiers(x).map(m=>[m.group,m.value]));
-    const boss=row.kind==='boss',elite=['elite','trial','altar'].includes(row.kind);
+    const form=run.scenario===scenarioVersion?row.form:null;
+    const boss=row.kind==='boss'||['keeper','keeperFirst','pursuit'].includes(form),elite=!form&&['elite','trial','altar'].includes(row.kind);
     const challenge=['trial','altar'].includes(row.kind);
     const target=enemies.find(e=>e.id===row.enemy);
-    const authored=boss&&x.legend&&run.legendState?.choice!=='decline';
-    const id=authored?null:mechanic(x),phase=authored?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
+    const authored=!form&&boss&&x.legend&&run.legendState?.choice!=='decline';
+    const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure'})[form];
+    const id=authored?null:form?scenarioMechanic??null:mechanic(x),phase=authored||form&&!scenarioMechanic?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
     const surge=modern&&run.phase==='surge';
     const rules=enemyRules[row.enemy];
     const profile=boss?bossAnchors:normalAnchors;
@@ -310,10 +334,16 @@ const Rifts = (() => {
     const healthScale=difficulty+endgame*(boss?.14:elite?.07:.04);
     const attackScale=difficulty+endgame*(boss?.26:elite?.14:.07);
     const extra=elite?(aff.elite||0)+(challenge?(aff.event||0):0):0;
-    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),
-      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1))),
-      atk:attack*attackScale*(1+extra/100)*(surge?1.12:1),
-      interval:Math.max(.85,(modern&&x.tier===0?(boss?2.45:2.6):rules[0])/(1+(aff.haste||0)/100)),
+    // At most the approximate health budget of an ordinary named route.
+    // Different phase families change telegraphs and non-heavy attacks.
+    const [life,force,cadence]=({keeper:[.58,.78,1],echo:[.67,.82,.72],
+      keeperFirst:[.74,.81,1],keeperSecond:[.76,.86,.92],
+      wave:[.66,.77,.71],waveFinal:[.80,.84,.73],
+      pursuit:[.87,.77,1],return:[.66,.9,.88]})[form]??[1,1,1];
+    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),
+      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1)*life)),
+      atk:attack*attackScale*(1+extra/100)*(surge?1.12:1)*force,
+      interval:Math.max(.85,(modern&&x.tier===0?(boss?2.45:2.6):rules[0])*cadence/(1+(aff.haste||0)/100)),
       armor:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][1]))*(1+(aff.armor||0)/100),
       resist:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][2]))*(1+(aff.resist||0)/100),
       magic:['curse','venom'].includes(phase)&&(/witch|mage|wraith|seer|shade/i.test(target.id)||boss)};
@@ -327,7 +357,7 @@ const Rifts = (() => {
   }
   function legendChoice(s){
     const run=s.run;
-    if(!active(s)||!run.stone.legend||s.fight||run.phase||run.legendState||current(s)?.kind!=='boss')return null;
+    if(!active(s)||!run.stone.legend||run.scenario!==undefined||s.fight||run.phase||run.legendState||current(s)?.kind!=='boss')return null;
     const key=run.stone.legend;
     return {key,options:legendary[key].options};
   }
@@ -367,7 +397,10 @@ const Rifts = (() => {
     }
     return !l.ready&&['alternating','cadence'].includes(l.choice)?Math.max(1,Math.floor(n*.55)):n;
   }
-  function legendAutoAction(s){const l=legendFight(s);if(l)l.manual=false;}
+  function legendAutoAction(s){
+    if(active(s)&&s.run.scenario===scenarioVersion)s.run.scenarioManual=false;
+    const l=legendFight(s);if(l)l.manual=false;
+  }
   function legendHeavyFactor(s){
     const l=legendFight(s);
     return l&&!l.ready?l.choice==='heavy'?1.10:l.choice==='borrow'?1.25:1:1;
@@ -393,6 +426,8 @@ const Rifts = (() => {
       if(choice==='borrow')s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.40));
     }
     if(q.surge)f.bossNext=q.mechanic==='frenzy'?3:4;
+    if(q.form==='echo')f.bossNext=4;
+    if(q.form==='return')f.bossNext=4;
     return true;
   }
   function choose(s,accept){
@@ -436,6 +471,10 @@ const Rifts = (() => {
   }
   function pressure(s,dt,rng){
     const q=rules(s),f=s.fight;
+    if(q.form==='pursuit'&&f.hp<=f.maxHp*.55){pursuitEscapes(s);return true;}
+    // Borrowed Time has no encounter timer. The general offline budget keeps
+    // catch-up bounded; the waves use no recurring corruption damage.
+    if(s.run.scenario===scenarioVersion&&s.run.stone.legend==='borrowed')return false;
     if(f.elapsed>=(q.surge?surgeLimit:battleLimit)){lose(s,'Истекло время боя');return true;}
     if(q.surge){
       // A shielding surge has an interruptible strike if the shield survives
@@ -499,18 +538,45 @@ const Rifts = (() => {
       if(cast(s,k,rng))break;
     }
   }
+  function pursuitEscapes(s){
+    meterFinish(s,'Хранитель отступил');
+    s.fight=null;
+    s.run.room++;
+    note(s,'Хранитель отступил и вернётся в финале');
+  }
   function victory(s){
     const run=s.run,row=current(s),e=enemies.find(x=>x.id===row.enemy);
     if(run.phase==='surge')return settleDecision(s,'won');
+    // Overkill still makes the first guardian retreat instead of double-crediting it.
+    if(row.form==='pursuit')return pursuitEscapes(s);
+    const previous=row.form==='keeper'?s.fight:null;
     s.fight=null;run.kills++;s.kills++;
     if(row.kind==='boss'){finish(s,e);return;}
+    if(row.form==='keeper'){
+      run.room++;
+      note(s,'Призрачное эхо сменяет хранителя');
+      if(begin(s)&&previous){
+        const f=s.fight;
+        // The player is still in the same encounter; only the enemy changes.
+        for(const k of ['cd','heroNext','petNext','petCd','potionCd','casting','castCredit','attackCredit'])
+          if(previous[k]!==undefined)f[k]=previous[k];
+        f.shield=previous.shield;
+        f.effects.ward=previous.effects.ward;
+      }
+      return;
+    }
+    if(run.scenario===scenarioVersion&&run.stone.legend==='borrowed'){
+      s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.28));
+      run.room++;
+      return;
+    }
     s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*.20));
     s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.24));
     run.room++;
   }
   function report(run,status,loot={}){
     return {theme:run.stone.theme,tier:run.stone.tier,status,elapsed:run.elapsed,kills:run.kills,loot,
-      ...(run.stone.legend?{legend:run.stone.legend,legendObjective:!!run.legendState?.ready}:{})};
+      ...(run.stone.legend?{legend:run.stone.legend,legendObjective:run.scenario===scenarioVersion?status==='Победа':!!run.legendState?.ready}:{})};
   }
   function lose(s,status){
     if(!active(s))return false;
@@ -591,7 +657,8 @@ const Rifts = (() => {
     const canReturnLate=modern&&run.returnVersion===1&&lateReturn(run.levelAtEntry,x.tier,practice);
     const next=!x.legend&&offer(s,'clear',lv,(relevance>.5||canReturnLate)&&rng()<.24+Math.min(.16,run.risk*.04),!modern,canReturnLate);
     if(modern&&run.returnVersion===1&&!x.legend&&!practice&&state.legendActs.length<legendNeeded&&!state.legendActs.includes(x.theme))state.legendActs.push(x.theme);
-    if(x.legend&&run.legendState?.ready&&run.legendState.manual&&!state.auto&&!offlineRewardStates.has(s)&&
+    const manualLegend=run.scenario===scenarioVersion?run.scenarioManual:run.legendState?.ready&&run.legendState.manual;
+    if(x.legend&&manualLegend&&!state.auto&&!offlineRewardStates.has(s)&&
       run.levelAtEntry===levels.at(-1)&&x.tier>=6&&!practice&&state.legendMarks<legendMarkCap){
       state.legendMarks++;loot.legendMarks=1;
     }
@@ -653,7 +720,10 @@ const Rifts = (() => {
     // Бюджет восстанавливается игровыми тиками, а не скачком системных часов.
     if(!offlineRewardStates.has(s))s.rifts.offlineLeft=Math.min(7200,s.rifts.offlineLeft+dt);
     if(!active(s)&&!follow(s))return;
-    if(s.run.legendState&&(s.rifts.auto||offlineRewardStates.has(s)))s.run.legendState.manual=false;
+    if(s.rifts.auto||offlineRewardStates.has(s)){
+      if(s.run.legendState)s.run.legendState.manual=false;
+      if(s.run.scenario===scenarioVersion)s.run.scenarioManual=false;
+    }
     if(!s.fight&&s.rifts.auto)advance(s);
     if(s.fight)s.run.elapsed+=dt;
   }
@@ -740,8 +810,12 @@ const Rifts = (() => {
     s.run=run;
     const row=current(s);
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
+    if(run.scenario!==undefined){
+      if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||
+        run.boon!==0||run.risk!==0||run.kills!==(run.stone.legend==='reverse'?Math.max(0,run.room-1):run.room))return false;
+    }else if(run.scenarioManual!==undefined||run.stone.legend==='reverse')return false;
     if(run.stone.legend&&(s.rifts.stones.some(x=>x.legend)||run.ruleset!==version||run.phase||
-      (run.legendState===undefined?!!f&&row.kind==='boss':row.kind!=='boss'||!validLegendState(run.stone.legend,run.legendState)))||
+      (run.scenario===undefined&&(run.legendState===undefined?!!f&&row.kind==='boss':row.kind!=='boss'||!validLegendState(run.stone.legend,run.legendState))))||
       !run.stone.legend&&run.legendState!==undefined)return false;
     if(run.phase){
       const a=s.rifts.last;
@@ -752,7 +826,7 @@ const Rifts = (() => {
     if(f===null)return true;
     const q=fightRules(run,row);
     if(!f||!FateCombat.valid(f)||f.id!==row.enemy||row.kind==='cache'||f.hp<=0||!bounded(f.hp,q.maxHp)||f.maxHp!==q.maxHp||
-      f.tame!==false||f.mirror!==false||f.elite!==q.elite||!bounded(f.elapsed,q.surge?surgeLimit:battleLimit)||!f.cd||!f.effects||
+      f.tame!==false||f.mirror!==false||f.elite!==q.elite||!bounded(f.elapsed,q.surge?surgeLimit:run.scenario===scenarioVersion&&run.stone.legend==='borrowed'?Number.MAX_SAFE_INTEGER:battleLimit)||!f.cd||!f.effects||
       !Object.keys(skills).every(k=>bounded(f.cd[k],600))||!Object.values(f.effects).every(n=>bounded(n,600))||
       !['weak','stun','bleed','ward','bond'].every(k=>Object.hasOwn(f.effects,k))||
       !['heroNext','enemyNext','petNext','petCd','bleedNext','bossNext','telegraph','potionCd'].every(k=>Number.isFinite(f[k])&&Math.abs(f[k])<=600)||
@@ -762,7 +836,7 @@ const Rifts = (() => {
     return true;
   }
   return {unlock,capacity,surgeDuration:surgeLimit,levels,themes,mods,bonus,recommended,unlockedTier,modifiers,blank,active,stone,offer,move,sell,salePrice,
-    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
+    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,scenarioStatus,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
     shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offlineReady,offline,restore,resume};
 })();
 export { Rifts };

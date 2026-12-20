@@ -253,8 +253,10 @@ function starterWolfReward(s,e,f,run){
 function win(s,rng=Math.random){
 if(s.fight?.dom){const f=s.fight,x=f.dom,e=enemies.find(a=>a.id===f.id),before=rewardSnapshot(s);meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});s.fight=null;s.auto=false;const gearDrop=Dominion.award(s,x,rng);recordReward(s,before,e,f,gearDrop,false,null,false);return;}const f=s.fight,e=enemies.find(x=>x.id===f.id);
 if(Rifts.active(s)){
- const run=s.run,finished=Rifts.current(s)?.kind==='boss'&&run.phase!=='surge',before=finished?rewardSnapshot(s):null,auto=s.rifts.auto;
- meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});Rifts.victory(s);
+ const run=s.run,row=Rifts.current(s),finished=row?.kind==='boss'&&run.phase!=='surge',before=finished?rewardSnapshot(s):null,auto=s.rifts.auto;
+ if(row?.form==='keeper')meterFinish(s,'Появилось эхо');
+ else if(row?.form!=='pursuit'){meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});}
+ Rifts.victory(s);
  // Intermediate rooms have no crate/drop payout. The completed rift uses the
  // rewards already granted by its existing deterministic loot path, never a new roll.
  if(before){const loot=s.rifts.last.loot;

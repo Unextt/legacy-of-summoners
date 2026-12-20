@@ -1,7 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {GAME,loadEngine}=require('./merge-pwa-fixture.cjs');
+const {GAME,get,loadEngine}=require('./merge-pwa-fixture.cjs');
+const {execFileSync}=require('node:child_process');
 const G=loadEngine(fs.readFileSync(GAME)),R=G.Rifts;
+const legacyHead=process.env.RIFT_SCENARIO_LEGACY_HEAD||execFileSync('git',['log','-1','--format=%H','--grep=^Add named Rifts, endgame marks and mobile hall$'],{encoding:'utf8'}).trim();
+const B=loadEngine(get(legacyHead));
+const enterOld=(s,id,tier)=>{
+ const legacy=B.load(JSON.stringify(s));assert(legacy);
+ assert(B.Rifts.enter(legacy,id,tier));return restore(legacy);
+};
 const rng=()=>.37,plain=x=>JSON.parse(JSON.stringify(x));
 const restore=s=>{const out=G.load(JSON.stringify(s));assert(out,'restore at '+(s.run?.legendState?.choice||'no choice'));return out};
 const seedStone=(s,theme='forest',seed=29301,tier=0,rarity=0)=>{
@@ -66,7 +73,7 @@ const resetHp=s=>{s.hp=G.maxHp(s);s.mp=G.maxMp(s);};
  assert(!R.sell(s,x.id)&&!R.forge(s,x.id,'up')&&!R.toggleQueue(s,x.id));
  assert(R.move(s,x.id,true));s=restore(s);assert(R.legendProgress(s).held&&!R.legendProgress(s).ready);
  assert(R.move(s,x.id,false));resetHp(s);assert.equal(R.entryReason(s,R.stone(s,x.id),7),'');
- assert(R.enter(s,x.id,0));route(s,{untilChoice:true});assert(!R.begin(s)&&!R.advance(s)&&!R.chooseLegend(s,'junk'));
+ s=enterOld(s,x.id,0);route(s,{untilChoice:true});assert(!R.begin(s)&&!R.advance(s)&&!R.chooseLegend(s,'junk'));
  s=restore(s);assert.deepEqual([...R.legendChoice(s).options],['armor','heavy']);assert(R.chooseLegend(s,'armor')&&!R.chooseLegend(s,'heavy'));
  s=restore(s);assert(!R.legendChoice(s)&&R.begin(s));
  G.tick(s,rng,1);s=restore(s);assert(R.legendStatus(s).count>0);
@@ -76,7 +83,7 @@ const resetHp=s=>{s.hp=G.maxHp(s);s.mp=G.maxMp(s);};
 {
  for(const [key,option,expectMark] of [['echo','armor',true],['echo','heavy',true],['duet','alternating',true],['duet','cadence',true],['borrowed','borrow',true],['borrowed','decline',false]]){
   let s=prep(150);s.rifts.legendActs=['forest','crypt','ice'];
-  const x=R.claimLegend(s,key);assert(x&&R.enter(s,x.id,6));
+  const x=R.claimLegend(s,key);assert(x);s=enterOld(s,x.id,6);
   route(s,{untilChoice:true});assert(s.run&&R.legendChoice(s),key);
   s=restore(s);assert(R.chooseLegend(s,option));s=restore(s);
   const winBefore=s.rewardMeta.wins;
@@ -112,7 +119,7 @@ const resetHp=s=>{s.hp=G.maxHp(s);s.mp=G.maxMp(s);};
 {
  for(const mode of ['retreat','auto','offline','cast-helper','cap']){
   let s=prep(150);s.rifts.legendActs=['forest','crypt','ice'];s.rifts.legendMarks=mode==='cap'?4:0;
-  const x=R.claimLegend(s,'echo');assert(R.enter(s,x.id,7));route(s,{untilChoice:true});
+  const x=R.claimLegend(s,'echo');s=enterOld(s,x.id,7);route(s,{untilChoice:true});
   assert(R.chooseLegend(s,'armor'));assert(R.begin(s));
   if(mode==='retreat'){assert(R.lose(s,'Отступление'));assert(!R.stone(s,x.id)&&s.rifts.legendMarks===0);}
   else if(mode==='cap'){const result=route(s);assert.equal(result.last?.status,'Победа');assert(result.last.legendObjective);}
@@ -124,4 +131,3 @@ const resetHp=s=>{s.hp=G.maxHp(s);s.mp=G.maxMp(s);};
  }
 }
 console.log('PASS: legend routes, actual counters, cap/auto/offline, save/history and targeted VII return');
-

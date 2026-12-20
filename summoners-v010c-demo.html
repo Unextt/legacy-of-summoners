@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.7</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.8</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
 :root{color-scheme:dark;--bg:#14171d;--panel:#20252d;--line:#434037;--gold:#dcc18c;--muted:#a5adb9;--green:#87bd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ede9e0;font:15px/1.45 system-ui,-apple-system,sans-serif}main{max-width:560px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 12px calc(88px + env(safe-area-inset-bottom))}h1,h2,h3,p{margin:0}h1{font:600 24px Georgia,serif;color:var(--gold)}h2{font:600 21px Georgia,serif;color:var(--gold);margin:0 0 12px}h3{font-size:15px}.muted,small{color:var(--muted)}small{font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stack{display:grid;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar{height:8px;background:#11151b;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;border-radius:10px}.hp{background:#bd5e65}.mp{background:#648ed1}.xp{background:#c3a771}.pet{background:#78ac91}.number{font-variant-numeric:tabular-nums}button,input{font:inherit}button{min-height:44px;background:#353a43;border:1px solid #67604e;color:#f2e7ce;border-radius:9px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button.primary{background:#6b5636;border-color:#b89a65}button.selected{border-color:var(--gold);color:var(--gold)}input{width:100%;background:#13171c;border:1px solid #62616a;border-radius:8px;padding:12px;color:white;font-size:16px}.enemy{width:100%;text-align:left;background:#272c34}.enemy span{display:block;color:var(--muted);font-size:12px}.big{font-size:42px;text-align:center;line-height:1.4}.center{text-align:center}.combat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.log{font-size:12px;max-height:154px;overflow:auto;color:#c6c7cb}.log div{padding:3px 0;border-bottom:1px solid #333842}nav{position:fixed;bottom:0;left:0;right:0;background:#1a1e25;border-top:1px solid #504b41;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px}nav button{font-size:11px;flex:1;max-width:91px;min-height:52px;padding:5px 2px;background:transparent;border-color:transparent}nav button b{display:block;font-size:19px}nav button.selected{background:#302e28}.tag{color:var(--gold);font-size:12px}.hero{padding:28px 14px;text-align:center}.hero p{margin:12px 0 20px}.currency{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 8px;color:var(--gold);font-size:13px}.toast{color:#d8b67e;font-size:12px}.item{padding:10px 0;border-bottom:1px solid #3b4048}.item:last-child{border:0}.full{width:100%}.danger{color:#e6a1a1}.battle-status{padding:9px;margin:6px 0;background:#171b22;border-radius:8px;color:#dfc899;font-size:13px}.danger-alert{background:#562c30;color:#ffd9c8;border:1px solid #c76a63}.effect-line{min-height:24px;color:#a6c5a9;font-size:12px;margin:5px 0}.pet-tools{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}button:focus-visible{outline:2px solid #ead3a2}@media(prefers-reduced-motion:no-preference){.fill{transition:width .15s}} .race-picker{border:1px solid var(--line);border-radius:8px;text-align:left;margin:12px 0;padding:8px}.race-choice{display:flex;align-items:center;gap:12px;padding:8px;min-height:44px}.race-choice input{width:20px;height:20px;flex-shrink:0;accent-color:#c3a771}.race-choice small{display:block}.race-choice b{font-size:14px}.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry p{margin:4px 0}.entry button{margin-top:5px;width:100%}
 /* R10a: mobile UI shell, no external assets */
 :root{--bg:#101319;--panel:#1b222b;--line:#36404a;--gold:#e5c992;--muted:#aeb8c7;--green:#92c7a6;--nav:#171d25;--surface:#242d38;--text:#f2eee6}
@@ -7578,12 +7578,13 @@ const Rifts = (() => {
   // Difficulty depends on the selected tier, never on the hero. Saved battles
   // with no ruleset marker must retain their exact old health and room layout.
   const levels = [1, 12, 30, 50, 80, 110, 135, 150];
-  const version = 2, legendNeeded = 3, legendMarkCap = 4;
+  const version = 2, scenarioVersion = 1, legendNeeded = 3, legendMarkCap = 4;
   const legendary = Object.freeze(Object.fromEntries([
     ['echo','ice',['armor','heavy'],'armor'],
     ['duet','forest',['alternating','cadence'],'alternating'],
-    ['borrowed','fire',['borrow','decline'],'decline']
-  ].map(([id,theme,options,safe])=>[id,Object.freeze({id,theme,options:Object.freeze(options),safe})])));
+    ['borrowed','fire',['borrow','decline'],'decline'],
+    ['reverse','swamp',[],null]
+  ].map(([id,theme,options,safe])=>[id,Object.freeze({id,theme,options:Object.freeze(options),safe,scenario:true})])));
   const lootBonus = [10, 20, 40, 80, 150, 250];
   const modCounts = [[0,0],[1,1],[2,3],[3,4],[5,6],[6,8]];
   const themes = Object.fromEntries([
@@ -7775,15 +7776,36 @@ const Rifts = (() => {
     rows.push({kind:'boss',enemy:pick(theme.bosses,rng)});
     return rows;
   }
+  // Only stamped runs use these routes. The old .7 choice encounters share
+  // the existing food/loot/seed snapshot and never adopt new rooms on import.
+  function scenarioRoute(x){
+    const from = id => themes[id], theme=from(x.theme), rng=generator(mix(x.seed^0x45e9));
+    const first=pick(theme.bosses,rng), mob=()=>pick(theme.mobs,rng);
+    const row=(kind,enemy,form)=>({kind,enemy,form});
+    if(x.legend==='echo')return [row('elite',first,'keeper'),row('boss',pick(from('necro').bosses,rng),'echo')];
+    if(x.legend==='duet')return [row('elite',first,'keeperFirst'),row('boss',pick(from('crypt').bosses,rng),'keeperSecond')];
+    if(x.legend==='borrowed'){
+      const vanguard=mob(),reinforcements=theme.mobs.filter(id=>id!==vanguard);
+      return [row('normal',vanguard,'wave'),row('normal',reinforcements.length?pick(reinforcements,rng):vanguard,'wave'),row('boss',first,'waveFinal')];
+    }
+    if(x.legend==='reverse')return [row('elite',first,'pursuit'),row('normal',mob(),'wave'),row('boss',first,'return')];
+    return null;
+  }
   const routeCache=new WeakMap();
   function rooms(run){
-    if(!routeCache.has(run))routeCache.set(run,route(run.stone,run.ruleset===version));
+    if(!routeCache.has(run))routeCache.set(run,run.scenario===scenarioVersion&&Object.hasOwn(legendary,run.stone.legend)?
+      scenarioRoute(run.stone):route(run.stone,run.ruleset===version));
     return routeCache.get(run);
   }
   const current = s=>active(s)?rooms(s.run)[s.run.room]:null;
+  function scenarioStatus(s){
+    const run=s.run;
+    if(!active(s)||run.scenario!==scenarioVersion)return null;
+    return {key:run.stone.legend,stage:run.room+1,total:rooms(run).length,form:current(s).form};
+  }
   function profile(x,tier=x?.tier){
     if(!x||!Object.hasOwn(themes,x.theme)||!validInt(tier,0,7))return null;
-    const selected=forTier(x,tier),rows=route(selected,true);
+    const selected=forTier(x,tier),rows=x.legend&&Object.hasOwn(legendary,x.legend)?scenarioRoute(selected):route(selected,true);
     return {act:x.theme,actNumber:themes[x.theme].zones[0]+1,enemy:rows.at(-1).enemy,
       firstEnemy:rows[0].enemy,mechanic:mechanic(x),tier,level:recommended(selected),rarity:selected.rarity};
   }
@@ -7819,7 +7841,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto}:{}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -7850,11 +7872,13 @@ const Rifts = (() => {
   }
   function fightRules(run,row){
     const x=run.stone,modern=run.ruleset===version,lv=modern?recommended(x):legacyLevels[x.tier],aff=Object.fromEntries(modifiers(x).map(m=>[m.group,m.value]));
-    const boss=row.kind==='boss',elite=['elite','trial','altar'].includes(row.kind);
+    const form=run.scenario===scenarioVersion?row.form:null;
+    const boss=row.kind==='boss'||['keeper','keeperFirst','pursuit'].includes(form),elite=!form&&['elite','trial','altar'].includes(row.kind);
     const challenge=['trial','altar'].includes(row.kind);
     const target=enemies.find(e=>e.id===row.enemy);
-    const authored=boss&&x.legend&&run.legendState?.choice!=='decline';
-    const id=authored?null:mechanic(x),phase=authored?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
+    const authored=!form&&boss&&x.legend&&run.legendState?.choice!=='decline';
+    const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure'})[form];
+    const id=authored?null:form?scenarioMechanic??null:mechanic(x),phase=authored||form&&!scenarioMechanic?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
     const surge=modern&&run.phase==='surge';
     const rules=enemyRules[row.enemy];
     const profile=boss?bossAnchors:normalAnchors;
@@ -7865,10 +7889,16 @@ const Rifts = (() => {
     const healthScale=difficulty+endgame*(boss?.14:elite?.07:.04);
     const attackScale=difficulty+endgame*(boss?.26:elite?.14:.07);
     const extra=elite?(aff.elite||0)+(challenge?(aff.event||0):0):0;
-    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),
-      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1))),
-      atk:attack*attackScale*(1+extra/100)*(surge?1.12:1),
-      interval:Math.max(.85,(modern&&x.tier===0?(boss?2.45:2.6):rules[0])/(1+(aff.haste||0)/100)),
+    // At most the approximate health budget of an ordinary named route.
+    // Different phase families change telegraphs and non-heavy attacks.
+    const [life,force,cadence]=({keeper:[.58,.78,1],echo:[.67,.82,.72],
+      keeperFirst:[.74,.81,1],keeperSecond:[.76,.86,.92],
+      wave:[.66,.77,.71],waveFinal:[.80,.84,.73],
+      pursuit:[.87,.77,1],return:[.66,.9,.88]})[form]??[1,1,1];
+    return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),
+      maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1)*life)),
+      atk:attack*attackScale*(1+extra/100)*(surge?1.12:1)*force,
+      interval:Math.max(.85,(modern&&x.tier===0?(boss?2.45:2.6):rules[0])*cadence/(1+(aff.haste||0)/100)),
       armor:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][1]))*(1+(aff.armor||0)/100),
       resist:(modern&&x.tier===0?1:interpolate(lv,profile,e=>enemyRules[e.id][2]))*(1+(aff.resist||0)/100),
       magic:['curse','venom'].includes(phase)&&(/witch|mage|wraith|seer|shade/i.test(target.id)||boss)};
@@ -7882,7 +7912,7 @@ const Rifts = (() => {
   }
   function legendChoice(s){
     const run=s.run;
-    if(!active(s)||!run.stone.legend||s.fight||run.phase||run.legendState||current(s)?.kind!=='boss')return null;
+    if(!active(s)||!run.stone.legend||run.scenario!==undefined||s.fight||run.phase||run.legendState||current(s)?.kind!=='boss')return null;
     const key=run.stone.legend;
     return {key,options:legendary[key].options};
   }
@@ -7922,7 +7952,10 @@ const Rifts = (() => {
     }
     return !l.ready&&['alternating','cadence'].includes(l.choice)?Math.max(1,Math.floor(n*.55)):n;
   }
-  function legendAutoAction(s){const l=legendFight(s);if(l)l.manual=false;}
+  function legendAutoAction(s){
+    if(active(s)&&s.run.scenario===scenarioVersion)s.run.scenarioManual=false;
+    const l=legendFight(s);if(l)l.manual=false;
+  }
   function legendHeavyFactor(s){
     const l=legendFight(s);
     return l&&!l.ready?l.choice==='heavy'?1.10:l.choice==='borrow'?1.25:1:1;
@@ -7948,6 +7981,8 @@ const Rifts = (() => {
       if(choice==='borrow')s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.40));
     }
     if(q.surge)f.bossNext=q.mechanic==='frenzy'?3:4;
+    if(q.form==='echo')f.bossNext=4;
+    if(q.form==='return')f.bossNext=4;
     return true;
   }
   function choose(s,accept){
@@ -7991,6 +8026,10 @@ const Rifts = (() => {
   }
   function pressure(s,dt,rng){
     const q=rules(s),f=s.fight;
+    if(q.form==='pursuit'&&f.hp<=f.maxHp*.55){pursuitEscapes(s);return true;}
+    // Borrowed Time has no encounter timer. The general offline budget keeps
+    // catch-up bounded; the waves use no recurring corruption damage.
+    if(s.run.scenario===scenarioVersion&&s.run.stone.legend==='borrowed')return false;
     if(f.elapsed>=(q.surge?surgeLimit:battleLimit)){lose(s,'Истекло время боя');return true;}
     if(q.surge){
       // A shielding surge has an interruptible strike if the shield survives
@@ -8054,18 +8093,45 @@ const Rifts = (() => {
       if(cast(s,k,rng))break;
     }
   }
+  function pursuitEscapes(s){
+    meterFinish(s,'Хранитель отступил');
+    s.fight=null;
+    s.run.room++;
+    note(s,'Хранитель отступил и вернётся в финале');
+  }
   function victory(s){
     const run=s.run,row=current(s),e=enemies.find(x=>x.id===row.enemy);
     if(run.phase==='surge')return settleDecision(s,'won');
+    // Overkill still makes the first guardian retreat instead of double-crediting it.
+    if(row.form==='pursuit')return pursuitEscapes(s);
+    const previous=row.form==='keeper'?s.fight:null;
     s.fight=null;run.kills++;s.kills++;
     if(row.kind==='boss'){finish(s,e);return;}
+    if(row.form==='keeper'){
+      run.room++;
+      note(s,'Призрачное эхо сменяет хранителя');
+      if(begin(s)&&previous){
+        const f=s.fight;
+        // The player is still in the same encounter; only the enemy changes.
+        for(const k of ['cd','heroNext','petNext','petCd','potionCd','casting','castCredit','attackCredit'])
+          if(previous[k]!==undefined)f[k]=previous[k];
+        f.shield=previous.shield;
+        f.effects.ward=previous.effects.ward;
+      }
+      return;
+    }
+    if(run.scenario===scenarioVersion&&run.stone.legend==='borrowed'){
+      s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.28));
+      run.room++;
+      return;
+    }
     s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*.20));
     s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.24));
     run.room++;
   }
   function report(run,status,loot={}){
     return {theme:run.stone.theme,tier:run.stone.tier,status,elapsed:run.elapsed,kills:run.kills,loot,
-      ...(run.stone.legend?{legend:run.stone.legend,legendObjective:!!run.legendState?.ready}:{})};
+      ...(run.stone.legend?{legend:run.stone.legend,legendObjective:run.scenario===scenarioVersion?status==='Победа':!!run.legendState?.ready}:{})};
   }
   function lose(s,status){
     if(!active(s))return false;
@@ -8146,7 +8212,8 @@ const Rifts = (() => {
     const canReturnLate=modern&&run.returnVersion===1&&lateReturn(run.levelAtEntry,x.tier,practice);
     const next=!x.legend&&offer(s,'clear',lv,(relevance>.5||canReturnLate)&&rng()<.24+Math.min(.16,run.risk*.04),!modern,canReturnLate);
     if(modern&&run.returnVersion===1&&!x.legend&&!practice&&state.legendActs.length<legendNeeded&&!state.legendActs.includes(x.theme))state.legendActs.push(x.theme);
-    if(x.legend&&run.legendState?.ready&&run.legendState.manual&&!state.auto&&!offlineRewardStates.has(s)&&
+    const manualLegend=run.scenario===scenarioVersion?run.scenarioManual:run.legendState?.ready&&run.legendState.manual;
+    if(x.legend&&manualLegend&&!state.auto&&!offlineRewardStates.has(s)&&
       run.levelAtEntry===levels.at(-1)&&x.tier>=6&&!practice&&state.legendMarks<legendMarkCap){
       state.legendMarks++;loot.legendMarks=1;
     }
@@ -8208,7 +8275,10 @@ const Rifts = (() => {
     // Бюджет восстанавливается игровыми тиками, а не скачком системных часов.
     if(!offlineRewardStates.has(s))s.rifts.offlineLeft=Math.min(7200,s.rifts.offlineLeft+dt);
     if(!active(s)&&!follow(s))return;
-    if(s.run.legendState&&(s.rifts.auto||offlineRewardStates.has(s)))s.run.legendState.manual=false;
+    if(s.rifts.auto||offlineRewardStates.has(s)){
+      if(s.run.legendState)s.run.legendState.manual=false;
+      if(s.run.scenario===scenarioVersion)s.run.scenarioManual=false;
+    }
     if(!s.fight&&s.rifts.auto)advance(s);
     if(s.fight)s.run.elapsed+=dt;
   }
@@ -8295,8 +8365,12 @@ const Rifts = (() => {
     s.run=run;
     const row=current(s);
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
+    if(run.scenario!==undefined){
+      if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||
+        run.boon!==0||run.risk!==0||run.kills!==(run.stone.legend==='reverse'?Math.max(0,run.room-1):run.room))return false;
+    }else if(run.scenarioManual!==undefined||run.stone.legend==='reverse')return false;
     if(run.stone.legend&&(s.rifts.stones.some(x=>x.legend)||run.ruleset!==version||run.phase||
-      (run.legendState===undefined?!!f&&row.kind==='boss':row.kind!=='boss'||!validLegendState(run.stone.legend,run.legendState)))||
+      (run.scenario===undefined&&(run.legendState===undefined?!!f&&row.kind==='boss':row.kind!=='boss'||!validLegendState(run.stone.legend,run.legendState))))||
       !run.stone.legend&&run.legendState!==undefined)return false;
     if(run.phase){
       const a=s.rifts.last;
@@ -8307,7 +8381,7 @@ const Rifts = (() => {
     if(f===null)return true;
     const q=fightRules(run,row);
     if(!f||!FateCombat.valid(f)||f.id!==row.enemy||row.kind==='cache'||f.hp<=0||!bounded(f.hp,q.maxHp)||f.maxHp!==q.maxHp||
-      f.tame!==false||f.mirror!==false||f.elite!==q.elite||!bounded(f.elapsed,q.surge?surgeLimit:battleLimit)||!f.cd||!f.effects||
+      f.tame!==false||f.mirror!==false||f.elite!==q.elite||!bounded(f.elapsed,q.surge?surgeLimit:run.scenario===scenarioVersion&&run.stone.legend==='borrowed'?Number.MAX_SAFE_INTEGER:battleLimit)||!f.cd||!f.effects||
       !Object.keys(skills).every(k=>bounded(f.cd[k],600))||!Object.values(f.effects).every(n=>bounded(n,600))||
       !['weak','stun','bleed','ward','bond'].every(k=>Object.hasOwn(f.effects,k))||
       !['heroNext','enemyNext','petNext','petCd','bleedNext','bossNext','telegraph','potionCd'].every(k=>Number.isFinite(f[k])&&Math.abs(f[k])<=600)||
@@ -8317,7 +8391,7 @@ const Rifts = (() => {
     return true;
   }
   return {unlock,capacity,surgeDuration:surgeLimit,levels,themes,mods,bonus,recommended,unlockedTier,modifiers,blank,active,stone,offer,move,sell,salePrice,
-    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
+    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,scenarioStatus,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
     shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offlineReady,offline,restore,resume};
 })();
 
@@ -9524,8 +9598,10 @@ function starterWolfReward(s,e,f,run){
 function win(s,rng=Math.random){
 if(s.fight?.dom){const f=s.fight,x=f.dom,e=enemies.find(a=>a.id===f.id),before=rewardSnapshot(s);meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});s.fight=null;s.auto=false;const gearDrop=Dominion.award(s,x,rng);recordReward(s,before,e,f,gearDrop,false,null,false);return;}const f=s.fight,e=enemies.find(x=>x.id===f.id);
 if(Rifts.active(s)){
- const run=s.run,finished=Rifts.current(s)?.kind==='boss'&&run.phase!=='surge',before=finished?rewardSnapshot(s):null,auto=s.rifts.auto;
- meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});Rifts.victory(s);
+ const run=s.run,row=Rifts.current(s),finished=row?.kind==='boss'&&run.phase!=='surge',before=finished?rewardSnapshot(s):null,auto=s.rifts.auto;
+ if(row?.form==='keeper')meterFinish(s,'Появилось эхо');
+ else if(row?.form!=='pursuit'){meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});}
+ Rifts.victory(s);
  // Intermediate rooms have no crate/drop payout. The completed rift uses the
  // rewards already granted by its existing deterministic loot path, never a new roll.
  if(before){const loot=s.rifts.last.loot;
@@ -9995,6 +10071,74 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   'use strict';
   const KEY='summoners-ui-language-v037';
   const PAIRS={
+  "rift.ui.scenarioForm.return": [
+    "Возвращение хранителя",
+    "Guardian returns"
+  ],
+  "rift.ui.scenarioForm.pursuit": [
+    "Хранитель перед погоней",
+    "Guardian before the chase"
+  ],
+  "rift.ui.scenarioForm.waveFinal": [
+    "Последняя волна",
+    "Final wave"
+  ],
+  "rift.ui.scenarioForm.wave": [
+    "Волна врагов",
+    "Enemy wave"
+  ],
+  "rift.ui.scenarioForm.keeperSecond": [
+    "Второй хранитель",
+    "Second guardian"
+  ],
+  "rift.ui.scenarioForm.keeperFirst": [
+    "Первый хранитель",
+    "First guardian"
+  ],
+  "rift.ui.scenarioForm.echo": [
+    "Призрачное эхо",
+    "Spectral echo"
+  ],
+  "rift.ui.scenarioForm.keeper": [
+    "Хранитель",
+    "Guardian"
+  ],
+  "rift.ui.scenarioFight": [
+    "Следующий бой",
+    "Next battle"
+  ],
+  "rift.ui.scenarioMarkWin": [
+    "Победа вручную: +1 метка",
+    "Manual victory: +1 mark"
+  ],
+  "rift.ui.scenarioMarkAuto": [
+    "Метка только без автобоя и автонавыков",
+    "Marks require no auto battle or auto-cast"
+  ],
+  "rift.ui.scenarioMarkTier": [
+    "Метка: ур. 150 и ступень VII–VIII",
+    "Mark: Lv. 150 and tier VII–VIII"
+  ],
+  "rift.ui.legend.reverse.scenario": [
+    "На 55% здоровья хранитель отступает. Догони его для финального боя.",
+    "At 55% health, the guardian retreats and returns after the chase."
+  ],
+  "rift.ui.legend.reverse.name": [
+    "Охота наоборот",
+    "Reverse Hunt"
+  ],
+  "rift.ui.legend.borrowed.scenario": [
+    "Три быстрые волны. Между ними вернётся часть маны, таймера нет.",
+    "Three fast waves. Recover some mana between them, with no time limit."
+  ],
+  "rift.ui.legend.duet.scenario": [
+    "Два разных хранителя подряд, без обычных комнат.",
+    "Face two different guardians in a row, with no regular rooms."
+  ],
+  "rift.ui.legend.echo.scenario": [
+    "Хранитель, затем его призрачное эхо с быстрыми магическими атаками.",
+    "Face the guardian, then its spectral echo with fast magic attacks."
+  ],
   "rift.ui.legendManual": [
     "Выключить автобой и автонавыки",
     "Turn off auto battle and auto-cast"
@@ -10084,16 +10228,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Completed: {acts}"
   ],
   "rift.ui.legendList": [
-    "Варианты именных камней",
-    "Named stone options"
+    "Сценарии именных камней",
+    "Named stone scenarios"
   ],
   "rift.ui.legendClaim": [
     "Взять: {name}",
     "Claim: {name}"
   ],
   "rift.ui.markHelp": [
-    "На 150-м уровне за цель именного камня на VII–VIII и победу без автобоя у хранителя дают метку. Две метки и обычные материалы позволяют выбрать конкретное свойство в кузнице.",
-    "At level 150, complete the named stone’s objective on VII–VIII and beat the guardian without auto battle to earn a mark. Spend two marks and regular materials to select an affix in the forge."
+    "На 150-м уровне пройди именной разлом VII–VIII без автобоя, автонавыков и офлайна, чтобы получить метку. Две метки и обычные материалы дают точный выбор свойства в кузнице.",
+    "At level 150, clear a tier VII–VIII named rift without auto battle, auto-cast, or offline play to earn a mark. Spend two marks and regular materials to select an affix in the forge."
   ],
   "rift.ui.legendChooseTitle": [
     "Выбор перед хранителем",
@@ -10536,8 +10680,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.7 · Именные разломы",
-    "V0.36.7 · Named Rifts"
+    "V0.36.8 · Именные разломы",
+    "V0.36.8 · Named Rifts"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -36163,6 +36307,15 @@ function riftModifiers(x){
 }
 function riftLegendKey(x){return x?.legend&&Object.hasOwn(rift.legendary??{},x.legend)?x.legend:null;}
 function riftLegendName(key){return riftText('legend.'+key+'.name');}
+function riftLegendScenario(key){return riftText('legend.'+key+'.scenario');}
+function riftScenarioActive(){return s.run?.scenario===1;}
+function riftScenarioMark(s,tier){
+  if(s.lv!==150||tier<6)return riftText('scenarioMarkTier');
+  const p=rift.legendProgress?.(s);
+  if(p?.maxMarks>0&&p.marks>=p.maxMarks)return riftText('markCount',{count:p.marks,max:p.maxMarks});
+  if(s.rifts.auto||s.rifts.offline||(s.combatAuto?.enabled&&s.combatAuto.skills.length))return riftText('scenarioMarkAuto');
+  return riftText('scenarioMarkWin');
+}
 function riftStoneTitle(x){const key=riftLegendKey(x);return key?riftLegendName(key):displayName('rift',x.theme);}
 function riftStock(stored=false,trade=false){
   const rows=riftStockRows(stored),pages=Math.max(1,Math.ceil(rows.length/6)),hall=!stored&&!trade;
@@ -36194,8 +36347,8 @@ function riftLootGlance(s,x,tier,stage){
     if(loot?.equipment)rows.push('<span>'+esc(riftText('glanceGear'))+'</span>');
     if(loot?.echo)rows.push('<span>'+esc(riftText('glanceEcho'))+'</span>');
     if(loot?.returnStone)rows.push('<span>'+esc(riftText('glanceNewStone'))+'</span>');
-    if(riftLegendKey(x)&&s.lv===150&&tier>=6)rows.push('<span>'+esc(riftText('glanceMark'))+'</span>');
   }
+  if(riftLegendKey(x))rows.push('<span data-rift-scenario-mark>'+esc(riftScenarioMark(s,tier))+'</span>');
   return '<div class="rift-loot-glance"><small>'+esc(riftText('glanceTitle'))+'</small><div>'+rows.join('')+'</div></div>';
 }
 function riftDetail(x,trade){
@@ -36210,6 +36363,7 @@ function riftDetail(x,trade){
   const mods=rift.modifiers(runPicker?preview:x).length;
   return '<article class="rift-detail'+(named?' rift-named-detail':'')+'" data-rift-stone-id="'+x.id+'"'+(runPicker?' data-rift-jump="setup" tabindex="-1"':'')+'><div class="row ui21-rift-detail-title">'+riftArt(x)+'<div><h3>'+esc(riftStoneTitle(x))+'</h3><small>'+
     (named?esc(riftText('namedStone'))+' · '+esc(displayName('rift',x.theme)):esc(displayName('rarity',x.rarity)))+'</small></div></div>'+
+    (named?'<p class="rift-mechanic-note" data-rift-scenario-summary>'+esc(riftLegendScenario(named))+'</p>':'')+
     (runPicker?'<fieldset class="rift-tier-picker"><legend>'+esc(riftText('chooseTier'))+'</legend><div class="rift-tier-grid">'+riftTierNames.map((n,i)=>riftTierButton(n,i,tier)).join('')+'</div></fieldset>'+
     '<div class="rift-fitness'+(profile.level>s.lv||practice?' rift-fitness-warning':'')+'"'+(practice?' data-rift-practice':'')+'>'+
       '<span>'+esc(riftText(practice?'practiceLevel':'recommendedLevel',{level:profile.level,bonus:rift.bonus(preview)}))+'</span>'+
@@ -36223,8 +36377,7 @@ function riftDetail(x,trade){
     (named?'<small class="rift-entry-note rift-named-label">'+esc(riftText('namedRules'))+'</small>':'')+
     '<details class="rift-route-details" data-ui-detail="rift-mods-'+x.id+'"><summary>'+esc(riftText('routeDetails',{count:mods}))+'</summary>'+
     (runPicker&&preview.rarity!==x.rarity?'<small>'+esc(riftText('effectiveRarity',{rarity:displayName('rarity',preview.rarity)}))+'</small>':'')+
-    riftProfileView(profile,!!named)+(mods?riftModifiers(runPicker?preview:x):'')+
-    (named?'<p class="rift-mechanic-note">'+esc(riftText('legend.'+named+'.hint'))+'</p>':'')+'</details>'+
+    riftProfileView(profile,!!named)+(mods?riftModifiers(runPicker?preview:x):'')+'</details>'+
     (x.training?'<small>'+esc(riftText('trainingStone'))+'</small>':'')+
     (eligible.length?'<details data-ui-detail="rift-forge-'+x.id+'"'+(q?' open':'')+'><summary>'+uiLabel("Перековка")+'</summary><p class="rift-mechanic-note">'+esc(riftText('forgeCurrentRank',{grade:riftTierBadge(x.tier)}))+' '+esc(riftText('forgeNote'))+'</p><div class="rift-actions">'+eligible.map(k=>btn(riftText(k==='up'?'raiseGrade':k==='down'?'lowerGrade':k),'riftQuote:'+x.id+':'+k,false,k===riftForge?'selected':'')).join('')+'</div>'+
       (q?'<div class="rift-preview"><b>'+esc(riftText('stoneGrade',{grade:riftTierBadge(q.out.tier),rarity:displayName('rarity',q.out.rarity)}))+riftText('lootBonus',{bonus:rift.bonus(q.out)})+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+riftModifiers(q.out)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
@@ -36257,7 +36410,7 @@ function riftLegendHall(p){
     '<p class="rift-legend-status" role="status">'+esc(riftText(hint,{needed:p.needed}))+'</p>'+
     (acts?'<small class="rift-legend-acts">'+esc(riftText('legendActs',{acts}))+'</small>':'')+
     '<details data-ui-detail="rift-legend-choices"'+(p.ready&&!p.held?' open':'')+'><summary>'+esc(riftText('legendList'))+'</summary><div class="rift-legend-cards">'+
-    Object.values(rift.legendary).map(({id})=>'<div class="rift-legend-card"><strong>'+esc(riftLegendName(id))+'</strong><small>'+esc(riftText('legend.'+id+'.hint'))+'</small>'+
+    Object.values(rift.legendary).map(({id})=>'<div class="rift-legend-card" data-rift-scenario-card="'+esc(id)+'"><strong>'+esc(riftLegendName(id))+'</strong><small>'+esc(riftLegendScenario(id))+'</small>'+
       (p.ready&&!p.held?btn(riftText('legendClaim',{name:riftLegendName(id)}),'riftLegendClaim:'+id,!storeOk||full,'full'):'')+'</div>').join('')+'</div></details>'+
     '<details data-ui-detail="rift-legend-marks"><summary>'+esc(marks)+'</summary><p>'+esc(riftText('markHelp'))+'</p></details></section>';
 }
@@ -36285,13 +36438,18 @@ function riftLegendRunStatus(){
 }
 function riftStrip(){
   const run=s.run,x=run.stone,room=rift.current(s),rows=rift.rooms(run),f=s.fight,surge=run.phase==='surge';
-  const done=surge?rows.length:Math.min(rows.length,run.room),status=surge?riftText('surgeTime',{seconds:Math.ceil(Math.max(0,rift.surgeDuration-(f?.elapsed||0)))}):(room?riftText('room.'+room.kind):'');
+  const scenario=riftScenarioActive()?rift.scenarioStatus?.(s):null;
+  const done=surge?rows.length:Math.min(rows.length,run.room);
+  const status=surge?riftText('surgeTime',{seconds:Math.ceil(Math.max(0,rift.surgeDuration-(f?.elapsed||0)))}):
+    scenario?riftText('scenarioForm.'+scenario.form):(room?riftText('room.'+room.kind):'');
+  const progress=scenario?scenario.stage+'/'+scenario.total:Math.min(rows.length,run.room+1)+'/'+rows.length;
   const rules=f?rift.rules(s):null;
-  const phaseLabel=rules?.mechanic?riftText('mechanic.'+rules.mechanic+'.title'):riftText('phase.'+(rules?.phase??rift.themes[x.theme].phase));
-  return '<section class="rift-strip"'+(surge?' data-rift-surge':'')+'><div class="row"><strong>'+esc(riftStoneTitle(x))+' · '+riftTierBadge(x.tier)+'</strong><small>'+(surge?esc(riftText('surging')):Math.min(rows.length,run.room+1)+'/'+rows.length)+'</small></div>'+
+  const hasThemePhase=!surge&&!scenario&&f?.riftPhase&&rules?.phase!=='legend';
+  const phaseLabel=hasThemePhase?(rules?.mechanic?riftText('mechanic.'+rules.mechanic+'.title'):riftText('phase.'+(rules?.phase??rift.themes[x.theme].phase))):'';
+  return '<section class="rift-strip"'+(surge?' data-rift-surge':'')+(scenario?' data-rift-scenario-form="'+esc(scenario.form)+'"':'')+'><div class="row"><strong>'+esc(riftStoneTitle(x))+' · '+riftTierBadge(x.tier)+'</strong><small>'+(surge?esc(riftText('surging')):esc(progress))+'</small></div>'+
     '<progress aria-label="'+esc(riftText('roomsDone'))+'" value="'+done+'" max="'+rows.length+'"></progress><small>'+esc(status)+
-    (!surge&&f?.riftPhase?' · '+esc(phaseLabel)+' '+(f.riftPhase+1)+(f.riftShield?riftText('shield',{hp:Math.ceil(f.riftShield)}):''):'')+
-    '</small>'+(!surge?riftLegendRunStatus():'')+'<details data-ui-detail="rift-run-mods-'+x.id+'"><summary>'+LosI18n.t('ui.fragment.121')+''+rift.modifiers(x).length+')</summary>'+riftModifiers(x)+'</details></section>';
+    (hasThemePhase?' · '+esc(phaseLabel)+' '+(f.riftPhase+1)+(f.riftShield?riftText('shield',{hp:Math.ceil(f.riftShield)}):''):'')+
+    '</small>'+(!surge&&!riftScenarioActive()?riftLegendRunStatus():'')+'<details data-ui-detail="rift-run-mods-'+x.id+'"><summary>'+LosI18n.t('ui.fragment.121')+''+rift.modifiers(x).length+')</summary>'+riftModifiers(x)+'</details></section>';
 }
 function riftDecisionView(q){
   return '<section class="panel rift-panel rift-decision" data-rift-run data-rift-decision aria-labelledby="rift-decision-title">'+
@@ -36317,15 +36475,16 @@ function riftLegendDecisionView(q){
 function riftRunView(){
   const q=rift.decision(s);
   if(q)return riftDecisionView(q);
-  const legend=rift.legendChoice?.(s);
+  const fixed=riftScenarioActive(),legend=fixed?null:rift.legendChoice?.(s);
   if(legend)return riftLegendDecisionView(legend);
-  const room=rift.current(s),e=G.enemies.find(a=>a.id===room?.enemy),event=['altar','trial','cache'].includes(room?.kind);
+  const room=rift.current(s),e=G.enemies.find(a=>a.id===room?.enemy),event=!fixed&&['altar','trial','cache'].includes(room?.kind);
   if(!room||!e)return riftResult();
   return '<section class="panel rift-panel" data-rift-run>'+riftStrip()+'<div class="row">'+
     (room.kind==='cache'?echoArt('lost','chest'):room.kind==='boss'&&!Object.values(G.petMeta).some(m=>m.source===e.id)?bossCollectionArt(e.id,'tile'):enemyArt(e,'tile'))+
-    '<div><h2>'+esc(event?riftText('room.'+room.kind):displayEnemy(e))+'</h2><small>'+esc(event?riftText(room.kind):riftText('room.'+room.kind))+'</small></div></div>'+
-    '<div class="rift-actions">'+(event?btn(room.kind==='cache'?'Открыть':riftText('accept'),'riftChoice:yes',!storeOk,'primary')+btn('Пропустить','riftChoice:no',!storeOk):
-      btn(room.kind==='boss'?riftText('guardian'):'Продолжить','riftNext',!storeOk,'primary'))+'</div>'+riftMode()+
+    '<div><h2>'+esc(event?riftText('room.'+room.kind):displayEnemy(e))+'</h2>'+
+    (!fixed?'<small>'+esc(event?riftText(room.kind):riftText('room.'+room.kind))+'</small>':'')+'</div></div>'+
+    '<div class="rift-actions'+(fixed?' rift-primary-actions':'')+'">'+(event?btn(room.kind==='cache'?'Открыть':riftText('accept'),'riftChoice:yes',!storeOk,'primary')+btn('Пропустить','riftChoice:no',!storeOk):
+      btn(fixed?riftText('scenarioFight'):room.kind==='boss'?riftText('guardian'):'Продолжить','riftNext',!storeOk,'primary'))+'</div>'+(!fixed?riftMode():'')+
     btn(riftText('exit'),'riftQuit',!storeOk,'full')+'</section>';
 }
 function riftResult(){
@@ -36369,13 +36528,13 @@ function riftAction(k,v,rest){
       return !!(p?.ready&&!p.held&&(claimed=rift.claimLegend(s,v)));
     },
     riftLegendManual:()=>{
-      if(!riftTab||s.fight||!riftLegendCanEarn()||!rift.legendChoice?.(s)||(!state.auto&&!riftLegendAutoCast()))return false;
+      if(!riftTab||s.fight||riftScenarioActive()||!riftLegendCanEarn()||!rift.legendChoice?.(s)||(!state.auto&&!riftLegendAutoCast()))return false;
       if(riftLegendAutoCast()&&!G.configureCombatAuto(s,'toggle'))return false;
       state.auto=false;state.offline=false;
       return true;
     },
     riftLegendChoose:()=>{
-      if(!riftTab||s.fight)return false;
+      if(!riftTab||s.fight||riftScenarioActive())return false;
       const q=rift.legendChoice?.(s);
       return !!(q?.options.includes(v)&&rift.chooseLegend(s,v));
     },

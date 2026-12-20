@@ -3,6 +3,74 @@
   'use strict';
   const KEY='summoners-ui-language-v037';
   const PAIRS={
+  "rift.ui.scenarioForm.return": [
+    "Возвращение хранителя",
+    "Guardian returns"
+  ],
+  "rift.ui.scenarioForm.pursuit": [
+    "Хранитель перед погоней",
+    "Guardian before the chase"
+  ],
+  "rift.ui.scenarioForm.waveFinal": [
+    "Последняя волна",
+    "Final wave"
+  ],
+  "rift.ui.scenarioForm.wave": [
+    "Волна врагов",
+    "Enemy wave"
+  ],
+  "rift.ui.scenarioForm.keeperSecond": [
+    "Второй хранитель",
+    "Second guardian"
+  ],
+  "rift.ui.scenarioForm.keeperFirst": [
+    "Первый хранитель",
+    "First guardian"
+  ],
+  "rift.ui.scenarioForm.echo": [
+    "Призрачное эхо",
+    "Spectral echo"
+  ],
+  "rift.ui.scenarioForm.keeper": [
+    "Хранитель",
+    "Guardian"
+  ],
+  "rift.ui.scenarioFight": [
+    "Следующий бой",
+    "Next battle"
+  ],
+  "rift.ui.scenarioMarkWin": [
+    "Победа вручную: +1 метка",
+    "Manual victory: +1 mark"
+  ],
+  "rift.ui.scenarioMarkAuto": [
+    "Метка только без автобоя и автонавыков",
+    "Marks require no auto battle or auto-cast"
+  ],
+  "rift.ui.scenarioMarkTier": [
+    "Метка: ур. 150 и ступень VII–VIII",
+    "Mark: Lv. 150 and tier VII–VIII"
+  ],
+  "rift.ui.legend.reverse.scenario": [
+    "На 55% здоровья хранитель отступает. Догони его для финального боя.",
+    "At 55% health, the guardian retreats and returns after the chase."
+  ],
+  "rift.ui.legend.reverse.name": [
+    "Охота наоборот",
+    "Reverse Hunt"
+  ],
+  "rift.ui.legend.borrowed.scenario": [
+    "Три быстрые волны. Между ними вернётся часть маны, таймера нет.",
+    "Three fast waves. Recover some mana between them, with no time limit."
+  ],
+  "rift.ui.legend.duet.scenario": [
+    "Два разных хранителя подряд, без обычных комнат.",
+    "Face two different guardians in a row, with no regular rooms."
+  ],
+  "rift.ui.legend.echo.scenario": [
+    "Хранитель, затем его призрачное эхо с быстрыми магическими атаками.",
+    "Face the guardian, then its spectral echo with fast magic attacks."
+  ],
   "rift.ui.legendManual": [
     "Выключить автобой и автонавыки",
     "Turn off auto battle and auto-cast"
@@ -92,16 +160,16 @@
     "Completed: {acts}"
   ],
   "rift.ui.legendList": [
-    "Варианты именных камней",
-    "Named stone options"
+    "Сценарии именных камней",
+    "Named stone scenarios"
   ],
   "rift.ui.legendClaim": [
     "Взять: {name}",
     "Claim: {name}"
   ],
   "rift.ui.markHelp": [
-    "На 150-м уровне за цель именного камня на VII–VIII и победу без автобоя у хранителя дают метку. Две метки и обычные материалы позволяют выбрать конкретное свойство в кузнице.",
-    "At level 150, complete the named stone’s objective on VII–VIII and beat the guardian without auto battle to earn a mark. Spend two marks and regular materials to select an affix in the forge."
+    "На 150-м уровне пройди именной разлом VII–VIII без автобоя, автонавыков и офлайна, чтобы получить метку. Две метки и обычные материалы дают точный выбор свойства в кузнице.",
+    "At level 150, clear a tier VII–VIII named rift without auto battle, auto-cast, or offline play to earn a mark. Spend two marks and regular materials to select an affix in the forge."
   ],
   "rift.ui.legendChooseTitle": [
     "Выбор перед хранителем",
@@ -544,8 +612,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.7 · Именные разломы",
-    "V0.36.7 · Named Rifts"
+    "V0.36.8 · Именные разломы",
+    "V0.36.8 · Named Rifts"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
