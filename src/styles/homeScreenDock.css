@@ -11,3 +11,5 @@ html.home-screen-dock body>#app{
 html.home-screen-dock body:not(.art-entry)>#app{padding-bottom:8px}
 html.home-screen-dock body:is(.info-dialog-open,.inv-dialog-open)>#app{overflow:hidden}
 html.home-screen-dock #nav{grid-area:2/1;position:relative;inset:auto}
+/* The dock already has its own row; bulk actions belong after the item grid. */
+html.home-screen-dock .inv-bulk-submit{position:static;bottom:auto;z-index:auto}
