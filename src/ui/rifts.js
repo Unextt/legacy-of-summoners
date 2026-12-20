@@ -3,7 +3,7 @@ const riftText=(key,values)=>LosI18n.t('rift.ui.'+key,values);
 const riftExclusiveArt={riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'};
 const riftForgeModes=['reroll','rarity'];
 const riftTierNames=['I','II','III','IV','V','VI','VII','VIII'];
-let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null,riftLegendPreview=null,riftHallPane=null;
+let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftLegendPreview=null,riftHallPane=null;
 function riftOpenWorld(id){
   if(s.run||s.fight)return false;
   infoStack=[];infoReturn=null;tab='hunt';worldPage='rifts';regionOpen=false;riftPage=0;riftForge=null;riftHallPane=null;
@@ -269,7 +269,7 @@ function riftRunView(){
 }
 function riftResult(){
   const a=s.rifts.last;
-  if(!a||riftHiddenResult===a)return '';
+  if(!a||a.dismissed===true)return '';
   const loot=a.loot,values={gold:'Золото',xp:'Опыт',jp:'JP',...G.materials};
   const lootLines=Object.entries(loot).filter(([k,n])=>typeof n==='number'&&n&&Object.hasOwn(values,k)).map(([k,n])=>'<li>'+resourceArt(k,'mini')+' '+esc(Object.hasOwn(G.materials,k)?displayMaterial(k):uiLabel(values[k]))+' ×'+n+'</li>');
   const legend=riftLegendKey({legend:a.legend});
@@ -364,7 +364,13 @@ function riftAction(k,v,rest){
     return true;
   }
   if(k==='riftOpen'){if(riftOpenWorld(id))gameScroller.scrollTo(0,0);}
-  else if(k==='riftDismiss'){if(atHall)riftHiddenResult=state.last;}
+  else if(k==='riftDismiss'){
+    if(atHall&&state.last){
+      // Persist only the card's visibility; keep the outcome and its credited loot.
+      state.last.dismissed=true;
+      save();
+    }
+  }
   else if(k==='riftTier'){if(atHall&&validTier(id)){riftTier=id;checkEntry=true;}}
   else if(k==='riftPick'){if(rift.stone(s,id)&&(!atHall||!rift.stone(s,id).stored)){riftSelection=id;riftForge=null;}}
   else if(k==='riftPage'){riftPage+=v==='next'?1:-1;riftSelection=null;riftForge=null;}
