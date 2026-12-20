@@ -208,4 +208,11 @@ for(const [lv,t] of [[15,1],[50,3],[150,6],[150,7]]){
  assert(immediate<6,'liquidating the last stone must not guarantee a replacement');
  report('training recovery and liquidation',{trainingRefill:refill.id,immediateRandomReplacements:immediate});
 }
+{
+ const s=G.fresh('Reward preview QA'),x=stone(s,R,0,'forest',17797);
+ assert.deepEqual(JSON.parse(JSON.stringify(R.lootPreview(s,x,0))),
+  {equipment:true,echo:false,returnStone:true,practice:false},'tier I never drops a Rift Echo wing or relic');
+ assert.equal(R.lootPreview(s,x,1).echo,true,'tier II can drop an Echo item');
+ report('accurate first-tier preview',{equipment:true,echoI:false,echoII:true});
+}
 report('current Rift contract',{admissionReloadCases:band.length*tierIds.length,legacySnapshot:true,queue:true,wager:true});

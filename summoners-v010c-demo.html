@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.8</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#171a21"><meta name="apple-mobile-web-app-capable" content="yes"><title>Наследие призывателей — V0.36.9</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Призыватели"><style>
 :root{color-scheme:dark;--bg:#14171d;--panel:#20252d;--line:#434037;--gold:#dcc18c;--muted:#a5adb9;--green:#87bd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ede9e0;font:15px/1.45 system-ui,-apple-system,sans-serif}main{max-width:560px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 12px calc(88px + env(safe-area-inset-bottom))}h1,h2,h3,p{margin:0}h1{font:600 24px Georgia,serif;color:var(--gold)}h2{font:600 21px Georgia,serif;color:var(--gold);margin:0 0 12px}h3{font-size:15px}.muted,small{color:var(--muted)}small{font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stack{display:grid;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar{height:8px;background:#11151b;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;border-radius:10px}.hp{background:#bd5e65}.mp{background:#648ed1}.xp{background:#c3a771}.pet{background:#78ac91}.number{font-variant-numeric:tabular-nums}button,input{font:inherit}button{min-height:44px;background:#353a43;border:1px solid #67604e;color:#f2e7ce;border-radius:9px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button.primary{background:#6b5636;border-color:#b89a65}button.selected{border-color:var(--gold);color:var(--gold)}input{width:100%;background:#13171c;border:1px solid #62616a;border-radius:8px;padding:12px;color:white;font-size:16px}.enemy{width:100%;text-align:left;background:#272c34}.enemy span{display:block;color:var(--muted);font-size:12px}.big{font-size:42px;text-align:center;line-height:1.4}.center{text-align:center}.combat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.log{font-size:12px;max-height:154px;overflow:auto;color:#c6c7cb}.log div{padding:3px 0;border-bottom:1px solid #333842}nav{position:fixed;bottom:0;left:0;right:0;background:#1a1e25;border-top:1px solid #504b41;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px}nav button{font-size:11px;flex:1;max-width:91px;min-height:52px;padding:5px 2px;background:transparent;border-color:transparent}nav button b{display:block;font-size:19px}nav button.selected{background:#302e28}.tag{color:var(--gold);font-size:12px}.hero{padding:28px 14px;text-align:center}.hero p{margin:12px 0 20px}.currency{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 8px;color:var(--gold);font-size:13px}.toast{color:#d8b67e;font-size:12px}.item{padding:10px 0;border-bottom:1px solid #3b4048}.item:last-child{border:0}.full{width:100%}.danger{color:#e6a1a1}.battle-status{padding:9px;margin:6px 0;background:#171b22;border-radius:8px;color:#dfc899;font-size:13px}.danger-alert{background:#562c30;color:#ffd9c8;border:1px solid #c76a63}.effect-line{min-height:24px;color:#a6c5a9;font-size:12px;margin:5px 0}.pet-tools{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}button:focus-visible{outline:2px solid #ead3a2}@media(prefers-reduced-motion:no-preference){.fill{transition:width .15s}} .race-picker{border:1px solid var(--line);border-radius:8px;text-align:left;margin:12px 0;padding:8px}.race-choice{display:flex;align-items:center;gap:12px;padding:8px;min-height:44px}.race-choice input{width:20px;height:20px;flex-shrink:0;accent-color:#c3a771}.race-choice small{display:block}.race-choice b{font-size:14px}.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry p{margin:4px 0}.entry button{margin-top:5px;width:100%}
 /* R10a: mobile UI shell, no external assets */
 :root{--bg:#101319;--panel:#1b222b;--line:#36404a;--gold:#e5c992;--muted:#aeb8c7;--green:#92c7a6;--nav:#171d25;--surface:#242d38;--text:#f2eee6}
@@ -1491,6 +1491,10 @@ body[data-ui21-section="rifts"] .rift-actions button.selected:not(:disabled){bac
 .rift-legend-hall .rift-legend-status,.rift-legend-choice>p,.rift-hall-extras p{margin:0;font-size:.8rem;line-height:1.33}
 .rift-legend-hall .rift-legend-acts{color:var(--muted)}
 .rift-legend-hall .rift-legend-cards,.rift-legend-branches{display:grid;gap:5px}
+.rift-legend-hall .rift-legend-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0}
+.rift-legend-hall .rift-legend-tile{display:grid;align-content:center;justify-items:start;gap:2px;min-width:0;min-height:44px;padding:5px 7px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:.81rem;line-height:1.2}
+.rift-legend-hall .rift-legend-tile small{color:var(--gold,#ebc481);font-size:.72rem;line-height:1.15}
+.rift-legend-hall .rift-legend-tile:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .rift-legend-card{display:grid;gap:3px;min-width:0;padding:6px 8px;border:1px solid var(--theme-line,#685574);border-radius:6px}
 .rift-legend-card strong,.rift-legend-option strong{font-size:.86rem}
 .rift-legend-card small,.rift-legend-option small{font-size:.76rem;line-height:1.26}
@@ -7583,7 +7587,11 @@ const Rifts = (() => {
     ['echo','ice',['armor','heavy'],'armor'],
     ['duet','forest',['alternating','cadence'],'alternating'],
     ['borrowed','fire',['borrow','decline'],'decline'],
-    ['reverse','swamp',[],null]
+    ['reverse','swamp',[],null],
+    ['relay','ruins',[],null],
+    ['sanctuary','forest',[],null],
+    ['glass','sky',[],null],
+    ['flood','sunken',[],null]
   ].map(([id,theme,options,safe])=>[id,Object.freeze({id,theme,options:Object.freeze(options),safe,scenario:true})])));
   const lootBonus = [10, 20, 40, 80, 150, 250];
   const modCounts = [[0,0],[1,1],[2,3],[3,4],[5,6],[6,8]];
@@ -7789,6 +7797,21 @@ const Rifts = (() => {
       return [row('normal',vanguard,'wave'),row('normal',reinforcements.length?pick(reinforcements,rng):vanguard,'wave'),row('boss',first,'waveFinal')];
     }
     if(x.legend==='reverse')return [row('elite',first,'pursuit'),row('normal',mob(),'wave'),row('boss',first,'return')];
+    function patrol(pool,count){
+      const ids=[...new Set(pool)],chosen=[];
+      for(let i=0;i<count;i++){const j=Math.floor(rng()*ids.length);chosen.push(ids.splice(j,1)[0]);}
+      return chosen;
+    }
+    if(x.legend==='relay'){
+      const foes=patrol([...theme.mobs,...from('crypt').mobs],3);
+      return [row('elite',foes[0],'relayFirst'),row('elite',foes[1],'relaySecond'),row('boss',foes[2],'relayThird')];
+    }
+    if(x.legend==='sanctuary')return [row('elite',mob(),'sanctuaryWatch'),row('boss',first,'sanctuaryKeeper')];
+    if(x.legend==='glass')return [row('boss',first,'glassKeeper')];
+    if(x.legend==='flood'){
+      const foes=patrol([...theme.mobs,...from('swamp').mobs],2);
+      return [row('normal',foes[0],'floodWave'),row('normal',foes[1],'floodWave'),row('boss',first,'floodKeeper')];
+    }
     return null;
   }
   const routeCache=new WeakMap();
@@ -7824,7 +7847,7 @@ const Rifts = (() => {
     const q=stake(s,x,tier);
     if(!q)return null;
     const lv=levels[tier],relevant=relevanceFor(s.lv,lv)>.5&&!q.practice;
-    return {equipment:relevant,echo:relevant,returnStone:!x.legend&&(s.lv-lv<=12||lateReturn(s.lv,tier,q.practice)),practice:q.practice};
+    return {equipment:relevant,echo:relevant&&tier>=1,returnStone:!x.legend&&(s.lv-lv<=12||lateReturn(s.lv,tier,q.practice)),practice:q.practice};
   }
   function entryReason(s,x,tier=x?.tier){
     if(!x||x.stored)return 'Камень должен лежать в сумке';
@@ -7873,11 +7896,13 @@ const Rifts = (() => {
   function fightRules(run,row){
     const x=run.stone,modern=run.ruleset===version,lv=modern?recommended(x):legacyLevels[x.tier],aff=Object.fromEntries(modifiers(x).map(m=>[m.group,m.value]));
     const form=run.scenario===scenarioVersion?row.form:null;
-    const boss=row.kind==='boss'||['keeper','keeperFirst','pursuit'].includes(form),elite=!form&&['elite','trial','altar'].includes(row.kind);
+    const relay=['relayFirst','relaySecond','relayThird'].includes(form);
+    const boss=row.kind==='boss'&&!relay||['keeper','keeperFirst','pursuit'].includes(form);
+    const elite=relay||form==='sanctuaryWatch'||!form&&['elite','trial','altar'].includes(row.kind);
     const challenge=['trial','altar'].includes(row.kind);
     const target=enemies.find(e=>e.id===row.enemy);
     const authored=!form&&boss&&x.legend&&run.legendState?.choice!=='decline';
-    const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure'})[form];
+    const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure',sanctuaryKeeper:'ward'})[form];
     const id=authored?null:form?scenarioMechanic??null:mechanic(x),phase=authored||form&&!scenarioMechanic?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
     const surge=modern&&run.phase==='surge';
     const rules=enemyRules[row.enemy];
@@ -7894,7 +7919,10 @@ const Rifts = (() => {
     const [life,force,cadence]=({keeper:[.58,.78,1],echo:[.67,.82,.72],
       keeperFirst:[.74,.81,1],keeperSecond:[.76,.86,.92],
       wave:[.66,.77,.71],waveFinal:[.80,.84,.73],
-      pursuit:[.87,.77,1],return:[.66,.9,.88]})[form]??[1,1,1];
+      pursuit:[.87,.77,1],return:[.66,.9,.88],
+      relayFirst:[.61,.80,.94],relaySecond:[.68,.82,.92],relayThird:[.75,.85,.90],
+      sanctuaryWatch:[1.06,.92,.95],sanctuaryKeeper:[.78,.82,1],
+      glassKeeper:[.65,.90,1],floodWave:[.58,.81,.94],floodKeeper:[1.04,.87,.96]})[form]??[1,1,1];
     return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),
       maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1)*life)),
       atk:attack*attackScale*(1+extra/100)*(surge?1.12:1)*force,
@@ -7956,6 +7984,17 @@ const Rifts = (() => {
     if(active(s)&&s.run.scenario===scenarioVersion)s.run.scenarioManual=false;
     const l=legendFight(s);if(l)l.manual=false;
   }
+  function scenarioSwing(s,fallback){
+    if(rules(s)?.form!=='glassKeeper')return fallback;
+    s.run.glassStrike=((s.run.glassStrike??0)+1)%3;
+    if(s.run.glassStrike===0){note(s,'Серия хранителя закончилась: передышка');return 3.10;}
+    if(s.run.glassStrike===1)note(s,'Хранитель начинает серию');
+    return .86;
+  }
+  function scenarioTempo(s){
+    if(rules(s)?.form!=='floodKeeper')return 1;
+    return Math.floor(s.fight.elapsed/4)%2===0?1.52:.65;
+  }
   function legendHeavyFactor(s){
     const l=legendFight(s);
     return l&&!l.ready?l.choice==='heavy'?1.10:l.choice==='borrow'?1.25:1:1;
@@ -7981,6 +8020,8 @@ const Rifts = (() => {
       if(choice==='borrow')s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.40));
     }
     if(q.surge)f.bossNext=q.mechanic==='frenzy'?3:4;
+    if(q.form==='glassKeeper')f.enemyNext=1;
+    if(q.form==='floodKeeper')note(s,'Прилив: атаки хранителя учащаются');
     if(q.form==='echo')f.bossNext=4;
     if(q.form==='return')f.bossNext=4;
     return true;
@@ -8026,6 +8067,8 @@ const Rifts = (() => {
   }
   function pressure(s,dt,rng){
     const q=rules(s),f=s.fight;
+    if(q.form==='floodKeeper'&&Math.floor(f.elapsed/4)!==Math.floor((f.elapsed-dt)/4))
+      note(s,scenarioTempo(s)>1?'Прилив: атаки хранителя учащаются':'Отлив: атаки хранителя замедляются');
     if(q.form==='pursuit'&&f.hp<=f.maxHp*.55){pursuitEscapes(s);return true;}
     // Borrowed Time has no encounter timer. The general offline budget keeps
     // catch-up bounded; the waves use no recurring corruption damage.
@@ -8104,12 +8147,13 @@ const Rifts = (() => {
     if(run.phase==='surge')return settleDecision(s,'won');
     // Overkill still makes the first guardian retreat instead of double-crediting it.
     if(row.form==='pursuit')return pursuitEscapes(s);
-    const previous=row.form==='keeper'?s.fight:null;
+    const continuous=['keeper','relayFirst','relaySecond'].includes(row.form);
+    const previous=continuous?s.fight:null;
     s.fight=null;run.kills++;s.kills++;
     if(row.kind==='boss'){finish(s,e);return;}
-    if(row.form==='keeper'){
+    if(continuous){
       run.room++;
-      note(s,'Призрачное эхо сменяет хранителя');
+      note(s,row.form==='keeper'?'Призрачное эхо сменяет хранителя':'Следующий дозорный сменяет поверженного');
       if(begin(s)&&previous){
         const f=s.fight;
         // The player is still in the same encounter; only the enemy changes.
@@ -8125,7 +8169,8 @@ const Rifts = (() => {
       run.room++;
       return;
     }
-    s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*.20));
+    if(row.form==='sanctuaryWatch')note(s,'Тихая гавань восстанавливает часть здоровья');
+    s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*(row.form==='sanctuaryWatch'?.35:.20)));
     s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.24));
     run.room++;
   }
@@ -8188,7 +8233,7 @@ const Rifts = (() => {
       s[id]++;loot[id]=1;
     }
     const copies=BossCollection.count(s,e.id);
-    if(!practice&&(!modern||x.tier>0&&e.lv<=lv+12)&&copies<18&&rng()<.028*lootFactor){
+    if(!practice&&(x.legend!=='relay'||Object.hasOwn(bossCards,e.id))&&(!modern||x.tier>0&&e.lv<=lv+12)&&copies<18&&rng()<.028*lootFactor){
       BossCollection.onVictory(s,e,()=>0);
       loot.boss=e.id;
     }
@@ -8368,7 +8413,8 @@ const Rifts = (() => {
     if(run.scenario!==undefined){
       if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||
         run.boon!==0||run.risk!==0||run.kills!==(run.stone.legend==='reverse'?Math.max(0,run.room-1):run.room))return false;
-    }else if(run.scenarioManual!==undefined||run.stone.legend==='reverse')return false;
+      if(run.glassStrike!==undefined&&(run.stone.legend!=='glass'||!validInt(run.glassStrike,0,2)||!f))return false;
+    }else if(run.scenarioManual!==undefined||run.glassStrike!==undefined||['reverse','relay','sanctuary','glass','flood'].includes(run.stone.legend))return false;
     if(run.stone.legend&&(s.rifts.stones.some(x=>x.legend)||run.ruleset!==version||run.phase||
       (run.scenario===undefined&&(run.legendState===undefined?!!f&&row.kind==='boss':row.kind!=='boss'||!validLegendState(run.stone.legend,run.legendState))))||
       !run.stone.legend&&run.legendState!==undefined)return false;
@@ -8391,7 +8437,7 @@ const Rifts = (() => {
     return true;
   }
   return {unlock,capacity,surgeDuration:surgeLimit,levels,themes,mods,bonus,recommended,unlockedTier,modifiers,blank,active,stone,offer,move,sell,salePrice,
-    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,scenarioStatus,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
+    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,scenarioStatus,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,scenarioSwing,scenarioTempo,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
     shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offlineReady,offline,restore,resume};
 })();
 
@@ -9600,6 +9646,7 @@ if(s.fight?.dom){const f=s.fight,x=f.dom,e=enemies.find(a=>a.id===f.id),before=r
 if(Rifts.active(s)){
  const run=s.run,row=Rifts.current(s),finished=row?.kind==='boss'&&run.phase!=='surge',before=finished?rewardSnapshot(s):null,auto=s.rifts.auto;
  if(row?.form==='keeper')meterFinish(s,'Появилось эхо');
+ else if(row?.form==='relayFirst'||row?.form==='relaySecond')meterFinish(s,'Смена дозора');
  else if(row?.form!=='pursuit'){meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});}
  Rifts.victory(s);
  // Intermediate rooms have no crate/drop payout. The completed rift uses the
@@ -9806,7 +9853,7 @@ if(e.boss||meeting?.heavy||dungeonHeavy){if(f.telegraph>0){f.telegraph=Math.max(
  if(Roots.heavyWarn(s)){note(s,'Враг готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}
 }else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 if(!oldTelegraph&&f.telegraph>0){const q=PetEvolution.read(s);if(q)PetEvolution.telegraph(s,q);}
-f.enemyNext-=dt*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:rift?.boss&&rift.mechanic==='frenzy'&&(rift.surge||f.hp<f.maxHp/2)?1.25:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.fight===f&&s.hp<=0)defeat(s);}}
+f.enemyNext-=dt*(rift?.form==='floodKeeper'?Rifts.scenarioTempo(s):1)*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:rift?.boss&&rift.mechanic==='frenzy'&&(rift.surge||f.hp<f.maxHp/2)?1.25:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.form==='glassKeeper'?Rifts.scenarioSwing(s,rift.interval):rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.fight===f&&s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
 const petEvolutionCanAfford=(s,cost)=>s.mp>=cost||PetEvolution.runeCan(s,PetEvolution.read(s),cost);
 function cast(s,k,rng=Math.random){rng=Rifts.random(s,rng);const f=s.fight,a=racialSkill(s,k),lv=s.skill[k];if(!f||!a||!lv||!canLearn(s,k)||((a.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!s.pets[s.activePet])||!ready(f,k)||!petEvolutionCanAfford(s,skillMp(s,k)))return false;const preMana=s.mp,cost=skillMp(s,k),q=PetEvolution.read(s);s.mp-=cost;PetEvolution.spend(s,q,cost);f.cd[k]=a.cd;Echo.cooldown(s,k);if(a.cast){const plan=PetEvolution.tail(s,q,'cast',()=>speedPlan(a.cast,combatTraits(s).castSpeed,f.castCredit||0));f.castCredit=plan.credit;f.casting={key:k,left:plan.time,preMana};note(s,`Подготовка: ${a.name}`);vfxEvent(s,f,'castStart',{source:'hero',skillId:k,target:'hero'});}else resolve(s,k,rng,preMana);return true;}
@@ -10071,6 +10118,106 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   'use strict';
   const KEY='summoners-ui-language-v037';
   const PAIRS={
+  "rift.ui.legend.relay.name": [
+    "Смена караула",
+    "Changing of the Guard"
+  ],
+  "rift.ui.legend.relay.scenario": [
+    "Три разных элитных врага сменяют друг друга без передышки.",
+    "Three different elites replace each other without a break."
+  ],
+  "rift.ui.legend.sanctuary.name": [
+    "Тихая гавань",
+    "Quiet Haven"
+  ],
+  "rift.ui.legend.sanctuary.scenario": [
+    "После первого боя вернётся до 35% максимального здоровья. Затем бой с хранителем.",
+    "After the first fight, recover up to 35% of max health, then face the guardian."
+  ],
+  "rift.ui.legend.glass.name": [
+    "Хрупкий трон",
+    "Fragile Throne"
+  ],
+  "rift.ui.legend.glass.scenario": [
+    "Один хранитель с малым запасом здоровья: три быстрые атаки, затем пауза.",
+    "One fragile guardian: three quick attacks, then a pause."
+  ],
+  "rift.ui.legend.flood.name": [
+    "Прилив теней",
+    "Shadow Tide"
+  ],
+  "rift.ui.legend.flood.scenario": [
+    "Два боя до хранителя. Он чередует быстрые и медленные атаки каждые 4 секунды.",
+    "Two fights before the guardian, who alternates fast and slow attacks every 4 seconds."
+  ],
+  "rift.ui.legendInStorage": [
+    "На складе",
+    "In storage"
+  ],
+  "rift.ui.legendInBag": [
+    "В сумке",
+    "In bag"
+  ],
+  "rift.ui.scenarioForm.relayFirst": [
+    "Первый дозорный",
+    "First sentinel"
+  ],
+  "rift.ui.scenarioForm.relaySecond": [
+    "Второй дозорный",
+    "Second sentinel"
+  ],
+  "rift.ui.scenarioForm.relayThird": [
+    "Последний дозорный",
+    "Final sentinel"
+  ],
+  "rift.ui.scenarioForm.sanctuaryWatch": [
+    "Страж гавани",
+    "Haven sentinel"
+  ],
+  "rift.ui.scenarioForm.sanctuaryKeeper": [
+    "Хранитель гавани",
+    "Haven guardian"
+  ],
+  "rift.ui.scenarioForm.glassKeeper": [
+    "Хранитель трона",
+    "Throne guardian"
+  ],
+  "rift.ui.scenarioForm.floodWave": [
+    "Волна врагов",
+    "Enemy wave"
+  ],
+  "rift.ui.scenarioForm.floodKeeper": [
+    "Хранитель прилива",
+    "Tide guardian"
+  ],
+  "rift.log.glassPause": [
+    "Серия хранителя закончилась: передышка",
+    "The guardian pauses after its attack burst"
+  ],
+  "rift.log.glassBurst": [
+    "Хранитель начинает серию",
+    "The guardian begins an attack burst"
+  ],
+  "rift.log.floodRush": [
+    "Прилив: атаки хранителя учащаются",
+    "High tide: the guardian attacks faster"
+  ],
+  "rift.log.floodEbb": [
+    "Отлив: атаки хранителя замедляются",
+    "Low tide: the guardian attacks slower"
+  ],
+  "rift.log.relayHandoff": [
+    "Следующий дозорный сменяет поверженного",
+    "The next sentinel replaces the defeated one"
+  ],
+  "rift.log.sanctuaryHeal": [
+    "Тихая гавань восстанавливает часть здоровья",
+    "Quiet Haven restores some health"
+  ],
+  "rift.log.relayMeter": [
+    "Смена дозора",
+    "Sentinel handoff"
+  ],
   "rift.ui.scenarioForm.return": [
     "Возвращение хранителя",
     "Guardian returns"
@@ -10680,8 +10827,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.8 · Именные разломы",
-    "V0.36.8 · Named Rifts"
+    "V0.36.9 · Именные разломы",
+    "V0.36.9 · Named Rifts"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -30142,6 +30289,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
     "На паузе",
     "Paused"
   ],
+  "rift.ui.queuePauseAfter": [
+    "Пауза после разлома",
+    "Pause queue after this rift"
+  ],
+  "rift.ui.queuePauseCancel": [
+    "Отменить паузу очереди",
+    "Cancel queue pause"
+  ],
   "rift.ui.tiersCleared": [
     "Ступеней пройдено",
     "Tiers cleared"
@@ -34028,6 +34183,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio(
   const placeholders=text=>[...text.matchAll(/\{([a-zA-Z][\w]*)\}/g)].map(m=>m[1]).sort();
   // Render saved Russian system messages without changing saves or combat rules.
   const messageKeys=new Map([["Сохранение недоступно. Обнови страницу.","message.0"],["Покупка или продажа недоступна.","message.1"],["Не удалось сохранить сделку. Изменения отменены.","message.2"],["Офлайн-охота остановлена","message.3"],["Не удалось сохранить остановку. Не закрывай игру.","message.4"],["Свойство пробуждено","message.5"],["Пробуждение недоступно","message.6"],["Проверь здоровье, добычу и условия входа","message.7"],["Встреча принята","message.8"],["Встреча пропущена","message.9"],["Освободи ячейку инвентаря.","message.10"],["Предложение изменилось. Проверь цену.","message.13"],["Товар куплен","message.14"],["Лот выставлен","message.15"],["Лот возвращён","message.16"],["Выручка получена","message.17"],["Ресурсы перемещены","message.18"],["Обмен выполнен","message.19"],["Герой восстановлен","message.20"],["Выбранная карта или приручение недоступны.","message.21"],["Контракт принят","message.22"],["Награда получена","message.23"],["Оплата получена","message.24"],["Покупка совершена","message.25"],["Покупка недоступна.","message.26"],["Предмет продан","message.27"],["Предмет разобран","message.28"],["Свойство изменено","message.29"],["Заточка перенесена","message.30"],["Камень создан","message.31"],["Камни обменяны","message.32"],["Предмет улучшен","message.33"],["Предмет восстановлен","message.34"],["Камень установлен","message.35"],["Уровень профессии повышен","message.36"],["Пассивный навык улучшен","message.37"],["Талант улучшен","message.38"],["Таланты сброшены","message.39"],["Навык улучшен","message.40"],["Сначала заверши бой или останови офлайн-охоту.","message.41"],["Аура изменена","message.42"],["Получен сундук стихий","message.43"],["Защита питомца изменена","message.44"],["Питомец отпущен","message.45"],["Профиль обновлён в другом окне. Открой игру заново.","message.46"],["Изменение не сохранено. Ресурсы возвращены.","message.47"],["Не удалось подтвердить сохранение.","message.48"],["Награда недоступна. Проверь условия и место в сумке.","message.49"],["Сохранение занято. Повтори попытку.","message.50"],["Не удалось сохранить. Золото и свойства не изменены.","message.51"],["Результат сохранён","message.52"],["Сохранение разлома недоступно. Обнови страницу.","message.53"],["Не удалось проверить сохранение. Освободи место и открой игру снова.","message.54"],["Не удалось сохранить чат.","message.55"],["Сохранение недоступно.","message.56"],["Не удалось сохранить поединок.","message.57"],["Титул изменён","message.59"],["Инвентарь заполнен: добыча продана.","log.0"],["Ценная добыча сохранена отдельно. Освободи место в сумке.","log.1"],["Неудача. Предмет сохранён.","log.2"],["Объединение карт не удалось.","log.3"],["Тяжёлая атака прервана!","log.4"],["Боевой разгон","log.5"],["Неудача. Донор сохранён.","log.6"],["Неудача. Донор израсходован.","log.7"],["Дубликат карты максимального ранга продан.","log.8"],["Ты отступил в лагерь.","log.9"],["Комната очищена. Можно перейти дальше.","log.10"],["Найден ключ скрытого подземелья.","log.11"],["Промах героя","log.12"],["Уклонение от атаки","log.13"],["Вторая жизнь: реликвия спасла от смертельного удара","log.14"],["Сокровищница добавлена к итоговой добыче","log.15"],["Из разлома выходит второй противник","log.16"],["Добыча: зелье","log.17"],["Добыча: куб заточки","log.18"],["Получены кристаллы","log.19"],["Приручение не удалось. Карта сохранена.","log.20"],["Приручение не удалось. Карта израсходована.","log.21"],["Добыча: куб защиты","log.22"],["Добыча: куб навыков","log.23"],["Усилитель добычи: дополнительный куб атаки","log.24"],["Редкая добыча: бонус золота и куб навыков","log.25"],["Босс готовит тяжёлую атаку!","log.26"],["Враг готовит тяжёлую атаку!","log.extra.dungeonHeavy"],["Забери ценную добычу","log.27"],["Низкое здоровье","log.28"],["Мало маны","log.29"],["Зелья закончились","log.30"],["Инвентарь заполнен","log.31"],["Обнаружена случайная встреча","log.32"],["Не удалось начать бой","log.33"],["Поражение","log.34"],["Засада","log.71"],["Железный покров","log.72"],["Морозный покров","log.73"],["Звёздный импульс","log.74"],["Пикирование","log.75"],["Рунный барьер","log.76"],["Благословение","log.77"],["Дыхание древних","log.78"],["Выбери доступного обычного противника","log.extra.0"],["Сначала выйди из подземелья","log.extra.1"],["Сначала заверши текущий бой","log.extra.2"],["Восстанови здоровье","log.extra.3"],["Получены кристаллы шопа","log.extra.4"]]);
+  for(const [key,[ru]] of Object.entries(PAIRS))if(key.startsWith('rift.log.'))messageKeys.set(ru,key);
   const messagePrefixes=[["Добыча: камень разлома «","log.53"],["Автоохота остановлена: ","log.51"],["Фильтр добычи: продано ","log.52"],["Разобрано предметов: ","message.12"],["Зачарование питомца: ","log.42"],["Подземелье пройдено: ","log.50"],["Награда за задание: ","log.45"],["Приручение успешно: ","log.64"],["Продано предметов: ","message.11"],["Предмет повреждён: ","log.36"],["Уровень профессии: ","log.38"],["Задание выполнено: ","log.44"],["Случайная встреча: ","log.59"],["Редкий противник: ","log.60"],["Критический удар: ","log.66"],["Получено наград: ","message.58"],["Добыча получена: ","log.35"],["Новая профессия: ","log.39"],["Питомец отпущен: ","log.41"],["Аукцион: продано ","log.70"],["Специализация: ","log.40"],["Получен титул: ","log.43"],["Открыт разлом «","log.54"],["Порча разлома: ","log.55"],["Разлом закрыт: ","log.57"],["Новый уровень: ","log.58"],["Тяжёлая атака: ","log.67"],["Пустая карта: ","log.63"],["Карта навыка: ","log.65"],["Карта босса: ","log.48"],["Тройной укус ","log.69"],["Приручение: ","log.61"],["Подготовка: ","log.68"],["Спутники · ","log.56"],["Дубликат: ","log.47"],["Добыча: ","log.46"],["Карта ","log.37"],["Вход: ","log.49"],["Бой: ","log.62"]];
   const messageNames=new Map(Object.entries(PAIRS).filter(([key])=>/\.(?:name)$/.test(key)).map(([key,[ru,en]])=>[ru,en]));
   function translateMessage(value,locale,t){
@@ -36265,7 +36421,7 @@ const riftText=(key,values)=>LosI18n.t('rift.ui.'+key,values);
 const riftExclusiveArt={riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'};
 const riftForgeModes=['reroll','rarity','up','down'];
 const riftTierNames=['I','II','III','IV','V','VI','VII','VIII'];
-let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null;
+let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null,riftLegendPreview=null;
 function riftOpenWorld(id){
   if(s.run||s.fight)return false;
   infoStack=[];infoReturn=null;tab='hunt';worldPage='rifts';regionOpen=false;riftPage=0;riftForge=null;
@@ -36383,10 +36539,14 @@ function riftDetail(x,trade){
       (q?'<div class="rift-preview"><b>'+esc(riftText('stoneGrade',{grade:riftTierBadge(q.out.tier),rarity:displayName('rarity',q.out.rarity)}))+riftText('lootBonus',{bonus:rift.bonus(q.out)})+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+riftModifiers(q.out)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
     '<div class="rift-actions rift-stone-management">'+moves+'</div></article>';
 }
+function riftCanPauseQueueAfter(){
+  return rift.active(s)&&!s.run.stone.legend&&s.rifts.auto&&s.rifts.queue.length>0;
+}
 function riftMode(){
-  const state=s.rifts;
+  const state=s.rifts,paused=state.queuePaused;
   return '<div class="rift-actions">'+btn(riftText(state.auto?'autoOn':'autoOff'),'riftMode:auto',!storeOk,state.auto?'selected':'')+
-    btn(riftText(state.offline?'offlineOn':'offlineOff'),'riftMode:offline',!storeOk||!state.auto,state.offline?'selected':'')+'</div>';
+    btn(riftText(state.offline?'offlineOn':'offlineOff'),'riftMode:offline',!storeOk||!state.auto,state.offline?'selected':'')+
+    (riftCanPauseQueueAfter()?btn(riftText(paused?'queuePauseCancel':'queuePauseAfter'),'riftQueueAfter:'+(paused?'cancel':'pause'),!storeOk,paused?'selected':''):'')+'</div>';
 }
 function riftQueueView(){
   const state=s.rifts,rows=state.queue.map(id=>rift.stone(s,id)).filter(Boolean);
@@ -36405,13 +36565,21 @@ function riftLegendHall(p){
   const acts=p.acts.map(key=>displayName('rift',key)).join(' · ');
   const full=s.rifts.stones.filter(x=>!x.stored).length>=rift.capacity;
   const hint=p.held?'legendHeld':p.ready?(full?'legendBagFull':'legendReady'):'legendEarn';
+  const choices=rift.legendary,held=s.rifts.stones.find(x=>riftLegendKey(x));
+  const owned=riftLegendKey(held),selected=Object.hasOwn(choices,riftLegendPreview)?riftLegendPreview:owned??Object.keys(choices)[0];
+  const cards=Object.keys(choices).map(id=>{
+    const active=id===selected;
+    const label=esc(riftLegendName(id));
+    const place=id===owned?'<small>'+esc(riftText(held.stored?'legendInStorage':'legendInBag'))+'</small>':'';
+    return '<button type="button" class="rift-legend-tile'+(active?' selected':'')+'" data-act="riftLegendPreview:'+esc(id)+'" aria-pressed="'+active+'" aria-controls="rift-legend-preview">'+label+place+'</button>';
+  }).join('');
   return '<section class="panel rift-legend-hall" data-rift-jump="legend" tabindex="-1" aria-labelledby="rift-legend-heading">'+
     '<div class="row"><h2 id="rift-legend-heading">'+esc(riftText('namedStones'))+'</h2><small class="rift-named-label">'+esc(count)+'</small></div>'+
     '<p class="rift-legend-status" role="status">'+esc(riftText(hint,{needed:p.needed}))+'</p>'+
     (acts?'<small class="rift-legend-acts">'+esc(riftText('legendActs',{acts}))+'</small>':'')+
-    '<details data-ui-detail="rift-legend-choices"'+(p.ready&&!p.held?' open':'')+'><summary>'+esc(riftText('legendList'))+'</summary><div class="rift-legend-cards">'+
-    Object.values(rift.legendary).map(({id})=>'<div class="rift-legend-card" data-rift-scenario-card="'+esc(id)+'"><strong>'+esc(riftLegendName(id))+'</strong><small>'+esc(riftLegendScenario(id))+'</small>'+
-      (p.ready&&!p.held?btn(riftText('legendClaim',{name:riftLegendName(id)}),'riftLegendClaim:'+id,!storeOk||full,'full'):'')+'</div>').join('')+'</div></details>'+
+    '<div class="rift-legend-cards" role="group" aria-label="'+esc(riftText('legendList'))+'">'+cards+'</div>'+
+    (selected?'<div class="rift-legend-card" id="rift-legend-preview" data-rift-scenario-card="'+esc(selected)+'"><strong>'+esc(riftLegendName(selected))+'</strong><small>'+esc(riftLegendScenario(selected))+'</small>'+
+      (p.ready&&!p.held?btn(esc(riftText('legendClaim',{name:riftLegendName(selected)})),'riftLegendClaim:'+selected,!storeOk||full,'full primary'):'')+'</div>':'')+
     '<details data-ui-detail="rift-legend-marks"><summary>'+esc(marks)+'</summary><p>'+esc(riftText('markHelp'))+'</p></details></section>';
 }
 function riftPageView(){
@@ -36541,6 +36709,13 @@ function riftAction(k,v,rest){
     riftEnter:()=>atHall&&(tier===undefined||validTier(tier))&&rift.enter(s,id,tier),
     riftQueue:()=>atHall&&(tier===undefined||validTier(tier))&&rift.toggleQueue(s,id,tier),
     riftQueueControl:()=>atHall&&(v==='resume'?rift.resumeQueue(s):v==='pause'&&rift.pauseQueue(s)),
+    riftQueueAfter:()=>{
+      if(!riftTab||!riftCanPauseQueueAfter())return false;
+      if(v==='pause'&&!state.queuePaused)return rift.pauseQueue(s);
+      // Hall resume starts/consumes the head stone; here we unpause without starting it.
+      if(v==='cancel'&&state.queuePaused){state.queuePaused=false;return true;}
+      return false;
+    },
     riftDecision:()=>riftTab&&!s.fight&&['risk','bank'].includes(v)&&rift.resolveDecision(s,v==='risk'),
     riftMove:()=>['bag','store'].includes(rest[1])&&rift.move(s,id,rest[1]==='store'),
     riftForge:()=>rift.forge(s,id,rest[1]),
@@ -36553,6 +36728,14 @@ function riftAction(k,v,rest){
     riftChoice:()=>rift.choose(s,v==='yes')
   };
   if(k==='riftJump'){if(atHall)riftJump(v,true);return true;}
+  if(k==='riftLegendPreview'){
+    if(atHall&&Object.hasOwn(rift.legendary??{},v)&&v!==riftLegendPreview){
+      riftLegendPreview=v;
+      render();
+      app.querySelector('.rift-legend-tile[aria-pressed="true"]')?.focus({preventScroll:true});
+    }
+    return true;
+  }
   if(k==='riftQuit'){triggerSafeConfirm('leaveRift',k);return true;}
   if(k==='riftSell'){
     const x=rift.stone(s,id);

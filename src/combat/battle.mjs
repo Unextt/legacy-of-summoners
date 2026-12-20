@@ -255,6 +255,7 @@ if(s.fight?.dom){const f=s.fight,x=f.dom,e=enemies.find(a=>a.id===f.id),before=r
 if(Rifts.active(s)){
  const run=s.run,row=Rifts.current(s),finished=row?.kind==='boss'&&run.phase!=='surge',before=finished?rewardSnapshot(s):null,auto=s.rifts.auto;
  if(row?.form==='keeper')meterFinish(s,'Появилось эхо');
+ else if(row?.form==='relayFirst'||row?.form==='relaySecond')meterFinish(s,'Смена дозора');
  else if(row?.form!=='pursuit'){meterFinish(s,'Победа');vfxEvent(s,f,'result',{clip:'win'});}
  Rifts.victory(s);
  // Intermediate rooms have no crate/drop payout. The completed rift uses the
@@ -461,7 +462,7 @@ if(e.boss||meeting?.heavy||dungeonHeavy){if(f.telegraph>0){f.telegraph=Math.max(
  if(Roots.heavyWarn(s)){note(s,'Враг готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}
 }else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 if(!oldTelegraph&&f.telegraph>0){const q=PetEvolution.read(s);if(q)PetEvolution.telegraph(s,q);}
-f.enemyNext-=dt*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:rift?.boss&&rift.mechanic==='frenzy'&&(rift.surge||f.hp<f.maxHp/2)?1.25:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.fight===f&&s.hp<=0)defeat(s);}}
+f.enemyNext-=dt*(rift?.form==='floodKeeper'?Rifts.scenarioTempo(s):1)*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:rift?.boss&&rift.mechanic==='frenzy'&&(rift.surge||f.hp<f.maxHp/2)?1.25:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.form==='glassKeeper'?Rifts.scenarioSwing(s,rift.interval):rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.fight===f&&s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
 const petEvolutionCanAfford=(s,cost)=>s.mp>=cost||PetEvolution.runeCan(s,PetEvolution.read(s),cost);
 function cast(s,k,rng=Math.random){rng=Rifts.random(s,rng);const f=s.fight,a=racialSkill(s,k),lv=s.skill[k];if(!f||!a||!lv||!canLearn(s,k)||((a.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!s.pets[s.activePet])||!ready(f,k)||!petEvolutionCanAfford(s,skillMp(s,k)))return false;const preMana=s.mp,cost=skillMp(s,k),q=PetEvolution.read(s);s.mp-=cost;PetEvolution.spend(s,q,cost);f.cd[k]=a.cd;Echo.cooldown(s,k);if(a.cast){const plan=PetEvolution.tail(s,q,'cast',()=>speedPlan(a.cast,combatTraits(s).castSpeed,f.castCredit||0));f.castCredit=plan.credit;f.casting={key:k,left:plan.time,preMana};note(s,`Подготовка: ${a.name}`);vfxEvent(s,f,'castStart',{source:'hero',skillId:k,target:'hero'});}else resolve(s,k,rng,preMana);return true;}

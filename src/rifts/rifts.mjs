@@ -28,7 +28,11 @@ const Rifts = (() => {
     ['echo','ice',['armor','heavy'],'armor'],
     ['duet','forest',['alternating','cadence'],'alternating'],
     ['borrowed','fire',['borrow','decline'],'decline'],
-    ['reverse','swamp',[],null]
+    ['reverse','swamp',[],null],
+    ['relay','ruins',[],null],
+    ['sanctuary','forest',[],null],
+    ['glass','sky',[],null],
+    ['flood','sunken',[],null]
   ].map(([id,theme,options,safe])=>[id,Object.freeze({id,theme,options:Object.freeze(options),safe,scenario:true})])));
   const lootBonus = [10, 20, 40, 80, 150, 250];
   const modCounts = [[0,0],[1,1],[2,3],[3,4],[5,6],[6,8]];
@@ -234,6 +238,21 @@ const Rifts = (() => {
       return [row('normal',vanguard,'wave'),row('normal',reinforcements.length?pick(reinforcements,rng):vanguard,'wave'),row('boss',first,'waveFinal')];
     }
     if(x.legend==='reverse')return [row('elite',first,'pursuit'),row('normal',mob(),'wave'),row('boss',first,'return')];
+    function patrol(pool,count){
+      const ids=[...new Set(pool)],chosen=[];
+      for(let i=0;i<count;i++){const j=Math.floor(rng()*ids.length);chosen.push(ids.splice(j,1)[0]);}
+      return chosen;
+    }
+    if(x.legend==='relay'){
+      const foes=patrol([...theme.mobs,...from('crypt').mobs],3);
+      return [row('elite',foes[0],'relayFirst'),row('elite',foes[1],'relaySecond'),row('boss',foes[2],'relayThird')];
+    }
+    if(x.legend==='sanctuary')return [row('elite',mob(),'sanctuaryWatch'),row('boss',first,'sanctuaryKeeper')];
+    if(x.legend==='glass')return [row('boss',first,'glassKeeper')];
+    if(x.legend==='flood'){
+      const foes=patrol([...theme.mobs,...from('swamp').mobs],2);
+      return [row('normal',foes[0],'floodWave'),row('normal',foes[1],'floodWave'),row('boss',first,'floodKeeper')];
+    }
     return null;
   }
   const routeCache=new WeakMap();
@@ -269,7 +288,7 @@ const Rifts = (() => {
     const q=stake(s,x,tier);
     if(!q)return null;
     const lv=levels[tier],relevant=relevanceFor(s.lv,lv)>.5&&!q.practice;
-    return {equipment:relevant,echo:relevant,returnStone:!x.legend&&(s.lv-lv<=12||lateReturn(s.lv,tier,q.practice)),practice:q.practice};
+    return {equipment:relevant,echo:relevant&&tier>=1,returnStone:!x.legend&&(s.lv-lv<=12||lateReturn(s.lv,tier,q.practice)),practice:q.practice};
   }
   function entryReason(s,x,tier=x?.tier){
     if(!x||x.stored)return 'Камень должен лежать в сумке';
@@ -318,11 +337,13 @@ const Rifts = (() => {
   function fightRules(run,row){
     const x=run.stone,modern=run.ruleset===version,lv=modern?recommended(x):legacyLevels[x.tier],aff=Object.fromEntries(modifiers(x).map(m=>[m.group,m.value]));
     const form=run.scenario===scenarioVersion?row.form:null;
-    const boss=row.kind==='boss'||['keeper','keeperFirst','pursuit'].includes(form),elite=!form&&['elite','trial','altar'].includes(row.kind);
+    const relay=['relayFirst','relaySecond','relayThird'].includes(form);
+    const boss=row.kind==='boss'&&!relay||['keeper','keeperFirst','pursuit'].includes(form);
+    const elite=relay||form==='sanctuaryWatch'||!form&&['elite','trial','altar'].includes(row.kind);
     const challenge=['trial','altar'].includes(row.kind);
     const target=enemies.find(e=>e.id===row.enemy);
     const authored=!form&&boss&&x.legend&&run.legendState?.choice!=='decline';
-    const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure'})[form];
+    const scenarioMechanic=({keeper:'ward',echo:'exposure',keeperFirst:'ward',keeperSecond:'frenzy',pursuit:'frenzy',return:'exposure',sanctuaryKeeper:'ward'})[form];
     const id=authored?null:form?scenarioMechanic??null:mechanic(x),phase=authored||form&&!scenarioMechanic?'legend':modern?({ward:'barrier',frenzy:'fury',exposure:'curse'})[id]:themes[x.theme].phase;
     const surge=modern&&run.phase==='surge';
     const rules=enemyRules[row.enemy];
@@ -339,7 +360,10 @@ const Rifts = (() => {
     const [life,force,cadence]=({keeper:[.58,.78,1],echo:[.67,.82,.72],
       keeperFirst:[.74,.81,1],keeperSecond:[.76,.86,.92],
       wave:[.66,.77,.71],waveFinal:[.80,.84,.73],
-      pursuit:[.87,.77,1],return:[.66,.9,.88]})[form]??[1,1,1];
+      pursuit:[.87,.77,1],return:[.66,.9,.88],
+      relayFirst:[.61,.80,.94],relaySecond:[.68,.82,.92],relayThird:[.75,.85,.90],
+      sanctuaryWatch:[1.06,.92,.95],sanctuaryKeeper:[.78,.82,1],
+      glassKeeper:[.65,.90,1],floodWave:[.58,.81,.94],floodKeeper:[1.04,.87,.96]})[form]??[1,1,1];
     return {lv,phase,boss,elite,aff,...(modern?{mechanic:id,surge}:{}),...(form?{form}:{}),
       maxHp:Math.max(1,Math.round(health*healthScale*(1+((aff.hp||0)+extra)/100)*(surge?.22:1)*life)),
       atk:attack*attackScale*(1+extra/100)*(surge?1.12:1)*force,
@@ -401,6 +425,17 @@ const Rifts = (() => {
     if(active(s)&&s.run.scenario===scenarioVersion)s.run.scenarioManual=false;
     const l=legendFight(s);if(l)l.manual=false;
   }
+  function scenarioSwing(s,fallback){
+    if(rules(s)?.form!=='glassKeeper')return fallback;
+    s.run.glassStrike=((s.run.glassStrike??0)+1)%3;
+    if(s.run.glassStrike===0){note(s,'Серия хранителя закончилась: передышка');return 3.10;}
+    if(s.run.glassStrike===1)note(s,'Хранитель начинает серию');
+    return .86;
+  }
+  function scenarioTempo(s){
+    if(rules(s)?.form!=='floodKeeper')return 1;
+    return Math.floor(s.fight.elapsed/4)%2===0?1.52:.65;
+  }
   function legendHeavyFactor(s){
     const l=legendFight(s);
     return l&&!l.ready?l.choice==='heavy'?1.10:l.choice==='borrow'?1.25:1:1;
@@ -426,6 +461,8 @@ const Rifts = (() => {
       if(choice==='borrow')s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.40));
     }
     if(q.surge)f.bossNext=q.mechanic==='frenzy'?3:4;
+    if(q.form==='glassKeeper')f.enemyNext=1;
+    if(q.form==='floodKeeper')note(s,'Прилив: атаки хранителя учащаются');
     if(q.form==='echo')f.bossNext=4;
     if(q.form==='return')f.bossNext=4;
     return true;
@@ -471,6 +508,8 @@ const Rifts = (() => {
   }
   function pressure(s,dt,rng){
     const q=rules(s),f=s.fight;
+    if(q.form==='floodKeeper'&&Math.floor(f.elapsed/4)!==Math.floor((f.elapsed-dt)/4))
+      note(s,scenarioTempo(s)>1?'Прилив: атаки хранителя учащаются':'Отлив: атаки хранителя замедляются');
     if(q.form==='pursuit'&&f.hp<=f.maxHp*.55){pursuitEscapes(s);return true;}
     // Borrowed Time has no encounter timer. The general offline budget keeps
     // catch-up bounded; the waves use no recurring corruption damage.
@@ -549,12 +588,13 @@ const Rifts = (() => {
     if(run.phase==='surge')return settleDecision(s,'won');
     // Overkill still makes the first guardian retreat instead of double-crediting it.
     if(row.form==='pursuit')return pursuitEscapes(s);
-    const previous=row.form==='keeper'?s.fight:null;
+    const continuous=['keeper','relayFirst','relaySecond'].includes(row.form);
+    const previous=continuous?s.fight:null;
     s.fight=null;run.kills++;s.kills++;
     if(row.kind==='boss'){finish(s,e);return;}
-    if(row.form==='keeper'){
+    if(continuous){
       run.room++;
-      note(s,'Призрачное эхо сменяет хранителя');
+      note(s,row.form==='keeper'?'Призрачное эхо сменяет хранителя':'Следующий дозорный сменяет поверженного');
       if(begin(s)&&previous){
         const f=s.fight;
         // The player is still in the same encounter; only the enemy changes.
@@ -570,7 +610,8 @@ const Rifts = (() => {
       run.room++;
       return;
     }
-    s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*.20));
+    if(row.form==='sanctuaryWatch')note(s,'Тихая гавань восстанавливает часть здоровья');
+    s.hp=Math.min(maxHp(s),s.hp+Math.ceil(maxHp(s)*(row.form==='sanctuaryWatch'?.35:.20)));
     s.mp=Math.min(maxMp(s),s.mp+Math.ceil(maxMp(s)*.24));
     run.room++;
   }
@@ -633,7 +674,7 @@ const Rifts = (() => {
       s[id]++;loot[id]=1;
     }
     const copies=BossCollection.count(s,e.id);
-    if(!practice&&(!modern||x.tier>0&&e.lv<=lv+12)&&copies<18&&rng()<.028*lootFactor){
+    if(!practice&&(x.legend!=='relay'||Object.hasOwn(bossCards,e.id))&&(!modern||x.tier>0&&e.lv<=lv+12)&&copies<18&&rng()<.028*lootFactor){
       BossCollection.onVictory(s,e,()=>0);
       loot.boss=e.id;
     }
@@ -813,7 +854,8 @@ const Rifts = (() => {
     if(run.scenario!==undefined){
       if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||
         run.boon!==0||run.risk!==0||run.kills!==(run.stone.legend==='reverse'?Math.max(0,run.room-1):run.room))return false;
-    }else if(run.scenarioManual!==undefined||run.stone.legend==='reverse')return false;
+      if(run.glassStrike!==undefined&&(run.stone.legend!=='glass'||!validInt(run.glassStrike,0,2)||!f))return false;
+    }else if(run.scenarioManual!==undefined||run.glassStrike!==undefined||['reverse','relay','sanctuary','glass','flood'].includes(run.stone.legend))return false;
     if(run.stone.legend&&(s.rifts.stones.some(x=>x.legend)||run.ruleset!==version||run.phase||
       (run.scenario===undefined&&(run.legendState===undefined?!!f&&row.kind==='boss':row.kind!=='boss'||!validLegendState(run.stone.legend,run.legendState))))||
       !run.stone.legend&&run.legendState!==undefined)return false;
@@ -836,7 +878,7 @@ const Rifts = (() => {
     return true;
   }
   return {unlock,capacity,surgeDuration:surgeLimit,levels,themes,mods,bonus,recommended,unlockedTier,modifiers,blank,active,stone,offer,move,sell,salePrice,
-    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,scenarioStatus,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
+    quote,forge,rooms,current,typeName,phaseNames,profile,stake,lootPreview,legendary,legendProgress,claimLegend,scenarioStatus,legendChoice,chooseLegend,legendStatus,legendDamage,legendAutoAction,scenarioSwing,scenarioTempo,legendHeavyFactor,legendHeavyResolved,claimStarter,entryReason,enter,toggleQueue,pauseQueue,resumeQueue,decision,resolveDecision,begin,choose,advance,rules,random,heal,hit,pressure,
     shieldDamage,elementalRaw,automation,gearReward,victory,lose,tick,follow,offlineReady,offline,restore,resume};
 })();
 export { Rifts };

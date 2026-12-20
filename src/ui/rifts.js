@@ -3,7 +3,7 @@ const riftText=(key,values)=>LosI18n.t('rift.ui.'+key,values);
 const riftExclusiveArt={riftSeal:'r4-8',riftHeart:'r4-4',riftHourglass:'r5-8'};
 const riftForgeModes=['reroll','rarity','up','down'];
 const riftTierNames=['I','II','III','IV','V','VI','VII','VIII'];
-let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null;
+let riftSelection=null,riftFilter='all',riftSort='rarity',riftPage=0,riftForge=null,riftTier=null,riftHiddenResult=null,riftLegendPreview=null;
 function riftOpenWorld(id){
   if(s.run||s.fight)return false;
   infoStack=[];infoReturn=null;tab='hunt';worldPage='rifts';regionOpen=false;riftPage=0;riftForge=null;
@@ -121,10 +121,14 @@ function riftDetail(x,trade){
       (q?'<div class="rift-preview"><b>'+esc(riftText('stoneGrade',{grade:riftTierBadge(q.out.tier),rarity:displayName('rarity',q.out.rarity)}))+riftText('lootBonus',{bonus:rift.bonus(q.out)})+'</b><p>'+esc(riftText('price',{gold:q.gold,material:displayMaterial(q.material),count:q.count}))+'</p>'+riftModifiers(q.out)+btn(riftText('confirm'),'riftForge:'+x.id+':'+riftForge,!storeOk||!q.can,'primary')+'</div>':'')+'</details>':'')+
     '<div class="rift-actions rift-stone-management">'+moves+'</div></article>';
 }
+function riftCanPauseQueueAfter(){
+  return rift.active(s)&&!s.run.stone.legend&&s.rifts.auto&&s.rifts.queue.length>0;
+}
 function riftMode(){
-  const state=s.rifts;
+  const state=s.rifts,paused=state.queuePaused;
   return '<div class="rift-actions">'+btn(riftText(state.auto?'autoOn':'autoOff'),'riftMode:auto',!storeOk,state.auto?'selected':'')+
-    btn(riftText(state.offline?'offlineOn':'offlineOff'),'riftMode:offline',!storeOk||!state.auto,state.offline?'selected':'')+'</div>';
+    btn(riftText(state.offline?'offlineOn':'offlineOff'),'riftMode:offline',!storeOk||!state.auto,state.offline?'selected':'')+
+    (riftCanPauseQueueAfter()?btn(riftText(paused?'queuePauseCancel':'queuePauseAfter'),'riftQueueAfter:'+(paused?'cancel':'pause'),!storeOk,paused?'selected':''):'')+'</div>';
 }
 function riftQueueView(){
   const state=s.rifts,rows=state.queue.map(id=>rift.stone(s,id)).filter(Boolean);
@@ -143,13 +147,21 @@ function riftLegendHall(p){
   const acts=p.acts.map(key=>displayName('rift',key)).join(' · ');
   const full=s.rifts.stones.filter(x=>!x.stored).length>=rift.capacity;
   const hint=p.held?'legendHeld':p.ready?(full?'legendBagFull':'legendReady'):'legendEarn';
+  const choices=rift.legendary,held=s.rifts.stones.find(x=>riftLegendKey(x));
+  const owned=riftLegendKey(held),selected=Object.hasOwn(choices,riftLegendPreview)?riftLegendPreview:owned??Object.keys(choices)[0];
+  const cards=Object.keys(choices).map(id=>{
+    const active=id===selected;
+    const label=esc(riftLegendName(id));
+    const place=id===owned?'<small>'+esc(riftText(held.stored?'legendInStorage':'legendInBag'))+'</small>':'';
+    return '<button type="button" class="rift-legend-tile'+(active?' selected':'')+'" data-act="riftLegendPreview:'+esc(id)+'" aria-pressed="'+active+'" aria-controls="rift-legend-preview">'+label+place+'</button>';
+  }).join('');
   return '<section class="panel rift-legend-hall" data-rift-jump="legend" tabindex="-1" aria-labelledby="rift-legend-heading">'+
     '<div class="row"><h2 id="rift-legend-heading">'+esc(riftText('namedStones'))+'</h2><small class="rift-named-label">'+esc(count)+'</small></div>'+
     '<p class="rift-legend-status" role="status">'+esc(riftText(hint,{needed:p.needed}))+'</p>'+
     (acts?'<small class="rift-legend-acts">'+esc(riftText('legendActs',{acts}))+'</small>':'')+
-    '<details data-ui-detail="rift-legend-choices"'+(p.ready&&!p.held?' open':'')+'><summary>'+esc(riftText('legendList'))+'</summary><div class="rift-legend-cards">'+
-    Object.values(rift.legendary).map(({id})=>'<div class="rift-legend-card" data-rift-scenario-card="'+esc(id)+'"><strong>'+esc(riftLegendName(id))+'</strong><small>'+esc(riftLegendScenario(id))+'</small>'+
-      (p.ready&&!p.held?btn(riftText('legendClaim',{name:riftLegendName(id)}),'riftLegendClaim:'+id,!storeOk||full,'full'):'')+'</div>').join('')+'</div></details>'+
+    '<div class="rift-legend-cards" role="group" aria-label="'+esc(riftText('legendList'))+'">'+cards+'</div>'+
+    (selected?'<div class="rift-legend-card" id="rift-legend-preview" data-rift-scenario-card="'+esc(selected)+'"><strong>'+esc(riftLegendName(selected))+'</strong><small>'+esc(riftLegendScenario(selected))+'</small>'+
+      (p.ready&&!p.held?btn(esc(riftText('legendClaim',{name:riftLegendName(selected)})),'riftLegendClaim:'+selected,!storeOk||full,'full primary'):'')+'</div>':'')+
     '<details data-ui-detail="rift-legend-marks"><summary>'+esc(marks)+'</summary><p>'+esc(riftText('markHelp'))+'</p></details></section>';
 }
 function riftPageView(){
@@ -279,6 +291,13 @@ function riftAction(k,v,rest){
     riftEnter:()=>atHall&&(tier===undefined||validTier(tier))&&rift.enter(s,id,tier),
     riftQueue:()=>atHall&&(tier===undefined||validTier(tier))&&rift.toggleQueue(s,id,tier),
     riftQueueControl:()=>atHall&&(v==='resume'?rift.resumeQueue(s):v==='pause'&&rift.pauseQueue(s)),
+    riftQueueAfter:()=>{
+      if(!riftTab||!riftCanPauseQueueAfter())return false;
+      if(v==='pause'&&!state.queuePaused)return rift.pauseQueue(s);
+      // Hall resume starts/consumes the head stone; here we unpause without starting it.
+      if(v==='cancel'&&state.queuePaused){state.queuePaused=false;return true;}
+      return false;
+    },
     riftDecision:()=>riftTab&&!s.fight&&['risk','bank'].includes(v)&&rift.resolveDecision(s,v==='risk'),
     riftMove:()=>['bag','store'].includes(rest[1])&&rift.move(s,id,rest[1]==='store'),
     riftForge:()=>rift.forge(s,id,rest[1]),
@@ -291,6 +310,14 @@ function riftAction(k,v,rest){
     riftChoice:()=>rift.choose(s,v==='yes')
   };
   if(k==='riftJump'){if(atHall)riftJump(v,true);return true;}
+  if(k==='riftLegendPreview'){
+    if(atHall&&Object.hasOwn(rift.legendary??{},v)&&v!==riftLegendPreview){
+      riftLegendPreview=v;
+      render();
+      app.querySelector('.rift-legend-tile[aria-pressed="true"]')?.focus({preventScroll:true});
+    }
+    return true;
+  }
   if(k==='riftQuit'){triggerSafeConfirm('leaveRift',k);return true;}
   if(k==='riftSell'){
     const x=rift.stone(s,id);
