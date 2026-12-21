@@ -19678,6 +19678,42 @@
     "Щит поддержки",
     "Support Shield"
   ],
+  "cards.exchange.hint": [
+    "Случайная карта изученного навыка того же ранга. Энергия душ: {count}.",
+    "A random card for a learned skill, at the same rank. Soul Energy: {count}."
+  ],
+  "cards.exchange.buy": [
+    "Обменять · {cost} энергии душ",
+    "Trade for {cost} Soul Energy"
+  ],
+  "cards.exchange.busy": [
+    "Обмен вне боя, похода и автоохоты.",
+    "Trade outside combat, runs and auto-hunt."
+  ],
+  "cards.exchange.save": [
+    "Сохранение недоступно.",
+    "Saving is unavailable."
+  ],
+  "cards.exchange.short": [
+    "Не хватает энергии душ: {cost}.",
+    "Soul Energy needed: {cost}."
+  ],
+  "cards.exchange.received": [
+    "Получена карта «{name}» +{rank}.",
+    "Received {name} +{rank}."
+  ],
+  "confirm.safe.cardExchange.title": [
+    "Обмен карты",
+    "Trade skill card"
+  ],
+  "confirm.safe.cardExchange.body": [
+    "Отдать карту «{name}» +{rank} и {cost} энергии душ? Получишь случайную карту изученного навыка +{rank}.",
+    "Trade {name} +{rank} and {cost} Soul Energy for a random learned skill card at +{rank}?"
+  ],
+  "confirm.safe.cardExchange.accept": [
+    "Обменять карту",
+    "Trade card"
+  ],
   "cards.ui.cubes": [
     "Кубы навыков: {count}",
     "Skill cubes: {count}"

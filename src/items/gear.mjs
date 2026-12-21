@@ -3,7 +3,8 @@ import { Talent } from '../skills/mastery.mjs';
 import { gearFor, stoneTypes, gear, ITEM_LIMIT, rankSets, gearModel } from '../data/catalog.mjs';
 import { stoneValue, stoneCanSocket } from '../items/stones.mjs';
 import { affixes, equipped, blankItem } from '../data/equipment.mjs';
-import { skills } from '../data/skills.mjs';
+import { skills, paths } from '../data/skills.mjs';
+import { canLearn } from '../characters/profession.mjs';
 import { racialSkill } from '../skills/racial.mjs';
 import { City } from '../quests/city.mjs';
 import { maxHp, maxMp } from '../characters/stats.mjs';
@@ -239,9 +240,34 @@ const gradeCost=(s,k)=>s.items[k]?gearFor(k).rank*(25+15*s.items[k].grade):null;
 function improve(s,k){const a=s.items[k],cost=gradeCost(s,k);if(s.fight||!a||a.broken||a.grade>=10||s.gold<cost)return false;s.gold-=cost;a.grade++;syncUp(s);City.event(s,'upgrade',s.zone);return true;}
 function socket(s,k,stone){if(!stoneCanSocket(s,k,stone))return false;s[stone]--;s.items[k].stones.push(stone);syncUp(s);City.event(s,'socket',s.zone);return true;}
 function unsocket(s,k,i){const a=s.items[k];if(s.fight||s.run||!a||a.broken||!Number.isInteger(i)||i<0||i>=a.stones.length||s.gold<15)return false;s.gold-=15;a.stones.splice(i,1);syncUp(s);return true;}
+// Until a career choice is made, keep cards from still available branches.
+function skillCardForeign(s,a){
+ if(!Object.hasOwn(paths,s.path))return false;
+ return !!(a.path&&a.path!==s.path||a.spec&&(!paths[s.path].specs.includes(a.spec)||s.spec&&a.spec!==s.spec));
+}
+const skillCardDropKeys=(s,lv)=>Object.keys(skills).filter(k=>{
+ const a=skills[k];
+ return !skillCardForeign(s,a)&&(!a.legend||a.unlock<=lv&&a.spec===s.spec);
+});
+function skillCardExchangeQuote(s,k,r){
+ if(!Object.hasOwn(skills,k)||!skillCardForeign(s,skills[k])||!Number.isInteger(r)||r<1||r>5||!s.skillCards[k]?.[r-1])return null;
+ const cost=15*(r+1);
+ const keys=Object.keys(skills).filter(id=>id!==k&&!skillCardForeign(s,skills[id])&&s.skill[id]>0&&canLearn(s,id)&&Number.isSafeInteger((s.skillCards[id]?.[r-1]??Infinity)+1+(s.skillEquipped[id]===r?1:0)));
+ if(!keys.length)return null;
+ return {cost,keys,ready:!s.fight&&!s.run&&!s.auto&&!s.offlineTarget&&s.souls>=cost};
+}
+function skillCardExchange(s,k,r,rng=Math.random){
+ const q=skillCardExchangeQuote(s,k,r);
+ if(!q?.ready)return null;
+ const roll=rng();
+ if(!Number.isFinite(roll)||roll<0||roll>=1)return null;
+ const id=q.keys[Math.floor(roll*q.keys.length)];
+ s.skillCards[k][r-1]--;s.souls-=q.cost;s.skillCards[id][r-1]++;
+ return id;
+}
 const cardRank=(s,k)=>s.skillEquipped?.[k]||0;
 const skillMp=(s,k)=>Math.max(1,Math.ceil((skills[k].mp-cardRank(s,k))*(1-(skills[k].legend?Talent.effect(s,'skillCost'):0)/100)));
 function giveSkillCard(s,k,n=1){if(!Object.hasOwn(skills,k)||!Number.isInteger(n)||n<1||n>10)return false;s.skillCards[k][0]+=n;return true;}
 function equipCard(s,k,r){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<0||r>5||r>0&&(!s.skill[k]||!s.skillCards[k][r-1]))return false;const old=cardRank(s,k);if(old===r)return false;if(old)s.skillCards[k][old-1]++;if(r)s.skillCards[k][r-1]--;s.skillEquipped[k]=r;return true;}
 function combineCard(s,k,r,rng=Math.random){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<1||r>=5||s.skillCards[k][r-1]<2||s.skillCubes<1)return false;s.skillCards[k][r-1]-=2;s.skillCubes--;if(rng()<[.85,.65,.45,.30][r-1]){s.skillCards[k][r]++;note(s,'Карта '+racialSkill(s,k).name+' +'+(r+1));}else note(s,'Объединение карт не удалось.');return true;}
-export { putGear, lootPoolPick, Loot32, socketCount, cardRank, rarityOf, cleanProperties, skillMp, bonusEquip, grantGear, setFavorite, rarityNames, syncUp, traitRates, traitCaps, gearBonus, sellGear, forgeQuote, namedBonus, rarityValid, giveSkillCard, dropQuality, enchant, masteryLoad, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, equipPreview, rarityColors, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, itemBonus, repair, gradeCost, improve, socket, unsocket, equipCard, combineCard };
+export { skillCardDropKeys, skillCardExchangeQuote, skillCardExchange, putGear, lootPoolPick, Loot32, socketCount, cardRank, rarityOf, cleanProperties, skillMp, bonusEquip, grantGear, setFavorite, rarityNames, syncUp, traitRates, traitCaps, gearBonus, sellGear, forgeQuote, namedBonus, rarityValid, giveSkillCard, dropQuality, enchant, masteryLoad, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, equipPreview, rarityColors, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, itemBonus, repair, gradeCost, improve, socket, unsocket, equipCard, combineCard };

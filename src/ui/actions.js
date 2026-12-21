@@ -2,6 +2,14 @@
 function marketAtomic(change,success){const before=JSON.stringify(s);try{if(!storeOk||localStorage.getItem(KEY)!==storageBytes)throw Error('Сохранение недоступно. Обнови страницу.');if(!change()){message='Покупка или продажа недоступна.';return false;}if(!save())throw Error('Не удалось сохранить сделку. Изменения отменены.');message=success;return true;}catch(error){s=JSON.parse(before);message=error.message;return false;}}
 function act(a){let [k,...rest]=a.split(':'),v=rest.join(':');
 if(k==='safeConfirm'||safeConfirmState){if(k==='safeConfirm')finishSafeConfirm(v);return;}
+if(k==='cardExchange'){
+ const [id,value]=rest,r=Number(value);
+ if(s&&storeOk&&infoStack.at(-1)==='skill/'+id&&r===previewCardRank){
+  const q=G.skillCardExchangeQuote(s,id,r);
+  if(q?.ready)showSafeConfirm({kind:'cardExchange',profile:s,trigger:a,id,rank:r,cost:q.cost});
+ }
+ return;
+}
 if(k==='reset'){triggerSafeConfirm('reset',k);return;}
 if((k==='leaveDungeon'||k==='retreat')&&ordinaryDungeonRun(s)){triggerSafeConfirm('leaveDungeon',k);return;}
 if(s&&rootsAction(k,v))return;if(k==='lootForge'){lootAct(rest);return;}if(k==='invOpen'||k==='invClose')lootForgeState=null;if(k==='era'){eraAction(...rest);return;}

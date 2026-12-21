@@ -25,6 +25,10 @@ function safeConfirmValid(q){
    s.items[q.id]===q.item&&r&&r.gold===q.cost.gold&&r.count===q.cost.count&&r.mat===q.cost.mat&&r.marks===q.cost.marks&&
    s.gold>=r.gold&&s[r.mat]>=r.count&&(s.rifts?.legendMarks??0)>=(r.marks??0);
  }
+ if(q.kind==='cardExchange'){
+  const quote=G.skillCardExchangeQuote(s,q.id,q.rank);
+  return storeOk&&infoStack.at(-1)==='skill/'+q.id&&previewCardRank===q.rank&&quote?.ready&&quote.cost===q.cost;
+ }
  if(q.kind==='inventory')return tab==='inventory'&&inventoryPage==='gear';
  if(q.kind==='sellRift')return !s.fight&&!s.run&&rift.stone(s,q.stone.id)===q.stone&&!q.stone.training&&!q.stone.stored&&rift.salePrice(q.stone)===q.gold;
  if(q.kind==='leaveRift')return G.Rifts.active(s)&&s.run===q.run&&s.run.room===q.room&&s.fight===q.fight;
@@ -44,7 +48,7 @@ function safeConfirmView(){
   material:displayMaterial(q.cost.mat),count:q.cost.count,marks:q.cost.marks
  }):kind==='lootLine'?safeConfirmText('lootLine.body',{
   property:displayName('lootStat',q.item.lines[q.index].key),gold:q.cost.gold,material:displayMaterial(q.cost.mat),count:q.cost.count
- }):kind==='petEvolve'?safeConfirmText('petEvolve.body',{name:displayName('pet',G.petSpecies(s,q.id)),current:petEvolutionStages[q.stage],next:petEvolutionStages[q.stage+1],jp:Math.max(0,q.level-G.petEvolveLevel(s.pets[q.id]))}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
+ }):kind==='cardExchange'?safeConfirmText('cardExchange.body',{name:displaySkillName(s,q.id),rank:q.rank,cost:q.cost}):kind==='petEvolve'?safeConfirmText('petEvolve.body',{name:displayName('pet',G.petSpecies(s,q.id)),current:petEvolutionStages[q.stage],next:petEvolutionStages[q.stage+1],jp:Math.max(0,q.level-G.petEvolveLevel(s.pets[q.id]))}):safeConfirmText(kind+(replace?'.replace':'.body')),key=kind==='leaveDungeon'&&G.dungeons[q.run.id].requires?safeConfirmText('leaveDungeon.key'):'';
  const locksLine=(kind==='riftExact'||kind==='lootLine'&&q.mode==='swap')&&q.item.replaceLine===undefined;
  const summary=importing||recovering?safeConfirmText('import.profile',{name:q.name,level:q.level}):'';
  return '<div class="inv-overlay info-overlay safe-confirm-overlay" id="safe-confirm-overlay" data-ui-window="safe-confirm/'+kind+'" data-safe-confirm="'+kind+'">'+
@@ -53,7 +57,7 @@ function safeConfirmView(){
    '<div class="row inv-sheet-head"><h2 id="safe-confirm-title">'+esc(safeConfirmText(label+'.title'))+'</h2></div>'+
    '<div class="inv-sheet-body info-body"><div id="safe-confirm-copy">'+(summary?'<p class="save-import-profile"><b>'+esc(summary)+'</b></p>':'')+'<p>'+esc(body)+'</p>'+(key?'<p>'+esc(key)+'</p>':'')+(locksLine?'<p>'+esc(safeConfirmText('lootLine.lock'))+'</p>':'')+'</div>'+
     '<div class="safe-confirm-actions">'+btn(safeConfirmText('cancel'),'safeConfirm:cancel')+
-    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||kind==='petEvolve'||(kind==='riftExact'||kind==='lootLine')||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
+    btn(safeConfirmText(label+(replace?'.replaceAccept':'.accept')),'safeConfirm:accept',false,(kind==='career'||kind==='petEvolve'||kind==='cardExchange'||(kind==='riftExact'||kind==='lootLine')||importing&&!replace||recovering)?'primary':'safe-confirm-destructive')+'</div></div></section></div>';
 }
 function triggerSafeConfirm(kind,trigger){
  if(safeConfirmState||!s||infoStack.length||picking)return;
@@ -77,6 +81,14 @@ function finishSafeConfirm(action){
   if(action==='accept'&&safeConfirmValid(q))done=applyVerifiedRecovery(q);
  }else if(q.kind==='inventory'){
   if(action==='accept'&&safeConfirmValid(q))done=applyInventoryConfirm(q);
+ }else if(q.kind==='cardExchange'){
+  if(action==='accept'&&safeConfirmValid(q)){
+   let received;
+   done=marketAtomic(()=>!!(received=G.skillCardExchange(s,q.id,q.rank)),'');
+   if(done){
+    message=LosI18n.t('cards.exchange.received',{name:displaySkillName(s,received),rank:q.rank});
+   }
+  }
  }else if(q.kind==='lootLine'){
   if(action==='accept'&&safeConfirmValid(q))done=marketAtomic(()=>G.Loot32.offer(s,q.id,q.mode,q.index,[],q.family),LosI18n.t('forge.ui.singleSaved'));
  }else if(q.kind==='riftExact'){
@@ -107,6 +119,7 @@ function finishSafeConfirm(action){
  }else if(q.kind==='reset')app.querySelector('#create input[name="name"]')?.focus({preventScroll:true});
  else if(q.kind==='inventory')(app.querySelector('[data-act="invBulk"]')||nav.querySelector('[data-act="tab:inventory"]'))?.focus({preventScroll:true});
  else if(q.kind==='riftExact'||q.kind==='lootLine')app.querySelector('[data-act="lootForge:take"]')?.focus({preventScroll:true});
+ else if(q.kind==='cardExchange') (app.querySelector('.card-exchange button:not(:disabled)')||app.querySelector('.skill-card-ranks .selected'))?.focus({preventScroll:true});
  else if(q.kind==='leaveRift')nav.querySelector('[data-act="tab:hunt"]')?.focus({preventScroll:true});
  else if(q.kind==='petEvolve')app.querySelector('#pet-evolution-title')?.focus({preventScroll:true});
  else if(q.kind==='career')app.querySelector('[data-act="era:growth:job"]')?.focus({preventScroll:true});

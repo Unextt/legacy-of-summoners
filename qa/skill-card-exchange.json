@@ -1,0 +1,190 @@
+{
+  "base": "c36407ac537b6aebb6e54eb9df5b3394714bb307",
+  "tested": "a12fcd376e87fd796a7b3f28f47e19a4e6aaac28",
+  "commands": {
+    "npm run build": "pass",
+    "npm run check": "pass",
+    "git diff --check": "pass",
+    "node qa/skill-card-exchange.cjs": "pass",
+    "node qa/skill-card-exchange-browser.cjs chromium|webkit": "pass",
+    "node qa/rift-pilot-pwa.cjs chromium|webkit with iOS Home Screen": "pass"
+  },
+  "core": {
+    "eligibilityStates": 18,
+    "ranks": 5,
+    "pairedWins": 160,
+    "cardDrops": 17,
+    "differentCard": 17
+  },
+  "browsers": [
+    {
+      "type": "chromium",
+      "width": 320,
+      "lang": "ru",
+      "cancel": true,
+      "exactPrice": true,
+      "rankPreserved": true,
+      "saveReload": true,
+      "quotaRollback": true
+    },
+    {
+      "type": "chromium",
+      "width": 393,
+      "lang": "ru",
+      "cancel": true,
+      "exactPrice": true,
+      "rankPreserved": true,
+      "saveReload": true,
+      "quotaRollback": true
+    },
+    {
+      "type": "chromium",
+      "width": 430,
+      "lang": "en",
+      "cancel": true,
+      "exactPrice": true,
+      "rankPreserved": true,
+      "saveReload": true,
+      "quotaRollback": true
+    },
+    {
+      "type": "webkit",
+      "width": 320,
+      "lang": "ru",
+      "cancel": true,
+      "exactPrice": true,
+      "rankPreserved": true,
+      "saveReload": true,
+      "quotaRollback": true
+    },
+    {
+      "type": "webkit",
+      "width": 393,
+      "lang": "ru",
+      "cancel": true,
+      "exactPrice": true,
+      "rankPreserved": true,
+      "saveReload": true,
+      "quotaRollback": true
+    },
+    {
+      "type": "webkit",
+      "width": 430,
+      "lang": "en",
+      "cancel": true,
+      "exactPrice": true,
+      "rankPreserved": true,
+      "saveReload": true,
+      "quotaRollback": true
+    }
+  ],
+  "pwa": [
+    {
+      "engine": "chromium",
+      "originCut": true,
+      "old": "V0.36.19",
+      "version": "V0.36.19",
+      "count": 1339,
+      "oldProfileRetained": true
+    },
+    {
+      "engine": "webkit",
+      "originCut": true,
+      "old": "V0.36.19",
+      "version": "V0.36.19",
+      "count": 1339,
+      "oldProfileRetained": true
+    }
+  ],
+  "limitations": [
+    "No full campaign or physical iPhone test.",
+    "Local isolated candidate only; separate from pending FATE rework."
+  ],
+  "release": {
+    "version": "V0.36.20",
+    "testedLocalCommit": "6f8670694cd1227ca051a9b81451db2d85865c63",
+    "cache": "V0.36.20-378d77ee8e638857",
+    "buildAndCheck": "pass",
+    "pairedWins": 160,
+    "browsers": [
+      {
+        "type": "chromium",
+        "width": 320,
+        "lang": "ru",
+        "cancel": true,
+        "exactPrice": true,
+        "rankPreserved": true,
+        "saveReload": true,
+        "quotaRollback": true
+      },
+      {
+        "type": "chromium",
+        "width": 393,
+        "lang": "ru",
+        "cancel": true,
+        "exactPrice": true,
+        "rankPreserved": true,
+        "saveReload": true,
+        "quotaRollback": true
+      },
+      {
+        "type": "chromium",
+        "width": 430,
+        "lang": "en",
+        "cancel": true,
+        "exactPrice": true,
+        "rankPreserved": true,
+        "saveReload": true,
+        "quotaRollback": true
+      },
+      {
+        "type": "webkit",
+        "width": 320,
+        "lang": "ru",
+        "cancel": true,
+        "exactPrice": true,
+        "rankPreserved": true,
+        "saveReload": true,
+        "quotaRollback": true
+      },
+      {
+        "type": "webkit",
+        "width": 393,
+        "lang": "ru",
+        "cancel": true,
+        "exactPrice": true,
+        "rankPreserved": true,
+        "saveReload": true,
+        "quotaRollback": true
+      },
+      {
+        "type": "webkit",
+        "width": 430,
+        "lang": "en",
+        "cancel": true,
+        "exactPrice": true,
+        "rankPreserved": true,
+        "saveReload": true,
+        "quotaRollback": true
+      }
+    ],
+    "pwa": [
+      {
+        "engine": "chromium",
+        "originCut": true,
+        "old": "V0.36.19",
+        "version": "V0.36.20",
+        "count": 1339,
+        "oldProfileRetained": true
+      },
+      {
+        "engine": "webkit",
+        "originCut": true,
+        "old": "V0.36.19",
+        "version": "V0.36.20",
+        "count": 1339,
+        "oldProfileRetained": true
+      }
+    ]
+  }
+}
