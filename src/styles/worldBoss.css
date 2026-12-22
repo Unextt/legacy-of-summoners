@@ -1,0 +1,69 @@
+/* World encounter: one illustrated card, stable numbers, no animated glow. */
+#app .world-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.world-shortcuts .world-chat-open{white-space:normal}
+.wb-shortcut .world-chat-open{position:relative}
+.wb-sigil{color:var(--theme-accent,#d5ac6d);font:18px/1 Georgia,serif}
+.wb-sigil:before,.wb-star:before{content:"✦"}
+.wb-ready-mark{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:#cbb16e;box-shadow:0 0 0 2px #332b21}
+.wb-hub{--wb-line:var(--theme-line,#69553b);--wb-gold:var(--theme-accent,#ecc482);--wb-muted:var(--theme-muted,#c7bcac);display:grid;gap:8px;min-width:0}
+.wb-banner{position:relative;isolation:isolate;overflow:hidden;min-height:145px;border:1px solid var(--wb-line);border-radius:8px;background:#191a1b;display:grid;align-content:center}
+.wb-banner:before,.wb-banner:after{content:'';position:absolute;inset:0;pointer-events:none}
+.wb-banner:before{z-index:-3;background:var(--wb-scene) center 52% / cover no-repeat;opacity:.67}
+.wb-banner:after{z-index:-2;background:linear-gradient(90deg,rgba(17,16,16,.97) 0%,rgba(18,18,19,.78) 42%,rgba(18,18,19,.12) 76%),linear-gradient(0deg,#181718c9,transparent 58%)}
+.wb-banner-ink{position:relative;z-index:1;width:59%;padding:13px 0 13px 16px}
+.wb-kicker,.wb-fold small{display:block;color:var(--wb-muted);font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase}
+.wb-banner .wb-kicker{color:#e0bf8f}
+.wb-star{margin-right:2px;color:#e4bb79}
+.wb-banner h3{margin:8px 0 6px;font:600 clamp(21px,5.9vw,30px)/1.02 Georgia,'Times New Roman',serif;color:#fff4df;letter-spacing:-.025em;overflow-wrap:normal;word-break:normal;text-shadow:0 2px 6px #101112}
+.wb-pool{display:block;color:#f0dcbe;font-size:12px;line-height:1.28}
+.wb-creature{position:absolute;z-index:-1;right:0;bottom:-2%;height:100%;width:43%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #0f0d0a)}
+.wb-until{position:absolute;bottom:6px;right:6px;display:flex;align-items:baseline;gap:5px;padding:3px 7px;background:#171613e8;color:#e1cfae;border:1px solid #75654e;border-radius:3px;font-size:10px}
+.wb-until b,.wb-next time,.wb-live b,.wb-ladder b{font-variant-numeric:tabular-nums}
+.wb-until b{font-size:12px;color:#fff1d2}
+.wb-rules{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--wb-muted)}
+.wb-rules b{color:var(--theme-text,#f0e2c6);margin-left:3px}
+.wb-rules i{height:12px;border-left:1px solid var(--wb-line)}
+.wb-hub .wb-note,.wb-hub .wb-error{font-size:12px;line-height:1.35;margin:0;color:var(--wb-muted)}
+.wb-hub .wb-error{color:#eeaa97}
+.wb-guarantee{color:var(--wb-gold);font:600 12px/1.2 system-ui,sans-serif}
+#app .wb-primary{min-height:44px;width:100%;padding:7px 12px;border:1px solid var(--theme-accent,#a68a61);border-radius:6px;background:linear-gradient(180deg,var(--theme-panel,#4e4130),var(--theme-bg,#31291e));box-shadow:inset 0 1px #ffffff18;color:var(--theme-accent,#f8dfab);font-size:14px;font-weight:700}
+#app .wb-primary:disabled{background:var(--theme-panel,#292722);border-color:var(--wb-line);color:var(--wb-muted)}
+.wb-fold,.wb-result{padding:0 10px;border:1px solid var(--wb-line);border-radius:6px;background:var(--theme-bg,#201e1a)}
+.wb-fold summary{display:flex;gap:8px;align-items:center;min-height:44px;padding:5px 0;color:var(--theme-text,#eee2cb);cursor:pointer;font-size:12px;font-weight:650;list-style:none}
+.wb-fold summary::-webkit-details-marker{display:none}
+.wb-fold summary:after{content:'›';font:20px/1 system-ui,sans-serif;color:var(--wb-gold);margin-inline-start:auto;transform:rotate(90deg)}
+.wb-fold[open] summary:after{transform:rotate(-90deg)}
+.wb-next summary{gap:6px}
+.wb-next summary:after{margin:0 0 0 3px}
+.wb-next summary>span{display:grid;gap:3px;margin-right:auto}
+.wb-next small{font-size:9px}
+.wb-next ol,.wb-ladder,.wb-awards{list-style:none;margin:0;padding:0}
+.wb-next li,.wb-ladder li,.wb-awards li{display:flex;align-items:center;gap:8px;border-top:1px solid color-mix(in srgb,var(--wb-line) 55%,transparent);padding:5px 0}
+.wb-next li span,.wb-ladder li div{min-width:0;display:grid;gap:2px}
+.wb-next li small,.wb-ladder li small,.wb-result small{font:400 11px/1.25 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--wb-muted)}
+.wb-next li b,.wb-ladder li b,.wb-result h4{font-size:12px;color:var(--theme-text,#ebdfcc)}
+.wb-next time,.wb-tier{color:var(--wb-gold);font-size:12px}
+.wb-next img{object-fit:contain}
+.wb-tier{flex:0 0 27px;text-align:center;border:1px solid var(--wb-line);border-radius:4px;padding:4px 0;font:700 12px/1 Georgia,serif}
+.wb-result{padding:10px}
+.wb-result-ready{border-color:var(--wb-gold)}
+.wb-result-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin:6px 0 3px}
+.wb-result h4{font-size:14px;margin:0}
+.wb-result-head>span{font-size:12px;font-weight:700;color:var(--wb-gold)}
+.wb-result .wb-primary,.wb-awards{margin-top:7px}
+.wb-awards li{gap:5px;font-size:12px;align-items:baseline}
+.wb-awards b{margin-left:auto;white-space:nowrap;color:var(--wb-gold)}
+.wb-live{margin:4px 0 6px;padding:5px 8px;border:1px solid var(--theme-line,#65563c);border-radius:5px;background:#171818;color:var(--theme-text,#f5eddb);text-align:left}
+.wb-live>div:first-child,.wb-infinity{display:flex;align-items:center;gap:6px}
+.wb-live small{margin-left:auto;text-align:right;font-size:10px}
+.wb-live span,.wb-infinity span{font-size:11px;color:var(--theme-muted,#d0c4ae)}
+.wb-live b,.wb-infinity b{color:var(--theme-accent,#e3bf81)}
+.wb-live-track{margin-top:4px;height:3px;background:#544a39;overflow:hidden;border-radius:3px}
+.wb-live-track i{height:100%;background:var(--theme-accent,#e3bf81);display:block}
+.wb-infinity{justify-content:center;min-height:24px;line-height:1}
+.wb-infinity b{font-size:21px}
+@media (max-width:350px){.world-shortcuts .arena-rating{font-size:10px}.world-shortcuts .arena-rank-icon{width:15px;height:15px}.wb-sigil{display:none}.wb-banner-ink{padding-left:11px;width:64%}.wb-banner{min-height:132px}.wb-banner h3{font-size:22px}.wb-banner .wb-kicker{font-size:9px}}
+
+/* A short guide must not leave the generic 86vh sheet half empty on a phone. */
+#app .info-overlay[data-ui21-dialog="worldboss"] .info-sheet{height:auto;max-height:min(90dvh,760px)}
+.wb-next summary>img{flex:none;object-fit:contain}

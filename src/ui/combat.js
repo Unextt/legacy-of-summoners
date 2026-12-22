@@ -70,7 +70,7 @@ function autoSkillView(){
   const i=chosen.indexOf(k),skill=G.racialSkill(s,k);
   const move=(dir,symbol,disabled)=>'<button data-act="combatAuto:'+dir+':'+k+'" aria-label="'+esc(battleText(dir==='up'?'moveUp':'moveDown',{name:displaySkillName(s,k)}))+'" '+(disabled?'disabled':'')+'>'+symbol+'</button>';
   const pet=skill.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(skill.effect);
-  return '<div class="pulse-option">'+btn(skillArt(k)+'<span>'+esc(displaySkillName(s,k))+'<small>'+(pet&&!s.activePet?battleText('needsPet'):G.skillMp(s,k)+' MP · '+skill.cd+LosI18n.t('ui.fragment.7'))+'</small></span>','infoOpen:skill/'+k,false,'pulse-option-name')+
+  return '<div class="pulse-option">'+btn(skillArt(k)+'<span>'+esc(displaySkillName(s,k))+'<small>'+(pet&&!s.activePet?battleText('needsPet'):G.skillMp(s,k)+' MP · '+G.practiceCooldown(skill,s.skill[k])+LosI18n.t('ui.fragment.7'))+'</small></span>','infoOpen:skill/'+k,false,'pulse-option-name')+
    (i>=0?move('up','↑',i===0)+move('down','↓',i===chosen.length-1):'')+
    btn(i<0?'+':'✓ '+(i+1),'combatAuto:'+k,false,i<0?'':'selected')+'</div>';
  }).join('');

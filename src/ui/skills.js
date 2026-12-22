@@ -21,11 +21,19 @@ function racialGrowthText(k,n){
  default:return '';
  }
 }
+// Show how regeneration actually changes this hero over a short encounter,
+ // including the mana floor, caps and the linked-pet condition. No invented
+ // reward for a rank whose numeric effect is masked by existing gear.
+function growthBenefitText(k,d,q,tr){
+ if(!['hpRegen','mpRegen','linkedRegen'].includes(d.stat))return uiLabel(growthLabels[d.stat])+' +'+infoNum(q.rank*d.per)+tr('%; за ранг +','%; per rank +')+infoNum(d.per)+'%';
+ const st=d.stat==='mpRegen'?'mp':'hp',unit=st.toUpperCase(),rate=n=>G.growthRegenRates({...s,growthMastery:{...s.growthMastery,[k]:n}})[st]*30,now=rate(q.rank),next=q.cost===null?null:rate(q.rank+1);
+ return tr('За 30 с боя: ','Per 30s of combat: ')+infoNum(now)+(next===null?'':' → '+infoNum(next))+' '+unit+tr(' всего.',' total.')+(d.stat==='linkedRegen'?tr(' Нужен питомец.',' Requires a summoned pet.'):'');
+}
 function awGrowthView(){
  const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,labels=LosI18n.language==='ru'?innateLabels:innateLabelsEn,rows=Object.entries(G.growthCatalog).filter(([k,d])=>s[d.group]===d.id);
  return '<section class="panel aw-growth"><h3>'+uiLabel("Расовые способности")+'</h3><div class="aw-line">'+devSkillIcon('innate:'+s.race)+'<div><b>'+esc(labels[s.race][0])+'</b><small>'+esc(labels[s.race][1])+'</small></div></div>'+rows.map(([k,d])=>{
  const q=G.growthQuote(s,k);
- return '<div class="aw-line">'+devSkillIcon(k)+'<div><b>'+esc(displayName('growth',k))+'</b><small>'+LosI18n.t('ui.fragment.126')+q.rank+'/'+d.cost.length+' · '+tr('ур. ','level ')+d.lv+'</small><small>'+esc(uiLabel(growthLabels[d.stat])+' +'+infoNum(q.rank*d.per)+tr('%; за ранг +','%; per rank +')+infoNum(d.per)+'%')+'</small>'+
+ return '<div class="aw-line">'+devSkillIcon(k)+'<div><b>'+esc(displayName('growth',k))+'</b><small>'+LosI18n.t('ui.fragment.126')+q.rank+'/'+d.cost.length+' · '+tr('ур. ','level ')+d.lv+'</small><small>'+esc(growthBenefitText(k,d,q,tr))+'</small>'+
  (q.tactic?'<small>'+esc(racialGrowthText(k,q.tactic))+'</small>':'')+(q.nextRank?'<small>'+esc(tr('Ранг ','Rank ')+q.nextRank+': '+racialGrowthText(k,q.nextTactic))+'</small>':'')+'</div>'+btn(q.cost===null?'MAX':'+ '+q.cost+' JP','awTrain:'+k,!q.can,'aw-lock')+'</div>';
  }).join('')+'</section>';
 }

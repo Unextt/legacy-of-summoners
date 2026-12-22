@@ -14,7 +14,8 @@ function pulseReport(){
  if(!d)return tabs+'<p>'+uiLabel("Пока нет завершённых боёв.")+'</p>';
  const pct=(n,total)=>total?pulseFormat(100*n/total)+'%':'—';
  const stat=(key,value)=>'<div><small>'+esc(key)+'</small><b>'+esc(String(value))+'</b></div>';
- const title=series?LosI18n.t('meter.ui.seriesWins',{wins:d.wins,total:d.battles}):(d.id==='arena'?LosI18n.t('modal.title.arena'):G.enemies.some(e=>e.id===d.id)?displayName('enemy',d.id):LosI18n.t('battle.ui.fight'))+' · '+(d.result?meterResult(d.result):LosI18n.t('meter.ui.inCombat'));
+ const wbIndex=(d.result==='Испытание завершено'||pulsePage==='current'&&s.fight?.worldBoss)?wbNames.findIndex(a=>a[2]===d.id):-1;
+ const title=series?LosI18n.t('meter.ui.seriesWins',{wins:d.wins,total:d.battles}):(wbIndex>=0?wbName(wbIndex):d.id==='arena'?LosI18n.t('modal.title.arena'):G.enemies.some(e=>e.id===d.id)?displayName('enemy',d.id):LosI18n.t('battle.ui.fight'))+' · '+(d.result?meterResult(d.result):LosI18n.t('meter.ui.inCombat'));
  const rows=[[LosI18n.t('meter.ui.hero'),d.hero],[LosI18n.t('meter.ui.pet1'),d.pet],[LosI18n.t('meter.ui.pet2'),d.pet2]];
  const list=arr=>'<div class="pulse-ledger">'+arr.map(([k,n])=>'<div><span>'+esc(k)+'</span><b>'+pulseFormat(n)+'</b><small>'+pct(n,d.total)+'</small></div>').join('')+'</div>';
  let html=tabs+'<h3>'+esc(title)+'</h3><div class="pulse-grid">'+stat(LosI18n.t('meter.ui.dps'),pulseFormat(d.dps))+stat(LosI18n.t('meter.ui.time'),pulseFormat(d.seconds)+LosI18n.t('ui.fragment.7'))+stat(LosI18n.t('meter.ui.damage'),pulseFormat(d.total))+'</div>'+list(rows);

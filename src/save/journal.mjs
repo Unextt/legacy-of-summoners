@@ -29,7 +29,7 @@ export function createJournal(game,key,storage){
           game.openZone(state,state.zone)&&game.openZone({...state,lv:Math.max(state.lv,d.lv)},d.zone)&&
           (!d.requires||!!state.clears[d.requires]);
         if(!d||!Number.isInteger(run.room)||!d.rooms[run.room]||(d.zone!==state.zone&&!early)||
-           (run.entryLevel!==undefined&&!early)||(run.fateLoot!==undefined&&run.fateLoot!==1)||(f&&f.id!==d.rooms[run.room]))return null;
+           (run.entryLevel!==undefined&&!early)||(run.fateLoot!==undefined&&run.fateLoot!==1)||(run.gearRolls!==undefined&&(run.gearRolls!==3||run.fateLoot!==1))||(f&&f.id!==d.rooms[run.room]))return null;
         state.run=run;
       }
       if(f){
@@ -37,7 +37,7 @@ export function createJournal(game,key,storage){
         if(data.legendTalents===undefined&&f.cd&&typeof f.cd==='object'&&!Array.isArray(f.cd))for(const k of Object.keys(game.skills))if(game.skills[k].legend&&!Object.hasOwn(f.cd,k))f.cd[k]=0;
         const e=game.enemies.find(v=>v.id===f.id);
         const bounded=n=>Number.isFinite(n)&&Math.abs(n)<=3600;
-        if(!e||(game.FateCombat&&!game.FateCombat.valid(f))||(!run&&e.dungeonOnly)||!Number.isFinite(f.hp)||f.hp<=0||
+        if(!e||(game.FateCombat&&!game.FateCombat.valid(f))||(!run&&e.dungeonOnly&&!(f.worldBoss&&game.WorldBoss?.validFight(state,f)))||!Number.isFinite(f.hp)||f.hp<=0||
            !Number.isFinite(f.elapsed)||f.elapsed<0||!Number.isFinite(f.shield)||
            !['heroNext','enemyNext','petNext','petCd','bleedNext','bossNext','telegraph','potionCd'].every(k=>bounded(f[k]))||
            !Object.keys(game.skills).every(k=>bounded(f.cd?.[k]))||

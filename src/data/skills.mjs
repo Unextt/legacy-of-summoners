@@ -62,11 +62,18 @@ const techniqueRows={
 };
 for(const [spec,rows] of Object.entries(techniqueRows))rows.forEach((v,i)=>{skills['legend_'+spec+'_'+(i+1)].technique=v;});
 const techniqueWeight=(a,rank)=>!a?.technique||rank<3?0:a.technique[rank>=10?4:rank>=6?3:2];
-const skillMaxRank=a=>a?.maxRank||5;
-const skillRankLevel=(a,r)=>a.legend?a.unlock+Math.floor((150-a.unlock)*([0,.045,.12,.23,.34,.46,.59,.72,.86,1][Math.min(9,Math.max(0,r-1))])):a.unlock;
-const skillRankCap=(s,a)=>!a?0:a.legend?Array.from({length:10},(_,i)=>skillRankLevel(a,i+1)).filter(lv=>lv<=s.lv).length:5;
+// Old investments stay intact. Advanced practice alternates economy and strength
+// instead of applying the original linear rank curve twice.
+const skillMaxRank=a=>a?10:0;
+const practiceLevelOffset=[6,14,22,30,38];
+const practiceLevelBase=a=>Math.max(a.unlock,a.spec?50:a.path?10:1);
+const skillRankLevel=(a,r)=>a.legend?a.unlock+Math.floor((150-a.unlock)*([0,.045,.12,.23,.34,.46,.59,.72,.86,1][Math.min(9,Math.max(0,r-1))])):r<=5?a.unlock:practiceLevelBase(a)+practiceLevelOffset[Math.min(4,r-6)];
+const skillRankCap=(s,a)=>!a?0:a.legend?Array.from({length:10},(_,i)=>skillRankLevel(a,i+1)).filter(lv=>lv<=s.lv).length:5+practiceLevelOffset.filter(v=>s.lv>=practiceLevelBase(a)+v).length;
+const practiceStrength=(rank,card=0)=>Math.min(rank,5)+(rank>=7?.5:0)+(rank>=9?.5:0)+card*.25;
+const practiceSavings=(a,rank)=>a.legend?0:(rank>=6?1:0)+(rank>=8?1:0);
+const practiceCooldown=(a,rank)=>a.cd-(!a.legend&&rank>=10?Math.min(1,Math.floor(a.cd*.4)/4):0);
 const legendSkillScale=(rank,card=0)=>1+.045*Math.max(0,rank+card*.25-1);
 const jobCap=s=>s.legacyProgress?10:s.path?50:10;
 const pathLevel=s=>s.legacyProgress?3:10, pathJob=s=>s.legacyProgress?3:10;
 const specLevel=s=>s.legacyProgress?10:50, specJob=s=>s.legacyProgress?8:40;
-export { techniqueWeight, skillMaxRank, skillRankLevel, skillRankCap, legendSkillScale, skills, races, jobCap, paths, pathLevel, pathJob, specLevel, specJob, advancedSpecs, specs };
+export { practiceCooldown, practiceStrength, practiceSavings, techniqueWeight, skillMaxRank, skillRankLevel, skillRankCap, legendSkillScale, skills, races, jobCap, paths, pathLevel, pathJob, specLevel, specJob, advancedSpecs, specs };

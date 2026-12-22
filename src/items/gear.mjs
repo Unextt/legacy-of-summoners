@@ -3,7 +3,7 @@ import { Talent } from '../skills/mastery.mjs';
 import { gearFor, stoneTypes, gear, ITEM_LIMIT, rankSets, gearModel } from '../data/catalog.mjs';
 import { stoneValue, stoneCanSocket } from '../items/stones.mjs';
 import { affixes, equipped, blankItem } from '../data/equipment.mjs';
-import { skills, paths } from '../data/skills.mjs';
+import { skills, paths, practiceSavings } from '../data/skills.mjs';
 import { canLearn } from '../characters/profession.mjs';
 import { racialSkill } from '../skills/racial.mjs';
 import { City } from '../quests/city.mjs';
@@ -175,7 +175,24 @@ function masteryItem(a,g,stat){return !a||!g||a.broken?0:(cleanProperties(a.mast
 function masterySources(s,stat){if(Object.hasOwn(traitCaps,stat)){const raw=equipped(s).reduce((n,k)=>n+masteryItem(s.items[k],gearFor(k),stat),0),cap=traitCaps[stat];return {raw,cap,applied:Math.min(cap,raw)};}const ids=equipped(s).filter(k=>!s.items[k]?.broken),base=(stat==='atk'?10+(s.lv-1)*4:stat==='def'?s.lv-1:100+(s.lv-1)*23)+ids.reduce((n,k)=>n+(gearFor(k)?.[stat]||0),0),cap=Math.max(.5,Math.floor(base*(stat==='hp'?.05:.04)*100)/100),raw=ids.reduce((n,k)=>n+masteryItem(s.items[k],gearFor(k),stat),0);return {raw,cap,applied:Math.min(cap,raw)};}
 function masteryLoad(a,g){a.rarity=rarityOf(a,g);a.mastery=cleanProperties(a.mastery,a.rarity,g.slot);return a;}
 function putGear(s,k,a){masteryLoad(a,gear[k]);let id=k;if(s.owned.includes(id))do{id=k+'~'+s.itemSeq++;}while(s.owned.includes(id));s.owned.push(id);s.items[id]=a;return id;}
-function claimPendingLoot(s){if(!s.pendingLoot||s.fight||s.owned.length>=ITEM_LIMIT)return false;const {model,item}=s.pendingLoot;const id=putGear(s,model,item);delete s.pendingLoot;note(s,'Добыча получена: '+gearFor(id).name);return id;}
+function claimPendingLoot(s){
+ if(!s.pendingLoot||s.fight||s.owned.length>=ITEM_LIMIT)return false;
+ const {model,item}=s.pendingLoot,id=putGear(s,model,item);
+ if(s.pendingLootQueue?.length){
+  s.pendingLoot=s.pendingLootQueue.shift();if(!s.pendingLootQueue.length)delete s.pendingLootQueue;
+ }else delete s.pendingLoot;
+ // The separate, selected-slot dungeon prize has its own claim and ledger row.
+ const matches=x=>x.type==='gear'&&!x.roots&&x.id===model&&x.rarity===item.rarity&&x.status==='pending';
+ const h=s.rewardMeta?.history.find(entry=>entry.items.some(matches));
+ if(h){h.items.find(matches).status='kept';
+  if(h.rift?.stoneId&&h.rift.stoneId===s.rifts?.last?.stoneId){
+   const loot=s.rifts.last.loot;
+   if(loot.gear===model&&loot.gearRarity===item.rarity&&loot.gearStatus==='pending')loot.gearStatus='kept';
+   else {const row=loot.extraGear?.find(x=>x.model===model&&x.rarity===item.rarity&&x.status==='pending');if(row)row.status='kept';}
+  }
+ }
+ note(s,'Добыча получена: '+gearFor(id).name);return id;
+}
 const gearBonus=(s,stat)=>Math.round(equipped(s).reduce((n,k)=>n+itemBonus(s,k,stat),0)+masterySources(s,stat).applied);
 
 /* R12.3 — bonuses derived from equipped item IDs, no new save fields. Values fixed by family level. */
@@ -212,8 +229,15 @@ function lootPoolPick(list,roll){
  const sample=roll<.45?old:modern,x=roll<.45?roll/.45:(roll-.45)/.55;
  return sample[Math.min(sample.length-1,Math.floor(x*sample.length))];
 }
-function grantGear(s,k,rng=Math.random,random=false,source=null){if(!Object.hasOwn(gear,k)||gear[k].fate&&(!random||!source))return false;if(s.owned.length>=ITEM_LIMIT&&!source){if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}if(s.pendingLoot&&source)return false;const roll=random?rng():1;const affix=roll<.15?'fierce':roll<.30?'sturdy':roll<.45?'vital':'plain';const a=blankItem(affix);if(random&&!source){a.rarity=affix==='plain'?0:1;a.affix='plain';Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));}
-if(random&&source){a.rarity=gear[k].fate?.rarity??Math.max(rarityValid(source.rarityFloor)?source.rarityFloor:0,rollRarity((roll*997)%1,source,gear[k]));a.affix='plain';a.mastery={};Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));dropQuality.set(s,a.rarity);}if(s.owned.length>=ITEM_LIMIT){if(random&&source&&(rarityOf(a,gear[k])>=1||gear[k].dropOnly||a.affix!=='plain')){s.pendingLoot={model:k,item:a};note(s,'Ценная добыча сохранена отдельно. Освободи место в сумке.');}else if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}return putGear(s,k,a);}
+// Batch-only API. Normal hunt RNG and its single reserve entry are untouched.
+function grantBatchGear(s,model,rng,source){
+ const count=()=>Number(!!s.pendingLoot)+(s.pendingLootQueue?.length||0);
+ const before=count(),gold=s.gold;
+ const id=grantGear(s,model,rng,true,{...source,multiple:true});
+ return {model,status:id?'kept':count()>before?'pending':s.gold>gold?'sold':'full',rarity:dropQuality.get(s)??0};
+}
+function grantGear(s,k,rng=Math.random,random=false,source=null){if(!Object.hasOwn(gear,k)||gear[k].fate&&(!random||!source))return false;if(s.owned.length>=ITEM_LIMIT&&!source){if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}if(s.pendingLoot&&source&&(!source.multiple||(s.pendingLootQueue?.length||0)>=7))return false;const roll=random?rng():1;const affix=roll<.15?'fierce':roll<.30?'sturdy':roll<.45?'vital':'plain';const a=blankItem(affix);if(random&&!source){a.rarity=affix==='plain'?0:1;a.affix='plain';Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));}
+if(random&&source){a.rarity=gear[k].fate?.rarity??Math.max(rarityValid(source.rarityFloor)?source.rarityFloor:0,rollRarity((roll*997)%1,source,gear[k]));a.affix='plain';a.mastery={};Loot32.seedItem(a,gear[k],[k,roll,s.itemSeq].join('|'));dropQuality.set(s,a.rarity);}if(s.owned.length>=ITEM_LIMIT){if(random&&source&&(source.reserveAll||rarityOf(a,gear[k])>=1||gear[k].dropOnly||a.affix!=='plain')){const prize={model:k,item:a,...(source.reserveAll?{reserved:true}:{})};if(s.pendingLoot)(s.pendingLootQueue??=[]).push(prize);else s.pendingLoot=prize;note(s,'Ценная добыча сохранена отдельно. Освободи место в сумке.');}else if(random){s.gold+=Math.max(1,Math.floor(gear[k].price*.25));note(s,'Инвентарь заполнен: добыча продана.');}return false;}return putGear(s,k,a);}
 function canSellGear(s,id){return !s.fight&&!s.run&&s.owned.includes(id)&&!equipped(s).includes(id)&&!s.items[id]?.proposal&&s.items[id]?.favorite!==true&&!s.items[id]?.awaken?.pending;}
 function salePrice(s,id){return proposedSale(s.items[id],gearFor(id));}
 function setFavorite(s,id,value){if(!s.owned.includes(id)||!s.items[id]||typeof value!=='boolean')return false;if(value)s.items[id].favorite=true;else delete s.items[id].favorite;return true;}
@@ -266,8 +290,8 @@ function skillCardExchange(s,k,r,rng=Math.random){
  return id;
 }
 const cardRank=(s,k)=>s.skillEquipped?.[k]||0;
-const skillMp=(s,k)=>Math.max(1,Math.ceil((skills[k].mp-cardRank(s,k))*(1-(skills[k].legend?Talent.effect(s,'skillCost'):0)/100)));
+const skillMp=(s,k)=>Math.max(1,Math.ceil((skills[k].mp-cardRank(s,k)-practiceSavings(skills[k],s.skill[k]))*(1-(skills[k].legend?Talent.effect(s,'skillCost'):0)/100)));
 function giveSkillCard(s,k,n=1){if(!Object.hasOwn(skills,k)||!Number.isInteger(n)||n<1||n>10)return false;s.skillCards[k][0]+=n;return true;}
 function equipCard(s,k,r){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<0||r>5||r>0&&(!s.skill[k]||!s.skillCards[k][r-1]))return false;const old=cardRank(s,k);if(old===r)return false;if(old)s.skillCards[k][old-1]++;if(r)s.skillCards[k][r-1]--;s.skillEquipped[k]=r;return true;}
 function combineCard(s,k,r,rng=Math.random){if(s.fight||!Object.hasOwn(skills,k)||!Number.isInteger(r)||r<1||r>=5||s.skillCards[k][r-1]<2||s.skillCubes<1)return false;s.skillCards[k][r-1]-=2;s.skillCubes--;if(rng()<[.85,.65,.45,.30][r-1]){s.skillCards[k][r]++;note(s,'Карта '+racialSkill(s,k).name+' +'+(r+1));}else note(s,'Объединение карт не удалось.');return true;}
-export { skillCardDropKeys, skillCardExchangeQuote, skillCardExchange, putGear, lootPoolPick, Loot32, socketCount, cardRank, rarityOf, cleanProperties, skillMp, bonusEquip, grantGear, setFavorite, rarityNames, syncUp, traitRates, traitCaps, gearBonus, sellGear, forgeQuote, namedBonus, rarityValid, giveSkillCard, dropQuality, enchant, masteryLoad, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, equipPreview, rarityColors, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, itemBonus, repair, gradeCost, improve, socket, unsocket, equipCard, combineCard };
+export { grantBatchGear, skillCardDropKeys, skillCardExchangeQuote, skillCardExchange, putGear, lootPoolPick, Loot32, socketCount, cardRank, rarityOf, cleanProperties, skillMp, bonusEquip, grantGear, setFavorite, rarityNames, syncUp, traitRates, traitCaps, gearBonus, sellGear, forgeQuote, namedBonus, rarityValid, giveSkillCard, dropQuality, enchant, masteryLoad, masteryItem, masterySources, salvageQuote, salvage, reforgeQuote, reforge, transferQuote, transfer, stoneExchange, setCatalog, namedCatalog, setFamily, setCounts, setBonus, equipPreview, rarityColors, rollRarity, rarityBonus, claimPendingLoot, canSellGear, salePrice, bulkEligible, manualBulkEligible, bulkSellGear, bulkSalvageQuote, bulkSalvage, itemBonus, repair, gradeCost, improve, socket, unsocket, equipCard, combineCard };

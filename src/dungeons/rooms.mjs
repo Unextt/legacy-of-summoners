@@ -9,6 +9,7 @@ import { beginFight } from '../combat/battle.mjs';
 import { meterFinish } from '../combat/meter.mjs';
 import { Roots } from './roots.mjs';
 import { DungeonRetry } from './retry.mjs';
+import { WorldBoss } from '../world/world-boss.mjs';
 // rules
 function equipBossCard(s,id){if(s.fight||s.run||id!==null&&(!Object.hasOwn(bossCards,id)||!s.bossCards.includes(id)))return false;s.bossCard=id;syncUp(s);return true;}
 function questAvailable(s,id){
@@ -19,9 +20,9 @@ function acceptQuest(s,id){const available=questAvailable(s,id);City.unlock(s);r
 function questEvent(s,type,target){City.event(s,type,target);}
 function claimQuest(s,id,option){return City.questClaim(s,id,option);}
 function dungeonOpen(s,id){const d=dungeons[id];return Object.hasOwn(dungeons,id)&&s.lv>=d.entryLv&&openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)&&(!d.requires||!!s.clears[d.requires]&&s.keys[d.requires]>0);}
-function enterDungeon(s,id){if(s.pendingLoot||s.fight||s.run||!dungeonOpen(s,id)||Roots.supports(id)&&!Roots.canEnter(s))return false;const d=dungeons[id];if(d.requires)s.keys[d.requires]--;const early=!openZone(s,d.zone);if(!early)s.zone=d.zone;s.auto=false;s.run={id,room:0,fateLoot:1,...(early?{entryLevel:s.lv}:{}),...Roots.entry(s,id)};DungeonRetry.dismiss(s);note(s,'Вход: '+d.name);return true;}
+function enterDungeon(s,id){if(s.pendingLoot||s.fight||s.run||!dungeonOpen(s,id)||Roots.supports(id)&&!Roots.canEnter(s))return false;const d=dungeons[id];if(d.requires)s.keys[d.requires]--;const early=!openZone(s,d.zone);if(!early)s.zone=d.zone;s.auto=false;s.run={id,room:0,fateLoot:1,gearRolls:3,...(early?{entryLevel:s.lv}:{}),...Roots.entry(s,id)};DungeonRetry.dismiss(s);note(s,'Вход: '+d.name);return true;}
 function nextRoom(s){if(s.fight||!s.run)return false;if(Rifts.active(s))return Rifts.begin(s);const d=dungeons[s.run.id];return beginFight(s,d.rooms[s.run.room]);}
-function retreat(s){if(Rifts.active(s))return Rifts.lose(s,'Отступление');if(!s.fight&&!s.run)return false;meterFinish(s,'Отступление');s.fight=null;s.run=null;s.auto=false;note(s,'Ты отступил в лагерь.');return true;}
+function retreat(s){if(s.fight?.worldBoss)return WorldBoss.abandon(s);if(Rifts.active(s))return Rifts.lose(s,'Отступление');if(!s.fight&&!s.run)return false;meterFinish(s,'Отступление');s.fight=null;s.run=null;s.auto=false;note(s,'Ты отступил в лагерь.');return true;}
 function roomVictory(s){if(!s.run)return;const id=s.run.id,d=dungeons[id];s.run.room++;if(s.run.room<d.rooms.length){note(s,'Комната очищена. Можно перейти дальше.');return;}s.run=null;s.clears[id]=(s.clears[id]||0)+1;s.gold+=d.gold;s.jp+=d.jp;s.crystals+=s.clears[id]===1||s.lv-d.lv<=15?d.crystals:0;if(d.key){s.keys[d.key]++;note(s,'Найден ключ скрытого подземелья.');}questEvent(s,'clear',id);note(s,'Подземелье пройдено: '+d.name);}
 function worldVictory(s,e,rng){questEvent(s,'kill',e.id);if(e.boss){questEvent(s,'boss',e.id);BossCollection.onVictory(s,e,rng);}if(s.run)roomVictory(s);}
 const petRules={wolf:{interval:1,skill:'Кровавый укус',cd:6},skel:{interval:1.5,skill:'Костяной заслон',cd:8},fairy:{interval:1.25,skill:'Лунное исцеление',cd:8}};

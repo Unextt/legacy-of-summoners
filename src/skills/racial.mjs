@@ -2,7 +2,7 @@ import { enemies, gearFor } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
 import { equipped } from '../data/equipment.mjs';
 import { cardRank, rarityOf, cleanProperties, skillMp, Loot32 } from '../items/gear.mjs';
-import { skills } from '../data/skills.mjs';
+import { skills, practiceStrength } from '../data/skills.mjs';
 import { aw, offensivePet } from '../characters/jobs.mjs';
 import { enemyRules } from '../data/regions.mjs';
 import { normalInterval, combatTraits } from '../combat/traits.mjs';
@@ -47,7 +47,7 @@ const raceMilestones={
 };
 function racialMilestone(race,rank,index=0){const tier=rank>=5?2:rank>=3?1:rank>=1?0:-1;return tier<0?0:raceMilestones[race]?.[index]?.[tier]||0;}
 function racialGrowthEffect(s,index){const key='race_'+s.race+'_'+index;return growthEligible(s,growthCatalog[key])?racialMilestone(s.race,s.growthMastery?.[key]||0,index):0;}
-function racialResolve(s,k,rng){const f=s.fight,z=raceState(f),r=s.skill[k]+cardRank(s,k)*.25,A=attack(s),H=maxHp(s),boss=enemies.find(e=>e.id===f.id).boss,kind=s.race,tactic=racialGrowthEffect(s,0),rank25=racialGrowthEffect(s,1),rank50=racialGrowthEffect(s,2),rank80=racialGrowthEffect(s,3);let dmg=0;
+function racialResolve(s,k,rng){const f=s.fight,z=raceState(f),r=practiceStrength(s.skill[k],cardRank(s,k)),A=attack(s),H=maxHp(s),boss=enemies.find(e=>e.id===f.id).boss,kind=s.race,tactic=racialGrowthEffect(s,0),rank25=racialGrowthEffect(s,1),rank50=racialGrowthEffect(s,2),rank80=racialGrowthEffect(s,3);let dmg=0;
  switch(k){
  case 'bolt':dmg=racialDirect(s,A*(kind==='shadow'?1.5+.5*r:1.45+.45*r),kind!=='wild',rng);if(kind==='dawn')racialMark(z,.08+(f.shield>0?rank80/100:0));break;
  case 'drain':
@@ -111,7 +111,7 @@ function growthRegenRates(s){const c=growthCaps[GROWTH_CANDIDATE],e=growthEffect
 const growthPetAction=new WeakSet();
 function growthAsPet(s,fn){const had=growthPetAction.has(s);growthPetAction.add(s);try{return fn();}finally{if(!had)growthPetAction.delete(s);}}
 function growthDamageRates(s){const e=growthEffects(s);return {direct:Math.min(8,e.directPower),magicPen:Math.min(10,e.magicPen)};}
-function growthHeroDamage(s,raw,magic,rng){const e=growthDamageRates(s),f=s.fight,armor=Rifts.rules(s)?.resist??enemyRules[f.id][2];
+function growthHeroDamage(s,raw,magic,rng){const e=growthDamageRates(s),f=s.fight,armor=f.worldBoss?1:Rifts.rules(s)?.resist??enemyRules[f.id][2];
  if(f.racial?.expose>0){raw*=1+f.racial.expose;f.racial.expose=0;}
  return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+e.direct/100)+(magic?armor*e.magicPen/100:0),magic,rng);}
 // Effective rates for the current state; without a fight only permanent sources apply.
@@ -294,7 +294,7 @@ function identityBefore(s,k){const f=s.fight;if(k!==identitySpecs[s.spec])return
 function signatureBonus(s){const f=s.fight,prep=(f.identityBeforeCharges>=2?Talent.capstone(s,'chargedPower'):0)+(f.identityBeforeTactic?Talent.effect(s,'counterRider'):0);return Talent.effect(s,'signature')/100*(1+prep/100);}
 function identityRaw(s,raw,magic){const f=s.fight;if(!f?.identitySkill)return raw;
  const k=f.identitySkill;const trait=signatureBonus(s);
- if(k==='calamity'&&magic)return raw+enemyRules[f.id][2]*.08+(f.identityBeforeCharges>=2?attack(s)*trait:0);
+ if(k==='calamity'&&magic)return raw+(f.worldBoss?1:enemyRules[f.id][2])*.08+(f.identityBeforeCharges>=2?attack(s)*trait:0);
  if(k==='sig_frostseer'&&magic&&f.identitySlow>0)return raw+attack(s)*trait;
  if(k==='sig_assassin'&&!magic&&f.hp<((f.maxHp||enemies.find(e=>e.id===f.id).hp)*.35))return raw*1.08;
  if(k==='frenzy'&&!magic)return raw*1.04+(s.hp<maxHp(s)*.65?attack(s)*trait:0);
@@ -317,7 +317,7 @@ function identityAfter(s,f,k){if(f.identitySkill!==k)return;delete f.identitySki
  case 'sig_frostseer':if(!enemies.find(e=>e.id===f.id).boss)f.identitySlow=3;break;
  case 'sig_bloodsage':s.hp=Math.min(H,s.hp+Rifts.heal(s,Math.min(H*.02,Math.max(0,f.identityBeforeEnemy-f.hp)*.05)+(f.identityBeforeHP<H*.65&&f.hp<f.identityBeforeEnemy?Math.ceil(H*p):0)));break;
  case 'sig_templar':if(f.shield>f.identityBeforeShield)f.shield=Math.ceil(f.shield*1.05);
-  if(p&&f.identityBeforeShield>0)f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*(skills[k].power+.03*(s.skill[k]+cardRank(s,k)*.25)+p)));break;
+  if(p&&f.identityBeforeShield>0)f.shield=Math.max(f.shield,Math.ceil(maxHp(s)*(skills[k].power+.03*(practiceStrength(s.skill[k],cardRank(s,k)))+p)));break;
  case 'sig_ranger':if(p&&f.rangerBeforeBleed&&f.hp<f.identityBeforeEnemy){
   const [duration,next]=f.rangerBeforeBleed;f.effects.bleed=Math.max(f.effects.bleed,Math.min(6,duration+1));f.bleedNext=next;
   // Extra damage applies to one tick, not to the existing bleed for its whole duration.

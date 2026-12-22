@@ -30,7 +30,7 @@ function rootsPreview(id='roots'){
  D.slots.map(slot=>rootsChoice(rootsSlotName(slot),(Object.hasOwn(rootsSlotActs,id)?rootsSlotActs[id]:'dungeonSlot:'+id)+':'+slot,slot===p.slot,locked)).join('')+'</div>'+
  '<p class="roots-reward-prompt">'+esc(rootsText(isHard?'hardChosen':levels.length>2?'chosenLevels':second===undefined?'chosen':'chosenEither',{slot:rootsSlotName(p.slot),first,second,levels:levels.join(', ')}))+'</p>'+
  (!legacy&&!isHard?'<small class="dungeon-hard-reward">'+esc(rootsText('hardRewardLevel',{level:D.levels(2,p.slot,id)[0]}))+'</small>':'')+
- '<small>'+esc(rootsText('random'))+'</small>'+
+ '<small>'+esc(rootsText('random'))+' '+esc(LosI18n.language==='ru'?'Ещё 2 шанса по 35% на снаряжение любого слота.':'Two more 35% rolls for gear of any slot.')+'</small>'+
  (D.keepsRare(id)?'<small>'+esc(rootsText('rareAlso'))+'</small>':'')+
  '<div class="roots-mechanics">'+mods.map(mod=>rootsMechanic(mod,mechanic,isHard)).join('')+'</div></section>'+
  (s.rootsPrize?rootsRewardPanel(true):'');

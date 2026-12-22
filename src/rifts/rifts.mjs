@@ -3,7 +3,7 @@ import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
 import { fateSelect, fateSelectUniversal, fateEntropy, FateCatalog, fatePick } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
-import { grantGear, dropQuality, lootPoolPick } from '../items/gear.mjs';
+import { grantBatchGear, grantGear, dropQuality, lootPoolPick } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
 import { petGain } from '../pets/companions.mjs';
 import { bossCards, enemyRules } from '../data/regions.mjs';
@@ -316,7 +316,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,fateLoot:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto,namedRewards:namedRewardsVersion}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,fateLoot:1,gearRolls:3,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto,namedRewards:namedRewardsVersion}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -733,6 +733,20 @@ const Rifts = (() => {
       const conversion=Echo.lastConverted(s);
       if(loot.echo&&conversion&&conversion!==beforeConversion)loot.echoStatus=conversion.status;
     }
+    // Separate labeled draws, never advancing the original generator (Echo, stones,
+    // auras, pets and the FATE roll retain their original per-finish odds).
+    if(run.gearRolls===3&&!practice&&(named||relevance>.5)){
+      const level=named?.level??lv,chance=Math.min(.89,.25*lootFactor);
+      const pool=Object.keys(gear).filter(k=>k!=='twig'&&!gear[k].dropOnly&&!gear[k].fate&&gear[k].lv<=level&&gear[k].lv>=level-18);
+      for(let i=0;i<2&&pool.length;i++){
+        const draw=key=>fateEntropy(s,'rift',level,event,sequence,'extra-gear-'+i+'-'+key);
+        if(draw('check')>=chance)continue;
+        const model=lootPoolPick(pool,draw('model'));
+        const item=grantBatchGear(s,model,()=>draw('affix'),{...e,lv:level,boss:false,kind:'rift',luck:lootLuck});
+        if(!loot.gear)Object.assign(loot,{gear:model,gearStatus:item.status,gearRarity:item.rarity});
+        else (loot.extraGear??=[]).push(item);
+      }
+    }
     const canReturnLate=modern&&run.returnVersion===1&&lateReturn(run.levelAtEntry,x.tier,practice);
     const next=!x.legend&&offer(s,'clear',lv,(relevance>.5||canReturnLate)&&rng()<.24+Math.min(.16,run.risk*.04),!modern,canReturnLate);
     if(modern&&run.returnVersion===1&&!x.legend&&!practice&&state.legendActs.length<legendNeeded&&!state.legendActs.includes(x.theme))state.legendActs.push(x.theme);
@@ -855,6 +869,9 @@ const Rifts = (() => {
       !['Победа','Поражение','Истекло время боя','Отступление'].includes(raw.last.status)||
       !bounded(raw.last.elapsed,Number.MAX_SAFE_INTEGER)||!validInt(raw.last.kills,0,12)||
       !raw.last.loot||typeof raw.last.loot!=='object'||Array.isArray(raw.last.loot)))return null;
+    const extras=raw.last?.loot?.extraGear;
+    if(extras!==undefined&&(!Array.isArray(extras)||extras.length>2||!raw.last.loot.gear||
+      !extras.every(i=>i&&Object.hasOwn(gear,i.model)&&['kept','pending','sold','full'].includes(i.status)&&validInt(i.rarity,0,5))))return null;
     if(raw.stones.filter(x=>x.legend).length>1||raw.legendMarks!==undefined&&!validInt(raw.legendMarks,0,legendMarkCap)||
       raw.legendActs!==undefined&&(!Array.isArray(raw.legendActs)||raw.legendActs.length>legendNeeded||
         new Set(raw.legendActs).size!==raw.legendActs.length||!raw.legendActs.every(x=>typeof x==='string'&&Object.hasOwn(themes,x))))return null;
@@ -890,6 +907,7 @@ const Rifts = (() => {
     const row=current(s);
     if(run.namedRewards!==undefined&&(run.namedRewards!==namedRewardsVersion||run.ruleset!==version||run.scenario!==scenarioVersion||!run.stone.legend))return false;
     if(run.guardianBalance!==undefined&&(run.guardianBalance!==guardianBalanceVersion||run.ruleset!==version||run.stone.legend))return false;
+    if(run.gearRolls!==undefined&&(run.gearRolls!==3||run.fateLoot!==1))return false;
     if(run.fateLoot!==undefined&&(run.fateLoot!==1||run.ruleset!==version))return false;
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
     if(run.scenario!==undefined){

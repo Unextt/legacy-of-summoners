@@ -6,11 +6,17 @@ const PM=(function makeMastery(){
  for(const [spec,[name,stat,per]] of Object.entries(specs))catalog["spec_"+spec]={spec,name,stat,per,lv:65,job:10,cost:[200,400,800]};
  // LEGEND.1: separate rank track, no change to legacy three-rank passives.
  for(const [spec,[name,stat]] of Object.entries(specs))catalog['legend_'+spec]={spec,name:'Мастерство специализации',stat,per:.1,lv:50,job:50,legend:true,cost:Array.from({length:100},(_,i)=>550+i*10)};
- const limit=(s,d)=>d.legend?Math.max(0,Math.min(100,s.lv-50)):d.cost.length;
+ // Profession passives retain their original first three ranks. Later ranks
+ // alternate a visible stat gain and a conditional change to a real skill.
+ for(const d of Object.values(catalog))if(!d.legend)d.cost=d.cost.concat(d.path?[260,320,380,460,540,640,760]:[500,580,680,790,910,1040,1180]);
+ const stepLevels=[0,0,0,4,9,14,19,24,29,34];
+ const statRanks=[0,1,2,3,4,4,5,5,6,6,7];
+ const value=(d,n)=>d.per*(d.legend?n:statRanks[n]||0);
+ const limit=(s,d)=>d.legend?Math.max(0,Math.min(100,s.lv-50)):Math.max(3,stepLevels.filter(v=>s.lv>=d.lv+v).length);
  const belongs=(s,d)=>!!d&&s.lv>=d.lv&&(!d.path||s.path===d.path)&&(!d.spec||s.spec===d.spec);
  const clean=(s,raw)=>{const a={};if(!raw||typeof raw!=="object"||Array.isArray(raw))return a;for(const [k,d] of Object.entries(catalog))if(Object.hasOwn(raw,k)&&belongs(s,d)&&Number.isInteger(raw[k])&&raw[k]>=1&&raw[k]<=limit(s,d))a[k]=raw[k];return a;};
- const effects=s=>{const out={hp:0,mp:0,atk:0,pet:0,accuracy:0,evasion:0,attackSpeed:0,castSpeed:0};for(const [k,n] of Object.entries(clean(s,s.professionMastery)))out[catalog[k].stat]+=n*catalog[k].per;for(const k of ['hp','mp','atk','pet'])out[k]+=Talent.effect(s,k);return out;};
- const quote=(s,k)=>{if(!Object.hasOwn(catalog,k))return null;const d=catalog[k],rank=clean(s,s.professionMastery)[k]||0,cost=d.cost[rank]??null,job=Math.min(d.job,s.legacyProgress?10:50),eligible=belongs(s,d)&&(!!d.path&&!!s.spec||s.jlv>=job);const cap=limit(s,d);return {rank,cost,eligible,cap,can:eligible&&rank<cap&&cost!==null&&!s.fight&&!s.run&&Number.isSafeInteger(s.jp)&&s.jp>=cost};};
+ const effects=s=>{const out={hp:0,mp:0,atk:0,pet:0,accuracy:0,evasion:0,attackSpeed:0,castSpeed:0};for(const [k,n] of Object.entries(clean(s,s.professionMastery)))out[catalog[k].stat]+=value(catalog[k],n);for(const k of ['hp','mp','atk','pet'])out[k]+=Talent.effect(s,k);return out;};
+ const quote=(s,k)=>{if(!Object.hasOwn(catalog,k))return null;const d=catalog[k],rank=clean(s,s.professionMastery)[k]||0,cost=d.cost[rank]??null,job=Math.min(d.job,s.legacyProgress?10:50),eligible=belongs(s,d)&&(!!d.path&&!!s.spec||s.jlv>=job);const cap=limit(s,d);return {rank,cost,eligible,cap,nextLevel:d.legend?null:rank<10?d.lv+stepLevels[rank]:null,can:eligible&&rank<cap&&cost!==null&&!s.fight&&!s.run&&Number.isSafeInteger(s.jp)&&s.jp>=cost};};
  const train=(s,k,milestone=false)=>{const q=milestone?bulkQuote(s,k):quote(s,k);if(!q?.can)return false;const a=clean(s,s.professionMastery);a[k]=q.target??q.rank+1;s.jp-=q.cost;s.professionMastery=a;return true;};
  // Keep every existing rank and its JP cost. The UI buys a complete ten-rank milestone at once.
  const bulkQuote=(s,k)=>{const d=catalog[k];if(!Object.hasOwn(catalog,k)||!d.legend)return null;const q=quote(s,k),target=Math.min(100,(Math.floor(q.rank/10)+1)*10),cost=q.rank===100?null:d.cost.slice(q.rank,target).reduce((a,b)=>a+b,0);return {...q,target,cost,can:q.eligible&&q.cap>=target&&cost!==null&&!s.fight&&!s.run&&!s.offlineTarget&&Number.isSafeInteger(s.jp)&&s.jp>=cost};};
@@ -23,16 +29,30 @@ const PM=(function makeMastery(){
   path_summoner_bond:{skill:'bond',kind:'petNext',at:n=>.5*n},
   path_summoner_vitality:{skill:'bond',kind:'lowWard',at:n=>4*n},
  };
+ const specLessons={
+  chaos:['weak','cooldown','curse',1,2,3],oracle:['wound','mana','',4,7,10],
+  pyro:['burn','cooldown','bolt',.5,.75,1],frostseer:['slow','cooldown','stun',1,2,3],
+  bloodsage:['wound','ward','',3,5,7],guardian:['heavy','cooldown','stun',1,2,3],
+  ravager:['wound','heroNext','',.5,.75,1],assassin:['execute','heroNext','',.5,.75,1],
+  templar:['guard','cooldown','ward',1,2,3],ranger:['bleed','heroNext','',.5,.75,1],
+  beast:['bond','petNext','',.5,.75,1],spirit:['wound','cooldown','drain',1,2,3],
+  dragonmaster:['bond','mana','',4,7,10],wardenpet:['wound','petNext','',.5,.75,1],
+  soulbinder:['pair','cooldown','ward',1,2,3]
+ };
  const legendTypes={mage:{kind:'mana',at:n=>3+n},warrior:{kind:'heroNext',at:n=>.4+.1*n},summoner:{kind:'petNext',at:n=>.4+.1*n}};
  const impact=(s,k,n)=>{const d=catalog[k];if(!Object.hasOwn(catalog,k)||!n)return null;
   if(d.legend){const band=Math.floor(n/10),rule=legendTypes[s.path];return band&&rule?{skill:signatures[d.spec]||'sig_'+d.spec,kind:rule.kind,value:Math.round(rule.at(band)*10)/10}:null;}
-  const rule=mechanics[k];return rule?{skill:rule.skill,kind:rule.kind,value:rule.at(n)}:null;
+  const stage=(n>=5?1:0)+(n>=7?1:0)+(n>=9?1:0);
+  if(d.spec){const x=specLessons[d.spec];return !stage||!x?null:{skill:signatures[d.spec]||'sig_'+d.spec,condition:x[0],kind:x[1],target:x[2],value:x[2+stage]};}
+  const rule=mechanics[k];return rule?{skill:rule.skill,kind:rule.kind,value:rule.at(Math.min(3,n))+(stage*({mana:1,arcaneCd:.25,heavyWard:2,heroNext:.25,petNext:.25,lowWard:2}[rule.kind]||0))}:null;
  };
- const followUp=(s,k,maxHealth,maxMana)=>{const f=s.fight;if(!f||!s.professionMastery)return;
+ const followUp=(s,k,maxHealth,maxMana,lessonReady=false)=>{const f=s.fight;if(!f||!s.professionMastery)return;
   for(const [key,n] of Object.entries(s.professionMastery)){const d=catalog[key];if(!Object.hasOwn(catalog,key)||!belongs(s,d)||!Number.isInteger(n)||n<1||n>limit(s,d))continue;
-   const a=impact(s,key,n);if(!a||a.skill!==k)continue;const v=a.value;
+   const a=impact(s,key,n);if(!a||a.skill!==k||a.condition&&!lessonReady)continue;const v=a.value;
    switch(a.kind){
     case 'mana':s.mp=Math.min(maxMana(s),s.mp+v);break;
+    case 'cooldown':if(f.cd[a.target]>0)f.cd[a.target]=Math.max(0,f.cd[a.target]-v);break;
+    case 'ward':{const shield=Math.ceil(maxHealth(s)*v/100);if(shield>f.shield){f.shield=shield;f.effects.ward=Math.max(f.effects.ward||0,4);}break;}
     case 'arcaneCd':if(f.cd.arcane>0)f.cd.arcane=Math.max(0,f.cd.arcane-v);break;
     case 'heroNext':f.heroNext=Math.min(f.heroNext,Math.max(.25,f.heroNext-v));break;
     case 'petNext':if(s.pets[s.activePet])f.petNext=Math.min(f.petNext,Math.max(.25,f.petNext-v));break;
@@ -40,7 +60,9 @@ const PM=(function makeMastery(){
    }
   }
  };
- return {catalog,clean,effects,quote,train,bulkQuote,impact,followUp};
+ // Snapshot before the skill resolves: applying a status cannot create its own trigger.
+ const lessonCondition=(s,k)=>{if(!s.spec)return null;const key='spec_'+s.spec,rank=s.professionMastery?.[key];if(!Number.isInteger(rank)||rank<5)return null;const a=impact(s,key,rank);return a?.skill===k?a.condition:null;};
+ return {catalog,clean,effects,quote,train,bulkQuote,impact,followUp,value,lessonCondition};
 })();
 // LEGEND.4: three paths, 12 nodes of three ranks, 20 earned points.
 const Talent=(()=>{
