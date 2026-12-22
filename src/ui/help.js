@@ -71,6 +71,10 @@ function skillPercentValue(r){if(r.label==='Прибавка к бонусу с�
 // Short labels and exact rank/card projections use the same read-only numbers as before.
 function skillDisplayRows(a,skill){
  return a.rows.map((r,i)=>{
+  if(r.label==='При полном классовом ресурсе: усиление масштабируемых эффектов')return {...r,title:(LosI18n.language==='ru'?'Все заряды «':'Full ')+LosI18n.t('identity.'+skill.spec+'.name')+(LosI18n.language==='ru'?'»: усиление навыка':' charges: skill boost')};
+  if(skill.effect==='petstrike'||skill.needsPet||skill===G.skills.huntcall){
+   if(r.label==='Физический урон до защиты и крита'&&(!skill.legend||skill.legend.some(o=>o[0]==='pet'||o[0]==='pair')))return {...r,title:LosI18n.language==='ru'?'Удар питомца (до защиты и крита)':'Pet damage (before armor and crit)'};
+  }
   if(skill.legend&&r.label==='Ускоряет ближайшую автоатаку героя')return {...r,value:.25,unit:' с'};
   if(skill.legend&&skill.legend.some(o=>o[0]==='slow')&&a.rows[i-1]?.label==='Замедление обычной цели'&&r.label==='Длительность')return {...r,title:skillText('slowDuration'),word:infoNum(r.value)+' / '+infoNum(Math.min(2,r.value))+skillText('seconds')};
   if(skill.legend&&skill.legend.some(o=>o[0]==='interrupt')&&r.label==='Оглушение обычной цели')return {...r,title:skillText('stunDuration'),word:infoNum(r.value)+' / '+infoNum(1)+skillText('seconds')};
@@ -91,7 +95,7 @@ function skillCompareRows(a,b,skill,changesOnly=false){
 function practiceInfo(a,rank,now,next){
  if(a.legend||rank<5)return '';
  const ru=LosI18n.language==='ru',n=rank+1;
- const change=!next?'':now.mp!==next.mp?'MP: '+now.mp+' → '+next.mp:now.cd!==next.cd?(ru?'Перезарядка: ':'Cooldown: ')+now.cd+' → '+next.cd+(ru?' с':'s'):(ru?'Усиливает основной эффект; сравнение выше.':'Improves the base effect; compare the values above.');
+ const change=!next?'':now.mp!==next.mp?'MP: '+now.mp+' → '+next.mp:now.cd!==next.cd?(ru?'Перезарядка: ':'Cooldown: ')+now.cd+' → '+next.cd+(ru?' с':'s'):(ru?'Усиливает основной эффект (см. значения выше).':'Improves the base effect; compare the values above.');
  return '<div class="info-block"><b>'+(ru?'Высшие ранги':'Advanced ranks')+'</b><small>'+esc(ru?'6 и 8: расход −1 MP на каждом. 7 и 9: сильнее основной эффект. 10: быстрее перезарядка.':'6 and 8: −1 MP each. 7 and 9: stronger base effect. 10: shorter cooldown.')+'</small>'+(next?'<small>'+esc((ru?'Ранг ':'Rank ')+n+' · '+change)+'</small>':'')+'</div>';
 }
 function techniqueInfo(a,rank){
@@ -108,7 +112,7 @@ function techniqueInfo(a,rank){
  const describe=n=>({mana:l('Восстановит '+n+' MP','Restores '+n+' MP'),ward:l('Щит на '+n+'% макс. HP (4 с), если сильнее текущего','Shield for '+n+'% max HP (4s) if stronger than current'),
  slow:l('замедлить на '+n+' с (босс: до 2 с)','slow for '+n+'s (boss: up to 2s)'),signature:l('сократить ожидание особого навыка на '+n+' с','reduce remaining signature cooldown by '+n+'s'),
  hero:l('приблизить автоатаку героя на '+n+' с','advance next hero attack by '+n+'s'),pet:l('приблизить атаку основного питомца на '+n+' с','advance next primary pet attack by '+n+'s')})[pay];
- return '<div class="info-block technique-info"><h3>'+l('Приём навыка','Skill technique')+'</h3><small>'+l('Если до попадания ','If before impact ')+esc(l(...conditions[cond]))+l(' и бой не закончился:',' and the fight continues:')+'</small>'+[3,6,10].map((r,i)=>'<div class="aw-line"><b>'+l('Ранг ','Rank ')+r+(rank>=r?' ✓':'')+'</b><small>'+esc(describe(values[i]))+'</small></div>').join('')+'</div>';
+ return '<div class="info-block technique-info"><h3>'+l('Приём навыка','Skill technique')+'</h3><small>'+l('Если до срабатывания навыка ','If before the skill resolves ')+esc(cond==='charged'?l('есть 2+ заряда «','2+ charges of ')+LosI18n.t('identity.'+a.spec+'.name')+l('»',''):l(...conditions[cond]))+l(' и бой продолжается:',' and combat continues:')+'</small>'+[3,6,10].map((r,i)=>'<div class="aw-line"><b>'+l('Ранг ','Rank ')+r+(rank>=r?' ✓':'')+'</b><small>'+esc(describe(values[i]))+'</small></div>').join('')+'</div>';
 }
 function cardLinkCopy(k,n){
  const C=G.CardLink,g=C.family(k),v=C.value(k,n),l=(ru,en)=>LosI18n.language==='en'?en:ru,pc=Math.round(v*100);

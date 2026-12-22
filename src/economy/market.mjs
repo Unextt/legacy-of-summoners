@@ -19,17 +19,24 @@ const WorldEconomy=(()=>{
   if(!raw||![1,SCHEMA].includes(raw.schema)||!Array.isArray(raw.prices)||raw.prices.length!==N||raw.prices.some(x=>!int(x,90,120))||!Array.isArray(raw.volume)||raw.volume.length!==N||raw.volume.some(x=>!int(x,0,CAP))||!Array.isArray(raw.history)||raw.history.length>HISTORY)return null;
   if(raw.cursor===null){if(listings.some(l=>l.worldBuyer!==undefined)||raw.rows!==null||raw.history.length||raw.volume.some(Boolean)||raw.prices.some(x=>x!==100)||raw.schema===SCHEMA&&(!Array.isArray(raw.reservations)||raw.reservations.length||raw.pending!==null||raw.heroBuys!==0||raw.heroSales!==0||raw.noticeSlot!==null))return null;return blank();}
   if(!int(raw.cursor,0,Math.floor(Number.MAX_SAFE_INTEGER/STEP))||w.cursor===null||raw.cursor>w.cursor||!Array.isArray(raw.rows)||raw.rows.length!==w.count||raw.rows.some(r=>!Array.isArray(r)||r.length!==N+3||r.some(x=>!int(x,0,CAP))))return null;
-  let last=-1;for(const h of raw.history){if(!Array.isArray(h)||h.length!==6||!int(h[0],last<0?0:last,raw.cursor)||!int(h[1],0,N-1)||!int(h[2],raw.schema===1?0:-1,w.count-1)||!int(h[3],raw.schema===1?0:-1,w.count-1)||h[2]===h[3]||!int(h[4],h[2]===-1?Math.floor(base[h[1]]*.7):Math.ceil(base[h[1]]*.9),Math.ceil(base[h[1]]*1.2))||h[5]!==1)return null;last=h[0];}
+  let last=-1;for(const h of raw.history){if(!Array.isArray(h)||h.length!==6||!int(h[0],last<0?0:last,raw.cursor)||!int(h[1],0,N-1)||!int(h[2],raw.schema===1?0:-1,w.count-1)||!int(h[3],raw.schema===1?0:-1,w.count-1)||h[2]===h[3]||!int(h[4],h[2]===-1?Math.floor(base[h[1]]*.7):Math.ceil(base[h[1]]*.9),Math.ceil(base[h[1]]*1.2))||!int(h[5],1,h[2]===-1?CAP:1))return null;last=h[0];}
   const reservations=raw.schema===1?[]:raw.reservations,pending=raw.schema===1?null:raw.pending,heroBuys=raw.schema===1?0:raw.heroBuys,heroSales=raw.schema===1?0:raw.heroSales,noticeSlot=raw.schema===1?null:raw.noticeSlot;
-  if(!Array.isArray(reservations)||reservations.length>8||!int(heroBuys,0,CAP)||!int(heroSales,0,CAP)||!(noticeSlot===null||int(noticeSlot,0,Math.floor(Number.MAX_SAFE_INTEGER/WorldChat.STEP))))return null;
-  const ids=new Set(),holds=new Map();
-  for(const a of reservations){if(!Array.isArray(a)||a.length!==4||!int(a[0],1,1e12)||ids.has(a[0])||!int(a[1],0,w.count-1)||!int(a[2],0,N-1)||!int(a[3],1,base[a[2]]))return null;const l=listings.find(x=>x.id===a[0]);if(!l||l.key!==keys[a[2]]||l.price!==a[3]||l.worldBuyer!==a[1])return null;ids.add(a[0]);const hold=holds.get(a[1])||[0,...base.map(()=>0)];hold[0]+=a[3];hold[a[2]+1]++;holds.set(a[1],hold);}
-  if(listings.some(l=>l.worldBuyer!==undefined&&!ids.has(l.id)))return null;
+  if(!Array.isArray(reservations)||reservations.length>30*w.count||!int(heroBuys,0,CAP)||!int(heroSales,0,CAP)||!(noticeSlot===null||int(noticeSlot,0,Math.floor(Number.MAX_SAFE_INTEGER/WorldChat.STEP))))return null;
+  const lots=new Map(),holds=new Map(),pairs=new Set();
+  for(const a of reservations){
+   if(!Array.isArray(a)||![4,5].includes(a.length)||!int(a[0],1,1e12)||!int(a[1],0,w.count-1)||!int(a[2],0,N-1)||!int(a[3],1,CAP)||!int(a[4]??1,1,CAP))return null;
+   const l=listings.find(x=>x.id===a[0]),qty=a[4]??1,pair=a[0]+':'+a[1];
+   if(!l||l.key!==keys[a[2]]||l.worldBuyer===undefined||a[3]!==l.price/(l.qty??1)*qty||pairs.has(pair))return null;
+   pairs.add(pair);
+   const lot=lots.get(l.id)||[0,0,a[1]];lot[0]+=a[3];lot[1]+=qty;lots.set(l.id,lot);
+   const hold=holds.get(a[1])||[0,...base.map(()=>0)];hold[0]+=a[3];hold[a[2]+1]+=qty;holds.set(a[1],hold);
+  }
+  for(const l of listings){const a=lots.get(l.id);if(l.worldBuyer!==undefined&&(!a||a[0]!==l.price||a[1]!== (l.qty??1)||a[2]!==l.worldBuyer))return null;}
   for(const [i,h] of holds){if(raw.rows[i][0]+h[0]>CAP||keys.some((_,j)=>raw.rows[i][j+3]+h[j+1]>CAP))return null;}
   if(pending!==null&&(!Array.isArray(pending)||pending.length!==4||!['buy','sale'].includes(pending[0])||!int(pending[1],0,N-1)||!int(pending[2],0,w.count-1)||!int(pending[3],Math.floor(base[pending[1]]*.7),Math.ceil(base[pending[1]]*1.2))))return null;
   return {schema:SCHEMA,cursor:raw.cursor,rows:raw.rows.map(r=>r.slice()),prices:raw.prices.slice(),volume:raw.volume.slice(),history:raw.history.map(h=>h.slice()),reservations:reservations.map(a=>a.slice()),pending:pending?.slice()||null,heroBuys,heroSales,noticeSlot};
  }
- function reserved(e,i,j=null){return e.reservations.reduce((n,a)=>n+(a[1]===i?(j===null?a[3]:a[2]===j?1:0):0),0);}
+ function reserved(e,i,j=null){return e.reservations.reduce((n,a)=>n+(a[1]===i?(j===null?a[3]:a[2]===j?(a[4]??1):0):0),0);}
  const rosterCache=new WeakMap();
  function roster(w){let p=rosterCache.get(w);if(!p){p=LivingWorld.players(w);rosterCache.set(w,p);}return p;}
  const quoteCache=new WeakMap();
@@ -40,9 +47,9 @@ const WorldEconomy=(()=>{
   const i=pool[roll(w.seed,q.cycle,j,103+(s.marketStock[keys[j]]||0))%pool.length],supply=pool.reduce((n,i)=>n+e.rows[i][j+3],0);
   const out={...q,price,stock:Math.min(q.stock,supply),seller:players[i].name,sellerId:players[i].id};c.set(key,out);return out;
  }
- function record(e,rows,j,seller,buyer,price,pending){
-  const volume=e.volume.slice();volume[j]=Math.min(CAP,volume[j]+1);
-  return {...e,rows,volume,history:[...e.history,[e.cursor,j,seller,buyer,price,1]].slice(-HISTORY),pending,heroBuys:Math.min(CAP,e.heroBuys+(buyer===-1?1:0)),heroSales:Math.min(CAP,e.heroSales+(seller===-1?1:0))};
+ function record(e,rows,j,seller,buyer,price,pending,qty=1){
+  const volume=e.volume.slice();volume[j]=Math.min(CAP,volume[j]+qty);
+  return {...e,rows,volume,history:[...e.history,[e.cursor,j,seller,buyer,price,qty]].slice(-HISTORY),pending,heroBuys:Math.min(CAP,e.heroBuys+(buyer===-1?1:0)),heroSales:Math.min(CAP,e.heroSales+(seller===-1?1:0))};
  }
  function heroBuy(s,q,k){
   const e=s.worldEconomy,j=keys.indexOf(k),i=roster(s.livingWorld).findIndex(p=>p.id===q.sellerId);
@@ -51,17 +58,28 @@ const WorldEconomy=(()=>{
   return record(e,rows,j,i,-1,q.price,['buy',j,i,q.price]);
  }
  function reserve(s,l){
-  const e=s.worldEconomy,j=keys.indexOf(l.key),pool=e.rows.map((r,i)=>i).filter(i=>e.rows[i][0]>=l.price&&e.rows[i][j+3]+reserved(e,i,j)<CAP);
-  if(!pool.length)return null;
-  const i=pool[roll(s.livingWorld.seed,e.cursor,l.id,0x71a1)%pool.length],rows=e.rows.slice(),r=rows[i]=rows[i].slice();r[0]-=l.price;
-  return {...e,rows,reservations:[...e.reservations,[l.id,i,j,l.price]]};
+  const e=s.worldEconomy,j=keys.indexOf(l.key),qty=l.qty??1,unit=l.price/qty;
+  if(j<0||!int(qty,1,CAP)||!int(unit,1,base[j]))return null;
+  const pool=e.rows.map((r,i)=>({i,cap:Math.min(Math.floor(r[0]/unit),CAP-r[j+3]-reserved(e,i,j))})).filter(x=>x.cap>0);
+  const single=pool.filter(x=>x.cap>=qty),seed=roll(s.livingWorld.seed,e.cursor,l.id,0x71a1);
+  const order=single.length?[single[seed%single.length]]:pool.map((_,n)=>pool[(n+seed%pool.length)%pool.length]);
+  const rows=e.rows.slice(),reservations=e.reservations.slice();let left=qty;
+  for(const {i,cap} of order){
+   const take=Math.min(left,cap),r=rows[i]=rows[i].slice(),price=take*unit;
+   r[0]-=price;reservations.push(take===1?[l.id,i,j,price]:[l.id,i,j,price,take]);left-=take;
+   if(!left)break;
+  }
+  return left?null:{...e,rows,reservations};
  }
  function release(e,l,sold){
   if(!e?.rows)return e;
-  const a=e.reservations.find(x=>x[0]===l.id);if(!a)return e;
-  const [,i,j,price]=a,rows=e.rows.slice(),r=rows[i]=rows[i].slice(),next={...e,reservations:e.reservations.filter(x=>x[0]!==l.id)};
-  if(!sold){r[0]+=price;return {...next,rows};}
-  r[j+3]++;r[1]=Math.min(CAP,r[1]+1);return record(next,rows,j,-1,i,price,['sale',j,i,price]);
+  const held=e.reservations.filter(x=>x[0]===l.id);if(!held.length)return e;
+  const rows=e.rows.slice();let next={...e,rows,reservations:e.reservations.filter(x=>x[0]!==l.id)};
+  for(const [,i,j,price,q] of held){
+   const qty=q??1,r=rows[i]=rows[i].slice();if(!sold){r[0]+=price;continue;}
+   r[j+3]+=qty;r[1]=Math.min(CAP,r[1]+1);next=record(next,rows,j,-1,i,price/qty,['sale',j,i,price/qty],qty);
+  }
+  return next;
  }
  function linkChat(e,previous,c,w,now){
   const slot=Math.floor(now/WorldChat.STEP),event=e.pending,changed=e.cursor!==previous.cursor&&e.history.length>0&&e.volume.some((v,i)=>v!==previous.volume[i]);

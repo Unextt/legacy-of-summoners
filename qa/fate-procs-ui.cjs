@@ -35,7 +35,8 @@ async function scenario(browser,width,lang){
    const pet=G.grantPet(s,'wolf');
    if(!id||!pet||!G.assignPet(s,pet,'active'))throw Error('fixture generation');
    const petGear=Object.values(G.Companions.models).find(x=>x.effect==='petBurnDamage'&&x.slot==='amulet').id;
-   (s.companions??=G.Companions.blank()).bag[petGear]=1;
+   const bag=(s.companions??=G.Companions.blank()).bag;
+   bag[petGear]=1;bag.fate_pet_weapon_01=1;bag.fate_pet_armor_01=1;
    render();
    return {id,pet,petGear,rows:G.FateCatalog.map(a=>[a.id,fateEffectName(a.effect),fateEffectDescription(a),fateEffectDescription(a,true)])};
   });
@@ -51,8 +52,10 @@ async function scenario(browser,width,lang){
   assert.match(await compare.innerText(),lang==='ru'?/Критическое пламя/u:/Critical Flame/i);
   assert(await widthCheck('.inv-sheet-body'),'item sheet width');
   await p.locator('.inv-sheet-head button[data-act=invClose]').tap();await tap('tab:pets');await tap('p24:pane:gear');
-  const petText=p.locator('#ui21PetGear .fate-effect-desc');
-  assert.match(await petText.innerText(),lang==='ru'?/Раздувание пламени.*20%/us:/Fan the Flame.*20%/is);
+  const gearCard=(id)=>p.locator('#ui21PetGear .info-slot').filter({has:p.locator('button[data-act="compGear:'+fixture.pet+':'+(id.includes('weapon')?'weapon':id.includes('armor')?'armor':'amulet')+':'+id+'"]')}).locator('.fate-effect-desc');
+  assert.match(await gearCard(fixture.petGear).innerText(),lang==='ru'?/Раздувание пламени.*20%/us:/Fan the Flame.*20%/is);
+  assert.match(await gearCard('fate_pet_weapon_01').innerText(),lang==='ru'?/HP героя выше 80%: доп\. физический удар на 15% урона основного удара\. Не чаще раза в 5 с/iu:/hero HP is above 80%: extra physical hit for 15% of the triggering hit’s damage\. At most once every 5 s/i);
+  assert.match(await gearCard('fate_pet_armor_01').innerText(),lang==='ru'?/щит: сразу восстанавливает герою 3% макс\. MP\. Не чаще раза в 7 с/u:/new shield: instantly restores 3% of hero max MP\. At most once every 7 s/i);
   assert(await widthCheck('#ui21PetGear'),'pet gear width');
   const put=button('compGear:'+fixture.pet+':amulet:'+fixture.petGear);
   const petSlot=await put.evaluate(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>=44});

@@ -1,6 +1,6 @@
 
-const innateLabels={shadow:['Печать ночи','Расовый удар по цели с HP <35%: +6% урона до защиты (раз в 12 с).'],dawn:['Несгибаемая воля','При HP ≤40%: −8% урона от обычного удара, не ниже минимума (раз в 12 с).'],wild:['Зов чащи','Попадание автоатакой: бонус скорости +10% → +13% (пример, 4 с, раз в 12 с, до общего лимита).']};
-const innateLabelsEn={shadow:['Night Seal','Direct racial hit at <35% target HP: +6% damage before defenses (once per 12s).'],dawn:['Unbending Will','At ≤40% HP: 8% less damage from a basic hit, down to its minimum (once per 12s).'],wild:['Call of the Thicket','Basic hit: attack speed bonus +10% → +13% (example, 4s, once per 12s, up to the shared cap).']};
+const innateLabels={shadow:['Печать ночи','Расовый удар по врагу с HP <35%: +6% урона до защиты (раз в 12 с).'],dawn:['Несгибаемая воля','При HP героя ≤40%: получаешь на 8% меньше урона от обычного удара (раз в 12 с, с учётом минимума).'],wild:['Зов чащи','После попадания автоатакой: +3% к бонусу скорости атаки на 4 с (раз в 12 с).']};
+const innateLabelsEn={shadow:['Night Seal','Direct racial hit at <35% target HP: +6% damage before defenses (once per 12s).'],dawn:['Unbending Will','At ≤40% hero HP: take 8% less damage from a basic hit (once per 12s, subject to minimum damage).'],wild:['Call of the Thicket','On a landed basic attack: +3% to your attack speed bonus for 4s (once per 12s).']};
 
 function racialGrowthText(k,n){
  const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,amount=infoNum(n);
@@ -21,13 +21,14 @@ function racialGrowthText(k,n){
  default:return '';
  }
 }
-// Show how regeneration actually changes this hero over a short encounter,
- // including the mana floor, caps and the linked-pet condition. No invented
- // reward for a rank whose numeric effect is masked by existing gear.
+// Effective combat recovery per second, including the actual floor and cap.
 function growthBenefitText(k,d,q,tr){
  if(!['hpRegen','mpRegen','linkedRegen'].includes(d.stat))return uiLabel(growthLabels[d.stat])+' +'+infoNum(q.rank*d.per)+tr('%; за ранг +','%; per rank +')+infoNum(d.per)+'%';
- const st=d.stat==='mpRegen'?'mp':'hp',unit=st.toUpperCase(),rate=n=>G.growthRegenRates({...s,growthMastery:{...s.growthMastery,[k]:n}})[st]*30,now=rate(q.rank),next=q.cost===null?null:rate(q.rank+1);
- return tr('За 30 с боя: ','Per 30s of combat: ')+infoNum(now)+(next===null?'':' → '+infoNum(next))+' '+unit+tr(' всего.',' total.')+(d.stat==='linkedRegen'?tr(' Нужен питомец.',' Requires a summoned pet.'):'');
+ const st=d.stat==='mpRegen'?'mp':'hp',unit=st.toUpperCase(),rate=n=>G.growthRegenRates({...s,growthMastery:{...s.growthMastery,[k]:n}})[st],now=rate(q.rank),next=q.cost===null?null:rate(q.rank+1);
+ const stat=tr('Регенерация ','Recovery ')+unit+': +'+infoNum(q.rank*d.per)+tr('% макс. ','% max ')+unit+tr('/с','/s');
+ const suffix=d.stat==='linkedRegen'?tr(' (с питомцем).',' (with a summoned pet).'):'.';
+ const total=tr(' В бою: ',' In combat: ')+infoNum(now)+(next===null?'':' → '+infoNum(next))+' '+unit+tr('/с.','/s.');
+ return stat+suffix+total;
 }
 function awGrowthView(){
  const tr=(ru,en)=>LosI18n.language==='ru'?ru:en,labels=LosI18n.language==='ru'?innateLabels:innateLabelsEn,rows=Object.entries(G.growthCatalog).filter(([k,d])=>s[d.group]===d.id);

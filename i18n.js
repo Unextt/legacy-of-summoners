@@ -738,8 +738,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.23 · Охота и локации",
-    "V0.36.23 · Field hunting"
+    "V0.36.24 · Навыки и аукцион",
+    "V0.36.24 · Skills and auction"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -6066,16 +6066,16 @@
     "Physical hit and bleed."
   ],
   "skill.legend_beast_1.desc": [
-    "Усиливает питомцев и приближает автоатаку основного.",
-    "Buffs your pets and speeds up the primary pet’s next basic attack."
+    "Повышает урон питомцев. Приближает автоатаку основного питомца.",
+    "Boosts pet damage and advances the primary pet’s next basic attack."
   ],
   "skill.legend_beast_2.desc": [
-    "Удар питомца и ускорение его следующей автоатаки.",
-    "Pet strike and a faster next basic attack."
+    "Приказывает питомцу нанести удар, затем приближает его автоатаку.",
+    "Orders a pet strike, then advances its next basic attack."
   ],
   "skill.legend_beast_3.desc": [
-    "Удар питомца, усиление и ускорение его следующей автоатаки.",
-    "Pet strike, a pet buff and a faster next basic attack."
+    "Приказывает питомцу атаковать, усиливает питомцев и приближает его автоатаку.",
+    "Orders a pet strike, boosts pets and advances its next basic attack."
   ],
   "skill.legend_spirit_1.desc": [
     "Лечит героя и возвращает ману.",
@@ -6086,16 +6086,16 @@
     "Shields you and lowers enemy damage."
   ],
   "skill.legend_spirit_3.desc": [
-    "Лечит, даёт щит и приближает автоатаку основного питомца.",
-    "Heals, shields and speeds up the primary pet’s next basic attack."
+    "Лечит героя, даёт щит и приближает автоатаку основного питомца.",
+    "Heals and shields the hero; advances the primary pet’s next basic attack."
   ],
   "skill.legend_dragonmaster_1.desc": [
-    "Удар питомца поджигает цель.",
-    "A pet strike sets the target on fire."
+    "Питомец наносит удар и поджигает цель.",
+    "Pet strikes and burns the target."
   ],
   "skill.legend_dragonmaster_2.desc": [
-    "Удар питомца поджигает цель.",
-    "A pet strike sets the target on fire."
+    "Питомец наносит удар и поджигает цель.",
+    "Pet strikes and burns the target."
   ],
   "skill.legend_dragonmaster_3.desc": [
     "Удар питомца, усиление питомцев и щит героя.",
@@ -6146,8 +6146,8 @@
     "Stuns and interrupts heavy attacks."
   ],
   "racial.dawn.bolt.desc": [
-    "Магический удар. Ослабляет следующую обычную атаку врага на 8% на 3 с.",
-    "Magic hit. Weakens the enemy’s next basic attack by 8% for 3s."
+    "Магический удар. В течение 3 с следующая обычная атака врага слабее на 8%.",
+    "Magic hit. The enemy’s next basic hit within 3s is 8% weaker."
   ],
   "racial.dawn.drain.desc": [
     "Магический удар и лечение героя.",
@@ -6162,8 +6162,8 @@
     "6s shield if stronger than your current shield."
   ],
   "racial.dawn.stun.desc": [
-    "Сбивает тяжёлую атаку, оглушает и ослабляет следующий обычный удар на 10%.",
-    "Interrupts heavy attacks, stuns and weakens the next basic hit by 10%."
+    "Сбивает тяжёлую атаку, оглушает врага. Его следующий обычный удар слабее на 10%.",
+    "Interrupts heavy attacks and stuns the enemy. Its next basic hit is 10% weaker."
   ],
   "racial.wild.bolt.desc": [
     "Физический удар.",
@@ -6262,120 +6262,120 @@
     "Instability"
   ],
   "identity.chaos.desc": [
-    "После 3 магических попаданий героя: +12% урона следующему магическому удару.",
-    "After 3 hero magic hits: +12% damage to your next magic hit."
+    "После 3 магических попаданий героя: +12% урона следующему магическому удару. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 3 hero magic hits: +12% damage to your next magic hit. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.oracle.name": [
     "Предвидение",
     "Foresight"
   ],
   "identity.oracle.desc": [
-    "Каждые 3 навыка возвращают 3% макс. маны.",
-    "Every 3 skill uses restore 3% max mana."
+    "Каждые 3 навыка возвращают 3% макс. маны. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "Every 3 skill uses restore 3% max mana. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.pyro.name": [
     "Жар",
     "Heat"
   ],
   "identity.pyro.desc": [
-    "3 тика горения после 4 магических попаданий героя. Более сильное горение остаётся.",
-    "3 burn ticks after 4 hero magic hits. A stronger burn stays active."
+    "3 тика горения после 4 магических попаданий героя. Более сильное горение остаётся. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "3 burn ticks after 4 hero magic hits. A stronger burn stays active. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.frostseer.name": [
     "Иней",
     "Frost"
   ],
   "identity.frostseer.desc": [
-    "После 3 магических попаданий героя: замедление на 3 с (босс: 1 с).",
-    "After 3 hero magic hits: slow for 3s (boss: 1s)."
+    "После 3 магических попаданий героя: замедление на 3 с (босс: 1 с). После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 3 hero magic hits: slow for 3s (boss: 1s). After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.bloodsage.name": [
     "Кровавый долг",
     "Blood Debt"
   ],
   "identity.bloodsage.desc": [
-    "После 4 попаданий героя при HP <75%: восстановить 3% макс. HP.",
-    "After 4 hero hits while below 75% HP: heal for 3% max HP."
+    "После 4 попаданий героя при HP <75%: восстановить 3% макс. HP. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 4 hero hits while below 75% HP: heal for 3% max HP. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.guardian.name": [
     "Контратака",
     "Counterattack"
   ],
   "identity.guardian.desc": [
-    "После 3 обычных ударов, поглощённых защитой: +15% урона следующему физ. удару.",
-    "After absorbing 3 basic hits: +15% damage to your next physical hit."
+    "После 3 обычных ударов, поглощённых защитой: +15% урона следующему физ. удару. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After absorbing 3 basic hits: +15% damage to your next physical hit. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.ravager.name": [
     "Ярость",
     "Rage"
   ],
   "identity.ravager.desc": [
-    "После 3 обычных ударов врага, нанёсших урон: +12% урона следующему физ. удару.",
-    "After 3 damaging enemy basic hits: +12% damage to your next physical hit."
+    "3 обычных удара врага, снявших HP героя, заряжают Ярость: +12% урона следующего физического удара. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "3 enemy basic hits that remove hero HP charge Rage: +12% damage to your next physical hit. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.assassin.name": [
     "Метка смерти",
     "Death Mark"
   ],
   "identity.assassin.desc": [
-    "2 физических крита дают метку: +18% урона следующему физ. удару по цели с HP ≤40%.",
-    "2 physical crits mark the target: +18% damage to the next physical hit at ≤40% target HP."
+    "2 физических крита дают метку: +18% урона следующему физ. удару по цели с HP ≤40%. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "2 physical crits mark the target: +18% damage to the next physical hit at ≤40% target HP. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.templar.name": [
     "Свет воздаяния",
     "Retributive Light"
   ],
   "identity.templar.desc": [
-    "После 3 обычных ударов, поглощённых защитой: щит на 5% макс. HP (4 с, если сильнее).",
-    "After absorbing 3 basic hits: shield for 5% max HP (4s, if stronger)."
+    "После 3 обычных ударов, поглощённых защитой: щит на 5% макс. HP (4 с, если сильнее). После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After absorbing 3 basic hits: shield for 5% max HP (4s, if stronger). After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.ranger.name": [
     "След добычи",
     "Trail of Prey"
   ],
   "identity.ranger.desc": [
-    "После 4 физических попаданий героя: кровотечение на 5 с. Текущее не сокращается.",
-    "After 4 hero physical hits: bleed for 5s without shortening an existing bleed."
+    "После 4 физических попаданий героя: кровотечение на 5 с. Текущее не сокращается. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 4 hero physical hits: bleed for 5s without shortening an existing bleed. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.beast.name": [
     "Инстинкт стаи",
     "Pack Instinct"
   ],
   "identity.beast.desc": [
-    "После 4 попаданий питомцев: автоатака основного питомца не позже чем через 0,25 с.",
-    "After 4 pet hits: the primary pet’s next basic attack is due within 0.25s."
+    "После 4 попаданий питомцев: автоатака основного питомца не позже чем через 0,25 с. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 4 pet hits: the primary pet’s next basic attack is due within 0.25s. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.spirit.name": [
     "Свет духа",
     "Spirit Light"
   ],
   "identity.spirit.desc": [
-    "После 3 попаданий питомцев: лечение на 2% и щит на 3% макс. HP (4 с, если сильнее).",
-    "After 3 pet hits: heal for 2% and shield for 3% max HP (4s, if stronger)."
+    "После 3 попаданий питомцев: лечение на 2% и щит на 3% макс. HP (4 с, если сильнее). После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 3 pet hits: heal for 2% and shield for 3% max HP (4s, if stronger). After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.dragonmaster.name": [
     "Драконье пламя",
     "Dragon Flame"
   ],
   "identity.dragonmaster.desc": [
-    "После 3 попаданий питомцев под связью: +15% урона следующему удару питомца.",
-    "After 3 pet hits under Bond: +15% damage to the next pet hit."
+    "После 3 попаданий питомцев под связью: +15% урона следующему удару питомца. После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "After 3 pet hits under Bond: +15% damage to the next pet hit. After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.wardenpet.name": [
     "Сплочённость",
     "Unity"
   ],
   "identity.wardenpet.desc": [
-    "С питомцем после 3 обычных ударов врага с уроном или поглощением: защита стаи на 5% макс. HP (4 с).",
-    "With a pet, after 3 damaging or absorbed enemy basic hits: pack guard for 5% max HP (4s)."
+    "С питомцем после 3 обычных ударов врага с уроном или поглощением: защита стаи на 5% макс. HP (4 с). После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "With a pet, after 3 damaging or absorbed enemy basic hits: pack guard for 5% max HP (4s). After spending charges: 6s before charging again (talents shorten this)."
   ],
   "identity.soulbinder.name": [
     "Резонанс душ",
     "Soul Resonance"
   ],
   "identity.soulbinder.desc": [
-    "4 смены между попаданиями героя и питомцев возвращают 2% макс. маны (4% с двумя питомцами).",
-    "4 switches between hero and pet hits restore 2% max mana (4% with two pets)."
+    "4 смены между попаданиями героя и питомцев возвращают 2% макс. маны (4% с двумя питомцами). После расхода зарядов — пауза 6 с (таланты сокращают).",
+    "4 switches between hero and pet hits restore 2% max mana (4% with two pets). After spending charges: 6s before charging again (talents shorten this)."
   ],
   "skill.effect.magicDamage": [
     "Магический урон до защиты и крита",
@@ -6386,11 +6386,11 @@
     "Raw physical damage"
   ],
   "skill.effect.actualLeech": [
-    "Лечение от нанесённого урона",
-    "Heal from damage dealt"
+    "Лечение: от нанесённого урона",
+    "Healing: damage dealt"
   ],
   "skill.effect.baseHealCap": [
-    "Базовое лечение: предел",
+    "Макс. базовое лечение",
     "Base healing cap"
   ],
   "skill.effect.selfHeal": [
@@ -6398,16 +6398,16 @@
     "Self-healing boost"
   ],
   "skill.effect.enemyWeak": [
-    "Урон врага: снижение",
-    "Enemy damage reduction"
+    "Снижение урона врага",
+    "Enemy damage reduced"
   ],
   "skill.effect.duration": [
     "Длительность",
     "Duration"
   ],
   "skill.effect.nextDirect": [
-    "Следующий прямой удар: бонус",
-    "Next direct hit bonus"
+    "Урон следующего прямого удара героя",
+    "Hero’s next direct hit damage"
   ],
   "skill.effect.shieldUpTo": [
     "Щит до",
@@ -6430,16 +6430,16 @@
     "Interrupts heavy attack"
   ],
   "skill.effect.resistPassive": [
-    "Пассив: доля сопротивления врага к урону",
-    "Passive: enemy resistance added as damage"
+    "Доп. урон от сопротивления врага (пассив)",
+    "Extra damage from enemy resistance (passive)"
   ],
   "skill.effect.petAttackBoost": [
-    "Усиление атак питомца",
-    "Pet attack boost"
+    "Бонус урона питомца",
+    "Pet damage bonus"
   ],
   "skill.effect.resistDamage": [
-    "Доля сопротивления врага к урону",
-    "Enemy resistance added as damage"
+    "Доп. урон: от сопротивления врага",
+    "Extra damage: % of enemy resistance"
   ],
   "skill.effect.healUpTo": [
     "Лечение до",
@@ -6470,8 +6470,8 @@
     "Bonus at full class charges"
   ],
   "skill.effect.manaRestore": [
-    "Восстановление маны",
-    "Mana restored"
+    "Восстанавливает MP",
+    "Restores MP"
   ],
   "skill.effect.burnTick": [
     "Горение за 1 с",
@@ -6482,8 +6482,8 @@
     "Remaining burn converted to direct damage"
   ],
   "skill.effect.regularSlow": [
-    "Частота обычных атак: снижение",
-    "Basic attack frequency reduced"
+    "Замедление обычных атак врага",
+    "Enemy basic attacks slowed"
   ],
   "skill.effect.slowedDamage": [
     "Урон по уже замедленной цели",
@@ -6506,24 +6506,24 @@
     "Next hero basic attack within"
   ],
   "skill.effect.execute": [
-    "Второй удар при HP цели ≤40%",
-    "Second hit at target HP ≤40%"
+    "Доп. удар при HP цели ≤40%",
+    "Extra hit at target HP ≤40%"
   ],
   "skill.effect.shieldDamage": [
-    "Второй удар, если есть щит",
-    "Second hit with a shield"
+    "Доп. удар при щите героя",
+    "Extra hit while hero is shielded"
   ],
   "skill.effect.petDamage": [
-    "Урон питомца",
-    "Pet damage"
+    "Бонус урона питомца",
+    "Pet damage bonus"
   ],
   "skill.effect.bondDuration": [
     "Длительность связи",
     "Bond duration"
   ],
   "skill.effect.nextPetAttack": [
-    "До ближайшей атаки питомца (не более)",
-    "Time until next pet attack (max)"
+    "Следующая автоатака питомца не позже чем через",
+    "Next pet basic attack within"
   ],
   "skill.effect.packGuard": [
     "Запас защиты стаи",
@@ -6546,24 +6546,24 @@
     "Pre-mitigation damage bonus"
   ],
   "skill.effect.bondedPetDamage": [
-    "Бонус к урону питомца до защиты цели при усилении",
-    "Pre-mitigation pet damage bonus while empowered"
+    "Доп. урон питомца под усилением",
+    "Extra pet damage while buffed"
   ],
   "skill.effect.ordinaryGuardReserve": [
-    "Запас защиты от обычных ударов",
-    "Guard reserve against basic hits"
+    "Запас щита от обычных ударов",
+    "Guard pool vs basic hits"
   ],
   "skill.effect.oneHitAbsorb": [
-    "Поглощение одного обычного удара до",
-    "Absorption per basic hit up to"
+    "Поглощает урон обычного удара до",
+    "Basic-hit damage absorbed up to"
   ],
   "skill.effect.guard": [
     "Защита",
     "Guard"
   ],
   "skill.effect.actualHealBonus": [
-    "Доп. лечение от фактически восстановленного HP",
-    "Bonus healing from HP actually restored"
+    "Доп. лечение: от восстановленных HP",
+    "Extra healing: from HP restored"
   ],
   "skill.effect.tickCount": [
     "Число тиков",
@@ -6574,24 +6574,24 @@
     "Additional slow duration"
   ],
   "skill.effect.actualDamageExtraHeal": [
-    "Доп. лечение от фактического урона",
-    "Bonus healing from actual damage"
+    "Доп. лечение: от нанесённого урона",
+    "Extra healing: damage dealt"
   ],
   "skill.effect.extraHealCap": [
     "Предел дополнительного лечения",
     "Bonus healing cap"
   ],
   "skill.effect.lowHpDamage": [
-    "Бонус к урону до защиты цели, если у неё меньше 35% здоровья",
-    "Pre-mitigation damage bonus below 35% target HP"
+    "Бонус урона при HP врага <35%",
+    "Damage bonus at enemy HP <35%"
   ],
   "skill.effect.bleedingDamage": [
-    "Бонус к урону до защиты кровоточащей цели",
-    "Pre-mitigation damage bonus against bleeding target"
+    "Бонус урона по кровоточащему врагу",
+    "Damage bonus vs bleeding enemy"
   ],
   "skill.effect.petEmpowerDuration": [
-    "Усиление питомца после попадания",
-    "Pet empowerment after hit"
+    "Усиление питомца после его удара",
+    "Pet buff after pet hit"
   ],
   "skill.effect.specialPetDamage": [
     "Бонус к урону особой атаки питомца до защиты цели",
@@ -6614,12 +6614,12 @@
     "Basic hit absorbed up to"
   ],
   "skill.effect.nextPetDirect": [
-    "Следующий прямой удар питомца: бонус",
-    "Next direct pet hit bonus"
+    "Бонус урона следующего удара питомца",
+    "Next pet hit damage bonus"
   ],
   "skill.effect.thisHitHeal": [
-    "Лечение от урона этого удара",
-    "Heal from this hit’s damage"
+    "Лечение героя: от урона этого удара",
+    "Hero healing: damage dealt by that hit"
   ],
   "skill.effect.echoWindow": [
     "Время на усиленный удар",
@@ -6630,24 +6630,24 @@
     "Enemy’s next basic hit reduced"
   ],
   "skill.effect.lightMark": [
-    "Метка света",
-    "Light mark"
+    "Метка света: срок действия",
+    "Light mark duration"
   ],
   "skill.effect.healTick": [
     "Доп. лечение за 1 с",
     "Extra healing per second"
   ],
   "skill.effect.secondTicks": [
-    "Срабатываний (раз в секунду)",
-    "Number of ticks (once per second)"
+    "Срабатываний (1 раз в секунду)",
+    "Ticks (once per second)"
   ],
   "skill.effect.poisonTick": [
     "Яд за 1 с",
     "Poison damage per second"
   ],
   "skill.effect.poisonWeak": [
-    "Урон отравленного врага: снижение без ослабления",
-    "Poisoned enemy’s damage reduced if not weakened"
+    "Урон отравленного врага ниже (если нет ослабления)",
+    "Poisoned enemy deals less damage unless weakened"
   ],
   "skill.effect.attackSpeedBonus": [
     "Бонус скорости атаки",
@@ -6658,8 +6658,8 @@
     "Haste"
   ],
   "skill.effect.postStun": [
-    "После оглушения",
-    "After stun"
+    "Замедление после оглушения",
+    "Slow after stun"
   ],
   "skill.effect.requiresPet": [
     "Требуется призванный питомец",
@@ -6686,12 +6686,12 @@
     "Unchanged"
   ],
   "skill.ui.linkTrigger": [
-    "Сначала примени навык другой группы. В течение 6 с заверши связку умением с картой.",
-    "Use a skill from a different group first. Within 6s, finish the link with the carded skill."
+    "Примени навык другой группы, затем этот (с картой) за 6 с.",
+    "Use a skill from a different group, then this carded skill within 6s."
   ],
   "skill.ui.linkCooldown": [
-    "У всех связок общий откат: 10 с.",
-    "All links share a 10s cooldown."
+    "Откат всех связок: 10 с.",
+    "Shared link cooldown: 10s."
   ],
   "skill.ui.cardSame": [
     "Прочие эффекты не меняются.",
@@ -6726,8 +6726,8 @@
     " · summoned pet"
   ],
   "skill.ui.calc": [
-    "Без временных усилений. Лечение не выше недостающего HP.",
-    "Without temporary boosts. Healing cannot exceed missing HP."
+    "Без временных усилений. Лечение — не выше недостающих HP.",
+    "No temporary boosts. Healing is capped by missing HP."
   ],
   "skill.ui.preview": [
     "Первый ранг (предпросмотр)",
@@ -6778,8 +6778,8 @@
     "· not equipped"
   ],
   "skill.ui.cardBonus": [
-    "Каждый +1 карты: −1 MP до талантов и +¼ ранга к силе навыка. Приёмы открываются только за JP.",
-    "Per +1 card: −1 MP before talents and +¼ rank of skill power. Only JP unlocks techniques."
+    "За +1 карты: расход −1 MP, сила как от ¼ ранга. Приёмы изучаются за JP.",
+    "Each card +1: −1 MP cost, power equal to ¼ skill rank. Techniques require JP."
   ],
   "skill.ui.compare": [
     "Эффект карты +{rank}",
@@ -12218,8 +12218,8 @@
     "My offers"
   ],
   "ui.label.537": [
-    "До 8 лотов. Сбор при выставлении 5% (минимум 1), налог при продаже 5%, округление вверх. Низкая цена ускоряет продажу. Отмена возвращает товар, но не сбор.",
-    "Up to 8 listings. Listing fee 5% (minimum 1), sales tax 5%, rounded up. Lower prices sell faster. Cancellation returns the item but not the fee."
+    "До 30 лотов. Продажа за 180 с. Сбор при выставлении 5% (минимум 1), налог при продаже 5%, округление вверх. Отмена возвращает все предметы, но не сбор.",
+    "Up to 30 listings. Sales in 180s. Listing fee 5% (minimum 1), sales tax 5%, rounded up. Cancellation returns all items but not the fee."
   ],
   "ui.label.538": [
     "Нет товаров для продажи",
@@ -12542,8 +12542,8 @@
     "Auction and storage"
   ],
   "guide.market.desc": [
-    "На аукционе торгуют NPC. Цены и запасы меняются каждые 120 с активной игры. До 8 лотов. Сбор при выставлении — 5% (минимум 1), налог продажи — 5%, округление вверх. Склад: до 500 единиц расходников, материалов и пустых карт. Для использования забери их со склада.",
-    "NPCs trade at the auction. Prices and stocks change every 120 seconds of active play. Up to 8 listings. Listing fee 5% (minimum 1), sales tax 5%, rounded up. Storage holds up to 500 consumables, materials and empty cards. Withdraw them before use."
+    "На аукционе торгуют NPC. Цены и запасы меняются каждые 120 с активной игры. До 30 лотов. Продажа за 180 с. Сбор при выставлении — 5% (минимум 1), налог продажи — 5%, округление вверх. Склад: до 500 единиц расходников, материалов и пустых карт. Для использования забери их со склада.",
+    "NPCs trade at the auction. Prices and stocks change every 120 seconds of active play. Up to 30 listings. Sales in 180s. Listing fee 5% (minimum 1), sales tax 5%, rounded up. Storage holds up to 500 consumables, materials and empty cards. Withdraw them before use."
   ],
   "guide.save.name": [
     "Сохранения и обновления",
@@ -12601,56 +12601,56 @@
     "Лечение навыками",
     "Skill healing"
   ],
-  "fate.trigger.hit.lowHealth": ["Попадание героя при HP ниже 35%.", "Your hit while below 35% HP."],
-  "fate.trigger.hit.crit": ["Крит героя.", "Your critical hit."],
-  "fate.trigger.hit.slow": ["Попадание героя по замедленной цели.", "Your hit against a slowed enemy."],
-  "fate.trigger.hit.basicLowMana": ["Попавшая автоатака героя при MP ниже 35%.", "Your landed basic attack below 35% MP."],
-  "fate.trigger.hit.physicalCrit": ["Физический крит героя.", "Your physical critical hit."],
-  "fate.trigger.interrupt.always": ["Прерывание тяжёлой атаки врага.", "Interrupt an enemy heavy attack."],
-  "fate.trigger.hit.execute": ["Попадание героя по цели с HP ниже 30%.", "Your hit against an enemy below 30% HP."],
-  "fate.trigger.petHit.skill": ["Питомец попадает атакующим навыком.", "This pet lands an offensive skill."],
-  "fate.trigger.hit.bossSkill": ["Герой попадает навыком по боссу.", "You land a skill against a boss."],
-  "fate.trigger.hit.long": ["Попадание героя после 20 с боя.", "Your hit from 20 s into battle."],
-  "fate.trigger.hit.basicHighMana": ["Попавшая автоатака героя при MP выше 80%.", "Your landed basic attack above 80% MP."],
-  "fate.trigger.guard.lowHealth": ["Герой переживает удар при HP ниже 35%.", "You survive a hit while below 35% HP."],
-  "fate.trigger.heal.always": ["Герой получает активное лечение и восстанавливает HP.", "Active healing restores your HP."],
-  "fate.trigger.shield.always": ["Герой получает новый щит.", "You gain a new shield."],
-  "fate.trigger.cast.lowMana": ["После расхода маны на навык остаётся меньше 35% MP.", "A paid skill leaves you below 35% MP."],
-  "fate.trigger.wound.cross25": ["Герой переживает удар, опустивший HP ниже 25%.", "You survive a hit that drops you below 25% HP."],
-  "fate.trigger.guard.magic": ["Герой переживает попадание магией.", "You survive a magic hit."],
-  "fate.trigger.guard.heavy": ["Герой переживает тяжёлую атаку.", "You survive a heavy attack."],
-  "fate.trigger.guard.long": ["Герой переживает удар после 20 с боя.", "You survive a hit from 20 s into battle."],
-  "fate.trigger.guard.boss": ["Герой переживает удар босса.", "You survive a boss hit."],
-  "fate.trigger.hit.highHealth": ["Попадание героя при HP выше 80%.", "Your hit while above 80% HP."],
-  "fate.trigger.evade.always": ["Герой уклоняется от атаки.", "You dodge an attack."],
-  "fate.trigger.hit.thirdBasic": ["Каждая третья попавшая автоатака героя.", "Every third landed basic attack."],
-  "fate.trigger.petHit.second": ["Второй питомец попадает, пока призваны оба.", "The second pet lands a hit while both are summoned."],
-  "fate.trigger.petHit.highHealth": ["Питомец попадает при HP героя выше 80%.", "This pet lands a hit while you are above 80% HP."],
-  "fate.trigger.petHit.slow": ["Питомец попадает по замедленной цели.", "This pet hits a slowed enemy."],
-  "fate.trigger.petHeal.always": ["Активное лечение питомца восстанавливает HP героя.", "This pet’s active healing restores your HP."],
-  "fate.trigger.petHit.bleed": ["Питомец попадает по кровоточащей цели.", "This pet hits a bleeding enemy."],
-  "fate.trigger.petHit.execute": ["Питомец попадает по цели с HP ниже 30%.", "This pet hits an enemy below 30% HP."],
-  "fate.trigger.petHit.weak": ["Питомец попадает по ослабленной цели.", "This pet hits a weakened enemy."],
-  "fate.trigger.petHit.burn": ["Питомец попадает по горящей цели.", "This pet hits a burning enemy."],
-  "fate.trigger.petHit.telegraph": ["Питомец попадает по врагу во время замаха.", "This pet hits an enemy during its windup."],
-  "fate.trigger.petHit.boss": ["Питомец попадает по боссу.", "This pet hits a boss."],
-  "fate.trigger.petHit.long": ["Питомец попадает после 20 с боя.", "This pet lands a hit from 20 s into battle."],
-  "fate.trigger.petShield.always": ["Питомец даёт герою новый щит.", "This pet gives you a new shield."],
-  "fate.trigger.petHit.dual": ["Питомец попадает, пока призваны оба.", "This pet lands a hit while both pets are summoned."],
-  "fate.result.leech": ["Лечит на {magnitude}% урона, до 3% макс. HP.", "Heals for {magnitude}% of hit damage, up to 3% max HP."],
-  "fate.result.fire": ["Поджигает на {ticks} тика: суммарно {magnitude}% урона попадания.", "Ignites for {ticks} ticks: {magnitude}% of hit damage in total."],
-  "fate.result.poison": ["Отравляет на {ticks} тика: суммарно {magnitude}% урона попадания.", "Poisons for {ticks} ticks: {magnitude}% of hit damage in total."],
-  "fate.result.frost": ["Ледяной осколок наносит {magnitude}% урона попадания и задерживает автоатаку цели на 0,75 с (боссу — на 0,35 с).", "An Ice Shard deals {magnitude}% of hit damage and delays the enemy’s basic attack by 0.75 s (0.35 s for bosses)."],
-  "fate.result.spark": ["Выпускает «Искру» на {magnitude}% урона попадания.", "Casts a Spark for {magnitude}% of hit damage."],
-  "fate.result.sparkChance": ["С шансом {chancePct}% выпускает «Искру» на {magnitude}% урона попадания.", "Has a {chancePct}% chance to cast a Spark for {magnitude}% of hit damage."],
-  "fate.result.strike": ["Следом наносит физический удар на {magnitude}% урона попадания.", "Follows up with a physical strike for {magnitude}% of hit damage."],
-  "fate.result.ward": ["Даёт щит на {magnitude}% макс. HP героя на {duration} с, если он сильнее текущего.", "Grants a shield for {magnitude}% of your max HP for {duration} s if stronger than the current shield."],
-  "fate.result.mana": ["Возвращает {magnitude}% макс. MP героя.", "Restores {magnitude}% of your max MP."],
-  "fate.result.tempo": ["Приближает следующую автоатаку героя на {magnitude} с.", "Brings your next basic attack forward by {magnitude} s."],
-  "fate.result.pair": ["Приближает следующую автоатаку второго участника пары на {magnitude} с.", "Brings the other pet’s next basic attack forward by {magnitude} s."],
-  "fate.ui.cooldown": ["Раз в {cooldown} с.", "Once every {cooldown} s."],
+  "fate.trigger.hit.lowHealth": ["Удар героя при HP ниже 35%", "Hero hit below 35% HP"],
+  "fate.trigger.hit.crit": ["Крит героя", "Hero critical hit"],
+  "fate.trigger.hit.slow": ["Удар героя по замедленному врагу", "Hero hit against a slowed enemy"],
+  "fate.trigger.hit.basicLowMana": ["Автоатака героя при MP ниже 35%", "Hero basic hit below 35% MP"],
+  "fate.trigger.hit.physicalCrit": ["Физический крит героя", "Hero physical critical hit"],
+  "fate.trigger.interrupt.always": ["Прерывание тяжёлой атаки врага", "Interrupting an enemy heavy attack"],
+  "fate.trigger.hit.execute": ["Удар героя по врагу с HP ниже 30%", "Hero hit against an enemy below 30% HP"],
+  "fate.trigger.petHit.skill": ["Атакующий навык питомца", "Pet skill hit"],
+  "fate.trigger.hit.bossSkill": ["Урон навыка героя по боссу", "Hero skill hit against a boss"],
+  "fate.trigger.hit.long": ["Удар героя с 20-й секунды боя", "Hero hit from 20 s into battle"],
+  "fate.trigger.hit.basicHighMana": ["Автоатака героя при MP выше 80%", "Hero basic hit above 80% MP"],
+  "fate.trigger.guard.lowHealth": ["Получение урона при HP героя ниже 35%", "Hero takes damage and remains below 35% HP"],
+  "fate.trigger.heal.always": ["Восстановление HP героя активным лечением", "Hero HP restored by active healing"],
+  "fate.trigger.shield.always": ["Получение героем нового щита", "Hero receives a new shield"],
+  "fate.trigger.cast.lowMana": ["Навык оставляет герою меньше 35% MP", "A mana-cost skill leaves the hero below 35% MP"],
+  "fate.trigger.wound.cross25": ["Удар врага снижает HP героя с 25% и выше до менее 25%", "Enemy hit drops hero HP from at least 25% to below 25%"],
+  "fate.trigger.guard.magic": ["Получение магического урона героем", "Hero takes magic damage"],
+  "fate.trigger.guard.heavy": ["Получение урона от тяжёлой атаки", "Hero takes damage from a heavy attack"],
+  "fate.trigger.guard.long": ["Получение урона с 20-й секунды боя", "Hero takes damage from 20 s into battle"],
+  "fate.trigger.guard.boss": ["Получение урона от босса", "Hero takes damage from a boss"],
+  "fate.trigger.hit.highHealth": ["Удар героя при HP выше 80%", "Hero hit above 80% HP"],
+  "fate.trigger.evade.always": ["Уклонение героя от атаки", "Hero dodges an attack"],
+  "fate.trigger.hit.thirdBasic": ["Каждая третья успешная автоатака героя", "Every third landed hero basic attack"],
+  "fate.trigger.petHit.second": ["Удар второго питомца при двух призванных", "Second pet hit while both are summoned"],
+  "fate.trigger.petHit.highHealth": ["Удар питомца при HP героя выше 80%", "Pet hit while hero HP is above 80%"],
+  "fate.trigger.petHit.slow": ["Удар питомца по замедленному врагу", "Pet hit against a slowed enemy"],
+  "fate.trigger.petHeal.always": ["Восстановление HP героя навыком питомца", "Pet skill restores hero HP"],
+  "fate.trigger.petHit.bleed": ["Удар питомца по кровоточащему врагу", "Pet hit against a bleeding enemy"],
+  "fate.trigger.petHit.execute": ["Удар питомца по врагу с HP ниже 30%", "Pet hit against an enemy below 30% HP"],
+  "fate.trigger.petHit.weak": ["Удар питомца по ослабленному врагу", "Pet hit against a weakened enemy"],
+  "fate.trigger.petHit.burn": ["Удар питомца по горящему врагу", "Pet hit against a burning enemy"],
+  "fate.trigger.petHit.telegraph": ["Удар питомца, пока враг готовит тяжёлую атаку", "Pet hit during enemy heavy attack windup"],
+  "fate.trigger.petHit.boss": ["Удар питомца по боссу", "Pet hit against a boss"],
+  "fate.trigger.petHit.long": ["Удар питомца с 20-й секунды боя", "Pet hit from 20 s into battle"],
+  "fate.trigger.petShield.always": ["Питомец создаёт герою новый щит", "Pet grants hero a new shield"],
+  "fate.trigger.petHit.dual": ["Удар питомца при двух призванных", "Pet hit while both are summoned"],
+  "fate.result.leech": ["восстанавливает герою {magnitude}% нанесённого урона в HP (до 3% макс. HP).", "restores hero HP equal to {magnitude}% of damage dealt (up to 3% max HP)."],
+  "fate.result.fire": ["поджог на {ticks} с, всего {magnitude}% урона этого удара.", "burn for {ticks} s, totaling {magnitude}% of that hit’s damage."],
+  "fate.result.poison": ["яд на {ticks} с, всего {magnitude}% урона этого удара.", "poison for {ticks} s, totaling {magnitude}% of that hit’s damage."],
+  "fate.result.frost": ["доп. ледяной удар: {magnitude}% урона этого удара; задержка автоатаки врага на 0,75 с (босса — 0,35 с).", "extra ice hit: {magnitude}% of that hit’s damage; delays enemy basic attack by 0.75 s (boss: 0.35 s)."],
+  "fate.result.spark": ["доп. магический удар «Искра»: {magnitude}% урона этого удара.", "extra magic hit (Spark): {magnitude}% of that hit’s damage."],
+  "fate.result.sparkChance": ["шанс {chancePct}% на доп. магический удар «Искра»: {magnitude}% урона этого удара.", "{chancePct}% chance of an extra magic hit (Spark): {magnitude}% of that hit’s damage."],
+  "fate.result.strike": ["доп. физический удар на {magnitude}% урона основного удара.", "extra physical hit for {magnitude}% of the triggering hit’s damage."],
+  "fate.result.ward": ["щит герою на {magnitude}% макс. HP на {duration} с (только если сильнее текущего).", "hero shield for {magnitude}% max HP for {duration} s (only if stronger than current shield)."],
+  "fate.result.mana": ["сразу восстанавливает герою {magnitude}% макс. MP.", "instantly restores {magnitude}% of hero max MP."],
+  "fate.result.tempo": ["следующая автоатака героя на {magnitude} с раньше.", "hero’s next basic attack comes {magnitude} s sooner."],
+  "fate.result.pair": ["следующая автоатака другого питомца на {magnitude} с раньше.", "other pet’s next basic attack comes {magnitude} s sooner."],
+  "fate.ui.cooldown": ["Не чаще раза в {cooldown} с.", "At most once every {cooldown} s."],
   "fate.ui.onceFight": ["Один раз за бой.", "Once per battle."],
-  "fate.ui.pveOnly": ["Новые эффекты работают вне арены и приручения. На арене действуют прежние бонусы.", "New effects work outside the Arena and taming. The Arena keeps the previous bonuses."],
+  "fate.ui.pveOnly": ["Эффекты действуют вне арены и приручения. Промахи их не запускают. На арене — прежние бонусы.", "Effects work outside the Arena and taming. Misses do not trigger them. The Arena keeps the previous bonuses."],
   "fate.ui.equippedPve": ["Новый эффект работает вне арены и приручения. Заточка не усиливает эффект.", "The new effect works outside the Arena and taming. Enhancement does not increase the effect."],
   "fate.ui.itemBudget": ["Случайные свойства вдвое слабее тех же бросков обычной вещи.", "Random affixes have half the value of the same rolls on standard gear."],
   "fate.ui.compare": ["Сравнение уникальных эффектов", "Compare unique effects"],
@@ -14333,8 +14333,8 @@
     "List “{item}” for {price} gold? Listing fee: {fee}. Sales tax: {tax}. The fee is nonrefundable."
   ],
   "confirm.cancel": [
-    "Снять лот? Товар вернётся, сбор за размещение останется у аукциона.",
-    "Cancel the listing? The item will be returned. The listing fee is nonrefundable."
+    "Снять лот? Все предметы вернутся, сбор за размещение останется у аукциона.",
+    "Cancel the listing? All items will be returned. The listing fee is nonrefundable."
   ],
   "confirm.safe.cancel": ["Отмена", "Cancel"],
   "confirm.safe.leaveDungeon.title": ["Покинуть подземелье?", "Leave the dungeon?"],
@@ -23550,8 +23550,8 @@
     "Runa"
   ],
   "trade.ui.listingsTab": [
-    "Лоты {count}/8{income}",
-    "Listings {count}/8{income}"
+    "Лоты {count}/30{income}",
+    "Listings {count}/30{income}"
   ],
   "trade.ui.saleIn": [
     "продажа через {seconds}с",
