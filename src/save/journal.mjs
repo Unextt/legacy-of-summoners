@@ -45,6 +45,8 @@ export function createJournal(game,key,storage){
            typeof f.tame!=='boolean'||typeof f.mirror!=='boolean'||
            (f.echoMeeting&&!Object.hasOwn(game.Echo.meetings,f.echoMeeting))||
            (f.casting&&(!Object.hasOwn(game.skills,f.casting.key)||!bounded(f.casting.left))))return null;
+        if(f.autoEncounter!==undefined&&(f.autoEncounter!==true||f.elite!==true||e.boss||e.dungeonOnly||f.tame||f.mirror||f.worldBoss||f.dom||run||
+           !game.openZone(state,e.zone)||(f.echoMeeting&&(!Number.isInteger(f.echoWave)||f.echoWave<1||f.echoWave>(game.Echo.meetings[f.echoMeeting].waves||1)))))return null;
         if(f.dom&&(!game.Dominion?.validFight(state,f)||run||data.auto||data.offlineTarget))return null;
         state.fight=f;state.auto=data.auto===true;
       }

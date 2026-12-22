@@ -738,8 +738,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.22 · Мировые боссы",
-    "V0.36.22 · World Bosses"
+    "V0.36.23 · Охота и локации",
+    "V0.36.23 · Field hunting"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -12390,8 +12390,8 @@
     "Random encounters"
   ],
   "guide.encounters.desc": [
-    "Каждые 10 подходящих побед: 15% — редкий противник, 10% — сокровищница, 5% — святилище, 70% — без события. Герой от ур. 5, враг от −5 до +3 уровней относительно героя. Только обычная онлайн-охота без приручения. Повтор остановится; встречу можно принять или пропустить позже. Сокровищница и святилище не считаются победами.",
-    "Every 10 eligible victories: 15% rare enemy, 10% treasure vault, 5% shrine, 70% no event. Hero level 5 or higher; enemy level −5 to +3 relative to hero. Normal online hunting only, without taming. Repeat hunting pauses; accept or skip the encounter later. Vaults and shrines do not count as victories."
+    "Каждые 10 подходящих побед: 15% — редкий противник, 10% — сокровищница, 5% — святилище, 70% — без события. Герой от ур. 5, враг от −5 до +3 уровней относительно героя. Только обычная активная охота без приручения. При повторе герой сам сражается с особым врагом или забирает бесплатный дар и возвращается к цели. В ручной охоте выбор за тобой. Сокровищница и святилище не считаются победами.",
+    "Every 10 eligible victories: 15% rare enemy, 10% treasure vault, 5% shrine, 70% no event. Hero level 5 or higher; enemy level −5 to +3 relative to hero. Normal active hunts only, without taming. Repeat hunts automatically fight the special enemy or collect the free gift and return to the same target. In manual hunts, accept or skip the encounter yourself. Vaults and shrines do not count as victories."
   ],
   "guide.forgeExtra.name": [
     "Расширенная кузница",
@@ -12510,8 +12510,8 @@
     "Auto-hunt and offline play"
   ],
   "guide.farm.desc": [
-    "На обычной охоте нажми «Начать офлайн-охоту». Боссы, приручение и подземелья исключены. Для разломов есть собственные переключатели автобоя и офлайн-режима. Лимит офлайн — 2 ч, аукцион — 24 ч. Обычная охота прекращается при возвращении; разлом сохраняет маршрут. Награды за завершённые бои уже начислены. Резерв ценной добычи останавливает обычную охоту.",
-    "Tap Start offline hunt in normal hunting. Bosses, taming and dungeons are excluded. Rifts have separate auto-battle and offline switches. Offline limit: 2 hours; auction: 24 hours. Normal hunting stops on return; rifts preserve the route. Completed battle rewards have already been granted. Pending valuable loot stops normal hunting."
+    "На обычной охоте нажми «Начать офлайн-охоту». Боссы, приручение и подземелья исключены. Для разломов есть собственные переключатели автобоя и офлайн-режима. Лимит офлайн — 2 ч, аукцион — 24 ч. Обычная охота прекращается при возвращении; разлом сохраняет маршрут. Награды за завершённые бои уже начислены. Резерв ценной добычи останавливает обычную охоту. За повторяемую автоохоту начисляется 8–12% золота ручной охоты, за слишком слабых врагов ещё меньше. Автоприменение навыков в одиночном ручном бою не снижает награду.",
+    "Tap Start offline hunt in normal hunting. Bosses, taming and dungeons are excluded. Rifts have separate auto-battle and offline switches. Offline limit: 2 hours; auction: 24 hours. Normal hunting stops on return; rifts preserve the route. Completed battle rewards have already been granted. Pending valuable loot stops normal hunting. Repeated auto-hunts pay 8–12% of the manual gold bounty; much weaker enemies pay less. Auto-casting in a single manual fight pays the full bounty."
   ],
   "guide.loot.name": [
     "Добыча и резерв",

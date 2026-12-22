@@ -14,14 +14,14 @@ import { BossCollection } from '../loot/boss.mjs';
 import { castTime } from '../combat/traits.mjs';
 import { maxHp, maxMp, need, attack } from '../characters/stats.mjs';
 import { economyDefaults } from '../economy/trade.mjs';
-import { combatAutoDefault, farmDefaults, stopFarm } from '../offline/farm.mjs';
+import { combatAutoDefault, farmDefaults, stopFarm, huntPauseReason, repeatHunt, automaticHuntCoins } from '../offline/farm.mjs';
 import { Echo } from '../items/echo.mjs';
 import { Rifts } from '../rifts/rifts.mjs';
 import { LivingWorld } from '../world/population.mjs';
 import { WorldChat } from '../chat/world.mjs';
 import { WorldEconomy } from '../economy/market.mjs';
 import { WorldArena } from '../arena/arena.mjs';
-import { rewardMetaDefault, offlineRewardStates, start } from '../combat/battle.mjs';
+import { rewardMetaDefault, offlineRewardStates, start, recordAutoEncounterGift } from '../combat/battle.mjs';
 // rules
 
 function fresh(name,r='shadow',options={}){if(!Object.hasOwn(races,r))r='shadow';const s={version:9,rifts:Rifts.blank(),echo:Echo.blank(),aura:Aura.blank(),cityStory:City.blank(),professionMastery:{},legendTalents:{},growthMastery:{},combatAuto:combatAutoDefault(),encounterMeta:encounterDefaults(),rewardMeta:rewardMetaDefault(),guildBoard:{},buyerOrders:{},...farmDefaults(),legacyProgress:false,itemSeq:1,...economyDefaults(),questState:{},clears:{},keys:keyDefaults(),bossCards:[],bossCard:null,bossCollection:BossCollection.blank(),run:null,race:r,path:null,spec:null,jlv:1,over:0,name:String(name).trim().slice(0,20)||'Странник',lv:1,xp:0,jp:0,gold:30,crystals:0,hp:100,mp:65,potions:3,cubes:0,weapon:'twig',armor:null,owned:['twig'],items:{twig:{...blankItem(),rarity:0,mastery:{}}},extraGear:{head:null,feet:null,ring:null,belt:null},up:0,armorCubes:0,ancient:0,powder:0,restore:0,skillCubes:0,ruby:0,sapphire:0,amber:0,...extraStoneDefaults(),skillCards:Object.fromEntries(Object.keys(skills).map(k=>[k,[0,0,0,0,0]])),skillEquipped:{},skill:{...Object.fromEntries(Object.keys(skills).map(k=>[k,0])),bolt:1},cards:{...Object.fromEntries(Object.keys(pets).map(k=>[k,0])),wolf:1},pets:{},activePet:null,petMode:'auto',petSeq:1,petBelt:[],petFarm:null,petPowder:0,mirror:0,tamingRank:0,kills:0,bosses:[],zone:0,boost:0,auto:false,fight:null,log:['Ты вступил на путь призывателя.'],last:Date.now()};s.hp=maxHp(s);s.mp=maxMp(s);City.unlock(s);s.livingWorld=LivingWorld.blank(s.name,s.race);s.worldChat=WorldChat.blank();s.worldEconomy=WorldEconomy.blank();s.worldArena=WorldArena.blank();if(options.starterWolf){s.cards.wolf=0;s.starterWolfPending=true;}return s;}
@@ -34,6 +34,8 @@ function openZone(s,i){const z=zones[i];return !!z&&s.lv>=z.lv&&(!z.requires||s.
 
 /* R12.5: optional online encounters, one offer per ten eligible victories. */
 const encounterNames={...Object.fromEntries(Object.entries(Echo.meetings).map(([k,m])=>[k,m.name])),elite:'Редкий противник',chest:'Забытая сокровищница',shrine:'Тайное святилище'};
+// Explicit allowlist: future choices, resource costs and taming cannot be auto-accepted accidentally.
+const freeHuntEncounters=new Set(['elite','chest','shrine','goblin','mimic','golden','awakened','rift','keeper']);
 const encounterDefaults=()=>({progress:0,pending:null,last:null});
 function encounterLoad(raw){const d=encounterDefaults();if(!raw||typeof raw!=='object')return d;if(Number.isInteger(raw.progress)&&raw.progress>=0&&raw.progress<=9)d.progress=raw.progress;for(const k of ['pending','last']){const a=raw[k],e=enemies.find(e=>e.id===a?.enemy);if(a&&Object.hasOwn(encounterNames,a.kind)&&e&&!e.boss&&!e.dungeonOnly&&(k!=='last'||a.kind!=='elite'))d[k]={kind:a.kind,enemy:e.id};}return d;}
 function encounterKind(roll){return roll<.15?'elite':roll<.25?'chest':roll<.30?'shrine':null;}
@@ -46,15 +48,21 @@ function maybeEncounter(s,e,f,wasRun,rng){
   if(!kind)return false;
   m.pending={kind,enemy:e.id};m.last=null;
   note(s,'Случайная встреча: '+encounterNames[kind]);
+  if(s.auto){
+    const reason=huntPauseReason(s);if(reason){stopFarm(s,reason);return true;}
+    if(!freeHuntEncounters.has(kind)||!encounterAccept(s,true)){stopFarm(s,'Обнаружена случайная встреча');return true;}
+    if(s.fight){s.fight.autoEncounter=true;s.auto=true;} // Accept starts exactly the same fight as the manual button.
+    else{m.last=null;repeatHunt(s,e.id);} // A free shrine/vault was credited once by encounterAccept.
+    return true;
+  }
   if(offline)return false;
-  if(s.auto)stopFarm(s,'Обнаружена случайная встреча');
   return true;
 }
 function encounterQuote(a){const e=enemies.find(e=>e.id===a?.enemy);if(!e||!Object.hasOwn(encounterNames,a?.kind))return null;if(Object.hasOwn(Echo.meetings,a.kind))return {};if(a.kind==='chest')return {gold:e.gold,ruby:1};if(a.kind==='shrine')return {skillCubes:1,armorCubes:1};return {gold:Math.floor(e.gold*.5),skillCubes:1};}
 function encounterSkip(s){if(!s.encounterMeta.pending||s.fight||s.run)return false;s.encounterMeta.pending=null;return true;}
 function encounterDismiss(s){s.encounterMeta.last=null;return true;}
 const encounterEliteHp=e=>Math.ceil(e.hp*(e.lv<=15?5:3.1));
-function encounterAccept(s){const a=s.encounterMeta.pending;if(!a||s.fight||s.run||s.pendingLoot)return false;const e=enemies.find(e=>e.id===a.enemy);if(!e||e.boss||e.dungeonOnly||!openZone(s,e.zone))return false;if(Object.hasOwn(Echo.meetings,a.kind)){if(!start(s,e.id))return false;Echo.applyMeeting(s,e,a.kind);s.encounterMeta.pending=null;return true;}if(a.kind==='elite'){if(!start(s,e.id))return false;s.auto=false;s.fight.elite=true;s.fight.hp=encounterEliteHp(e);s.fight.maxHp=s.fight.hp;s.encounterMeta.pending=null;note(s,'Редкий противник: '+e.name);return true;}const q=encounterQuote(a);if(!q||Object.entries(q).some(([k,n])=>!Number.isSafeInteger(s[k]+n)))return false;s.encounterMeta.pending=null;for(const [k,n] of Object.entries(q))s[k]+=n;s.encounterMeta.last={...a};Rifts.offer(s,'event',e.lv);note(s,encounterNames[a.kind]+': награда получена');return true;}
+function encounterAccept(s,automatic=false){const a=s.encounterMeta.pending;if(!a||s.fight||s.run||s.pendingLoot)return false;const e=enemies.find(e=>e.id===a.enemy);if(!e||e.boss||e.dungeonOnly||!openZone(s,e.zone))return false;if(Object.hasOwn(Echo.meetings,a.kind)){if(!start(s,e.id))return false;Echo.applyMeeting(s,e,a.kind);s.encounterMeta.pending=null;return true;}if(a.kind==='elite'){if(!start(s,e.id))return false;s.auto=false;s.fight.elite=true;s.fight.hp=encounterEliteHp(e);s.fight.maxHp=s.fight.hp;s.encounterMeta.pending=null;note(s,'Редкий противник: '+e.name);return true;}const q=encounterQuote(a);if(!q||Object.entries(q).some(([k,n])=>!Number.isSafeInteger(s[k]+n)))return false;s.encounterMeta.pending=null;if(automatic&&a.kind==='chest')q.gold=automaticHuntCoins(s,e,q.gold);for(const [k,n] of Object.entries(q))s[k]+=n;if(automatic)recordAutoEncounterGift(s,e.id,q);s.encounterMeta.last={...a};Rifts.offer(s,'event',e.lv);note(s,encounterNames[a.kind]+': награда получена');return true;}
 /* Read-only projections of existing resolve() formulas, without RNG or target defence. */
 
 function skillPreview(s,k,rank=s.skill[k],card=cardRank(s,k)){

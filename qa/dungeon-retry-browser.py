@@ -113,6 +113,8 @@ def check(pw, browser, url, engine, width, lang):
         words=["последний удар был тяжёлым","прерывание","щит"] if lang=="ru" else ["final blow was a heavy attack","interrupt","shield"]
         assert all(word in advice("heavy") for word in words)
         reload()
+        assert page.evaluate("worldPage==='field'")
+        tap("world:dungeon")
         assert all(word in advice("heavy") for word in words)
         tap("dungeonRetry:prep")
         assert page.locator('body[data-ui21-section="skills"]').count()==1

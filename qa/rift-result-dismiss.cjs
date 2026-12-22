@@ -38,7 +38,7 @@ async function win(p,legend){await p.evaluate(legend=>{
   await win(p,true);
   const result=p.locator('.rift-result');
   await result.waitFor();
-  await p.reload();await result.waitFor(); // An unread result must survive a reload.
+  await p.reload();assert.equal(await result.count(),0);assert.equal(await p.evaluate(()=>worldPage),'field');await tap(p,'world:rifts');await result.waitFor(); // An unread receipt survives, but must not take over a cold start.
   const before=await snapshot(p);
   assert(before.at(-1)?.gear&&before.at(-2)===1);
   await tap(p,'riftDismiss');assert.equal(await result.count(),0,'did not close immediately');
@@ -53,7 +53,7 @@ async function win(p,legend){await p.evaluate(legend=>{
   assert.deepEqual(await snapshot(p),before,'reward changed after closing or resuming');
   await p.reload();assert.equal(await result.count(),0,'closed report returned after reload');
   assert.deepEqual(await snapshot(p),before);
-  await win(p,false);await result.waitFor();
+  await tap(p,'world:rifts');await win(p,false);await result.waitFor();
   assert.equal(await p.evaluate(()=>s.rifts.wins),2);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({engine,w,lang,standalone,closed:true,resume:true,reload:true,rewardsPreserved:true,nextResultVisible:true}));

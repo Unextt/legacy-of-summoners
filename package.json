@@ -1,7 +1,7 @@
 {
   "name": "legacy-of-summoners",
   "private": true,
-  "version": "0.36.22",
+  "version": "0.36.23",
   "devDependencies": {
     "acorn": "8.15.0",
     "eslint-scope": "8.4.0",
