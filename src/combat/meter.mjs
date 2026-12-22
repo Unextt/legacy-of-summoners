@@ -46,7 +46,7 @@ function meterEvent(s,f,e){
  if(e.type==='miss')d.misses++;
  if(e.type==='hit'&&e.target==='enemy')meterStrike(d,e.source,key(e.skillId),e.amount,e.crit);
  if(e.type==='bleed'){
-  const cause=e.skillId?{source:'hero',skillId:e.skillId}:m.bleed;
+  const cause=e.skillId?{source:e.skillId.startsWith('fate:')?e.source:'hero',skillId:e.skillId}:m.bleed;
   meterStrike(d,cause?.source||'hero',cause?.speciesId&&cause.skillId==='petcast'?'petcast@'+cause.speciesId:cause?.skillId||'bleed',e.amount,false,true);
  }
 }

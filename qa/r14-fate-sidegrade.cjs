@@ -21,20 +21,30 @@ async function run(){
   s.hp=G.maxHp(s);s.mp=G.maxMp(s);assert(G.load(JSON.stringify(s)));return s;
  };
  const cast=(s,k,rng)=>{assert(G.cast(s,k,rng));while(s.fight?.casting)G.tick(s,rng,.25);};
- function sample(s0,fire){
-  let total=0;for(let i=0;i<64;i++){
-   const s=G.load(JSON.stringify(s0));assert(G.start(s,'frostking'));
-   const f=s.fight;Object.assign(f,{heroNext:20,enemyNext:20,bossNext:20,petNext:20});
-   if(fire)G.Legend.burn(s,.4,3);
-   const roll=()=>(i+.5)/64;G.vfxObserve(s);cast(s,'bolt',roll);
-   const hits=G.vfxDrain(s).filter(e=>e.type==='hit'&&e.target==='enemy'&&e.source==='hero');assert.equal(hits.length,1);total+=hits[0].rolled;
-  }return total/64;
+ function sample(s0,fire,critical){
+  const s=G.load(JSON.stringify(s0));assert(G.start(s,'frostking'));
+  const f=s.fight;Object.assign(f,{heroNext:20,enemyNext:20,bossNext:20,petNext:20});
+  if(fire)G.Legend.burn(s,.4,3);
+  const roll=()=>critical?0:.89;G.vfxObserve(s);cast(s,'bolt',roll);
+  const hits=G.vfxDrain(s).filter(e=>e.type==='hit'&&e.target==='enemy'&&e.skillId==='bolt');
+  assert.equal(hits.length,1,'one paid projectile');assert.equal(hits[0].crit,critical);
+  const induced=!!f.fateProc?.dots.fire;
+  const before=f.hp;
+  G.tick(s,roll,3);
+  assert.equal(s.fight,f,'boss should survive the sample');
+  return {hit:hits[0].rolled,induced,periodic:before-f.hp};
  }
- const rows=bases.map(id=>{const s=save(id);return {id,name:G.gear[id].name,lv:G.gear[id].lv,rank:G.gear[id].rank,baseAtk:G.gear[id].atk,lines:s.items[s.weapon].lines,crit:G.stats(s).crit,rawHitCold:sample(s,false),rawHitBurning:sample(s,true)};});
- assert(rows[0].crit>rows[1].crit,'ordinary weapon retains its random-stat advantage');
- assert(rows[1].rawHitBurning>rows[0].rawHitBurning,'Fate needs a real winning use case');
- assert(rows[1].rawHitBurning>rows[1].rawHitCold*1.10,'not a decorative burn passive');
- assert(rows[0].rawHitCold===rows[0].rawHitBurning,'control weapon has no matching passive');
- console.log('PASS equal-rank weapon sidegrade, 64 matched critical/ordinary draws per condition:',JSON.stringify(rows));return rows;
+ const rows=bases.map(id=>{
+  const s=save(id);
+  return {id,crit:G.stats(s).crit,normal:sample(s,false,false),critical:sample(s,false,true),vBurn:sample(s,true,false)};
+ });
+ const [normal,special]=rows;
+ assert(normal.crit>special.crit,'ordinary weapon retains its random-stat advantage');
+ assert.equal(normal.normal.hit,normal.vBurn.hit,'ordinary item is not affected by target burning');
+ assert.equal(special.normal.hit,special.vBurn.hit,'no old passive +12% kept under the new proc');
+ assert(!normal.critical.induced&&!special.normal.induced,'control and noncritical Fate hit cannot ignite');
+ assert(special.critical.induced,'Fate staff creates independent fire from the actual critical strike');
+ assert(special.critical.periodic>0&&normal.critical.periodic===0,'Fate staff has a real damaging use case on cold targets');
+ console.log('PASS equal-rank weapon sidegrade: random-stat advantage vs real critical ignition',JSON.stringify(rows));return rows;
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

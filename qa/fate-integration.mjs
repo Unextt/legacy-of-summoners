@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {Game as G} from '../src/core/game.mjs';
-import {FateCatalog,FateChances} from '../src/data/fate-candidate.mjs';
+import {FateCatalog,FateChances,fateSelectUniversal} from '../src/data/fate-candidate.mjs';
 const models=Object.entries(G.gear).filter(([,g])=>g.fate);assert.equal(models.length,72);
 const levels={elite:G.enemies.filter(e=>!e.boss&&!e.dungeonOnly&&e.lv>=5).map(e=>e.lv),boss:G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.lv),dungeon:Object.values(G.dungeons).map(d=>G.enemies.find(e=>e.id===d.rooms.at(-1)).lv),rift:G.Rifts.levels};
 for(const a of FateCatalog)assert.ok(levels[a.source].some(l=>l>=a.level&&l-a.level<=24),a.id);
@@ -13,11 +13,11 @@ console.log('FATE.1 targeted catalog, persistence and selector PASS');
 // Synthetic near-death fixtures drive actual reward paths through Game.tick. Not balance tests.
 function fixture(name,lv){let p=G.fresh(name);p.lv=lv;p.bosses=['guard','warden','dragon','mistking','ironking','frostking','starking','sunking','glassking','moonking','celestialking'];p.hp=G.maxHp(p);p.mp=G.maxMp(p);return p}
 function forceWin(p,rng){assert.ok(p.fight);p.fight.hp=1;p.fight.heroNext=0;G.tick(p,rng,.25);assert.ok(!p.fight)}
-function selectSequence(p,source,e,event){let seq=1;while(!G.fateSelect(p,source,e.lv,event,seq,p.lv)&&seq<5000)seq++;let picked=G.fateSelect(p,source,e.lv,event,seq,p.lv);assert.ok(picked);p.kills=seq-1;return picked}
+function selectSequence(p,source,e,event){let seq=1;while(!fateSelectUniversal(p,source,e.lv,event,seq,p.lv)&&seq<5000)seq++;let picked=fateSelectUniversal(p,source,e.lv,event,seq,p.lv);assert.ok(picked);p.kills=seq-1;return picked}
 {
 let p=fixture('FateBattle',22),e=G.enemies.find(e=>e.id==='mistking'),picked=selectSequence(p,'boss',e,e.id);assert.ok(G.start(p,e.id));forceWin(p,()=>0);assert.ok(p.owned.includes(picked.id));assert.ok(G.rewardReport(p).last.items.some(x=>x.type==='gear'&&x.id===picked.id));assert.ok(G.load(JSON.stringify(p)));
 let el=fixture('FateElite',19);e=G.enemies.find(x=>x.id==='mistwitch');picked=selectSequence(el,'elite',e,e.id);el.encounterMeta.pending={kind:'elite',enemy:e.id};assert.ok(G.encounterAccept(el));forceWin(el,()=>.5);assert.ok(el.owned.includes(picked.id));assert.ok(G.load(JSON.stringify(el)));
 let d=fixture('FateDungeon',22),did='mistDungeon';e=G.enemies.find(x=>x.id===G.dungeons[did].rooms.at(-1));picked=selectSequence(d,'dungeon',e,did);assert.ok(G.enterDungeon(d,did));d.run.room=G.dungeons[did].rooms.length-1;assert.ok(G.nextRoom(d));forceWin(d,()=>0);assert.ok(!d.run);assert.ok(d.owned.includes(picked.id));assert.ok(G.load(JSON.stringify(d)));
-let q=fixture('FateRift',50);let stone={id:1,seed:1,rarity:0,tier:2,theme:'forest',stored:false};q.rifts.highest=1;q.rifts.seq=2;let found=null;for(let i=1;i<10000;i++){stone.seed=i;found=G.fateSelect(q,'rift',50,stone.theme+':'+stone.id+':'+stone.seed,1,q.lv);if(found)break}assert.ok(found);q.rifts.stones=[stone];assert.ok(G.Rifts.enter(q,stone.id));q.run.room=G.Rifts.rooms(q.run).length-1;assert.ok(G.Rifts.begin(q));q.fight.hp=1;q.fight.heroNext=0;q.fight.riftShield=0;G.tick(q,()=>.5,1);assert.ok(!q.run&&!q.fight);assert.ok(q.owned.includes(found.id));assert.equal(q.rifts.last.loot.gear,found.id);assert.ok(G.load(JSON.stringify(q)));
+let q=fixture('FateRift',30);let stone={id:1,seed:1,rarity:0,tier:2,theme:'forest',stored:false};q.rifts.highest=1;q.rifts.seq=2;let found=null;for(let i=1;i<10000;i++){stone.seed=i;found=fateSelectUniversal(q,'rift',30,stone.theme+':'+stone.id+':'+stone.seed,1,q.lv);if(found)break}assert.ok(found);q.rifts.stones=[stone];assert.ok(G.Rifts.enter(q,stone.id));q.run.room=G.Rifts.rooms(q.run).length-1;assert.ok(G.Rifts.begin(q));q.fight.hp=1;q.fight.heroNext=0;q.fight.riftShield=0;G.tick(q,()=>.5,1);if(G.Rifts.decision(q))assert.ok(G.Rifts.resolveDecision(q,false));assert.ok(!q.run&&!q.fight);assert.ok(q.owned.includes(found.id));assert.equal(q.rifts.last.loot.gear,found.id);assert.ok(G.load(JSON.stringify(q)));
 }
 console.log('FATE.1 actual reward paths PASS (synthetic near-death fixtures)');

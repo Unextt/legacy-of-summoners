@@ -1,0 +1,64 @@
+name: Fate V0.36.21 release acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "qa/fate-**"
+      - "qa/skill-card-exchange**"
+      - "summoners-v010c-demo.html"
+      - "sw.js"
+      - ".github/workflows/fate-release-acceptance.yml"
+  push:
+    branches: [release/v0.36.21-fate]
+permissions:
+  contents: read
+jobs:
+  release-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --prefer-offline --no-audit
+      - run: npm run build
+      - run: npm run check
+      - run: git diff --exit-code -- index.html summoners-v010c-demo.html sw.js pwa.js manifest.webmanifest
+      - run: |
+          node qa/fate-candidate.mjs
+          node qa/fate-integration.mjs
+          node qa/fate-combat.mjs
+          node qa/fate-reactions.mjs
+          node qa/fate-rework.cjs
+          node qa/fate-universal-drops.mjs
+          node qa/skill-card-exchange.cjs
+          node qa/r14-fate-sidegrade.cjs
+          node qa/fate-rework-challenge.cjs
+          node qa/fate-art.mjs
+  mobile-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --prefer-offline --no-audit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/fate-procs-ui.cjs ${{ matrix.engine }}
+      - run: node qa/skill-card-exchange-browser.cjs ${{ matrix.engine }}
+      - run: node qa/rift-pilot-pwa.cjs ${{ matrix.engine }}
+        env:
+          RIFT_PWA_OLD_HEAD: "62d02df015bf50cba630d001ff91b0fad452e9ab"
+          RIFT_PWA_OLD_VERSION: "V0.36.20"
+          RIFT_PWA_IOS_HOME: "1"

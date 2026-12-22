@@ -125,25 +125,35 @@ async function run(){
   const now=same(g,s);assert.deepEqual(plain(now.companions),plain(s.companions));
   assert(g.start(now,'frostking'));
   const e=g.enemies.find(e=>e.id==='frostking');
-  return [g.FateCombat.guard(now,now.fight,e,1000,true,false),g.FateCombat.guard(now,now.fight,e,1000,false,false)];
+  const f=now.fight;
+  if(!g.FateCombat.effects)return [g.FateCombat.guard(now,f,e,1000,true,false),g.FateCombat.guard(now,f,e,1000,false,false)];
+  Object.assign(f,{heroNext:250,enemyNext:250,petCd:250,petNext:250,bossNext:250});
+  f.telegraph=.25;g.tick(now,rng,.25);
+  const initial=f.shield;
+  assert.equal(f.effects.ward,4,'gear grants a real ward after the boss hit');
+  f.telegraph=.25;g.tick(now,rng,.25);
+  assert(f.shield<initial,'second hit spends ward, does not reapply during cooldown');
+  return initial;
  };
  assert.deepEqual(incoming(A,'primary'),[965,1000]);
- assert.deepEqual(incoming(G,'primary'),[940,1000]);assert.deepEqual(incoming(G,'secondary'),[965,1000]);assert.deepEqual(incoming(G,'both'),[940,1000]);
+ assert.equal(incoming(G,'primary'),Math.ceil(G.maxHp(make(G,'summoner','spirit'))*.06));
+ assert.equal(incoming(G,'secondary'),Math.ceil(G.maxHp(make(G,'summoner','spirit'))*.035));
+ assert.equal(incoming(G,'both'),incoming(G,'primary'),'duplicate copies take the strongest viable ward');
  const specializePet=(effect,pet,observe)=>{
   const s=make(G,'summoner','spirit'),id=G.grantPet(s,pet);assert(id&&G.assignPet(s,id,'active'));Object.assign(s.pets[id],{lv:120,stage:3});
   const gear=Object.values(G.Companions.models).find(x=>x.effect===effect);
   s.companions.bag[gear.id]=1;
   const both=[same(G,s),same(G,s)];assert(G.Companions.change(both[1],id,gear.slot,gear.id));
   const [unworn,worn]=both.map(t=>{
-   assert(G.start(t,'frostking'));G.vfxObserve(t);t.hp=G.maxHp(t)*.5;
+   assert(G.start(t,'frostking'));G.vfxObserve(t);t.hp=G.maxHp(t)*.5;t.mp=0;
    assert(G.petCast(t,rng));return observe(t,G.vfxDrain(t));
   });
   assert(worn>unworn,effect+' applies in actual pet skill');return [unworn,worn];
  };
  const petRoles={
-  damage:specializePet('petSkillDamage','wolf',(s,events)=>events.find(e=>e.source==='pet'&&e.target==='enemy'&&e.type==='hit').amount),
-  heal:specializePet('petHeal','fairy',s=>s.hp-G.maxHp(s)*.5),
-  shield:specializePet('petShield','skel',s=>s.fight.shield)
+  damage:specializePet('petSkillDamage','wolf',(s,events)=>events.filter(e=>e.source==='pet'&&e.target==='enemy'&&e.type==='hit').reduce((n,e)=>n+e.amount,0)),
+  heal:specializePet('petHeal','fairy',s=>s.fight.shield),
+  shield:specializePet('petShield','skel',s=>s.mp)
  };
  console.log('PASS item build depth',JSON.stringify({base,setRows,gemRows,flame,ruby,priorTempo,nextTempo,relicHeal:[relicHeal(A),relicHeal(G)],gearLeechBefore,gearLeechAfter,petRoles,petGuard:[incoming(A,'primary'),incoming(G,'primary')]}));
 }

@@ -1,0 +1,16 @@
+{
+  "base": "c36407ac537b6aebb6e54eb9df5b3394714bb307",
+  "tested": "e9f41733a67b4b098677a8eebdd734fb2f642fbb",
+  "htmlSha256": "e60d438f8c3838636ef2fdcae7d272781aea5230388c387dbb0b484bc3d1f890",
+  "serviceWorkerSha256": "ca2e96c11efbfbd397ad61bcdc56f35b34ef78d5f9e3f7d6d9e31ffc40b610a1",
+  "cache": "V0.36.20-937e91258e22a2a5",
+  "passed": ["npm run build", "npm run check", "git diff --check", "node qa/fate-candidate.mjs", "node qa/fate-integration.mjs", "node qa/fate-reactions.mjs", "node qa/fate-rework.cjs", "node qa/fate-universal-drops.mjs", "node qa/fate-combat.mjs", "node qa/fate-art.mjs", "node qa/r14-fate-sidegrade.cjs", "node qa/r14-build-identity.cjs", "node qa/r14-build-items.cjs"],
+  "browserCommand": "node qa/fate-procs-ui.cjs <engine>",
+  "browserPassed": ["chromium 320 RU", "chromium 393 RU", "chromium 430 EN", "webkit 320 RU", "webkit 393 RU", "webkit 430 EN"],
+  "offlineCommand": "RIFT_PWA_OLD_HEAD=c36407ac537b6aebb6e54eb9df5b3394714bb307 RIFT_PWA_OLD_VERSION=V0.36.19 RIFT_PWA_IOS_HOME=1 node qa/rift-pilot-pwa.cjs <engine>",
+  "offlinePassed": ["chromium", "webkit"],
+  "offlineScope": "Preserved synthetic hero across offline cache install and cold update with origin cut. Verified 1339 entries.",
+  "challengeCommand": "node qa/fate-rework-challenge.cjs",
+  "challenge": {"pairedScenarios": 18, "classes": 3, "oldWins": 0, "newWins": 0, "bossMedianRemainingBefore": 89.02, "bossMedianRemainingAfter": 88.89},
+  "outOfScope": ["Historical qa/release-i18n.cjs frozen R1.3 kernel hash does not match even public V0.36.19. Current mobile locale renders, placeholders and package checks passed.", "No full campaign or physical iPhone test.", "Local candidate; main, Pages, itch.io, Yandex and existing private preview not updated."]
+}

@@ -42,7 +42,7 @@ let browser,offline=false,denied=0;
  const read=()=>page.evaluate(({staff,wings})=>({
   rank:G.Talent.spent(s),staffEquipped:s.weapon===staff,wingEquipped:s.echo.worn.wing===wings,
   talentHasCopy:talentTreeView().includes('+1 тик (до 5)')&&talentTreeView().includes('Каждый третий тик'),
-  staffHasCopy:fateEffectLabel(G.gearFor(staff)).includes('+12%'),
+  staffHasCopy:fateEffectLabel(G.gearFor(staff)).includes('Крит героя. Поджигает на 3 тика: суммарно 24%'),
   wingsHaveCopy:typeof echoWingStats(G.Echo.catalog['w5-2'])==='string',
  }),{staff,wings});
  const expected={rank:1,staffEquipped:true,wingEquipped:true,talentHasCopy:true,staffHasCopy:true,wingsHaveCopy:true};

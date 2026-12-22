@@ -192,20 +192,14 @@ function pets(){
 }
 
 const pmLabels={hp:'Макс. HP',mp:'Макс. MP',atk:'Атака',pet:'Урон питомца',accuracy:'Точность',castSpeed:'Скорость колдовства',attackSpeed:'Скорость атаки'};
-function compEffectText(a){
- if(a.effect==='petShield')return LosI18n.t('pet.ui.compShield',{pct:infoNum(a.pct)});
- if(a.effect==='petHeal')return LosI18n.t('pet.ui.compHeal',{pct:infoNum(a.pct)});
- const guard=a.effect.endsWith('Guard');
- return displayName('fateEffect',a.effect)+(guard?' · ':' +')+infoNum(guard?a.pct/2:a.pct)+'%';
-}
 function compGearView(id){
  const C=G.Companions,slotName={weapon:LosI18n.t('pet.ui.compWeapon'),armor:LosI18n.t('pet.ui.compArmor'),amulet:LosI18n.t('pet.ui.gearAmulet')},c=s.companions||C.blank(),busy=!!(s.fight||s.run),who=id===s.activePet?'Призыв I':id===G.Echo.secondaryPet(s)?'Призыв II':LosI18n.t('pet.ui.outOfCombat');
- return '<small>'+uiLabel(who)+''+LosI18n.t('ui.fragment.116')+'</small>'+Object.keys(C.slots).map(slot=>{
+ return '<small>'+uiLabel(who)+''+LosI18n.t('ui.fragment.116')+'</small><small>'+esc(LosI18n.t('fate.ui.pveOnly')+' '+LosI18n.t('fate.ui.drop'))+'</small>'+Object.keys(C.slots).map(slot=>{
   const worn=c.worn[id]?.[slot],keys=Object.keys(c.bag).filter(k=>C.models[k].slot===slot).sort((a,b)=>Number(b===worn)-Number(a===worn)||C.models[b].level-C.models[a].level);
   return '<details'+(keys.length&&keys.length<3?' open':'')+'><summary>'+slotName[slot]+' · '+esc(worn?displayCompanionGearName(worn):uiLabel('Свободно'))+'</summary>'+(keys.map(k=>{
    const a=C.models[k],free=c.bag[k]-C.used(c,k),on=worn===k;
-   const guard=a.effect.endsWith('Guard')?' · '+(LosI18n.language==='ru'?'Главный питомец: полный эффект; второй: половина. Общий предел 6%.':'Main pet: full effect; second: half. Combined limit: 6%.'):'';
-   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(displayCompanionGearName(k))+'</b><small>'+LosI18n.t('ui.fragment.11')+''+a.level+' · '+esc(compEffectText(a)+guard)+LosI18n.t('pet.ui.compAvailable',{count:free})+'</small></div>'+btn(on?'Снять':LosI18n.t('pet.ui.equip'),'compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
+   const secondary=id===G.Echo.secondaryPet(s);
+   return '<div class="info-slot">'+compIcon(k)+'<div><b style="color:'+G.rarityColors[a.rarity]+'">'+esc(displayCompanionGearName(k))+'</b><small>'+esc(petLevelText(a.level))+'</small><small class="fate-effect-desc">'+esc(fateEffectName(a.effect)+': '+fateEffectDescription(a,secondary))+'</small><small>'+esc(LosI18n.t('fate.ui.available',{n:free}))+'</small></div>'+btn(on?'Снять':LosI18n.t('pet.ui.equip'),'compGear:'+id+':'+slot+':'+(on?'off':k),busy||!on&&(!free||a.level>s.lv))+'</div>';
   }).join('')||'<small>'+uiLabel("Добыча с элит, боссов, в подземельях и разломах.")+'</small>')+'</details>';
  }).join('')+'<h3 class="growth-section-title">'+uiLabel("Улучшения")+'</h3>';
 }

@@ -1,4 +1,3 @@
-import { FateCombat } from '../combat/fate.mjs';
 import { enemies, gearFor } from '../data/catalog.mjs';
 import { stoneBonus } from '../items/stones.mjs';
 import { equipped } from '../data/equipment.mjs';
@@ -117,13 +116,13 @@ function growthHeroDamage(s,raw,magic,rng){const e=growthDamageRates(s),f=s.figh
  return rollEnemyDamage(s,identityRaw(s,raw,magic)*(1+e.direct/100)+(magic?armor*e.magicPen/100:0),magic,rng);}
 // Effective rates for the current state; without a fight only permanent sources apply.
 function growthLifeRates(s){
- const item=Loot32.stat(s,'leech'),fate=FateCombat.leech(s),raw=growthEffects(s).lifesteal+aw(s).lifesteal/100+fate+item;
- return {percent:Math.min(fate?10:6,raw),hpRatio:(fate?.004:.003)+.002*item/Loot32.stats.leech.cap};
+ const item=Loot32.stat(s,'leech'),raw=growthEffects(s).lifesteal+aw(s).lifesteal/100+item;
+ return {percent:Math.min(6,raw),hpRatio:.003+.002*item/Loot32.stats.leech.cap};
 }
 function growthLife(s,actual){const f=s.fight;if(!f||s.hp<=0||actual<=0)return;const {percent,hpRatio}=growthLifeRates(s);if(!percent)return;const H=maxHp(s);
  const t=Math.floor(f.elapsed+1e-8);if(f.growthLifeSecond!==t){f.growthLifeSecond=t;f.growthLifeUsed=0;}
  // Artifact leech raises the tiny per-second budget as well as the nominal
- // percent. The artifact source remains capped; even Fate cannot exceed 0.6% HP/s.
+ // percent. It remains separate from the triggered FATE heal.
  const budget=H*hpRatio;
  const heal=Math.max(0,Math.min(actual*percent/100,budget-(f.growthLifeUsed||0),H-s.hp));
  s.hp+=Rifts.heal(s,heal);f.growthLifeUsed=(f.growthLifeUsed||0)+heal;

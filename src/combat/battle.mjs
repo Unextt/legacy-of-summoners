@@ -2,7 +2,7 @@ import { PetEvolution } from '../pets/evolution.mjs';
 import { Aura } from '../items/aura.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
-import { fateBattleSource, fateSelect, fateEntropy } from '../data/fate-candidate.mjs';
+import { fateBattleSource, fateSelect, fateSelectUniversal, fateEntropy } from '../data/fate-candidate.mjs';
 import { enemies, materials, pets, gear, gearFor, stoneTypes, zones, ITEM_LIMIT } from '../data/catalog.mjs';
 import { stoneBonus, stoneDropPick } from '../items/stones.mjs';
 import { rarityValid, rarityNames, giveSkillCard, skillCardDropKeys, grantGear, dropQuality, namedBonus, cardRank, skillMp, syncUp, enchant, lootPoolPick } from '../items/gear.mjs';
@@ -167,7 +167,7 @@ function visualAbilityDiff(s,f,prior){
 function vfxAction(s,f,context,fn,success){
  if(!f)return fn();
  const visualBefore=context.heroAction&&vfxObservers.has(s)&&!offlineRewardStates.has(s)?visualAbilitySnapshot(s,f):null;
- const m=meterStart(s),previous=m.context,hp=s.hp,enemyHp=f.hp,shield=f.shield,ward=f.effects.ward,telegraph=f.telegraph,effects={...f.effects},fateLifeBefore=f.growthLifeUsed||0,fateLifeSecond=f.growthLifeSecond;
+ const m=meterStart(s),previous=m.context,hp=s.hp,enemyHp=f.hp,shield=f.shield,ward=f.effects.ward,telegraph=f.telegraph,effects={...f.effects},fateLifeBefore=f.growthLifeUsed||0,fateLifeSecond=f.growthLifeSecond,fateExtraHp=FateCombat.healed(f);
  m.context=context;
  try{
   const result=fn();
@@ -176,12 +176,13 @@ function vfxAction(s,f,context,fn,success){
    const abilityVisual=visualBefore&&s.fight===f?visualAbilityDiff(s,f,visualBefore):null;
    vfxEvent(s,f,'skill',{...cueContext,target:context.source,...(abilityVisual?{abilityVisual}:{})});
    if(s.fight===f){
-    const lifeGain=Math.max(0,(f.growthLifeUsed||0)-(f.growthLifeSecond===fateLifeSecond?fateLifeBefore:0));FateCombat.support(s,f,hp+lifeGain,shield,context.skillId!=='drain',context.source==='pet'?s.activePet:context.source==='pet2'?Echo.secondaryPet(s):null);
+    const lifeGain=Math.max(0,(f.growthLifeUsed||0)-(f.growthLifeSecond===fateLifeSecond?fateLifeBefore:0));FateCombat.support(s,f,hp+lifeGain+FateCombat.healed(f)-fateExtraHp,shield,true,context.source==='pet'?s.activePet:context.source==='pet2'?Echo.secondaryPet(s):null);
     Echo.wingAct(s,'action',{...context,hp,shield,telegraph,bond:effects.bond||0,weak:effects.weak||0,leech:lifeGain,hit:f.hp<enemyHp});
     if(s.hp>hp)vfxEvent(s,f,'heal',{target:'hero',amount:s.hp-hp});
     if(f.shield>shield||f.effects.ward>ward)vfxEvent(s,f,'shield',{target:'hero',amount:Math.max(0,f.shield-shield)});
     for(const [key,value] of Object.entries(f.effects))if(value>(effects[key]||0)&&key!=='ward')vfxEvent(s,f,'status',{target:['weak','stun','bleed','r13Frost'].includes(key)?'enemy':'hero',status:key});
     if(telegraph>0&&!f.telegraph){if(context.source==='hero')FateCombat.interrupted(s,f);vfxEvent(s,f,'bossInterrupt',{target:'enemy'});}
+    if(paid&&heroAction)FateCombat.cast(s,f);
     if(heroAction){const q=PetEvolution.ensure(s);if(q)PetEvolution.onHeroAction(s,q,{skill:context.skillId,paid,started,damage:Math.max(0,enemyHp-f.hp),hit:f.hp<enemyHp,interrupt:telegraph>0&&!f.telegraph},actionRng);}
    }
   }
@@ -220,15 +221,15 @@ function reactToReward(s,last,before,e){
 const CITY_POTION_DROP=.12;
 // Same reward path for online and offline victories; exposed for deterministic QA.
 function battleGearReward(s,e,f,rewardRun,heroLevel,rng,luck=Echo.lootBias(s,e,f)){
+ const universal=!rewardRun||rewardRun.fateLoot===1,select=universal?fateSelectUniversal:fateSelect;
  const targeted=Roots.award(s,rewardRun,e,f,rng,luck);
  if(targeted){
-  // When the dungeon already had a legitimate FATE chance, preserve the
-  // old source/level/sequence and bag rules. The separately promised standard
-  // slot is never replaced by a unique of the wrong slot.
-  if(Roots.keepsRare(rewardRun.id)){
-   const fate=fateSelect(s,'dungeon',e.lv,rewardRun.id,s.kills,heroLevel,luck);
+  // The chosen slot is an independent guarantee; keep it even if FATE drops.
+  if(universal||Roots.keepsRare(rewardRun.id)){
+   const fate=select(s,'dungeon',e.lv,rewardRun.id,s.kills,heroLevel,luck);
    if(fate){
-    const id=grantGear(s,fate.id,rng,true,{...e,kind:'dungeon',luck,relevant:heroLevel-e.lv<=14});
+    const affix=universal?()=>fateEntropy(s,'dungeon',e.lv,rewardRun.id,s.kills,'affix'):rng;
+    const id=grantGear(s,fate.id,affix,true,{...e,kind:'dungeon',luck,relevant:heroLevel-e.lv<=14});
     targeted.rare={model:fate.id,status:id?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};
     if(id)note(s,'Добыча: '+gearFor(id).name);
    }
@@ -236,9 +237,26 @@ function battleGearReward(s,e,f,rewardRun,heroLevel,rng,luck=Echo.lootBias(s,e,f
   return targeted;
  }
  if(Roots.active(s)&&s.pendingLoot)return null;
- const fateSource=fateBattleSource(e,f,rewardRun,dungeons),fateEvent=rewardRun?.id||e.id,fate=fateSource&&fateSelect(s,fateSource,e.lv,fateEvent,s.kills,heroLevel,luck);
- const source={...e,kind:fateSource|| (f.elite?'elite':rewardRun?'dungeon':'normal'),luck,relevant:heroLevel-e.lv<=14};let rewardGear=null;
- if(e.boss||rng()<.10){const list=Object.keys(gear).filter(k=>k!=='twig'&&!gearFor(k).fate&&gearFor(k).lv<=e.lv&&(e.lv<=15||gearFor(k).lv>=Math.max(10,e.lv-13))&&(!gearFor(k).dropOnly||e.id==='dragon'));const legacy=e.id==='eternalTrialBoss'&&rng()<.20?'eternal_relic':e.id==='dragon'&&!s.owned.includes('relic')?'relic':lootPoolPick(list,rng());const normalFate=!fateSource&&!f.tame&&!rewardRun&&!e.boss&&!e.dungeonOnly?fateSelect(s,'normal',e.lv,e.id,s.kills,heroLevel,luck):null;const selected=fate||normalFate,k=selected&&!gearFor(legacy)?.dropOnly?selected.id:legacy;if(k){const id=grantGear(s,k,rng,true,source);rewardGear={model:k,status:id?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};if(id){note(s,'Добыча: '+gearFor(k).name);if(filterDrop(s,id,e,f))rewardGear.status='sold';}}}if(fate&&!rewardGear){const k=fate.id,id=grantGear(s,k,()=>fateEntropy(s,fateSource,e.lv,fateEvent,s.kills,'affix'),true,source);rewardGear={model:k,status:id?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};if(id)note(s,'Добыча: '+gearFor(k).name);}
+ const fateSource=fateBattleSource(e,f,rewardRun,dungeons),fateEvent=rewardRun?.id||e.id;
+ const fate=fateSource&&select(s,fateSource,e.lv,fateEvent,s.kills,heroLevel,luck);
+ const source={...e,kind:fateSource||(f.elite?'elite':rewardRun?'dungeon':'normal'),luck,relevant:heroLevel-e.lv<=14};
+ let rewardGear=null;
+ if(e.boss||rng()<.10){
+  const list=Object.keys(gear).filter(k=>k!=='twig'&&!gearFor(k).fate&&gearFor(k).lv<=e.lv&&(e.lv<=15||gearFor(k).lv>=Math.max(10,e.lv-13))&&(!gearFor(k).dropOnly||e.id==='dragon'));
+  const legacy=e.id==='eternalTrialBoss'&&rng()<.20?'eternal_relic':e.id==='dragon'&&!s.owned.includes('relic')?'relic':lootPoolPick(list,rng());
+  const normalFate=!fateSource&&!f.tame&&!f.echoMeeting&&!rewardRun&&!e.boss&&!e.dungeonOnly?select(s,'normal',e.lv,e.id,s.kills,heroLevel,luck):null;
+  const selected=fate||normalFate,k=selected&&!gearFor(legacy)?.dropOnly?selected.id:legacy;
+  if(k){
+   const id=grantGear(s,k,rng,true,source);
+   rewardGear={model:k,status:id?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};
+   if(id){note(s,'Добыча: '+gearFor(k).name);if(filterDrop(s,id,e,f))rewardGear.status='sold';}
+  }
+ }
+ if(fate&&!rewardGear){
+  const k=fate.id,id=grantGear(s,k,()=>fateEntropy(s,fateSource,e.lv,fateEvent,s.kills,'affix'),true,source);
+  rewardGear={model:k,status:id?'kept':s.pendingLoot?'pending':'full',rarity:dropQuality.get(s)??0};
+  if(id)note(s,'Добыча: '+gearFor(k).name);
+ }
  return rewardGear;
 }
 // Only newly created player profiles opt in; normal drops and taming stay unchanged.
@@ -268,10 +286,11 @@ if(Rifts.active(s)){
  return;
 }
 const meeting=Echo.meetings[f.echoMeeting];
-if(meeting?.waves&&f.echoWave<meeting.waves){f.echoWave++;f.hp=f.maxHp;f.enemyNext=enemyRules[e.id][0];note(s,'Из разлома выходит второй противник');return;}
+if(meeting?.waves&&f.echoWave<meeting.waves){FateCombat.clearDots(f);f.echoWave++;f.hp=f.maxHp;f.enemyNext=enemyRules[e.id][0];note(s,'Из разлома выходит второй противник');return;}
 meterFinish(s,'Победа');const rewardBefore=rewardSnapshot(s),rewardRun=s.run?{...s.run}:null,rewardAuto=s.auto;let rewardGear=null,rewardRefund=false;s.fight=null;s.kills++;const rested=economyReward(s,e);const relevance=s.lv>15?Math.max(.05,1-Math.max(0,s.lv-e.lv-5)*.09):1;const xp=e.xp*(s.lv>=50?.82:1)*(s.boost>0?1.5:1)*rested*relevance*City.factor(s,'xp')*(s.cityStory.scroll>0?1.10:1)*Aura.factor(s.aura,'xp'),jp=Math.floor(e.jp*rested*relevance*City.factor(s,'jp')),gold=Math.floor(e.gold*City.factor(s,'gold')*Aura.factor(s.aura,'gold'));if(s.cityStory.scroll>0)s.cityStory.scroll--;const earnedXp=gain(s,Math.floor(xp),true);s.jp+=jp;s.gold+=gold;note(s,`Победа: +${earnedXp} EXP, +${jp} JP, +${gold} золота`);const potionRoll=rng();if(potionRoll<CITY_POTION_DROP){s.potions++;note(s,'Добыча: зелье')};if(rng()<.22||e.boss){s.cubes++;note(s,'Добыча: куб заточки')};// Mix the low bits of an existing uniform draw. No extra RNG step for old loot.
 if(e.pet&&(petMeta[e.pet].source?((Math.imul(Math.floor(potionRoll*4294967296),0x9e3779b1)>>>0)/4294967296):rng())<(pets[e.pet].drop??.22)){s.cards[e.pet]++;if(e.lv>=8&&Math.abs(s.lv-e.lv)<=14)Echo.cardDrop(s,e.pet);note(s,`Пустая карта: ${pets[e.pet].name}`)}if(e.boss){s.crystals+=s.bosses.includes(e.id)?(s.lv-e.lv<=15?2:0):15;if(!s.bosses.includes(e.id))s.bosses.push(e.id);note(s,'Получены кристаллы шопа')};if(s.kills%10===0&&s.lv-e.lv<=15)s.crystals+=3;if(f.tame){if(rng()<tamingChance(s,e.pet)){const id=grantPet(s,e.pet);if(id){if(f.echoTameRank)Echo.changeQuality(s,id,f.echoTameRank);else if(e.lv>=8&&Math.abs(s.lv-e.lv)<=14&&Echo.random(s)<.015)Echo.changeQuality(s,id,1);if(!s.activePet)assignPet(s,id,'active');City.event(s,'tame',e.zone);note(s,`Приручение успешно: ${pets[e.pet].name}!`);}}else{if(f.mirror){s.cards[e.pet]++;if(f.echoTameRank)s.echo.cards[e.pet][f.echoTameRank-1]++;rewardRefund=true;}note(s,f.mirror?'Приручение не удалось. Карта сохранена.':'Приручение не удалось. Карта израсходована.');}}petGain(s,s.activePet,e.xp);petGain(s,Echo.secondaryPet(s),e.xp);if(s.petFarm)petGain(s,s.petFarm,Math.floor(e.xp*.4));// Additional drops are granted after the legacy reward rolls.
-if(rng()<.24){s.armorCubes++;note(s,'Добыча: куб защиты');}if(rng()<.10){s.skillCubes++;note(s,'Добыча: куб навыков');}if(rng()<.12){const st=stoneDropPick(e.lv,rng());s[st]++;note(s,'Добыча: '+materials[st]);}if(rng()<.10){const keys=skillCardDropKeys(s,e.lv);const k=keys[Math.min(keys.length-1,Math.floor(rng()*keys.length))];giveSkillCard(s,k);note(s,'Карта навыка: '+racialSkill(s,k).name);}const lootLuck=Echo.lootBias(s,e,f),fateSource=fateBattleSource(e,f,rewardRun,dungeons),fateEvent=rewardRun?.id||e.id;const companionDrop=fateSource&&Companions.grant(s,fateSource,e.lv,fateEvent,s.kills,rewardBefore.lv,lootLuck);
+if(rng()<.24){s.armorCubes++;note(s,'Добыча: куб защиты');}if(rng()<.10){s.skillCubes++;note(s,'Добыча: куб навыков');}if(rng()<.12){const st=stoneDropPick(e.lv,rng());s[st]++;note(s,'Добыча: '+materials[st]);}if(rng()<.10){const keys=skillCardDropKeys(s,e.lv);const k=keys[Math.min(keys.length-1,Math.floor(rng()*keys.length))];giveSkillCard(s,k);note(s,'Карта навыка: '+racialSkill(s,k).name);}const lootLuck=Echo.lootBias(s,e,f),fateSource=fateBattleSource(e,f,rewardRun,dungeons),fateEvent=rewardRun?.id||e.id;const companionSource=fateSource||(!rewardRun&&!f.tame&&!f.echoMeeting&&!e.boss&&!e.dungeonOnly?'normal':null);
+const companionDrop=companionSource&&Companions.grant(s,companionSource,e.lv,fateEvent,s.kills,rewardBefore.lv,lootLuck,!rewardRun||rewardRun.fateLoot===1);
 if(companionDrop){f.companionDrop=companionDrop.id;note(s,'Спутники · '+companionDrop.name);}
 rewardGear=battleGearReward(s,e,f,rewardRun,rewardBefore.lv,rng,lootLuck);if(e.boss){s.powder++;if(e.lv>=10)s.ancient++;}if(s.lootBoost>0&&rng()<.35){s.cubes++;note(s,"Усилитель добычи: дополнительный куб атаки");}if(f.elite&&!f.echoMeeting){const extra=encounterQuote({kind:'elite',enemy:e.id});s.gold+=extra.gold;s.skillCubes+=extra.skillCubes;s.auto=false;note(s,'Редкая добыча: бонус золота и куб навыков');}const wasRun=!!s.run;
 if(!wasRun&&!e.boss&&!f.tame)City.event(s,f.elite||f.echoMeeting?'elite':'field',e.zone);
@@ -305,17 +324,17 @@ if(f.dom){
  if(f.dom.trait===3&&f.elapsed>=16&&f.elapsed%16<4)raw*=.3;
  if(f.dom.m==='lord')raw/=1.25+.12*(f.dom.t-1);
 }
-raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id,skillId||meterStart(s)?.context?.skillId);raw=FateCombat.raw(s,f,enemy,raw,own,id,skillId||meterStart(s)?.context?.skillId,ordinary);const {n:rolled,crit,armorLost}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const processed=Roots.directDamage(s,Rifts.legendDamage(s,rolled,own,ordinary,skillId||f.riftSkill)),before=f.hp;const n=evo&&evoMode==='cast'?PetEvolution.splitCast(s,evo,processed,crit,armorLost):processed;f.hp=Math.max(0,f.hp-n);if(own&&n>0&&!ordinary&&(skillId||meterStart(s)?.context?.skillId))Roots.recoveryInterrupt(s);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;const stagePet=PetEvolution.read(s);if(stagePet)PetEvolution.afterFoeChange(s,stagePet,before);return n+extra+signature;}
+raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id,skillId||meterStart(s)?.context?.skillId);const {n:rolled,crit,armorLost}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const processed=Roots.directDamage(s,Rifts.legendDamage(s,rolled,own,ordinary,skillId||f.riftSkill)),before=f.hp;const n=evo&&evoMode==='cast'?PetEvolution.splitCast(s,evo,processed,crit,armorLost):processed;f.hp=Math.max(0,f.hp-n);if(own&&n>0&&!ordinary&&(skillId||meterStart(s)?.context?.skillId))Roots.recoveryInterrupt(s);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;FateCombat.hit(s,f,enemy,{own,id,magic,ordinary,skill:!!(skillId||meterStart(s)?.context?.skillId),crit,dealt:Math.min(before,n),targetHp:before/(f.maxHp||enemy.hp)});const stagePet=PetEvolution.read(s);if(stagePet)PetEvolution.afterFoeChange(s,stagePet,before);return n+extra+signature;}
 function damageHero(s,raw,magic=false,ordinary=false,skillId=null,heavy=false,evoRng=Math.random){const f=s.fight;const enemy=enemies.find(e=>e.id===f.id);if(Roots.active(s))raw*=Roots.attackFactor(s,ordinary);if(!f.dom&&Rifts.active(s)){const q=Rifts.rules(s);if(q?.boss)raw*=1.15+.35*Math.min(1,q.lv/150);else if(q?.elite)raw*=1.2;}else if(!f.dom){if(enemy?.boss){const lv=enemy.lv;raw*=lv<=20?1.25:lv<=50?1.4:lv<=110?1.65:1+(.65+.35*Math.min(1,(lv-110)/40));}else if(f.elite)raw*=1.2;}if(f.dom){
  raw*=1.20+Math.min(.8,Math.max(0,f.elapsed-45)*.012);
  raw*=1-.03*Dominion.power(s,'guard')-.02*(s.activePet?Dominion.power(s,'guard',s.activePet):0);
  if(f.dom.trait===2)raw*=1+Math.min(.6,.1*Math.floor(f.elapsed/8));
 }
-const z=f.racial;let factor=f.effects.weak>0?1-(z?.weakPct||.28):1;if(ordinary&&z?.mark>0){factor*=1-z.markPct;z.mark=0;z.markPct=0;}if(s.race==='wild'&&z?.poison>0&&f.effects.weak<=0)factor*=0.72;const effective=raw*factor;const late=!!f.dom||(Rifts.rules(s)?.lv??enemies.find(e=>e.id===f.id).lv)>=16;let dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(effective)-(magic?magicResistance(s):def(s)));if(ordinary&&passiveEnabled()&&s.race==='dawn'&&s.hp/maxHp(s)<=.40&&raceState(f).passiveCd<=0){dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(dmg*(1-(RACE_CANDIDATE==='C'?.10:.08))));raceState(f).passiveCd=12;}if(ordinary)dmg=growthGuard(s,dmg,late?Math.ceil(effective*.12):1);dmg=FateCombat.guard(s,f,enemies.find(e=>e.id===f.id),dmg,magic,heavy);const report=meterSync(s).data;let blocked=0,sustainBlocked=0;if(ordinary&&f.huntWardLeft>0){const absorbed=Math.min(f.huntWard||0,Math.floor(dmg*.25));f.huntWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}if(ordinary&&f.packWardLeft>0){const absorbed=Math.min(f.packWard||0,Math.floor(dmg*.12));f.packWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}const beforeHp=s.hp,evo=ordinary||heavy?PetEvolution.ensure(s):null,w=evo&&PetEvolution.ward(s,evo);let evoAbsorbed=0;
+const z=f.racial;let factor=f.effects.weak>0?1-(z?.weakPct||.28):1;if(ordinary&&z?.mark>0){factor*=1-z.markPct;z.mark=0;z.markPct=0;}if(s.race==='wild'&&z?.poison>0&&f.effects.weak<=0)factor*=0.72;const effective=raw*factor;const late=!!f.dom||(Rifts.rules(s)?.lv??enemies.find(e=>e.id===f.id).lv)>=16;let dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(effective)-(magic?magicResistance(s):def(s)));if(ordinary&&passiveEnabled()&&s.race==='dawn'&&s.hp/maxHp(s)<=.40&&raceState(f).passiveCd<=0){dmg=Math.max(late?Math.ceil(effective*.12):1,Math.floor(dmg*(1-(RACE_CANDIDATE==='C'?.10:.08))));raceState(f).passiveCd=12;}if(ordinary)dmg=growthGuard(s,dmg,late?Math.ceil(effective*.12):1);const report=meterSync(s).data;let blocked=0,sustainBlocked=0;if(ordinary&&f.huntWardLeft>0){const absorbed=Math.min(f.huntWard||0,Math.floor(dmg*.25));f.huntWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}if(ordinary&&f.packWardLeft>0){const absorbed=Math.min(f.packWard||0,Math.floor(dmg*.12));f.packWard-=absorbed;dmg-=absorbed;blocked+=absorbed;}const beforeHp=s.hp,evo=ordinary||heavy?PetEvolution.ensure(s):null,w=evo&&PetEvolution.ward(s,evo);let evoAbsorbed=0;
 if(f.shield>0){const absorbed=Math.min(dmg,f.shield);f.shield-=absorbed;dmg-=absorbed;blocked+=absorbed;if(w){w.left=f.shield;evoAbsorbed=absorbed;}}
 const evoIncoming={ordinary,heavy,boss:!!(enemy.boss||f.dom||Rifts.rules(s)?.boss),absorbed:evoAbsorbed,w};
 if(evo){const n=PetEvolution.extraGuard(s,evo,dmg,evoIncoming,w);dmg-=n;blocked+=n;}
-sustainBlocked=blocked;const classBlocked=Legend.deflect(s,dmg,heavy,ordinary);dmg-=classBlocked;blocked+=classBlocked;if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);const fateWard=FateCombat.ward(s,f,beforeHp);if(fateWard)vfxEvent(s,f,'shield',{source:'hero',target:'hero',amount:fateWard});const hitTaken=beforeHp-s.hp;report.received+=hitTaken;report.absorbed+=blocked;if(blocked)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:blocked});if(hitTaken>0)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:hitTaken,skillId,magic,crit:false});Legend.guard(s,dmg,ordinary,sustainBlocked);if(evo)PetEvolution.afterHurt(s,evo,{...evoIncoming,lost:hitTaken},evoRng);return dmg;}
+sustainBlocked=blocked;const classBlocked=Legend.deflect(s,dmg,heavy,ordinary);dmg-=classBlocked;blocked+=classBlocked;if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);const hitTaken=beforeHp-s.hp;FateCombat.hurt(s,f,enemy,beforeHp,magic,heavy);report.received+=hitTaken;report.absorbed+=blocked;if(blocked)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:blocked});if(hitTaken>0)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:hitTaken,skillId,magic,crit:false});Legend.guard(s,dmg,ordinary,sustainBlocked);if(evo)PetEvolution.afterHurt(s,evo,{...evoIncoming,lost:hitTaken},evoRng);return dmg;}
 function defeat(s,hit){meterFinish(s,'Поражение');vfxEvent(s,s.fight,'result',{clip:'loss'});if(Rifts.active(s)){Rifts.lose(s,'Поражение');return;}const f=s.fight,opponent=enemies.find(e=>e.id===f?.id);
 DungeonRetry.onDefeat(s,hit);
 if(opponent?.id==='guard'&&!s.run&&!f.dom&&!f.elite&&!f.echoMeeting&&!f.tame&&!offlineRewardStates.has(s)&&!s.bosses.includes('guard')&&!s.guardRetryAdvice)s.guardRetryAdvice='visible';
@@ -430,7 +449,7 @@ if(species==='titan'){const budget=Math.ceil(maxHp(s)*.18*petSkillPower(p)+3*(p.
 if(species==='seraph'&&evo){const budget=maxHp(s)*(.18+(s.spec==='spirit'?.08:0))*petSkillPower(p)+p.lv,room=maxHp(s)-s.hp;const base=Math.ceil(budget);evo.seraphExcess=Math.max(0,base-room);castHeal(Math.ceil(Rifts.heal(s,Math.min(base,room))));evo.excessHP=0;return done('Благословение');}
 if(species==='seraph'&&s.petMode!=='auto'&&f.telegraph>0){const budget=Math.ceil(maxHp(s)*(.18+(s.spec==='spirit'?.08:0))*petSkillPower(p)+p.lv),heal=Math.min(budget,maxHp(s)-s.hp);s.hp+=Rifts.heal(s,heal);f.r13BlessBudget=budget-heal;f.r13BlessNext=1;f.effects.r13Bless=3.25;return done('Благословение');}
 if(species==='cerberus'&&s.petMode!=='auto'){const z=criticalStats(s),comp=2*Math.max(2,Math.floor(p.lv*1.5))/(1+z.crit*(z.critMult-1)),base=petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p)+comp;if(evo){castHit(base);castBleed(2,true);return done('Тройной укус');}
- const {n,crit}=rollEnemyDamage(s,FateCombat.raw(s,f,foe,base,false,s.activePet,'petcast',false),false,rng);const first=Math.floor(n*.5),second=Math.floor(n*.3);const before=f.hp;f.hp=Math.max(0,f.hp-first);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);meterStart(s).biteCrit=crit;vfxEvent(s,f,'hit',{source:'pet',target:'enemy',amount:before-f.hp,crit,hitIndex:1});f.r13Bite=[second,n-first-second];f.r13BiteNext=.25;if(!f.effects.bleed)f.bleedNext=1;meterStart(s).bleed=meterStart(s).context;f.effects.bleed=Math.max(f.effects.bleed,2);return done('Тройной укус 1/3: '+first+(crit?' (критическая серия)':''));}
+ const {n,crit}=rollEnemyDamage(s,base,false,rng);const first=Math.floor(n*.5),second=Math.floor(n*.3);const before=f.hp;f.hp=Math.max(0,f.hp-first);(f.echoDamage??={})[s.activePet]=(f.echoDamage[s.activePet]||0)+(before-f.hp);meterStart(s).biteCrit=crit;vfxEvent(s,f,'hit',{source:'pet',target:'enemy',amount:before-f.hp,crit,hitIndex:1});FateCombat.hit(s,f,foe,{own:false,id:s.activePet,magic:false,ordinary:false,skill:true,crit,dealt:Math.min(before,first),targetHp:before/(f.maxHp||foe.hp)});f.r13Bite=[second,n-first-second];f.r13BiteNext=.25;if(!f.effects.bleed)f.bleedNext=1;meterStart(s).bleed=meterStart(s).context;f.effects.bleed=Math.max(f.effects.bleed,2);return done('Тройной укус 1/3: '+first+(crit?' (критическая серия)':''));}
 if(species==='wyrm'&&s.petMode!=='auto'){const z=criticalStats(s),raw=petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p),armor=enemyRules[f.id][1],comp=6*Math.max(2,Math.floor(p.lv*1.5))/(1+z.crit*(z.critMult-1));f.petCd=9;castHit(armor+1.5*Math.max(1,raw-armor)+comp);return done('Дыхание древних');}
 switch(petMeta[species]?.style||species){
  case 'wolf':castHit(petAttack(s,s.activePet,3)*petPower(s)*petSkillPower(p));castBleed(4,false);break;
@@ -446,8 +465,8 @@ if(f.dom){
  const pulse=n=>Math.floor(f.elapsed/n)>Math.floor((f.elapsed-dt)/n);
  if(f.dom.trait===4&&pulse(12))for(const k of Object.keys(f.cd))if(f.cd[k]>0)f.cd[k]+=2;
  if(f.dom.trait===5&&pulse(6)){damageHero(s,e.atk*.85);if(s.hp<=0){defeat(s);return;}}
-}s.echo.time+=dt;const rift=Rifts.rules(s);if(rift&&Rifts.pressure(s,dt,rng))return;const manaFactor=1-(rift?.aff.mana||0)/100;const meeting=Echo.meetings[f.echoMeeting];if(meeting?.escape&&f.elapsed>=meeting.escape){meterFinish(s,'Противник скрылся');s.fight=null;note(s,meeting.name+' скрылся');return;}for(const k of Object.keys(f.cd))f.cd[k]=Math.max(0,f.cd[k]-dt);f.petCd=Math.max(0,f.petCd-dt);f.potionCd=Math.max(0,f.potionCd-dt);for(const k of Object.keys(f.effects))f.effects[k]=Math.max(0,f.effects[k]-dt);const stagePet=PetEvolution.read(s);if(stagePet){PetEvolution.step(s,stagePet,rng);if(s.fight!==f)return;}if(!f.effects.ward)f.shield=0;const fateManaBefore=s.mp;if(growthRegen()){const rates=growthRegenRates(s);if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,rates.hp*dt));s.mp=Math.min(maxMp(s),s.mp+rates.mp*dt*manaFactor);}else s.mp=Math.min(maxMp(s),s.mp+dt*(1+stoneBonus(s,'regen')/100)*manaFactor);
-FateCombat.mana(s,fateManaBefore);
+}s.echo.time+=dt;const rift=Rifts.rules(s);if(rift&&Rifts.pressure(s,dt,rng))return;const manaFactor=1-(rift?.aff.mana||0)/100;const meeting=Echo.meetings[f.echoMeeting];if(meeting?.escape&&f.elapsed>=meeting.escape){meterFinish(s,'Противник скрылся');s.fight=null;note(s,meeting.name+' скрылся');return;}for(const k of Object.keys(f.cd))f.cd[k]=Math.max(0,f.cd[k]-dt);f.petCd=Math.max(0,f.petCd-dt);f.potionCd=Math.max(0,f.potionCd-dt);for(const k of Object.keys(f.effects))f.effects[k]=Math.max(0,f.effects[k]-dt);const stagePet=PetEvolution.read(s);if(stagePet){PetEvolution.step(s,stagePet,rng);if(s.fight!==f)return;}if(!f.effects.ward)f.shield=0;if(growthRegen()){const rates=growthRegenRates(s);if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,rates.hp*dt));s.mp=Math.min(maxMp(s),s.mp+rates.mp*dt*manaFactor);}else s.mp=Math.min(maxMp(s),s.mp+dt*(1+stoneBonus(s,'regen')/100)*manaFactor);
+if(FateCombat.advance(s,f)){win(s,rng);return;}
 BossSignature.tick(s,e);
 if(f.casting){f.casting.left-=dt;if(f.casting.left<=0){const {key:k,preMana}=f.casting;f.casting=null;resolve(s,k,rng,preMana);if(s.fight!==f)return;}}
 f.heroNext-=dt;if(growthSpeed()&&f.casting)f.heroNext=Math.max(0,f.heroNext);if(f.heroNext<=0&&!f.casting){if(growthSpeed()){f.heroNext=Math.max(0,f.heroNext+growthInterval(s));}else{const plan=speedPlan(normalInterval(s),combatTraits(s).attackSpeed,f.attackCredit||0);f.heroNext=plan.time;f.attackCredit=plan.credit;}const q=PetEvolution.read(s),before=f.hp;const got=PetEvolution.tail(s,q,'ordinary',()=>autoHit(s,e,rng));if(q)PetEvolution.onHeroAction(s,q,{ordinary:true,hit:got>0,damage:before-f.hp},rng);if(s.fight!==f)return;if(f.hp<=0){win(s,rng);return;}}

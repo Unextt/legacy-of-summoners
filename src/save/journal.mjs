@@ -29,7 +29,7 @@ export function createJournal(game,key,storage){
           game.openZone(state,state.zone)&&game.openZone({...state,lv:Math.max(state.lv,d.lv)},d.zone)&&
           (!d.requires||!!state.clears[d.requires]);
         if(!d||!Number.isInteger(run.room)||!d.rooms[run.room]||(d.zone!==state.zone&&!early)||
-           (run.entryLevel!==undefined&&!early)||(f&&f.id!==d.rooms[run.room]))return null;
+           (run.entryLevel!==undefined&&!early)||(run.fateLoot!==undefined&&run.fateLoot!==1)||(f&&f.id!==d.rooms[run.room]))return null;
         state.run=run;
       }
       if(f){

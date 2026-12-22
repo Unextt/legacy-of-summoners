@@ -17,8 +17,8 @@ for(const x of G.FateCatalog){
 }
 assert.equal(seen.size,108);assert.equal(rows.length,72);
 assert.equal(G.gear.fate_hero_ring_08.fate.pct,12);
-const f=G.FateCombat.blank(), b={seriesEcho:12},c={own:true,ordinary:true,hp:.5,mp:.5,targetHp:.5,elapsed:0};
-for(let i=1;i<=30;i++)assert.equal(G.FateCombat.damagePct(b,c,f),i%3===0?12:0);
-const old={...G.FateCombat.blank(),ordinary:4};assert(G.FateCombat.valid({fate:old}));G.FateCombat.damagePct(b,c,old);assert(old.ordinary<=2);
-fs.writeFileSync('qa/fate-art-evidence.json',JSON.stringify({art:108,hero:72,petActive:36,ringOrdinaryRawAveragePct:4,scope:'static comparison of base stats, not total DPS or boss balance',rows},null,2)+'\n');
-console.log('FATE.3 art/cache/instance resolver/ring/static usefulness audit PASS');
+const ring=G.FateCombat.describe(G.gear.fate_hero_ring_08.fate);
+assert.equal(ring.condition,'thirdBasic');assert.equal(ring.kind,'spark');assert.equal(ring.cooldown,3);
+assert(G.FateCombat.valid({fate:{ordinary:4,evade:false,interrupt:false,ward:false}}),'legacy counter remains loadable');
+fs.writeFileSync('qa/fate-art-evidence.json',JSON.stringify({art:108,hero:72,petActive:36,ringEffect:ring,scope:'static comparison of base stats, not total DPS or boss balance',rows},null,2)+'\n');
+console.log('FATE art/cache/instance resolver/ring rule/static identity audit PASS');
