@@ -1270,10 +1270,32 @@ function fateSelect(s,source,level,event,sequence,heroLevel=s.lv,luck=1){
  if(fateEntropy(s,source,level,event,sequence,'chance')>=chance*Math.max(1,Math.min(1.12,luck)))return null;
  return fatePick(FateCatalog,source==='normal'?'elite':source,level,'hero',fateEntropy(s,source,level,event,sequence,'choice'));
 }
+// New drops use the same level band for either owner, regardless of the model's
+// original source. Leave the old selector available to expeditions in progress.
+const FateDropChances=Object.freeze({
+ normal:.005,elite:.01,boss:.02,dungeon:.045,rift:.04,namedRift:.08,lateNamedRift:.09,apexNamedRift:.10
+});
+const fateDropCatalog=Object.freeze({
+ hero:Array.from({length:151},(_,lv)=>FateCatalog.filter(x=>x.owner==='hero'&&x.level<=lv&&lv-x.level<=24)),
+ pet:Array.from({length:151},(_,lv)=>FateCatalog.filter(x=>x.owner==='pet'&&x.level<=lv&&lv-x.level<=24))
+});
+function fateSelectUniversal(s,source,level,event,sequence,heroLevel=s.lv,luck=1,owner='hero'){
+ if(!Object.hasOwn(FateDropChances,source)||!Object.hasOwn(fateDropCatalog,owner)||
+  !Number.isInteger(level)||level<1||level>150||!Number.isInteger(heroLevel)||heroLevel<1||heroLevel>150||
+  !Number.isSafeInteger(sequence)||sequence<1||owner==='hero'&&s.pendingLoot)return null;
+ // Preserve level relevance and the existing capped-hero VII named reward exception.
+ if(heroLevel-level>14&&!(source==='lateNamedRift'&&level===135&&heroLevel===150))return null;
+ const pool=fateDropCatalog[owner][level];
+ if(!pool.length)return null;
+ const chance=source==='normal'&&owner==='pet'?.0005:FateDropChances[source];
+ const roll=salt=>fateEntropy(s,source,level,event,sequence,owner==='pet'?'comp-'+salt:salt);
+ if(roll('chance')>=chance*(Number.isFinite(luck)?Math.max(1,Math.min(1.12,luck)):1))return null;
+ return pool[Math.floor(roll(owner==='hero'?'choice':'item')*pool.length)];
+}
 function fateBattleSource(e,f,run,dungeons){
  if(!e||!f||f.tame||f.echoMeeting)return null;
  if(run){const d=dungeons[run.id];return d&&run.room===d.rooms.length-1&&d.rooms[run.room]===e.id?'dungeon':null;}
  if(e.dungeonOnly)return null;
  return e.boss?'boss':f.elite?'elite':null;
 }
-export {FateEffects,FateCatalog,FateChances,fateCandidates,fatePick,fateEntropy,fateSelect,fateBattleSource};
+export {FateEffects,FateCatalog,FateChances,fateCandidates,fatePick,fateEntropy,fateSelect,FateDropChances,fateSelectUniversal,fateBattleSource};

@@ -136,17 +136,27 @@ function awAction(k,rest){if(!s)return;const id=invSelected;
  if(k==='awDecide'&&['yes','no'].includes(rest[0])){if(awCommit(()=>G.awDecide(s,id,rest[0]==='yes'))){awLocks.clear();awPickIndex=-1;}}
  render();}
 const growthLabels={"attackSpeed":"Скорость атаки","castSpeed":"Скорость колдовства","hpRegen":"HP от максимума в секунду","mpRegen":"MP от максимума в секунду","linkedRegen":"HP от максимума в секунду с питомцем","lifesteal":"Возврат здоровья за прямые попадания героя","ordinaryGuard":"Защита от обычных ударов","healPower":"Сила собственного лечения","petPower":"Сила питомца","magicPen":"Игнорирование сопротивления","directPower":"Сила прямых атак героя"};
-function fateEffectLabel(g){if(g.fate.effect==='shieldReceived')return LosI18n.t('fate.ui.shield',{pct:g.fate.pct});return g.fate.effect==='seriesEcho'?LosI18n.t('fate.ui.echo',{pct:g.fate.pct}):displayName('fateEffect',g.fate.effect)+' · '+(g.fate.effect.endsWith('Guard')?'':' +')+g.fate.pct+'%';}
+function fateEffectName(key){return LosI18n.t('fate.procName.'+key);}
+function fateEffectDescription(a,secondary=false){
+ const rule=G.FateCombat.describe(a,secondary);
+ const values=Object.fromEntries(Object.entries(rule).map(([k,v])=>[k,typeof v==='number'?infoNum(v):v]));
+ const trigger=LosI18n.t('fate.trigger.'+rule.event+'.'+rule.condition);
+ const key=rule.kind==='spark'&&rule.chancePct<100?'sparkChance':rule.kind;
+ const result=LosI18n.t('fate.result.'+key,values);
+ const pace=rule.cooldown?LosI18n.t('fate.ui.cooldown',values):LosI18n.t('fate.ui.onceFight');
+ return trigger+' '+result+' '+pace;
+}
+function fateEffectLabel(g){return fateEffectName(g.fate.effect)+': '+fateEffectDescription(g.fate);}
 function fateItemPanel(k){
  const g=G.gearFor(k),a=s.items[k];if(!g?.fate||!a)return '';
- const f=g.fate,source={elite:LosI18n.t('inventory.ui.eliteSource'),boss:LosI18n.t('battle.ui.profile.boss'),dungeon:'Подземелья',rift:'Разломы'}[f.source];
- return '<section class="item-stat-section fate-item-panel"><h3>'+art('star','#e5c486')+' '+esc(LosI18n.t('ui.label.380'))+'</h3><b>'+esc(fateEffectLabel(g))+'</b><small>'+esc(LosI18n.language==='en'?'The unique effect uses part of this item’s power. A random property has half the value of the same roll on a standard item.':'Часть силы вложена в уникальный эффект. Случайное свойство даёт половину значения такого же броска у обычного предмета.')+'</small><small>'+esc(uiLabel(source))+' · '+petLevelText(g.lv)+''+LosI18n.t('ui.fragment.77')+'</small><small>'+ (a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('inventory.ui.effectWorn'))+'</small></section>';
+ const f=g.fate;
+ return '<section class="item-stat-section fate-item-panel"><h3>'+art('star','#e5c486')+' '+esc(LosI18n.t('ui.label.380')+' · '+fateEffectName(f.effect))+'</h3><b class="fate-effect-desc">'+esc(fateEffectDescription(f))+'</b><small>'+esc(LosI18n.t('fate.ui.itemBudget'))+'</small><small>'+esc(petLevelText(g.lv)+'. '+LosI18n.t('fate.ui.drop'))+'</small><small>'+esc(a.broken?LosI18n.t('inventory.ui.effectBroken'):s.lv<g.lv?LosI18n.t('inventory.ui.effectLevel'):LosI18n.t('fate.ui.equippedPve'))+'</small></section>';
 }
 function fateCompare(k){
  const g=G.gearFor(k);if(!g||G.equipped(s).includes(k))return '';
  const current=G.gearFor(invEquipped(g.slot));if(!g.fate&&!current?.fate)return '';
  const label=x=>x?.fate?esc(fateEffectLabel(x)):LosI18n.t('inventory.ui.noUniqueEffect');
- return '<section class="item-stat-section fate-item-panel"><h3>'+uiLabel("Сравнение условных эффектов")+'</h3><small>'+LosI18n.t('ui.fragment.78')+''+label(current)+'</small><small>'+LosI18n.t('ui.fragment.79')+''+label(g)+'</small><small>'+uiLabel("Эти эффекты зависят от боя и не входят в постоянные характеристики.")+'</small></section>';
+ return '<section class="item-stat-section fate-item-panel"><h3>'+esc(LosI18n.t('fate.ui.compare'))+'</h3><small>'+LosI18n.t('ui.fragment.78')+''+label(current)+'</small><small>'+LosI18n.t('ui.fragment.79')+''+label(g)+'</small><small>'+esc(LosI18n.t('fate.ui.pveOnly'))+'</small></section>';
 }
 
 let lootForgeState=null;

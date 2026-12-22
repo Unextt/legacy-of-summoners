@@ -1,4 +1,4 @@
-import { FateCatalog, fateEntropy, fatePick, FateChances } from '../data/fate-candidate.mjs';
+import { FateCatalog, fateEntropy, fatePick, FateChances, fateSelectUniversal } from '../data/fate-candidate.mjs';
 // rules
 const Companions=(()=>{
  const slots={weapon:'Оружие',armor:'Броня',amulet:'Амулет'};
@@ -30,11 +30,14 @@ const Companions=(()=>{
   }
   return true;
  }
- function grant(s,source,lv,event,seq,level=s.lv,luck=1){
+ function legacyDrop(s,source,lv,event,seq,level,luck){
   if(!Object.hasOwn(FateChances,source)||level>lv+14||!Number.isSafeInteger(seq)||seq<1)return null;
   const roll=salt=>fateEntropy(s,source,lv,event,seq,'comp-'+salt);
   if(roll('chance')>=FateChances[source]*Math.max(1,Math.min(1.12,luck)))return null;
-  const item=fatePick(FateCatalog,source,lv,'pet',roll('item'));
+  return fatePick(FateCatalog,source,lv,'pet',roll('item'));
+ }
+ function grant(s,source,lv,event,seq,level=s.lv,luck=1,universal=false){
+  const item=universal?fateSelectUniversal(s,source,lv,event,seq,level,luck,'pet'):legacyDrop(s,source,lv,event,seq,level,luck);
   if(!item)return null;
   const c=s.companions??=blank();
   c.bag[item.id]=Math.min(Number.MAX_SAFE_INTEGER,(c.bag[item.id]||0)+1);

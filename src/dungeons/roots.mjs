@@ -201,12 +201,12 @@ const Roots=(()=>{
   const run=x.run;
   if(!hasContract(run))return true; // legacy dungeon saves retain their old load behavior
   const p=contract(run),id=run.id;
-  if(!p||run.kind!==undefined||legacy(id)&&run.dungeonPlan!==undefined||pilotIds.some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
+  if(!p||run.kind!==undefined||run.fateLoot!==undefined&&run.fateLoot!==1||legacy(id)&&run.dungeonPlan!==undefined||pilotIds.some(other=>other!==id&&run[other]!==undefined)||!allowed(s,p.tier,id)||s.rootsPrize||s.offlineTarget||
      !Number.isInteger(run.room)||run.room<0||run.room>=policies[id].rooms.length)return false;
   const d=dungeons[id],level=run.entryLevel;
   const early=Number.isInteger(level)&&level>=d.entryLv&&level<zones[d.zone].lv&&level<=s.lv;
   if(!openZone({...s,lv:Math.max(s.lv,d.lv)},d.zone)||level!==undefined&&!early||s.zone!==d.zone&&!early)return false;
-  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),...contractFields(id,p)};
+  s.run={id,room:run.room,...(early?{entryLevel:level}:{}),...(run.fateLoot===1?{fateLoot:1}:{}),...contractFields(id,p)};
   const f=x.fight;
   if(f===null)return true;
   const e=enemies.find(x=>x.id===dungeons[id].rooms[run.room]),hp=roomStats(s,e).hp,mod=modifier(s),q=f?.dungeonRecovery,heavy=f?.dungeonHeavy;

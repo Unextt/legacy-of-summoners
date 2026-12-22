@@ -1,7 +1,7 @@
 import { Aura } from '../items/aura.mjs';
 import { Companions } from '../pets/equipment.mjs';
 import { FateCombat } from '../combat/fate.mjs';
-import { fateSelect, fateEntropy, FateCatalog, fatePick } from '../data/fate-candidate.mjs';
+import { fateSelect, fateSelectUniversal, fateEntropy, FateCatalog, fatePick } from '../data/fate-candidate.mjs';
 import { enemies, stoneId, gear, gearFor } from '../data/catalog.mjs';
 import { grantGear, dropQuality, lootPoolPick } from '../items/gear.mjs';
 import { skills } from '../data/skills.mjs';
@@ -316,7 +316,7 @@ const Rifts = (() => {
     s.rifts.stones=s.rifts.stones.filter(y=>y!==x);
     dequeue(s,id);
     s.rifts.last=null;s.auto=false;
-    s.run={kind:'rift',ruleset:version,returnVersion:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto,namedRewards:namedRewardsVersion}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
+    s.run={kind:'rift',ruleset:version,returnVersion:1,fateLoot:1,...(x.legend?{scenario:scenarioVersion,scenarioManual:!s.rifts.auto,namedRewards:namedRewardsVersion}:{guardianBalance:guardianBalanceVersion}),levelAtEntry:s.lv,stone:forTier(x,tier),room:0,rng:mix(x.seed^0xf170),boon:0,risk:0,elapsed:0,kills:0};
     note(s,'Открыт разлом «'+themes[x.theme].name+'»');
     return true;
   }
@@ -664,12 +664,12 @@ const Rifts = (() => {
       if(fate&&!loot.gear){const model=fate.id,before=s.gold,id=grantGear(s,model,()=>fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,sequence,'affix'),true,{...e,lv,boss:false,kind:'rift',luck});loot.gear=model;loot.gearStatus=id?'kept':s.pendingLoot?'pending':s.gold>before?'sold':'full';loot.gearRarity=dropQuality.get(s)??0;if(id)note(s,'Добыча: '+gearFor(model).name);}
     return loot;
   }
-  function namedGearReward(s,e,x,plan,event,sequence,luck,rolledFate){
+  function namedGearReward(s,e,x,plan,event,sequence,luck,rolledFate,universal){
     const roll=salt=>fateEntropy(s,'rift',plan.level,event,sequence,salt);
     let fate=rolledFate?.level<=plan.level?rolledFate:null;
     // Keep normal FATE drops intact. At the cap, add a separate 5% chance
     // for an eligible uncraftable base instead of increasing all drop tables.
-    if(!fate&&plan.late&&roll('named-fate-chance')<.05)
+    if(!universal&&!fate&&plan.late&&roll('named-fate-chance')<.05)
       fate=fatePick(FateCatalog,'rift',plan.level,'hero',roll('named-fate-model'));
     const candidates=Object.keys(gear).filter(k=>k!=='twig'&&!gear[k].dropOnly&&!gear[k].fate&&gear[k].lv<=plan.level);
     const top=Math.max(...candidates.map(k=>gear[k].lv));
@@ -690,7 +690,13 @@ const Rifts = (() => {
       jp=Math.floor(base('jp')*1.75*factor*relevance);
     const loot={gold,xp:0,jp,
       cubes:modern?0:1+Math.floor(x.rarity/2),armorCubes:practice?0:1+Math.floor(run.boon/2)};
-    const lootLuck=Echo.lootBias(s,{...e,lv,boss:true}),fate=fateSelect(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,s.lv,lootLuck),before=xpTotal(s),goldBefore=s.gold,auraHeroLv=s.lv;
+    const lootLuck=Echo.lootBias(s,{...e,lv,boss:true}),event=x.theme+':'+x.id+':'+x.seed,sequence=state.wins+1;
+    const named=run.namedRewards===namedRewardsVersion?namedRewardPlan(s,x,x.tier,run.levelAtEntry):null;
+    const universal=run.fateLoot===1,lootLevel=universal&&named?named.level:lv;
+    const fateSource=universal&&named?(x.tier===7?'apexNamedRift':x.tier===6?'lateNamedRift':'namedRift'):'rift';
+    const fate=universal?(named||relevance>.5)&&!practice&&fateSelectUniversal(s,fateSource,lootLevel,event,sequence,run.levelAtEntry,lootLuck):
+      fateSelect(s,'rift',lv,event,sequence,s.lv,lootLuck);
+    const before=xpTotal(s),goldBefore=s.gold,auraHeroLv=s.lv;
     s.gold+=gold;s.jp+=jp;gain(s,xp);
     loot.xp=xpTotal(s)-before;
     s.cubes+=loot.cubes;s.armorCubes+=loot.armorCubes;
@@ -711,8 +717,7 @@ const Rifts = (() => {
     }
     const species=[...new Set(themes[x.theme].mobs.map(id=>enemies.find(a=>a.id===id)).filter(a=>!modern||a.lv<=lv+4).map(a=>a.pet).filter(Boolean))];
     if(species.length&&rng()<.16*factor&&!practice){loot.pet=pick(species,rng);s.cards[loot.pet]++;}
-    const named=run.namedRewards===namedRewardsVersion?namedRewardPlan(s,x,x.tier,run.levelAtEntry):null;
-    if(named)Object.assign(loot,namedGearReward(s,e,x,named,x.theme+':'+x.id+':'+x.seed,state.wins+1,lootLuck,fate));
+    if(named)Object.assign(loot,namedGearReward(s,e,x,named,event,sequence,lootLuck,fate,universal));
     if(relevance>.5&&!practice){
       if(!named)Object.assign(loot,gearReward(s,e,x,lv,lootFactor,rng,fate,state.wins+1,lootLuck));
       const beforeConversion=Echo.lastConverted(s);
@@ -739,7 +744,7 @@ const Rifts = (() => {
     if(next)loot.stone=next.id;
     const first=(state.completed&(1<<x.tier))===0;
     if(!practice&&Aura.drop(s.aura,'rift',auraHeroLv,lv,false,fateEntropy(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,'aura-chest'))){loot.auraChest=1;note(s,'Добыча: '+Aura.chest.name);}
-    const companion=!practice&&Companions.grant(s,'rift',lv,x.theme+':'+x.id+':'+x.seed,state.wins+1,auraHeroLv,lootLuck);
+    const companion=!practice&&Companions.grant(s,fateSource,lootLevel,event,sequence,universal?run.levelAtEntry:auraHeroLv,lootLuck,universal);
     if(companion){loot.companion=companion.id;note(s,'Спутники · '+companion.name);}
     state.wins=Math.min(Number.MAX_SAFE_INTEGER,state.wins+1);
     state.highest=Math.max(state.highest,x.tier);
@@ -885,6 +890,7 @@ const Rifts = (() => {
     const row=current(s);
     if(run.namedRewards!==undefined&&(run.namedRewards!==namedRewardsVersion||run.ruleset!==version||run.scenario!==scenarioVersion||!run.stone.legend))return false;
     if(run.guardianBalance!==undefined&&(run.guardianBalance!==guardianBalanceVersion||run.ruleset!==version||run.stone.legend))return false;
+    if(run.fateLoot!==undefined&&(run.fateLoot!==1||run.ruleset!==version))return false;
     if(run.returnVersion!==undefined&&(run.returnVersion!==1||run.ruleset!==version))return false;
     if(run.scenario!==undefined){
       if(run.scenario!==scenarioVersion||!run.stone.legend||typeof run.scenarioManual!=='boolean'||run.legendState!==undefined||

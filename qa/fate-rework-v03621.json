@@ -1,0 +1,26 @@
+{
+  "version": "V0.36.21",
+  "base": "62d02df015bf50cba630d001ff91b0fad452e9ab",
+  "candidateArchive": "summoners-fate-v03620-candidate.zip",
+  "htmlSha256": "280b8aef7a54986ed0257962b567074a6c0d391ee3a118be013ef3749f9a5e21",
+  "serviceWorkerSha256": "8800b93ad1469dba7a7e5f74008933a92d37134617c6b9d4f39534a701ca7ed6",
+  "cache": "V0.36.21-955fdeb0b046158f",
+  "checks": [
+    "Verified all fetched source blob SHA1s",
+    "Regenerated HTML from complete verified source; exact byte match",
+    "All generated JS compiled via Node vm.Script; source game imported",
+    "1339-entry cache manifest preserved, changed entries recomputed"
+  ],
+  "passed": [
+    "qa/fate-candidate.mjs",
+    "qa/fate-integration.mjs",
+    "qa/fate-combat.mjs",
+    "qa/fate-reactions.mjs",
+    "qa/fate-rework.cjs",
+    "qa/fate-universal-drops.mjs",
+    "qa/skill-card-exchange.cjs",
+    "qa/r14-fate-sidegrade.cjs",
+    "qa/fate-rework-challenge.cjs"
+  ],
+  "scope": "Reconstructed local checkout from exact GitHub blobs; historical baselines resolved to byte-identical local refs for tests. Synthetic saves, no player save touched. Full artifact/cache verification and browser CI remain pending; not physical iPhone acceptance."
+}

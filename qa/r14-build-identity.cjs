@@ -69,13 +69,21 @@ function wing(g,s,slot){
 {
  const a=setup(old,130),b=setup(game,130),c=setup(game,130);
  const wa=weapon(old,a),wb=weapon(game,b);assert.equal(wa,wb);
- const run=(g,s,burning)=>{
+ const run=(g,s,burning,critical=false)=>{
   s.fight=null;boss(g,s);if(burning){s.fight.identityBurn=4;s.fight.identityBurnDmg=100;}
-  const e=g.enemies.find(e=>e.id===s.fight.id);
-  return g.FateCombat.raw(s,s.fight,e,100,true,null,'sig_pyro',false);
+  const roll=()=>critical?0:.5;
+  g.vfxObserve(s);s.skill.bolt=1;assert(g.cast(s,'bolt',roll));
+  while(s.fight?.casting)g.tick(s,roll,.25);
+  const hits=g.vfxDrain(s).filter(e=>e.type==='hit'&&e.target==='enemy'&&e.skillId==='bolt');
+  assert.equal(hits.length,1);assert.equal(hits[0].crit,critical);
+  return [hits[0].rolled,!!s.fight.fateProc?.dots.fire];
  };
- assert.equal(run(old,a,false),100);assert.equal(run(game,b,false),100);
- assert.equal(run(old,a,true),108);assert(Math.abs(run(game,b,true)-112)<1e-8);
+ const [oldCold]=run(old,a,false),[oldFire]=run(old,a,true);
+ const [newCold,coldProc]=run(game,b,false),[newFire,fireProc]=run(game,b,true);
+ assert(oldFire>oldCold,'historical fixture retains old FATE bonus');
+ assert.equal(newCold,newFire,'new item does not passively multiply damage against a burning target');
+ assert(!coldProc&&!fireProc,'noncritical projectile cannot ignite from the staff');
+ assert(run(game,b,false,true)[1],'actual critical projectile ignites a previously cold target');
  a.fight=b.fight=null;
  wing(old,a,0);wing(game,b,0);wing(game,c,2);
  assert(game.maxHp(b)>old.maxHp(a));
