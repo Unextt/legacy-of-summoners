@@ -738,8 +738,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.24 · Навыки и аукцион",
-    "V0.36.24 · Skills and auction"
+    "V0.36.25 · Исправление сундуков",
+    "V0.36.25 · Chest hotfix"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
@@ -23408,6 +23408,10 @@
   "echo.ui.history.meeting": [
     "встреча",
     "encounter"
+  ],
+  "echo.ui.history.riftRun": [
+    "разлом",
+    "rift"
   ],
   "echo.ui.discovered": [
     "Найдено",
