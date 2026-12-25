@@ -756,8 +756,8 @@
     "V0.37 · Awakening of Power"
   ],
   "app.candidate": [
-    "Тестовая сборка",
-    "Test build"
+    "Одиночная игра · Офлайн",
+    "Single player · Offline"
   ],
   "app.era": [
     "Новая эра",

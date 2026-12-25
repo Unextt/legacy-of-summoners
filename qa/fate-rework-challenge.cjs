@@ -7,6 +7,13 @@ const {GAME,loadEngine,get,hash}=require('./merge-pwa-fixture.cjs');
 const base='62d02df015bf50cba630d001ff91b0fad452e9ab';
 const A=loadEngine(get(base));
 const html=fs.readFileSync(process.argv[2]||GAME),B=loadEngine(html);
+// Compare the shipping game against the first accepted phase rules and
+// isolate the phase in a disposable VM for the pre-phase FATE regression.
+const phases='ff528c1a8215e689c7c8a7350b3ff173d557f95f';
+const P=loadEngine(get(phases));
+const marker='function bossPhase(s,e){';
+assert.equal(html.toString().split(marker).length,2);
+const isolated=loadEngine(html.toString().replace(marker,marker+'return null;'));
 const builds=[
  {spec:'pyro',path:'mage',lv:80,boss:'glassking',item:'fate_hero_head_06'},
  {spec:'assassin',path:'warrior',lv:65,boss:'sunking',item:'fate_hero_weapon_05'},
@@ -62,10 +69,13 @@ const rows=[];
 for(const row of builds)for(const band of [0,1])for(const code of [31,73,137]){
  const reference=fight(A,build(A,row,band,false),row,code);
  const control=fight(B,build(B,row,band,false),row,code);
- assert.deepEqual(control,reference,row.spec+' ordinary equipment parity after the fight');
+ const withoutPhases=fight(isolated,build(isolated,row,band,false),row,code);
+ assert.deepEqual(withoutPhases,reference,row.spec+' ordinary equipment parity before phases');
+ assert.deepEqual(control,fight(P,build(P,row,band,false),row,code),row.spec+' ordinary equipment parity with phases');
+ assert.equal(control.procs,0);assert.equal(control.procDamage,0);
  const olderUnique=fight(A,build(A,row,band,true),row,code);
  const updatedUnique=fight(B,build(B,row,band,true),row,code);
- rows.push({spec:row.spec,boss:row.boss,gear:band===1?'medium':'low',seed:code,control,olderUnique,updatedUnique});
+ rows.push({spec:row.spec,boss:row.boss,gear:band===1?'medium':'low',seed:code,withoutPhases,control,olderUnique,updatedUnique});
 }
 const modes=['control','olderUnique','updatedUnique'];
 const summary=Object.fromEntries(modes.map(x=>[x,{
@@ -76,4 +86,4 @@ const summary=Object.fromEntries(modes.map(x=>[x,{
  procDamage:rows.reduce((n,r)=>n+r[x].procDamage,0),
  medianBossRemaining:rows.map(r=>r[x].bossRemaining).sort((a,b)=>a-b)[Math.floor(rows.length/2)]
 }]));
-console.log(JSON.stringify({base,gameSHA256:hash(html),comparisons:rows.length,summary,rows},null,2));
+console.log(JSON.stringify({base,phases,gameSHA256:hash(html),comparisons:rows.length,summary,rows},null,2));

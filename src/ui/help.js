@@ -110,11 +110,12 @@ function techniqueConditions(){return {
 function techniqueInfo(a,rank){
  if(!a.technique)return '';
  const en=LosI18n.language==='en',l=(ru,eng)=>en?eng:ru,[cond,pay,...values]=a.technique;
- const conditions=techniqueConditions();
+ const conditions=techniqueConditions(),mastery=G.legendMastery(s,a,rank);
  const describe=n=>({mana:l('Восстановит '+n+' MP','Restores '+n+' MP'),ward:l('Щит на '+n+'% макс. HP (4 с), если сильнее текущего','Shield for '+n+'% max HP (4s) if stronger than current'),
  slow:l('замедлить на '+n+' с (босс: до 2 с)','slow for '+n+'s (boss: up to 2s)'),signature:l('сократить ожидание особого навыка на '+n+' с','reduce remaining signature cooldown by '+n+'s'),
  hero:l('приблизить автоатаку героя на '+n+' с','advance next hero attack by '+n+'s'),pet:l('приблизить атаку основного питомца на '+n+' с','advance next primary pet attack by '+n+'s')})[pay];
- return '<div class="info-block technique-info"><h3>'+l('Приём навыка','Skill technique')+'</h3><small>'+l('Если до срабатывания навыка ','If before the skill resolves ')+esc(cond==='charged'?l('есть 2+ заряда «','2+ charges of ')+LosI18n.t('identity.'+a.spec+'.name')+l('»',''):l(...conditions[cond]))+l(' и бой продолжается:',' and combat continues:')+'</small>'+[3,6,10].map((r,i)=>'<div class="aw-line"><b>'+l('Ранг ','Rank ')+r+(rank>=r?' ✓':'')+'</b><small>'+esc(describe(values[i]))+'</small></div>').join('')+'</div>';
+ return '<div class="info-block technique-info"><h3>'+l('Приём навыка','Skill technique')+'</h3><small>'+l('Если до срабатывания навыка ','If before the skill resolves ')+esc(cond==='charged'?l('есть 2+ заряда «','2+ charges of ')+LosI18n.t('identity.'+a.spec+'.name')+l('»',''):l(...conditions[cond]))+l(' и бой продолжается:',' and combat continues:')+'</small>'+[3,6,10].map((r,i)=>'<div class="aw-line"><b>'+l('Ранг ','Rank ')+r+(rank>=r?' ✓':'')+'</b><small>'+esc(describe(values[i]))+'</small></div>').join('')+
+ (mastery?'<small class="chain-perk">'+(mastery.active?'✓ ':'')+esc(displayName('talent',mastery.id))+l(' · 2/3 и ранг 10 · итоговый эффект · ',' · 2/3 and rank 10 · total effect · ')+esc(describe(mastery.preview))+'</small>':'')+'</div>';
 }
 function cardLinkCopy(k,n){
  const C=G.CardLink,g=C.family(k),v=C.value(k,n),l=(ru,en)=>LosI18n.language==='en'?en:ru,pc=Math.round(v*100);

@@ -24,6 +24,8 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit
       - run: npm run build && npm run check && git diff --exit-code -- sw.js summoners-v010c-demo.html
+      - run: node qa/fate-rework-challenge.cjs && node qa/awakening.cjs --fate
+        if: matrix.suite == 'fast'
       - run: node qa/awakening-saves.cjs
         if: matrix.suite == 'fast'
       - run: npx playwright install --with-deps chromium webkit

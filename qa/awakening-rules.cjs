@@ -15,6 +15,21 @@ function state(path,spec){
 const checks=new Set();
 for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
  const s=state(path,spec);
+ for(let branch=0;branch<3;branch++){
+  const h=state(path,spec),a=G.skills['legend_'+spec+'_'+(branch+1)];
+  const nodes=G.Talent.bySpec[spec].filter(n=>n.branch===branch);
+  for(const node of nodes){
+   assert(G.Talent.train(h,node.id));
+   assert.equal(G.legendMastery(h,a,10).amount,a.technique[4]);
+   assert(G.Talent.train(h,node.id));
+  }
+  const m=G.legendMastery(h,a,10);
+  assert(m.active&&m.amount===m.preview&&m.amount>a.technique[4]);
+  assert.equal(G.legendMastery(h,a,9).amount,a.technique[3]);
+  const other=G.skills['legend_'+spec+'_'+((branch+1)%3+1)];
+  assert(!G.legendMastery(h,other,10).active);
+  assert(G.Talent.reset(h));assert(!G.legendMastery(h,a,10).active);
+ }
  const signature=Object.keys(G.skills).find(k=>G.skills[k].spec===spec&&!G.skills[k].legend);
  for(const k of Object.keys(G.skills).filter(k=>s.skill[k]&&!G.skills[k].legend)){
   assert.equal(G.practiceChain(s,k,5),null);
@@ -60,4 +75,4 @@ Object.assign(h.fight,{heroNext:90,enemyNext:90,bossNext:90,petNext:90});
 h.fight.identityBurn=3;h.fight.identityBurnNext=2;h.fight.identityBurnDmg=10;
 h.fight.cd.arcane=5;assert(G.cast(h,'sig_pyro',rng));G.tick(h,rng,2);
 assert.equal(h.fight.cd.arcane,1);
-console.log('PASS 26 chains, 15 interrupt combos, 45 talent starters, 3 relay styles, burn and boss phases');
+console.log('PASS 26 chains, 15 interrupt combos, 45 starters and 45 final techniques, 3 relay styles, burn and boss phases');

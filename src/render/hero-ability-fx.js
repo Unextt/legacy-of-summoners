@@ -90,6 +90,45 @@ function heroAbilityPoint(side,outgoing=false){
  const y=r.top+r.height*(side==='pet'||side==='pet2'?.53:outgoing?.57:.53);
  return x>=6&&x<=innerWidth-6&&y>=6&&y<=innerHeight-6?{x,y}:null;
 }
+// Third legend. The ornament shares its parent's lifetime and collision
+// point. Reduced motion keeps the original still frame.
+const finalAccents=Object.freeze({
+ chaos:['spiral',5,-67],oracle:['star',4,27],pyro:['flare',9,46],
+ frostseer:['star',6,-20],bloodsage:['drop',5,-37],
+ guardian:['plate',6,18],ravager:['claw',4,55],assassin:['claw',3,-80],
+ templar:['flare',4,20],ranger:['arrow',3,-17],
+ beast:['claw',5,33],spirit:['drop',7,45],dragonmaster:['spiral',3,74],
+ wardenpet:['plate',4,-22],soulbinder:['spiral',2,-100]
+});
+function finalAccent(node,id,fx,life){
+ const a=G.skills[id];
+ if(a?.legendTier!==2||vfxMotion.matches||!['medium','high'].includes(pulseMode))return;
+ const point=heroAbilityPoint(fx.target),profile=finalAccents[a.spec];
+ if(!point||!profile||!node.viewBox)return;
+ const [shape,count,turn]=profile;
+ const path={
+  spiral:'M-24-11Q-14-35 12-25Q-11-29-24-11Z',
+  star:'M0-36L3-26 0-22-3-26Z M-6-29L0-25 6-29',
+  flare:'M-3-23Q2-27 0-37Q8-29 1-23Z',
+  drop:'M0-34Q-7-25 0-23Q7-25 0-34Z',
+  plate:'M-10-28L0-32 10-28 7-25 0-27-7-25Z',
+  claw:'M-17-24Q0-34 20-26L-4-27Z M-11-21L6-23',
+  arrow:'M0-21L-5-30 0-27 5-30Z M0-27V-37'
+ }[shape];
+ const ring=document.createElementNS(heroAbilityNS,'g');
+ ring.setAttribute('transform','translate('+(point.x-parseFloat(node.style.left))+' '+(point.y-parseFloat(node.style.top))+')');
+ ring.setAttribute('data-accent',a.spec);
+ ring.innerHTML='<g class="legend-accent" fill="'+fx.color+'" stroke="#fff4d2" stroke-width=".65">'+
+  Array.from({length:count},(_,i)=>'<path transform="rotate('+360*i/count+')" d="'+path+'"/>').join('')+'</g>';
+ const group=ring.firstChild;
+ const rise=fx.target==='hero'||fx.target==='pet';
+ group.style.setProperty('--from-size',rise?'1.16':'.62');
+ group.style.setProperty('--to-size',rise?'.74':'1.22');
+ group.style.setProperty('--turn',turn+'deg');
+ group.style.animationDuration=Math.floor(life*.86)+'ms';
+ group.style.animationDelay=Math.floor(life*.12)+'ms';
+ node.prepend(ring);
+}
 function heroAbilityFX(id,profile,fx,matching,visualDelta,race=null){
  heroAbilityLimit(shadowPilotBolt?0:1);
  const material=heroMaterialEnabled&&heroMaterialMap[id];
@@ -100,6 +139,7 @@ function heroAbilityFX(id,profile,fx,matching,visualDelta,race=null){
  if(visual){
   const {node,life}=visual;
   node.dataset.skillId=id;node.dataset.family=fx.family;node.dataset.profileFamily=profile.family;node.dataset.target=fx.target;
+  finalAccent(node,id,fx,life);
   document.body.append(node);
   const mark={node,timer:setTimeout(()=>heroAbilityRemove(mark),life)};
   heroAbilityMarks.push(mark);

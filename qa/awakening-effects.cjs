@@ -41,6 +41,35 @@ const server=http.createServer((req,res)=>{
   assert(stats.peak<=8&&stats.marks<=2);assert.deepEqual(stats.left,[0,0,0,0]);
   if(mode==='off')assert.equal(stats.visible+stats.marks,0);else assert(stats.visible>0);
  }
+ const finals=await p.evaluate(()=>{
+  const rows=[];pulseMode='high';LosI18n.setLanguage('en');
+  for(const [path,job] of Object.entries(G.paths))for(const spec of job.specs){
+   const h=G.fresh('QA');Object.assign(h,{lv:150,path,spec,jlv:50,jp:50000});
+   h.bosses=G.enemies.filter(e=>e.boss&&!e.dungeonOnly).map(e=>e.id);
+   G.assignPet(h,G.grantPet(h,'wolf'),'active');G.Echo.setSecond(h,G.grantPet(h,'fairy'));
+   for(const k of Object.keys(G.skills))if(G.canLearn(h,k))h.skill[k]=G.skillRankCap(h,G.skills[k]);
+   for(const d of G.Talent.bySpec[spec].slice(8))for(let i=0;i<2;i++)G.Talent.train(h,d.id);
+   h.hp=Math.floor(G.maxHp(h)*.6);h.mp=G.maxMp(h);s=h;tab='hunt';
+   const id='legend_'+spec+'_3';
+   const el=document.createElement('div');
+   el.innerHTML=[1,2,3].map(i=>skillInfoView('legend_'+spec+'_'+i)).join('')+talentTreeView();
+   if(!el.querySelector('.technique-info .chain-perk'))throw Error('missing mastery');
+   const untranslated=el.textContent.match(/[а-яё]{2,}/ig);
+   if(untranslated)throw Error(spec+' text '+untranslated.join(' ').slice(0,200));
+   if(!G.start(s,'eternalking'))throw Error('start '+spec);
+   render();s.fight.enemyNext=50;s.fight.bossNext=50;
+   if(!G.cast(s,id,()=>.5))throw Error('cast '+spec);
+   while(s.fight?.casting&&s.fight.elapsed<3)G.tick(s,()=>.5,.25);
+   render();
+   const svg=document.querySelector('[data-skill-id="'+id+'"].hero-ability-fx');
+   rows.push([spec,svg?.dataset.family,svg?.querySelector('[data-accent]')?.dataset.accent]);
+   tab='skills';render();
+   if(document.querySelector('[data-accent]'))throw Error('uncleared effect');
+  }
+  return rows;
+ });
+ assert.equal(finals.length,15);for(const [spec,family,accent] of finals)assert.equal(accent,spec);
+ console.log('PASS 15 final effects, 45 EN techniques and 15 talent trees');
  assert.deepEqual(errors,[]);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

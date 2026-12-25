@@ -453,8 +453,19 @@ function techniquePay(s,op,n){const f=s.fight;switch(op){
  case 'hero':if(f.heroNext>.25)f.heroNext=Math.max(.25,f.heroNext-n);break;
  case 'pet':if(s.pets[s.activePet]&&f.petNext>.25)f.petNext=Math.max(.25,f.petNext-n);break;
 }}
+// The last node of each branch masters the corresponding legend. No
+// extra roll or hit. Only the original pre-cast condition can grant it.
+function legendMastery(s,a,rank){
+ if(!a?.technique||a.spec!==s.spec)return null;
+ const node=Talent.bySpec[a.spec][4*a.legendTier+3];
+ const trained=s.legendTalents?.[node.id]||0;
+ const op=a.technique[1],step=({mana:3,ward:2,hero:.25,pet:.25,signature:.5,slow:1})[op];
+ const active=rank>=10&&trained>=2;
+ const amount=techniqueWeight(a,rank)+(active?step:0);
+ return {id:node.id,trained,active,amount,preview:techniqueWeight(a,10)+step};
+}
 function resolveLegend(s,k,rng){const f=s.fight,a=skills[k],info=Legend.info(s),scale=Legend.weave(s)*legendSkillScale(s.skill[k],cardRank(s,k))*(1+(.12+Talent.effect(s,'chargedPower')/100)*(info?.n||0)/(info?.max||1)),H=maxHp(s),M=maxMp(s),A=attack(s);let total=0,last=0;
- const techN=techniqueWeight(a,s.skill[k]),hasTech=techN>0&&techniqueReady(s,a.technique[0],info);
+ const techN=legendMastery(s,a,s.skill[k])?.amount??techniqueWeight(a,s.skill[k]),hasTech=techN>0&&techniqueReady(s,a.technique[0],info);
  const strike=(raw,magic,source)=>{if(f.hp<=0)return;const before=f.hp;damageEnemy(s,raw*scale*(1+Talent.effect(s,'skillPower')/100)*(1+(source?Talent.effect(s,'petStrike'):0)/100)*(1+(f.hp<=.4*(f.maxHp||enemies.find(e=>e.id===f.id).hp)?Talent.effect(s,'finisher'):0)/100),magic,rng,source,k);last=Math.max(0,before-f.hp);total+=last;};
  const pet=(id,raw,source)=>{if(id&&s.pets[id])strike(petAttack(s,id)*petPower(s)*raw,false,source);};
  const heal=p=>{const before=s.hp;s.hp=Math.min(H,s.hp+Math.ceil(Rifts.heal(s,growthOwnHeal(s,H*p*scale*(1+Talent.effect(s,'support')/100)))));if(s.hp>before)vfxEvent(s,f,'heal',{source:'hero',skillId:k,target:'hero',amount:s.hp-before});};
@@ -597,4 +608,4 @@ function petShopQuote(s,id){
 function buy(s,k){if(s.fight||s.run)return false;if(Object.hasOwn(premium,k)){const a=premium[k];if(s[k]>0||s.crystals<a.price)return false;s.crystals-=a.price;s[k]=a.duration;return true;}if(k==='potion'){if(s.gold<15)return false;s.gold-=15;s.potions++;return true;}if(k==='boost'){if(s.crystals<5||s.boost)return false;s.crystals-=5;s.boost=180;return true;}if(k.startsWith('card:')){let p=k.slice(5);const q=petShopQuote(s,p);if(!q.unlocked||s.gold<q.price)return false;s.gold-=q.price;s.cards[p]++;return true;}const market={armorCubes:[45,'gold'],cubes:[45,'gold'],skillCubes:[65,'gold'],ruby:[80,'gold'],sapphire:[80,'gold'],amber:[80,'gold'],ancient:[4,'crystals'],powder:[3,'crystals'],restore:[5,'crystals'],mirror:[4,'crystals'],petPowder:[5,'crystals']};if(Object.hasOwn(market,k)){const [price,cur]=market[k];if(s[cur]<price)return false;s[cur]-=price;s[k]++;return true;}let g=Object.hasOwn(gear,k)?gear[k]:null;if(!g||g.dropOnly||s.lv<g.lv||s.owned.length>=ITEM_LIMIT||s.gold<g.price)return false;const id=grantGear(s,k);if(!id)return false;s.gold-=g.price;equip(s,id);return true;}
 function equip(s,k){if(s.fight||!s.owned.includes(k)||!gearFor(k)||s.lv<gearFor(k).lv||s.items[k].broken)return false;const slot=gearFor(k).slot;if(slot==='weapon')s.weapon=k;else if(slot==='armor')s.armor=k;else s.extraGear[slot]=k;syncUp(s);return true;}
 function upgrade(s,rng=Math.random){return enchant(s,s.weapon,rng);}
-export { bossPhase, practiceChain, practiceReady, recordAutoEncounterGift, Dominion, damageEnemy, win, battleGearReward, vfxEvent, rollEnemyDamage, beginFight, damageHero, offlineRewardStates, petEvolutionCanAfford, cast, potion, start, tick, step, petShopQuote, rewardMetaDefault, rewardMetaLoad, recordRiftStake, CITY_POTION_DROP, vfxObserve, vfxDrain, rewardReport, clearRewardReport, isValuableReward, petCast, learn, buy, equip, upgrade };
+export { legendMastery, bossPhase, practiceChain, practiceReady, recordAutoEncounterGift, Dominion, damageEnemy, win, battleGearReward, vfxEvent, rollEnemyDamage, beginFight, damageHero, offlineRewardStates, petEvolutionCanAfford, cast, potion, start, tick, step, petShopQuote, rewardMetaDefault, rewardMetaLoad, recordRiftStake, CITY_POTION_DROP, vfxObserve, vfxDrain, rewardReport, clearRewardReport, isValuableReward, petCast, learn, buy, equip, upgrade };

@@ -3,7 +3,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {get,loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
 const base=process.env.QA_FROM||'ca6366098a64e29a288fdd70aa8c53680a6002aa';
 const A=loadEngine(get(base)),G=loadEngine(fs.readFileSync(GAME));
-const endgame=process.argv.includes('--endgame');
+const extreme=process.argv.includes('--fate');
+const endgame=extreme||process.argv.includes('--endgame');
 const deep=endgame||process.argv.includes('--deep');
 const rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 function build(g,path,spec,lv,strong,index){
@@ -11,6 +12,13 @@ function build(g,path,spec,lv,strong,index){
  Object.assign(s,{lv,jlv:50,path,spec,jp:50000});
  s.bosses=g.enemies.filter(e=>e.lv<=lv&&e.boss&&!e.dungeonOnly).map(e=>e.id);
  for(const slot of Object.keys(g.slots)){
+  if(extreme){
+   const [id,model]=Object.entries(g.gear).filter(([id,o])=>o.fate&&o.slot===slot&&o.lv<=lv&&
+    (slot!=='weapon'||o.fate.baseModel.includes(path==='warrior'?'blade':'staff'))).sort((a,b)=>b[1].lv-a[1].lv)[0];
+   const k=g.grantGear(s,id,()=>.75,true,{lv:model.lv,boss:true,kind:'boss'});assert(k&&g.equip(s,k),id);
+   const item=s.items[k];Object.assign(item,{plus:20,rarity:model.fate.rarity,grade:4});
+   delete item.lines;g.Loot32.seedItem(item,model,1257);continue;
+  }
   const options=Object.entries(g.gear).filter(([id,o])=>id!=='twig'&&!o.fate&&!o.dropOnly&&o.slot===slot&&o.lv<=(strong?lv:lv*.68)).sort((a,b)=>b[1].lv-a[1].lv);
   if(!options.length)continue;
   const [id,model]=options[0],k=g.grantGear(s,id,()=>.5,true,{lv:model.lv,kind:'boss'});assert(g.equip(s,k));
@@ -19,7 +27,7 @@ function build(g,path,spec,lv,strong,index){
  const pets=Object.keys(g.pets);
  for(let i=0;i<(g.Echo.dualAllowed(s)?2:1);i++){
   const id=g.grantPet(s,pets[(index+i)%pets.length]);
-  Object.assign(s.pets[id],{lv,stage:lv>=100?3:2,plus:strong?2:0});
+  Object.assign(s.pets[id],{lv,stage:lv>=100?3:2,plus:extreme?5:strong?2:0});
   assert(i?g.Echo.setSecond(s,id):g.assignPet(s,id,'active'));
  }
  for(const [k,a] of Object.entries(g.skills))if(g.canLearn(s,k))s.skill[k]=g.skillRankCap(s,a);
@@ -28,6 +36,16 @@ function build(g,path,spec,lv,strong,index){
  if(deep&&strong){
   for(const [k,d] of Object.entries(g.PM.catalog))for(let i=0;i<100&&g.PM.train(s,k);i++){}
   s.potions=12;
+  if(extreme){
+   for(const k of Object.keys(g.skills))if(s.skill[k]&&g.canLearn(s,k)){
+    s.skillCards[k][4]=1;assert(g.equipCard(s,k,5));
+   }
+   s.hp=g.maxHp(s);s.mp=g.maxMp(s);
+   const q=g.load(JSON.stringify(s));assert(q,'invalid FATE fixture '+spec);
+   assert.equal(g.equipped(q).length,6);
+   for(const k of g.equipped(q))assert(q.items[k].plus===20&&g.gear[g.gearModel(k)].fate);
+   return q;
+  }
   for(const k of g.equipped(s))s.items[k].plus=15;
  }
  s.hp=g.maxHp(s);s.mp=g.maxMp(s);return s;

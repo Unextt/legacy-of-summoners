@@ -95,3 +95,11 @@ body[data-pulse=off] *,body[data-pulse=off] *:before,body[data-pulse=off] *:afte
 @media(min-height:815px){
  #app .echo-combat.scene-pilot:not(:has(.battle-room-strip)):has(.legend-battle-bar:not(.single-pack) .legend-pet-skills){--scene-height:clamp(150px,calc(100svh - 648px - env(safe-area-inset-bottom,0px)),222px)}
 }
+
+.legend-accent{pointer-events:none;transform-origin:0 0;animation:legend-accent ease-out both}
+@keyframes legend-accent{
+ from{opacity:0;transform:rotate(0deg) scale(var(--from-size))}
+ 30%{opacity:.94}
+ to{opacity:0;transform:rotate(var(--turn)) scale(var(--to-size))}
+}
+@media(prefers-reduced-motion:reduce){.legend-accent{display:none}}
