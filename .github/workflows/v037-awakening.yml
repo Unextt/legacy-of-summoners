@@ -1,0 +1,50 @@
+name: V0.37 isolated candidate
+on:
+  push:
+    branches: [codex/v037-awakening]
+    paths-ignore: ['docs/**', 'ROADMAP_R12_R15.md', 'qa/*.json']
+permissions:
+  contents: read
+jobs:
+  existing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      QA_FROM: ca6366098a64e29a288fdd70aa8c53680a6002aa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit
+      - run: npm run build && npm run check && git diff --exit-code -- sw.js summoners-v010c-demo.html
+      - run: npm run qa:fast
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run qa:targeted
+      - run: npm run qa:full
+        if: always()
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/awakening-browser.cjs ${{ matrix.engine }}
+      - run: node qa/awakening-offline.cjs ${{ matrix.engine }}
+        if: always()
+      - run: node qa/class-cadence-browser.cjs ${{ matrix.engine }}
+        if: always()
+      - run: node qa/rebirth/storage.mjs && node qa/world-boss-core.mjs && node qa/fate-rework.cjs
+        if: always()
