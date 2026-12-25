@@ -1,7 +1,7 @@
 const {T,GAME,key,profile,host,launch,context,ready,seed}=require('./rebirth/lab.cjs');
 const {get,loadEngine}=require('./merge-pwa-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const core34=process.argv.includes('--core34'),aura33=core34||process.argv.includes('--aura33'),loot32=aura33||process.argv.includes('--loot32'),legend=loot32||process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=core34?'V0.33 RC1':aura33?'V0.32 RC1':loot32?'V0.30 RC1':obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=core34?'V0.36 RC2':aura33?'V0.33 RC1':loot32?'V0.32 RC1':legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=core34?1339:aura33?1338:loot32?1293:legend?898:pulse?895:879;
+const core34=process.argv.includes('--core34'),aura33=core34||process.argv.includes('--aura33'),loot32=aura33||process.argv.includes('--loot32'),legend=loot32||process.argv.includes('--legend'),obsidian=legend||process.argv.includes('--obsidian'),era=obsidian||process.argv.includes('--era'),hotfix=era||process.argv.includes('--hotfix'),pulse=hotfix||process.argv.includes('--pulse'),previous=core34?'V0.33 RC1':aura33?'V0.32 RC1':loot32?'V0.30 RC1':obsidian?'V0.28 RC1':era?'V0.27.2':hotfix?'V0.27 RC1':pulse?'V0.26.1':'V0.25.1',candidate=core34?'V0.37':aura33?'V0.33 RC1':loot32?'V0.32 RC1':legend?'V0.29 RC1':era?'V0.28 RC1':pulse?'V0.27.2':'V0.26.1',count=core34?1339:aura33?1338:loot32?1293:legend?898:pulse?895:879;
 const BASE=core34?'b75b21eb2501d7f6207c5243ed2ea47e7506571d':aura33?'1b716555276976b24e91b592dddc6c65a771e4df':loot32?'473723223081f0f52ad80058ca565d8a8d0b1c6d':legend?'904c1110d9e531301195b8d48338506151e81a2a':obsidian?(process.env.QA_UPGRADE_BASE||'d1908d02cba91c02f318b8c4a399852cc8444166'):era?'872a7e23c5dfb5ff17d52434a9c53e6470a16a52':hotfix?'54c570f473e7f0ab23413f6414cb951b9c545d85':pulse?'7d913423a7f6c9bad84555fe4d8db418070ebf2b':'e49a2eb79ffaa22d336f56ce4dceb62a34211500',stable=loadEngine(get(BASE)),KEY=key;
 const engine=process.argv[2]||'chromium',out='qa-output/'+(aura33?'aura-v033-upgrade':pulse?'v027':'v026')+'/'+engine;fs.mkdirSync(out,{recursive:true});
 const errors=[],checks=[];
@@ -94,7 +94,7 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
  l.blocked=false;assert.equal(await update(p),'installed');
  assert.equal((await status(p)).version,previous);assert.equal((await p.evaluate(()=>caches.keys())).length,2);
  pass('waiting worker, old session intact');
- await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
+ await p.close();await pWait(7000);await l.cut();p=await c.newPage();watch(p);
  await p.goto(l.url);await ready(p);
  const r=await status(p);assert.equal(r.version,candidate);assert.notEqual(r.cache,oldCache,'must activate a different cache even for same version label');assert.equal(r.count,count);assert(r.complete);
  assert(await p.evaluate(async()=>{try{await fetch('/origin-unavailable');return false}catch{return true}}));
@@ -163,12 +163,15 @@ async function upgrade(b,l,faults=['cut','quota','bad'],complete=true){
  pass('SHA-256 corruption detection and repair');
  await p.evaluate(()=>{localStorage.setItem(KEY,'{');s=null});await p.reload();
  assert(await p.evaluate(()=>!s&&localStorage.getItem(KEY)==='{'&&!!journal.candidate()));
- p.once('dialog',d=>d.accept());await p.locator('[data-act="recoverVerified"]').tap();
+ await p.locator('[data-act="recoverVerified"]').tap();
+ await p.locator('.save-import-profile').waitFor({state:'visible'});
+ assert(await p.evaluate(()=>!s&&localStorage.getItem(KEY)==='{'),'recovery before confirmation');
+ await p.locator('[data-act="safeConfirm:accept"]').tap();
  assert(await p.evaluate(()=>s?.lv===150&&storeOk));pass('invalid save untouched, explicit recovery');
  if(core34){
   const before=await p.evaluate(()=>{if(!save())throw Error('save');return [s.name,s.lv,s.gold,s.jp,s.owned,s.aura]});
   l.old=true;assert.equal(await update(p),'installed');
-  await p.close();await pWait(1400);await l.cut();p=await c.newPage();watch(p);
+  await p.close();await pWait(7000);await l.cut();p=await c.newPage();watch(p);
   await p.goto(l.url);await ready(p);
   const back=await status(p,'PWA_CACHE_VERIFY');
   assert.equal(back.version,previous);assert.equal(back.cache,oldCache);assert(back.complete);

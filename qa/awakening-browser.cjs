@@ -46,6 +46,12 @@ for(const width of [393,320,430])for(const lang of ['ru','en']){
  await p.evaluate(()=>{for(const i of document.images)i.loading='eager'});await p.evaluate(()=>Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all(Array.from(document.images).filter(i=>i.offsetWidth).map(i=>i.decode().catch(()=>{})))]));
  const d=await p.evaluate(()=>[document.documentElement.scrollWidth,Array.from(document.images).filter(i=>!i.naturalWidth&&i.offsetWidth).map(i=>i.src),document.body.innerText.slice(0,24)]);
  if(page==='battle'){const layout=await p.evaluate(()=>{const buttons=[...document.querySelectorAll('.legend-hero-skills .battle-skill')];return [buttons.length,buttons[0].offsetWidth,new Set(buttons.map(b=>b.offsetTop)).size]});assert(layout[1]>=40&&layout[1]<85&&layout[2]<=3,JSON.stringify(layout))}
+ if(lang==='en'){
+  const untranslated=await p.evaluate(()=>[...document.querySelectorAll('button,select[data-stock="lotType"] option')]
+   .filter(el=>el.matches('option')||el.offsetWidth)
+   .map(el=>el.textContent.trim()).filter(t=>/^(?:☆ Избранное|★ Убрать|Открытые|Лавка|Аукцион|Деревня|Карты|Как выбрать карту|Активная карта|История|Соперники|Дуэль|Реванш)$/.test(t)));
+  assert.deepEqual(untranslated,[],page+' / '+width+': '+untranslated);
+ }
  if(d[0]>width+1||d[1].length)errors.push([page,d]);
  if(lang==='ru'||width===320)await p.screenshot({path:dir+'/'+engine+'-'+width+'-'+lang+'-'+page+'.png'});
  }

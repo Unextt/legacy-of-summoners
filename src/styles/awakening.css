@@ -90,3 +90,8 @@ body[data-pulse=off] *,body[data-pulse=off] *:before,body[data-pulse=off] *:afte
  #app .scene-pilot .battle-actions button{padding-inline:1px;font-size:11px}
  #app .scene-pilot .battle-title{margin-bottom:0}
 }
+
+/* Leave room for a third row when two evolved pets have extra skills. */
+@media(min-height:815px){
+ #app .echo-combat.scene-pilot:not(:has(.battle-room-strip)):has(.legend-battle-bar:not(.single-pack) .legend-pet-skills){--scene-height:clamp(150px,calc(100svh - 648px - env(safe-area-inset-bottom,0px)),222px)}
+}

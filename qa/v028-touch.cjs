@@ -131,8 +131,12 @@ async function exercise(b,l,width){
  const raw=fs.readFileSync(await download.path()),state=JSON.parse(raw).payload;
  assert.equal(state.gold,g-15);
  await p.evaluate(()=>{s.gold=2;save()});
- p.once('dialog',d=>d.accept());
- await p.locator('#file').setInputFiles({name:'hero.json',mimeType:'application/json',buffer:raw});
+ const [picker]=await Promise.all([p.waitForEvent('filechooser',{timeout:6000}),tap('import')]);
+ await picker.setFiles({name:'hero.json',mimeType:'application/json',buffer:raw});
+ await p.locator('.save-import-profile').waitFor({state:'visible',timeout:5000});
+ assert((await p.locator('.save-import-profile').innerText()).includes(state.name));
+ assert.equal(await p.evaluate(()=>s.gold),2,'preview must not replace the current save');
+ await tap('safeConfirm:accept');
  await p.waitForFunction(n=>s.gold===n,g-15,{timeout:5000});
  assert.deepEqual(await p.evaluate(()=>[s.lv,s.weapon,s.owned.length,s.jp]),[state.lv,state.weapon,state.owned.length,state.jp]);
  console.log('PASS',width,'touch, trade and exported save restored');

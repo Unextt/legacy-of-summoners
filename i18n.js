@@ -735,6 +735,18 @@
   ],
   "chat.notice.awakening0": ["V0.37 «Пробуждение силы». На рангах 6, 8 и 10 у навыков появляются связки. Открой описание навыка, чтобы узнать условие.", "V0.37 Awakening of Power. Skills gain combo effects at ranks 6, 8 and 10. Open a skill to see its trigger."],
   "chat.notice.awakening1": ["В инвентаре можно записать три набора экипировки и талантов. Защити вещи звездой, чтобы случайно их не продать.", "Store up to three equipment and talent sets in your inventory. Star items to protect them from accidental sale."],
+  "ui.awakening.0": ["☆ Избранное", "☆ Favorite"],
+  "ui.awakening.1": ["★ Убрать", "★ Remove"],
+  "ui.awakening.2": ["Открытые", "Unlocked"],
+  "ui.awakening.3": ["Лавка", "Shop"],
+  "ui.awakening.4": ["Аукцион", "Auction"],
+  "ui.awakening.5": ["Деревня", "Village"],
+  "ui.awakening.6": ["Как выбрать карту", "Choosing a card"],
+  "ui.awakening.7": ["Активная карта", "Active card"],
+  "ui.awakening.8": ["История", "History"],
+  "ui.awakening.9": ["Соперники", "Rivals"],
+  "ui.awakening.10": ["Дуэль", "Duel"],
+  "ui.awakening.11": ["Реванш", "Rematch"],
   "app.gameTitle": [
     "Наследие призывателей — V0.37",
     "Legacy of Summoners — V0.37"
