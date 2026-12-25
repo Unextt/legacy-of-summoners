@@ -23,6 +23,7 @@ jobs:
       - run: npm run qa:fast
         if: always()
       - run: npx playwright install --with-deps chromium webkit
+        if: always()
         timeout-minutes: 8
       - run: npm run qa:targeted
         if: always()

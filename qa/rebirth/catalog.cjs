@@ -36,8 +36,13 @@ for(const name of ['gear','skills','enemies','zones','pets','dungeons','quests',
   assert.equal(JSON.stringify(G.Echo),JSON.stringify(expected),'only approved wing stats, roles and profession tempo relic changed');
  }else if(name==='Rifts'){
   const legacy=JSON.parse(JSON.stringify(stable.Rifts)),current=JSON.parse(JSON.stringify(G.Rifts));
-  const {unlock,levels,surgeDuration,...staticContent}=current;
+  const {unlock,levels,surgeDuration,legendary,...staticContent}=current;
+  // Eight scenarios shipped after the original catalog. Pin the V0.36.25 data independently.
+  assert.equal(Object.keys(legendary).length,8);
+  assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(legendary)).digest('hex'),
+    '5eaba2b1e68ae3aafd0ea89c6b947744a13d4ef25ca0190c136c3f90d6ca44ed','V0.36.25 rift scenarios');
   const {unlock:legacyUnlock,levels:legacyLevels,...expectedContent}=legacy;
+  expectedContent.phaseNames.legend='Печать хранителя';
   assert.equal(legacyUnlock,18);
   assert.deepEqual(legacyLevels,[18,30,50,80,110,135,150,150]);
   assert.deepEqual(staticContent,expectedContent,'rift themes, enemies, modifiers and capacity stay intact');

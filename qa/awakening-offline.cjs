@@ -53,7 +53,7 @@ const server=http.createServer((req,res)=>{
   const reg=await navigator.serviceWorker.ready;
   return new Promise(resolve=>{const channel=new MessageChannel();channel.port1.onmessage=e=>resolve(e.data);reg.active.postMessage({type:'PWA_CACHE_VERIFY'},[channel.port2]);});
  });
- console.log(proof);assert(proof.complete&&proof.count===1339&&proof.version==='V0.37.0');
+ console.log(proof);assert(proof.complete&&proof.count===1339&&proof.version==='V0.37');
  await p.close();server.close();server.closeAllConnections();
  const probe=await c.newPage();
  assert.equal(await probe.goto(url.replace('summoners-v010c-demo.html','network-check')).then(()=>true,()=>false),false);

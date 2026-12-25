@@ -738,8 +738,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.37.0 · Пробуждение силы",
-    "V0.37.0 · Awakening of Power"
+    "V0.37 · Пробуждение силы",
+    "V0.37 · Awakening of Power"
   ],
   "app.candidate": [
     "Обновление R1.4.1",
