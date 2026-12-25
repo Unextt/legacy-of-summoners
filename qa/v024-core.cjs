@@ -70,7 +70,13 @@ if(test('routes')){
   assert(G.assignPet(pool,x,'belt'));assert.equal(G.petBonus(pool,m.unity),Math.floor((1+33+1+1)*.6*(m.unity==='hp'?5:1)));
   assert(G.assignPet(pool,x,'farm'));assert(G.assignPet(pool,x,'reserve'));
   if(id===ids[0])assert(G.load(json(pool)),'active listing');
-  const prev=pool.marketIncome;G.tick(pool,()=>.5,31);assert(pool.marketIncome>prev);
+  const prev=pool.marketIncome,lot=pool.listings.at(-1);
+  assert.equal(lot.due-pool.marketTime,180);
+  for(const dt of [31,60,60,28])G.tick(pool,()=>.5,dt);
+  assert.equal(pool.marketIncome,prev);assert(pool.listings.includes(lot));
+  G.tick(pool,()=>.5,1);
+  assert.equal(pool.marketIncome,prev+lot.price-Math.ceil(lot.price*.05));
+  assert(pool.marketIncome>prev);assert.equal(pool.listings.length,0);
  }
  G.checkpoint(pool,T+500000);const again=G.load(json(pool));assert(again,'new pet save');assert.deepEqual(protectedState(again),protectedState(pool));
  console.log('Sources, loot, taming, auction, storage, evolutions, training, gear, fusion, roles and reload',ids.length);
@@ -93,9 +99,16 @@ function duel(E,id,lv,manual){
 }
 if(test('balance')){
  const rows=[];
+ const originalExpansion=loadEngine(get('e3be12b194990eeb43dc06e990ddf11a19cf0e0a'));
+ const shipped=loadEngine(get('ca6366098a64e29a288fdd70aa8c53680a6002aa'));
  for(const lv of [15,80,150])for(const manual of [false,true]){
   const group=all.map(id=>duel(G,id,lv,manual));
-  for(const r of group)if(old.pets[r.id])assert.deepEqual(r,duel(old,r.id,lv,manual));
+  // Preserve the original 12-pet expansion comparison, then check all 28
+  // solo pets against the last released combat and training rules.
+  for(const r of group){
+   if(old.pets[r.id])assert.deepEqual(duel(originalExpansion,r.id,lv,manual),duel(old,r.id,lv,manual));
+   assert.deepEqual(r,duel(shipped,r.id,lv,manual));
+  }
   rows.push(...group);
   const top=group.sort((a,b)=>b.damage-a.damage);
   console.log('30s',lv,manual?'manual':'auto',top.slice(0,4).map(r=>r.id+' '+r.damage).join(', '));

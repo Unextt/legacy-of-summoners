@@ -733,17 +733,19 @@
     "Наследие призывателей",
     "Legacy of Summoners"
   ],
+  "chat.notice.awakening0": ["V0.37 «Пробуждение силы». На рангах 6, 8 и 10 у навыков появляются связки. Открой описание навыка, чтобы узнать условие.", "V0.37 Awakening of Power. Skills gain combo effects at ranks 6, 8 and 10. Open a skill to see its trigger."],
+  "chat.notice.awakening1": ["В инвентаре можно записать три набора экипировки и талантов. Защити вещи звездой, чтобы случайно их не продать.", "Store up to three equipment and talent sets in your inventory. Star items to protect them from accidental sale."],
   "app.gameTitle": [
-    "Наследие призывателей — R1.4",
-    "Legacy of Summoners — R1.4"
+    "Наследие призывателей — V0.37",
+    "Legacy of Summoners — V0.37"
   ],
   "app.patch": [
     "V0.37 · Пробуждение силы",
     "V0.37 · Awakening of Power"
   ],
   "app.candidate": [
-    "Обновление R1.4.1",
-    "R1.4.1 update"
+    "Тестовая сборка",
+    "Test build"
   ],
   "app.era": [
     "Новая эра",

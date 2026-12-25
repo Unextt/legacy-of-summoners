@@ -110,7 +110,11 @@ for(const [effect,kind,count] of [['burnDamage','fire',3],['bleedDamage','poison
  const rng=()=>{let seed=17;return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);};
  const a=rng(),b=rng();
  for(let i=0;i<60;i++){G.tick(s,a,.25);A.tick(p,b,.25);}
- assert.equal(JSON.stringify(s),JSON.stringify(p));assert.equal(s.fight?.fateProc,undefined);
+ // Fractional gold was introduced after this baseline. No farm income here.
+ assert.equal(s.farmGoldCarry,0);assert.equal(p.farmGoldCarry,undefined);
+ const {farmGoldCarry,...current}=s;
+ assert.equal(JSON.stringify(current),JSON.stringify(p));assert.equal(a(),b());
+ assert.equal(s.fight?.fateProc,undefined);
 }
 // A pre-update battle's legacy ward once flag is still respected.
 {
