@@ -59,3 +59,17 @@ jobs:
         if: always()
       - run: node qa/rebirth/storage.mjs && node qa/world-boss-core.mjs && node qa/fate-rework.cjs
         if: always()
+  published:
+    if: startsWith(github.event.head_commit.message, '[PAGES]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit
+      - run: npx playwright install --with-deps chromium
+      - run: node qa/awakening-published.cjs
