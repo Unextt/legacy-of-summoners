@@ -161,6 +161,38 @@ function raceSelectionView(){
  return '<fieldset class="race-picker"><legend>'+esc(LosI18n.t('entry.race'))+'</legend><div class="race-grid">'+entries.map(([k,a],i)=>'<label class="race-card" data-race="'+k+'"><input type="radio" name="race" value="'+k+'" '+(i===0?'checked':'')+' aria-describedby="race-detail-'+k+'"><span class="race-card-body"><span class="race-art">'+raceSelectionIcon(k)+'</span><b>'+esc(LosI18n.t('race.'+k+'.name'))+'</b><small>'+esc(LosI18n.t('race.'+k+'.short'))+'</small><span class="race-select-mark" aria-hidden="true"></span></span></label>').join('')+'</div>'+entries.map(([k,a])=>'<div class="race-detail" data-race="'+k+'" id="race-detail-'+k+'"><b>'+esc(LosI18n.t('race.'+k+'.name'))+'</b>'+esc(LosI18n.t('race.'+k+'.detail'))+'</div>').join('')+'</fieldset>';
 }
 
+// Presentation only. Keep the existing queues, motion preference and effects toggles.
+const pulseModes=['low','medium','high','off'];
+let pulseMode='medium',pulseReward=null,pulseHighlight=null;
+try{const m=localStorage.getItem('summoners-pulse-quality');if(pulseModes.includes(m))pulseMode=m}catch{}
+function pulseQualitySetting(){
+ const label=pmText('Качество эффектов','Effect quality');
+ const names=LosI18n.language==='ru'?['Минимальное','Стандартное','Высокое','Отключены']:['Minimal','Standard','High','Off'];
+ return '<label class="world-setting">'+label+'<select id="pulse-mode">'+pulseModes.map((m,i)=>'<option value="'+m+'" '+(m===pulseMode?'selected':'')+'>'+names[i]+'</option>').join('')+'</select></label>';
+}
+document.addEventListener('change',e=>{
+ if(e.target.id!=='pulse-mode'||!pulseModes.includes(e.target.value))return;
+ pulseMode=e.target.value;
+ try{localStorage.setItem('summoners-pulse-quality',pulseMode)}catch{}
+ vfxClear();render();window.WorldFX?.sync();
+});
+function pulseHighlightOnce(selector){
+ if(pulseMode==='low'||pulseMode==='off'||vfxMotion.matches||!vfxEnabled||document.hidden)return;
+ pulseHighlight=selector;
+}
+function pulseMilestone(){
+ const result=s&&G.rewardReport(s)?.last;
+ if(result!==pulseReward){
+  pulseReward=result;
+  if(result?.values?.levels>0)pulseHighlightOnce('.era-face');
+  else if(result?.items?.some(x=>x.status==='kept'&&(x.rarity>=3||x.type==='boss')))pulseHighlightOnce('.loot-panel');
+ }
+ if(!pulseHighlight)return;
+ const el=app.querySelector(pulseHighlight);pulseHighlight=null;
+ if(!el?.animate||document.hidden||vfxMotion.matches||pulseMode==='off')return;
+ el.animate([{boxShadow:'inset 0 0 0 #fcca8000'},{boxShadow:'inset 0 0 18px #fcca8080',offset:.27},{boxShadow:'inset 0 0 0 #fcca8000'}],{duration:680});
+}
+
 /* Read-only visual clock; no G.tick, save, RNG, action dispatch or full render. */
 const SMOOTH_TARGET_FPS=60,SMOOTH_DURATION_MS=200;
 let smoothTimer=null,smoothFight=null,smoothRows=new Map();
@@ -212,35 +244,3 @@ function smoothSync(now=performance.now()){
   else if(smoothTimer!==null){cancelAnimationFrame(smoothTimer);smoothTimer=null;}
 }
 vfxMotion.addEventListener('change',()=>smoothSync());
-
-// Presentation only. Keep the existing queues, motion preference and effects toggles.
-const pulseModes=['low','medium','high','off'];
-let pulseMode='medium',pulseReward=null,pulseHighlight=null;
-try{const m=localStorage.getItem('summoners-pulse-quality');if(pulseModes.includes(m))pulseMode=m}catch{}
-function pulseQualitySetting(){
- const label=pmText('Качество эффектов','Effect quality');
- const names=LosI18n.language==='ru'?['Минимальное','Стандартное','Высокое','Отключены']:['Minimal','Standard','High','Off'];
- return '<label class="world-setting">'+label+'<select id="pulse-mode">'+pulseModes.map((m,i)=>'<option value="'+m+'" '+(m===pulseMode?'selected':'')+'>'+names[i]+'</option>').join('')+'</select></label>';
-}
-document.addEventListener('change',e=>{
- if(e.target.id!=='pulse-mode'||!pulseModes.includes(e.target.value))return;
- pulseMode=e.target.value;
- try{localStorage.setItem('summoners-pulse-quality',pulseMode)}catch{}
- vfxClear();render();window.WorldFX?.sync();
-});
-function pulseHighlightOnce(selector){
- if(pulseMode==='low'||pulseMode==='off'||vfxMotion.matches||!vfxEnabled||document.hidden)return;
- pulseHighlight=selector;
-}
-function pulseMilestone(){
- const result=s&&G.rewardReport(s)?.last;
- if(result!==pulseReward){
-  pulseReward=result;
-  if(result?.values?.levels>0)pulseHighlightOnce('.era-face');
-  else if(result?.items?.some(x=>x.status==='kept'&&(x.rarity>=3||x.type==='boss')))pulseHighlightOnce('.loot-panel');
- }
- if(!pulseHighlight)return;
- const el=app.querySelector(pulseHighlight);pulseHighlight=null;
- if(!el?.animate||document.hidden||vfxMotion.matches||pulseMode==='off')return;
- el.animate([{boxShadow:'inset 0 0 0 #fcca8000'},{boxShadow:'inset 0 0 18px #fcca8080',offset:.27},{boxShadow:'inset 0 0 0 #fcca8000'}],{duration:680});
-}

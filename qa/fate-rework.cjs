@@ -79,18 +79,21 @@ for(const old of A.FateCatalog.filter(x=>x.owner==='hero')){
  const {fate:_a,...before}=plain(A.gear[old.id]),{fate:_b,...after}=plain(B.gear[old.id]);
  assert.deepEqual(after,before,old.id+' base stats');
 }
+// V0.36.23 added a fractional gold remainder. These old fixtures contain no
+// auto-hunt earnings. Require exactly zero on migration and every quiet tick.
+const migrated=old=>({farmGoldCarry:0,...plain(old)});
 const snapshots=[];
 for(const mode of ['field','boss','rift','dungeon']){
  const old=prep(A);open(A,old,mode);
  quiet(old);
  A.tick(old,rng,.75);
  let a=restore(A,old,mode+' baseline'),b=restore(B,old,mode+' baseline to candidate');
- assert.deepEqual(plain(a),plain(b),mode+' unequipped migration state');
+ assert.deepEqual(migrated(a),plain(b),mode+' unequipped migration state');
  let ac=0,bc=0;const ar=()=>{ac++;return .37;},br=()=>{bc++;return .37;};
  for(let i=0;i<8;i++){
   if(i===3){a.fight.heroNext=.25;b.fight.heroNext=.25;}
   A.tick(a,ar,.25);B.tick(b,br,.25);
-  assert.deepEqual(plain(a),plain(b),mode+' unequipped per-tick state at '+i);
+  assert.deepEqual(migrated(a),plain(b),mode+' unequipped per-tick state at '+i);
  }
  assert.equal(ac,bc,mode+' unequipped RNG calls');
  snapshots.push({mode,unequippedRng:ac});

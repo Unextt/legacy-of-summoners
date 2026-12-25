@@ -20,9 +20,11 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit
       - run: npm run build && npm run check && git diff --exit-code -- sw.js summoners-v010c-demo.html
-      - run: npm run qa:fast
       - run: npx playwright install --with-deps chromium webkit
+      - run: npm run qa:fast
+        if: always()
       - run: npm run qa:targeted
+        if: always()
       - run: npm run qa:full
         if: always()
   mobile:
