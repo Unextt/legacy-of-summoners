@@ -341,6 +341,15 @@ const armor=f.worldBoss?1:f.dom?(magic?83:98):(magic?(q?.resist??r[2]):(q?.armor
 const total=Rifts.elementalRaw(s,raw+(magic?namedBonus(s,'magic')+stoneBonus(s,'magic'):0),magic);
 const n=Math.max(1,q?Math.floor(total*.12):1,Math.floor((total-armor)*(crit?chance.critMult:1)));
 return {n:Rifts.shieldDamage(s,n,magic),crit,armorLost:Math.max(0,Math.min(armor,total-1))};}
+// Derive the phase from the current enemy, so reconnecting cannot grant
+// another shield or repeat a phase reward. No extra timers or save fields.
+function bossPhase(s,e){
+ const f=s.fight;
+ if(!f||f.worldBoss||!e?.boss||f.tame||(!f.dom&&e.lv<50)||Rifts.active(s))return null;
+ const late=f.hp<=(f.maxHp||e.hp)*.4;
+ const guard=!!f.telegraph&&!late;
+ return {late,guard,tempo:late?(f.dom?1.15:1.10):1};
+}
 function damageEnemy(s,raw,magic,rng,source,skillId,ordinary=false,evoMode=null){const f=s.fight;if(!f)return 0;const own=!source&&!growthPetAction.has(s),id=source==='pet2'?Echo.secondaryPet(s):own?null:s.activePet;const enemy=enemies.find(e=>e.id===f.id);
 const evo=evoMode?PetEvolution.read(s):null;
 if(evo)raw=PetEvolution.beforeBlow(s,evo,raw,evoMode);
@@ -355,7 +364,8 @@ if(f.dom){
  if(f.dom.trait===3&&f.elapsed>=16&&f.elapsed%16<4)raw*=.3;
  if(f.dom.m==='lord')raw/=1.25+.12*(f.dom.t-1);
 }
-raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id,skillId||meterStart(s)?.context?.skillId);const {n:rolled,crit,armorLost}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const processed=Roots.directDamage(s,Rifts.legendDamage(s,rolled,own,ordinary,skillId||f.riftSkill)),before=f.hp;const n=evo&&evoMode==='cast'?PetEvolution.splitCast(s,evo,processed,crit,armorLost):processed;f.hp=Math.max(0,f.hp-n);if(own&&n>0&&!ordinary&&(skillId||meterStart(s)?.context?.skillId))Roots.recoveryInterrupt(s);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;FateCombat.hit(s,f,enemy,{own,id,magic,ordinary,skill:!!(skillId||meterStart(s)?.context?.skillId),crit,dealt:Math.min(before,n),targetHp:before/(f.maxHp||enemy.hp)});const stagePet=PetEvolution.read(s);if(stagePet)PetEvolution.afterFoeChange(s,stagePet,before);return n+extra+signature;}
+raw=Legend.raw(s,Echo.raw(s,raw,magic,id,enemy),own,magic,id,skillId||meterStart(s)?.context?.skillId);const {n:rolled,crit,armorLost}=own?growthHeroDamage(s,raw,magic,rng):rollEnemyDamage(s,summonRaw(s,raw),magic,rng);const protectedHit=f.telegraph&&bossPhase(s,enemy)?.guard?Math.max(1,Math.floor(rolled*.85)):rolled;
+ const processed=Roots.directDamage(s,Rifts.legendDamage(s,protectedHit,own,ordinary,skillId||f.riftSkill)),before=f.hp;const n=evo&&evoMode==='cast'?PetEvolution.splitCast(s,evo,processed,crit,armorLost):processed;f.hp=Math.max(0,f.hp-n);if(own&&n>0&&!ordinary&&(skillId||meterStart(s)?.context?.skillId))Roots.recoveryInterrupt(s);if(own)growthLife(s,before-f.hp);else if(f.soulHeal){f.soulHeal=false;if(s.hp>0)s.hp=Math.min(maxHp(s),s.hp+Rifts.heal(s,Math.min((before-f.hp)*0.12,maxHp(s)*0.05)));}const extra=Echo.hit(s,f,before-f.hp,crit,id);f.hp=Math.max(0,f.hp-extra);if(id){(f.echoDamage??={})[id]=(f.echoDamage[id]||0)+(before-f.hp);}Legend.hit(s,own,magic,crit,before-f.hp,id);if(crit)note(s,`Критический удар: ${n}`);vfxEvent(s,f,'hit',{target:'enemy',amount:before-f.hp,rolled:n,magic,crit,...(skillId?{skillId}:{}),...(source?{source,speciesId:petSpecies(s,id)}:{})});const signature=own?BossSignature.hit(s,enemy,magic,crit,before-f.hp):0;FateCombat.hit(s,f,enemy,{own,id,magic,ordinary,skill:!!(skillId||meterStart(s)?.context?.skillId),crit,dealt:Math.min(before,n),targetHp:before/(f.maxHp||enemy.hp)});const stagePet=PetEvolution.read(s);if(stagePet)PetEvolution.afterFoeChange(s,stagePet,before);return n+extra+signature;}
 function damageHero(s,raw,magic=false,ordinary=false,skillId=null,heavy=false,evoRng=Math.random){const f=s.fight;if(f?.worldBoss)return 0;const enemy=enemies.find(e=>e.id===f.id);if(Roots.active(s))raw*=Roots.attackFactor(s,ordinary);if(!f.dom&&Rifts.active(s)){const q=Rifts.rules(s);if(q?.boss)raw*=1.15+.35*Math.min(1,q.lv/150);else if(q?.elite)raw*=1.2;}else if(!f.dom){if(enemy?.boss){const lv=enemy.lv;raw*=lv<=20?1.25:lv<=50?1.4:lv<=110?1.65:1+(.65+.35*Math.min(1,(lv-110)/40));}else if(f.elite)raw*=1.2;}if(f.dom){
  raw*=1.20+Math.min(.8,Math.max(0,f.elapsed-45)*.012);
  raw*=1-.03*Dominion.power(s,'guard')-.02*(s.activePet?Dominion.power(s,'guard',s.activePet):0);
@@ -366,11 +376,63 @@ if(f.shield>0){const absorbed=Math.min(dmg,f.shield);f.shield-=absorbed;dmg-=abs
 const evoIncoming={ordinary,heavy,boss:!!(enemy.boss||f.dom||Rifts.rules(s)?.boss),absorbed:evoAbsorbed,w};
 if(evo){const n=PetEvolution.extraGuard(s,evo,dmg,evoIncoming,w);dmg-=n;blocked+=n;}
 sustainBlocked=blocked;const classBlocked=Legend.deflect(s,dmg,heavy,ordinary);dmg-=classBlocked;blocked+=classBlocked;if(ordinary&&f.effects.r13Iron>0&&f.effects.weak<=0&&!enemies.find(e=>e.id===f.id).boss){const n=Math.min(f.r13IronBudget||0,Math.floor(dmg*.35));f.r13IronBudget-=n;dmg-=n;}dmg=Echo.fatal(s,Echo.guard(s,dmg,magic,ordinary));dmg=BossSignature.guard(s,dmg,magic,ordinary);s.hp=Math.max(0,s.hp-dmg);const hitTaken=beforeHp-s.hp;FateCombat.hurt(s,f,enemy,beforeHp,magic,heavy);report.received+=hitTaken;report.absorbed+=blocked;if(blocked)vfxEvent(s,f,'absorb',{source:'enemy',target:'hero',amount:blocked});if(hitTaken>0)vfxEvent(s,f,ordinary?'hit':'bossImpact',{source:'enemy',target:'hero',amount:hitTaken,skillId,magic,crit:false});Legend.guard(s,dmg,ordinary,sustainBlocked);if(evo)PetEvolution.afterHurt(s,evo,{...evoIncoming,lost:hitTaken},evoRng);return dmg;}
-function defeat(s,hit){meterFinish(s,'Поражение');vfxEvent(s,s.fight,'result',{clip:'loss'});if(Rifts.active(s)){Rifts.lose(s,'Поражение');return;}const f=s.fight,opponent=enemies.find(e=>e.id===f?.id);
+function defeat(s,hit){
+ const last=meterStart(s);
+ if(last)last.data.lossCause=hit==='heavy'?'heavy':s.mp<skillMp(s,'ward')?'dry':'pressure';
+ meterFinish(s,'Поражение');vfxEvent(s,s.fight,'result',{clip:'loss'});if(Rifts.active(s)){Rifts.lose(s,'Поражение');return;}const f=s.fight,opponent=enemies.find(e=>e.id===f?.id);
 DungeonRetry.onDefeat(s,hit);
 if(opponent?.id==='guard'&&!s.run&&!f.dom&&!f.elite&&!f.echoMeeting&&!f.tame&&!offlineRewardStates.has(s)&&!s.bosses.includes('guard')&&!s.guardRetryAdvice)s.guardRetryAdvice='visible';
 if(s.farm.enabled&&s.auto)s.farmReason='Поражение';s.run=null;s.auto=false;s.fight=null;s.hp=1;let loss=Math.floor(s.gold*.05);s.gold-=loss;note(s,`Поражение. Возвращение в лагерь. Потеря: ${loss} золота.`);if(opponent)heroReaction(s,'loss',opponent.name);}
-function resolve(s,k,rng,preMana=s.mp+skillMp(s,k)){const f=s.fight,a=skills[k],priorTelegraph=f.telegraph;if(Rifts.active(s))f.riftSkill=k;const pet=!a.legend&&(['huntcall'].includes(k)||a.effect==='petstrike');return vfxAction(s,f,{source:pet?'pet':'hero',skillId:k,speciesId:pet?petSpecies(s,s.activePet):null,heroAction:true,paid:skillMp(s,k)>0,started:!!a.cast,rng},()=>CardLink.run(s,k,()=>{const lesson=PM.lessonCondition(s,k),lessonReady=lesson==='execute'?f.hp<=(f.maxHp||enemies.find(e=>e.id===f.id)?.hp)*.4:!!lesson&&techniqueReady(s,lesson,Legend.info(s));identityBefore(s,k);const result=pet?growthAsPet(s,()=>resolveCore(s,k,rng)):resolveCore(s,k,rng);identityAfter(s,f,k);if(s.fight===f){PM.followUp(s,k,maxHp,maxMp,lessonReady);Legend.skill(s,k,priorTelegraph,preMana);if(priorTelegraph>0&&f.telegraph<=0)Rifts.legendHeavyResolved(s);}if(f.riftSkill)delete f.riftSkill;return result;}),()=>true);}
+// Milestone choices use existing technique operations. Snapshot the condition
+// before resolution and never cast recursively or consume an additional roll.
+const practiceChains=Object.freeze({
+ bolt:['weak','hero',.25],drain:['criticalHp','barrier',2],curse:['guard','bolt',.5],
+ ward:['heavy','stun',.5],stun:['heavy','signature',1],
+ arcane:['weak','drain',.5],cleave:['prey','hero',.5],bond:['wound','barrier',3],
+ astral:['lowMp','mana',3],onslaught:['guard','hero',.75],pack:['bond','pet',.75],
+ calamity:['charged','curse',1],renewal:['criticalHp','barrier',4],
+ sig_pyro:['burn','arcane',1],sig_frostseer:['slow','ward',1],
+ sig_bloodsage:['wound','drain',1],bastion:['heavy','hero',1],
+ frenzy:['wound','cleave',1],sig_assassin:['execute','hero',1],
+ sig_templar:['guard','stun',1],sig_ranger:['bleed','cleave',1],
+ huntcall:['bond','pet',1],spiritward:['wound','bond',1],
+ sig_dragonmaster:['bond','pet',.75],sig_wardenpet:['wound','barrier',4],
+ sig_soulbinder:['pair','pet',.75]
+});
+function practiceChain(s,k,n=s.skill[k]){
+ const a=skills[k],row=practiceChains[k];
+ if(!a||!row||!Number.isInteger(n)||n<6)return null;
+ const [condition,op,base]=row;
+ const bonus=[];
+ if(n>=8&&a.spec===s.spec&&a.spec){
+  const tree=Talent.bySpec[s.spec];
+  for(const branch of [0,1,2]){
+   const id=tree[branch*4].id;
+   if(s.legendTalents?.[id]>=2)bonus.push(branch);
+  }
+ }
+ return {condition,op,value:base*(n>=10?2:n>=8?1.5:1),bonus};
+}
+function practiceReady(s,k,chain=practiceChain(s,k)){
+ return !!s.fight&&!!chain&&techniqueReady(s,chain.condition,Legend.info(s));
+}
+function practicePay(s,chain){
+ const f=s.fight,{op,value,bonus}=chain;
+ if(Object.hasOwn(skills,op))f.cd[op]=Math.max(0,(f.cd[op]||0)-value);
+ else techniquePay(s,op==='barrier'?'ward':op,value);
+ for(const b of bonus){
+  if(b===0)techniquePay(s,'hero',.5);
+  if(b===1)techniquePay(s,'ward',3);
+  if(b===2){
+   const key='legend_'+s.spec+'_1';
+   if(f.cd[key]>0)f.cd[key]=Math.max(0,f.cd[key]-1);
+  }
+ }
+}
+function resolve(s,k,rng,preMana=s.mp+skillMp(s,k)){const f=s.fight,a=skills[k],priorTelegraph=f.telegraph;if(Rifts.active(s))f.riftSkill=k;const pet=!a.legend&&(['huntcall'].includes(k)||a.effect==='petstrike');return vfxAction(s,f,{source:pet?'pet':'hero',skillId:k,speciesId:pet?petSpecies(s,s.activePet):null,heroAction:true,paid:skillMp(s,k)>0,started:!!a.cast,rng},()=>CardLink.run(s,k,()=>{const lesson=PM.lessonCondition(s,k),lessonReady=lesson==='execute'?f.hp<=(f.maxHp||enemies.find(e=>e.id===f.id)?.hp)*.4:!!lesson&&techniqueReady(s,lesson,Legend.info(s));const chain=practiceChain(s,k),primed=practiceReady(s,k,chain);
+ identityBefore(s,k);const result=pet?growthAsPet(s,()=>resolveCore(s,k,rng)):resolveCore(s,k,rng);identityAfter(s,f,k);if(s.fight===f){PM.followUp(s,k,maxHp,maxMp,lessonReady);
+ if(primed&&f.hp>0)practicePay(s,chain);
+ Legend.skill(s,k,priorTelegraph,preMana);if(priorTelegraph>0&&f.telegraph<=0)Rifts.legendHeavyResolved(s);}if(f.riftSkill)delete f.riftSkill;return result;}),()=>true);}
 // LEGEND.3: ordered operations use the existing combat/reward pipeline.
 function techniqueReady(s,cond,info){const f=s.fight;switch(cond){
  case 'weak':return f.effects.weak>0;case 'burn':return f.identityBurn>0;
@@ -379,8 +441,8 @@ function techniqueReady(s,cond,info){const f=s.fight;switch(cond){
  case 'wound':return s.hp<=maxHp(s)*.7;case 'criticalHp':return s.hp<=maxHp(s)*.4;
  case 'lowMp':return s.mp<=maxMp(s)*.5;case 'charged':return info?.n>=2;
  case 'bond':return f.effects.bond>0&&!!s.pets[s.activePet];case 'pair':return !!s.pets[s.activePet]&&!!Echo.secondaryPet(s);
- case 'packguard':return f.packWardLeft>0&&f.packWard>0;case 'prey':return f.hp<=f.maxHp*.7;
- case 'execute':return f.hp<=f.maxHp*.4;default:return false;
+ case 'packguard':return f.packWardLeft>0&&f.packWard>0;case 'prey':return f.hp<=(f.maxHp||enemies.find(e=>e.id===f.id)?.hp)*.7;
+ case 'execute':return f.hp<=(f.maxHp||enemies.find(e=>e.id===f.id)?.hp)*.4;default:return false;
 }}
 function techniquePay(s,op,n){const f=s.fight;switch(op){
  case 'mana':s.mp=Math.min(maxMp(s),s.mp+n);break;
@@ -514,7 +576,7 @@ if(e.boss||meeting?.heavy||dungeonHeavy){if(f.telegraph>0){f.telegraph=Math.max(
  if(Roots.heavyWarn(s)){note(s,'Враг готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}
 }else{f.bossNext-=dt;if(f.bossNext<=0){f.telegraph=rift?Math.max(1.25,2/(1+(rift.aff.cast||0)/100)):2;note(s,'Босс готовит тяжёлую атаку!');vfxEvent(s,f,'bossWarn',{source:'enemy',target:'enemy'});}}}
 if(!oldTelegraph&&f.telegraph>0){const q=PetEvolution.read(s);if(q)PetEvolution.telegraph(s,q);}
-f.enemyNext-=dt*(rift?.form==='floodKeeper'?Rifts.scenarioTempo(s):1)*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:rift?.boss&&rift.mechanic==='frenzy'&&(rift.surge||f.hp<f.maxHp/2)?1.25:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.form==='glassKeeper'?Rifts.scenarioSwing(s,rift.interval):rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.fight===f&&s.hp<=0)defeat(s);}}
+f.enemyNext-=dt*(e.boss?(bossPhase(s,e)?.tempo||1):1)*(rift?.form==='floodKeeper'?Rifts.scenarioTempo(s):1)*(f.dom?.trait===1&&f.hp<f.maxHp/2?2:rift?.boss&&rift.mechanic==='frenzy'&&(rift.surge||f.hp<f.maxHp/2)?1.25:1)*Math.min(f.effects.r13Frost>0&&f.effects.weak<=0?.85:1,f.racial?.slow>0?1-.12*secondary():1,f.identitySlow>0?.90:1,BossSignature.speed(s));if(f.enemyNext<=0){f.enemyNext=rift?.form==='glassKeeper'?Rifts.scenarioSwing(s,rift.interval):rift?.interval??r[0];ordinaryEnemyHit(s,e,rng);if(s.fight===f&&s.hp<=0)defeat(s);}}
 function tick(s,rng=Math.random,seconds=1){if(!Number.isFinite(seconds)||seconds<=0)return;let left=Math.min(60,seconds);while(left>1e-8){const dt=Math.min(.25,left);step(s,rng,dt);left-=dt;}}
 const petEvolutionCanAfford=(s,cost)=>s.mp>=cost||PetEvolution.runeCan(s,PetEvolution.read(s),cost);
 function cast(s,k,rng=Math.random){if(s.fight?.worldBoss&&WorldBoss.settle(s))return false;rng=Rifts.random(s,rng);const f=s.fight,a=racialSkill(s,k),lv=s.skill[k];if(!f||!a||!lv||!canLearn(s,k)||((a.needsPet||['bond','huntcall','spiritward'].includes(k)||['petstrike','bond'].includes(a.effect))&&!s.pets[s.activePet])||!ready(f,k)||!petEvolutionCanAfford(s,skillMp(s,k)))return false;const preMana=s.mp,cost=skillMp(s,k),q=PetEvolution.read(s);s.mp-=cost;PetEvolution.spend(s,q,cost);f.cd[k]=practiceCooldown(a,lv);Echo.cooldown(s,k);if(a.cast){const plan=PetEvolution.tail(s,q,'cast',()=>speedPlan(a.cast,combatTraits(s).castSpeed,f.castCredit||0));f.castCredit=plan.credit;f.casting={key:k,left:plan.time,preMana};note(s,`Подготовка: ${a.name}`);vfxEvent(s,f,'castStart',{source:'hero',skillId:k,target:'hero'});}else resolve(s,k,rng,preMana);return true;}
@@ -535,4 +597,4 @@ function petShopQuote(s,id){
 function buy(s,k){if(s.fight||s.run)return false;if(Object.hasOwn(premium,k)){const a=premium[k];if(s[k]>0||s.crystals<a.price)return false;s.crystals-=a.price;s[k]=a.duration;return true;}if(k==='potion'){if(s.gold<15)return false;s.gold-=15;s.potions++;return true;}if(k==='boost'){if(s.crystals<5||s.boost)return false;s.crystals-=5;s.boost=180;return true;}if(k.startsWith('card:')){let p=k.slice(5);const q=petShopQuote(s,p);if(!q.unlocked||s.gold<q.price)return false;s.gold-=q.price;s.cards[p]++;return true;}const market={armorCubes:[45,'gold'],cubes:[45,'gold'],skillCubes:[65,'gold'],ruby:[80,'gold'],sapphire:[80,'gold'],amber:[80,'gold'],ancient:[4,'crystals'],powder:[3,'crystals'],restore:[5,'crystals'],mirror:[4,'crystals'],petPowder:[5,'crystals']};if(Object.hasOwn(market,k)){const [price,cur]=market[k];if(s[cur]<price)return false;s[cur]-=price;s[k]++;return true;}let g=Object.hasOwn(gear,k)?gear[k]:null;if(!g||g.dropOnly||s.lv<g.lv||s.owned.length>=ITEM_LIMIT||s.gold<g.price)return false;const id=grantGear(s,k);if(!id)return false;s.gold-=g.price;equip(s,id);return true;}
 function equip(s,k){if(s.fight||!s.owned.includes(k)||!gearFor(k)||s.lv<gearFor(k).lv||s.items[k].broken)return false;const slot=gearFor(k).slot;if(slot==='weapon')s.weapon=k;else if(slot==='armor')s.armor=k;else s.extraGear[slot]=k;syncUp(s);return true;}
 function upgrade(s,rng=Math.random){return enchant(s,s.weapon,rng);}
-export { recordAutoEncounterGift, Dominion, damageEnemy, win, battleGearReward, vfxEvent, rollEnemyDamage, beginFight, damageHero, offlineRewardStates, petEvolutionCanAfford, cast, potion, start, tick, step, petShopQuote, rewardMetaDefault, rewardMetaLoad, recordRiftStake, CITY_POTION_DROP, vfxObserve, vfxDrain, rewardReport, clearRewardReport, isValuableReward, petCast, learn, buy, equip, upgrade };
+export { bossPhase, practiceChain, practiceReady, recordAutoEncounterGift, Dominion, damageEnemy, win, battleGearReward, vfxEvent, rollEnemyDamage, beginFight, damageHero, offlineRewardStates, petEvolutionCanAfford, cast, potion, start, tick, step, petShopQuote, rewardMetaDefault, rewardMetaLoad, recordRiftStake, CITY_POTION_DROP, vfxObserve, vfxDrain, rewardReport, clearRewardReport, isValuableReward, petCast, learn, buy, equip, upgrade };

@@ -11,8 +11,8 @@ function gearRankDelta(g,current){return current?gearDisplayRank(g)-gearDisplayR
 function invRankDelta(k,g){const current=invEquipped(g.slot);return current&&current!==k?gearRankDelta(g,G.gearFor(current)):0;}
 function invRankArrow(delta){return delta?'<span class="inv-rank-delta '+(delta>0?'inv-up':'inv-down')+'" aria-hidden="true">'+(delta>0?'▲':'▼')+'</span>':'';}
 function invRankNote(g,current){if(!current)return '';const d=gearRankDelta(g,current);return LosI18n.t('inventory.ui.wornRank',{rank:gearDisplayRank(current)})+(d?' · '+(d>0?'▲ +':'▼ −')+Math.abs(d):LosI18n.t('inventory.ui.sameRank'));}
-function invReset(){invSlot='all';invSort='new';invSelected=null;invForge=false;invBulk=false;invMarked.clear();invReturnAction=null;gearFilter='all';gearPage=0;}
-function invFiltered(){const worn=G.equipped(s);let ids=s.owned.filter(k=>(gearFilter==='all'||gearFilter==='sets'&&!!G.setFamily(k)||gearFilter==='unique'&&!!G.gearFor(k).fate||gearFilter==='equipped'&&worn.includes(k)||gearFilter==='spare'&&!worn.includes(k)||gearFilter==='favorite'&&s.items[k].favorite===true)&&(invSlot==='all'||G.gearFor(k).slot===invSlot));if(invSort==='new')ids.reverse();else if(invSort==='rarity')ids.sort((a,b)=>G.rarityOf(s.items[b],G.gearFor(b))-G.rarityOf(s.items[a],G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv);else if(invSort==='rank')ids.sort((a,b)=>gearDisplayRank(G.gearFor(b))-gearDisplayRank(G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='level')ids.sort((a,b)=>G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='name')ids.sort((a,b)=>G.gearFor(a).name.localeCompare(G.gearFor(b).name,'ru'));return ids;}
+function invReset(){invQuality=invLine='all';invSlot='all';invSort='new';invSelected=null;invForge=false;invBulk=false;invMarked.clear();invReturnAction=null;gearFilter='all';gearPage=0;}
+function invFiltered(){const worn=G.equipped(s);let ids=s.owned.filter(k=>bagMatches(k)&&(gearFilter==='all'||gearFilter==='sets'&&!!G.setFamily(k)||gearFilter==='unique'&&!!G.gearFor(k).fate||gearFilter==='equipped'&&worn.includes(k)||gearFilter==='spare'&&!worn.includes(k)||gearFilter==='favorite'&&s.items[k].favorite===true)&&(invSlot==='all'||G.gearFor(k).slot===invSlot));if(invSort==='new')ids.reverse();else if(invSort==='rarity')ids.sort((a,b)=>G.rarityOf(s.items[b],G.gearFor(b))-G.rarityOf(s.items[a],G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv);else if(invSort==='rank')ids.sort((a,b)=>gearDisplayRank(G.gearFor(b))-gearDisplayRank(G.gearFor(a))||G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='level')ids.sort((a,b)=>G.gearFor(b).lv-G.gearFor(a).lv||s.items[b].plus-s.items[a].plus);else if(invSort==='name')ids.sort((a,b)=>G.gearFor(a).name.localeCompare(G.gearFor(b).name,'ru'));return ids;}
 const invConfirmKind={sellGear:'sell',invSellMarked:'bulkSell',invSalvageMarked:'bulkSalvage'};
 function inventoryQuote(action,ids){
  if(!ids.length||new Set(ids).size!==ids.length)return null;
@@ -104,7 +104,7 @@ function itemPropertyRows(k){
 }
 function itemPropertyRowsBase(k){const a=s.items[k],g=G.gearFor(k),rows=[],labels={atk:'Атака',def:'Защита',hp:LosI18n.t('battle.ui.health'),...masteryTraitNames};for(const st of Object.keys(labels)){const aff=['atk','def','hp'].includes(st)?(G.affixes[a.affix]?.[st]||0):0,extra=G.masteryItem(a,g,st),q=['atk','def','hp'].includes(st)?G.rarityBonus(a,g,st):0;if(aff)rows.push([labels[st],aff,'Свойство',st]);if(extra)rows.push([labels[st],extra,'Доп. свойство',st]);if(q)rows.push([labels[st],q,'Редкость',st]);}for(const stone of a.stones){const st=G.stoneTypes[stone]?.stat;if(st)rows.push([displayMaterial(stone),G.stoneValue(stone,g.rank),'Камень',st]);}return '<section class="item-stat-section"><h3>'+uiLabel("Дополнительные свойства")+'</h3>'+(rows.length?'<div class="item-property-grid">'+rows.map(([name,v,source,st])=>itemPropertyRow(uiLabel(name),LosI18n.t('inventory.ui.'+({Свойство:'property','Доп. свойство':'extra',Редкость:'rarity',Камень:'socket'})[source]),Object.hasOwn(masteryTraitNames,st)||source==='Камень'&&stonePercent(st)?percentBonus(v):infoSigned(v),a.broken)).join('')+'</div>':'<small>'+uiLabel("Нет дополнительных свойств")+'</small>')+(a.broken&&rows.length?'<small>'+uiLabel("Предмет повреждён: бонусы отключены.")+'</small>':'')+'</section>';}
 function itemHeroComparison(k){return itemHeroComparisonBase(k)+fateCompare(k);}
-function itemHeroComparisonBase(k){const preview=G.equipPreview(s,k),worn=G.equipped(s).includes(k);if(worn)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Этот предмет уже надет.")+'</small></section>';if(!preview)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Сравнение полного эффекта недоступно: предмет повреждён или не подходит по уровню.")+'</small></section>';const values=x=>{const z=G.stats(x),v=infoValues(x);return {...v,leech:Math.min(6,G.growthEffects(x).lifesteal+G.aw(x).lifesteal/100+G.Loot32.stat(x,'leech')),regen:G.growthRegenRates(x).mp,heal:Math.min(10,G.growthEffects(x).healPower+G.Loot32.stat(x,'heal'))+G.Talent.effect(x,'heal'),petPct:100*(G.petPower(x)-1),accuracy:z.accuracy,evasion:z.evasion,attackSpeed:z.attackSpeed,castSpeed:z.castSpeed,crit:z.crit*100,critMult:z.critMult*100};},before=values(s),after=values(preview),names={petPct:LosI18n.t('inventory.ui.petPower'),leech:'Вампиризм',regen:LosI18n.t('inventory.ui.manaRegen'),heal:LosI18n.t('inventory.ui.skillHealing'),...infoStatNames,hp:LosI18n.t('battle.ui.health'),mp:LosI18n.t('battle.ui.mana'),...masteryTraitNames,crit:LosI18n.t('inventory.ui.criticalChance'),critMult:LosI18n.t('inventory.ui.criticalPower')},rows=Object.keys(before).filter(st=>Math.abs(after[st]-before[st])>1e-8),percent=st=>Object.hasOwn(masteryTraitNames,st)||['petPct','leech','heal','crit','critMult'].includes(st);return '<section class="item-stat-section"><h3>'+uiLabel("Если надеть · итог героя")+'</h3>'+(rows.length?'<div class="item-hero-grid">'+rows.map(st=>{const d=after[st]-before[st],u=percent(st)?'%':st==='regen'?(LosI18n.language==='ru'?' MP/с':' MP/s'):'';return '<div class="item-hero-row"><span>'+esc(uiLabel(names[st]))+'<small>'+esc(infoNum(before[st])+u+' → '+infoNum(after[st])+u)+'</small></span><b class="'+(d>0?'inv-up':'inv-down')+'">'+esc(percent(st)?(d>0?'▲':'▼'):(d>0?'▲ ':'▼ ')+infoSigned(d)+(st==='regen'?u:''))+'</b></div>';}).join('')+'</div>':'<small>'+uiLabel("Характеристики героя не изменятся.")+'</small>')+'<small>'+uiLabel("Итог с лимитами. Условные эффекты показаны отдельно.")+'</small></section>';}
+function itemHeroComparisonBase(k){const preview=G.equipPreview(s,k),worn=G.equipped(s).includes(k);if(worn)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Этот предмет уже надет.")+'</small></section>';if(!preview)return '<section class="item-stat-section"><h3>'+uiLabel("Влияние на героя")+'</h3><small>'+uiLabel("Сравнение полного эффекта недоступно: предмет повреждён или не подходит по уровню.")+'</small></section>';const values=x=>{const z=G.stats(x),v=infoValues(x);return {...v,leech:G.growthLifeRates(x).percent,regen:G.growthRegenRates(x).mp,heal:G.growthHealBonus(x),petPct:100*(G.petPower(x)-1),accuracy:z.accuracy,evasion:z.evasion,attackSpeed:z.attackSpeed,castSpeed:z.castSpeed,crit:z.crit*100,critMult:z.critMult*100};},before=values(s),after=values(preview),names={petPct:LosI18n.t('inventory.ui.petPower'),leech:'Вампиризм',regen:LosI18n.t('inventory.ui.manaRegen'),heal:LosI18n.t('inventory.ui.skillHealing'),...infoStatNames,hp:LosI18n.t('battle.ui.health'),mp:LosI18n.t('battle.ui.mana'),...masteryTraitNames,crit:LosI18n.t('inventory.ui.criticalChance'),critMult:LosI18n.t('inventory.ui.criticalPower')},rows=Object.keys(before).filter(st=>Math.abs(after[st]-before[st])>1e-8),percent=st=>Object.hasOwn(masteryTraitNames,st)||['petPct','leech','heal','crit','critMult'].includes(st);return '<section class="item-stat-section"><h3>'+uiLabel("Если надеть · итог героя")+'</h3>'+(rows.length?'<div class="item-hero-grid">'+rows.map(st=>{const d=after[st]-before[st],u=percent(st)?'%':st==='regen'?(LosI18n.language==='ru'?' MP/с':' MP/s'):'';return '<div class="item-hero-row"><span>'+esc(uiLabel(names[st]))+'<small>'+esc(infoNum(before[st])+u+' → '+infoNum(after[st])+u)+'</small></span><b class="'+(d>0?'inv-up':'inv-down')+'">'+esc(percent(st)?(d>0?'▲':'▼'):(d>0?'▲ ':'▼ ')+infoSigned(d)+(st==='regen'?u:''))+'</b></div>';}).join('')+'</div>':'<small>'+uiLabel("Характеристики героя не изменятся.")+'</small>')+'<small>'+uiLabel("Итог с лимитами. Условные эффекты показаны отдельно.")+'</small></section>';}
 const DEV_ART={"shadow:bolt":"SA03-35","shadow:drain":"SA03-41","shadow:curse":"SA03-16","shadow:ward":"SA03-15","shadow:stun":"SA03-40","dawn:bolt":"SA03-36","dawn:drain":"SA03-33","dawn:curse":"SA03-09","dawn:ward":"SA03-11","dawn:stun":"SA03-47","wild:bolt":"SA03-22","wild:drain":"SA03-17","wild:curse":"SA03-08","wild:ward":"SA03-25","wild:stun":"SA03-18","innate:shadow":"SA03-10","innate:dawn":"SA03-29","innate:wild":"SA03-31","race_shadow_0":"SA02-20","race_shadow_1":"SA03-34","race_shadow_2":"SA02-41","race_shadow_3":"SA03-43","race_dawn_0":"SA03-48","race_dawn_1":"SA02-09","race_dawn_2":"SA02-11","race_dawn_3":"SA02-33","race_wild_0":"SA03-14","race_wild_1":"SA02-17","race_wild_2":"SA03-07","race_wild_3":"SA02-22","path_mage_0":"SA03-38","path_mage_1":"SA03-20","path_mage_2":"SA03-19","path_warrior_0":"SA03-13","path_warrior_1":"SA03-24","path_warrior_2":"SA03-12","path_summoner_0":"SA02-14","path_summoner_1":"SA02-31","path_summoner_2":"SA03-32","spec_chaos_0":"SA03-50","spec_oracle_0":"SA02-38","spec_pyro_0":"SA03-03","spec_frostseer_0":"SA03-02","spec_bloodsage_0":"SA03-45","spec_guardian_0":"SA03-39","spec_ravager_0":"SA03-42","spec_assassin_0":"SA02-43","spec_templar_0":"SA02-48","spec_ranger_0":"SA03-37","spec_beast_0":"SA03-21","spec_spirit_0":"SA02-29","spec_dragonmaster_0":"SA03-30","spec_wardenpet_0":"SA02-24","spec_soulbinder_0":"SA02-35"};const DEV_ART_ENABLED=true;
 
 let awOpenId=null,awLocks=new Set(),awPickIndex=-1;
@@ -241,3 +241,82 @@ function lootAct([op,arg]){
 document.addEventListener('change',event=>{
  if(event.target.matches?.('select[data-loot-exact]'))act('lootForge:exactKey:'+event.target.value);
 });
+
+
+// Filters are local to the current bag and never stored in the save.
+let invQuality='all',invLine='all';
+function bagMatches(k){
+ const a=s.items[k];
+ return (invQuality==='all'||G.rarityOf(a,G.gearFor(k))===Number(invQuality))&&
+  (invLine==='all'||a.lines?.some(l=>l.key===invLine));
+}
+function bagFilters(){
+ const keys=[...new Set(s.owned.flatMap(k=>(s.items[k].lines||[]).map(l=>l.key)))];
+ if(invLine!=='all'&&!keys.includes(invLine))keys.push(invLine);
+ const choices=(key,label,value,rows)=>'<label><select data-bag="'+key+'" aria-label="'+esc(label)+'"><option value="all">'+esc(label)+'</option>'+rows.map(([id,text])=>'<option value="'+esc(String(id))+'" '+(String(id)===value?'selected':'')+'>'+esc(text)+'</option>').join('')+'</select></label>';
+ return '<div class="inv-selects bag-qualities">'+choices('quality',pmText('Все редкости','All rarities'),invQuality,G.rarityNames.map((_,i)=>[i,displayName('rarity',i)]))+choices('line',pmText('Все свойства','All modifiers'),invLine,keys.map(k=>[k,displayName('lootStat',k)]))+'</div>';
+}
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(!s||tab!=='inventory'||!el.matches('select[data-bag]'))return;
+ if(el.dataset.bag==='quality')invQuality=el.value;else invLine=el.value;
+ gearPage=0;invMarked.clear();render();
+});
+
+// Device-local references only. Revalidate every item and buy ranks through
+// the normal training path on a disposable copy before touching the hero.
+function loadoutKey(slot){
+ return 'summoners-loadout-037:'+JSON.stringify([s.name,s.race,s.path,s.spec,slot]);
+}
+function readKit(slot){
+ try{return JSON.parse(localStorage.getItem(loadoutKey(slot)))}catch{return null}
+}
+function kitIdle(){
+ return storeOk&&!s.fight&&!s.run&&!s.auto&&!s.offlineTarget&&!s.pendingLoot&&!invBulk&&!safeConfirmState;
+}
+function previewKit(kit){
+ if(!kitIdle()||!kit||!Array.isArray(kit.gear)||!kit.gear.length||kit.gear.length>Object.keys(G.slots).length)return null;
+ const T=G.Talent,target=T.valid(s,kit.talents);
+ if(!target||!kit.talents)return null;
+ const copy=structuredClone(s),slots=new Set();
+ for(const k of kit.gear){
+  if(typeof k!=='string'||!copy.owned.includes(k)||!copy.items[k])return null;
+  const item=copy.items[k],slot=G.gearFor(k)?.slot;
+  if(!slot||slots.has(slot)||item.proposal||item.awaken?.pending||!G.equip(copy,k))return null;
+  slots.add(slot);
+ }
+ if(T.spent(copy)&&!T.reset(copy))return null;
+ for(const d of T.bySpec[s.spec]||[]){
+  for(let i=0;i<(target[d.id]||0);i++)if(!T.train(copy,d.id))return null;
+ }
+ copy.hp=Math.min(s.hp,G.maxHp(copy));copy.mp=Math.min(s.mp,G.maxMp(copy));
+ return copy;
+}
+function loadoutView(){
+ if(!s.spec)return '';
+ const off=!kitIdle();
+ const body=[1,2,3].map(i=>{
+  const kit=readKit(i),name=pmText('Набор ','Set ')+i;
+  const description=kit&&Array.isArray(kit.gear)?kit.gear.length+pmText(' вещей',' items'):pmText('Пусто','Empty');
+  return '<div class="kit-row"><span>'+name+'<small>'+description+'</small></span>'+btn(pmText('Записать','Store'),'kitSave:'+i,off)+btn(pmText('Применить','Apply'),'kitUse:'+i,off||!kit)+'</div>';
+ }).join('');
+ return eraFold('kits',pmText('Наборы экипировки и талантов','Equipment and talent sets'),'<small>'+pmText('На этом устройстве. Пустые слоты не меняются. Записанные вещи можно продать, ставь ★ для защиты.','On this device. Empty slots stay unchanged. Mark items ★ to protect them from sale.')+'</small>'+body);
+}
+function kitAction(action,slot){
+ if(!kitIdle()||!s.spec||!['1','2','3'].includes(slot))return;
+ const kit=readKit(slot);
+ if(action==='kitSave'){
+  if(kit&&!confirm(pmText('Перезаписать набор ','Replace set ')+slot+'?'))return;
+  try{localStorage.setItem(loadoutKey(slot),JSON.stringify({gear:G.equipped(s).filter(Boolean),talents:s.legendTalents||{}}))}
+  catch{alert(pmText('Нет места для набора.','Cannot store this set.'))}
+ }else{
+  const next=previewKit(kit);
+  if(!next){alert(pmText('Проверь вещи, уровень, JP и незавершённые улучшения.','Check items, level, JP and pending upgrades.'));return;}
+  if(!confirm(pmText('Применить набор ','Apply set ')+slot+'?\nJP '+s.jp+' → '+next.jp+'\n'+pmText('Атака ','Attack ')+G.attack(s)+' → '+G.attack(next)+'\nHP '+G.maxHp(s)+' → '+G.maxHp(next)))return;
+  const previous=s;
+  s=next;
+  if(!save()){s=previous;alert(pmText('Набор не применён.','The set could not be applied.'))}
+  else invReset();
+ }
+ render();
+}

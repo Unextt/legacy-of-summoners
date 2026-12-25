@@ -450,7 +450,7 @@ function sync(){
   const select=document.querySelector('#world-quality');
   if(select&&select.value!==mode)select.value=mode;
   const root=document.querySelector('#info-overlay')||(document.body.matches('.art-entry,.world-launch')?document:document.querySelector('#app'));
-  const enabled=quality&&!reduce.matches&&!suspended;
+  const enabled=quality&&document.body?.dataset.pulse!=='off'&&!reduce.matches&&!suspended;
   const nodes=enabled?[...root.querySelectorAll('.world-layer')]:[];
   for(const [node,row] of live)if(!nodes.includes(node)||node.dataset.src!==row.path){
     visibility.unobserve(node);resize.unobserve(node);detach(row);live.delete(node);

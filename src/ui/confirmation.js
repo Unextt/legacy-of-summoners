@@ -103,6 +103,7 @@ function finishSafeConfirm(action){
  }else if(q.kind==='petEvolve'){
   if(action==='accept'&&safeConfirmValid(q)){
    done=rootsPersist(()=>G.evolvePet(s,q.id),journal.read);
+   if(done)pulseHighlightOnce('.p24 .panel');
    if(!done)message=safeConfirmText('transaction.failed');
   }
  }else if(q.kind==='career'){

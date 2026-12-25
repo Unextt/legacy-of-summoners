@@ -738,8 +738,8 @@
     "Legacy of Summoners — R1.4"
   ],
   "app.patch": [
-    "V0.36.25 · Исправление сундуков",
-    "V0.36.25 · Chest hotfix"
+    "V0.37.0 · Пробуждение силы",
+    "V0.37.0 · Awakening of Power"
   ],
   "app.candidate": [
     "Обновление R1.4.1",

@@ -186,7 +186,7 @@ function pets(){
  else if(q.pane==='gear')pane=`<section class="ui21-pet-section" id="ui21PetGear"><h3 class="growth-section-title">${uiLabel("Экипировка существа")}</h3>${compGearView(id)}${[['weapon',LosI18n.t('pet.ui.compWeapon'),LosI18n.t('pet.ui.gearWeaponDesc')],['armor',LosI18n.t('pet.ui.compArmor'),LosI18n.t('pet.ui.gearArmorDesc')]].map(([k,n,desc])=>item(uiLabel(n)+' '+p.gear[k]+'/5',desc,'petGear:'+id+':'+k,G.petGearCost(p,k)+' 🪙',busy||p.gear[k]>=5||s.gold<G.petGearCost(p,k))).join('')}</section>`;
  else if(q.pane==='enchant')pane=`<section class="ui21-pet-section" id="ui21PetEnchant"><h3 class="growth-section-title">${LosI18n.t('ui.fragment.113')}${p.plus}/5</h3>${petEnchantView(s,id)}<small>${LosI18n.t('ui.fragment.114')}${Math.round(G.petEnchantChance(p)*100)}%${LosI18n.t('pet.ui.enchantCost',{gold:100*(p.plus+1),dust:s.petPowder})}${LosI18n.t('ui.fragment.115')}</small>${ids.filter(k=>k!==id&&G.petSpecies(s,k)===G.petSpecies(s,id)&&G.petRole(s,k)==='reserve'&&!s.echo.quality[k]&&s.echo.second!==k&&!s.pets[k].favorite&&!s.pets[k].plus&&!s.pets[k].gear.weapon&&!s.pets[k].gear.armor).map(k=>`<div class="item"><h3>${LosI18n.t('ui.fragment.112')}${k} · ${petLevelText(s.pets[k].lv)}</h3><div class="grid">${btn('Объединить','petEnchant:'+id+':'+k+':normal',busy||p.plus>=5||s.gold<100*(p.plus+1))}${btn('С защитой','petEnchant:'+id+':'+k+':protect',busy||p.plus>=5||s.gold<100*(p.plus+1)||!s.petPowder)}</div></div>`).join('')||'<p><small>'+uiLabel("Нет подходящих доноров.")+'</small></p>'}</section>`;
  else pane=petTraining24(id,q);
- return `<div class="p24">${nav}<section class="panel p24-book">${eraActivity()}${G.Echo.dualAllowed(s)?`<div class="grid"><span><small>${uiLabel("Призыв I")}</small><br><b>${s.activePet?esc(displayName('pet',G.petSpecies(s,s.activePet))):uiLabel('Свободно')}</b></span><span><small>${uiLabel("Призыв II")}</small><br><b>${G.Echo.secondaryPet(s)?esc(displayName('pet',G.petSpecies(s,G.Echo.secondaryPet(s)))):uiLabel('Свободно')}</b></span></div>`:''}${card}${collection}
+ return `<div class="p24">${nav}<section class="panel p24-book">${eraActivity()}${petRelayView()}${G.Echo.dualAllowed(s)?`<div class="grid"><span><small>${uiLabel("Призыв I")}</small><br><b>${s.activePet?esc(displayName('pet',G.petSpecies(s,s.activePet))):uiLabel('Свободно')}</b></span><span><small>${uiLabel("Призыв II")}</small><br><b>${G.Echo.secondaryPet(s)?esc(displayName('pet',G.petSpecies(s,G.Echo.secondaryPet(s)))):uiLabel('Свободно')}</b></span></div>`:''}${card}${collection}
  <div class="p24-roles">${[['active',LosI18n.t('pet.ui.assign.active')],['belt',LosI18n.t('pet.ui.assign.belt')],['farm',LosI18n.t('pet.ui.assign.farm')],['reserve',LosI18n.t('pet.ui.assign.reserve')]].map(([r,n])=>btn(role===r?petRoleText(r):n,'petRole:'+id+':'+r,busy||role===r||r==='belt'&&s.petBelt.length>=G.beltSlots(s),role===r?'selected':'')).join('')}</div>${G.Echo.dualAllowed(s)&&(s.echo.second===id||role==='reserve')?btn(s.echo.second===id?LosI18n.t('pet.ui.secondRecall'):LosI18n.t('pet.ui.secondSummon'),'echoSecond:'+id,busy||!!s.run||(!s.activePet&&s.echo.second!==id),'full'):''}${petReleaseControls(id)}</section>
  <div class="panel p24-sub"><div class="p24-roles">${[['skills',LosI18n.t('nav.skills')],['growth','Развитие'+(ready?' ↑':'')],['gear','Вещи'+(gearReady?' ↑':'')],['enchant',LosI18n.t('pet.ui.enchantTab',{rank:p.plus})]].map(([a,n])=>btn(n,'p24:pane:'+a,false,q.pane===a?'selected':'')).join('')}</div>${pane}</div></div>`;
 }
@@ -204,3 +204,12 @@ function compGearView(id){
  }).join('')+'<h3 class="growth-section-title">'+uiLabel("Улучшения")+'</h3>';
 }
 function compIcon(id){return '<img width="40" height="40" style="object-fit:contain" alt="" src="assets/fate/companions/'+id+'.webp">';}
+
+function petRelayView(){
+ const id=G.Echo.secondaryPet(s),q=G.Echo.relay(s,id);
+ if(!q)return '';
+ const n=infoNum(q.value);
+ const effect=q.style==='attack'?pmText('Автоатака I раньше на ','Pet I attacks sooner by ')+n+pmText(' с','s'):
+ q.style==='guard'?pmText('Откат навыка I −','Pet I cooldown −')+n+pmText(' с','s'):'+'+n+' MP';
+ return '<small class="pet-relay">'+pmText('При навыке II · ','On pet II skill · ')+effect+pmText('. Усиливают эволюция II и разные роли.','. Scales with pet II evolution and different roles.')+'</small>';
+}

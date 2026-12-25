@@ -452,10 +452,21 @@ const Echo = (() => {
     }
     return true;
   }
+  // The secondary pet complements the lead pet. Reuse its real cooldown
+  // so saving, switching to auto or reloading never repeats a relay.
+  function relay(s,id){
+    if(!id||secondaryPet(s)!==id)return null;
+    const style=petStyle(petSpecies(s,id)),lead=petStyle(petSpecies(s,s.activePet));
+    const tier=Math.min(3,Math.max(1,s.pets[id].stage||1));
+    return {style,lead,value:(style==='attack'?.25:style==='guard'?1:2)*(tier+(lead!==style?1:0))};
+  }
   function support(s,id,rng=Math.random){
     rng=Rifts.random(s,rng);const f=s.fight;
     if(!id||!f||id!==secondaryPet(s)||!proc(f,'secondSkill',petRules[petSpecies(s,id)].cd+2))return false;
-    const style=petStyle(petSpecies(s,id));
+    const {style,value}=relay(s,id);
+    if(style==='attack'&&f.petNext>.25)f.petNext=Math.max(.25,f.petNext-value);
+    if(style==='guard'&&f.petCd>0)f.petCd=Math.max(0,f.petCd-value);
+    if(style==='heal')s.mp=Math.min(maxMp(s),s.mp+value);
     vfxEvent(s,f,'skill',{source:'pet2',target:'pet2',skillId:'support'});
     if(style==='attack'){
       damageEnemy(s,petAttack(s,id)*petPower(s)*.75,false,rng,'pet2','support');if(!f.hp)win(s,rng);
@@ -483,6 +494,6 @@ const Echo = (() => {
       if(s.fight!==f)return;
     }
   }
-  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,wingTechnique,wingAct,stat:cachedStat,raw,hit,guard,fatal,cooldown,lootBias,reward,meeting,applyMeeting,special,support,petTick};
+  return {rarity,quality,unlock,slots,limit,effects,catalog,chest,chestQuality,loot,relicWeights,meetings,talents,kindNames,blank,restore,random,createItem,grantRift,put,takeConverted,lastConverted,count,mayWear,equip,store,lock,disposeQuote,dispose,claim,open,recycle,dropChest,petStyle,dualAllowed,secondaryPet,petQuality,setSecond,upgradeCosts,changeQuality,improvePet,cardCounts,nextCard,cardDrop,wingBonuses,wingTechnique,wingAct,stat:cachedStat,raw,hit,guard,fatal,cooldown,lootBias,reward,meeting,applyMeeting,special,support,relay,petTick};
 })();
 export { Echo };

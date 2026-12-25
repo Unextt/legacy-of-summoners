@@ -3,7 +3,7 @@ const vfxMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const vfxNodes=new Map(),vfxReactions=new Map();
 const vfxAnchor=target=>app.querySelector('[data-vfx="'+target+'"]');
 const battleVisible=()=>!!(s?.fight&&tab==='hunt'&&!document.hidden&&!infoStack.length&&!battlePaused());
-const vfxVisible=()=>vfxEnabled&&battleVisible();
+const vfxVisible=()=>pulseMode!=='off'&&vfxEnabled&&battleVisible();
 function vfxClear(){
  document.body.classList.remove('v019-active');
  for(const n of vfxNodes.values())n.remove();
@@ -22,7 +22,7 @@ function collectBattleVfx(){
  }
  if(vfxState!==s&&vfxState)G.vfxObserve(vfxState,false);
  if(prior!==s?.fight||!vfxVisible())vfxClear();
- if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
+ if(prior&&prior!==s?.fight&&prior.hp<=0&&s===vfxState&&pulseMode!=='off'&&vfxEnabled&&!document.hidden&&tab==='hunt'&&!infoStack.length){
   const final=events.filter(e=>e.fight===prior);
   vfxFinalHit(final);
  }
@@ -51,7 +51,7 @@ function vfxPosition(){
 }
 function vfxLabel(side,content,kind,priority,tag=false){
  const key=side+(tag?'cast':'number');
- const limit=tag?1:3;
+ const limit=tag||pulseMode==='low'?1:3;
  const used=[...vfxNodes.values()].filter(n=>n.key===key);
  if(used.length>=limit){
   const victim=used.reduce((a,b)=>a.priority<=b.priority?a:b);
@@ -73,12 +73,12 @@ function vfxLabel(side,content,kind,priority,tag=false){
 }
 function pulseAbility(e){
  const k=e.skillId,id=e.source==='pet2'?G.Echo.secondaryPet(s):e.source==='pet'?s.activePet:null;
- if(e.source==='enemy')return [skillArt(k==='corruption'?'curse':'cleave'),k==='corruption'?'Порча разлома':'Тяжёлая атака'];
- if(k&&Object.hasOwn(G.skills,k))return [skillArt(k),G.racialSkill(s,k).name];
+ if(e.source==='enemy')return [skillArt(k==='corruption'?'curse':'cleave'),k==='corruption'?pmText('Порча разлома','Rift corruption'):pmText('Тяжёлая атака','Heavy attack')];
+ if(k&&Object.hasOwn(G.skills,k))return [skillArt(k),displaySkillName(s,k)];
  if(!id)return null;
  const species=G.petSpecies(s,id);
- const special=k==='special',label=special?echoSpecialText(id):e.source==='pet2'?echoSupportedSkill(id):G.petRules[species].skill;
- return [special?echoArt(G.Echo.petStyle(species),'special'):petArt(G.pets[species],'mini',species,s.pets[id].stage),'П'+(e.source==='pet2'?2:1)+' · '+label];
+ const special=k==='special',label=special?echoSpecialText(id):e.source==='pet2'?echoSupportedSkill(id):displayName('petSkill',species);
+ return [special?echoArt(G.Echo.petStyle(species),'special'):petArt(G.pets[species],'mini',species,s.pets[id].stage),pmText('П','P')+(e.source==='pet2'?2:1)+' · '+label];
 }
 function pulseTag(e){
  const pair=pulseAbility(e);if(!pair)return;
@@ -87,27 +87,30 @@ function pulseTag(e){
 }
 function pulseText(e){
  const amount=Math.ceil(e.amount||0);
- if(e.type==='miss')return ['Мимо','miss',1];
- if(e.type==='dodge')return ['Уклонение','dodge',2];
- if(e.type==='bossInterrupt')return ['Прервано','interrupt',6];
+ if(e.type==='miss')return [pmText('Мимо','Miss'),'miss',1];
+ if(e.type==='dodge')return [pmText('Уклонение','Dodge'),'dodge',2];
+ if(e.type==='bossInterrupt')return [pmText('Прервано','Interrupted'),'interrupt',6];
  if(!amount)return;
  if(e.type==='heal')return ['+'+amount,'heal',3];
- if(e.type==='shield')return ['Щит +'+amount,'shield',3];
- if(e.type==='absorb')return ['Щит '+amount,'absorb',3];
- if(e.type==='bleed')return [amount,'periodic',1];
+ if(e.type==='shield')return [pmText('Щит +','Shield +')+amount,'shield',3];
+ if(e.type==='absorb')return [pmText('Щит ','Shield ')+amount,'absorb',3];
+ if(e.type==='bleed')return [amount,'periodic '+(e.skillId==='curse'?'poison':e.skillId?'burn':'bleed'),1];
  if(e.type==='hit'||e.type==='bossImpact'){
   const type=e.source==='enemy'?'enemy':e.source.startsWith('pet')?'pet':e.skillId?'skill':'basic';
   return [amount+(e.crit?'!':''),type+(e.crit?' critical':''),e.crit?5:e.skillId?3:2];
  }
 }
 function pulseReact(el,kind,crit=false){
- if(!el?.animate||vfxMotion.matches||!vfxEnabled)return;
+ if(!el?.animate||vfxMotion.matches||!vfxEnabled||pulseMode==='low')return;
  const prior=vfxReactions.get(el);
  if(prior?.priority> (crit?3:kind==='attack'?1:2))return;
  prior?.cancel();
  const dir=el.closest('.battle-enemy')?-1:1;
- const x=kind==='heal'?0:dir*(kind==='attack'?3:crit?-6:-3);
- const a=el.animate([{translate:'0px',filter:'brightness(1)'},{translate:x+'px',filter:kind==='heal'?'brightness(1.13) saturate(1.3)':crit?'brightness(1.27)':'brightness(1.1)',offset:.28},{translate:'0px',filter:'brightness(1)'}],{duration:crit?265:kind==='heal'?300:185,easing:'ease-out'});
+ const dodge=kind==='dodge',protect=kind==='absorb'||kind==='shield',heal=kind==='heal';
+ const x=heal||protect?0:dir*(kind==='attack'?5:dodge?-8:crit?-6:-3);
+ const y=heal?-3:dodge?-2:0;
+ const glow=protect?'drop-shadow(0 0 5px #8cd5fd)':heal?'drop-shadow(0 0 5px #7ceaae)':crit?'brightness(1.27)':'brightness(1.1)';
+ const a=el.animate([{translate:'0px',filter:'brightness(1)'},{translate:x+'px '+y+'px',filter:glow,offset:.28},{translate:'0px',filter:'brightness(1)'}],{duration:crit?265:kind==='heal'?300:185,easing:'ease-out'});
  a.priority=crit?3:kind==='attack'?1:2;
  vfxReactions.set(el,a);
  a.onfinish=()=>{if(vfxReactions.get(el)===a)vfxReactions.delete(el)};
@@ -129,18 +132,19 @@ function vfxFinalHit(events){
  vfxNodes.set('end',{el:node,remove,side:'end'});
 }
 function paintBattleVfx(events){
+ pulseMilestone();
  document.body.classList.toggle('v019-active',vfxVisible());
  if(!vfxVisible())return;
  for(const e of events){
-  shadowPilotEvent(e);
+  if(pulseMode!=='low')shadowPilotEvent(e);
   const label=pulseText(e);
   if(e.type==='bossInterrupt')vfxNodes.get('enemycast-1')?.remove();
   if(label)vfxLabel(e.target,...label);
   if(['skill','bossWarn'].includes(e.type)||e.skillId==='corruption')pulseTag(e);
   if(['hit','bossImpact','skill','miss','dodge'].includes(e.type))pulseReact(vfxAnchor(e.source),'attack');
-  if(['hit','bossImpact','bossInterrupt','heal','absorb'].includes(e.type))pulseReact(vfxAnchor(e.target),e.type,e.crit||e.type==='bossInterrupt');
+  if(['hit','bossImpact','bossInterrupt','heal','absorb','shield','dodge'].includes(e.type))pulseReact(vfxAnchor(e.target),e.type,e.crit||e.type==='bossInterrupt');
  }
- heroAbilityPaint(events);
+ if(pulseMode!=='low')heroAbilityPaint(events);
  vfxPosition();
 }
 function toggleVfx(){vfxEnabled=!vfxEnabled;try{localStorage.setItem('summoners-vfx-enabled-v0131',vfxEnabled?'1':'0')}catch{}vfxClear();render();}
@@ -208,3 +212,35 @@ function smoothSync(now=performance.now()){
   else if(smoothTimer!==null){cancelAnimationFrame(smoothTimer);smoothTimer=null;}
 }
 vfxMotion.addEventListener('change',()=>smoothSync());
+
+// Presentation only. Keep the existing queues, motion preference and effects toggles.
+const pulseModes=['low','medium','high','off'];
+let pulseMode='medium',pulseReward=null,pulseHighlight=null;
+try{const m=localStorage.getItem('summoners-pulse-quality');if(pulseModes.includes(m))pulseMode=m}catch{}
+function pulseQualitySetting(){
+ const label=pmText('Качество эффектов','Effect quality');
+ const names=LosI18n.language==='ru'?['Минимальное','Стандартное','Высокое','Отключены']:['Minimal','Standard','High','Off'];
+ return '<label class="world-setting">'+label+'<select id="pulse-mode">'+pulseModes.map((m,i)=>'<option value="'+m+'" '+(m===pulseMode?'selected':'')+'>'+names[i]+'</option>').join('')+'</select></label>';
+}
+document.addEventListener('change',e=>{
+ if(e.target.id!=='pulse-mode'||!pulseModes.includes(e.target.value))return;
+ pulseMode=e.target.value;
+ try{localStorage.setItem('summoners-pulse-quality',pulseMode)}catch{}
+ vfxClear();render();window.WorldFX?.sync();
+});
+function pulseHighlightOnce(selector){
+ if(pulseMode==='low'||pulseMode==='off'||vfxMotion.matches||!vfxEnabled||document.hidden)return;
+ pulseHighlight=selector;
+}
+function pulseMilestone(){
+ const result=s&&G.rewardReport(s)?.last;
+ if(result!==pulseReward){
+  pulseReward=result;
+  if(result?.values?.levels>0)pulseHighlightOnce('.era-face');
+  else if(result?.items?.some(x=>x.status==='kept'&&(x.rarity>=3||x.type==='boss')))pulseHighlightOnce('.loot-panel');
+ }
+ if(!pulseHighlight)return;
+ const el=app.querySelector(pulseHighlight);pulseHighlight=null;
+ if(!el?.animate||document.hidden||vfxMotion.matches||pulseMode==='off')return;
+ el.animate([{boxShadow:'inset 0 0 0 #fcca8000'},{boxShadow:'inset 0 0 18px #fcca8080',offset:.27},{boxShadow:'inset 0 0 0 #fcca8000'}],{duration:680});
+}
