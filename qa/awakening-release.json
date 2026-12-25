@@ -1,0 +1,2539 @@
+{
+  "stage": "V0.37 · Пробуждение силы",
+  "date": "2026-12-25",
+  "branch": "codex/v037-awakening",
+  "target": "main",
+  "base": "ca6366098a64e29a288fdd70aa8c53680a6002aa",
+  "tested": "77e7176fd91fdd76d934d2d3f119d6b6cd32d335",
+  "ci": {
+    "run": 51785718513,
+    "jobs": [
+      [
+        160095257635,
+        "mobile (webkit)",
+        "success"
+      ],
+      [
+        160095257888,
+        "mobile (chromium)",
+        "success"
+      ],
+      [
+        160095257911,
+        "existing (full)",
+        "success"
+      ],
+      [
+        160095257990,
+        "existing (fast)",
+        "success"
+      ],
+      [
+        160095258069,
+        "existing (targeted)",
+        "success"
+      ]
+    ],
+    "artifacts": [],
+    "duration": "FULL 12:33:30–12:44:36 UTC по журналу",
+    "commands": [
+      "npm ci --no-audit",
+      "npm run build",
+      "npm run check",
+      "npm run qa:fast",
+      "npm run qa:targeted",
+      "npm run qa:full",
+      "node qa/awakening-saves.cjs",
+      "node qa/awakening-rules.cjs",
+      "node qa/fate-rework-challenge.cjs",
+      "node qa/awakening.cjs --fate",
+      "node qa/awakening-{browser,offline,effects}.cjs {chromium,webkit}"
+    ]
+  },
+  "sha256": {
+    "summoners-v010c-demo.html": "81ccd236bf10987ea31c4d414051f02f26441c79315fba4fe246cf557a405b0b",
+    "index.html": "0fe3dfb4779d7e33736a0a7fd4bd0bcdbd0dc09838f71e59a5cc9785ae97400f",
+    "sw.js": "53c96d97fc5e6f3881aad63ddc181543da9021c3d6ba3fa9ac031bc1b7293883",
+    "i18n.js": "df51735f803485b675b0fc966e9a6b53b69700697eeeeb667a349d3ed950dc12",
+    "pwa.js": "f0b019e8a6c246fef1a73eb6dd73aadae761e3b8eaf45961bae5f992d23f97a5",
+    "manifest.webmanifest": "49340f044a520d5c60d030c6391c80e6a45a08d296f571de8fb34a63680c558a",
+    "world-fx.js": "c73a08d42ab2d1da086905ef0110e8509ede4caafdd2bd6f2b85215b9ff24781"
+  },
+  "offline": {
+    "files": 1339,
+    "bytes": 88178306,
+    "cache": "V0.37-a2c0c281dc4a988b",
+    "reopen": [
+      "chromium",
+      "webkit"
+    ],
+    "syntheticUpgrade": "V0.36.25 → V0.37 Chromium, same local origin, worker transition, cold start after closing server, compared hero, items, JP, skill, gold, dust, wins",
+    "levels": 150,
+    "richSaves": 15
+  },
+  "interface": {
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "screens": 23,
+    "allSpecs": 15,
+    "translatedTechniques": 45,
+    "finalEffects": 15,
+    "soak": "96 × 50 simulated seconds, 39 casts per test, 4 settings, 0 remaining tracked marks or reactions. 555 DOM nodes and 53 listeners in each of 8 samples."
+  },
+  "fate": {
+    "rows": 18,
+    "summary": {
+      "control": {
+        "wins": 0,
+        "timeouts": 0,
+        "minSeconds": 13,
+        "minWinSeconds": null,
+        "procDamage": 0,
+        "medianBossRemaining": 89.22
+      },
+      "olderUnique": {
+        "wins": 0,
+        "timeouts": 0,
+        "minSeconds": 13,
+        "minWinSeconds": null,
+        "procDamage": 0,
+        "medianBossRemaining": 89.02
+      },
+      "updatedUnique": {
+        "wins": 0,
+        "timeouts": 0,
+        "minSeconds": 13,
+        "minWinSeconds": null,
+        "procDamage": 49511,
+        "medianBossRemaining": 89.1
+      }
+    },
+    "phaseDeltaRows": 12,
+    "controls": "pre-phase isolated VM vs historical, untouched runtime vs ff528c1, 0 unexpected procs"
+  },
+  "endgame": {
+    "standardFate": [
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          0,
+          1
+        ],
+        "seed": 100,
+        "after": {
+          "id": "dragon",
+          "seconds": 28.25,
+          "dmg": 630000,
+          "outcome": "win",
+          "casts": 26
+        }
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "seed": 100,
+        "after": {
+          "id": "dragon",
+          "seconds": 70,
+          "dmg": 1038409,
+          "outcome": "loss",
+          "casts": 65
+        }
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 100,
+        "after": {
+          "id": "sunking",
+          "seconds": 43,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 39
+        }
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          1,
+          1
+        ],
+        "seed": 101,
+        "after": {
+          "id": "frostking",
+          "seconds": 57.75,
+          "dmg": 739200,
+          "outcome": "win",
+          "casts": 53
+        }
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "seed": 101,
+        "after": {
+          "id": "frostking",
+          "seconds": 65.25,
+          "dmg": 619357,
+          "outcome": "loss",
+          "casts": 61
+        }
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 101,
+        "after": {
+          "id": "sunking",
+          "seconds": 65.25,
+          "dmg": 916912,
+          "outcome": "loss",
+          "casts": 61
+        }
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          2,
+          1
+        ],
+        "seed": 102,
+        "after": {
+          "id": "glassking",
+          "seconds": 38.75,
+          "dmg": 856800,
+          "outcome": "win",
+          "casts": 36
+        }
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "seed": 102,
+        "after": {
+          "id": "glassking",
+          "seconds": 17,
+          "dmg": 304200,
+          "outcome": "loss",
+          "casts": 16
+        }
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 102,
+        "after": {
+          "id": "sunking",
+          "seconds": 41.75,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 39
+        }
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          3,
+          1
+        ],
+        "seed": 103,
+        "after": {
+          "id": "abyssking",
+          "seconds": 77.5,
+          "dmg": 982800,
+          "outcome": "win",
+          "casts": 71
+        }
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "seed": 103,
+        "after": {
+          "id": "abyssking",
+          "seconds": 89,
+          "dmg": 759204,
+          "outcome": "loss",
+          "casts": 80
+        }
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 103,
+        "after": {
+          "id": "sunking",
+          "seconds": 64.75,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 59
+        }
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          4,
+          1
+        ],
+        "seed": 104,
+        "after": {
+          "id": "voidking",
+          "seconds": 66,
+          "dmg": 1117200,
+          "outcome": "win",
+          "casts": 59
+        }
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "seed": 104,
+        "after": {
+          "id": "voidking",
+          "seconds": 38,
+          "dmg": 470492,
+          "outcome": "loss",
+          "casts": 34
+        }
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 104,
+        "after": {
+          "id": "sunking",
+          "seconds": 50.75,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 50
+        }
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          5,
+          1
+        ],
+        "seed": 105,
+        "after": {
+          "id": "eternalking",
+          "seconds": 98,
+          "dmg": 1260000,
+          "outcome": "win",
+          "casts": 92
+        }
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "seed": 105,
+        "after": {
+          "id": "eternalking",
+          "seconds": 67,
+          "dmg": 599776,
+          "outcome": "loss",
+          "casts": 59
+        }
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 105,
+        "after": {
+          "id": "sunking",
+          "seconds": 74,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 70
+        }
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          0,
+          1
+        ],
+        "seed": 106,
+        "after": {
+          "id": "dragon",
+          "seconds": 39.5,
+          "dmg": 630000,
+          "outcome": "win",
+          "casts": 38
+        }
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "seed": 106,
+        "after": {
+          "id": "dragon",
+          "seconds": 68.5,
+          "dmg": 829582,
+          "outcome": "loss",
+          "casts": 67
+        }
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 106,
+        "after": {
+          "id": "sunking",
+          "seconds": 56,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 52
+        }
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          1,
+          1
+        ],
+        "seed": 107,
+        "after": {
+          "id": "frostking",
+          "seconds": 39.25,
+          "dmg": 739200,
+          "outcome": "win",
+          "casts": 38
+        }
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "seed": 107,
+        "after": {
+          "id": "frostking",
+          "seconds": 64.25,
+          "dmg": 857852,
+          "outcome": "loss",
+          "casts": 61
+        }
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 107,
+        "after": {
+          "id": "sunking",
+          "seconds": 52,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 50
+        }
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          2,
+          1
+        ],
+        "seed": 108,
+        "after": {
+          "id": "glassking",
+          "seconds": 61.75,
+          "dmg": 856800,
+          "outcome": "win",
+          "casts": 60
+        }
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "seed": 108,
+        "after": {
+          "id": "glassking",
+          "seconds": 81.5,
+          "dmg": 774111,
+          "outcome": "loss",
+          "casts": 79
+        }
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 108,
+        "after": {
+          "id": "sunking",
+          "seconds": 71,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 68
+        }
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          3,
+          1
+        ],
+        "seed": 109,
+        "after": {
+          "id": "abyssking",
+          "seconds": 64,
+          "dmg": 982800,
+          "outcome": "win",
+          "casts": 62
+        }
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "seed": 109,
+        "after": {
+          "id": "abyssking",
+          "seconds": 100,
+          "dmg": 1080040,
+          "outcome": "loss",
+          "casts": 96
+        }
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 109,
+        "after": {
+          "id": "sunking",
+          "seconds": 57.75,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 56
+        }
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          4,
+          1
+        ],
+        "seed": 110,
+        "after": {
+          "id": "voidking",
+          "seconds": 53.5,
+          "dmg": 1117200,
+          "outcome": "win",
+          "casts": 47
+        }
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "seed": 110,
+        "after": {
+          "id": "voidking",
+          "seconds": 19,
+          "dmg": 284474,
+          "outcome": "loss",
+          "casts": 16
+        }
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 110,
+        "after": {
+          "id": "sunking",
+          "seconds": 40.25,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 37
+        }
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          5,
+          1
+        ],
+        "seed": 111,
+        "after": {
+          "id": "eternalking",
+          "seconds": 82.5,
+          "dmg": 1146468,
+          "outcome": "loss",
+          "casts": 76
+        }
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "seed": 111,
+        "after": {
+          "id": "eternalking",
+          "seconds": 100.75,
+          "dmg": 946284,
+          "outcome": "loss",
+          "casts": 92
+        }
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 111,
+        "after": {
+          "id": "sunking",
+          "seconds": 74.25,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 70
+        }
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          0,
+          1
+        ],
+        "seed": 112,
+        "after": {
+          "id": "dragon",
+          "seconds": 51.5,
+          "dmg": 630000,
+          "outcome": "win",
+          "casts": 49
+        }
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "seed": 112,
+        "after": {
+          "id": "dragon",
+          "seconds": 90.25,
+          "dmg": 819130,
+          "outcome": "loss",
+          "casts": 86
+        }
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 112,
+        "after": {
+          "id": "sunking",
+          "seconds": 74.75,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 71
+        }
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          1,
+          1
+        ],
+        "seed": 113,
+        "after": {
+          "id": "frostking",
+          "seconds": 68.25,
+          "dmg": 656915,
+          "outcome": "loss",
+          "casts": 63
+        }
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "seed": 113,
+        "after": {
+          "id": "frostking",
+          "seconds": 84.5,
+          "dmg": 585115,
+          "outcome": "loss",
+          "casts": 78
+        }
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 113,
+        "after": {
+          "id": "sunking",
+          "seconds": 84.5,
+          "dmg": 827010,
+          "outcome": "loss",
+          "casts": 78
+        }
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          2,
+          1
+        ],
+        "seed": 114,
+        "after": {
+          "id": "glassking",
+          "seconds": 72,
+          "dmg": 673397,
+          "outcome": "loss",
+          "casts": 68
+        }
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "seed": 114,
+        "after": {
+          "id": "glassking",
+          "seconds": 53.75,
+          "dmg": 349488,
+          "outcome": "loss",
+          "casts": 52
+        }
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "deep",
+          50,
+          1
+        ],
+        "seed": 114,
+        "after": {
+          "id": "sunking",
+          "seconds": 95.5,
+          "dmg": 1003750,
+          "outcome": "win",
+          "casts": 91
+        }
+      }
+    ],
+    "extraSetup": "6 belt pets, training 9/9/9, +5 pet equipment, eternalTrialBoss, best compatible gem tiers, rotation checked every 0.25s or 1s",
+    "extra": [
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": false,
+        "id": "dragon",
+        "seconds": 63.75,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 60
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 53,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 67
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 59.75,
+        "damagePct": 96.86,
+        "dmg": 1288754,
+        "outcome": "loss",
+        "casts": 75
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 54.75,
+        "damagePct": 77.5,
+        "dmg": 1163977,
+        "outcome": "loss",
+        "casts": 69
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 78.25,
+        "damagePct": 90.65,
+        "dmg": 1524452,
+        "outcome": "loss",
+        "casts": 98
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 75,
+        "damagePct": 85.75,
+        "dmg": 1603411,
+        "outcome": "loss",
+        "casts": 86
+      },
+      {
+        "spec": "chaos",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 75,
+        "damagePct": 79.68,
+        "dmg": 1646602,
+        "outcome": "loss",
+        "casts": 95
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": false,
+        "id": "frostking",
+        "seconds": 65.75,
+        "damagePct": 56.88,
+        "dmg": 756834,
+        "outcome": "loss",
+        "casts": 59
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 75.75,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 96
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 62.25,
+        "damagePct": 73.13,
+        "dmg": 973048,
+        "outcome": "loss",
+        "casts": 78
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 54.25,
+        "damagePct": 55.08,
+        "dmg": 827186,
+        "outcome": "loss",
+        "casts": 69
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 72.5,
+        "damagePct": 55.34,
+        "dmg": 930651,
+        "outcome": "loss",
+        "casts": 91
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 17,
+        "damagePct": 13.38,
+        "dmg": 250277,
+        "outcome": "loss",
+        "casts": 19
+      },
+      {
+        "spec": "oracle",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 87.25,
+        "damagePct": 63.18,
+        "dmg": 1305480,
+        "outcome": "loss",
+        "casts": 107
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": false,
+        "id": "glassking",
+        "seconds": 46.75,
+        "damagePct": 66.25,
+        "dmg": 995022,
+        "outcome": "loss",
+        "casts": 44
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 43.5,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 55
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 48.25,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 61
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 54.25,
+        "damagePct": 97.71,
+        "dmg": 1467550,
+        "outcome": "loss",
+        "casts": 70
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 73.75,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 95
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 71.75,
+        "damagePct": 93.81,
+        "dmg": 1754155,
+        "outcome": "loss",
+        "casts": 81
+      },
+      {
+        "spec": "pyro",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 71,
+        "damagePct": 92.51,
+        "dmg": 1911672,
+        "outcome": "loss",
+        "casts": 92
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": false,
+        "id": "abyssking",
+        "seconds": 89,
+        "damagePct": 55.37,
+        "dmg": 931223,
+        "outcome": "loss",
+        "casts": 80
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 77,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 97
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 82.5,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 106
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 63,
+        "damagePct": 64.8,
+        "dmg": 973310,
+        "outcome": "loss",
+        "casts": 80
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 120.25,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 153
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 131.25,
+        "damagePct": 100,
+        "dmg": 1869840,
+        "outcome": "win",
+        "casts": 145
+      },
+      {
+        "spec": "frostseer",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 125,
+        "damagePct": 100,
+        "dmg": 2066400,
+        "outcome": "win",
+        "casts": 159
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": false,
+        "id": "voidking",
+        "seconds": 35.5,
+        "damagePct": 29.18,
+        "dmg": 545536,
+        "outcome": "loss",
+        "casts": 33
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 62,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 76
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 70.5,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 84
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 64,
+        "damagePct": 79.26,
+        "dmg": 1190490,
+        "outcome": "loss",
+        "casts": 78
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 102.25,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 124
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 17.25,
+        "damagePct": 15.87,
+        "dmg": 296808,
+        "outcome": "loss",
+        "casts": 19
+      },
+      {
+        "spec": "bloodsage",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 73,
+        "damagePct": 66.72,
+        "dmg": 1378662,
+        "outcome": "loss",
+        "casts": 90
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": false,
+        "id": "eternalking",
+        "seconds": 112,
+        "damagePct": 60.94,
+        "dmg": 1259360,
+        "outcome": "loss",
+        "casts": 103
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 67.75,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 89
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 78.75,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 102
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 74.5,
+        "damagePct": 84.21,
+        "dmg": 1264823,
+        "outcome": "loss",
+        "casts": 97
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 120.75,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 157
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 64.5,
+        "damagePct": 50.35,
+        "dmg": 941373,
+        "outcome": "loss",
+        "casts": 71
+      },
+      {
+        "spec": "guardian",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 109,
+        "damagePct": 89.24,
+        "dmg": 1844142,
+        "outcome": "loss",
+        "casts": 140
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": false,
+        "id": "dragon",
+        "seconds": 76.5,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 75
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 67.75,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 92
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 70.5,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 98
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 73,
+        "damagePct": 86.3,
+        "dmg": 1296231,
+        "outcome": "loss",
+        "casts": 100
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 114,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 153
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 73,
+        "damagePct": 63.84,
+        "dmg": 1193616,
+        "outcome": "loss",
+        "casts": 85
+      },
+      {
+        "spec": "ravager",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 90.5,
+        "damagePct": 73.82,
+        "dmg": 1525497,
+        "outcome": "loss",
+        "casts": 119
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": false,
+        "id": "frostking",
+        "seconds": 53.75,
+        "damagePct": 67.18,
+        "dmg": 893823,
+        "outcome": "loss",
+        "casts": 52
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 54.25,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 73
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 63.75,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 85
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 54.25,
+        "damagePct": 73.58,
+        "dmg": 1105112,
+        "outcome": "loss",
+        "casts": 72
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 74.75,
+        "damagePct": 77.86,
+        "dmg": 1309424,
+        "outcome": "loss",
+        "casts": 99
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 72,
+        "damagePct": 76.54,
+        "dmg": 1431119,
+        "outcome": "loss",
+        "casts": 82
+      },
+      {
+        "spec": "assassin",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 72.25,
+        "damagePct": 73.28,
+        "dmg": 1514206,
+        "outcome": "loss",
+        "casts": 96
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": false,
+        "id": "glassking",
+        "seconds": 72,
+        "damagePct": 56.87,
+        "dmg": 854139,
+        "outcome": "loss",
+        "casts": 69
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 67,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 91
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 75,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 101
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 54,
+        "damagePct": 62.16,
+        "dmg": 933629,
+        "outcome": "loss",
+        "casts": 75
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 115.5,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 155
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 125.75,
+        "damagePct": 100,
+        "dmg": 1869840,
+        "outcome": "win",
+        "casts": 144
+      },
+      {
+        "spec": "templar",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 118.5,
+        "damagePct": 100,
+        "dmg": 2066400,
+        "outcome": "win",
+        "casts": 161
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": false,
+        "id": "abyssking",
+        "seconds": 100.5,
+        "damagePct": 78.23,
+        "dmg": 1315566,
+        "outcome": "loss",
+        "casts": 97
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 59,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 82
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 66.75,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 91
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 59,
+        "damagePct": 79.04,
+        "dmg": 1187114,
+        "outcome": "loss",
+        "casts": 81
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 94.5,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 130
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 96.75,
+        "damagePct": 100,
+        "dmg": 1869840,
+        "outcome": "win",
+        "casts": 112
+      },
+      {
+        "spec": "ranger",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 90.25,
+        "damagePct": 86.26,
+        "dmg": 1782515,
+        "outcome": "loss",
+        "casts": 123
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": false,
+        "id": "voidking",
+        "seconds": 39.5,
+        "damagePct": 40.98,
+        "dmg": 766323,
+        "outcome": "loss",
+        "casts": 35
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 46.25,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 61
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 53.75,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 69
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 43.5,
+        "damagePct": 70.81,
+        "dmg": 1063568,
+        "outcome": "loss",
+        "casts": 55
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 78.5,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 100
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 71.75,
+        "damagePct": 87.04,
+        "dmg": 1627588,
+        "outcome": "loss",
+        "casts": 79
+      },
+      {
+        "spec": "beast",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 84,
+        "damagePct": 98.31,
+        "dmg": 2031505,
+        "outcome": "loss",
+        "casts": 104
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": false,
+        "id": "eternalking",
+        "seconds": 82.5,
+        "damagePct": 50.98,
+        "dmg": 1053426,
+        "outcome": "loss",
+        "casts": 74
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 68.5,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 82
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 78,
+        "damagePct": 100,
+        "dmg": 1330560,
+        "outcome": "win",
+        "casts": 94
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 90.25,
+        "damagePct": 95.01,
+        "dmg": 1426931,
+        "outcome": "loss",
+        "casts": 108
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 122.75,
+        "damagePct": 100,
+        "dmg": 1681680,
+        "outcome": "win",
+        "casts": 146
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 119.75,
+        "damagePct": 100,
+        "dmg": 1869840,
+        "outcome": "win",
+        "casts": 124
+      },
+      {
+        "spec": "spirit",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 109,
+        "damagePct": 86.54,
+        "dmg": 1788294,
+        "outcome": "loss",
+        "casts": 129
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": false,
+        "id": "dragon",
+        "seconds": 84.5,
+        "damagePct": 86.04,
+        "dmg": 1004658,
+        "outcome": "loss",
+        "casts": 79
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 80.5,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 98
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 68.25,
+        "damagePct": 73.73,
+        "dmg": 980961,
+        "outcome": "loss",
+        "casts": 83
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 64.75,
+        "damagePct": 60.66,
+        "dmg": 911090,
+        "outcome": "loss",
+        "casts": 78
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 87.5,
+        "damagePct": 67.43,
+        "dmg": 1134013,
+        "outcome": "loss",
+        "casts": 106
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 73,
+        "damagePct": 51.75,
+        "dmg": 967706,
+        "outcome": "loss",
+        "casts": 76
+      },
+      {
+        "spec": "dragonmaster",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 84,
+        "damagePct": 58.82,
+        "dmg": 1215476,
+        "outcome": "loss",
+        "casts": 102
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": false,
+        "id": "frostking",
+        "seconds": 82.5,
+        "damagePct": 53.92,
+        "dmg": 717494,
+        "outcome": "loss",
+        "casts": 76
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 101.5,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 123
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 108.5,
+        "damagePct": 92.59,
+        "dmg": 1231981,
+        "outcome": "loss",
+        "casts": 128
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 76,
+        "damagePct": 56.69,
+        "dmg": 851389,
+        "outcome": "loss",
+        "casts": 91
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 109.5,
+        "damagePct": 63.53,
+        "dmg": 1068293,
+        "outcome": "loss",
+        "casts": 129
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 90.5,
+        "damagePct": 50.32,
+        "dmg": 940948,
+        "outcome": "loss",
+        "casts": 92
+      },
+      {
+        "spec": "wardenpet",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 108.75,
+        "damagePct": 58.33,
+        "dmg": 1205274,
+        "outcome": "loss",
+        "casts": 129
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": false,
+        "id": "glassking",
+        "seconds": 57,
+        "damagePct": 31.59,
+        "dmg": 474416,
+        "outcome": "loss",
+        "casts": 54
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          0,
+          5
+        ],
+        "rapid": true,
+        "id": "dragon",
+        "seconds": 97.5,
+        "damagePct": 100,
+        "dmg": 1167600,
+        "outcome": "win",
+        "casts": 119
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          1,
+          5
+        ],
+        "rapid": true,
+        "id": "frostking",
+        "seconds": 93.5,
+        "damagePct": 81.74,
+        "dmg": 1087582,
+        "outcome": "loss",
+        "casts": 116
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          2,
+          5
+        ],
+        "rapid": true,
+        "id": "glassking",
+        "seconds": 90.5,
+        "damagePct": 69.24,
+        "dmg": 1039886,
+        "outcome": "loss",
+        "casts": 111
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          3,
+          5
+        ],
+        "rapid": true,
+        "id": "abyssking",
+        "seconds": 145.5,
+        "damagePct": 88.45,
+        "dmg": 1487435,
+        "outcome": "loss",
+        "casts": 177
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          4,
+          5
+        ],
+        "rapid": true,
+        "id": "voidking",
+        "seconds": 95,
+        "damagePct": 53.41,
+        "dmg": 998771,
+        "outcome": "loss",
+        "casts": 99
+      },
+      {
+        "spec": "soulbinder",
+        "route": [
+          "lord",
+          5,
+          5
+        ],
+        "rapid": true,
+        "id": "eternalking",
+        "seconds": 90.75,
+        "damagePct": 51.97,
+        "dmg": 1073818,
+        "outcome": "loss",
+        "casts": 111
+      }
+    ],
+    "additionalThirdLord": "6 seeds per pyro/spirit (first repeated). Pyro won with seed 107."
+  },
+  "campaign": {
+    "case": "dawn/pyro, fixed seed 37, real ticks, earned XP/JP, starter wolf, no injected equipment. Failed first fixed strategy, resumed from the level 150 save.",
+    "bossChecksBeforeRespec": [
+      [
+        "guard",
+        5,
+        17,
+        49,
+        17.75
+      ],
+      [
+        "warden",
+        11,
+        31,
+        113,
+        21
+      ],
+      [
+        "dragon",
+        19,
+        54,
+        275,
+        24
+      ],
+      [
+        "mistking",
+        24,
+        76,
+        263,
+        45
+      ],
+      [
+        "ironking",
+        32,
+        120,
+        331,
+        50.75
+      ],
+      [
+        "frostking",
+        40,
+        180,
+        535,
+        72.75
+      ],
+      [
+        "starking",
+        50,
+        246,
+        445,
+        60.5
+      ],
+      [
+        "sunking",
+        65,
+        412,
+        22864,
+        68.25
+      ],
+      [
+        "glassking",
+        80,
+        584,
+        55245,
+        74.5
+      ],
+      [
+        "moonking",
+        90,
+        722,
+        89561,
+        83.75
+      ],
+      [
+        "celestialking",
+        100,
+        862,
+        131069,
+        82.5
+      ],
+      [
+        "abyssking",
+        120,
+        1224,
+        245521,
+        92.5
+      ],
+      [
+        "voidking",
+        135,
+        1545,
+        377559,
+        111.75
+      ]
+    ],
+    "columns": [
+      "id",
+      "level",
+      "kills",
+      "JP",
+      "seconds"
+    ],
+    "adjustment": "Astral rank 10, belt pets, inventory void_head~167, art_a06_belt_04~163, art_a06_ring_03, changed cast priority. Final attempt seed 37.",
+    "finish": {
+      "boss": "eternalking",
+      "seconds": 108.75,
+      "kills": 3318,
+      "loadedBossCount": 14
+    }
+  },
+  "limits": [
+    "Synthetic saves only. No physical iPhone test.",
+    "One successful campaign, not all builds. No estimate of manual play time.",
+    "Separate sampling of tier 5, not a population win rate."
+  ]
+}
