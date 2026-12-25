@@ -76,9 +76,9 @@ const launcher=fs.readFileSync('index.html','utf8');
 const version=require('../../package.json').version.match(/^(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/);
 assert(version,'Version format');
 const release='V'+version[1]+'.'+version[2]+(version[3]==='0'?'':'.'+version[3]),build=release+(version[4]?' RC'+version[4]:'');
-const label=launcher.match(/<p>(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/);
+const label=launcher.match(/<p data-los-text="app\.patch">(V\d+\.\d+(?:\.\d+)?)\s*·\s*([^<]+)<\/p>/);
 assert(label&&label[1]===release,'Portal release label must stay a static p');
-assert.equal(label[0].slice(3,-4),require('../../i18n.js').dictionaries.ru['app.patch']);
+assert.equal(label[1]+' · '+label[2],require('../../i18n.js').dictionaries.ru['app.patch']);
 assert.equal(fs.readFileSync('sw.js','utf8').match(/const VERSION = "([^"]+)";/)[1],build);
 const page=fs.readFileSync(GAME,'utf8');
 // The portal reads the first inline game kernel. Named public modules must

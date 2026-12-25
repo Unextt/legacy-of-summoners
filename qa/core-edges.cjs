@@ -9,11 +9,18 @@ const same=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('mismatc
 const ok=x=>{if(!x)throw Error('invalid fixture')};
 // This general save test uses out-of-rift fixtures. The versioned Rift save
 // fields are explicitly asserted before comparison to the historical decoder.
+// The old V9 decoder predates the V0.36.23 fractional gold field. For
+// never-farmed profiles the remainder must be zero in the new decoder.
+const withoutGoldCarry=current=>{
+ const copy=JSON.parse(JSON.stringify(current));
+ same(copy.farmGoldCarry,0);delete copy.farmGoldCarry;
+ return copy;
+};
 const outsideRiftLegacyShape=current=>{
  const copy=JSON.parse(JSON.stringify(current));
  const {completed,starterClaimed,refillPending,queuePaused,queueTiers,legendMarks,legendActs,...rift}=copy.rifts;
  same(completed,0);same(starterClaimed,false);same(refillPending,false);same(queuePaused,false);same(queueTiers,{});same(legendMarks,0);same(legendActs,[]);
- copy.rifts=rift;return copy;
+ copy.rifts=rift;return withoutGoldCarry(copy);
 };
 let levels=0;
 for(let lv=1;lv<=150;lv++){
@@ -40,7 +47,7 @@ for(const slot of Object.keys(A.Companions.slots)){
 A.checkpoint(rich,T);const saved=JSON.stringify(rich);
 const newer=B.load(saved);ok(newer&&A.load(saved));same(A.load(saved),outsideRiftLegacyShape(newer));
 for(const k of ['echo','aura','companions','legendTalents','pets','items','owned','bossCards'])same(rich[k],newer[k]);
-same(A.load(JSON.stringify(newer)),newer);
+same(A.load(JSON.stringify(newer)),withoutGoldCarry(newer));
 same(B.load(JSON.stringify(newer)),newer);
 const fast=make(A,150,builds[6],2,6);
 for(const id of A.equipped(fast))if(['weapon','ring','feet'].includes(A.gearFor(id).slot)){
@@ -97,7 +104,7 @@ for(let n=0;n<100;n++){
  const raw=JSON.stringify({...newer,gold:newer.gold+n});
  ok(j.write(last,raw)&&j.backupOk);last=raw;
 }
-same(prev.read(last),j.read(last));
+same(prev.read(last),withoutGoldCarry(j.read(last)));
 same(j.candidate(),last);
 for(const k of ['gold','items','pets','skill','owned','jp','questState']){
  const invalid={...newer};delete invalid[k];same(j.read(JSON.stringify(invalid)),null);
