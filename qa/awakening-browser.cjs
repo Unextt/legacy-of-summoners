@@ -21,11 +21,19 @@ for(const width of [393,320,430])for(const lang of ['ru','en']){
  for(const [k,g] of Object.entries(G.gear).filter(([k,g])=>g.lv<=100&&!g.dropOnly).slice(-16)){const id=G.grantGear(h,k);if(id)G.equip(h,id)}
  h.hp=G.maxHp(h);h.mp=G.maxMp(h);s=G.load(JSON.stringify(h));if(!s)throw Error('load');LosI18n.setLanguage(lang);render();
  },lang);
- const pages=['field','hero','skills','talent','inventory','forge','pets','worldmap','dungeon','rifts','city','market','boss','worldboss','dominion','display','battle'];
+ const pages=['field','hero','skills','talent','inventory','forge','pets','worldmap','dungeon','rifts','city','market','boss','worldboss','dominion','display','arena','petbook','skill','bag','lords','abyss','battle'];
  for(const page of pages){console.log(width,lang,page);
  await p.evaluate(page=>{
  infoStack=[];tab='hunt';worldPage='field';invSelected=null;invForge=false;
- if(['hero','worldmap','worldboss'].includes(page))infoStack=[page];
+ if(page==='skill'){tab='skills';infoStack=['skill/sig_pyro']}
+ else if(page==='bag'){tab='inventory';inventoryPage='gear'}
+ else if(page==='lords'||page==='abyss'){
+ s.lv=150;s.clears.eternalTrial=1;
+ s.dominion={lands:Array(14).fill(1),lords:Array(6).fill(1),floor:5,marks:{}};
+ worldPage='dominion';domPage=page==='lords'?1:2;
+ }
+ else if(['arena','petbook'].includes(page))infoStack=[page];
+ else if(['hero','worldmap','worldboss'].includes(page))infoStack=[page];
  else if(page==='display'){tab='settings';era().more='display'}
  else if(page==='market'){tab='shop';shopPage=page}
  else if(page==='talent'||page==='skills'){tab='skills';era().growth=page==='talent'?'job':'active'}
@@ -33,7 +41,7 @@ for(const width of [393,320,430])for(const lang of ['ru','en']){
  else if(['inventory','pets'].includes(page))tab=page;
  else if(page==='battle'){s.lv=105;if(!G.start(s,'celestialking'))throw Error('no fight');s.fight.telegraph=1.5;s.fight.identityBurn=3;s.fight.cd.bolt=2.5}
  else {if(page==='dominion')s.lv=150;else s.lv=105;worldPage=page}
- render();gameScroller.scrollTo(0,0);
+ render();gameScroller.scrollTo(0,0);if(page==='bag')document.querySelector('.inv-bag').scrollIntoView();
  },page);
  await p.evaluate(()=>{for(const i of document.images)i.loading='eager'});await p.evaluate(()=>Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all(Array.from(document.images).filter(i=>i.offsetWidth).map(i=>i.decode().catch(()=>{})))]));
  const d=await p.evaluate(()=>[document.documentElement.scrollWidth,Array.from(document.images).filter(i=>!i.naturalWidth&&i.offsetWidth).map(i=>i.src),document.body.innerText.slice(0,24)]);

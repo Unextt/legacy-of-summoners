@@ -20,9 +20,10 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit
       - run: npm run build && npm run check && git diff --exit-code -- sw.js summoners-v010c-demo.html
-      - run: npx playwright install --with-deps chromium webkit
       - run: npm run qa:fast
         if: always()
+      - run: npx playwright install --with-deps chromium webkit
+        timeout-minutes: 8
       - run: npm run qa:targeted
         if: always()
       - run: npm run qa:full
@@ -43,8 +44,11 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit
       - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node qa/awakening-rules.cjs
       - run: node qa/awakening-browser.cjs ${{ matrix.engine }}
       - run: node qa/awakening-offline.cjs ${{ matrix.engine }}
+        if: always()
+      - run: node qa/awakening-effects.cjs ${{ matrix.engine }}
         if: always()
       - run: node qa/class-cadence-browser.cjs ${{ matrix.engine }}
         if: always()

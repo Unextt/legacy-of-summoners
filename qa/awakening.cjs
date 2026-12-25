@@ -3,7 +3,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {get,loadEngine,GAME}=require('./merge-pwa-fixture.cjs');
 const base=process.env.QA_FROM||'ca6366098a64e29a288fdd70aa8c53680a6002aa';
 const A=loadEngine(get(base)),G=loadEngine(fs.readFileSync(GAME));
-const deep=process.argv.includes("--deep");
+const endgame=process.argv.includes('--endgame');
+const deep=endgame||process.argv.includes('--deep');
 const rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 function build(g,path,spec,lv,strong,index){
  const s=g.fresh('QA',Object.keys(g.races)[index%3]);
@@ -31,9 +32,15 @@ function build(g,path,spec,lv,strong,index){
  }
  s.hp=g.maxHp(s);s.mp=g.maxMp(s);return s;
 }
-function trial(g,s,manual,seed){
+function trial(g,s,manual,seed,route){
  const boss=g.enemies.filter(e=>e.boss&&!e.dungeonOnly&&e.lv<=s.lv).at(-1);
- assert(g.start(s,boss.id));const f=s.fight,random=rng(seed);
+ if(route){
+  s.clears.eternalTrial=1;
+  s.dominion={lands:Array(14).fill(5),lords:Array(6).fill(4),floor:49,marks:{}};
+  const [mode,i,t]=route;
+  assert(g.Dominion.enter(s,mode,i,t));
+ }else assert(g.start(s,boss.id));
+ const f=s.fight,initial=f.hp,random=rng(seed);
  const keys=Object.keys(g.skills).filter(k=>s.skill[k]&&g.canLearn(s,k));
  const casts=manual?[...keys.filter(k=>g.skills[k].legend).reverse(),...keys.filter(k=>!g.skills[k].legend&&k!=='stun').reverse()]:keys;
  let count=0;
@@ -44,10 +51,18 @@ function trial(g,s,manual,seed){
   if(s.fight)g.tick(s,random,.25);
   assert(Number.isFinite(s.hp+s.mp+f.hp)&&s.hp>0&&s.mp>=0&&s.hp<=g.maxHp(s)&&s.mp<=g.maxMp(s));
  }
- return {id:boss.id,seconds:f.elapsed,dmg:boss.hp-f.hp,outcome:f.hp<=0?'win':s.fight?'timeout':'loss',casts:count};
+ return {id:f.id,seconds:f.elapsed,dmg:initial-f.hp,outcome:f.hp<=0?'win':s.fight?'timeout':'loss',casts:count};
 }
 const rows=[];let index=0;
 for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
+ if(endgame){
+  for(const route of [['lord',index%6,1],['lord',index%6,5],['deep',50,1]]){
+   const seed=100+index,hero=build(G,path,spec,150,true,seed);
+   const after=trial(G,hero,true,seed,route);
+   rows.push({spec,route,seed,after});
+  }
+  index++;console.error('PASS endgame',spec);continue;
+ }
  for(const lv of (deep?[100,150]:[50,100,150]))for(const strong of (deep?[true]:[false,true]))for(const manual of [false,true]){
   const seed=100+index+Number(manual)*2+Number(strong);
   const old=build(A,path,spec,lv,strong,seed),save=JSON.stringify(old);
@@ -57,5 +72,5 @@ for(const [path,p] of Object.entries(G.paths))for(const spec of p.specs){
  }
  index++;console.error('PASS',spec);
 }
-assert.equal(rows.length,deep?60:180);
+assert.equal(rows.length,endgame?45:deep?60:180);
 console.log(JSON.stringify(rows));
