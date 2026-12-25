@@ -1,0 +1,217 @@
+{
+  "stage": "V0.37 Пробуждение силы, кандидат",
+  "date": "2026-12-25",
+  "branch": "codex/v037-awakening",
+  "base": "ca6366098a64e29a288fdd70aa8c53680a6002aa",
+  "tested": "ff528c1a8215e689c7c8a7350b3ff173d557f95f",
+  "published": false,
+  "ownerAccepted": false,
+  "build": {
+    "commands": [
+      "npm ci --no-audit",
+      "npm run build",
+      "npm run check",
+      "git diff --exit-code -- sw.js summoners-v010c-demo.html",
+      "git diff --check"
+    ],
+    "result": "pass",
+    "node": "24",
+    "version": "V0.37",
+    "htmlSha256": "7a6a049d3213e8dde11108d613912f988c2aff2bde2e07fc4835dc4df6384bde",
+    "workerSha256": "21a54790907e5c456a112522224f4e90b68190a28cda3c35f7e6cff7000cf0f7",
+    "cache": {
+      "suffix": "ded339ee080ca207",
+      "entries": 1339,
+      "bytes": 88174641
+    }
+  },
+  "ci": {
+    "url": "https://github.com/Unextt/legacy-of-summoners/actions/runs/51782191303",
+    "run": 51782191303,
+    "from": "ca6366098a64e29a288fdd70aa8c53680a6002aa",
+    "artifactIds": [],
+    "retention": "Временные файлы CI не экспортировались. Два архива переданы владельцу отдельно.",
+    "jobs": [
+      {
+        "job": "mobile (webkit)",
+        "id": 160083964155,
+        "result": "success",
+        "logDurationSeconds": 111
+      },
+      {
+        "job": "existing (targeted)",
+        "id": 160083964357,
+        "result": "success",
+        "logDurationSeconds": 274,
+        "suiteMs": 220577
+      },
+      {
+        "job": "existing (full)",
+        "id": 160083964406,
+        "result": "success",
+        "logDurationSeconds": 674,
+        "suiteMs": 605091
+      },
+      {
+        "job": "mobile (chromium)",
+        "id": 160083964482,
+        "result": "success",
+        "logDurationSeconds": 78
+      },
+      {
+        "job": "existing (fast)",
+        "id": 160083964510,
+        "result": "success",
+        "logDurationSeconds": 81,
+        "suiteMs": 58843
+      }
+    ],
+    "result": "success",
+    "commands": [
+      "npm run qa:fast",
+      "npm run qa:targeted",
+      "npm run qa:full"
+    ]
+  },
+  "mobile": {
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "viewsPerCombination": 23,
+    "checks": [
+      "qa/awakening-browser.cjs",
+      "qa/awakening-offline.cjs",
+      "qa/awakening-effects.cjs",
+      "qa/awakening-rules.cjs",
+      "qa/class-cadence-browser.cjs",
+      "qa/rebirth/storage.mjs",
+      "qa/world-boss-core.mjs",
+      "qa/fate-rework.cjs"
+    ],
+    "result": "pass",
+    "assertions": "138 состояний на движок, ширина документа, видимые изображения, кнопки, фильтры, наборы, защита вещей, подсказки, режимы, полный кэш, отключение origin с отрицательным probe, повторный запуск и перезагрузка",
+    "chromiumExtra": "Ручной сценарий с 11 навыками героя и четырьмя навыками двух питомцев во время замаха, высота 852. При ширине 320/393/430 горизонтальное переполнение равно нулю, до панели осталось 48,25/24,5/24,5 px."
+  },
+  "saves": {
+    "command": "node qa/awakening-saves.cjs",
+    "schema": "V9",
+    "key": "legacy-summoners-v014",
+    "syntheticOnly": true,
+    "levels": 150,
+    "richProfiles": 15,
+    "petsPerProfile": 28,
+    "offlineReplaySeconds": 65,
+    "result": "pass",
+    "directUpgrade": "Chromium. Установлена V0.36.25. Сохранён Пиромант 105, Метеор 8, 14 вещей. Подмена статических файлов локального сервера на V0.37, registration.update, ожидание закрытия сессии, активация, сравнение профиля, остановка сервера, сетевой probe отклонён, новый запуск с теми же данными прошёл.",
+    "rollback": "Chromium и WebKit в FULL. node qa/v026-upgrade.cjs chromium --core34 --isolated-faults. V0.33 RC1, обрыв, квота, испорченные данные, активный бой, подземелье, 44 ауры, 395 иконок, восстановление из резервной копии и возврат в V0.33 RC1 прошли.",
+    "visibility": "Три синтетические пары hidden/visible с паузой 1,5 с. Время боя, золото, JP, убийства не изменились. Нативное замораживание в headless не отправило visibilitychange. Установленная PWA iOS не проверена."
+  },
+  "combat": {
+    "commands": [
+      "node qa/awakening.cjs",
+      "node qa/awakening.cjs --deep",
+      "node qa/awakening.cjs --endgame"
+    ],
+    "coverage": "Результаты до последних исправлений подписей, новостей ГМ и геометрии боя. Код расчёта боя с замера не менялся. Для сравнений двух версий использовать QA_FROM, равный base.",
+    "specs": 15,
+    "shortPairs": 180,
+    "longPairs": 60,
+    "endgameSingle": 45,
+    "battles": 525,
+    "levels": [
+      50,
+      100,
+      150
+    ],
+    "plus": [
+      1,
+      10,
+      15
+    ],
+    "rotationPolicies": 2,
+    "boss150Long": {
+      "baseline": {
+        "win": 9,
+        "loss": 17,
+        "timeout": 4
+      },
+      "candidate": {
+        "win": 11,
+        "loss": 15,
+        "timeout": 4
+      }
+    },
+    "endgameWinsOf15": {
+      "lord1": 8,
+      "lord5": 0,
+      "abyss50": 12
+    },
+    "limits": "Не моделирует живое прохождение, максимальные комплекты FATE и все перестановки питомцев. Сравнение между ротациями смешивает несколько факторов.",
+    "standaloneDiagnostic": "qa/fate-rework-challenge.cjs — несовпадение с исторической моделью, остаток HP босса 84,02% против 83,89%. На исходной V0.36.25 и на контрольной копии без новой фазы все 18 сравнений проходят. Тест в Git не изменён."
+  },
+  "effects": {
+    "modes": [
+      "high",
+      "medium",
+      "low",
+      "off"
+    ],
+    "simulationSeconds": 50,
+    "castsPerMode": 39,
+    "damagePerMode": 107623,
+    "peakFloats": [
+      7,
+      7,
+      3,
+      0
+    ],
+    "leftOnExit": 0,
+    "soak": "Chromium, 96 повторов по 50 секунд игрового времени, все 96 итогов совпали. Очистка после перехода к навыкам прошла во всех случаях. Каждые 12 повторов снимок после сборки мусора. Во всех восьми замерах 555 DOM-узлов, 53 обработчика. Краткий замер не исключает утечку на длительной сессии.",
+    "usedJSHeapAfterGCBytes": [
+      6458280,
+      6608980,
+      6614784,
+      6673960,
+      6704564,
+      6720088,
+      6727584,
+      6765564
+    ]
+  },
+  "otherChecks": [
+    "qa/v027-browser.cjs chromium — PASS, 60 измерений tick/render на ширину, p95 в мс 17,1 / 11,5 / 10,2 для 320 / 393 / 430. Облачный Chromium, не iPhone.",
+    "qa/v028-touch.cjs chromium / webkit — 49 представлений, 56 диалогов на ширину, безопасные отступы, восстановление экспорта и заполненный инвентарь.",
+    "qa/v029-mobile.cjs — 441 проверка на каждом движке в FULL.",
+    "qa/v018-rifts.cjs — 512 маршрутов, 54 модификатора и текущая очередь. qa/world-update-gear.cjs — 300 активных старых прохождений.",
+    "qa/auto-hunt-gold.mjs — 30-минутная охота. qa/skill-card-exchange.cjs — 18 состояний, пять рангов. qa/fate-reactions.mjs — 108 моделей.",
+    "npm run i18n:audit — инвентаризация кириллицы в исходниках, не тест видимого перевода. Для 23 видов на ширине 393 выполнен отдельный осмотр текста на английском с латинским именем героя."
+  ],
+  "files": [
+    {
+      "name": "Summoners_V037_Playtest.zip",
+      "sha256": "a0844d17a846def1335ba90ad477c04c4543c5f8d911d5fa1c7faebdc4b19ca0",
+      "contains": "dist и START.txt"
+    },
+    {
+      "name": "Summoners_V037_Review.zip",
+      "sha256": "a2661edf3837911c457419bca078501c87ec540bc4f2982b5f7aa50dfb24b9ea",
+      "contains": "index.html, 184 снимка WebP, battles.csv. Изображения декодированы в Chromium."
+    }
+  ],
+  "pending": [
+    "Решение владельца по механикам и балансу",
+    "Установленная iPhone PWA и длительное наблюдение за памятью",
+    "Полный проход кампании и предельные сборки",
+    "Дополнительная графика, высшие умения и проверка динамических переводов"
+  ]
+}
